@@ -1,0 +1,157 @@
+import type { Sex } from '../rules/idCode';
+
+export type Stamp = 'kinnita' | 'keeldu' | 'saatekiri' | 'kiirabi';
+export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel';
+export type Diagnosis = 'terve' | 'kulmetus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu';
+
+export interface Look {
+  sex: Sex;
+  age: 'noor' | 'kesk' | 'vana';
+  skin: string;
+  hair: string;
+  hairStyle: 'luhike' | 'pikk' | 'kiilas' | 'nutt' | 'salk';
+  shirt: string;
+  glasses?: boolean;
+  beard?: boolean;
+  hat?: string; // müts (värv)
+  pale?: boolean; // kahvatu / higine
+}
+
+/** Effektid ressurssidele (deltad). */
+export interface Effects {
+  money?: number;
+  burnout?: number;
+  listSize?: number;
+  auditRisk?: number;
+  evidence?: number;
+  allies?: number;
+  budget?: number;
+  flag?: string;
+}
+
+export interface Line {
+  text: string;
+  fact?: string; // klõpsatav fakt inspekteerimisrežiimis
+  factLabel?: string;
+}
+
+export interface DocField {
+  label: string;
+  value: string;
+  fact?: string;
+}
+
+export interface Document {
+  kind: 'id' | 'avaldus' | 'kliinik' | 'retsept' | 'saatekiri_soov' | 'muu';
+  title: string;
+  fields: DocField[];
+  evidence?: boolean; // saab kopeerida tõendite kausta
+  photo?: Look; // ID-kaardi pilt
+}
+
+export interface DigiluguEntry {
+  date: string;
+  text: string;
+  fact?: string;
+}
+
+export interface Discrepancy {
+  facts: [string, string];
+  question: string;
+  answer: string;
+}
+
+export interface Bribe {
+  item: string;
+  text: string;
+  accept: Effects;
+}
+
+export interface PatientCase {
+  id: string;
+  name: string;
+  look: Look;
+  /** Mida patsient räägib. Esimene rida = tervitus/kaebus. */
+  lines: Line[];
+  /** Mida patsient soovib (lühidalt, kuvatakse päises). */
+  wants: string;
+  documents: Document[];
+  digilugu?: DigiluguEntry[];
+  exam?: Partial<Record<Tool, { result: string; fact?: string }>>;
+  discrepancies?: Discrepancy[];
+  /** Õiged otsused: suvaline neist on õige. */
+  correct: Stamp[];
+  /** Kui nõutakse diagnoosi (päev 3+). */
+  diagnosis?: Diagnosis;
+  /** Miks vale otsus on vale (trahvikviitungil). */
+  wrongReason: string;
+  /** Õige otsuse mõju (lisaks tavalisele). */
+  onCorrect?: Effects;
+  /** Vale otsuse mõju (lisaks trahvile). */
+  onWrong?: Effects;
+  /** Erijuhud: kindla templi mõju sõltumata õigsusest (nt kaastunne). */
+  onStamp?: Partial<Record<Stamp, Effects>>;
+  /** Mida patsient vastab pärast otsust. */
+  reply?: Partial<Record<Stamp, string>>;
+  bribe?: Bribe;
+  /** Korduv tegelane (sama nimi eri päevadel). */
+  recurring?: boolean;
+  /** Patsient ilmub ainult siis, kui lipp on (pole) seatud. */
+  ifFlag?: string;
+  ifNotFlag?: string;
+}
+
+export interface PhoneOption {
+  label: string;
+  reply: string;
+  effects?: Effects;
+  ending?: string; // käivitab lõpu õhtul
+}
+
+export interface PhoneCall {
+  atMinute: number; // päeva minut (0 = 08:00)
+  caller: string;
+  text: string;
+  options: PhoneOption[];
+  ignore: { effects?: Effects; note: string };
+  /** Kõne aeg (mängu minutites) kui vastad. */
+  cost?: number;
+}
+
+export interface Newspaper {
+  masthead: string;
+  headline: string;
+  sub: string;
+  side: string[];
+}
+
+export interface DayContent {
+  day: number;
+  date: string; // YYYY-MM-DD
+  weekday: string;
+  newspaper: Newspaper;
+  memoTitle: string;
+  memo: string[]; // tänased uued reeglid
+  rules: string[]; // kumulatiivne reeglistik (reeglite raamat)
+  stamps: Stamp[];
+  tools: Tool[];
+  digilugu: boolean;
+  diagnosis: boolean;
+  /** Päeval valitavad diagnoosid. */
+  diagnoses?: Diagnosis[];
+  budget: boolean;
+  patients: PatientCase[];
+  calls: PhoneCall[];
+  /** Õhtused perekonnasündmused jms. */
+  eveningNote?: string;
+  /** Õhtul vastupanulaual saadaolevad tegevused. */
+  resistance?: ResistanceAction[];
+}
+
+export interface ResistanceAction {
+  id: string;
+  label: string;
+  desc: string;
+  cost?: number; // eurodes
+  effects: Effects;
+}

@@ -1,0 +1,56 @@
+import type { Diagnosis, Effects, PatientCase, Stamp } from '../content/types';
+
+export interface Decision {
+  stamp: Stamp;
+  diagnosis?: Diagnosis;
+}
+
+export interface Verdict {
+  correct: boolean;
+  fee: number;
+  reason?: string;
+  effects: Effects[];
+}
+
+/** Iga saatekiri maksab Tervisekassa eelarvest. */
+export const REFERRAL_COST = 60;
+export const VISIT_FEE = 6;
+
+export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean): Verdict {
+  const stampOk = c.correct.includes(d.stamp);
+  // Diagnoosi kontrollime ainult siis, kui päev seda nõuab ja juhtumil on diagnoos
+  // ning otsus pole keeldumine (simulandile keeldumine ei vaja diagnoosi).
+  const needDiag = diagnosisRequired && !!c.diagnosis && d.stamp !== 'keeldu';
+  const diagOk = !needDiag || d.diagnosis === c.diagnosis;
+  const correct = stampOk && diagOk;
+
+  const effects: Effects[] = [];
+  if (correct) {
+    if (c.onCorrect) effects.push(c.onCorrect);
+  } else if (c.onWrong) {
+    effects.push(c.onWrong);
+  }
+  const stampFx = c.onStamp?.[d.stamp];
+  if (stampFx) effects.push(stampFx);
+  if (d.stamp === 'saatekiri') effects.push({ budget: -REFERRAL_COST });
+
+  let reason: string | undefined;
+  if (!correct) {
+    reason = stampOk && !diagOk ? `Vale diagnoos. ${c.wrongReason}` : c.wrongReason;
+  }
+  return { correct, fee: correct ? VISIT_FEE : 0, reason, effects };
+}
+
+/** Papers Please stiilis: esimesed kaks viga päevas on hoiatused, edasi trahv. */
+export function citationFine(mistakeIndex: number): number {
+  return mistakeIndex < 2 ? 0 : 20;
+}
+
+export function factPairKey(a: string, b: string): string {
+  return [a, b].sort().join('|');
+}
+
+export function findDiscrepancy(c: PatientCase, a: string, b: string) {
+  const key = factPairKey(a, b);
+  return c.discrepancies?.find((x) => factPairKey(x.facts[0], x.facts[1]) === key);
+}

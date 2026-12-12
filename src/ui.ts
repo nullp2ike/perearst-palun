@@ -1,0 +1,66 @@
+export function esc(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+}
+
+export function el<T extends HTMLElement = HTMLElement>(html: string): T {
+  const t = document.createElement('template');
+  t.innerHTML = html.trim();
+  return t.content.firstElementChild as T;
+}
+
+export function fmtMoney(n: number): string {
+  return `${n < 0 ? '−' : ''}${Math.abs(n)} €`;
+}
+
+export function fmtClock(minute: number): string {
+  const total = 8 * 60 + Math.floor(minute);
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+export function fmtDate(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return `${d}.${m}.${y}`;
+}
+
+/** Lihtne modaalaken. Tagastab sulgemisfunktsiooni. */
+export function modal(root: HTMLElement, inner: string, cls = ''): { box: HTMLElement; close: () => void } {
+  const wrap = el(`<div class="modal-backdrop"><div class="modal ${cls}">${inner}</div></div>`);
+  root.appendChild(wrap);
+  return { box: wrap.querySelector('.modal') as HTMLElement, close: () => wrap.remove() };
+}
+
+/** Lohistamine viewporti skaleerimist arvestades. */
+export function makeDraggable(node: HTMLElement, bounds: HTMLElement, getScale: () => number): void {
+  node.addEventListener('pointerdown', (ev) => {
+    const target = ev.target as HTMLElement;
+    if (target.closest('button, .fact, select')) return;
+    ev.preventDefault();
+    const scale = getScale();
+    const startX = ev.clientX;
+    const startY = ev.clientY;
+    const ox = node.offsetLeft;
+    const oy = node.offsetTop;
+    node.classList.add('dragging');
+    node.style.zIndex = String(++zTop);
+    node.setPointerCapture(ev.pointerId);
+    const move = (e: PointerEvent) => {
+      const nx = ox + (e.clientX - startX) / scale;
+      const ny = oy + (e.clientY - startY) / scale;
+      node.style.left = `${Math.max(-40, Math.min(bounds.clientWidth - 60, nx))}px`;
+      node.style.top = `${Math.max(-10, Math.min(bounds.clientHeight - 40, ny))}px`;
+    };
+    const up = () => {
+      node.classList.remove('dragging');
+      node.removeEventListener('pointermove', move);
+      node.removeEventListener('pointerup', up);
+    };
+    node.addEventListener('pointermove', move);
+    node.addEventListener('pointerup', up);
+  });
+}
+let zTop = 10;
+export function bringToFront(node: HTMLElement): void {
+  node.style.zIndex = String(++zTop);
+}

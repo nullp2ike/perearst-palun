@@ -1,0 +1,124 @@
+# „Perearst, palun" — mängu disain ja vertikaalse lõigu plaan
+
+## Context
+A Papers Please–style desk game, in Estonian, about being a small independent family doctor (perearst). It is satire with a heart: the player handles patients under a ticking clock while a corporate clinic chain lobbies to scrap the **ownership restriction (omandipiirang)** and take over patient lists (nimistud) and Tervisekassa money. The project folder is empty (greenfield). First goal: a **5-day vertical slice** that proves the loop is fun, before writing the full ~30-day campaign.
+
+Real-world grounding: under current law only a family doctor or a local government may own a primary-care company. Private chains publicly argue the list system is outdated and the restriction should go. Defenders say it protects doctors' independence from owners who steer patients toward their own clinics and pharmacies. **The game uses generic archetypes only, with no real people or companies.**
+
+## Decisions already made
+| Area | Choice |
+|---|---|
+| Role | Perearst behind the desk |
+| Verbs | Approve or deny requests, spot lies, diagnose, triage |
+| Pressures | Appointment clock, Tervisekassa budget and audits, personal life and money, reputation and list size |
+| Tone | Dark satire with heart; medicine is absurd and simplified |
+| Protagonist | Fresh resident who took a bank loan to buy a small list |
+| Antagonist | **MegaKliinik AS** (clinic, pharmacy and lab chain) + **„Oligarh"** (owner of the empire and a newspaper) — generic, no real names |
+| Rules | One new rule or tool per day |
+| Endings | ~12–15 endings |
+| Tech | Web: Vite + TypeScript, DOM/SVG, flat vector art |
+| Language | Estonian only |
+
+## Main loop
+
+**Morning (30 s):** a newspaper front page (the Oligarch's paper, „Päevaleht Plus") + Tervisekassa/ministry memo with **today's new rule** + phone messages.
+
+**Workday (~8–10 min of real time, game clock 08:00–16:00):**
+1. Patient enters → greeting, complaint as a speech bubble.
+2. Documents slide onto the desk: **ID card**, request (sick note, prescription renewal, referral, certificate), possibly a note from a chain clinic.
+3. Tools (unlocked by day): **digilugu terminal**, **examination tools** (thermometer, stethoscope, blood-pressure cuff, spatula, lamp), **rulebook** (the memos).
+4. **Inspect mode** (the Papers Please core): click two conflicting facts → a question is asked → the patient answers/admits. Examples: ID code gender/birth date ≠ person; digilugu already has 3 sick notes this month; patient says „no fever", thermometer shows 39.
+5. **Decision stamp**: APPROVE / DENY / DIAGNOSIS X / REFERRAL / AMBULANCE.
+6. The game clock moves ~15 min per patient; overrunning grows the waiting-room crowd and lowers reputation.
+7. **The phone rings** mid-appointment: MegaKliinik recruiter, partner, Tervisekassa auditor, a panicked patient. Answer (costs time) or ignore (has consequences).
+
+**Evening (Papers Please–style ledger):**
+- Income: **capitation fee** × list size + per-service fees + (optional) bribes.
+- Expenses: loan payment, rent, nurse's salary, heating, food, child's needs.
+- Family status: partner, child (illness, attention), **burnout** meter.
+- **Resistance board** (meta-game, see below).
+- Mistakes → citations from Tervisekassa (fine/warning) like Papers Please.
+
+## Resources and pressures
+- **Raha** (money) — falls below zero → debt collector → ending.
+- **Läbipõlemine** (burnout, 0–100) — overtime, ignoring family, tough cases raise it; a day off/family evening lowers it.
+- **Nimistu suurus** (list size) = patient trust. Good visits keep patients; mistakes and long waits push them toward MegaKliinik's „Premium" offer. Size sets capitation income.
+- **Tervisekassa eelarve** (budget) — monthly limit on referrals/tests; overspend → audit.
+- **Auditirisk** (audit risk) — rule-bending and bribes build it up; an audit can find them.
+- **Liitlased** (allies) and **tõendid** (evidence) — the resistance arc currency.
+
+## Day-by-day rule unlocks
+**Vertical slice (days 1–5):**
+1. **Sick notes only.** Check the ID card (photo, name, validity date). Rule: a sick note only for an illness (not for „I'm tired"). Tutorial patients + one sympathetic rule-bender (a builder who gets fired without a note).
+2. **Digilugu terminal + e-prescription renewals.** Cross-checking against history; a drug-seeker who already got a prescription from another doctor last week. **ID code check** (first digit = century/sex, next 6 = birth date) — a real Estonian detail and a great inspect mechanic.
+3. **Examination tools + diagnosis.** Drag a tool onto the patient → clue. A simplified diagnosis chart from the memo (absurd but logical). The first patient with a **MegaKliinik note** (upsold MRI for a cold) → the first piece of **evidence**.
+4. **Referrals + Tervisekassa monthly budget.** Specialist queue 3–6 months; budget counter on screen. Dilemma: a grandmother needs a cardiologist, the budget is running out.
+5. **Triage + emergency.** One patient in genuine danger amid a stream of malingerers → ambulance decision. **First phone call from MegaKliinik**: a buyout offer for your list (a large sum that would erase the loan). Evening: the first resistance-board unlock.
+
+**Full campaign outline (~30 days, written after the slice):**
+- Days 6–10: Tervisekassa audit, bribe patients (smoked eel, Vana Tallinn, a „cousin" car mechanic), recurring patients come back with consequences of your past decisions.
+- Days 11–18: MegaKliinik opens a branch across the street, the Oligarch's newspaper runs a smear piece, poaching of list patients, a GP association meeting.
+- Days 19–25: Flu epidemic (volume), the whistleblower nurse arc, the Riigikogu committee hearing.
+- Days 26–30: **Riigikogu vote** on lifting the ownership restriction — the outcome depends on allies + evidence + media + list size.
+
+## Story and characters
+- **Protagonist**: a young perearst who bought a list in a small town (Lõuna-Eesti flavor) with a bank loan. The old doctor retired „suddenly" (later: MegaKliinik pressured them).
+- **Nurse Maie**: a 30-year veteran, knows every villager's secrets, sardonic humor, the moral compass.
+- **Partner + small child**: the family-vs-patients arc (the child gets sick on a day the waiting room is full).
+- **MegaKliinik recruiter „Kristjan"**: a smiling startup-bro, KPI language, calls at the worst moments.
+- **„Oligarh"**: never seen in person until the end; shows up only in the newspaper, on the phone, as a portrait in the Riigikogu.
+- **Recurring patients (5–8 in the slice)**: the grandmother with a heart problem, the builder needing sick notes, a former doctor turned drug-seeker, the village gossip (spreads your reputation), the journalist (media arc), an Oligarch's spy patient.
+
+## Meta-game: GP resistance (evening board)
+- **Allies network**: call other independent GPs; each one needs a favor (cover a shift → burnout).
+- **Evidence file**: patient documents from chain clinics (upsold tests, prescriptions steered to the chain's pharmacy). They are kept in a folder.
+- **Protecting the list**: a trust indicator for each patient segment.
+- **Media and politics**: an interview with the journalist, a defense against the smear piece, the committee hearing (a dialogue-choice mini-game whose ammunition is your evidence).
+
+## Endings (draft)
+Victory (restriction preserved, GPs united) · Pyrrhic victory (won but burned out) · Sold the list, rich and empty · Became a MegaKliinik employee („KPI doctor") · Emigrated to Finland for triple the pay · Bankrupt/debt collector · License revoked after an audit · Bribery scandal in the newspaper · Family left · Became Minister of Health · Joined the GP association leadership · MegaKliinik buys the whole region, you're the last holdout · Secret ending: the Oligarch himself comes to your appointment as a patient.
+
+## Technical architecture
+**Stack:** Vite + TypeScript, DOM + inline SVG (flat vector suits DOM; drag & drop via pointer events), Vitest for the rules logic, localStorage saves. No framework at first (or Preact if the UI grows).
+
+```
+doctor-please/
+  index.html
+  src/
+    main.ts                 # boot, scene switching
+    state/gameState.ts      # resources, day, flags, save/load
+    rules/                  # pure logic, unit tested
+      idCode.ts             # isikukood validation/parse
+      rulebook.ts           # day → active rules
+      evaluate.ts           # patient case + decision → correct/wrong + consequences
+    content/
+      days/day01.ts…day05.ts  # schedule, memo, phone calls
+      patients/*.ts           # case data (docs, truth, lies, clues)
+      characters.ts
+      strings.et.ts           # all text in Estonian
+    scenes/
+      morning.ts  desk.ts  evening.ts  ending.ts
+    desk/
+      documents.ts  inspect.ts  tools.ts  digilugu.ts  phone.ts  stamp.ts  clock.ts
+    art/                    # SVG components (patients from parts: head/hair/clothes)
+  tests/
+```
+
+**Key design principle:** patient cases are **data**, not code. A case = `{ claims, documents, hiddenTruth, clues[], correctDecision, consequences }`. The rules engine compares a decision against the active rules → mistake/citation. This lets content be written fast.
+
+**Patient art:** modular SVG pieces (face, hair, glasses, clothes, colors) → lots of variety with little effort.
+
+## Vertical-slice build order
+1. Vite+TS skeleton, scene system, state + save.
+2. Desk scene: patient, documents, drag & drop, stamp, game clock.
+3. Inspect mode (pick two facts → question/answer).
+4. `idCode.ts` + rules engine + tests.
+5. Digilugu terminal, examination tools, phone interruptions.
+6. Evening ledger + family + resistance board stub.
+7. Days 1–5 content (~30–40 patient cases, 5 memos, newspapers, phone calls).
+8. Two placeholder slice endings (bankruptcy, burnout) + „to be continued".
+
+## Verification
+- `npm run test` — Vitest: ID code parsing, rules engine (each day's rules × example cases), resource arithmetic.
+- `npm run dev` + browser pane: play days 1–5 start to finish; check that each day adds exactly one new rule, inspect mode catches the conflicts, phone interruptions work, evening ledger arithmetic is correct, save/load survives a reload.
+- Playtest questions: is day 3 harder than day 1? Is the MegaKliinik offer on day 5 genuinely tempting given the loan pressure?
