@@ -387,13 +387,13 @@ export const day05: DayContent = {
     {
       atMinute: 260,
       caller: 'MegaKliinik AS · juhatuse esimees',
-      text: 'Tere, doktor. Ma ei raiska teie aega. MegaKliinik pakub teie nimistu eest 85 000 eurot. Laen kaob. Pere saab puhkusele. Teie jääte meie juurde arstiks: 8 tundi, mitte 12, ja boonused KPI järgi. Patsiendid ei märkagi vahet. Kirjutage alla ja täna õhtul olete vaba inimene.',
+      text: 'Tere, doktor. Ma ei raiska teie aega. Nimistut ei saa müüa, seda me teame. Aga sellest saab loobuda. Esitage Tervisekassale loobumise avaldus — meie jurist on selle juba valmis kirjutanud. MegaKliinik maksab teile 85 000 eurot „nõustamistasu" ja ostab ära praksise sisseseade. Laen kaob. Teie tulete meile palgale: 8 tundi, mitte 12. Tervisekassa vajab siis ajutist asendajat — ja meil on asendusarstid juba olemas. Iga kümnes nimistu on praegu asendaja käes. Ajutine võib kesta väga kaua.',
       options: [
-        { label: 'Nõustun. Saatke leping.', reply: 'Suurepärane otsus. Leping on teie meilis. Tere tulemast MegaKliiniku perre.', ending: 'myysid' },
-        { label: 'Pean mõtlema.', reply: 'Muidugi. Aga pakkumine ei kesta igavesti. Ja teate, Tervisekassa auditid… need võivad tulla väga ootamatult.', effects: { flag: 'myyk_kaalumisel', auditRisk: 5 } },
-        { label: 'Ei. Minu nimistu ei ole müügiks.', reply: 'Kahju. Väga kahju. Doktor Kuusk ütles kunagi sama. Head päeva.', effects: { flag: 'keeldus_myymast', burnout: -5 } },
+        { label: 'Nõustun. Saatke avaldus.', reply: 'Suurepärane otsus. Avaldus ja nõustamisleping on teie meilis. Tere tulemast MegaKliiniku perre.', ending: 'loobusid' },
+        { label: 'Pean mõtlema.', reply: 'Muidugi. Aga pakkumine ei kesta igavesti. Ja teate, Tervisekassa auditid… need võivad tulla väga ootamatult.', effects: { flag: 'loobumine_kaalumisel', auditRisk: 5 } },
+        { label: 'Ei. Patsiendid ei ole kaubaartikkel.', reply: 'Kahju. Väga kahju. Doktor Kuusk ütles kunagi sama. Head päeva.', effects: { flag: 'keeldus_loobumast', burnout: -5 } },
       ],
-      ignore: { note: 'MegaKliiniku juhatuse esimees helistas. Sa ei vastanud. Õhtul tuli e-kiri: „Pakkumine kehtib esmaspäevani."', effects: { flag: 'myyk_kaalumisel' } },
+      ignore: { note: 'MegaKliiniku juhatuse esimees helistas. Sa ei vastanud. Õhtul tuli e-kiri: „Pakkumine kehtib esmaspäevani."', effects: { flag: 'loobumine_kaalumisel' } },
       cost: 10,
     },
     {

@@ -420,7 +420,7 @@ export const day04: DayContent = {
       text: 'Kuule, doktor. Mul on üks idee. Mitte telefoni teel. Reedel helistab sulle keegi meie juhatusest. Võta vastu, okei? See on võimalus, mida ei tule kaks korda.',
       options: [
         { label: 'Okei, võtan vastu.', reply: 'Suurepärane! Sa ei kahetse! Peaaegu keegi ei kahetse!' },
-        { label: 'Ma ei müü midagi.', reply: 'Keegi ei räägi müümisest! Me räägime… sünergiast.' },
+        { label: 'Ma ei loobu oma nimistust.', reply: 'Keegi ei räägi loobumisest! Me räägime… sünergiast.' },
       ],
       ignore: { note: 'Kristjan helistas ja jättis sõnumi: „Reedel. Tähtis."' },
       cost: 4,
@@ -430,7 +430,7 @@ export const day04: DayContent = {
     {
       id: 'd4-kuusk',
       label: 'Helista endisele perearstile dr. Kuusele',
-      desc: 'Maie andis numbri. Ta teab, miks ta „ootamatult" pensionile läks.',
+      desc: 'Maie andis numbri. Ta teab, miks ta äkki nimistust loobus.',
       effects: { evidence: 1, burnout: 4, flag: 'kuusk_raakis' },
     },
     {
@@ -441,5 +441,5 @@ export const day04: DayContent = {
       effects: { allies: 1 },
     },
   ],
-  eveningNote: 'Õde Maie: „Doktor Kuusk ei läinud pensionile. Talle pakuti raha ja kui ta keeldus, hakkas Tervisekassa järsku tema pabereid kontrollima. Kolm auditit pooles aastas."',
+  eveningNote: 'Õde Maie: „Doktor Kuusk ei tahtnud lahkuda. Talle pakuti raha, et ta nimistust loobuks. Kui ta keeldus, tuli kolm Tervisekassa auditit pooles aastas. Neljandat ta enam ei oodanud."',
 };

@@ -26,7 +26,7 @@ export const day01: DayContent = {
   },
   memoTitle: 'Tervisekassa · Teatis uuele perearstile',
   memo: [
-    'Tere tulemast! Teie esimene vastuvõtupäev. Täna menetlete ainult töövõimetuslehtede taotlusi.',
+    'Palju õnne konkursi võidu puhul! Nimistu on teile kinnitatud. Täna, esimesel vastuvõtupäeval, menetlete ainult töövõimetuslehtede taotlusi.',
     'Kontrollige ID-kaardi kehtivust, fotot ja nime.',
     'Vastuolude leidmiseks vajutage „Uuri" (tühik) ja klõpsake kahel vastuolulisel faktil.',
     'Vead toovad hoiatuse, kolmandast veast alates trahvi.',

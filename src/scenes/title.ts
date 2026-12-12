@@ -12,7 +12,8 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<'new' | '
           <div class="logo">PEREARST,<br><span>palun</span></div>
           <p class="tagline">Satiiriline lauamäng väikesest perearstipraksisest suures süsteemis.</p>
           <div class="intro">
-            <p>Võtsid pangalaenu ja ostsid väikese Lõuna-Eesti nimistu. Eelmine perearst läks „ootamatult" pensionile.</p>
+            <p>Eelmine perearst dr. Kuusk esitas ootamatult nimistust loobumise avalduse. Pool aastat teenindas Lõuna-Eesti väikelinna nimistut „ajutine asendaja" — MegaKliinik AS.</p>
+            <p>Siis kuulutas Tervisekassa välja konkursi ja vestluskomisjon valis sinu. Praksise avamiseks võtsid pangalaenu: ruumid, sisseseade, arvutid.</p>
             <p>Sinu käes on 1400 patsienti, õde Maie, kellel on 30 aastat staaži, ja pere, kes ootab kodus.</p>
             <p>Linnas on kuuldused: <b>MegaKliinik AS</b> tahab, et nimistud ei kuuluks enam arstidele.</p>
           </div>

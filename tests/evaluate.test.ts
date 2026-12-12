@@ -72,7 +72,7 @@ describe('majandus ja lõpud', () => {
     t.money = -100;
     expect(checkEnding(t)).toBe('pankrot');
     const u = newGame();
-    u.pendingEnding = 'myysid';
-    expect(checkEnding(u)).toBe('myysid');
+    u.pendingEnding = 'loobusid';
+    expect(checkEnding(u)).toBe('loobusid');
   });
 });

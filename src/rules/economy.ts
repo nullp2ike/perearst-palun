@@ -21,7 +21,7 @@ export function dailyIncome(s: GameState, visitFees: number, fines: number): Led
 
 export function dailyExpenses(s: GameState): LedgerLine[] {
   const lines: LedgerLine[] = [
-    { id: 'laen', label: 'Pangalaen (nimistu ost)', amount: -45 },
+    { id: 'laen', label: 'Pangalaen (praksise sisustus)', amount: -45 },
     { id: 'rent', label: 'Ruumide üür', amount: -20 },
     { id: 'ode', label: 'Õde Maie palk', amount: -25 },
     { id: 'kute', label: 'Küte', amount: -10, optional: true },

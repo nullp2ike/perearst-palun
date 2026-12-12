@@ -212,7 +212,7 @@ export const day02: DayContent = {
     {
       atMinute: 140,
       caller: 'Kristjan, MegaKliinik AS',
-      text: 'Tseau, doktor! Kristjan MegaKliinikust, partnerlussuhete juht. Lihtsalt tutvun! Kuulsin, et ostsid nimistu — julge samm, respect. Meil on kolleegidele super pakkumine: null paberimajandust, KPI-boonused ja smuuti-baar. Mõtle sellele!',
+      text: 'Tseau, doktor! Kristjan MegaKliinikust, partnerlussuhete juht. Lihtsalt tutvun! Kuulsin, et võitsid konkursi — meie asendusarst kandideeris ka. Julge samm, respect. Meil on kolleegidele super pakkumine: null paberimajandust, KPI-boonused ja smuuti-baar. Mõtle sellele!',
       options: [
         { label: 'Ei ole huvitatud.', reply: 'Täiesti okei! Paljud ütlevad alguses nii. Ma helistan veel!' },
         { label: 'Saada infot meilile.', reply: 'Saadan kohe brošüüri, video ja kalendrikutse. Kolm kalendrikutset.', effects: { flag: 'mega_info' } },
