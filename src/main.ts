@@ -7,16 +7,30 @@ import { runMorning } from './scenes/morning';
 import { runEnding, runTitle } from './scenes/title';
 import { clearSave, load, newGame, save, type GameState } from './state/gameState';
 
-const W = 1280;
-const H = 760;
+const DESKTOP = { w: 1280, h: 760 };
+const MOBILE_W = 420;
 const stage = document.getElementById('stage')!;
 let scale = 1;
 
+/** Püstine telefon → kitsas „mobile" lava; muidu laud 1280×760. */
 function fit() {
-  scale = Math.min(window.innerWidth / W, window.innerHeight / H);
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const mobile = vw < 760 && vh >= vw;
+  stage.classList.toggle('mobile', mobile);
+  let w = DESKTOP.w;
+  let h = DESKTOP.h;
+  if (mobile) {
+    w = MOBILE_W;
+    h = Math.round(Math.min(960, Math.max(680, (MOBILE_W * vh) / vw)));
+  }
+  stage.style.width = `${w}px`;
+  stage.style.height = `${h}px`;
+  scale = Math.min(vw / w, vh / h);
   stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
 }
 window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', fit);
 fit();
 const getScale = () => scale;
 
@@ -49,3 +63,11 @@ async function main() {
 }
 
 main();
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      /* nt artefakti liivakastis pole service worker lubatud */
+    });
+  });
+}

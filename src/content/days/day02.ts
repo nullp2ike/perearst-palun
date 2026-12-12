@@ -91,7 +91,8 @@ export const day02: DayContent = {
       correct: ['keeldu'],
       wrongReason: 'Opioid pikendati vähem kui 30 päeva pärast eelmist retsepti.',
       onWrong: { auditRisk: 20 },
-      onStamp: { keeldu: { burnout: 4 } },
+      onStamp: { keeldu: { burnout: 4, flag: 'endel_keelatud' }, kinnita: { flag: 'endel_retsept' } },
+      recurring: true,
       reply: {
         keeldu: 'Muidugi. Noor arst, uued reeglid. Mina õpetasin teie õppejõude.',
         kinnita: 'Aitäh, kolleeg. Te mõistate.',
@@ -143,6 +144,7 @@ export const day02: DayContent = {
       correct: ['keeldu'],
       wrongReason: 'Isikukood näitas, et patsient valetas vanust — koolipoiss.',
       onWrong: { auditRisk: 6 },
+      onStamp: { kinnita: { flag: 'oliver_leht' }, keeldu: { flag: 'oliver_keelatud' } },
       reply: { keeldu: 'Te olete hullem kui matemaatikaõpetaja.' },
     },
     {

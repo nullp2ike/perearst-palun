@@ -3,7 +3,7 @@ import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK
 import type { DayContent, Diagnosis, Document, PatientCase, PhoneCall, Stamp, Tool } from '../content/types';
 import { citationFine, evaluate, findDiscrepancy } from '../rules/evaluate';
 import { applyEffects, type GameState } from '../state/gameState';
-import { bringToFront, el, esc, fmtClock, fmtDate, makeDraggable, modal } from '../ui';
+import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 
 export interface Citation {
   name: string;
@@ -47,14 +47,14 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const scene = el(`
       <div class="scene desk-scene">
         <header class="topbar">
-          <div class="tb-day">Päev ${day.day} · <span class="fact" data-fact="kuupaev" data-label="Tänane kuupäev">${day.weekday} ${fmtDate(day.date)}</span></div>
+          <div class="tb-day">Päev ${day.day} · <span class="fact" data-fact="kuupaev" data-label="Tänane kuupäev"><span class="m-hide">${day.weekday} </span>${fmtDate(day.date)}</span></div>
           <div class="tb-clock">08:00</div>
           <div class="tb-item">Ootesaal: <b class="tb-queue"></b></div>
           <div class="tb-item">Nimistu: <b class="tb-list"></b></div>
-          ${day.budget ? `<div class="tb-item">Tervisekassa eelarve: <b class="tb-budget"></b></div>` : ''}
+          ${day.budget ? `<div class="tb-item"><span class="m-hide">Tervisekassa eelarve</span><span class="m-show">Eelarve</span>: <b class="tb-budget"></b></div>` : ''}
           <div class="tb-spacer"></div>
-          <button class="btn btn-inspect" title="Tühik">🔍 Uuri <kbd>tühik</kbd></button>
-          <button class="btn btn-rules">📖 Reeglid</button>
+          <button class="btn btn-inspect" title="Uuri (tühik)">🔍<span class="m-hide"> Uuri <kbd>tühik</kbd></span></button>
+          <button class="btn btn-rules" title="Reeglid">📖<span class="m-hide"> Reeglid</span></button>
         </header>
         <section class="booth">
           <div class="window">
@@ -69,6 +69,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         <section class="desk">
           <div class="desk-surface"></div>
           <div class="phone" title="Telefon">☎</div>
+          ${day.digilugu ? `<button class="btn dl-toggle">💻 Digilugu</button>` : ''}
           ${day.digilugu ? `<div class="digilugu"><div class="dl-head">DIGILUGU · arstiportaal</div><div class="dl-body"><div class="dl-empty">Ootan patsienti…</div></div></div>` : ''}
           <div class="tools">${day.tools.map((t) => `<button class="tool" data-tool="${t}" title="${TOOL_LABEL[t].name}">${TOOL_LABEL[t].icon}<span>${TOOL_LABEL[t].name}</span></button>`).join('')}</div>
           <div class="stampbar">
@@ -95,6 +96,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const dlBody = scene.querySelector('.dl-body') as HTMLElement | null;
     const dxSel = scene.querySelector('.dx') as HTMLSelectElement | null;
     const inspectBar = $('.inspect-bar');
+    const dlPanel = scene.querySelector('.digilugu') as HTMLElement | null;
+    const dlToggle = scene.querySelector('.dl-toggle') as HTMLButtonElement | null;
+    dlToggle?.addEventListener('click', () => {
+      dlPanel?.classList.toggle('open');
+      dlToggle.classList.toggle('on', !!dlPanel?.classList.contains('open'));
+    });
     const stampBtns = [...scene.querySelectorAll<HTMLButtonElement>('.stamp')];
 
     // ---------- HUD ----------
@@ -261,6 +268,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           found.add(k);
           say('arst', d.question);
           say('patsient', d.answer);
+          applyEffects(s, d.onFound);
           spend(COST.question);
           flash(scene, 'Vastuolu leitud!', 'good');
         } else {
@@ -338,11 +346,16 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       portrait.innerHTML = patientSvg(current.look);
       portrait.classList.remove('leave');
       portrait.classList.add('enter');
-      nameplate.textContent = `${current.name} · soovib: ${current.wants}`;
+      const seenKey = `nahtud:${current.name}`;
+      const returning = !!current.recurring && s.flags.includes(seenKey);
+      if (current.recurring && !returning) s.flags.push(seenKey);
+      nameplate.innerHTML = `${returning ? '<span class="badge-return">🔁 Tuttav</span> ' : ''}${esc(current.name)} · soovib: ${esc(current.wants)}`;
+      applyEffects(s, current.onArrive);
       dialog.innerHTML = '';
       hud();
       setTimeout(() => {
         if (!current) return;
+        if (current.maieNote) say('maie', current.maieNote);
         current.lines.forEach((l, i) =>
           setTimeout(() => current && say('patsient', l.text, l.fact, l.factLabel), 350 * i),
         );
@@ -358,12 +371,19 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     function renderDigilugu() {
       if (!dlBody) return;
       if (!current) {
+        dlPanel?.classList.remove('open');
+        dlToggle?.classList.remove('on');
         dlBody.innerHTML = `<div class="dl-empty">Ootan patsienti…</div>`;
         return;
       }
       const idDoc = current.documents.find((d) => d.kind === 'id');
       const code = idDoc?.fields.find((f) => f.label === 'Isikukood')?.value ?? '—';
       const entries = current.digilugu ?? [];
+      if (dlToggle) {
+        dlToggle.classList.remove('ping');
+        void dlToggle.offsetWidth;
+        dlToggle.classList.add('ping');
+      }
       dlBody.innerHTML = `<div class="dl-q">Päring: ${esc(code)}</div>${
         entries.length
           ? entries
@@ -390,8 +410,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           .join('')}</div>
         ${d.evidence ? `<button class="btn btn-evidence">📎 Kopeeri tõendite kausta</button>` : ''}
       </div>`);
-      node.style.left = `${24 + (i % 2) * 290 + Math.floor(i / 2) * 40}px`;
-      node.style.top = `${24 + Math.floor(i / 2) * 200 + (i % 2) * 20}px`;
+      if (isMobile()) {
+        node.style.left = `${6 + (i % 2) * 196 + Math.floor(i / 2) * 20}px`;
+        node.style.top = `${62 + Math.floor(i / 2) * 150 + (i % 2) * 14}px`;
+      } else {
+        node.style.left = `${24 + (i % 2) * 290 + Math.floor(i / 2) * 40}px`;
+        node.style.top = `${24 + Math.floor(i / 2) * 200 + (i % 2) * 20}px`;
+      }
       surface.appendChild(node);
       bringToFront(node);
       makeDraggable(node, surface, getScale);
@@ -410,8 +435,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     function placeBribe(c: PatientCase) {
       const b = c.bribe!;
       const node = el(`<div class="doc doc-bribe"><div class="doc-title">🎁 ${esc(b.item)}</div><p>${esc(b.text)}</p><button class="btn btn-take">Võta vastu</button></div>`);
-      node.style.left = '420px';
-      node.style.top = '230px';
+      node.style.left = isMobile() ? '120px' : '420px';
+      node.style.top = isMobile() ? '250px' : '230px';
       surface.appendChild(node);
       makeDraggable(node, surface, getScale);
       node.querySelector('.btn-take')!.addEventListener('click', (e) => {

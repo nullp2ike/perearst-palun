@@ -1,6 +1,7 @@
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, referralRequest, rxRenewal, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
+import { HILDA } from './day02';
 import { RULES_D4 } from './day04';
 
 export const RULES_D5 = [
@@ -209,6 +210,153 @@ export const day05: DayContent = {
       wrongReason: 'Antibiootikum viirushaigusele, ilma patsienti nägemata.',
       onWrong: { auditRisk: 12 },
       reply: { keeldu: 'Eelmine kord MegaKliiniku äpp andis kohe. Ok, ma proovin teed ja mett.' },
+    },
+    {
+      id: 'd5-hilda-hadaolukord',
+      name: 'Hilda Tamm',
+      look: { ...HILDA, pale: true },
+      wants: 'rohtu („mul on lihtsalt halb")',
+      recurring: true,
+      ifFlag: 'hilda_suunamata',
+      maieNote: 'Doktor! Hilda Tamm — Helju tõi ta käe alt kinni hoides. Ta on täiesti hall näost.',
+      lines: [
+        { text: 'Kullake… ma ei tahtnud tulla. Aga Helju sundis.' },
+        { text: 'Pigistab rinnus nagu raudvits. Vasak käsi… ei saa tõsta. Higi tuleb.' },
+        { text: 'Andke mulle lihtsalt mingit rohtu ja ma lähen koju pikali.' },
+      ],
+      documents: [
+        idCard({ name: 'Hilda Tamm', sex: 'N', born: '1944-04-12', expires: '01.02.2029', photo: { ...HILDA, hat: undefined } }),
+        rxRenewal('Hilda Tamm', 'Enalapriil 10 mg'),
+      ],
+      digilugu: [
+        { date: '2026-12-17', text: 'Saatekiri kardioloogile: ei väljastatud' },
+        { date: '2026-03-11', text: 'Visiit: kõrgenenud vererõhk, jälgida' },
+      ],
+      exam: {
+        kraadiklaas: { result: '36,2 °C' },
+        stetoskoop: { result: 'süda ebaregulaarne' },
+        vererohk: { result: '88/55 mmHg — madal' },
+      },
+      correct: ['kiirabi'],
+      diagnosis: 'infarkt',
+      wrongReason: 'VALU RINNUS + VASAK KÄSI + HIGINE JA KAHVATU = INFARKT. Patsient vajas kiirabi.',
+      onCorrect: { flag: 'hilda_paastetud', burnout: 5 },
+      onWrong: { flag: 'hilda_suri', listSize: -40, burnout: 25 },
+      reply: {
+        kiirabi: 'Kiirabi…? Mina? Oi, kui palju tüli… Aitäh, kullake.',
+        kinnita: 'Aitäh. Ma… lähen nüüd. Pikali.',
+      },
+    },
+    {
+      id: 'd5-kevin-haige',
+      name: 'Kevin Raud',
+      look: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#c43b3b', pale: true },
+      wants: 'töövõimetusleht',
+      recurring: true,
+      ifFlag: 'kevin_keelatud',
+      maieNote: 'Kevin Raud jälle. See, kes kolmapäeval „39 kraadi" valetas.',
+      lines: [
+        { text: 'Ma tean. Ma tean, et te ei usu mind. Ma ka ise ei usuks.' },
+        { text: 'Aga seekord on päriselt. Ma värisen. Palun lihtsalt mõõtke.' },
+      ],
+      documents: [
+        idCard({ name: 'Kevin Raud', sex: 'M', born: '2002-12-20', expires: '20.12.2031', photo: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#c43b3b' } }),
+        sickNote('Kevin Raud', 'Palavik, külmavärinad', 5),
+      ],
+      digilugu: [{ date: '2026-12-16', text: 'Töövõimetuslehe taotlus: keeldutud (simulatsioon)' }],
+      exam: {
+        kraadiklaas: { result: '39,1 °C' },
+        stetoskoop: { result: 'kopsud puhtad' },
+        vererohk: { result: '118/72 mmHg' },
+        spaatel: { result: 'kurk punane' },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'gripp',
+      wrongReason: 'Seekord oli palavik päris (39,1 °C) — mõõtmine on tähtsam kui maine.',
+      onCorrect: { flag: 'kevin_ravitud' },
+      onWrong: { flag: 'kevin_umbusk', listSize: -10 },
+      reply: {
+        kinnita: 'Aitäh, et mõõtsite. Ma ei valeta enam. Vähemalt teile.',
+        keeldu: 'Okei. Ma saan aru. Ma ise tegin selle nii.',
+      },
+    },
+    {
+      id: 'd5-kevin-jalle',
+      name: 'Kevin Raud',
+      look: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#1c1c1c' },
+      wants: 'töövõimetusleht',
+      recurring: true,
+      ifFlag: 'kevin_leht',
+      onArrive: { auditRisk: 10 },
+      maieNote: 'Kevin Raud. Helju näitas mulle tema Instagrami. Tervisekassa on seda ilmselt ka näinud.',
+      lines: [
+        { text: 'Tseau, doktor! Riia oli legendaarne. Aitäh!' },
+        { text: 'Kuule, nüüd on mul jälle… palavik. Kõrge. Laupäeval on Tallinnas festival, aga see on juhus.', fact: 'kevin.palavik2', factLabel: 'Patsient: „kõrge palavik"' },
+      ],
+      documents: [
+        idCard({ name: 'Kevin Raud', sex: 'M', born: '2002-12-20', expires: '20.12.2031', photo: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#c43b3b' } }),
+        sickNote('Kevin Raud', 'Kõrge palavik', 3),
+        {
+          kind: 'muu',
+          title: 'Instagrami postitus (Helju telefonist)',
+          fields: [
+            { label: 'Konto', value: 'kevin_rokib' },
+            { label: '16.12.2026 · Riia', value: '„Haigusleht = vaba pilet 🤘 #tänudoktor"', fact: 'insta' },
+          ],
+        },
+      ],
+      digilugu: [{ date: '2026-12-16', text: 'Töövõimetusleht 3 p: kõrge palavik (sinu poolt)', fact: 'dl.kevin' }],
+      exam: {
+        kraadiklaas: { result: '36,7 °C', fact: 'exam.temp' },
+        stetoskoop: { result: 'kopsud puhtad' },
+        vererohk: { result: '120/75 mmHg' },
+      },
+      discrepancies: [
+        { facts: ['kevin.palavik2', 'exam.temp'], question: 'Kraadiklaas näitab 36,7.', answer: 'Kraadiklaas on vist katki. Riias oli ka üks katki.' },
+        { facts: ['dl.kevin', 'insta'], question: 'Teie haiguslehe ajal postitasite Riiast kontserdilt.', answer: 'Oi. See konto pidi olema privaatne.', onFound: { flag: 'kevin_paljastatud' } },
+      ],
+      correct: ['keeldu'],
+      diagnosis: 'terve',
+      wrongReason: 'Normaalne temperatuur ja eelmise lehe ajal kontserdil — simulant, kordus.',
+      onWrong: { auditRisk: 15, flag: 'kevin_leht2' },
+      onCorrect: { flag: 'kevin_lopuks_ei' },
+      reply: {
+        keeldu: 'Okei, okei. Aga #tänudoktor jääb üles. See on hea sisu.',
+        kinnita: 'Kaks festivali ühes kuus! Te olete mu lemmikarst!',
+      },
+    },
+    {
+      id: 'd5-ants-kopsud',
+      name: 'Ants Kägu',
+      look: { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#5b6e3a', beard: true, hat: '#3b4a2a', pale: true },
+      wants: 'töövõimetusleht',
+      recurring: true,
+      ifFlag: 'ants_haige',
+      maieNote: 'Ants Kägu. Kolmapäeval läks ta ilma leheta otse lauta tagasi.',
+      lines: [
+        { text: 'Ma läksin ikka lauta. Lehmad ei oota.' },
+        { text: 'Nüüd ei saa hingata. Iga sammuga vilistab. Naaber tõi mu siia traktoriga.' },
+      ],
+      documents: [
+        idCard({ name: 'Ants Kägu', sex: 'M', born: '1952-07-30', expires: '15.06.2027', photo: { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#5b6e3a', beard: true } }),
+        sickNote('Ants Kägu', 'Köha, hingeldus', 7),
+      ],
+      digilugu: [{ date: '2026-12-16', text: 'Visiit: palavik 39,2 °C, leht jäi väljastamata' }],
+      exam: {
+        kraadiklaas: { result: '39,0 °C' },
+        stetoskoop: { result: 'räginad mõlemas kopsus' },
+        vererohk: { result: '138/86 mmHg' },
+        spaatel: { result: 'kurk punane' },
+      },
+      correct: ['saatekiri'],
+      diagnosis: 'kopsupoletik',
+      wrongReason: 'Ravimata gripp läks kopsupõletikuks: palavik + räginad → saatekiri.',
+      onCorrect: { flag: 'ants_kopsud_ravitud' },
+      onWrong: { flag: 'ants_kopsud_ravimata', listSize: -15, burnout: 8 },
+      reply: {
+        saatekiri: 'Haiglasse? Aga lehmad… Naaber lüpsab. Naaber võlgneb mulle nüüd kaks korda.',
+        kinnita: 'Seitse päeva kodus. Lehmad on rõõmsad, mina mitte.',
+      },
     },
     {
       id: 'd5-kristjan',

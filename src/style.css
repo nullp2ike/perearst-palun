@@ -15,7 +15,7 @@
   color: var(--ink);
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: #1f2622; overflow: hidden; }
+html, body { margin: 0; height: 100%; background: #1f2622; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 #stage {
   position: absolute; left: 50%; top: 50%; width: 1280px; height: 760px;
   transform-origin: center; background: var(--green); overflow: hidden;
@@ -195,9 +195,104 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 /* ---------- Lõpp ---------- */
 .ending { display: grid; place-items: center; background: #2a2a2a; }
 .ending.good { background: var(--green-d); }
-.ending-box { width: 660px; background: var(--paper); border-radius: 14px; padding: 32px 40px; text-align: center; }
+.ending-box { width: 760px; max-height: 720px; overflow-y: auto; background: var(--paper); border-radius: 14px; padding: 32px 40px; text-align: center; }
 .ending-kicker { letter-spacing: 6px; font-weight: 800; color: #999; }
 .ending h1 { font-size: 38px; margin: 6px 0 14px; }
 .ending p { line-height: 1.5; font-size: 16px; }
 .ending-stats { background: var(--beige); border-radius: 8px; padding: 10px; margin: 16px 0; font-size: 14px; line-height: 1.6; }
 @keyframes pulse { 50% { opacity: .6; } }
+
+.badge-return { background: var(--yellow); color: var(--ink); border-radius: 4px; padding: 0 5px; font-size: 11px; }
+
+.fates-title { margin: 18px 0 8px; font-size: 22px; }
+.fates { display: flex; flex-direction: column; gap: 8px; text-align: left; margin-bottom: 16px; }
+.fate { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; background: var(--beige); border-radius: 8px; padding: 8px 12px; border-left: 6px solid #999; }
+.fate p { margin: 2px 0 0; font-size: 14px; line-height: 1.4; }
+.fate-good { border-left-color: #3f8f55; } .fate-bad { border-left-color: var(--red); } .fate-neutral { border-left-color: var(--yellow); }
+.fate-face { width: 64px; height: 76px; background: #fff; border-radius: 6px; overflow: hidden; }
+
+.dl-toggle { display: none; }
+.m-show { display: none; }
+.mobile .m-show { display: inline; }
+#rotate { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  #rotate { display: grid; position: fixed; inset: 0; z-index: 99999; place-items: center; background: var(--green-d); color: #fff; font: 700 22px system-ui, sans-serif; text-align: center; padding: 20px; }
+}
+
+/* ================= Püstine telefon ================= */
+.mobile .btn { padding: 8px 10px; font-size: 14px; }
+.mobile .btn-big { font-size: 17px; padding: 12px 18px; }
+.mobile kbd { display: none; }
+
+/* Tiitel */
+.mobile .title-box { width: 94%; padding: 22px 18px; }
+.mobile .logo { font-size: 48px; }
+.mobile .intro { font-size: 14px; }
+
+/* Hommik */
+.mobile .morning { flex-direction: column; padding: 14px; gap: 16px; overflow-y: auto; align-items: stretch; }
+.mobile .paper { transform: rotate(-1deg); padding: 16px 18px; flex: none; }
+.mobile .paper-mast { font-size: 30px; }
+.mobile .paper h1 { font-size: 24px; }
+.mobile .paper-sub { font-size: 15px; }
+.mobile .paper-cols { columns: 1; font-size: 13px; }
+.mobile .memo { transform: none; padding: 16px 18px; flex: none; }
+
+/* Laud */
+.mobile .desk-scene { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+.mobile .topbar { grid-column: 1; flex-wrap: wrap; gap: 4px 10px; padding: 6px 8px; font-size: 12px; }
+.mobile .tb-clock { font-size: 20px; padding: 0 8px; }
+.mobile .tb-spacer { display: none; }
+.mobile .topbar .btn { padding: 5px 9px; font-size: 13px; }
+.mobile .booth { display: grid; grid-template-columns: 148px minmax(0, 1fr); grid-template-rows: 168px auto auto; gap: 6px; padding: 6px; border-right: none; border-bottom: 5px solid var(--wood-d); }
+.mobile .window { height: 168px; border-width: 4px; }
+.mobile .portrait { width: 138px; height: 164px; }
+.mobile .crowd { height: 40px; }
+.mobile .sil { width: 18px; height: 34px; }
+.mobile .sil::before { width: 12px; height: 12px; top: -12px; left: 3px; }
+.mobile .drop-hint { font-size: 11px; text-align: center; }
+.mobile .dialog { grid-column: 2; grid-row: 1; font-size: 13px; padding: 6px 8px; }
+.mobile .nameplate { grid-column: 1 / 3; font-size: 12px; padding: 4px 8px; }
+.mobile .btn-next { grid-column: 1 / 3; padding: 10px; font-size: 15px; }
+.mobile .desk-surface { right: 0; bottom: 150px; }
+.mobile .phone { right: 8px; top: 8px; width: 52px; height: 44px; font-size: 24px; z-index: 50; }
+.mobile .dl-toggle { display: block; position: absolute; right: 66px; top: 12px; z-index: 50; background: #1c2b3a; color: #bfe3ff; }
+.mobile .dl-toggle.on { background: #2f5d8a; color: #fff; }
+.mobile .dl-toggle.ping { animation: ping .9s 2; }
+@keyframes ping { 50% { box-shadow: 0 0 0 6px #e8b54a; } }
+.mobile .digilugu { display: none; left: 8px; right: 8px; top: 60px; bottom: 156px; width: auto; z-index: 400; font-size: 13px; }
+.mobile .digilugu.open { display: flex; }
+.mobile .tools { left: 6px; right: 6px; bottom: 98px; gap: 6px; justify-content: center; }
+.mobile .tool { font-size: 20px; padding: 3px 6px; min-width: 64px; }
+.mobile .tool span { font-size: 9px; }
+.mobile .stampbar { height: 92px; flex-wrap: wrap; align-content: center; gap: 6px 8px; padding: 6px 8px; }
+.mobile .dx { flex: 1 1 100%; padding: 7px; font-size: 15px; }
+.mobile .stamp { flex: 1 1 0; padding: 12px 4px; font-size: 13px; letter-spacing: 0; }
+.mobile .doc { width: 168px; padding: 7px 8px; font-size: 11px; }
+.mobile .doc-id { width: 190px; grid-template-columns: 58px 1fr; }
+.mobile .doc-photo { width: 58px; height: 70px; }
+.mobile .doc-title { font-size: 10px; }
+.mobile .df-l { font-size: 9px; }
+.mobile .stamp-mark { font-size: 14px; right: 4px; bottom: 8px; }
+.mobile .inspect-bar { top: auto; bottom: 160px; width: 92%; text-align: center; font-size: 13px; }
+.mobile .flash { top: 230px; width: 88%; text-align: center; }
+.mobile .citation { left: 8px; right: 8px; width: auto; bottom: 156px; }
+.mobile .modal { max-width: 94%; max-height: 92%; padding: 16px; }
+.mobile .phone-modal { width: 94%; }
+.mobile .rulebook table { font-size: 12px; }
+
+/* Õhtu */
+.mobile .evening { flex-direction: column; padding: 10px; gap: 10px; overflow-y: auto; }
+.mobile .ledger { flex: none; padding: 14px 16px; overflow: visible; }
+.mobile .ll { font-size: 14px; }
+.mobile .side { width: auto; flex: none; overflow: visible; }
+.mobile .night-box { margin: 16px; padding: 22px; font-size: 16px; }
+
+/* Lõpp */
+.mobile .ending-box { width: 94%; max-height: 96%; padding: 20px 16px; }
+.mobile .ending h1 { font-size: 28px; }
+.mobile .fate { grid-template-columns: 48px 1fr; }
+.mobile .fate-face { width: 48px; height: 58px; }
+
+.mobile .m-hide { display: none; }
+.mobile .topbar .btn-inspect, .mobile .topbar .btn-rules { font-size: 17px; padding: 4px 10px; }

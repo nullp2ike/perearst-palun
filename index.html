@@ -2,11 +2,21 @@
 <html lang="et">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#4c705d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Perearst" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <title>Perearst, palun</title>
+    <meta name="claude:search" content="A satirical Papers Please-style desk game in Estonian about a small-town family doctor. You check ID cards, digital health records and symptoms, stamp sick notes, prescriptions and referrals, and juggle money, family and a clinic chain trying to buy your patient list. Flat vector art, five playable days, branching recurring patients." />
   </head>
   <body>
     <div id="stage"></div>
+    <div id="rotate">📱 Pööra telefon püsti</div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

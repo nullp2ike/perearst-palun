@@ -71,3 +71,79 @@ describe('sisu valideerimine', () => {
       .forEach((o) => o.ending && expect(ENDINGS[o.ending]).toBeDefined());
   });
 });
+
+// ---------- Korduvad patsiendid ja saatused ----------
+import { FATES, resolveFates } from '../src/content/fates';
+import type { Effects } from '../src/content/types';
+
+function settableFlags(): Map<string, string[]> {
+  // lipp → kust seda saab seada (diagnostika jaoks)
+  const m = new Map<string, string[]>();
+  const add = (e: Effects | undefined, src: string) => {
+    if (e?.flag) m.set(e.flag, [...(m.get(e.flag) ?? []), src]);
+  };
+  for (const d of DAYS) {
+    for (const p of d.patients) {
+      add(p.onCorrect, p.id);
+      add(p.onWrong, p.id);
+      add(p.onArrive, p.id);
+      add(p.bribe?.accept, p.id);
+      Object.entries(p.onStamp ?? {}).forEach(([st, e]) => add(e, `${p.id}:${st}`));
+      p.discrepancies?.forEach((x) => add(x.onFound, p.id));
+    }
+    d.calls.forEach((c) => {
+      c.options.forEach((o) => add(o.effects, 'call'));
+      add(c.ignore.effects, 'call');
+    });
+    d.resistance?.forEach((r) => add(r.effects, 'resistance'));
+  }
+  return m;
+}
+
+describe('korduvad patsiendid', () => {
+  const flags = settableFlags();
+
+  it('iga haru tingimus on mängus saavutatav', () => {
+    DAYS.forEach((d) =>
+      d.patients.forEach((p) => {
+        [p.ifFlag, p.ifNotFlag].forEach((f) => f && expect(flags.has(f), `${p.id}: lippu ${f} ei sea miski`).toBe(true));
+        // haru peab sõltuma varasemast päevast
+        if (p.ifFlag) {
+          const srcDays = flags.get(p.ifFlag)!.map((src) => DAYS.find((x) => x.patients.some((q) => src.startsWith(q.id)))?.day ?? 0);
+          expect(Math.min(...srcDays), `${p.id} sõltub sama või hilisema päeva otsusest`).toBeLessThan(d.day);
+        }
+      }),
+    );
+  });
+
+  it('iga saatuse tingimus on saavutatav', () => {
+    FATES.forEach((f) => f.outcomes.forEach((o) => o.when.forEach((fl) => expect(flags.has(fl), `${f.who}: ${fl}`).toBe(true))));
+  });
+
+  it('sama tegelase variandid samal päeval välistavad üksteist', () => {
+    const stampSource = (fl: string) => flags.get(fl)?.find((s) => s.includes(':'))?.split(':')[0];
+    for (const d of DAYS) {
+      const byName = new Map<string, PatientCase[]>();
+      d.patients.forEach((p) => byName.set(p.name, [...(byName.get(p.name) ?? []), p]));
+      for (const [name, cases] of byName) {
+        for (let i = 0; i < cases.length; i++)
+          for (let j = i + 1; j < cases.length; j++) {
+            const a = cases[i];
+            const b = cases[j];
+            const exclusive =
+              (a.ifFlag && a.ifFlag === b.ifNotFlag) ||
+              (b.ifFlag && b.ifFlag === a.ifNotFlag) ||
+              (a.ifFlag && b.ifFlag && a.ifFlag !== b.ifFlag && stampSource(a.ifFlag) !== undefined && stampSource(a.ifFlag) === stampSource(b.ifFlag));
+            expect(exclusive, `${name} päeval ${d.day}: ${a.id} ja ${b.id} võivad mõlemad ilmuda`).toBeTruthy();
+          }
+      }
+    }
+  });
+
+  it('saatus valib esimese sobiva tulemuse', () => {
+    const r = resolveFates(['hilda_suunatud', 'hilda_solvatud', 'urmas_paastetud']);
+    expect(r.find((x) => x.fate.who === 'Hilda Tamm')?.outcome.text).toMatch(/kaks rohuta päeva/i);
+    expect(r.find((x) => x.fate.who === 'Urmas Kivi')?.outcome.tone).toBe('good');
+    expect(r.find((x) => x.fate.who === 'Endel Mets')).toBeUndefined();
+  });
+});

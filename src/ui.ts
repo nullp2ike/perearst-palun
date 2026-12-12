@@ -64,3 +64,8 @@ let zTop = 10;
 export function bringToFront(node: HTMLElement): void {
   node.style.zIndex = String(++zTop);
 }
+
+/** Kas mäng on püstise telefoni paigutuses. */
+export function isMobile(): boolean {
+  return !!document.getElementById('stage')?.classList.contains('mobile');
+}

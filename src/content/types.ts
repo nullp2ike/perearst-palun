@@ -59,6 +59,8 @@ export interface Discrepancy {
   facts: [string, string];
   question: string;
   answer: string;
+  /** Mõju, kui mängija selle vastuolu avastab. */
+  onFound?: Effects;
 }
 
 export interface Bribe {
@@ -94,6 +96,10 @@ export interface PatientCase {
   /** Mida patsient vastab pärast otsust. */
   reply?: Partial<Record<Stamp, string>>;
   bribe?: Bribe;
+  /** Mõju kohe, kui patsient sisse astub (nt eelmise otsuse tagajärg). */
+  onArrive?: Effects;
+  /** Maie kommentaar korduva patsiendi saabumisel. */
+  maieNote?: string;
   /** Korduv tegelane (sama nimi eri päevadel). */
   recurring?: boolean;
   /** Patsient ilmub ainult siis, kui lipp on (pole) seatud. */

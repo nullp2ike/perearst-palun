@@ -10,6 +10,12 @@ const FLAG_NOTES: Record<string, string> = {
   urmas_paastetud: 'Haiglast helistati: Urmas Kivi infarkt avastati õigel ajal. Ta jääb ellu. Tema naine tõi kabineti ukse taha lilled.',
   hilda_suunamata: 'Helju rääkis raamatukogus, et uus doktor ei saatnud Hilda Tamme kardioloogi juurde. Hilda ise ei räägi midagi. Ta lihtsalt ootab.',
   mia_unustatud: 'Mia ootas lasteaia väravas tund aega. Kai ei räägi sinuga terve õhtu.',
+  hilda_paastetud: 'Kiirabi viis Hilda Tamme otse kardioloogiasse. „Veel tund ja oleks hilja olnud," ütles kiirabiarst telefonis.',
+  hilda_suri: 'Helju helistas õhtul nuttes. Hilda Tamm suri kodus. Moosipurk on ikka veel su aknalaual.',
+  endel_ravile: 'Maie: „Endel helistas valukliinikusse ise. Esimest korda kahe aasta jooksul ütles ta, et tal on vaja abi."',
+  endel_spiraal: 'Maie vaatab sind kaua. „Kolmapäeval oli ta EMO-s. Te teate seda, eks?"',
+  kevin_paljastatud: 'Maie: „#tänudoktor. Uskumatu. Ma panin selle postituse välja printima — kunagi võib vaja minna."',
+  ants_kopsud_ravimata: 'Naaber helistas: Ants viidi õhtul traktoriga haiglasse. Ta ei saanud enam hingata.',
   spioon_nahtud: 'Maie: „See Villem on ka doktor Kuuse juures käinud. Samasugune ülikond, samad küsimused."',
 };
 

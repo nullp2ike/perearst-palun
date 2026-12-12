@@ -1,5 +1,5 @@
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, megaNote, referralRequest, sickNote } from '../helpers';
+import { idCard, megaNote, referralRequest, rxRenewal, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { HILDA } from './day02';
 import { RULES_D3 } from './day03';
@@ -52,6 +52,7 @@ export const day04: DayContent = {
       id: 'd4-hilda',
       name: 'Hilda Tamm',
       look: HILDA,
+      ifNotFlag: 'hilda_solvatud',
       wants: 'saatekiri kardioloogile',
       recurring: true,
       lines: [
@@ -82,6 +83,156 @@ export const day04: DayContent = {
       reply: {
         saatekiri: 'Neli kuud? Noh. Ma ootan. Ma olen terve elu oodanud.',
         keeldu: 'Siis ma vist pean MegaKliinikusse… Kuidagi.',
+      },
+    },
+    {
+      id: 'd4-hilda-halvem',
+      name: 'Hilda Tamm',
+      look: { ...HILDA, pale: true },
+      wants: 'saatekiri kardioloogile',
+      recurring: true,
+      ifFlag: 'hilda_solvatud',
+      maieNote: 'Hilda Tamm on tagasi. Teisipäeval jäid ta rohud pikendamata. Ta näeb halb välja.',
+      lines: [
+        { text: 'Tere, doktor. Ma ei tahtnud tülitada… Aga rohud said otsa ja ma ei osanud arvutis uusi küsida.' },
+        { text: 'Kaks päeva pole võtnud. Pea huugab ja trepil pigistab nüüd kohe, juba teisel astmel.' },
+        { text: 'Naabrinaine viis mu MegaKliinikusse, seal küsiti 240 eurot. Ma tulin tagasi teie juurde.' },
+      ],
+      documents: [
+        idCard({ name: 'Hilda Tamm', sex: 'N', born: '1944-04-12', expires: '01.02.2029', photo: { ...HILDA, hat: undefined } }),
+        referralRequest('Hilda Tamm', 'Kardioloog', 'Pigistus rinnus koormusel, ravim lõppenud'),
+      ],
+      digilugu: [
+        { date: '2026-12-15', text: 'E-retsepti pikendus: keeldutud' },
+        { date: '2026-09-03', text: 'E-retsept: Enalapriil 10 mg (dr. Kuusk)' },
+      ],
+      exam: {
+        kraadiklaas: { result: '36,6 °C' },
+        stetoskoop: { result: 'südamekahin, kiire pulss' },
+        vererohk: { result: '194/108 mmHg — väga kõrge' },
+        spaatel: { result: 'normaalne' },
+      },
+      correct: ['saatekiri'],
+      diagnosis: 'pohjus_tundmatu',
+      wrongReason: 'Koormusvalu rinnus ja väga kõrge vererõhk ilma ravimita — vajab kiiresti kardioloogi.',
+      onWrong: { listSize: -25, flag: 'hilda_suunamata' },
+      onStamp: { saatekiri: { flag: 'hilda_suunatud' } },
+      reply: {
+        saatekiri: 'Aitäh, doktor. Ja rohud… Maie ütles, et kirjutas mulle need juba valmis. Ta on hea inimene.',
+        keeldu: 'Hästi. Ma lähen koju. Ma ei taha kellelegi koormaks olla.',
+      },
+    },
+    {
+      id: 'd4-endel-abi',
+      name: 'Endel Mets',
+      look: { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'salk', shirt: '#2f3e58', beard: true, pale: true },
+      wants: 'saatekiri (valu- ja sõltuvusravi)',
+      recurring: true,
+      ifFlag: 'endel_keelatud',
+      maieNote: 'Endel Mets on tagasi. Ta istus ootesaalis tund aega ega tulnud enne sisse, kui kõik teised olid läinud.',
+      lines: [
+        { text: 'Kolleeg. Ma ei tulnud tablette küsima.' },
+        { text: 'Teisipäeval olin vihane. Siis olin kaks ööd ärkvel ja mõtlesin. Te olite ainus, kes ütles ei.' },
+        { text: 'Ma vajan abi. Valukliinikut. Ja… sõltuvusravi. Nii. Ma ütlesin selle välja.' },
+      ],
+      documents: [
+        idCard({ name: 'Endel Mets', sex: 'M', born: '1953-01-20', expires: '12.12.2027', photo: { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'salk', shirt: '#2f3e58', beard: true } }),
+        referralRequest('Endel Mets', 'Valukliinik + sõltuvusravi', 'Krooniline seljavalu, opioidisõltuvus'),
+      ],
+      digilugu: [
+        { date: '2026-12-15', text: 'Tramadooli pikendus: keeldutud (sinu poolt)' },
+        { date: '2026-12-09', text: 'E-retsept: Tramadool 50 mg (dr. Saar, Tartu)' },
+        { date: '2026-11-18', text: 'E-retsept: Tramadool 50 mg (dr. Ilves, Võru)' },
+      ],
+      exam: {
+        kraadiklaas: { result: '36,9 °C' },
+        stetoskoop: { result: 'kiire pulss, kopsud puhtad' },
+        vererohk: { result: '150/92 mmHg' },
+      },
+      correct: ['saatekiri'],
+      diagnosis: 'pohjus_tundmatu',
+      wrongReason: 'Pikaajaline valu ja sõltuvus vajavad eriarsti — patsient palus ise abi.',
+      onCorrect: { flag: 'endel_ravile', burnout: -4 },
+      onWrong: { flag: 'endel_hylatud', burnout: 6 },
+      reply: {
+        saatekiri: 'Kolmkümmend aastat lõikasin teisi lahti. Nüüd on minu kord. Aitäh, doktor.',
+        keeldu: 'Muidugi. Eelarve. Ma saan aru. Kunagi ma ise ka ütlesin nii.',
+      },
+    },
+    {
+      id: 'd4-endel-uuesti',
+      name: 'Endel Mets',
+      look: { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'salk', shirt: '#2f3e58', beard: true, pale: true },
+      wants: 'Tramadooli pikendus',
+      recurring: true,
+      ifFlag: 'endel_retsept',
+      maieNote: 'Endel Mets jälle. Kolmapäeva öösel toodi ta kiirabiga EMO-sse. Ta arvab, et ma ei tea.',
+      lines: [
+        { text: 'Kolleeg! Teisipäevased said kuidagi kiiresti otsa. Selg, teate.' },
+        { text: 'Mul ei ole midagi muud viga olnud. Täiesti rahulik nädal.', fact: 'endel.rahulik', factLabel: 'Patsient: „rahulik nädal, muud viga pole"' },
+      ],
+      documents: [
+        idCard({ name: 'Endel Mets', sex: 'M', born: '1953-01-20', expires: '12.12.2027', photo: { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'salk', shirt: '#2f3e58', beard: true } }),
+        rxRenewal('Endel Mets', 'Tramadool 100 mg'),
+      ],
+      digilugu: [
+        { date: '2026-12-16', text: 'EMO: opioidimürgistus, kiirabiga, lahkus omal soovil', fact: 'dl.emo' },
+        { date: '2026-12-15', text: 'E-retsept: Tramadool 50 mg (sinu poolt)' },
+        { date: '2026-12-09', text: 'E-retsept: Tramadool 50 mg (dr. Saar, Tartu)' },
+      ],
+      exam: {
+        kraadiklaas: { result: '36,4 °C' },
+        stetoskoop: { result: 'aeglane hingamine' },
+        vererohk: { result: '100/62 mmHg' },
+      },
+      discrepancies: [
+        {
+          facts: ['endel.rahulik', 'dl.emo'],
+          question: 'Kolmapäeval olite EMO-s opioidimürgistusega.',
+          answer: '…See oli eksitus. Doos läks sassi. Ma olin kirurg, ma tean doose. Ma tavaliselt tean.',
+          onFound: { flag: 'endel_vastamisi' },
+        },
+      ],
+      correct: ['keeldu'],
+      wrongReason: 'Opioid pikendati patsiendile, kes oli kaks päeva tagasi opioidimürgistusega EMO-s.',
+      onWrong: { auditRisk: 25, flag: 'endel_spiraal' },
+      onStamp: { keeldu: { flag: 'endel_teine_ei' } },
+      reply: {
+        keeldu: 'Teisipäeval te usaldasite mind. Mis nüüd muutus? …Ah. Ma tean, mis muutus.',
+        kinnita: 'Aitäh. Te olete ainus, kes mõistab.',
+      },
+    },
+    {
+      id: 'd4-ulle',
+      name: 'Ülle Raudsepp',
+      look: { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'nutt', shirt: '#36577a', glasses: true },
+      wants: 'töövõimetusleht',
+      ifFlag: 'oliver_leht',
+      onArrive: { listSize: -10 },
+      maieNote: 'See on Oliver Raudsepa ema. Ta on kooli direktor. Ma lähen vist kohvi tegema.',
+      lines: [
+        { text: 'Tere. Te kirjutasite teisipäeval mu kuueteistaastasele pojale haiguslehe.' },
+        { text: 'Ta mängis terve päeva arvutit ja jättis matemaatika kontrolltöö vahele. Ja nüüd teab kogu kool, et „uus doktor annab".' },
+        { text: 'Mina olen nüüd ise haige. Kurk on valus, sest ma karjusin terve õhtu. Palun leht kolmeks päevaks.' },
+      ],
+      documents: [
+        idCard({ name: 'Ülle Raudsepp', sex: 'N', born: '1979-09-12', expires: '09.03.2030', photo: { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'nutt', shirt: '#36577a', glasses: true } }),
+        sickNote('Ülle Raudsepp', 'Kurguvalu, palavik', 3),
+      ],
+      digilugu: [{ date: '2025-03-01', text: 'Visiit: häälepaelte ülekoormus' }],
+      exam: {
+        kraadiklaas: { result: '37,6 °C' },
+        stetoskoop: { result: 'kopsud puhtad' },
+        vererohk: { result: '145/90 mmHg (vihane)' },
+        spaatel: { result: 'kurk punane' },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'kulmetus',
+      wrongReason: 'Külmetus — leht oli õigustatud, olenemata sellest, kes patsient on.',
+      onWrong: { listSize: -15 },
+      reply: {
+        kinnita: 'Aitäh. Ja järgmine kord vaadake isikukoodi. Seda õpetatakse meil kolmandas klassis.',
+        keeldu: 'Huvitav. Minu pojale andsite, mulle mitte. Kogu lastevanemate koosolek saab sellest teada.',
       },
     },
     {
@@ -191,7 +342,7 @@ export const day04: DayContent = {
       correct: ['keeldu'],
       diagnosis: 'terve',
       wrongReason: 'Terve patsient, teine põhjendamatu leht kolme päeva jooksul.',
-      onWrong: { auditRisk: 15 },
+      onWrong: { auditRisk: 15, flag: 'jaanus_teine_leht' },
       bribe: { item: 'Suitsuangerjas', text: '„Peipsi äärest, ise suitsutasin. Ärge öelge kellelegi."', accept: { auditRisk: 10, money: 12, flag: 'altkaemaks_angerjas' } },
       reply: { keeldu: 'Saan aru. Te aitasite mind korra, see on rohkem kui keegi teine.', kinnita: 'Te olete parim doktor Lõuna-Eestis!' },
     },
@@ -226,7 +377,8 @@ export const day04: DayContent = {
       correct: ['kinnita'],
       diagnosis: 'gripp',
       wrongReason: 'Palavik üle 38 °C, kopsud puhtad = gripp.',
-      onWrong: { listSize: -10 },
+      onWrong: { listSize: -10, flag: 'jaanus_b_keelatud' },
+      onCorrect: { flag: 'jaanus_b_ravitud' },
       reply: { kinnita: 'Aitäh. Te olete õiglane. Ka siis, kui see on ebamugav.', keeldu: 'Selge. Kaks korda sama uks.' },
     },
     {

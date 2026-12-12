@@ -1,4 +1,6 @@
+import { patientSvg } from '../art/patient';
 import { ENDINGS } from '../content/endings';
+import { resolveFates } from '../content/fates';
 import type { GameState } from '../state/gameState';
 import { el, esc } from '../ui';
 
@@ -35,6 +37,7 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<'new' | '
 
 export function runEnding(root: HTMLElement, id: string, s: GameState): Promise<void> {
   const e = ENDINGS[id] ?? ENDINGS.jatkub;
+  const fates = resolveFates(s.flags);
   return new Promise((resolve) => {
     const scene = el(`
       <div class="scene ending ${e.good ? 'good' : 'bad'}">
@@ -48,6 +51,11 @@ export function runEnding(root: HTMLElement, id: string, s: GameState): Promise<
             <div>Nimistu: <b>${s.listSize}</b> · Raha: <b>${s.money} €</b></div>
             <div>Tõendeid: <b>${s.evidence}</b> · Liitlasi: <b>${s.allies}</b></div>
           </div>
+          ${fates.length ? `<h2 class="fates-title">Mis neist sai?</h2><div class="fates">${fates
+            .map(
+              ({ fate, outcome }) => `<div class="fate fate-${outcome.tone}"><div class="fate-face">${patientSvg(fate.look)}</div><div><b>${esc(fate.who)}</b><p>${esc(outcome.text)}</p></div></div>`,
+            )
+            .join('')}</div>` : ''}
           <button class="btn btn-big">Uuesti</button>
         </div>
       </div>`);
