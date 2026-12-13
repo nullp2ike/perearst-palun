@@ -62,7 +62,7 @@ export const et = {
   'lisete.d5_hooldus.line2': 'Ma joonistasin sulle pildi! See oled sina ja see on kraadiklaas.',
   'lisete.d5_hooldus.line3': 'Ja ülemus… ta lõpuks ütles, et tal on ka lapsed. Kes oleks arvanud.',
   'lisete.d5_hooldus.doc2_reason': 'Lapse hooldamine: külmetus',
-  'lisete.d5_hooldus.dl1': 'Hooldusleht: lapse gripp (sinu poolt)',
+  'lisete.d5_hooldus.dl1': 'Visiit: lapse gripp, tõend lasteaeda jäi andmata (sinu poolt)',
   'lisete.d5_hooldus.exam_kraadiklaas': '37,6 °C',
   'lisete.d5_hooldus.exam_stetoskoop': 'kopsud puhtad',
   'lisete.d5_hooldus.exam_spaatel': 'kurk kergelt punane',
