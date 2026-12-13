@@ -15,7 +15,7 @@ export const et = {
   'asta.d3.followUps.1.answer': 'Loobuda?! Mu ema pidas lehmi, vanaema pidas lehmi. Seda ma räägin küll poejärjekorras kõigile, mida uus doktor soovitab.',
   'asta.d3.followUps.2.question': 'Mitu lehma teil on?',
   'asta.d3.followUps.2.answer': 'Seitse. Maasik, Mustik, Mürakas, Liisu, Täpi, Kirsi ja Pätu. Pätu on pull, aga ta ise seda ei tea.',
-  'asta.d3.reply_kinnita': 'Seitse päeva? Noh… naaber lüpsab. Naaber võlgneb mulle niikuinii.',
+  'asta.d3.reply_kinnita': 'Üks päev, nagu palusin. Ja kui te nii vaatate, siis… noh, olgu, homme lüpsab ka naaber. Naaber võlgneb mulle niikuinii.',
   'asta.d5_kopsud.wants': 'töövõimetusleht',
   'asta.d5_kopsud.maie': 'Asta Kägu. Kolmapäeval läks ta ilma leheta otse lauta tagasi.',
   'asta.d5_kopsud.line1': 'Ma läksin ikka lauta. Lehmad ei oota.',
@@ -37,7 +37,7 @@ export const et = {
   'asta.d5_kopsud.reply_kinnita': 'Seitse päeva kodus. Lehmad on rõõmsad, mina mitte.',
   'asta.fate1': 'Asta viidi lõpuks naabri traktoriga otse haiglasse. Kopsupõletik oli nii raske, et ta veetis jõulud intensiivis. Lehmad müüdi.',
   'asta.fate2': 'Ravimata gripp läks kopsupõletikuks, aga röntgen ja antibiootikumid aitasid. Asta on terve. Naaber võlgneb talle nüüd vähem.',
-  'asta.fate3': 'Asta jäi seitsmeks päevaks koju, naaber lüpsis. Jõulude ajal tõi Asta sulle kolm liitrit piima ja ütles, et see on „ametlik tasu".',
+  'asta.fate3': 'Asta kuulas sind ja jäi koju, kuni palavik läks üle. Naaber lüpsis terve nädala. Jõulude ajal tõi Asta sulle kolm liitrit piima ja ütles, et see on „ametlik tasu".',
   'asta.fate4': 'Asta läks palavikuga tagasi lauta. Sa ei tea, mis temast sai. Keegi ei tea. Asta ei helista kunagi.',
   'asta.note_kopsud_ravimata': 'Naaber helistas: Asta viidi õhtul traktoriga haiglasse. Ta ei saanud enam hingata.',
 };
