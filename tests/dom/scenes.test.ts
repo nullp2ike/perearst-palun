@@ -7,7 +7,7 @@ import { checkEnding } from '../../src/rules/economy';
 import type { DayResult } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
 import { runEvening } from '../../src/scenes/evening';
-import { simulate, STRATEGIES } from '../../src/sim/simulate';
+import { prudentCall, simulate, STRATEGIES } from '../../src/sim/simulate';
 import { clearSave, load, newGame, save, type GameState } from '../../src/state/gameState';
 
 let root: HTMLElement;
@@ -25,7 +25,7 @@ const wait = (ms: number) => vi.advanceTimersByTime(ms);
 const dialogText = () => $('.dialog')!.textContent ?? '';
 const fact = (key: string) => root.querySelector<HTMLElement>(`.fact[data-fact="${CSS.escape(key)}"]`);
 
-/** Vastab helisevale telefonile esimese valikuga, mis ei lõpeta mängu. */
+/** Vastab helisevale telefonile nagu simulaatori veatu mängija (`prudentCall`). */
 function answerPhone(day: DayContent): boolean {
   const phone = $('.phone');
   if (!phone?.classList.contains('ringing')) return false;
@@ -33,7 +33,7 @@ function answerPhone(day: DayContent): boolean {
   const head = $('.call-head')!.textContent ?? '';
   const call = day.calls.find((c) => head.includes(c.caller));
   expect(call, `tundmatu helistaja: ${head}`).toBeTruthy();
-  const pick = Math.max(0, call!.options.findIndex((o) => !o.ending));
+  const pick = prudentCall(call!);
   const opts = [...root.querySelectorAll<HTMLButtonElement>('.call-opts [data-i]')];
   expect(opts.length).toBe(call!.options.length);
   opts[pick].click();

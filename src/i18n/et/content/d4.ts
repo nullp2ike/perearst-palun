@@ -98,6 +98,8 @@ export const d4 = {
   'd4.calls.1.text': 'Tere. Meeldetuletus: teie detsembri uuringute ja saatekirjade eelarve on piiratud. Palume suunata ainult tõeliselt vajalikel juhtudel. Muidu peame tulema külla. Kohvi pole vaja.',
   'd4.calls.1.options.0.label': 'Saan aru.',
   'd4.calls.1.options.0.reply': 'Väga hea. Kõnet salvestati.',
+  'd4.calls.1.options.1.label': 'Mul on palju raskeid haigeid. Kas eelarvet saab suurendada?',
+  'd4.calls.1.options.1.reply': 'Põhjendatud lisataotlust võib esitada. …Hästi. Kinnitame detsembriks 120 € lisa. Teie praksis on nüüd meie erilise tähelepanu all. Me helistame veel.',
   'd4.calls.1.ignore.note': 'Tervisekassa helistas eelarve asjus. Vastamata.',
   'd4.calls.2.caller': 'Kristjan, MegaKliinik AS',
   'd4.calls.2.text': 'Kuule, doktor. Mul on üks idee. Mitte telefoni teel. Reedel helistab sulle keegi meie juhatusest. Võta vastu, okei? See on võimalus, mida ei tule kaks korda.',

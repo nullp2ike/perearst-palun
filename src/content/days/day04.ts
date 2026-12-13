@@ -177,7 +177,11 @@ export const day04: DayContent = {
       atMinute: 90,
       caller: t('d4.calls.1.caller'),
       text: t('d4.calls.1.text'),
-      options: [{ label: t('d4.calls.1.options.0.label'), reply: t('d4.calls.1.options.0.reply') }],
+      options: [
+        { label: t('d4.calls.1.options.0.label'), reply: t('d4.calls.1.options.0.reply') },
+        // Lisaeelarve: tähelepanelik mängija saab vajalikud saatekirjad välja kirjutada ilma auditita, aga jääb kontrolli alla.
+        { label: t('d4.calls.1.options.1.label'), reply: t('d4.calls.1.options.1.reply'), effects: { budget: 120, auditRisk: 5 } },
+      ],
       ignore: { note: t('d4.calls.1.ignore.note'), effects: { auditRisk: 5 } },
       cost: 4,
     },

@@ -140,6 +140,11 @@ const anyStamp = (day: number, r: Rng): Stamp => {
 };
 /** Vastab kõnele esimese valikuga, mis ei lõpeta mängu. */
 const safeCall = (call: PhoneCall) => Math.max(0, call.options.findIndex((o) => !o.ending));
+/** Nagu `safeCall`, aga küsib võimalusel lisaeelarvet (veatu mängija teab, et seda läheb vaja). */
+export const prudentCall = (call: PhoneCall) => {
+  const extra = call.options.findIndex((o) => !o.ending && (o.effects?.budget ?? 0) > 0);
+  return extra >= 0 ? extra : safeCall(call);
+};
 const payAll = (): EveningChoice => ({ kute: true, toit: true, rohud: true });
 const bestFollowUp = (fus: FollowUp[]) => {
   const i = fus.findIndex((f) => f.value === 'abi');
@@ -154,7 +159,7 @@ const CAREFUL: Strategy = {
   checks: true,
   followUp: bestFollowUp,
   bribes: false,
-  call: safeCall,
+  call: prudentCall,
   evening: payAll,
 };
 

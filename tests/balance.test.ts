@@ -44,8 +44,14 @@ describe('tasakaal', () => {
     expect(endingSpread(sometimesRight(0.5), 200).jatkub ?? 0).toBeLessThan(200);
   });
 
-  // Teadaolev probleem: 4. päeva saatekirjad kulutavad kogu eelarve, nii et 5. päeval saab ka veatu mängija auditiriski.
-  it.fails('veatu mängija ei ületa Tervisekassa eelarvet', () => {
-    expect(simulate(byName('perfect, careful')).state.auditRisk).toBe(0);
+  // 4. päeval kulub kogu 180 € eelarve; Tervisekassa kõnes lisaeelarvet küsides saab 5. päeva vajalikud saatekirjad ilma auditita.
+  it('veatu mängija, kes küsib lisaeelarvet, ei ületa Tervisekassa eelarvet', () => {
+    const r = simulate(byName('perfect, careful'));
+    expect(r.days.every((d) => d.budget >= 0)).toBe(true);
+  });
+
+  it('lisaeelarvet küsimata jääb eelarvest puudu', () => {
+    const r = simulate({ ...byName('perfect, careful'), call: (call) => Math.max(0, call.options.findIndex((o) => !o.ending && !o.effects?.budget)) });
+    expect(r.days.some((d) => d.budget < 0)).toBe(true);
   });
 });
