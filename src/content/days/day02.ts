@@ -1,5 +1,5 @@
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, rxRenewal, sickNote } from '../helpers';
+import { idCard, rxRenewal, sickNote, startField } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D1 } from './day01';
 
@@ -9,6 +9,7 @@ export const RULES_D2 = [
   'Opioidseid valuvaigisteid (Tramadool, Oksükodoon) ei pikendata, kui viimasest retseptist on möödas alla 30 päeva.',
   'Isikukood peab vastama patsiendi soole ja vanusele (vt käsiraamat).',
   'Kui digiloos on sel kuul juba 2 või rohkem töövõimetuslehte, uut ei anta — KEELDU.',
+  'Töövõimetusleht ei tohi alata varem kui visiidi päev. Arst kinnitab ainult haigust, mida ta ise tuvastab — tagantjärele lehti ei anta.',
 ];
 
 export const HILDA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#4c7a8c', hat: '#a33b3b' };
@@ -35,6 +36,7 @@ export const day02: DayContent = {
     'Uus teenus: e-retseptide pikendamine. Kontrollige, kas ravim on varem määratud.',
     'Kontrollige isikukoodi: esimene number näitab sugu ja sajandit, järgmised kuus sünnikuupäeva.',
     'Töövõimetuslehtede kuritarvitamise vastu: sel kuul juba 2 lehte → keelduge.',
+    'Taotlusel on nüüd väli „Alates". Leht ei tohi alata enne tänast visiiti.',
   ],
   rules: RULES_D2,
   stamps: ['kinnita', 'keeldu'],
@@ -190,6 +192,38 @@ export const day02: DayContent = {
       wrongReason: 'Pikendati ravimit, mida digiloos pole kunagi määratud.',
       onWrong: { auditRisk: 10 },
       reply: { keeldu: 'Okei, siis ma lähen MegaKliinikusse. Neil on „kaaluprogramm" 299 € kuus.' },
+    },
+    {
+      id: 'd2-rene',
+      name: 'Rene Sepp',
+      look: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#2e8b9a' },
+      wants: 'töövõimetusleht (eelmise nädala eest)',
+      lines: [
+        { text: 'Tere. Ma olin eelmisel nädalal kolm päeva haige. Ei jõudnud arsti juurde.' },
+        { text: 'Täna olen juba täitsa terve! Aga ülemus nõuab paberit.', fact: 'rene.terve', factLabel: 'Patsient: „täna olen terve"' },
+        { text: '*näol on värske päevitus, käel hotelli käepael*' },
+      ],
+      documents: [
+        idCard({ name: 'Rene Sepp', sex: 'M', born: '1990-05-21', expires: '18.08.2030', photo: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#2e8b9a' } }),
+        sickNote('Rene Sepp', 'Palavik (möödunud)', 3, [startField('07.12.2026')]),
+      ],
+      digilugu: [{ date: '2026-03-02', text: 'Visiit: vaktsineerimine (reis)' }],
+      discrepancies: [
+        {
+          facts: ['avaldus.alates', 'kuupaev'],
+          question: 'Leht algaks 7. detsembrist. Ma ei näinud teid siis haigena.',
+          answer: 'Aga ma olin haige! Päriselt! …Tenerifel. Lend tühistati ja ma jäin seal natuke haigeks. Natuke.',
+          onFound: { flag: 'rene_tenerife' },
+        },
+      ],
+      correct: ['keeldu'],
+      wrongReason: 'Töövõimetusleht anti tagantjärele — eelmise nädala eest, mida arst ise ei tuvastanud.',
+      onWrong: { auditRisk: 10 },
+      onStamp: { kinnita: { flag: 'rene_tagantjarele' }, keeldu: { flag: 'rene_keelatud' } },
+      reply: {
+        keeldu: 'Super. Siis kirjutan palgata puhkuse. Ülemus saab nüüd teada, et ma ei olnud haige. Ta oleks muidu ka teada saanud.',
+        kinnita: 'Aitäh, doktor! Ülemus ei saa kunagi teada.',
+      },
     },
     {
       id: 'd2-sander',

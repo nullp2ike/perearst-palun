@@ -1,5 +1,5 @@
 import { makeIdCode, type Sex } from '../rules/idCode';
-import type { DocField, Document, Look } from './types';
+import type { DayContent, DocField, Document, Look } from './types';
 
 export interface IdOpts {
   name: string;
@@ -27,6 +27,21 @@ export function idCard(o: IdOpts): Document {
       ...(o.extra ?? []),
     ],
   };
+}
+
+/** Töövõimetuslehe alguskuupäeva väli (DD.MM.YYYY). */
+export function startField(dmy: string): DocField {
+  return { label: 'Alates', value: dmy, fact: 'avaldus.alates' };
+}
+
+/** Lisab alguskuupäeva (= visiidi päev) kõigile taotlustele, kus see puudub. */
+export function withStartDates(day: DayContent): DayContent {
+  const [y, m, d] = day.date.split('-');
+  const today = `${d}.${m}.${y}`;
+  for (const p of day.patients)
+    for (const doc of p.documents)
+      if (doc.kind === 'avaldus' && !doc.fields.some((f) => f.label === 'Alates')) doc.fields.push(startField(today));
+  return day;
 }
 
 export function sickNote(name: string, reason: string, days: number, extra: DocField[] = []): Document {

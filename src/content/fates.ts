@@ -81,6 +81,15 @@ export const FATES: Fate[] = [
     ],
   },
   {
+    who: 'Rene Sepp',
+    look: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#2e8b9a' },
+    outcomes: [
+      { when: ['rene_tagantjarele'], tone: 'bad', text: 'Rene tagantjärele haigusleht ja Tenerife pildid jõudsid Tervisekassasse. Tööandja nõudis haigushüvitise tagasi, Tervisekassa küsis sinult seletuskirja. Rene küsib nüüd, kas saaks ka jaanuari eest.' },
+      { when: ['rene_keelatud', 'rene_tenerife'], tone: 'good', text: 'Rene võttis kolm päeva palgata puhkust ja tunnistas ülemusele Tenerife üles. Ülemus naeris ja andis järgmiseks reisiks soovituse: „Osta tühistamiskindlustus."' },
+      { when: ['rene_keelatud'], tone: 'neutral', text: 'Rene vormistas eelmise nädala palgata puhkuseks. Päevitus kulus maha, ülemuse kahtlus mitte.' },
+    ],
+  },
+  {
     who: 'Oliver Raudsepp',
     look: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'salk', shirt: '#5a3f8a' },
     outcomes: [

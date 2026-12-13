@@ -28,6 +28,7 @@ const COST = { question: 4, tool: 3, evidence: 3, phone: 10 };
 export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getScale: () => number): Promise<DayResult> {
   return new Promise((resolve) => {
     const result: DayResult = { visitFees: 0, fines: 0, citations: [], unseen: 0, seen: 0, log: [] };
+    const calls = day.calls.filter((c) => !c.ifFlag || s.flags.includes(c.ifFlag));
     const queue = day.patients.filter(
       (p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)),
     );
@@ -167,7 +168,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         }
         return;
       }
-      const due = day.calls.find((c) => !doneCalls.has(c) && minute >= c.atMinute);
+      const due = calls.find((c) => !doneCalls.has(c) && minute >= c.atMinute);
       if (due) {
         doneCalls.add(due);
         ringing = { call: due, until: minute + 40 };
@@ -324,7 +325,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (closed || queue.length === 0) {
         if (ringing) return flash(scene, 'Telefon heliseb!', 'neutral');
         // Lõpetad varem? Päeva pooleli jäänud kõned tulevad ikkagi läbi.
-        const pending = day.calls.filter((c) => !doneCalls.has(c)).sort((a, b) => a.atMinute - b.atMinute)[0];
+        const pending = calls.filter((c) => !doneCalls.has(c)).sort((a, b) => a.atMinute - b.atMinute)[0];
         if (pending) {
           minute = Math.max(minute, pending.atMinute);
           checkCalls();

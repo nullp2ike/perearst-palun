@@ -407,6 +407,18 @@ export const day04: DayContent = {
   ],
   calls: [
     {
+      atMinute: 200,
+      ifFlag: 'rene_tagantjarele',
+      caller: 'Logistikafirma personalijuht',
+      text: 'Tere. Teie väljastasite meie töötajale Rene Sepale töövõimetuslehe 7.–9. detsembriks. Tema Instagramis on samadest päevadest pildid Tenerife rannast. Pealkiri: „Haige olla on ilus 🌴". Me oleme teavitanud Tervisekassat.',
+      options: [
+        { label: 'Patsiendi andmeid ma teiega ei aruta.', reply: 'Mõistan. Tervisekassa arutab. Head päeva.', effects: { auditRisk: 15 } },
+        { label: 'Ma… vaatan selle üle.', reply: 'Palun vaadake. Meie raamatupidaja juba vaatas.', effects: { auditRisk: 15, burnout: 3 } },
+      ],
+      ignore: { note: 'Rene Sepa tööandja helistas. Vastamata — aga Tervisekassa sai nende kirja kätte.', effects: { auditRisk: 15 } },
+      cost: 6,
+    },
+    {
       atMinute: 90,
       caller: 'Tervisekassa',
       text: 'Tere. Meeldetuletus: teie detsembri uuringute ja saatekirjade eelarve on piiratud. Palume suunata ainult tõeliselt vajalikel juhtudel. Muidu peame tulema külla. Kohvi pole vaja.',

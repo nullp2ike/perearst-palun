@@ -122,6 +122,8 @@ export interface PhoneCall {
   ignore: { effects?: Effects; note: string };
   /** Kõne aeg (mängu minutites) kui vastad. */
   cost?: number;
+  /** Kõne tuleb ainult siis, kui lipp on seatud (varasema otsuse tagajärg). */
+  ifFlag?: string;
 }
 
 export interface Newspaper {
