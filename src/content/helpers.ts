@@ -87,6 +87,6 @@ export function referralRequest(name: string, to: string, reason: string): Docum
   };
 }
 
-export function megaNote(title: string, fields: DocField[]): Document {
-  return { kind: 'kliinik', title: t('doc.megaTitle', { title }), fields, evidence: true };
+export function megaNote(title: string, fields: DocField[], evidenceId?: string): Document {
+  return { kind: 'kliinik', title: t('doc.megaTitle', { title }), fields, evidence: true, evidenceId };
 }

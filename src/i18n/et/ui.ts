@@ -142,6 +142,7 @@ export const ui = {
   'flagNote.mia_unustatud': 'Mia ootas lasteaia väravas tund aega. Kai ei räägi sinuga terve õhtu.',
   'flagNote.ants_paastetud': 'Haiglast helistati: Ants Mägi infarkt avastati õigel ajal. Ta küsis kiirabis kolm korda, kes selle kinni maksab.',
   'flagNote.ants_suri': 'Naaber helistas: Ants Mägi kukkus õhtul apteegi ees kokku. Kiirabi ei jõudnud õigel ajal.',
+  'flagNote.kuusk_raakis': 'Dr. Kuusk rääkis telefonis kaua. MegaKliinik ostis tema ruumide üürilepingu ja tõstis üüri kolm korda. „Mulle pakuti nimistu eest raha ja vaikimist. Raha ma ei võtnud." Ta lubas seda vajadusel ka kirjalikult kinnitada.',
   'flagNote.spioon_nahtud': 'Maie: „See Villem on ka doktor Kuuse juures käinud. Samasugune ülikond, samad küsimused."',
 
   'ledger.capitation': 'Pearaha ({n} patsienti)',

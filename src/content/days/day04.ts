@@ -98,7 +98,7 @@ export const day04: DayContent = {
           { label: t('d4.kristel.documents.2.extra.1.label'), value: t('d4.kristel.documents.2.extra.1.value') },
           { label: t('d4.kristel.documents.2.extra.2.label'), value: t('d4.kristel.documents.2.extra.2.value') },
           { label: t('d4.kristel.documents.2.extra.3.label'), value: t('d4.kristel.documents.2.extra.3.value') },
-        ]),
+        ], 'ennetus'),
       ],
       digilugu: [{ date: '2026-11-30', text: t('d4.kristel.digilugu.0.text') }],
       exam: {
@@ -247,7 +247,7 @@ export const day04: DayContent = {
       label: t('d4.resistance.selts.label'),
       desc: t('d4.resistance.selts.desc'),
       cost: 15,
-      effects: { allies: 1 },
+      effects: { allies: 1, flag: 'selts_liige' },
     },
   ],
   eveningNote: t('d4.eveningNote'),

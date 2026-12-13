@@ -390,7 +390,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       node.addEventListener('pointerdown', () => bringToFront(node));
       const evBtn = node.querySelector('.btn-evidence') as HTMLButtonElement | null;
       evBtn?.addEventListener('click', () => {
-        ses.collectEvidence(d.title);
+        ses.collectEvidence(d.title, d.evidenceId);
         evBtn.disabled = true;
         evBtn.textContent = t('desk.copied');
         spent();

@@ -303,3 +303,66 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 
 .mobile .m-hide { display: none; }
 .mobile .topbar .btn-inspect, .mobile .topbar .btn-rules { font-size: 17px; padding: 4px 10px; }
+
+/* ---------- Riigikogu kuulamine ---------- */
+.hearing { background: linear-gradient(#34495e, #22303d); color: var(--ink); display: flex; flex-direction: column; gap: 10px; padding: 18px 28px; overflow-y: auto; }
+.hr-head { color: #fff; display: flex; align-items: baseline; gap: 16px; }
+.hr-head h2 { margin: 0; font-size: 24px; }
+.hr-kicker { letter-spacing: 4px; font-weight: 800; font-size: 12px; color: #c9d3dc; text-transform: uppercase; }
+.card .hr-kicker { color: #8a8a8a; }
+.hr-progress { margin-left: auto; font-weight: 700; color: #c9d3dc; }
+.hr-bench { display: flex; gap: 10px; justify-content: center; background: #8e6340; border-radius: 10px; padding: 8px; }
+.hr-sp { width: 120px; text-align: center; color: #fff; opacity: .55; transition: opacity .2s, transform .2s; }
+.hr-sp.on { opacity: 1; transform: translateY(-4px); }
+.hr-sp small { display: block; font-size: 11px; line-height: 1.2; }
+.hr-face { width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; overflow: hidden; background: var(--green-l); }
+.hr-face svg { width: 100%; height: 100%; }
+.hr-speech p { font-size: 17px; line-height: 1.45; margin: 6px 0 0; }
+.hr-speech.attack { border-left: 6px solid var(--red); }
+.hr-attack { color: var(--red); font-weight: 800; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.hr-who { font-size: 13px; color: #555; }
+.hr-reply { min-height: 26px; color: #fff; font-size: 15px; }
+.hr-line.refuted b { color: #8fdca4; }
+.hr-line.silent b { color: #ffb4a8; }
+.hr-wrong { color: #ffd27a; font-weight: 700; }
+.hr-answers { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+.hr-col h3 { color: #fff; margin: 0 0 6px; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
+.hr-cards { display: flex; flex-wrap: wrap; gap: 8px; }
+.hr-cards .muted { color: #c9d3dc; margin: 0; }
+.hr-card { font: inherit; text-align: left; width: 230px; background: var(--paper); border: none; border-radius: 8px; padding: 8px 10px; cursor: pointer; box-shadow: 0 3px 0 #0005; display: flex; flex-direction: column; gap: 3px; }
+.hr-card small { font-size: 11px; color: #555; line-height: 1.3; }
+.hr-card-w { background: #e6f1e9; }
+.hr-card:hover:not(:disabled) { transform: translateY(-2px); }
+.hr-card:disabled { opacity: .4; cursor: default; }
+.hr-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: auto; }
+.hr-intro { position: absolute; inset: 0; background: #0008; display: grid; place-items: center; z-index: 5; }
+.hr-intro .card { width: 560px; padding: 24px 28px; }
+.hr-intro p { line-height: 1.5; font-size: 15px; }
+.hr-vote { margin: auto; width: 720px; padding: 22px 28px; text-align: center; }
+.hr-vote h2 { margin: 4px 0 12px; }
+.seats { display: grid; grid-template-columns: repeat(17, 22px); gap: 5px; justify-content: center; margin: 8px 0 12px; }
+.seat { width: 22px; height: 22px; border-radius: 50%; background: #ccc; animation: seat-in .3s both; }
+.seat.keep { background: var(--green); }
+.seat.lift { background: var(--mega); }
+@keyframes seat-in { from { transform: scale(0); } to { transform: scale(1); } }
+.vote-result.kept { color: var(--green-d); }
+.vote-result.lifted { color: var(--mega); }
+.vote-lines { text-align: left; background: var(--beige); border-radius: 8px; padding: 8px 12px; margin: 10px 0 14px; font-size: 14px; }
+.vl { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.mobile .hearing { padding: 10px; gap: 8px; }
+.mobile .hr-head { flex-wrap: wrap; gap: 4px 10px; }
+.mobile .hr-head h2 { font-size: 18px; }
+.mobile .hr-bench { gap: 4px; padding: 6px; }
+.mobile .hr-sp { width: 72px; }
+.mobile .hr-sp small { font-size: 9px; }
+.mobile .hr-face { width: 44px; height: 44px; }
+.mobile .hr-speech p { font-size: 15px; }
+.mobile .hr-answers { grid-template-columns: 1fr; gap: 8px; }
+.mobile .hr-card { width: 100%; }
+.mobile .hr-intro .card, .mobile .hr-vote { width: 94%; padding: 16px; }
+.mobile .seats { grid-template-columns: repeat(13, 18px); gap: 4px; }
+.mobile .seat { width: 18px; height: 18px; }
+.mobile .hr-answers { order: 2; }
+.mobile .hr-actions { order: 1; margin-top: 0; justify-content: space-between; }
+.mobile .hr-card { padding: 6px 8px; }
+.mobile .hr-card small { font-size: 10px; }

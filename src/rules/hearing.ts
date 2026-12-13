@@ -1,0 +1,93 @@
+import { CLAIMS, type Claim } from '../content/hearing';
+import { EVIDENCE, WITNESSES, type EvidenceItem, type Witness } from '../content/hearing/evidence';
+import type { GameState } from '../state/gameState';
+
+/** Kuulamine ja hääletus on kampaania lõpus. Praegune 5-päevane mäng sinna ei jõua (eelvaade: `?kuulamine`). */
+export const HEARING_DAY = 30;
+
+export type Answer = { kind: 'evidence'; id: string } | { kind: 'witness'; id: string } | { kind: 'silent' };
+
+/** refuted: tõend/tunnistaja lükkas väite ümber · wrong: vale tõend (väide jääb, usaldusväärsus langeb) · silent: vaikisid. */
+export type Outcome = 'refuted' | 'wrong' | 'silent';
+
+export interface ClaimOutcome {
+  claim: Claim;
+  answer: Answer;
+  outcome: Outcome;
+}
+
+export interface HearingResult {
+  /** Lõplik tulemus iga väite kohta (vale tõendi järel uuesti proovitud väide loeb viimase vastuse järgi). */
+  outcomes: ClaimOutcome[];
+  wrong: number;
+}
+
+/** Väited, mis selle mängija kuulamisel esitatakse. */
+export function claimsFor(s: GameState): Claim[] {
+  return CLAIMS.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (c.ifAuditRisk === undefined || s.auditRisk >= c.ifAuditRisk));
+}
+
+export function heldEvidence(s: GameState): EvidenceItem[] {
+  return EVIDENCE.filter((e) => s.flags.includes(e.from));
+}
+
+export function heldWitnesses(s: GameState): Witness[] {
+  return WITNESSES.filter((w) => s.flags.includes(w.from));
+}
+
+/** Kuulamise loogika ilma kasutajaliideseta (kasutavad stseen, simulaator ja testid). */
+export class HearingSession {
+  readonly claims: Claim[];
+  readonly evidence: EvidenceItem[];
+  private readonly witnesses: Witness[];
+  private readonly used = new Set<string>();
+  private readonly outcomes: ClaimOutcome[] = [];
+  private i = 0;
+  wrong = 0;
+
+  constructor(s: GameState) {
+    this.claims = claimsFor(s);
+    this.evidence = heldEvidence(s);
+    this.witnesses = heldWitnesses(s);
+  }
+
+  get current(): Claim | undefined {
+    return this.claims[this.i];
+  }
+
+  get done(): boolean {
+    return this.i >= this.claims.length;
+  }
+
+  /** Tunnistajad, keda veel kutsutud pole. */
+  availableWitnesses(): Witness[] {
+    return this.witnesses.filter((w) => !this.used.has(w.id));
+  }
+
+  /** Vastab praegusele väitele. Vale tõendi järel jääb sama väide alles (võib proovida uuesti või vaikida). */
+  present(answer: Answer): ClaimOutcome {
+    const claim = this.current;
+    if (!claim) throw new Error('present(): kuulamine on läbi');
+    let outcome: Outcome;
+    if (answer.kind === 'silent') outcome = 'silent';
+    else if (answer.kind === 'evidence') {
+      if (!this.evidence.some((e) => e.id === answer.id)) throw new Error(`present(): tõendit ${answer.id} pole`);
+      outcome = claim.refutedBy.includes(answer.id) ? 'refuted' : 'wrong';
+    } else {
+      if (!this.availableWitnesses().some((w) => w.id === answer.id)) throw new Error(`present(): tunnistajat ${answer.id} pole`);
+      this.used.add(answer.id); // tunnistaja räägib ühe korra, ka siis, kui ta ei aita
+      outcome = claim.witnesses.includes(answer.id) ? 'refuted' : 'wrong';
+    }
+    const res = { claim, answer, outcome };
+    if (outcome === 'wrong') this.wrong++;
+    else {
+      this.outcomes.push(res);
+      this.i++;
+    }
+    return res;
+  }
+
+  result(): HearingResult {
+    return { outcomes: [...this.outcomes], wrong: this.wrong };
+  }
+}

@@ -12,6 +12,10 @@ import { citationFine, REFERRAL_COST, VISIT_FEE } from '../rules/evaluate';
 import { FLAG_NOTES } from '../rules/evening';
 import { CLOCK_SPEED, COST, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_BUDGET_AUDIT, UNSEEN_PENALTY } from '../rules/session';
 import { newGame } from '../state/gameState';
+import { CLAIMS, speaker } from '../content/hearing';
+import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
+import { HEARING_DAY } from '../rules/hearing';
+import { VOTE } from '../rules/vote';
 
 {
   const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -229,12 +233,38 @@ import { newGame } from '../state/gameState';
     Object.entries(ENDINGS)
       .map(([id, e]) => {
         const rule = ENDING_RULES.find((r) => r.ending === id);
-        const trig = rule ? `${esc(rule.stat)} ${esc(rule.test)}` : callEndings.filter((c) => c.ending === id).map((c) => esc(c.how)).join('<br>') || (id === 'jatkub' ? `Survive all ${DAYS.length} days` : '');
+        const trig = rule ? `${esc(rule.stat)} ${esc(rule.test)}` : callEndings.filter((c) => c.ending === id).map((c) => esc(c.how)).join('<br>') || (id === 'jatkub' ? `Survive all ${DAYS.length} days` : id.startsWith('piirang') ? `Riigikogu vote on day ${HEARING_DAY}: ${id === 'piirang_kaob' ? 'restriction lifted' : id.endsWith('labipolenud') ? 'kept, burnout ≥ 80' : 'kept'}` : '');
         return `<tr><td><b class="${e.good ? 'pos' : 'neg'}">${esc(e.title)}</b><br><code>${esc(id)}</code></td><td>${trig}</td><td>${esc(e.text)}</td></tr>`;
       })
       .join('') +
     '</tbody>';
   labelCells($('endTable'));
+
+  // ---------- Hearing ----------
+  const evTitle = (id: string) => EVIDENCE.find((e) => e.id === id)?.title ?? id;
+  const witName = (id: string) => WITNESSES.find((w) => w.id === id)?.name ?? id;
+  $('hearTable').innerHTML =
+    '<thead><tr><th>Speaker</th><th>Claim</th><th>Answered by</th><th>Votes</th><th>Condition</th></tr></thead><tbody>' +
+    CLAIMS.map((c) => {
+      const by = [...c.refutedBy.map((id) => `📄 ${esc(evTitle(id))}`), ...c.witnesses.map((id) => `🙋 ${esc(witName(id))}`)].join('<br>') || '<span class="muted">nothing</span>';
+      const cond = [c.ifFlag ? flagChip(c.ifFlag, 'need') : '', c.ifAuditRisk !== undefined ? `audit risk ≥ ${c.ifAuditRisk}` : ''].join(' ') || 'always';
+      return `<tr><td>${esc(speaker(c.speaker).name)}</td><td>${c.attack ? '<b class="neg">Attack:</b> ' : ''}<b>${esc(c.label)}</b><br><small>${esc(c.text)}</small></td><td>${by}</td><td><b class="${c.attack ? 'neg' : 'pos'}">${c.attack ? `−${c.swing} if not countered` : `+${c.swing} if refuted`}</b></td><td>${cond}</td></tr>`;
+    }).join('') +
+    '</tbody>';
+  labelCells($('hearTable'));
+  $('voteMech').innerHTML = [
+    ['Evidence', EVIDENCE.map((e) => [e.title, `from ${e.from}`] as [string, string])],
+    ['Witnesses (once each)', WITNESSES.map((w) => [w.name, `from ${w.from}`] as [string, string])],
+    [`Vote (${VOTE.seats} seats, ${VOTE.majority} keeps the restriction)`, [
+      ['Starting votes to keep', String(VOTE.baseAgainst)],
+      ['Wrong evidence', `−${VOTE.perWrong} each`],
+      ['Allies', `+${VOTE.perAlly} each`],
+      ['Evidence sent to the press', `+${VOTE.media}`],
+      ['List size', `±1 per ${VOTE.listStep} patients from ${VOTE.listBase}`],
+      ['Audit risk', `−1 per ${VOTE.auditStep} points`],
+      ['Hearing day', String(HEARING_DAY)],
+    ] as [string, string][]],
+  ].map(([h, rows]) => `<div><h3>${esc(h)}</h3><dl>${(rows as [string, string][]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('');
 
   // ---------- Mechanics ----------
   const s0 = newGame();

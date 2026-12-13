@@ -2,7 +2,7 @@
 // Kui muudad trahve, eelarvet, aega või sisu ja mõni piir murdub, vaata `npm run sim` väljundit.
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
-import { endingSpread, simulate, sometimesRight, STRATEGIES } from '../src/sim/simulate';
+import { endingSpread, simulate, simulateHearing, sometimesRight, STRATEGIES } from '../src/sim/simulate';
 
 const byName = (prefix: string) => STRATEGIES.find((s) => s.name.startsWith(prefix))!;
 
@@ -64,3 +64,25 @@ describe('tasakaal', () => {
     expect(r.days.some((d) => d.budget < 0)).toBe(true);
   });
 });
+
+// Kuulamine ja hääletus (mängus päeval 30; siin 5 päeva lõppseisu peal).
+describe('Riigikogu hääletus', () => {
+  const activist = simulate(byName('perfect, activist')).state;
+
+  it('tõendeid koguv ja liitlasi leidnud veatu mängija võidab hääletuse', () => {
+    expect(simulateHearing(activist, 'best').vote.kept).toBe(true);
+  });
+
+  it('kuulamisel vaikides kaotab ka aktivist', () => {
+    expect(simulateHearing(activist, 'silent').vote.kept).toBe(false);
+  });
+
+  it('ilma tõendite ja liitlasteta ei aita ka veatu töö', () => {
+    expect(simulateHearing(simulate(byName('perfect, careful')).state, 'best').vote.kept).toBe(false);
+  });
+
+  it('kõike kinnitav mängija kaotab', () => {
+    expect(simulateHearing(simulate(byName('approves everything')).state, 'best').vote.kept).toBe(false);
+  });
+});
+

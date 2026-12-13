@@ -106,3 +106,20 @@ passing, which counts as a failure, so remove the `.fails`.
 ID card expiry doesn't matter to a family doctor, so it is never a reason to refuse. What matters is health insurance (ravikindlustus). From day 2, digilugu shows it in its header: „Ravikindlustus: kehtib", or in red „PUUDUB (alates …)" for a case with `uninsuredSince: 'YYYY-MM-DD'`. The header is the fact `kindlustus`, so a patient's claim can be paired with it in inspect mode.
 
 Working people are insured, so uninsured cases are people outside work (a closed sawmill, a builder back from Finland). From day 4 an uninsured patient gets no Tervisekassa referral (KEELDU: they can pay the specialist themselves). From day 5 an emergency still gets KIIRABI: emergency care is for everyone. `tests/content.test.ts` checks that uninsured cases only appear on days with digilugu.
+
+## Riigikogu hearing and vote
+
+The campaign ends with a Riigikogu committee hearing on lifting the ownership restriction, followed by the vote. It runs after the last day only once the game has `HEARING_DAY` (30) days (`src/rules/hearing.ts`), so the current 5-day game doesn't reach it. To try it, open the game with `?kuulamine`: it plays the hearing on the end state of the simulated "perfect, activist" player and doesn't touch the save.
+
+- **Evidence** (`src/content/hearing/evidence.ts`): named items, each granted by a flag.
+  - A MegaKliinik document becomes evidence with `megaNote(title, fields, evidenceId)`. Copying it at the desk sets `toend:<id>`.
+  - Other items come from story flags (Dr. Kuusk's call sets `kuusk_raakis`, Maie spotting Villem sets `spioon_nahtud`).
+- **Witnesses:** allies the player has won (Leida, Perearstide Selts, the blog, Kertu). Each can be called once.
+- **Claims** (`src/content/hearing/index.ts`, texts in `et.ts`):
+  - Each claim lists the evidence (`refutedBy`) and witnesses that answer it, and the votes it moves (`swing`).
+  - Attacks (`attack: true`) only come with `ifFlag` or `ifAuditRisk`. Evidence can't refute them, but a witness can take them off.
+  - Presenting a wrong item keeps the claim open and costs credibility.
+- **Vote** (`src/rules/vote.ts`): the weights live in `VOTE`. `tallyVote` returns the lines the vote board shows, and `voteEnding` picks `piirang_jaab`, `piirang_jaab_labipolenud` or `piirang_kaob`.
+- **Evening actions** can require a flag (`ifFlag`) or a number of pieces of evidence (`minEvidence`). For example, sending evidence to Kertu needs her number and at least one piece of evidence.
+
+`tests/content.test.ts` checks that every evidence item, witness and attack condition has a source in the content, and that every normal claim can be answered. `npm run sim` prints the vote for each simulated player. Today only the activist (who collects evidence and takes the evening actions) wins.

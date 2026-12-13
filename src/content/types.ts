@@ -48,6 +48,8 @@ export interface Document {
   title: string;
   fields: DocField[];
   evidence?: boolean; // saab kopeerida tõendite kausta
+  /** Tõendi id kuulamise jaoks (vt content/hearing/evidence.ts); kopeerimine seab lipu `toend:<id>`. */
+  evidenceId?: string;
   photo?: Look; // ID-kaardi pilt
 }
 
@@ -190,4 +192,8 @@ export interface ResistanceAction {
   desc: string;
   cost?: number; // eurodes
   effects: Effects;
+  /** Tegevus on pakkumisel ainult siis, kui lipp on seatud. */
+  ifFlag?: string;
+  /** …ja kui tõendeid on vähemalt nii palju. */
+  minEvidence?: number;
 }

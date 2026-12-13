@@ -163,7 +163,7 @@ export const day03: DayContent = {
           { label: t('d3.marta.documents.2.extra.2.label'), value: t('d3.marta.documents.2.extra.2.value') },
           { label: t('d3.marta.documents.2.extra.3.label'), value: t('d3.marta.documents.2.extra.3.value') },
           { label: t('d3.marta.documents.2.extra.4.label'), value: t('d3.marta.documents.2.extra.4.value') },
-        ]),
+        ], 'mrt'),
       ],
       digilugu: [{ date: '2026-12-15', text: t('d3.marta.digilugu.0.text') }],
       exam: {
@@ -214,7 +214,7 @@ export const day03: DayContent = {
       id: 'd3-blogi',
       label: t('d3.resistance.blogi.label'),
       desc: t('d3.resistance.blogi.desc'),
-      effects: { allies: 1, burnout: 3 },
+      effects: { allies: 1, burnout: 3, flag: 'blogi' },
     },
   ],
 };

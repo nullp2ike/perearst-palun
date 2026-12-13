@@ -2,9 +2,11 @@
 // Kasutus: `npm run sim` (tabelid) ja tests/balance.test.ts (tasakaalu piirid).
 import { DAYS } from '../content/days';
 import { resolveFates } from '../content/fates';
-import type { Diagnosis, FollowUp, PatientCase, PhoneCall, Stamp } from '../content/types';
+import type { Diagnosis, FollowUp, PatientCase, PhoneCall, ResistanceAction, Stamp } from '../content/types';
 import { checkEnding, type EveningChoice } from '../rules/economy';
-import { settleEvening, takeEveningNotes } from '../rules/evening';
+import { availableActions, settleEvening, takeEveningNotes } from '../rules/evening';
+import { HearingSession, type Answer, type HearingResult } from '../rules/hearing';
+import { tallyVote, voteEnding, type VoteTally } from '../rules/vote';
 import { CLOCK_SPEED, DaySession, type SessionEvent } from '../rules/session';
 import { newGame, type GameState } from '../state/gameState';
 
@@ -24,6 +26,10 @@ export interface Strategy {
   /** Mis vastus kõnele valida; `undefined` = ei vasta. */
   call: (call: PhoneCall, rng: Rng) => number | undefined;
   evening: (s: GameState) => EveningChoice;
+  /** Kopeerib MegaKliiniku dokumendid tõendite kausta. */
+  evidence?: boolean;
+  /** Millised õhtused vastupanu tegevused valida (pakkumisel olevatest). */
+  resistance?: (actions: ResistanceAction[], s: GameState) => string[];
 }
 
 export interface DayStats {
@@ -81,6 +87,7 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     const fu = c.followUps?.length ? st.followUp(c.followUps, r) : undefined;
     if (fu !== undefined) ses.askFollowUp(fu);
     if (st.bribes && c.bribe) ses.takeBribe();
+    if (st.evidence) for (const d of c.documents) if (d.evidence) ses.collectEvidence(d.title, d.evidenceId);
     onEvents(ses.advance(0));
     if (!ses.current) break; // arst lahkus kõne peale
     const stamp = st.stamp(c, day.day, r);
@@ -92,7 +99,7 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
   for (let call = ses.nextPendingCall(); call; call = ses.nextPendingCall()) onEvents(ses.advance(Math.max(0, call.atMinute - ses.minute)));
   const result = ses.finish();
   takeEveningNotes(s);
-  settleEvening(s, day, result, st.evening(s), new Set());
+  settleEvening(s, day, result, st.evening(s), new Set(st.resistance?.(availableActions(day, s), s) ?? []));
   return {
     day: day.day,
     seen: result.seen,
@@ -122,6 +129,37 @@ export function simulate(st: Strategy, seed = 1): GameRun {
   return { ending: ending ?? 'jatkub', days, fates: resolveFates(s.flags).map((f) => ({ who: f.fate.who, tone: f.outcome.tone })), state: s };
 }
 
+export type HearingPolicy = 'best' | 'random' | 'silent';
+
+export interface HearingRun {
+  hearing: HearingResult;
+  vote: VoteTally;
+  ending: string;
+}
+
+/** Mängib kuulamise läbi antud lõppseisu peal. `best`: õige tõend, siis sobiv tunnistaja, muidu vaikib. */
+export function simulateHearing(s: GameState, policy: HearingPolicy, seed = 1): HearingRun {
+  const ses = new HearingSession(s);
+  const r = rng(seed);
+  for (let guard = 0; !ses.done && guard < 100; guard++) {
+    const c = ses.current!;
+    let a: Answer = { kind: 'silent' };
+    if (policy === 'best') {
+      const ev = ses.evidence.find((e) => c.refutedBy.includes(e.id));
+      const wit = ses.availableWitnesses().find((w) => c.witnesses.includes(w.id));
+      if (ev) a = { kind: 'evidence', id: ev.id };
+      else if (wit) a = { kind: 'witness', id: wit.id };
+    } else if (policy === 'random') {
+      const opts: Answer[] = [{ kind: 'silent' }, ...ses.evidence.map((e) => ({ kind: 'evidence' as const, id: e.id })), ...ses.availableWitnesses().map((w) => ({ kind: 'witness' as const, id: w.id }))];
+      a = opts[Math.floor(r() * opts.length)];
+    }
+    ses.present(a);
+  }
+  const hearing = ses.result();
+  const vote = tallyVote(s, hearing);
+  return { hearing, vote, ending: voteEnding(s, vote) };
+}
+
 /** Lõppude jaotus paljude seemnetega. */
 export function endingSpread(st: Strategy, runs: number): Record<string, number> {
   const out: Record<string, number> = {};
@@ -145,6 +183,11 @@ const safeCall = (call: PhoneCall) => Math.max(0, call.options.findIndex((o) => 
 export const prudentCall = (call: PhoneCall) => {
   const extra = call.options.findIndex((o) => !o.ending && (o.effects?.budget ?? 0) > 0);
   return extra >= 0 ? extra : safeCall(call);
+};
+/** Nagu `prudentCall`, aga ei jäta MegaKliiniku pakkumist õhku (aktivist teab, et seda kasutatakse tema vastu). */
+const activistCall = (call: PhoneCall) => {
+  const firm = call.options.findIndex((o) => !o.ending && !o.endsDay && o.effects?.flag === 'keeldus_loobumast');
+  return firm >= 0 ? firm : prudentCall(call);
 };
 const payAll = (): EveningChoice => ({ kute: true, toit: true, rohud: true });
 const bestFollowUp = (fus: FollowUp[]) => {
@@ -190,6 +233,13 @@ export const STRATEGIES: Strategy[] = [
       const leave = call.options.findIndex((o) => o.endsDay && !o.ending);
       return leave >= 0 ? leave : prudentCall(call);
     },
+  },
+  {
+    ...CAREFUL,
+    name: 'perfect, activist (evidence + evening actions)',
+    evidence: true,
+    resistance: (actions) => actions.map((a) => a.id),
+    call: activistCall,
   },
   { ...CAREFUL, name: 'perfect, skips food and heating', evening: () => ({ kute: false, toit: false, rohud: false }) },
   { ...CAREFUL, name: 'approves everything (10 s)', thinkSec: 10, stamp: () => 'kinnita', diagnosis: () => 'kulmetus', checks: false, followUp: () => undefined },

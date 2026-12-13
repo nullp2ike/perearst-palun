@@ -335,12 +335,15 @@ export const day05: DayContent = {
       label: t('d5.resistance.ajakirjanik.label'),
       desc: t('d5.resistance.ajakirjanik.desc'),
       effects: { allies: 1, auditRisk: 5, flag: 'toendid_ajakirjanikule' },
+      ifFlag: 'ajakirjanik_tuttav', // Kertu andis oma numbri
+      minEvidence: 1,
     },
     {
       id: 'd5-leida',
       label: t('d5.resistance.leida.label'),
       desc: t('d5.resistance.leida.desc'),
       effects: { allies: 1, burnout: 12 },
+      ifFlag: 'leida_liitlane', // vastasid Leida kõnele jaatavalt
     },
   ],
   eveningNote: t('d5.eveningNote'),

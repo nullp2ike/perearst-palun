@@ -1,6 +1,6 @@
 import type { DayContent } from '../content/types';
 import type { EveningChoice } from '../rules/economy';
-import { actionsCost, closingBalance, isPaid, ledger, settleEvening, takeEveningNotes } from '../rules/evening';
+import { actionsCost, closingBalance, isPaid, ledger, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult } from '../rules/session';
 import type { GameState } from '../state/gameState';
 import { el, esc, fmtMoney } from '../ui';
@@ -13,7 +13,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const { income, expenses } = books;
     const choice: EveningChoice = { kute: true, toit: true, rohud: true };
     const chosenActions = new Set<string>();
-    const actions = day.resistance ?? [];
+    const actions = availableActions(day, s);
 
     const scene = el(`
       <div class="scene evening">

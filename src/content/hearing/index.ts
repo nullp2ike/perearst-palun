@@ -1,0 +1,95 @@
+import { t } from '../../i18n';
+import { HAIR, SKIN } from '../../art/patient';
+import type { Look } from '../types';
+
+export type SpeakerId = 'esimees' | 'mega' | 'saadik' | 'nounik' | 'maa';
+
+export interface Speaker {
+  id: SpeakerId;
+  name: string;
+  role: string;
+  look: Look;
+}
+
+/**
+ * Väide kuulamisel. Tavaline väide lükatakse ümber tõendi (`refutedBy`) või tunnistajaga (`witnesses`) ja toob `swing` häält.
+ * Rünnak (`attack`) on suunatud mängija vastu: ümber lükata ei saa, aga tunnistaja võib selle maha võtta; muidu kaotab `swing` häält.
+ */
+export interface Claim {
+  id: string;
+  speaker: SpeakerId;
+  /** Lühike silt hääletustabelisse. */
+  label: string;
+  text: string;
+  refutedBy: string[];
+  witnesses: string[];
+  swing: number;
+  /** Mida kõneleja ütleb, kui väide lükati ümber / tunnistaja vastas. */
+  onRefuted: string;
+  /** Mida kõneleja ütleb, kui mängija vaikis. */
+  onSilent: string;
+  attack?: boolean;
+  /** Väide tuleb ainult siis, kui lipp on seatud / auditirisk on vähemalt nii suur. */
+  ifFlag?: string;
+  ifAuditRisk?: number;
+}
+
+export const SPEAKERS: Speaker[] = [
+  { id: 'esimees', name: t('hearing.sp.esimees.name'), role: t('hearing.sp.esimees.role'), look: { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#30475e', glasses: true } },
+  { id: 'mega', name: t('hearing.sp.mega.name'), role: t('hearing.sp.mega.role'), look: { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.must, hairStyle: 'luhike', shirt: '#e0218a' } },
+  { id: 'saadik', name: t('hearing.sp.saadik.name'), role: t('hearing.sp.saadik.role'), look: { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#1f2a44' } },
+  { id: 'nounik', name: t('hearing.sp.nounik.name'), role: t('hearing.sp.nounik.role'), look: { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#6b7b8c' } },
+  { id: 'maa', name: t('hearing.sp.maa.name'), role: t('hearing.sp.maa.role'), look: { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#4f6d3a', beard: true } },
+];
+
+export const CLAIMS: Claim[] = [
+  {
+    id: 'jarjekord', speaker: 'mega', label: t('hearing.cl.jarjekord.label'), text: t('hearing.cl.jarjekord.text'),
+    refutedBy: ['mrt'], witnesses: ['kertu'], swing: 4,
+    onRefuted: t('hearing.cl.jarjekord.refuted'), onSilent: t('hearing.cl.jarjekord.silent'),
+  },
+  {
+    id: 'raha', speaker: 'nounik', label: t('hearing.cl.raha.label'), text: t('hearing.cl.raha.text'),
+    refutedBy: ['ennetus'], witnesses: ['selts'], swing: 4,
+    onRefuted: t('hearing.cl.raha.refuted'), onSilent: t('hearing.cl.raha.silent'),
+  },
+  {
+    id: 'apteek', speaker: 'saadik', label: t('hearing.cl.apteek.label'), text: t('hearing.cl.apteek.text'),
+    refutedBy: ['apteek'], witnesses: [], swing: 5,
+    onRefuted: t('hearing.cl.apteek.refuted'), onSilent: t('hearing.cl.apteek.silent'),
+  },
+  {
+    id: 'vanad', speaker: 'mega', label: t('hearing.cl.vanad.label'), text: t('hearing.cl.vanad.text'),
+    refutedBy: ['kuusk'], witnesses: ['leida'], swing: 5,
+    onRefuted: t('hearing.cl.vanad.refuted'), onSilent: t('hearing.cl.vanad.silent'),
+  },
+  {
+    id: 'luure', speaker: 'mega', label: t('hearing.cl.luure.label'), text: t('hearing.cl.luure.text'),
+    refutedBy: ['spioon'], witnesses: ['kertu'], swing: 3,
+    onRefuted: t('hearing.cl.luure.refuted'), onSilent: t('hearing.cl.luure.silent'),
+  },
+  {
+    id: 'maal', speaker: 'maa', label: t('hearing.cl.maal.label'), text: t('hearing.cl.maal.text'),
+    refutedBy: [], witnesses: ['leida', 'selts', 'blogi'], swing: 4,
+    onRefuted: t('hearing.cl.maal.refuted'), onSilent: t('hearing.cl.maal.silent'),
+  },
+  {
+    id: 'angerjas', speaker: 'saadik', label: t('hearing.cl.angerjas.label'), text: t('hearing.cl.angerjas.text'),
+    refutedBy: [], witnesses: ['selts'], swing: 5, attack: true, ifFlag: 'jaanus_angerjas',
+    onRefuted: t('hearing.cl.angerjas.refuted'), onSilent: t('hearing.cl.angerjas.silent'),
+  },
+  {
+    id: 'audit', speaker: 'nounik', label: t('hearing.cl.audit.label'), text: t('hearing.cl.audit.text'),
+    refutedBy: [], witnesses: ['selts', 'blogi'], swing: 4, attack: true, ifAuditRisk: 50,
+    onRefuted: t('hearing.cl.audit.refuted'), onSilent: t('hearing.cl.audit.silent'),
+  },
+  {
+    id: 'kaalumine', speaker: 'mega', label: t('hearing.cl.kaalumine.label'), text: t('hearing.cl.kaalumine.text'),
+    refutedBy: [], witnesses: [], swing: 3, attack: true, ifFlag: 'loobumine_kaalumisel',
+    onRefuted: t('hearing.cl.kaalumine.refuted'), onSilent: t('hearing.cl.kaalumine.silent'),
+  },
+];
+
+export function speaker(id: SpeakerId): Speaker {
+  return SPEAKERS.find((s) => s.id === id)!;
+}

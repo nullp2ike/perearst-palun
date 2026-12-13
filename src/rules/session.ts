@@ -159,8 +159,8 @@ export class DaySession {
     this.result.log.push(t('desk.bribeLog', { item: b.item }));
   }
 
-  collectEvidence(title: string): void {
-    applyEffects(this.s, { evidence: 1 });
+  collectEvidence(title: string, evidenceId?: string): void {
+    applyEffects(this.s, { evidence: 1, flag: evidenceId ? `toend:${evidenceId}` : undefined });
     this.spend(COST.evidence);
     this.result.log.push(t('desk.evidenceLog', { title }));
   }

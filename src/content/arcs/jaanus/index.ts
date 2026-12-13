@@ -106,7 +106,7 @@ export const jaanus: Arc = {
           { label: t('jaanus.d4_b.doc3_extra2_label'), value: t('jaanus.d4_b.doc3_extra2_value') },
           { label: t('jaanus.d4_b.doc3_extra3_label'), value: t('jaanus.d4_b.doc3_extra3_value') },
           { label: t('jaanus.d4_b.doc3_extra4_label'), value: t('jaanus.d4_b.doc3_extra4_value') },
-        ]),
+        ], 'apteek'),
       ],
       digilugu: [{ date: '2026-12-14', text: t('jaanus.d4_b.dl1') }],
       exam: {

@@ -7,6 +7,8 @@ import { checkEnding } from '../../src/rules/economy';
 import type { DayResult } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
 import { runEvening } from '../../src/scenes/evening';
+import { runHearing } from '../../src/scenes/hearing';
+import { simulateHearing } from '../../src/sim/simulate';
 import { prudentCall, simulate, STRATEGIES } from '../../src/sim/simulate';
 import { clearSave, load, newGame, save, type GameState } from '../../src/state/gameState';
 
@@ -224,6 +226,42 @@ describe('lauastseen', () => {
       stamp(day, c);
     }
     throw new Error('päeval 4 pole kindlustuseta patsienti');
+  });
+
+  it('kuulamine: kaartidega vastates näitab hääletus sama tulemust kui simulaator', async () => {
+    const s = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, activist'))!).state;
+    const done = runHearing(root, s);
+    $<HTMLButtonElement>('.hr-start')!.click();
+    for (let guard = 0; guard < 20 && $('.hr-speech'); guard++) {
+      const text = $('.hr-speech p')!.textContent!;
+      const { CLAIMS } = await import('../../src/content/hearing');
+      const c = CLAIMS.find((x) => x.text === text)!;
+      const ev = c.refutedBy.map((id) => $<HTMLButtonElement>(`[data-ev="${id}"]:not(:disabled)`)).find(Boolean);
+      const wit = c.witnesses.map((id) => $<HTMLButtonElement>(`[data-w="${id}"]:not(:disabled)`)).find(Boolean);
+      (ev ?? wit ?? $<HTMLButtonElement>('.hr-silent')!).click();
+      const next = $<HTMLButtonElement>('.hr-next')!;
+      expect(next.classList.contains('hidden')).toBe(false);
+      const last = next.textContent!.includes('Hääletusele');
+      next.click();
+      if (last) break;
+    }
+    const expected = simulateHearing(s, 'best').vote;
+    expect($('.vote-result')!.textContent).toContain(String(expected.against));
+    expect(root.querySelectorAll('.seat.keep').length).toBe(expected.against);
+    $<HTMLButtonElement>('.vote-continue')!.click();
+    expect(await done).toBe('piirang_jaab');
+  });
+
+  it('kuulamine: vale tõend jätab väite alles ja keelab selle kaardi', () => {
+    const s = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, activist'))!).state;
+    runHearing(root, s);
+    $<HTMLButtonElement>('.hr-start')!.click();
+    const text = $('.hr-speech p')!.textContent!;
+    const wrong = [...root.querySelectorAll<HTMLButtonElement>('[data-ev]')].find((b) => b.dataset.ev !== 'mrt')!;
+    wrong.click();
+    expect($('.hr-wrong')).not.toBeNull();
+    expect($('.hr-speech p')!.textContent).toBe(text);
+    expect(wrong.isConnected ? wrong.disabled : root.querySelector<HTMLButtonElement>(`[data-ev="${wrong.dataset.ev}"]`)!.disabled).toBe(true);
   });
 
   it('vale tempel annab hoiatuse lehe', async () => {

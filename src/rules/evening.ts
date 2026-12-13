@@ -7,7 +7,7 @@ import { applyFamily, dailyExpenses, dailyIncome, type EveningChoice, type Ledge
 import type { DayResult } from './session';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
-export const FLAG_NOTES = ['mia_unustatud', 'spioon_nahtud', 'ants_paastetud', 'ants_suri'] as const;
+export const FLAG_NOTES = ['mia_unustatud', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis'] as const;
 
 /** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
 const NOTES = [...FLAG_NOTES.map((flag) => ({ flag, text: () => t(`flagNote.${flag}`) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
@@ -37,6 +37,11 @@ export function isPaid(l: LedgerLine, choice: EveningChoice): boolean {
   return !l.optional || (choice as unknown as Record<string, boolean>)[l.id] !== false;
 }
 
+/** Tänased vastupanu tegevused, mis mängijale pakkumisel on (lipp ja tõendite arv). */
+export function availableActions(day: DayContent, s: GameState): ResistanceAction[] {
+  return (day.resistance ?? []).filter((a) => (!a.ifFlag || s.flags.includes(a.ifFlag)) && s.evidence >= (a.minEvidence ?? 0));
+}
+
 export function actionsCost(actions: ResistanceAction[], chosen: ReadonlySet<string>): number {
   return actions.filter((a) => chosen.has(a.id)).reduce((sum, a) => sum + (a.cost ?? 0), 0);
 }
@@ -48,7 +53,7 @@ export function closingBalance(s: GameState, l: Ledger, choice: EveningChoice, a
 
 /** „Mine magama": raha, vastupanu tegevused ja pere. Tagastab öised teated. */
 export function settleEvening(s: GameState, day: DayContent, r: DayResult, choice: EveningChoice, chosen: ReadonlySet<string>): string[] {
-  const actions = day.resistance ?? [];
+  const actions = availableActions(day, s);
   s.money = closingBalance(s, ledger(s, r), choice, actionsCost(actions, chosen));
   for (const a of actions) if (chosen.has(a.id)) applyEffects(s, a.effects);
   return applyFamily(s, choice);

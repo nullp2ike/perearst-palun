@@ -1,0 +1,33 @@
+import { t } from '../../i18n';
+
+/** Tõend kuulamisel: konkreetne dokument või tunnistus, mille mängija on päevade jooksul kogunud. */
+export interface EvidenceItem {
+  id: string;
+  title: string;
+  desc: string;
+  /** Lipp, mis annab selle tõendi (nt `toend:mrt` dokumendi kopeerimisest). */
+  from: string;
+}
+
+/** Liitlane, keda saab kuulamisele tunnistajaks kutsuda (üks kord). */
+export interface Witness {
+  id: string;
+  name: string;
+  desc: string;
+  from: string;
+}
+
+export const EVIDENCE: EvidenceItem[] = [
+  { id: 'mrt', title: t('hearing.ev.mrt.title'), desc: t('hearing.ev.mrt.desc'), from: 'toend:mrt' },
+  { id: 'ennetus', title: t('hearing.ev.ennetus.title'), desc: t('hearing.ev.ennetus.desc'), from: 'toend:ennetus' },
+  { id: 'apteek', title: t('hearing.ev.apteek.title'), desc: t('hearing.ev.apteek.desc'), from: 'toend:apteek' },
+  { id: 'kuusk', title: t('hearing.ev.kuusk.title'), desc: t('hearing.ev.kuusk.desc'), from: 'kuusk_raakis' },
+  { id: 'spioon', title: t('hearing.ev.spioon.title'), desc: t('hearing.ev.spioon.desc'), from: 'spioon_nahtud' },
+];
+
+export const WITNESSES: Witness[] = [
+  { id: 'leida', name: t('hearing.wit.leida.name'), desc: t('hearing.wit.leida.desc'), from: 'leida_liitlane' },
+  { id: 'selts', name: t('hearing.wit.selts.name'), desc: t('hearing.wit.selts.desc'), from: 'selts_liige' },
+  { id: 'blogi', name: t('hearing.wit.blogi.name'), desc: t('hearing.wit.blogi.desc'), from: 'blogi' },
+  { id: 'kertu', name: t('hearing.wit.kertu.name'), desc: t('hearing.wit.kertu.desc'), from: 'ajakirjanik_tuttav' },
+];

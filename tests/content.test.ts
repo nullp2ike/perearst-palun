@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import { ENDINGS, endingText } from '../src/content/endings';
+import { CLAIMS } from '../src/content/hearing';
+import { EVIDENCE, WITNESSES } from '../src/content/hearing/evidence';
 import type { DayContent, PatientCase } from '../src/content/types';
 import { parseIdCode } from '../src/rules/idCode';
 
@@ -208,5 +210,35 @@ describe('lõputekst', () => {
   it('Helju 5. päeva visiit sõltub 1. päeva lehest', () => {
     const d5 = DAYS[4].patients.filter((p) => p.name === 'Helju Rebane');
     expect(d5.map((p) => p.ifFlag ?? `!${p.ifNotFlag}`).sort()).toEqual(['!helju_leht', 'helju_leht']);
+  });
+});
+
+describe('kuulamine', () => {
+  // Kõik lipud, mida sisu kuskil seab (juhtumid, kõned, õhtused tegevused, tõendite kopeerimine).
+  const setFlags = new Set<string>();
+  const addFx = (e?: { flag?: string }) => e?.flag && setFlags.add(e.flag);
+  for (const d of DAYS) {
+    for (const p of d.patients) {
+      [p.onCorrect, p.onWrong, p.onArrive, p.bribe?.accept, ...Object.values(p.onStamp ?? {}), ...(p.followUps ?? []).map((f) => f.effects), ...(p.discrepancies ?? []).map((x) => x.onFound)].forEach(addFx);
+      p.documents.forEach((doc) => doc.evidenceId && setFlags.add(`toend:${doc.evidenceId}`));
+    }
+    for (const c of d.calls) [...c.options.map((o) => o.effects), c.ignore.effects].forEach(addFx);
+    d.resistance?.forEach((a) => addFx(a.effects));
+  }
+
+  it('iga tõendi ja tunnistaja lipp on sisus kuskil saadaval', () => {
+    for (const x of [...EVIDENCE, ...WITNESSES]) expect(setFlags, `${x.id}: ${x.from}`).toContain(x.from);
+  });
+
+  it('väited viitavad olemasolevatele tõenditele ja tunnistajatele; tavalise väite saab ümber lükata', () => {
+    const ev = new Set(EVIDENCE.map((e) => e.id));
+    const wit = new Set(WITNESSES.map((w) => w.id));
+    for (const c of CLAIMS) {
+      c.refutedBy.forEach((id) => expect(ev, `${c.id}: ${id}`).toContain(id));
+      c.witnesses.forEach((id) => expect(wit, `${c.id}: ${id}`).toContain(id));
+      if (!c.attack) expect(c.refutedBy.length + c.witnesses.length, c.id).toBeGreaterThan(0);
+      if (c.attack) expect(c.refutedBy, `${c.id}: rünnakut ei lükata tõendiga ümber`).toEqual([]);
+      if (c.ifFlag) expect(setFlags, `${c.id}: ${c.ifFlag}`).toContain(c.ifFlag);
+    }
   });
 });

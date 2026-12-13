@@ -36,6 +36,22 @@ export const ENDINGS: Record<string, Ending> = {
     title: t('endings.loobusid.title'),
     text: t('endings.loobusid.text'),
   },
+  // Kuulamise ja hääletuse järel (päev HEARING_DAY)
+  piirang_jaab: {
+    title: t('endings.piirang_jaab.title'),
+    text: t('endings.piirang_jaab.text'),
+    good: true,
+  },
+  piirang_jaab_labipolenud: {
+    title: t('endings.piirang_jaab_labipolenud.title'),
+    text: t('endings.piirang_jaab_labipolenud.text'),
+    good: true,
+  },
+  piirang_kaob: {
+    title: t('endings.piirang_kaob.title'),
+    text: t('endings.piirang_kaob.text'),
+    variants: [{ flag: 'loobumine_kaalumisel', text: t('endings.piirang_kaob.text_muudud') }],
+  },
   jatkub: {
     title: t('endings.jatkub.title'),
     text: t('endings.jatkub.text'),

@@ -5,6 +5,8 @@ import { runDesk } from './scenes/desk';
 import { runEvening } from './scenes/evening';
 import { runMorning } from './scenes/morning';
 import { runEnding, runTitle } from './scenes/title';
+import { runHearing } from './scenes/hearing';
+import { HEARING_DAY } from './rules/hearing';
 import { clearSave, load, newGame, save, type GameState } from './state/gameState';
 import { getLocale, t } from './i18n';
 
@@ -55,10 +57,22 @@ async function play(s: GameState) {
   }
   s.day = DAYS.length;
   clearSave();
-  await runEnding(stage, 'jatkub', s);
+  // Kampaania lõpus (päev HEARING_DAY) otsustavad kuulamine ja hääletus lõpu. Praegu mäng sinna veel ei jõua.
+  const end = DAYS.length >= HEARING_DAY ? await runHearing(stage, s) : 'jatkub';
+  await runEnding(stage, end, s);
+}
+
+/** Peidetud eelvaade `?kuulamine`: simuleeritud aktivisti 5 päeva lõppseis → kuulamine → lõpp. Salvestust ei puututa. */
+async function previewHearing() {
+  const { simulate, STRATEGIES } = await import('./sim/simulate');
+  const s = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, activist'))!).state;
+  const end = await runHearing(stage, s);
+  await runEnding(stage, end, s);
+  history.replaceState(null, '', location.pathname);
 }
 
 async function main() {
+  if (new URLSearchParams(location.search).has('kuulamine')) await previewHearing();
   for (;;) {
     const saved = load();
     const choice = await runTitle(stage, !!saved);
