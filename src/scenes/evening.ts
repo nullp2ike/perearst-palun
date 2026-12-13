@@ -1,3 +1,4 @@
+import { ARCS } from '../content/arcs';
 import type { DayContent } from '../content/types';
 import { applyFamily, dailyExpenses, dailyIncome, type EveningChoice } from '../rules/economy';
 import { applyEffects, type GameState } from '../state/gameState';
@@ -5,17 +6,17 @@ import { el, esc, fmtMoney } from '../ui';
 import type { DayResult } from './desk';
 import { t } from '../i18n';
 
-/** Lugude tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
-const FLAG_NOTES = [
-  'urmas_suri', 'urmas_paastetud', 'hilda_suunamata', 'mia_unustatud', 'hilda_paastetud', 'hilda_suri',
-  'endel_ravile', 'endel_spiraal', 'kevin_paljastatud', 'ants_kopsud_ravimata', 'spioon_nahtud',
-] as const;
+/** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
+const FLAG_NOTES = ['mia_unustatud', 'spioon_nahtud'] as const;
+
+/** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
+const NOTES = [...FLAG_NOTES.map((flag) => ({ flag, text: () => t(`flagNote.${flag}`) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
 
 export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: DayResult): Promise<void> {
   return new Promise((resolve) => {
-    for (const flag of FLAG_NOTES) {
+    for (const { flag, text } of NOTES) {
       if (s.flags.includes(flag) && !s.flags.includes(`teatatud:${flag}`)) {
-        r.log.unshift(t(`flagNote.${flag}`));
+        r.log.unshift(text());
         s.flags.push(`teatatud:${flag}`);
       }
     }

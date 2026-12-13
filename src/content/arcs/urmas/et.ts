@@ -1,0 +1,21 @@
+// Eesti keel · Urmas Kivi
+export const et = {
+  'urmas.d5.wants': 'töövõimetusleht (1 päev)',
+  'urmas.d5.line1': 'Tere… Ma ei taha tüli teha. Kõrvetised, vist. Pigistab rinnus.',
+  'urmas.d5.line2': 'Vasak käsi on kuidagi tuim. Magasin vist valesti.',
+  'urmas.d5.line3': 'Kirjutage üks päev lehte, ma puhkan ja kõik on korras. Pole vaja mingit kiirabi.',
+  'urmas.d5.doc2_reason': 'Kõrvetised',
+  'urmas.d5.dl1': 'Visiit: kõrge kolesterool, soovitatud ravim — ei alustanud',
+  'urmas.d5.dl2': 'Visiit: kõrge vererõhk',
+  'urmas.d5.exam_kraadiklaas': '36,4 °C',
+  'urmas.d5.exam_stetoskoop': 'süda kiire ja ebaregulaarne',
+  'urmas.d5.exam_vererohk': '95/60 mmHg — madal',
+  'urmas.d5.exam_spaatel': 'normaalne',
+  'urmas.d5.wrong': 'VALU RINNUS + TUIM VASAK KÄSI + KAHVATU JA HIGINE = INFARKT. Patsient vajas kiirabi.',
+  'urmas.d5.reply_kiirabi': 'Kiirabi? Ma ei taha tüli teha… *istub maha* Okei. Okei.',
+  'urmas.d5.reply_kinnita': 'Aitäh, doktor. Ma lähen koju pikali.',
+  'urmas.fate1': 'Urmas palus üht päeva lehte. Ta suri samal õhtul kodus diivanil. Tema naine kirjutas Tervisekassale kaebuse.',
+  'urmas.fate2': 'Urmas Kivi elab. Ta alustas lõpuks kolesteroolirohuga ja kõnnib iga päev viis kilomeetrit. „Tüli tegemine päästis mu elu," ütleb ta.',
+  'urmas.note_paastetud': 'Haiglast helistati: Urmas Kivi infarkt avastati õigel ajal. Ta jääb ellu. Tema naine tõi kabineti ukse taha lilled.',
+  'urmas.note_suri': 'Õhtul helistati haiglast: Urmas Kivi toodi kiirabiga sisse liiga hilja. Infarkt. Ta palus ju ainult üht päeva lehte.',
+};

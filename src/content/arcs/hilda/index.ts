@@ -1,0 +1,172 @@
+import { HAIR, SKIN } from '../../../art/patient';
+import { t } from '../../../i18n';
+import { idCard, rxRenewal, referralRequest } from '../../helpers';
+import type { Look } from '../../types';
+import { arcFlags, type Arc } from '../types';
+
+/** Loo lipud: kasuta `F.nimi`, mitte stringi — kirjaviga annab tüübivea. */
+export const F = arcFlags('hilda', ['paastetud', 'solvatud', 'suri', 'suunamata', 'suunatud'] as const);
+
+export const HILDA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#4c7a8c', hat: '#a33b3b' };
+const HILDA_PHOTO: Look = { ...HILDA, hat: undefined };
+
+export const hilda: Arc = {
+  id: 'hilda',
+  who: 'Hilda Tamm',
+  look: HILDA,
+  visits: [
+    {
+      day: 2,
+      slot: 0,
+      id: 'd2-hilda',
+      name: 'Hilda Tamm',
+      look: HILDA,
+      wants: t('hilda.d2.wants'),
+      recurring: true,
+      lines: [
+        { text: t('hilda.d2.line1') },
+        { text: t('hilda.d2.line2') },
+        { text: t('hilda.d2.line3') },
+      ],
+      documents: [
+        idCard({ name: 'Hilda Tamm', sex: 'N', born: '1944-04-12', expires: '01.02.2029', photo: HILDA_PHOTO }),
+        rxRenewal('Hilda Tamm', t('hilda.d2.doc2_drug')),
+      ],
+      digilugu: [
+        { date: '2026-09-03', text: t('hilda.d2.dl1'), fact: 'dl.enalapriil' },
+        { date: '2026-03-11', text: t('hilda.d2.dl2') },
+      ],
+      correct: ['kinnita'],
+      wrongReason: t('hilda.d2.wrong'),
+      onWrong: { listSize: -20, flag: F.solvatud },
+      reply: { kinnita: t('hilda.d2.reply_kinnita'), keeldu: t('hilda.d2.reply_keeldu') },
+    },
+    {
+      day: 4,
+      slot: 0,
+      id: 'd4-hilda',
+      name: 'Hilda Tamm',
+      look: HILDA,
+      ifNotFlag: F.solvatud,
+      wants: t('hilda.d4.wants'),
+      recurring: true,
+      lines: [
+        { text: t('hilda.d4.line1') },
+        { text: t('hilda.d4.line2') },
+        { text: t('hilda.d4.line3') },
+      ],
+      documents: [
+        idCard({ name: 'Hilda Tamm', sex: 'N', born: '1944-04-12', expires: '01.02.2029', photo: { ...HILDA, hat: undefined } }),
+        referralRequest('Hilda Tamm', t('hilda.d4.doc2_to'), t('hilda.d4.doc2_reason')),
+      ],
+      digilugu: [
+        { date: '2026-12-15', text: t('hilda.d4.dl1') },
+        { date: '2026-03-11', text: t('hilda.d4.dl2') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('hilda.d4.exam_kraadiklaas') },
+        stetoskoop: { result: t('hilda.d4.exam_stetoskoop') },
+        vererohk: { result: t('hilda.d4.exam_vererohk') },
+        spaatel: { result: t('hilda.d4.exam_spaatel') },
+      },
+      correct: ['saatekiri'],
+      diagnosis: 'pohjus_tundmatu',
+      wrongReason: t('hilda.d4.wrong'),
+      onWrong: { listSize: -20, flag: F.suunamata },
+      onStamp: { saatekiri: { flag: F.suunatud } },
+      bribe: { item: t('hilda.d4.bribe_item'), text: t('hilda.d4.bribe_text'), accept: { burnout: -3 } },
+      reply: {
+        saatekiri: t('hilda.d4.reply_saatekiri'),
+        keeldu: t('hilda.d4.reply_keeldu'),
+      },
+    },
+    {
+      day: 4,
+      slot: 1,
+      id: 'd4-hilda-halvem',
+      name: 'Hilda Tamm',
+      look: { ...HILDA, pale: true },
+      wants: t('hilda.d4_halvem.wants'),
+      recurring: true,
+      ifFlag: F.solvatud,
+      maieNote: t('hilda.d4_halvem.maie'),
+      lines: [
+        { text: t('hilda.d4_halvem.line1') },
+        { text: t('hilda.d4_halvem.line2') },
+        { text: t('hilda.d4_halvem.line3') },
+      ],
+      documents: [
+        idCard({ name: 'Hilda Tamm', sex: 'N', born: '1944-04-12', expires: '01.02.2029', photo: { ...HILDA, hat: undefined } }),
+        referralRequest('Hilda Tamm', t('hilda.d4_halvem.doc2_to'), t('hilda.d4_halvem.doc2_reason')),
+      ],
+      digilugu: [
+        { date: '2026-12-15', text: t('hilda.d4_halvem.dl1') },
+        { date: '2026-09-03', text: t('hilda.d4_halvem.dl2') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('hilda.d4_halvem.exam_kraadiklaas') },
+        stetoskoop: { result: t('hilda.d4_halvem.exam_stetoskoop') },
+        vererohk: { result: t('hilda.d4_halvem.exam_vererohk') },
+        spaatel: { result: t('hilda.d4_halvem.exam_spaatel') },
+      },
+      correct: ['saatekiri'],
+      diagnosis: 'pohjus_tundmatu',
+      wrongReason: t('hilda.d4_halvem.wrong'),
+      onWrong: { listSize: -25, flag: F.suunamata },
+      onStamp: { saatekiri: { flag: F.suunatud } },
+      reply: {
+        saatekiri: t('hilda.d4_halvem.reply_saatekiri'),
+        keeldu: t('hilda.d4_halvem.reply_keeldu'),
+      },
+    },
+    {
+      day: 5,
+      slot: 6,
+      id: 'd5-hilda-hadaolukord',
+      name: 'Hilda Tamm',
+      look: { ...HILDA, pale: true },
+      wants: t('hilda.d5_hadaolukord.wants'),
+      recurring: true,
+      ifFlag: F.suunamata,
+      maieNote: t('hilda.d5_hadaolukord.maie'),
+      lines: [
+        { text: t('hilda.d5_hadaolukord.line1') },
+        { text: t('hilda.d5_hadaolukord.line2') },
+        { text: t('hilda.d5_hadaolukord.line3') },
+      ],
+      documents: [
+        idCard({ name: 'Hilda Tamm', sex: 'N', born: '1944-04-12', expires: '01.02.2029', photo: { ...HILDA, hat: undefined } }),
+        rxRenewal('Hilda Tamm', t('hilda.d5_hadaolukord.doc2_drug')),
+      ],
+      digilugu: [
+        { date: '2026-12-17', text: t('hilda.d5_hadaolukord.dl1') },
+        { date: '2026-03-11', text: t('hilda.d5_hadaolukord.dl2') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('hilda.d5_hadaolukord.exam_kraadiklaas') },
+        stetoskoop: { result: t('hilda.d5_hadaolukord.exam_stetoskoop') },
+        vererohk: { result: t('hilda.d5_hadaolukord.exam_vererohk') },
+      },
+      correct: ['kiirabi'],
+      diagnosis: 'infarkt',
+      wrongReason: t('hilda.d5_hadaolukord.wrong'),
+      onCorrect: { flag: F.paastetud, burnout: 5 },
+      onWrong: { flag: F.suri, listSize: -40, burnout: 25 },
+      reply: {
+        kiirabi: t('hilda.d5_hadaolukord.reply_kiirabi'),
+        kinnita: t('hilda.d5_hadaolukord.reply_kinnita'),
+      },
+    },
+  ],
+  notes: [
+    { flag: F.suunamata, text: t('hilda.note_suunamata') },
+    { flag: F.paastetud, text: t('hilda.note_paastetud') },
+    { flag: F.suri, text: t('hilda.note_suri') },
+  ],
+  fates: [
+      { when: [F.suri], tone: 'bad', text: t('hilda.fate1') },
+      { when: [F.paastetud], tone: 'neutral', text: t('hilda.fate2') },
+      { when: [F.suunatud, F.solvatud], tone: 'neutral', text: t('hilda.fate3') },
+      { when: [F.suunatud], tone: 'good', text: t('hilda.fate4') },
+    ],
+};

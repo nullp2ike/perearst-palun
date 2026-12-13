@@ -94,32 +94,6 @@ export const day01: DayContent = {
       reply: { keeldu: t('d1.rasmus.reply.keeldu'), kinnita: t('d1.rasmus.reply.kinnita') },
     },
     {
-      id: 'd1-jaanus',
-      name: 'Jaanus Põder',
-      look: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e8a33d', hat: '#d9632b' },
-      wants: t('d1.jaanus.wants'),
-      recurring: true,
-      lines: [
-        { text: t('d1.jaanus.lines.0.text') },
-        { text: t('d1.jaanus.lines.1.text') },
-        { text: t('d1.jaanus.lines.2.text') },
-      ],
-      documents: [
-        idCard({ name: 'Jaanus Põder', sex: 'M', born: '1986-07-23', expires: '14.03.2028', photo: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e8a33d' } }),
-        sickNote('Jaanus Põder', t('d1.jaanus.documents.1.reason'), 5),
-      ],
-      correct: ['keeldu'],
-      wrongReason: t('d1.jaanus.wrongReason'),
-      onStamp: {
-        kinnita: { flag: 'jaanus_aidatud', listSize: 5, auditRisk: 5 },
-        keeldu: { flag: 'jaanus_keelatud', burnout: 5 },
-      },
-      reply: {
-        kinnita: t('d1.jaanus.reply.kinnita'),
-        keeldu: t('d1.jaanus.reply.keeldu'),
-      },
-    },
-    {
       id: 'd1-kadri',
       name: 'Kadri Lepp',
       look: { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#4f8fc0' },

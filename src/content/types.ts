@@ -6,7 +6,7 @@ export type Diagnosis = 'terve' | 'kulmetus' | 'gripp' | 'kopsupoletik' | 'infar
 
 export interface Look {
   sex: Sex;
-  age: 'noor' | 'kesk' | 'vana';
+  age: 'laps' | 'teismeline' | 'noor' | 'kesk' | 'vana';
   skin: string;
   hair: string;
   hairStyle: 'luhike' | 'pikk' | 'kiilas' | 'nutt' | 'salk';
@@ -33,6 +33,8 @@ export interface Line {
   text: string;
   fact?: string; // klõpsatav fakt inspekteerimisrežiimis
   factLabel?: string;
+  /** Kui juhtumil on saatja, räägib vaikimisi saatja; see rida on patsiendi enda oma. */
+  byPatient?: boolean;
 }
 
 export interface DocField {
@@ -75,6 +77,8 @@ export interface PatientCase {
   look: Look;
   /** Mida patsient räägib. Esimene rida = tervitus/kaebus. */
   lines: Line[];
+  /** Saatja (nt lapsevanem), kes räägib patsiendi eest: ridade, vastuste ja ülestunnistuste kõneleja. */
+  companion?: string;
   /** Mida patsient soovib (lühidalt, kuvatakse päises). */
   wants: string;
   documents: Document[];

@@ -1,0 +1,91 @@
+import { HAIR, SKIN } from '../../../art/patient';
+import { t } from '../../../i18n';
+import { idCard, photoOf, sickNote } from '../../helpers';
+import type { Look } from '../../types';
+import { arcFlags, type Arc } from '../types';
+
+/** Loo lipud: kasuta `F.nimi`, mitte stringi — kirjaviga annab tüübivea. */
+export const F = arcFlags('asta', ['haige', 'kopsud_ravimata', 'kopsud_ravitud', 'ravitud'] as const);
+
+const ASTA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#5b6e3a', pale: true };
+
+export const asta: Arc = {
+  id: 'asta',
+  who: 'Asta Kägu',
+  look: { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#5b6e3a' },
+  visits: [
+    {
+      day: 3,
+      slot: 5,
+      id: 'd3-asta',
+      name: 'Asta Kägu',
+      look: ASTA,
+      wants: t('asta.d3.wants'),
+      lines: [
+        { text: t('asta.d3.line1') },
+        { text: t('asta.d3.line2') },
+      ],
+      documents: [
+        idCard({ name: 'Asta Kägu', sex: 'N', born: '1952-07-30', expires: '15.06.2027', photo: photoOf(ASTA) }),
+        sickNote('Asta Kägu', t('asta.d3.doc2_reason'), 1),
+      ],
+      digilugu: [{ date: '2009-04-01', text: t('asta.d3.dl1') }],
+      exam: {
+        kraadiklaas: { result: t('asta.d3.exam_kraadiklaas'), fact: 'exam.temp' },
+        stetoskoop: { result: t('asta.d3.exam_stetoskoop') },
+        spaatel: { result: t('asta.d3.exam_spaatel') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'gripp',
+      wrongReason: t('asta.d3.wrong'),
+      onWrong: { listSize: -10, flag: F.haige },
+      onCorrect: { flag: F.ravitud },
+      recurring: true,
+      reply: { kinnita: t('asta.d3.reply_kinnita') },
+    },
+    {
+      day: 5,
+      slot: 9,
+      id: 'd5-asta-kopsud',
+      name: 'Asta Kägu',
+      look: { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#5b6e3a', pale: true },
+      wants: t('asta.d5_kopsud.wants'),
+      recurring: true,
+      ifFlag: F.haige,
+      maieNote: t('asta.d5_kopsud.maie'),
+      lines: [
+        { text: t('asta.d5_kopsud.line1') },
+        { text: t('asta.d5_kopsud.line2') },
+      ],
+      documents: [
+        idCard({ name: 'Asta Kägu', sex: 'N', born: '1952-07-30', expires: '15.06.2027', photo: { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#5b6e3a' } }),
+        sickNote('Asta Kägu', t('asta.d5_kopsud.doc2_reason'), 7),
+      ],
+      digilugu: [{ date: '2026-12-16', text: t('asta.d5_kopsud.dl1') }],
+      exam: {
+        kraadiklaas: { result: t('asta.d5_kopsud.exam_kraadiklaas') },
+        stetoskoop: { result: t('asta.d5_kopsud.exam_stetoskoop') },
+        vererohk: { result: t('asta.d5_kopsud.exam_vererohk') },
+        spaatel: { result: t('asta.d5_kopsud.exam_spaatel') },
+      },
+      correct: ['saatekiri'],
+      diagnosis: 'kopsupoletik',
+      wrongReason: t('asta.d5_kopsud.wrong'),
+      onCorrect: { flag: F.kopsud_ravitud },
+      onWrong: { flag: F.kopsud_ravimata, listSize: -15, burnout: 8 },
+      reply: {
+        saatekiri: t('asta.d5_kopsud.reply_saatekiri'),
+        kinnita: t('asta.d5_kopsud.reply_kinnita'),
+      },
+    },
+  ],
+  notes: [
+    { flag: F.kopsud_ravimata, text: t('asta.note_kopsud_ravimata') },
+  ],
+  fates: [
+      { when: [F.kopsud_ravimata], tone: 'bad', text: t('asta.fate1') },
+      { when: [F.kopsud_ravitud], tone: 'neutral', text: t('asta.fate2') },
+      { when: [F.ravitud], tone: 'good', text: t('asta.fate3') },
+      { when: [F.haige], tone: 'bad', text: t('asta.fate4') },
+    ],
+};

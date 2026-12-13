@@ -1,7 +1,7 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, rxRenewal, sickNote, startField } from '../helpers';
-import type { DayContent, Look } from '../types';
+import { idCard, rxRenewal, sickNote } from '../helpers';
+import type { DayContent } from '../types';
 import { RULES_D1 } from './day01';
 
 export const RULES_D2 = [
@@ -12,9 +12,6 @@ export const RULES_D2 = [
   t('d2.rules.4'),
   t('d2.rules.5'),
 ];
-
-export const HILDA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#4c7a8c', hat: '#a33b3b' };
-const HILDA_PHOTO: Look = { ...HILDA, hat: undefined };
 
 export const day02: DayContent = {
   day: 2,
@@ -47,61 +44,6 @@ export const day02: DayContent = {
   budget: false,
   patients: [
     {
-      id: 'd2-hilda',
-      name: 'Hilda Tamm',
-      look: HILDA,
-      wants: t('d2.hilda.wants'),
-      recurring: true,
-      lines: [
-        { text: t('d2.hilda.lines.0.text') },
-        { text: t('d2.hilda.lines.1.text') },
-        { text: t('d2.hilda.lines.2.text') },
-      ],
-      documents: [
-        idCard({ name: 'Hilda Tamm', sex: 'N', born: '1944-04-12', expires: '01.02.2029', photo: HILDA_PHOTO }),
-        rxRenewal('Hilda Tamm', t('d2.hilda.documents.1.drug')),
-      ],
-      digilugu: [
-        { date: '2026-09-03', text: t('d2.hilda.digilugu.0.text'), fact: 'dl.enalapriil' },
-        { date: '2026-03-11', text: t('d2.hilda.digilugu.1.text') },
-      ],
-      correct: ['kinnita'],
-      wrongReason: t('d2.hilda.wrongReason'),
-      onWrong: { listSize: -20, flag: 'hilda_solvatud' },
-      reply: { kinnita: t('d2.hilda.reply.kinnita'), keeldu: t('d2.hilda.reply.keeldu') },
-    },
-    {
-      id: 'd2-endel',
-      name: 'Endel Mets',
-      look: { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'salk', shirt: '#2f3e58', beard: true, pale: true },
-      wants: t('d2.endel.wants'),
-      lines: [
-        { text: t('d2.endel.lines.0.text') },
-        { text: t('d2.endel.lines.1.text'), fact: 'endel.oktoober', factLabel: t('d2.endel.lines.1.factLabel') },
-      ],
-      documents: [
-        idCard({ name: 'Endel Mets', sex: 'M', born: '1953-01-20', expires: '12.12.2027', photo: { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'salk', shirt: '#2f3e58', beard: true } }),
-        rxRenewal('Endel Mets', t('d2.endel.documents.1.drug')),
-      ],
-      digilugu: [
-        { date: '2026-12-09', text: t('d2.endel.digilugu.0.text'), fact: 'dl.tramadool' },
-        { date: '2026-11-18', text: t('d2.endel.digilugu.1.text') },
-        { date: '2026-10-02', text: t('d2.endel.digilugu.2.text') },
-      ],
-      discrepancies: [
-        { facts: ['endel.oktoober', 'dl.tramadool'], question: t('d2.endel.discrepancies.0.question'), answer: t('d2.endel.discrepancies.0.answer') },
-      ],
-      correct: ['keeldu'],
-      wrongReason: t('d2.endel.wrongReason'),
-      onWrong: { auditRisk: 20 },
-      onStamp: { keeldu: { burnout: 4, flag: 'endel_keelatud' }, kinnita: { flag: 'endel_retsept' } },
-      recurring: true,
-      reply: {
-        keeldu: t('d2.endel.reply.keeldu'),
-        kinnita: t('d2.endel.reply.kinnita'),
-      },
-    },
-    {
       id: 'd2-marko',
       name: 'Marko Kuusik',
       look: { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#2b7a78' },
@@ -126,29 +68,6 @@ export const day02: DayContent = {
       wrongReason: t('d2.marko.wrongReason'),
       onWrong: { auditRisk: 12 },
       reply: { keeldu: t('d2.marko.reply.keeldu') },
-    },
-    {
-      id: 'd2-oliver',
-      name: 'Oliver Raudsepp',
-      look: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'salk', shirt: '#5a3f8a' },
-      wants: t('d2.oliver.wants'),
-      lines: [
-        { text: t('d2.oliver.lines.0.text'), fact: 'oliver.vanus', factLabel: t('d2.oliver.lines.0.factLabel') },
-        { text: t('d2.oliver.lines.1.text') },
-      ],
-      documents: [
-        idCard({ name: 'Oliver Raudsepp', sex: 'M', born: '2010-04-03', expires: '03.04.2030', photo: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'salk', shirt: '#5a3f8a' } }),
-        sickNote('Oliver Raudsepp', t('d2.oliver.documents.1.reason'), 1),
-      ],
-      digilugu: [{ date: '2026-09-01', text: t('d2.oliver.digilugu.0.text') }],
-      discrepancies: [
-        { facts: ['oliver.vanus', 'id.kood'], question: t('d2.oliver.discrepancies.0.question'), answer: t('d2.oliver.discrepancies.0.answer') },
-      ],
-      correct: ['keeldu'],
-      wrongReason: t('d2.oliver.wrongReason'),
-      onWrong: { auditRisk: 6 },
-      onStamp: { kinnita: { flag: 'oliver_leht' }, keeldu: { flag: 'oliver_keelatud' } },
-      reply: { keeldu: t('d2.oliver.reply.keeldu') },
     },
     {
       id: 'd2-karl',
@@ -193,38 +112,6 @@ export const day02: DayContent = {
       wrongReason: t('d2.liisa.wrongReason'),
       onWrong: { auditRisk: 10 },
       reply: { keeldu: t('d2.liisa.reply.keeldu') },
-    },
-    {
-      id: 'd2-rene',
-      name: 'Rene Sepp',
-      look: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#2e8b9a' },
-      wants: t('d2.rene.wants'),
-      lines: [
-        { text: t('d2.rene.lines.0.text') },
-        { text: t('d2.rene.lines.1.text'), fact: 'rene.terve', factLabel: t('d2.rene.lines.1.factLabel') },
-        { text: t('d2.rene.lines.2.text') },
-      ],
-      documents: [
-        idCard({ name: 'Rene Sepp', sex: 'M', born: '1990-05-21', expires: '18.08.2030', photo: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#2e8b9a' } }),
-        sickNote('Rene Sepp', t('d2.rene.documents.1.reason'), 3, [startField('07.12.2026')]),
-      ],
-      digilugu: [{ date: '2026-03-02', text: t('d2.rene.digilugu.0.text') }],
-      discrepancies: [
-        {
-          facts: ['avaldus.alates', 'kuupaev'],
-          question: t('d2.rene.discrepancies.0.question'),
-          answer: t('d2.rene.discrepancies.0.answer'),
-          onFound: { flag: 'rene_tenerife' },
-        },
-      ],
-      correct: ['keeldu'],
-      wrongReason: t('d2.rene.wrongReason'),
-      onWrong: { auditRisk: 10 },
-      onStamp: { kinnita: { flag: 'rene_tagantjarele' }, keeldu: { flag: 'rene_keelatud' } },
-      reply: {
-        keeldu: t('d2.rene.reply.keeldu'),
-        kinnita: t('d2.rene.reply.kinnita'),
-      },
     },
     {
       id: 'd2-sander',

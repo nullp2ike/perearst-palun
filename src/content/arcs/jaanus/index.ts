@@ -1,0 +1,122 @@
+import { HAIR, SKIN } from '../../../art/patient';
+import { t } from '../../../i18n';
+import { idCard, sickNote, megaNote } from '../../helpers';
+import type { Look } from '../../types';
+import { arcFlags, type Arc } from '../types';
+
+/** Loo lipud: kasuta `F.nimi`, mitte stringi — kirjaviga annab tüübivea. */
+export const F = arcFlags('jaanus', ['aidatud', 'angerjas', 'b_keelatud', 'b_ravitud', 'keelatud', 'teine_leht'] as const);
+
+const JAANUS: Look = { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e8a33d', hat: '#d9632b' };
+const JAANUS_PHOTO: Look = { ...JAANUS, hat: undefined };
+
+export const jaanus: Arc = {
+  id: 'jaanus',
+  who: 'Jaanus Põder',
+  look: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e8a33d', hat: '#d9632b' },
+  visits: [
+    {
+      day: 1,
+      slot: 3,
+      id: 'd1-jaanus',
+      name: 'Jaanus Põder',
+      look: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e8a33d', hat: '#d9632b' },
+      wants: t('jaanus.d1.wants'),
+      recurring: true,
+      lines: [
+        { text: t('jaanus.d1.line1') },
+        { text: t('jaanus.d1.line2') },
+        { text: t('jaanus.d1.line3') },
+      ],
+      documents: [
+        idCard({ name: 'Jaanus Põder', sex: 'M', born: '1986-07-23', expires: '14.03.2028', photo: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e8a33d' } }),
+        sickNote('Jaanus Põder', t('jaanus.d1.doc2_reason'), 5),
+      ],
+      correct: ['keeldu'],
+      wrongReason: t('jaanus.d1.wrong'),
+      onStamp: {
+        kinnita: { flag: F.aidatud, listSize: 5, auditRisk: 5 },
+        keeldu: { flag: F.keelatud, burnout: 5 },
+      },
+      reply: {
+        kinnita: t('jaanus.d1.reply_kinnita'),
+        keeldu: t('jaanus.d1.reply_keeldu'),
+      },
+    },
+    {
+      day: 4,
+      slot: 8,
+      id: 'd4-jaanus-a',
+      name: 'Jaanus Põder',
+      look: JAANUS,
+      wants: t('jaanus.d4_a.wants'),
+      recurring: true,
+      ifFlag: F.aidatud,
+      lines: [
+        { text: t('jaanus.d4_a.line1') },
+        { text: t('jaanus.d4_a.line2') },
+        { text: t('jaanus.d4_a.line3') },
+      ],
+      documents: [
+        idCard({ name: 'Jaanus Põder', sex: 'M', born: '1986-07-23', expires: '14.03.2028', photo: JAANUS_PHOTO }),
+        sickNote('Jaanus Põder', t('jaanus.d4_a.doc2_reason'), 7),
+      ],
+      digilugu: [{ date: '2026-12-14', text: t('jaanus.d4_a.dl1'), fact: 'dl.jaanus' }],
+      exam: {
+        kraadiklaas: { result: t('jaanus.d4_a.exam_kraadiklaas') },
+        stetoskoop: { result: t('jaanus.d4_a.exam_stetoskoop') },
+        vererohk: { result: t('jaanus.d4_a.exam_vererohk') },
+      },
+      correct: ['keeldu'],
+      diagnosis: 'terve',
+      wrongReason: t('jaanus.d4_a.wrong'),
+      onWrong: { auditRisk: 15, flag: F.teine_leht },
+      bribe: { item: t('jaanus.d4_a.bribe_item'), text: t('jaanus.d4_a.bribe_text'), accept: { auditRisk: 10, money: 12, flag: F.angerjas } },
+      reply: { keeldu: t('jaanus.d4_a.reply_keeldu'), kinnita: t('jaanus.d4_a.reply_kinnita') },
+    },
+    {
+      day: 4,
+      slot: 9,
+      id: 'd4-jaanus-b',
+      name: 'Jaanus Põder',
+      look: { ...JAANUS, hat: undefined, shirt: '#e0218a', pale: true },
+      wants: t('jaanus.d4_b.wants'),
+      recurring: true,
+      ifFlag: F.keelatud,
+      lines: [
+        { text: t('jaanus.d4_b.line1') },
+        { text: t('jaanus.d4_b.line2') },
+        { text: t('jaanus.d4_b.line3') },
+      ],
+      documents: [
+        idCard({ name: 'Jaanus Põder', sex: 'M', born: '1986-07-23', expires: '14.03.2028', photo: JAANUS_PHOTO }),
+        sickNote('Jaanus Põder', t('jaanus.d4_b.doc2_reason'), 5),
+        megaNote(t('jaanus.d4_b.doc3_title'), [
+          { label: t('jaanus.d4_b.doc3_extra1_label'), value: t('jaanus.d4_b.doc3_extra1_value') },
+          { label: t('jaanus.d4_b.doc3_extra2_label'), value: t('jaanus.d4_b.doc3_extra2_value') },
+          { label: t('jaanus.d4_b.doc3_extra3_label'), value: t('jaanus.d4_b.doc3_extra3_value') },
+          { label: t('jaanus.d4_b.doc3_extra4_label'), value: t('jaanus.d4_b.doc3_extra4_value') },
+        ]),
+      ],
+      digilugu: [{ date: '2026-12-14', text: t('jaanus.d4_b.dl1') }],
+      exam: {
+        kraadiklaas: { result: t('jaanus.d4_b.exam_kraadiklaas') },
+        stetoskoop: { result: t('jaanus.d4_b.exam_stetoskoop') },
+        vererohk: { result: t('jaanus.d4_b.exam_vererohk') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'gripp',
+      wrongReason: t('jaanus.d4_b.wrong'),
+      onWrong: { listSize: -10, flag: F.b_keelatud },
+      onCorrect: { flag: F.b_ravitud },
+      reply: { kinnita: t('jaanus.d4_b.reply_kinnita'), keeldu: t('jaanus.d4_b.reply_keeldu') },
+    },
+  ],
+  fates: [
+      { when: [F.teine_leht, F.angerjas], tone: 'bad', text: t('jaanus.fate1') },
+      { when: [F.teine_leht], tone: 'neutral', text: t('jaanus.fate2') },
+      { when: [F.aidatud], tone: 'good', text: t('jaanus.fate3') },
+      { when: [F.b_ravitud], tone: 'good', text: t('jaanus.fate4') },
+      { when: [F.keelatud], tone: 'bad', text: t('jaanus.fate5') },
+    ],
+};

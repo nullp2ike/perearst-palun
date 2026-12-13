@@ -15,6 +15,11 @@ export interface IdOpts {
   extra?: DocField[];
 }
 
+/** ID-kaardi foto: sama välimus, aga mitte kahvatu (foto on tehtud tervena). */
+export function photoOf(l: Look): Look {
+  return { ...l, pale: false };
+}
+
 export function idCard(o: IdOpts): Document {
   const code = makeIdCode(o.codeSex ?? o.sex, o.codeBorn ?? o.born, o.serial ?? 271);
   return {

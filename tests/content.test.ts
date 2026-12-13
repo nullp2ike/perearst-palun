@@ -147,3 +147,33 @@ describe('korduvad patsiendid', () => {
     expect(r.find((x) => x.fate.who === 'Endel Mets')).toBeUndefined();
   });
 });
+
+// ---------- Lood (arcs) ----------
+import { ARCS } from '../src/content/arcs';
+
+describe('lood', () => {
+  it('lugude id-d on unikaalsed ja visiidid on õigel päeval', () => {
+    expect(new Set(ARCS.map((a) => a.id)).size).toBe(ARCS.length);
+    for (const a of ARCS)
+      for (const v of a.visits) {
+        expect(v.id.startsWith(`d${v.day}-`), `${v.id} peaks algama d${v.day}-`).toBe(true);
+        expect(DAYS[v.day - 1].patients, `${v.id} puudub päeva ${v.day} järjekorrast`).toContain(v);
+      }
+  });
+
+  it('iga loo lipp algab loo id-ga', () => {
+    const flags = settableFlags();
+    for (const a of ARCS) {
+      const used = [...a.visits.flatMap((v) => [v.ifFlag, v.ifNotFlag]), ...a.fates.flatMap((f) => f.when), ...(a.notes ?? []).map((n) => n.flag)];
+      for (const f of used) if (f && flags.get(f)?.some((src) => a.visits.some((v) => src.startsWith(v.id)))) expect(f.startsWith(`${a.id}_`), f).toBe(true);
+    }
+  });
+
+  it('soo tasakaal: korduvate tegelaste seas on mehi ja naisi võrdselt (±1), üks laps ja üks teismeline', () => {
+    const looks = ARCS.map((a) => a.look);
+    const women = looks.filter((l) => l.sex === 'N').length;
+    expect(Math.abs(women - (looks.length - women))).toBeLessThanOrEqual(1);
+    expect(looks.filter((l) => l.age === 'laps').length).toBeGreaterThanOrEqual(1);
+    expect(looks.filter((l) => l.age === 'teismeline').length).toBeGreaterThanOrEqual(1);
+  });
+});

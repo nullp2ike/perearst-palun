@@ -124,8 +124,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       } else nextBtn.disabled = true;
     }
 
-    function say(who: 'arst' | 'patsient' | 'süsteem' | 'maie', text: string, fact?: string, factLabel?: string) {
-      const name = { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: t('desk.nurse') }[who];
+    function say(who: 'arst' | 'patsient' | 'süsteem' | 'maie', text: string, fact?: string, factLabel?: string, speaker?: string) {
+      const label = speaker && speaker[0].toUpperCase() + speaker.slice(1);
+      const name = label ?? { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: t('desk.nurse') }[who];
       const inner = fact ? `<span class="fact" data-fact="${fact}" data-label="${esc(factLabel ?? text)}">${esc(text)}</span>` : esc(text);
       const line = el(`<div class="line line-${who}">${name ? `<b>${esc(name)}:</b> ` : ''}${inner}</div>`);
       dialog.appendChild(line);
@@ -269,7 +270,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           if (found.has(k)) return;
           found.add(k);
           say('arst', d.question);
-          say('patsient', d.answer);
+          say('patsient', d.answer, undefined, undefined, current?.companion);
           applyEffects(s, d.onFound);
           spend(COST.question);
           flash(scene, t('desk.found'), 'good');
@@ -351,7 +352,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const seenKey = `nahtud:${current.name}`;
       const returning = !!current.recurring && s.flags.includes(seenKey);
       if (current.recurring && !returning) s.flags.push(seenKey);
-      nameplate.innerHTML = `${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(t('desk.wants', { name: current.name, wants: current.wants }))}`;
+      nameplate.innerHTML = `${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(current.companion ? t('desk.withCompanion', { name: current.name, companion: current.companion, wants: current.wants }) : t('desk.wants', { name: current.name, wants: current.wants }))}`;
       applyEffects(s, current.onArrive);
       dialog.innerHTML = '';
       hud();
@@ -359,7 +360,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         if (!current) return;
         if (current.maieNote) say('maie', current.maieNote);
         current.lines.forEach((l, i) =>
-          setTimeout(() => current && say('patsient', l.text, l.fact, l.factLabel), 350 * i),
+          setTimeout(() => current && say('patsient', l.text, l.fact, l.factLabel, current.companion && !l.byPatient ? current.companion : undefined), 350 * i),
         );
         current.documents.forEach((d, i) => setTimeout(() => current && placeDoc(d, i), 250 + i * 220));
         if (current.bribe) setTimeout(() => current?.bribe && placeBribe(current), 900);
@@ -487,7 +488,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const mark = el(`<div class="stamp-mark mark-${stamp}">${esc(STAMP_MARK[stamp])}</div>`);
       (target ?? surface).appendChild(mark);
       const reply = c.reply?.[stamp];
-      if (reply) say('patsient', reply);
+      if (reply) say('patsient', reply, undefined, undefined, c.companion);
 
       setTimeout(() => {
         portrait.classList.remove('enter');

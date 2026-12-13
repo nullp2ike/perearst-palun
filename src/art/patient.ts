@@ -34,13 +34,22 @@ export function patientSvg(l: Look, opts: { small?: boolean } = {}): string {
   }
 
   const eyeY = 104;
-  const eyes = `<ellipse cx="78" cy="${eyeY}" rx="6" ry="${l.age === 'vana' ? 4 : 6}" fill="#2a2a2a"/>
-    <ellipse cx="122" cy="${eyeY}" rx="6" ry="${l.age === 'vana' ? 4 : 6}" fill="#2a2a2a"/>
+  const child = l.age === 'laps';
+  const eyeR = child ? 8 : 6;
+  const eyes = `<ellipse cx="78" cy="${eyeY}" rx="${eyeR}" ry="${l.age === 'vana' ? 4 : eyeR}" fill="#2a2a2a"/>
+    <ellipse cx="122" cy="${eyeY}" rx="${eyeR}" ry="${l.age === 'vana' ? 4 : eyeR}" fill="#2a2a2a"/>
+    ${child ? `<circle cx="${80}" cy="${eyeY - 2}" r="2.5" fill="#fff"/><circle cx="${124}" cy="${eyeY - 2}" r="2.5" fill="#fff"/>` : ''}
     <path d="M66 ${eyeY - 14} Q78 ${eyeY - 20} 90 ${eyeY - 14}" stroke="${shade(hair, -20)}" stroke-width="4" fill="none" stroke-linecap="round"/>
     <path d="M110 ${eyeY - 14} Q122 ${eyeY - 20} 134 ${eyeY - 14}" stroke="${shade(hair, -20)}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   const wrinkles =
     l.age === 'vana'
       ? `<path d="M60 ${eyeY + 2} l-8 4 M140 ${eyeY + 2} l8 4 M84 70 q16 -5 32 0" stroke="${shade(skin, -30)}" stroke-width="2" fill="none"/>`
+      : '';
+  // Lapsel roosad põsed, teismelisel paar vistrikku.
+  const cheeks = child
+    ? `<circle cx="64" cy="128" r="10" fill="#f08a8a" opacity="0.45"/><circle cx="136" cy="128" r="10" fill="#f08a8a" opacity="0.45"/>`
+    : l.age === 'teismeline'
+      ? `<circle cx="66" cy="126" r="2.5" fill="${shade(skin, -40)}"/><circle cx="132" cy="132" r="2" fill="${shade(skin, -40)}"/><circle cx="118" cy="74" r="2" fill="${shade(skin, -40)}"/>`
       : '';
   const nose = `<path d="M100 108 Q94 128 100 132 Q106 132 108 128" stroke="${shade(skin, -30)}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   const mouth = l.pale
@@ -49,7 +58,7 @@ export function patientSvg(l: Look, opts: { small?: boolean } = {}): string {
   const sweat = l.pale
     ? `<path d="M146 78 q5 9 0 13 q-5 -4 0 -13" fill="#a8d4f0"/><path d="M58 84 q4 7 0 10 q-4 -3 0 -10" fill="#a8d4f0"/>`
     : '';
-  const beard = l.beard
+  const beard = l.beard && !child
     ? `<path d="M50 120 Q56 180 100 182 Q144 180 150 120 Q140 150 100 156 Q60 150 50 120 Z" fill="${hair}"/>`
     : '';
   const glasses = l.glasses
@@ -60,8 +69,11 @@ export function patientSvg(l: Look, opts: { small?: boolean } = {}): string {
     : '';
 
   const size = opts.small ? 'width="100%" height="100%"' : 'width="100%" height="100%"';
+  // Laps ja teismeline on väiksemad: kogu kuju skaleeritakse alumise serva keskelt.
+  const scale = child ? 0.74 : l.age === 'teismeline' ? 0.9 : 1;
+  const figure = `${hairBack}${shoulders}${neck}${ears}${head}${wrinkles}${cheeks}${eyes}${nose}${beard}${mouth}${sweat}${glasses}${l.hat ? hat : hairFront}`;
   return `<svg viewBox="0 0 200 240" ${size} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    ${hairBack}${shoulders}${neck}${ears}${head}${wrinkles}${eyes}${nose}${beard}${mouth}${sweat}${glasses}${l.hat ? hat : hairFront}
+    ${scale === 1 ? figure : `<g transform="translate(100 240) scale(${scale}) translate(-100 -240)">${figure}</g>`}
   </svg>`;
 }
 

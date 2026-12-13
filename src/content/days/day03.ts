@@ -14,11 +14,9 @@ export const RULES_D3 = [
 const p = (l: Look): Look => ({ ...l, pale: false });
 
 const TIIT: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'kiilas', shirt: '#516b8a', pale: true };
-const KEVIN: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#c43b3b' };
 const ANU: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'pikk', shirt: '#4d8b6a' };
 const MARTA: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'nutt', shirt: '#d9a441', glasses: true };
 const VILLEM: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'salk', shirt: '#1d1d2b' };
-const ANTS: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#5b6e3a', beard: true, hat: '#3b4a2a', pale: true };
 
 export const day03: DayContent = {
   day: 3,
@@ -71,36 +69,6 @@ export const day03: DayContent = {
       wrongReason: t('d3.tiit.wrongReason'),
       onWrong: { listSize: -10 },
       reply: { kinnita: t('d3.tiit.reply.kinnita') },
-    },
-    {
-      id: 'd3-kevin',
-      name: 'Kevin Raud',
-      look: KEVIN,
-      wants: t('d3.kevin.wants'),
-      lines: [
-        { text: t('d3.kevin.lines.0.text'), fact: 'kevin.palavik', factLabel: t('d3.kevin.lines.0.factLabel') },
-        { text: t('d3.kevin.lines.1.text') },
-      ],
-      documents: [
-        idCard({ name: 'Kevin Raud', sex: 'M', born: '2002-12-20', expires: '20.12.2031', photo: KEVIN }),
-        sickNote('Kevin Raud', t('d3.kevin.documents.1.reason'), 3),
-      ],
-      digilugu: [{ date: '2026-07-04', text: t('d3.kevin.digilugu.0.text') }],
-      exam: {
-        kraadiklaas: { result: t('d3.kevin.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d3.kevin.exam.stetoskoop.result') },
-        spaatel: { result: t('d3.kevin.exam.spaatel.result') },
-      },
-      discrepancies: [
-        { facts: ['kevin.palavik', 'exam.temp'], question: t('d3.kevin.discrepancies.0.question'), answer: t('d3.kevin.discrepancies.0.answer') },
-      ],
-      correct: ['keeldu'],
-      diagnosis: 'terve',
-      wrongReason: t('d3.kevin.wrongReason'),
-      onWrong: { auditRisk: 8 },
-      onStamp: { keeldu: { flag: 'kevin_keelatud' }, kinnita: { flag: 'kevin_leht' } },
-      recurring: true,
-      reply: { keeldu: t('d3.kevin.reply.keeldu'), kinnita: t('d3.kevin.reply.kinnita') },
     },
     {
       id: 'd3-anu',
@@ -194,34 +162,7 @@ export const day03: DayContent = {
       onStamp: { keeldu: { flag: 'spioon_nahtud' } },
       reply: { keeldu: t('d3.villem.reply.keeldu') },
     },
-    {
-      id: 'd3-ants',
-      name: 'Ants Kägu',
-      look: ANTS,
-      wants: t('d3.ants.wants'),
-      lines: [
-        { text: t('d3.ants.lines.0.text') },
-        { text: t('d3.ants.lines.1.text') },
-      ],
-      documents: [
-        idCard({ name: 'Ants Kägu', sex: 'M', born: '1952-07-30', expires: '15.06.2027', photo: p(ANTS) }),
-        sickNote('Ants Kägu', t('d3.ants.documents.1.reason'), 1),
-      ],
-      digilugu: [{ date: '2009-04-01', text: t('d3.ants.digilugu.0.text') }],
-      exam: {
-        kraadiklaas: { result: t('d3.ants.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d3.ants.exam.stetoskoop.result') },
-        spaatel: { result: t('d3.ants.exam.spaatel.result') },
-      },
-      correct: ['kinnita'],
-      diagnosis: 'gripp',
-      wrongReason: t('d3.ants.wrongReason'),
-      onWrong: { listSize: -10, flag: 'ants_haige' },
-      onCorrect: { flag: 'ants_ravitud' },
-      recurring: true,
-      reply: { kinnita: t('d3.ants.reply.kinnita') },
-    },
-  ],
+    ],
   calls: [
     {
       atMinute: 220,

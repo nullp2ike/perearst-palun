@@ -22,7 +22,7 @@ export interface GameState {
   stats: { correct: number; wrong: number; seen: number };
 }
 
-export const SAVE_KEY = 'perearst-palun-save-v1';
+export const SAVE_KEY = 'perearst-palun-save-v2';
 
 export function newGame(): GameState {
   return {

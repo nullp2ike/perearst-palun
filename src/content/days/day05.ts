@@ -2,7 +2,6 @@ import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, referralRequest, rxRenewal, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
-import { HILDA } from './day02';
 import { RULES_D4 } from './day04';
 
 export const RULES_D5 = [
@@ -13,7 +12,6 @@ export const RULES_D5 = [
 ];
 
 const MART: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#3c5a99' };
-const URMAS: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#7a3b2e', beard: true, pale: true };
 const HELJU: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#b5495b', glasses: true, pale: true };
 const KERTU: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#2f2f2f', glasses: true };
 const OSKAR: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'salk', shirt: '#4b6b4b', pale: true };
@@ -76,40 +74,6 @@ export const day05: DayContent = {
       wrongReason: t('d5.mart.wrongReason'),
       onWrong: { auditRisk: 10 },
       reply: { keeldu: t('d5.mart.reply.keeldu'), kiirabi: t('d5.mart.reply.kiirabi') },
-    },
-    {
-      id: 'd5-urmas',
-      name: 'Urmas Kivi',
-      look: URMAS,
-      wants: t('d5.urmas.wants'),
-      lines: [
-        { text: t('d5.urmas.lines.0.text') },
-        { text: t('d5.urmas.lines.1.text') },
-        { text: t('d5.urmas.lines.2.text') },
-      ],
-      documents: [
-        idCard({ name: 'Urmas Kivi', sex: 'M', born: '1968-01-11', expires: '22.06.2028', photo: { ...URMAS, pale: false } }),
-        sickNote('Urmas Kivi', t('d5.urmas.documents.1.reason'), 1),
-      ],
-      digilugu: [
-        { date: '2025-10-03', text: t('d5.urmas.digilugu.0.text') },
-        { date: '2024-05-19', text: t('d5.urmas.digilugu.1.text') },
-      ],
-      exam: {
-        kraadiklaas: { result: t('d5.urmas.exam.kraadiklaas.result') },
-        stetoskoop: { result: t('d5.urmas.exam.stetoskoop.result') },
-        vererohk: { result: t('d5.urmas.exam.vererohk.result'), fact: 'exam.rr' },
-        spaatel: { result: t('d5.urmas.exam.spaatel.result') },
-      },
-      correct: ['kiirabi'],
-      diagnosis: 'infarkt',
-      wrongReason: t('d5.urmas.wrongReason'),
-      onWrong: { listSize: -30, burnout: 20, flag: 'urmas_suri' },
-      onCorrect: { listSize: 10, burnout: -5, flag: 'urmas_paastetud' },
-      reply: {
-        kiirabi: t('d5.urmas.reply.kiirabi'),
-        kinnita: t('d5.urmas.reply.kinnita'),
-      },
     },
     {
       id: 'd5-helju',
@@ -211,153 +175,6 @@ export const day05: DayContent = {
       wrongReason: t('d5.siiri.wrongReason'),
       onWrong: { auditRisk: 12 },
       reply: { keeldu: t('d5.siiri.reply.keeldu') },
-    },
-    {
-      id: 'd5-hilda-hadaolukord',
-      name: 'Hilda Tamm',
-      look: { ...HILDA, pale: true },
-      wants: t('d5.hilda-hadaolukord.wants'),
-      recurring: true,
-      ifFlag: 'hilda_suunamata',
-      maieNote: t('d5.hilda-hadaolukord.maieNote'),
-      lines: [
-        { text: t('d5.hilda-hadaolukord.lines.0.text') },
-        { text: t('d5.hilda-hadaolukord.lines.1.text') },
-        { text: t('d5.hilda-hadaolukord.lines.2.text') },
-      ],
-      documents: [
-        idCard({ name: 'Hilda Tamm', sex: 'N', born: '1944-04-12', expires: '01.02.2029', photo: { ...HILDA, hat: undefined } }),
-        rxRenewal('Hilda Tamm', t('d5.hilda-hadaolukord.documents.1.drug')),
-      ],
-      digilugu: [
-        { date: '2026-12-17', text: t('d5.hilda-hadaolukord.digilugu.0.text') },
-        { date: '2026-03-11', text: t('d5.hilda-hadaolukord.digilugu.1.text') },
-      ],
-      exam: {
-        kraadiklaas: { result: t('d5.hilda-hadaolukord.exam.kraadiklaas.result') },
-        stetoskoop: { result: t('d5.hilda-hadaolukord.exam.stetoskoop.result') },
-        vererohk: { result: t('d5.hilda-hadaolukord.exam.vererohk.result') },
-      },
-      correct: ['kiirabi'],
-      diagnosis: 'infarkt',
-      wrongReason: t('d5.hilda-hadaolukord.wrongReason'),
-      onCorrect: { flag: 'hilda_paastetud', burnout: 5 },
-      onWrong: { flag: 'hilda_suri', listSize: -40, burnout: 25 },
-      reply: {
-        kiirabi: t('d5.hilda-hadaolukord.reply.kiirabi'),
-        kinnita: t('d5.hilda-hadaolukord.reply.kinnita'),
-      },
-    },
-    {
-      id: 'd5-kevin-haige',
-      name: 'Kevin Raud',
-      look: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#c43b3b', pale: true },
-      wants: t('d5.kevin-haige.wants'),
-      recurring: true,
-      ifFlag: 'kevin_keelatud',
-      maieNote: t('d5.kevin-haige.maieNote'),
-      lines: [
-        { text: t('d5.kevin-haige.lines.0.text') },
-        { text: t('d5.kevin-haige.lines.1.text') },
-      ],
-      documents: [
-        idCard({ name: 'Kevin Raud', sex: 'M', born: '2002-12-20', expires: '20.12.2031', photo: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#c43b3b' } }),
-        sickNote('Kevin Raud', t('d5.kevin-haige.documents.1.reason'), 5),
-      ],
-      digilugu: [{ date: '2026-12-16', text: t('d5.kevin-haige.digilugu.0.text') }],
-      exam: {
-        kraadiklaas: { result: t('d5.kevin-haige.exam.kraadiklaas.result') },
-        stetoskoop: { result: t('d5.kevin-haige.exam.stetoskoop.result') },
-        vererohk: { result: t('d5.kevin-haige.exam.vererohk.result') },
-        spaatel: { result: t('d5.kevin-haige.exam.spaatel.result') },
-      },
-      correct: ['kinnita'],
-      diagnosis: 'gripp',
-      wrongReason: t('d5.kevin-haige.wrongReason'),
-      onCorrect: { flag: 'kevin_ravitud' },
-      onWrong: { flag: 'kevin_umbusk', listSize: -10 },
-      reply: {
-        kinnita: t('d5.kevin-haige.reply.kinnita'),
-        keeldu: t('d5.kevin-haige.reply.keeldu'),
-      },
-    },
-    {
-      id: 'd5-kevin-jalle',
-      name: 'Kevin Raud',
-      look: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#1c1c1c' },
-      wants: t('d5.kevin-jalle.wants'),
-      recurring: true,
-      ifFlag: 'kevin_leht',
-      onArrive: { auditRisk: 10 },
-      maieNote: t('d5.kevin-jalle.maieNote'),
-      lines: [
-        { text: t('d5.kevin-jalle.lines.0.text') },
-        { text: t('d5.kevin-jalle.lines.1.text'), fact: 'kevin.palavik2', factLabel: t('d5.kevin-jalle.lines.1.factLabel') },
-      ],
-      documents: [
-        idCard({ name: 'Kevin Raud', sex: 'M', born: '2002-12-20', expires: '20.12.2031', photo: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#c43b3b' } }),
-        sickNote('Kevin Raud', t('d5.kevin-jalle.documents.1.reason'), 3),
-        {
-          kind: 'muu',
-          title: t('d5.kevin-jalle.documents.2.title'),
-          fields: [
-            { label: t('d5.kevin-jalle.documents.2.fields.0.label'), value: t('d5.kevin-jalle.documents.2.fields.0.value') },
-            { label: t('d5.kevin-jalle.documents.2.fields.1.label'), value: t('d5.kevin-jalle.documents.2.fields.1.value'), fact: 'insta' },
-          ],
-        },
-      ],
-      digilugu: [{ date: '2026-12-16', text: t('d5.kevin-jalle.digilugu.0.text'), fact: 'dl.kevin' }],
-      exam: {
-        kraadiklaas: { result: t('d5.kevin-jalle.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d5.kevin-jalle.exam.stetoskoop.result') },
-        vererohk: { result: t('d5.kevin-jalle.exam.vererohk.result') },
-      },
-      discrepancies: [
-        { facts: ['kevin.palavik2', 'exam.temp'], question: t('d5.kevin-jalle.discrepancies.0.question'), answer: t('d5.kevin-jalle.discrepancies.0.answer') },
-        { facts: ['dl.kevin', 'insta'], question: t('d5.kevin-jalle.discrepancies.1.question'), answer: t('d5.kevin-jalle.discrepancies.1.answer'), onFound: { flag: 'kevin_paljastatud' } },
-      ],
-      correct: ['keeldu'],
-      diagnosis: 'terve',
-      wrongReason: t('d5.kevin-jalle.wrongReason'),
-      onWrong: { auditRisk: 15, flag: 'kevin_leht2' },
-      onCorrect: { flag: 'kevin_lopuks_ei' },
-      reply: {
-        keeldu: t('d5.kevin-jalle.reply.keeldu'),
-        kinnita: t('d5.kevin-jalle.reply.kinnita'),
-      },
-    },
-    {
-      id: 'd5-ants-kopsud',
-      name: 'Ants Kägu',
-      look: { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#5b6e3a', beard: true, hat: '#3b4a2a', pale: true },
-      wants: t('d5.ants-kopsud.wants'),
-      recurring: true,
-      ifFlag: 'ants_haige',
-      maieNote: t('d5.ants-kopsud.maieNote'),
-      lines: [
-        { text: t('d5.ants-kopsud.lines.0.text') },
-        { text: t('d5.ants-kopsud.lines.1.text') },
-      ],
-      documents: [
-        idCard({ name: 'Ants Kägu', sex: 'M', born: '1952-07-30', expires: '15.06.2027', photo: { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#5b6e3a', beard: true } }),
-        sickNote('Ants Kägu', t('d5.ants-kopsud.documents.1.reason'), 7),
-      ],
-      digilugu: [{ date: '2026-12-16', text: t('d5.ants-kopsud.digilugu.0.text') }],
-      exam: {
-        kraadiklaas: { result: t('d5.ants-kopsud.exam.kraadiklaas.result') },
-        stetoskoop: { result: t('d5.ants-kopsud.exam.stetoskoop.result') },
-        vererohk: { result: t('d5.ants-kopsud.exam.vererohk.result') },
-        spaatel: { result: t('d5.ants-kopsud.exam.spaatel.result') },
-      },
-      correct: ['saatekiri'],
-      diagnosis: 'kopsupoletik',
-      wrongReason: t('d5.ants-kopsud.wrongReason'),
-      onCorrect: { flag: 'ants_kopsud_ravitud' },
-      onWrong: { flag: 'ants_kopsud_ravimata', listSize: -15, burnout: 8 },
-      reply: {
-        saatekiri: t('d5.ants-kopsud.reply.saatekiri'),
-        kinnita: t('d5.ants-kopsud.reply.kinnita'),
-      },
     },
     {
       id: 'd5-kristjan',

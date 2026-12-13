@@ -4,9 +4,9 @@ import { d3 } from './content/d3';
 import { d4 } from './content/d4';
 import { d5 } from './content/d5';
 import { endings } from './content/endings';
-import { fates } from './content/fates';
+import { arcsEt } from '../../content/arcs/et';
 import { ref } from './content/ref';
 import { ui } from './ui';
 
 /** Eesti keel — lähtekeel. Kõik võtmed peavad siin olemas olema. */
-export const et = { ...ui, ...ref, ...endings, ...fates, ...d1, ...d2, ...d3, ...d4, ...d5 };
+export const et = { ...ui, ...ref, ...endings, ...arcsEt, ...d1, ...d2, ...d3, ...d4, ...d5 };

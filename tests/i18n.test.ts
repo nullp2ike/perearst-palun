@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { LOCALES, t, type TKey } from '../src/i18n';
 import { et } from '../src/i18n/et';
 
-const SOURCES = import.meta.glob<string>(['../src/**/*.ts', '!../src/i18n/**'], { query: '?raw', import: 'default', eager: true });
+const SOURCES = import.meta.glob<string>(['../src/**/*.ts', '!../src/i18n/**', '!../src/**/et.ts'], { query: '?raw', import: 'default', eager: true });
 
 describe('i18n', () => {
   it('interpoleerib kohatäited', () => {
