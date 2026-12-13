@@ -31,6 +31,11 @@ export const oliver: Arc = {
         { facts: ['oliver.vanus', 'id.kood'], question: t('oliver.d2.q1'), answer: t('oliver.d2.a1') },
       ],
       correct: ['keeldu'],
+      followUps: [
+        { question: t('oliver.d2.followUps.0.question'), answer: t('oliver.d2.followUps.0.answer'), value: 'halb', effects: { listSize: -5 } },
+        { question: t('oliver.d2.followUps.1.question'), answer: t('oliver.d2.followUps.1.answer'), value: 'tühi' },
+        { question: t('oliver.d2.followUps.2.question'), answer: t('oliver.d2.followUps.2.answer'), value: 'abi' },
+      ],
       wrongReason: t('oliver.d2.wrong'),
       onWrong: { auditRisk: 6 },
       onStamp: { kinnita: { flag: F.leht }, keeldu: { flag: F.keelatud } },
@@ -64,6 +69,11 @@ export const oliver: Arc = {
       },
       correct: ['kinnita'],
       diagnosis: 'kulmetus',
+      followUps: [
+        { question: t('oliver.d4_ulle.followUps.0.question'), answer: t('oliver.d4_ulle.followUps.0.answer'), value: 'tühi' },
+        { question: t('oliver.d4_ulle.followUps.1.question'), answer: t('oliver.d4_ulle.followUps.1.answer'), value: 'halb', effects: { listSize: -5 } },
+        { question: t('oliver.d4_ulle.followUps.2.question'), answer: t('oliver.d4_ulle.followUps.2.answer'), value: 'tühi' },
+      ],
       wrongReason: t('oliver.d4_ulle.wrong'),
       onWrong: { listSize: -15 },
       reply: {

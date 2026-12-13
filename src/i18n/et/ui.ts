@@ -69,6 +69,8 @@ export const ui = {
   'desk.returning': '🔁 Tuttav',
   'desk.wants': '{name} · soovib: {wants}',
   'desk.withCompanion': '{name} · koos: {companion} · soovib: {wants}',
+  'desk.followUpHead': 'Küsi lisaks (üks küsimus, +{min} min):',
+  'desk.followUpOffended': 'Patsient solvus — sellest räägitakse külas.',
   'desk.photoLabel': 'ID-kaardi foto',
   'desk.copyEvidence': '📎 Kopeeri tõendite kausta',
   'desk.copied': '📁 Kopeeritud',

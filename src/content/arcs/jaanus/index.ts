@@ -33,6 +33,11 @@ export const jaanus: Arc = {
         sickNote('Jaanus Põder', t('jaanus.d1.doc2_reason'), 5),
       ],
       correct: ['keeldu'],
+      followUps: [
+        { question: t('jaanus.d1.followUps.0.question'), answer: t('jaanus.d1.followUps.0.answer'), value: 'tühi' },
+        { question: t('jaanus.d1.followUps.1.question'), answer: t('jaanus.d1.followUps.1.answer'), value: 'abi' },
+        { question: t('jaanus.d1.followUps.2.question'), answer: t('jaanus.d1.followUps.2.answer'), value: 'halb', effects: { burnout: 3 } },
+      ],
       wrongReason: t('jaanus.d1.wrong'),
       onStamp: {
         kinnita: { flag: F.aidatud, listSize: 5, auditRisk: 5 },
@@ -69,6 +74,11 @@ export const jaanus: Arc = {
       },
       correct: ['keeldu'],
       diagnosis: 'terve',
+      followUps: [
+        { question: t('jaanus.d4_a.followUps.0.question'), answer: t('jaanus.d4_a.followUps.0.answer'), value: 'halb', effects: { listSize: -5 } },
+        { question: t('jaanus.d4_a.followUps.1.question'), answer: t('jaanus.d4_a.followUps.1.answer'), value: 'tühi' },
+        { question: t('jaanus.d4_a.followUps.2.question'), answer: t('jaanus.d4_a.followUps.2.answer'), value: 'abi' },
+      ],
       wrongReason: t('jaanus.d4_a.wrong'),
       onWrong: { auditRisk: 15, flag: F.teine_leht },
       bribe: { item: t('jaanus.d4_a.bribe_item'), text: t('jaanus.d4_a.bribe_text'), accept: { auditRisk: 10, money: 12, flag: F.angerjas } },
@@ -106,6 +116,11 @@ export const jaanus: Arc = {
       },
       correct: ['kinnita'],
       diagnosis: 'gripp',
+      followUps: [
+        { question: t('jaanus.d4_b.followUps.0.question'), answer: t('jaanus.d4_b.followUps.0.answer'), value: 'abi' },
+        { question: t('jaanus.d4_b.followUps.1.question'), answer: t('jaanus.d4_b.followUps.1.answer'), value: 'tühi' },
+        { question: t('jaanus.d4_b.followUps.2.question'), answer: t('jaanus.d4_b.followUps.2.answer'), value: 'abi' },
+      ],
       wrongReason: t('jaanus.d4_b.wrong'),
       onWrong: { listSize: -10, flag: F.b_keelatud },
       onCorrect: { flag: F.b_ravitud },

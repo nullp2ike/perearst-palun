@@ -1,0 +1,15 @@
+// `npm run sim`: prindib iga valmis mängija läbimängu ja lõppude jaotuse.
+import { it } from 'vitest';
+import { endingSpread, simulate, sometimesRight, STRATEGIES } from './simulate';
+
+it('playtest', () => {
+  for (const st of STRATEGIES) {
+    const r = simulate(st);
+    console.log(`\n### ${st.name} → ${r.ending}`);
+    console.table(r.days.map(({ correct: _c, ...d }) => d));
+    const tones = r.fates.reduce<Record<string, number>>((acc, f) => ({ ...acc, [f.tone]: (acc[f.tone] ?? 0) + 1 }), {});
+    console.log('fates:', JSON.stringify(tones));
+  }
+  console.log('\n### Endings over 300 runs');
+  for (const acc of [0.9, 0.8, 0.7, 0.6, 0.5]) console.log(`${acc * 100}% right:`, JSON.stringify(endingSpread(sometimesRight(acc), 300)));
+});

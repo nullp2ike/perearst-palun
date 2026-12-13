@@ -37,6 +37,11 @@ export const asta: Arc = {
       },
       correct: ['kinnita'],
       diagnosis: 'gripp',
+      followUps: [
+        { question: t('asta.d3.followUps.0.question'), answer: t('asta.d3.followUps.0.answer'), value: 'abi' },
+        { question: t('asta.d3.followUps.1.question'), answer: t('asta.d3.followUps.1.answer'), value: 'halb', effects: { listSize: -5 } },
+        { question: t('asta.d3.followUps.2.question'), answer: t('asta.d3.followUps.2.answer'), value: 'tühi' },
+      ],
       wrongReason: t('asta.d3.wrong'),
       onWrong: { listSize: -10, flag: F.haige },
       onCorrect: { flag: F.ravitud },
@@ -70,6 +75,11 @@ export const asta: Arc = {
       },
       correct: ['saatekiri'],
       diagnosis: 'kopsupoletik',
+      followUps: [
+        { question: t('asta.d5_kopsud.followUps.0.question'), answer: t('asta.d5_kopsud.followUps.0.answer'), value: 'halb', effects: { burnout: 4 } },
+        { question: t('asta.d5_kopsud.followUps.1.question'), answer: t('asta.d5_kopsud.followUps.1.answer'), value: 'abi' },
+        { question: t('asta.d5_kopsud.followUps.2.question'), answer: t('asta.d5_kopsud.followUps.2.answer'), value: 'abi' },
+      ],
       wrongReason: t('asta.d5_kopsud.wrong'),
       onCorrect: { flag: F.kopsud_ravitud },
       onWrong: { flag: F.kopsud_ravimata, listSize: -15, burnout: 8 },

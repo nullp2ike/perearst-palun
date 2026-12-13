@@ -42,6 +42,11 @@ export const urmas: Arc = {
       },
       correct: ['kiirabi'],
       diagnosis: 'infarkt',
+      followUps: [
+        { question: t('urmas.d5.followUps.0.question'), answer: t('urmas.d5.followUps.0.answer'), value: 'abi' },
+        { question: t('urmas.d5.followUps.1.question'), answer: t('urmas.d5.followUps.1.answer'), value: 'abi' },
+        { question: t('urmas.d5.followUps.2.question'), answer: t('urmas.d5.followUps.2.answer'), value: 'abi' },
+      ],
       wrongReason: t('urmas.d5.wrong'),
       onWrong: { listSize: -30, burnout: 20, flag: F.suri },
       onCorrect: { listSize: 10, burnout: -5, flag: F.paastetud },

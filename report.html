@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Story map</title>
+    <meta name="claude:search" content="A story map for the satirical Estonian family-doctor desk game Perearst, palun, generated from the game's content. It shows recurring characters' arcs as day-by-day swimlanes with branch conditions and fates, the flags that connect decisions to consequences, every patient case in a filterable table, the days' rule unlocks, endings and economy numbers. Like a narrative design document or quest-flow chart." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="band top">
+      <p class="kicker">Perearst, palun · story map</p>
+      <h1 id="headline">Loading the game's content…</h1>
+      <div class="figs" id="figs"></div>
+      <nav class="scroll links">
+        <a href="#arcs">Story arcs</a><a href="#flags">Flags</a><a href="#days">Days</a><a href="#cases">All cases</a><a href="#endings">Endings</a><a href="#mechanics">Mechanics</a><a href="#cast">Cast</a>
+      </nav>
+    </header>
+
+    <section class="band" id="arcs">
+      <h2>Story arcs: who comes back, when, and why</h2>
+      <p class="lead">Each row is a recurring character. A card is one visit; a dashed card only appears if its condition holds. Arrows show the flags each decision sets, which later visits, calls, evening notes and fates read.</p>
+      <div class="scroll"><div class="lanes" id="lanes"></div></div>
+    </section>
+
+    <section class="band alt" id="flags">
+      <h2>Flags: decisions and their consequences</h2>
+      <p class="lead">Every flag the game can set, where it is set and what reads it. Flags nothing reads are marked: they are free hooks for later days.</p>
+      <div class="scroll"><table class="stack" id="flagTable"></table></div>
+    </section>
+
+    <section class="band" id="days">
+      <h2>Days: one new rule or tool each morning</h2>
+      <div class="days" id="dayCards"></div>
+    </section>
+
+    <section class="band alt" id="cases">
+      <h2>All cases</h2>
+      <div class="filters">
+        <label>Day <select id="fDay"><option value="">All</option></select></label>
+        <label>Search <input id="fText" type="search" placeholder="name, flag, want…" /></label>
+        <label class="check"><input id="fArc" type="checkbox" /> Story arcs only</label>
+        <label class="check"><input id="fCond" type="checkbox" /> Conditional only</label>
+        <span id="fCount" class="muted"></span>
+      </div>
+      <div class="scroll"><table class="stack" id="caseTable"></table></div>
+    </section>
+
+    <section class="band" id="endings">
+      <h2>Endings</h2>
+      <div class="scroll"><table class="stack" id="endTable"></table></div>
+    </section>
+
+    <section class="band alt" id="mechanics">
+      <h2>Mechanics and numbers</h2>
+      <div class="mech" id="mech"></div>
+    </section>
+
+    <section class="band" id="cast">
+      <h2>Cast balance</h2>
+      <div class="cast" id="castBars"></div>
+    </section>
+
+    <footer class="band foot"><p class="muted">Generated from <code>src/content</code> at load. Run <code>npm run dev</code> and open <code>/report.html</code> for the current state.</p></footer>
+
+    <script type="module" src="/src/report/main.ts"></script>
+  </body>
+</html>

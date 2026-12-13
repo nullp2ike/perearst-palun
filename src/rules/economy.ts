@@ -71,12 +71,16 @@ export function applyFamily(s: GameState, ch: EveningChoice): string[] {
   return notes;
 }
 
+/** Lõpud, mis käivituvad näitajate piirväärtustest (kontrollitakse igal õhtul selles järjekorras). */
+export const ENDING_RULES: { ending: string; stat: string; test: string; hit: (s: GameState) => boolean }[] = [
+  { ending: 'labipolemine', stat: 'Läbipõlemine', test: '≥ 100', hit: (s) => s.burnout >= 100 },
+  { ending: 'litsents', stat: 'Auditirisk', test: '≥ 100', hit: (s) => s.auditRisk >= 100 },
+  { ending: 'pankrot', stat: 'Raha', test: '< −60 €', hit: (s) => s.money < -60 },
+  { ending: 'pere_lahkus', stat: 'Pere nälgib', test: '≥ 3 päeva järjest', hit: (s) => s.family.hungry >= 3 },
+  { ending: 'nimistu_kadunud', stat: 'Nimistu', test: '< 900 patsienti', hit: (s) => s.listSize < 900 },
+];
+
 export function checkEnding(s: GameState): string | undefined {
   if (s.pendingEnding) return s.pendingEnding;
-  if (s.burnout >= 100) return 'labipolemine';
-  if (s.auditRisk >= 100) return 'litsents';
-  if (s.money < -60) return 'pankrot';
-  if (s.family.hungry >= 3) return 'pere_lahkus';
-  if (s.listSize < 900) return 'nimistu_kadunud';
-  return undefined;
+  return ENDING_RULES.find((r) => r.hit(s))?.ending;
 }

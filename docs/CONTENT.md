@@ -46,6 +46,14 @@ Patients who come with someone (a child with a parent) set `companion`
 (e.g. `'isa Marek'`, capitalised automatically in dialogue): lines, replies and confessions are then spoken by the
 companion, except lines marked `byPatient: true`.
 
+Every case has exactly three `followUps`: optional questions the player can ask.
+They can pick `FOLLOWUP_LIMIT` (1) of them, at `COST.followUp` game minutes each
+(both in `src/scenes/desk.ts`). Tag each with `value`; the player never sees it:
+`'abi'` (the answer helps the decision), `'tühi'` (doesn't know, rambles) or
+`'halb'` (backfires: it must have `effects`, e.g. `{ listSize: -5 }` or
+`{ burnout: 4 }`). Vary them: sometimes all three help, sometimes none.
+An answer can carry a `fact`, so the player can use it to catch a contradiction.
+
 Looks: `age` is `laps`, `teismeline`, `noor`, `kesk` or `vana`.
 
 ## What the tests check
@@ -55,3 +63,38 @@ diagnoses, ID-code checksum and sex, expired IDs), checks that every branch and
 fate flag can be set by an earlier day, that same-day variants of a character
 exclude each other, that arc flags carry the arc's prefix, and that recurring
 characters stay gender-balanced with at least one child and one teenager.
+`tests/dom/scenes.test.ts` plays the real desk and evening scenes in happy-dom
+(no browser, fake timers). For every day, once with no flags and once per flag that a
+visit depends on, it seats every patient and uses their tools, clicks both facts of every
+discrepancy in inspect mode, asks a helpful follow-up, answers the phone and stamps
+correctly. A wrong stamp must produce a citation, the evening ledger must react to
+choices, and saves must round-trip. A full 5-day run through the real scenes must end
+in exactly the same state as the simulator's fast perfect player. So when a fact key in
+a discrepancy doesn't exist on screen, the test names the case and the missing fact.
+
+`tests/content.test.ts` also checks that every case has three follow-ups, that only `'halb'` ones
+have effects, and that some cases have three helpful questions and some none.
+
+## Story map
+
+`npm run dev`, then open <http://localhost:5173/report.html>. It is a story map built from the live content: arc swimlanes, a flag index (set by / read by, unused hooks marked), day unlocks, every case with filters, endings and their triggers, economy numbers, and cast balance. It is not part of the game build. `npm run report` builds a static copy into `dist-report/`.
+
+## Simulator and balance
+
+The rules of a workday live in `src/rules/session.ts` (`DaySession`): who comes in,
+the clock and phone, checks, follow-ups, stamps, fines, the budget and patients not seen.
+The evening settlement lives in `src/rules/evening.ts`. The desk and evening scenes only draw
+them, so the game and the simulator always use the same rules. Balance numbers
+(`COST`, `FOLLOWUP_LIMIT`, `DAY_LENGTH`, `CLOCK_SPEED`, `UNSEEN_PENALTY`, `OVER_BUDGET_AUDIT`) are there too.
+
+`npm run sim` plays the whole game with scripted players (`src/sim/simulate.ts`):
+perfect, slow, approves everything, refuses everything, skips food, takes bribes,
+coin-flipper and so on. The first five days are lenient on purpose: the full game is longer
+and difficulty should rise later, so judge balance per phase, not by whether players die early. It prints each day's money, burnout, list size and audit risk,
+how many endings each player reaches over 300 runs, and how the characters' stories end.
+Add a player to `STRATEGIES` to test a new idea.
+
+`tests/balance.test.ts` sets limits that must hold: a perfect player survives with every
+story ending well, careless players lose, and more mistakes mean fewer survivors. Known
+balance problems are marked `it.fails`. When a change fixes one, the test starts
+passing, which counts as a failure, so remove the `.fails`.

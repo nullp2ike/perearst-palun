@@ -37,6 +37,11 @@ export const renate: Arc = {
         },
       ],
       correct: ['keeldu'],
+      followUps: [
+        { question: t('renate.d2.followUps.0.question'), answer: t('renate.d2.followUps.0.answer'), value: 'tühi' },
+        { question: t('renate.d2.followUps.1.question'), answer: t('renate.d2.followUps.1.answer'), value: 'halb', effects: { auditRisk: 5 } },
+        { question: t('renate.d2.followUps.2.question'), answer: t('renate.d2.followUps.2.answer'), value: 'abi' },
+      ],
       wrongReason: t('renate.d2.wrong'),
       onWrong: { auditRisk: 10 },
       onStamp: { kinnita: { flag: F.tagantjarele }, keeldu: { flag: F.keelatud } },

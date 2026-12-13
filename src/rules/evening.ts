@@ -1,0 +1,55 @@
+// Õhtune arveldus ilma kasutajaliideseta. Õhtustseen (scenes/evening.ts) ja simulaator kasutavad mõlemad seda.
+import { ARCS } from '../content/arcs';
+import type { DayContent, ResistanceAction } from '../content/types';
+import { t } from '../i18n';
+import { applyEffects, type GameState } from '../state/gameState';
+import { applyFamily, dailyExpenses, dailyIncome, type EveningChoice, type LedgerLine } from './economy';
+import type { DayResult } from './session';
+
+/** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
+export const FLAG_NOTES = ['mia_unustatud', 'spioon_nahtud'] as const;
+
+/** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
+const NOTES = [...FLAG_NOTES.map((flag) => ({ flag, text: () => t(`flagNote.${flag}`) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
+
+/** Uued õhtused märkmed (iga märge tuleb üks kord). Märgib need teatatuks. */
+export function takeEveningNotes(s: GameState): string[] {
+  const out: string[] = [];
+  for (const { flag, text } of NOTES) {
+    if (s.flags.includes(flag) && !s.flags.includes(`teatatud:${flag}`)) {
+      out.push(text());
+      s.flags.push(`teatatud:${flag}`);
+    }
+  }
+  return out;
+}
+
+export interface Ledger {
+  income: LedgerLine[];
+  expenses: LedgerLine[];
+}
+
+export function ledger(s: GameState, r: DayResult): Ledger {
+  return { income: dailyIncome(s, r.visitFees, r.fines), expenses: dailyExpenses(s) };
+}
+
+export function isPaid(l: LedgerLine, choice: EveningChoice): boolean {
+  return !l.optional || (choice as unknown as Record<string, boolean>)[l.id] !== false;
+}
+
+export function actionsCost(actions: ResistanceAction[], chosen: ReadonlySet<string>): number {
+  return actions.filter((a) => chosen.has(a.id)).reduce((sum, a) => sum + (a.cost ?? 0), 0);
+}
+
+/** Raha pärast õhtust arveldust. */
+export function closingBalance(s: GameState, l: Ledger, choice: EveningChoice, actionCost: number): number {
+  return s.money + l.income.reduce((sum, x) => sum + x.amount, 0) + l.expenses.filter((x) => isPaid(x, choice)).reduce((sum, x) => sum + x.amount, 0) - actionCost;
+}
+
+/** „Mine magama": raha, vastupanu tegevused ja pere. Tagastab öised teated. */
+export function settleEvening(s: GameState, day: DayContent, r: DayResult, choice: EveningChoice, chosen: ReadonlySet<string>): string[] {
+  const actions = day.resistance ?? [];
+  s.money = closingBalance(s, ledger(s, r), choice, actionsCost(actions, chosen));
+  for (const a of actions) if (chosen.has(a.id)) applyEffects(s, a.effects);
+  return applyFamily(s, choice);
+}

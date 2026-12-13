@@ -65,6 +65,24 @@ export interface Discrepancy {
   onFound?: Effects;
 }
 
+/**
+ * Lisaküsimus, mille arst võib patsiendile esitada. Mängija valib kolmest ühe (vt FOLLOWUP_LIMIT);
+ * see võtab aega ja vastus võib aidata, olla tühi või tuua halbu tagajärgi.
+ */
+export interface FollowUp {
+  question: string;
+  answer: string;
+  /** Vastus muutub klõpsatavaks faktiks (saab kasutada vastuolu leidmiseks). */
+  fact?: string;
+  factLabel?: string;
+  /** Vastab patsient ise, mitte saatja. */
+  byPatient?: boolean;
+  /** Mõju, kui küsimus esitatakse (nt solvunud patsient). */
+  effects?: Effects;
+  /** Ainult arendajale (lugude kaart, testid): kas vastus aitab otsust teha. Mängijale ei näidata. */
+  value: 'abi' | 'tühi' | 'halb';
+}
+
 export interface Bribe {
   item: string;
   text: string;
@@ -85,6 +103,8 @@ export interface PatientCase {
   digilugu?: DigiluguEntry[];
   exam?: Partial<Record<Tool, { result: string; fact?: string }>>;
   discrepancies?: Discrepancy[];
+  /** Kolm lisaküsimust, millest mängija saab valida. */
+  followUps?: FollowUp[];
   /** Õiged otsused: suvaline neist on õige. */
   correct: Stamp[];
   /** Kui nõutakse diagnoosi (päev 3+). */

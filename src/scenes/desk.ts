@@ -1,50 +1,21 @@
 import { patientSvg } from '../art/patient';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
-import type { DayContent, Diagnosis, Document, PatientCase, PhoneCall, Stamp, Tool } from '../content/types';
-import { citationFine, evaluate, findDiscrepancy } from '../rules/evaluate';
-import { applyEffects, type GameState } from '../state/gameState';
+import type { DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
+import { type Citation, CLOCK_SPEED, COST, DAY_LENGTH, DaySession, type DayResult } from '../rules/session';
+import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
 
-export interface Citation {
-  name: string;
-  reason: string;
-  fine: number;
-}
-
-export interface DayResult {
-  visitFees: number;
-  fines: number;
-  citations: Citation[];
-  unseen: number;
-  seen: number;
-  log: string[]; // olulised sündmused õhtuks
-}
-
-/** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
-const CLOCK_SPEED = 1.6;
-const DAY_LENGTH = 480;
-const COST = { question: 4, tool: 3, evidence: 3, phone: 10 };
-
 export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getScale: () => number): Promise<DayResult> {
   return new Promise((resolve) => {
-    const result: DayResult = { visitFees: 0, fines: 0, citations: [], unseen: 0, seen: 0, log: [] };
-    const calls = day.calls.filter((c) => !c.ifFlag || s.flags.includes(c.ifFlag));
-    const queue = day.patients.filter(
-      (p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)),
-    );
-    let minute = 0;
+    const ses = new DaySession(s, day);
+    const { queue } = ses;
     let paused = false;
-    let closed = false;
     let current: PatientCase | null = null;
     let busy = false; // animatsioon käib
     let inspect = false;
     let picked: { key: string; label: string; node: HTMLElement } | null = null;
     let chosenDx: Diagnosis | '' = '';
-    const found = new Set<string>();
-    const usedTools = new Set<Tool>();
-    const doneCalls = new Set<PhoneCall>();
-    let ringing: { call: PhoneCall; until: number } | null = null;
 
     const scene = el(`
       <div class="scene desk-scene">
@@ -66,6 +37,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           </div>
           <div class="nameplate">${esc(t('desk.free'))}</div>
           <div class="dialog"></div>
+          <div class="followups hidden"></div>
           <button class="btn btn-next">${esc(t('desk.next'))}</button>
         </section>
         <section class="desk">
@@ -92,6 +64,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const crowd = $('.crowd');
     const nameplate = $('.nameplate');
     const dialog = $('.dialog');
+    const followBox = $('.followups');
     const nextBtn = $<HTMLButtonElement>('.btn-next');
     const surface = $('.desk-surface');
     const phone = $('.phone');
@@ -108,8 +81,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     // ---------- HUD ----------
     function hud() {
-      clockEl.textContent = fmtClock(Math.min(minute, DAY_LENGTH));
-      clockEl.classList.toggle('late', minute > DAY_LENGTH - 60);
+      clockEl.textContent = fmtClock(Math.min(ses.minute, DAY_LENGTH));
+      clockEl.classList.toggle('late', ses.minute > DAY_LENGTH - 60);
       queueEl.textContent = String(queue.length);
       listEl.textContent = String(s.listSize);
       if (budgetEl) {
@@ -118,7 +91,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       }
       crowd.innerHTML = Array.from({ length: Math.min(queue.length, 9) }, (_, i) => `<span class="sil" style="left:${8 + i * 10}%"></span>`).join('');
       if (!current && !busy) {
-        if (closed || queue.length === 0) nextBtn.textContent = closed ? t('desk.closedEnd') : t('desk.emptyEnd');
+        if (ses.closed || queue.length === 0) nextBtn.textContent = ses.closed ? t('desk.closedEnd') : t('desk.emptyEnd');
         else nextBtn.textContent = t('desk.next');
         nextBtn.disabled = false;
       } else nextBtn.disabled = true;
@@ -133,24 +106,15 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       dialog.scrollTop = dialog.scrollHeight;
     }
 
-    function spend(min: number) {
-      minute += min;
-      hud();
-    }
+    /** Pärast sessiooni tegevust (mis võttis aega): uuenda kella jm. */
+    const spent = () => hud();
 
     // ---------- Kell ----------
     let last = performance.now();
     const tick = (now: number) => {
       const dt = (now - last) / 1000;
       last = now;
-      if (!paused) {
-        minute += dt * CLOCK_SPEED;
-        if (minute >= DAY_LENGTH && !closed) {
-          closed = true;
-          say('maie', t('desk.closing'));
-        }
-        checkCalls();
-      }
+      if (!paused) handle(ses.advance(dt * CLOCK_SPEED));
       hud();
       if (!finished) raf = requestAnimationFrame(tick);
     };
@@ -158,30 +122,20 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     let raf = requestAnimationFrame(tick);
 
     // ---------- Telefon ----------
-    function checkCalls() {
-      if (ringing) {
-        if (minute > ringing.until) {
-          const call = ringing.call;
-          ringing = null;
+    function handle(events: ReturnType<DaySession['advance']>) {
+      for (const ev of events) {
+        if (ev.kind === 'closed') say('maie', t('desk.closing'));
+        else if (ev.kind === 'ring') phone.classList.add('ringing');
+        else {
           phone.classList.remove('ringing');
-          applyEffects(s, call.ignore.effects);
-          result.log.push(call.ignore.note);
-          say('süsteem', t('desk.missedCall', { caller: call.caller }));
+          say('süsteem', t('desk.missedCall', { caller: ev.call.caller }));
         }
-        return;
-      }
-      const due = calls.find((c) => !doneCalls.has(c) && minute >= c.atMinute);
-      if (due) {
-        doneCalls.add(due);
-        ringing = { call: due, until: minute + 40 };
-        phone.classList.add('ringing');
       }
     }
 
     phone.addEventListener('click', () => {
-      if (!ringing) return;
-      const call = ringing.call;
-      ringing = null;
+      const call = ses.pickUp();
+      if (!call) return;
       phone.classList.remove('ringing');
       paused = true;
       const m = modal(
@@ -193,16 +147,15 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       );
       m.box.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) =>
         b.addEventListener('click', () => {
-          const o = call.options[Number(b.dataset.i)];
-          applyEffects(s, o.effects);
-          if (o.ending) s.pendingEnding = o.ending;
+          const i = Number(b.dataset.i);
+          const o = call.options[i];
           const box = m.box.querySelector('.call-opts')!;
           box.innerHTML = `<p class="call-reply">${esc(o.reply)}</p><button class="btn btn-hang">${esc(t('desk.hangUp'))}</button>`;
           box.querySelector('.btn-hang')!.addEventListener('click', () => {
             m.close();
             paused = false;
-            spend(call.cost ?? COST.phone);
-            result.log.push(`${call.caller}: ${o.label}`);
+            ses.answer(call, i);
+            spent();
           });
         }),
       );
@@ -258,21 +211,19 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         }
         if (picked.key === key) return;
         const a = picked;
-        const d = current ? findDiscrepancy(current, a.key, key) : undefined;
+        const r = ses.inspect(a.key, key);
         f.classList.add('picked');
         setTimeout(() => {
           f.classList.remove('picked');
           setInspect(false);
           inspectBar.querySelector('.ib-text')!.textContent = t('desk.inspectBar');
         }, 350);
-        if (d) {
-          const k = [a.key, key].sort().join('|');
-          if (found.has(k)) return;
-          found.add(k);
+        if (r.kind === 'already') return;
+        if (r.kind === 'found') {
+          const d = r.discrepancy;
           say('arst', d.question);
           say('patsient', d.answer, undefined, undefined, current?.companion);
-          applyEffects(s, d.onFound);
-          spend(COST.question);
+          spent();
           flash(scene, t('desk.found'), 'good');
         } else {
           flash(scene, t('desk.notFound'), 'neutral');
@@ -313,24 +264,24 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     });
 
     function useTool(tool: Tool) {
-      if (!current || usedTools.has(tool)) return;
-      usedTools.add(tool);
-      const r = current.exam?.[tool];
+      const used = ses.useTool(tool);
+      if (!used) return;
+      const r = used.result;
       const tl = TOOL_LABEL[tool];
       say('süsteem', `${tl.icon} ${tl.name}: ${r ? r.result : t('desk.toolNothing')}`, r?.fact, r ? `${tl.name}: ${r.result}` : undefined);
-      spend(COST.tool);
+      spent();
     }
 
     // ---------- Patsiendi tsükkel ----------
     nextBtn.addEventListener('click', () => {
       if (current || busy) return;
-      if (closed || queue.length === 0) {
-        if (ringing) return flash(scene, t('desk.phoneRinging'), 'neutral');
+      if (ses.closed || queue.length === 0) {
+        if (ses.ringing) return flash(scene, t('desk.phoneRinging'), 'neutral');
         // Lõpetad varem? Päeva pooleli jäänud kõned tulevad ikkagi läbi.
-        const pending = calls.filter((c) => !doneCalls.has(c)).sort((a, b) => a.atMinute - b.atMinute)[0];
+        const pending = ses.nextPendingCall();
         if (pending) {
-          minute = Math.max(minute, pending.atMinute);
-          checkCalls();
+          handle(ses.advance(Math.max(0, pending.atMinute - ses.minute)));
+          hud();
           say('maie', t('desk.callBeforeLeave'));
           return;
         }
@@ -340,20 +291,17 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     });
 
     function callNext() {
-      current = queue.shift()!;
-      found.clear();
-      usedTools.clear();
+      const arrival = ses.next()!;
+      current = arrival.patient;
+      followBox.classList.add('hidden');
       chosenDx = '';
       if (dxSel) dxSel.value = '';
       busy = true;
       portrait.innerHTML = patientSvg(current.look);
       portrait.classList.remove('leave');
       portrait.classList.add('enter');
-      const seenKey = `nahtud:${current.name}`;
-      const returning = !!current.recurring && s.flags.includes(seenKey);
-      if (current.recurring && !returning) s.flags.push(seenKey);
+      const { returning } = arrival;
       nameplate.innerHTML = `${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(current.companion ? t('desk.withCompanion', { name: current.name, companion: current.companion, wants: current.wants }) : t('desk.wants', { name: current.name, wants: current.wants }))}`;
-      applyEffects(s, current.onArrive);
       dialog.innerHTML = '';
       hud();
       setTimeout(() => {
@@ -365,10 +313,33 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         current.documents.forEach((d, i) => setTimeout(() => current && placeDoc(d, i), 250 + i * 220));
         if (current.bribe) setTimeout(() => current?.bribe && placeBribe(current), 900);
         renderDigilugu();
+        renderFollowUps();
         busy = false;
         stampBtns.forEach((b) => (b.disabled = false));
         hud();
       }, 500);
+    }
+
+    // ---------- Lisaküsimused ----------
+    function renderFollowUps() {
+      const fus = current?.followUps ?? [];
+      followBox.classList.toggle('hidden', !ses.canAskFollowUp);
+      if (!fus.length) return (followBox.innerHTML = '');
+      followBox.innerHTML = `<div class="fu-head">${esc(t('desk.followUpHead', { min: COST.followUp }))}</div>${fus
+        .map((f, i) => `<button class="btn fu" data-i="${i}">${esc(f.question)}</button>`)
+        .join('')}`;
+      followBox.querySelectorAll<HTMLButtonElement>('.fu').forEach((b) =>
+        b.addEventListener('click', () => {
+          if (!current || busy) return;
+          const f = ses.askFollowUp(Number(b.dataset.i));
+          if (!f) return;
+          say('arst', f.question);
+          say('patsient', f.answer, f.fact, f.factLabel ?? f.answer, current.companion && !f.byPatient ? current.companion : undefined);
+          spent();
+          if (f.effects?.listSize && f.effects.listSize < 0) flash(scene, t('desk.followUpOffended'), 'bad');
+          renderFollowUps();
+        }),
+      );
     }
 
     function renderDigilugu() {
@@ -426,11 +397,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       node.addEventListener('pointerdown', () => bringToFront(node));
       const evBtn = node.querySelector('.btn-evidence') as HTMLButtonElement | null;
       evBtn?.addEventListener('click', () => {
-        applyEffects(s, { evidence: 1 });
+        ses.collectEvidence(d.title);
         evBtn.disabled = true;
         evBtn.textContent = t('desk.copied');
-        spend(COST.evidence);
-        result.log.push(t('desk.evidenceLog', { title: d.title }));
+        spent();
         flash(scene, t('desk.evidenceAdded'), 'good');
       });
     }
@@ -443,9 +413,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       surface.appendChild(node);
       makeDraggable(node, surface, getScale);
       node.querySelector('.btn-take')!.addEventListener('click', (e) => {
-        applyEffects(s, b.accept);
+        ses.takeBribe();
         (e.target as HTMLButtonElement).replaceWith(el(`<em>${esc(t('desk.bribeTaken'))}</em>`));
-        result.log.push(t('desk.bribeLog', { item: b.item }));
       });
     }
 
@@ -470,23 +439,14 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       busy = true;
       setInspect(false);
       stampBtns.forEach((x) => (x.disabled = true));
-      const v = evaluate(c, { stamp, diagnosis: chosenDx || undefined }, day.diagnosis);
-      v.effects.forEach((fx) => applyEffects(s, fx));
-      if (stamp === 'saatekiri' && s.budget < 0) {
-        applyEffects(s, { auditRisk: 15 });
-        result.log.push(t('desk.overBudgetLog'));
-        flash(scene, t('desk.overBudget'), 'neutral');
-      }
-      result.visitFees += v.fee;
-      result.seen++;
-      s.stats.seen++;
-      if (v.correct) s.stats.correct++;
-      else s.stats.wrong++;
+      const { overBudget, citation: cite } = ses.decide(stamp, chosenDx || undefined);
+      if (overBudget) flash(scene, t('desk.overBudget'), 'neutral');
 
       // Tempel dokumendile
       const target = surface.querySelector('.doc-avaldus, .doc-retsept, .doc-saatekiri_soov, .doc-kliinik, .doc-muu') as HTMLElement | null;
       const mark = el(`<div class="stamp-mark mark-${stamp}">${esc(STAMP_MARK[stamp])}</div>`);
       (target ?? surface).appendChild(mark);
+      followBox.classList.add('hidden');
       const reply = c.reply?.[stamp];
       if (reply) say('patsient', reply, undefined, undefined, c.companion);
 
@@ -503,16 +463,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           chosenDx = '';
           if (dxSel) dxSel.value = '';
           renderDigilugu();
-          if (!v.correct) citation(c.name, v.reason ?? t('desk.violation'));
+          if (cite) citation(cite);
           hud();
         }, 450);
       }, 1100);
     }
 
-    function citation(name: string, reason: string) {
-      const fine = citationFine(result.citations.length);
-      result.citations.push({ name, reason, fine });
-      result.fines += fine;
+    function citation({ name, reason, fine }: Citation) {
       const slip = el(`<div class="citation"><div class="ct-head">${esc(t('desk.citeHead', { kind: fine ? t('desk.citeFine') : t('desk.citeWarning') }))}</div>
         <div class="ct-body">${esc(t('desk.citePatient', { name }))}<br>${esc(reason)}</div>
         <div class="ct-foot">${esc(fine ? t('desk.citeFineAmount', { fine }) : t('desk.citeWarningText'))}</div></div>`);
@@ -526,15 +483,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       finished = true;
       cancelAnimationFrame(raf);
       window.removeEventListener('keydown', onKey);
-      if (ringing) {
-        applyEffects(s, ringing.call.ignore.effects);
-        result.log.push(ringing.call.ignore.note);
-      }
-      result.unseen = queue.length;
-      if (queue.length) {
-        applyEffects(s, { listSize: -10 * queue.length });
-        result.log.push(t('desk.unseenLog', { n: queue.length }));
-      }
+      const result = ses.finish();
       scene.remove();
       resolve(result);
     }
@@ -544,7 +493,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
   });
 }
 
-function flash(root: HTMLElement, text: string, kind: 'good' | 'neutral') {
+function flash(root: HTMLElement, text: string, kind: 'good' | 'neutral' | 'bad') {
   const n = el(`<div class="flash flash-${kind}">${esc(text)}</div>`);
   root.appendChild(n);
   setTimeout(() => n.remove(), 1600);

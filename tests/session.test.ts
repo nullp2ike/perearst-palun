@@ -1,0 +1,108 @@
+import { describe, expect, it } from 'vitest';
+import type { DayContent, PatientCase, PhoneCall } from '../src/content/types';
+import { COST, DAY_LENGTH, DaySession, FOLLOWUP_LIMIT, OVER_BUDGET_AUDIT, RING_MINUTES, UNSEEN_PENALTY } from '../src/rules/session';
+import { newGame } from '../src/state/gameState';
+
+const LOOK = { sex: 'N', age: 'kesk', skin: '#fff', hair: '#000', hairStyle: 'nutt', shirt: '#000' } as const;
+function patient(over: Partial<PatientCase> = {}): PatientCase {
+  return { id: 'x', name: 'Mari Maasikas', look: LOOK, lines: [], wants: 'leht', documents: [], correct: ['kinnita'], wrongReason: 'vale', ...over };
+}
+function call(over: Partial<PhoneCall> = {}): PhoneCall {
+  return { atMinute: 60, caller: 'Kai', text: '…', options: [{ label: 'Jah', reply: 'Hea', effects: { allies: 1 } }], ignore: { effects: { burnout: 5 }, note: 'vastamata' }, ...over };
+}
+function day(over: Partial<DayContent> = {}): DayContent {
+  return {
+    day: 1, date: '2026-12-14', weekday: 'E', memoTitle: '', memo: [], rules: [], stamps: ['kinnita', 'keeldu', 'saatekiri'], tools: ['kraadiklaas'],
+    digilugu: false, diagnosis: false, budget: true, patients: [], calls: [],
+    newspaper: { masthead: '', headline: '', sub: '', side: [] }, ...over,
+  };
+}
+
+describe('tööpäev (DaySession)', () => {
+  it('jätab välja patsiendid ja kõned, mille tingimus ei kehti', () => {
+    const s = newGame();
+    s.flags.push('a');
+    const ses = new DaySession(s, day({ patients: [patient({ id: '1', ifFlag: 'a' }), patient({ id: '2', ifFlag: 'b' }), patient({ id: '3', ifNotFlag: 'a' })], calls: [call({ ifFlag: 'b' })] }));
+    expect(ses.queue.map((p) => p.id)).toEqual(['1']);
+    expect(ses.calls).toHaveLength(0);
+  });
+
+  it('korduv tegelane on teisel korral tuttav', () => {
+    const s = newGame();
+    const p = patient({ recurring: true });
+    expect(new DaySession(s, day({ patients: [p] })).next()!.returning).toBe(false);
+    expect(new DaySession(s, day({ patients: [p] })).next()!.returning).toBe(true);
+  });
+
+  it('lisaküsimus: piiratud arv, võtab aega ja rakendab mõju', () => {
+    const s = newGame();
+    const fus = [
+      { question: 'a', answer: 'a', value: 'halb' as const, effects: { listSize: -5 } },
+      { question: 'b', answer: 'b', value: 'tühi' as const },
+      { question: 'c', answer: 'c', value: 'abi' as const },
+    ];
+    const ses = new DaySession(s, day({ patients: [patient({ followUps: fus })] }));
+    ses.next();
+    expect(ses.askFollowUp(0)).toBe(fus[0]);
+    expect(s.listSize).toBe(1395);
+    expect(ses.minute).toBe(COST.followUp);
+    if (FOLLOWUP_LIMIT === 1) expect(ses.askFollowUp(2)).toBeUndefined();
+  });
+
+  it('vastuolu ja vahend loevad ainult esimesel korral', () => {
+    const s = newGame();
+    const ses = new DaySession(s, day({ patients: [patient({ discrepancies: [{ facts: ['a', 'b'], question: '?', answer: '!', onFound: { evidence: 1 } }], exam: { kraadiklaas: { result: '39' } } })] }));
+    ses.next();
+    expect(ses.inspect('b', 'a').kind).toBe('found');
+    expect(ses.inspect('a', 'b').kind).toBe('already');
+    expect(ses.inspect('a', 'c').kind).toBe('none');
+    expect(s.evidence).toBe(1);
+    expect(ses.useTool('kraadiklaas')?.result?.result).toBe('39');
+    expect(ses.useTool('kraadiklaas')).toBeUndefined();
+    expect(ses.minute).toBe(COST.question + COST.tool);
+  });
+
+  it('vale otsus: kaks hoiatust, siis trahv', () => {
+    const s = newGame();
+    const ses = new DaySession(s, day({ patients: [patient(), patient(), patient()] }));
+    const fines = [0, 1, 2].map(() => {
+      ses.next();
+      return ses.decide('keeldu').citation?.fine;
+    });
+    expect(fines).toEqual([0, 0, 20]);
+    expect(ses.result.fines).toBe(20);
+    expect(s.stats.wrong).toBe(3);
+  });
+
+  it('saatekiri üle eelarve tõstab auditiriski', () => {
+    const s = newGame();
+    s.budget = 30;
+    const ses = new DaySession(s, day({ patients: [patient({ correct: ['saatekiri'] })] }));
+    ses.next();
+    expect(ses.decide('saatekiri').overBudget).toBe(true);
+    expect(s.auditRisk).toBe(OVER_BUDGET_AUDIT);
+  });
+
+  it('telefon: heliseb, jääb vastamata või vastatakse', () => {
+    const s = newGame();
+    const burnout0 = s.burnout;
+    const missed = new DaySession(s, day({ calls: [call()] }));
+    expect(missed.advance(60).map((e) => e.kind)).toEqual(['ring']);
+    expect(missed.advance(RING_MINUTES + 1).map((e) => e.kind)).toEqual(['missed']);
+    expect(s.burnout).toBe(burnout0 + 5);
+    const answered = new DaySession(s, day({ calls: [call({ cost: 7 })] }));
+    answered.advance(60);
+    answered.answer(answered.pickUp()!, 0);
+    expect(s.allies).toBe(1);
+    expect(answered.minute).toBe(67);
+  });
+
+  it('päeva lõpp: uksed sulguvad ja ootajad lahkuvad nimistust', () => {
+    const s = newGame();
+    const ses = new DaySession(s, day({ patients: [patient(), patient()] }));
+    expect(ses.advance(DAY_LENGTH).map((e) => e.kind)).toEqual(['closed']);
+    expect(ses.canCallNext).toBe(false);
+    expect(ses.finish().unseen).toBe(2);
+    expect(s.listSize).toBe(1400 + 2 * UNSEEN_PENALTY);
+  });
+});

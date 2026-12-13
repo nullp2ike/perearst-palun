@@ -177,3 +177,22 @@ describe('lood', () => {
     expect(looks.filter((l) => l.age === 'teismeline').length).toBeGreaterThanOrEqual(1);
   });
 });
+
+describe('lisaküsimused', () => {
+  const all = DAYS.flatMap((d) => d.patients);
+  it('igal patsiendil on täpselt kolm lisaküsimust', () => {
+    for (const p of all) expect(p.followUps?.length, `${p.id}: lisaküsimusi`).toBe(3);
+  });
+  it('halval küsimusel on tagajärg, heal ja tühjal mitte', () => {
+    for (const p of all)
+      for (const f of p.followUps ?? []) {
+        if (f.value === 'halb') expect(f.effects, `${p.id}: „${f.question}" vajab mõju`).toBeTruthy();
+        else expect(f.effects, `${p.id}: „${f.question}" on ${f.value}, aga tal on mõju`).toBeUndefined();
+      }
+  });
+  it('mõnel patsiendil on kõik küsimused kasulikud, mõnel mitte ükski', () => {
+    const useful = all.map((p) => (p.followUps ?? []).filter((f) => f.value === 'abi').length);
+    expect(useful.filter((n) => n === 3).length).toBeGreaterThanOrEqual(3);
+    expect(useful.filter((n) => n === 0).length).toBeGreaterThanOrEqual(3);
+  });
+});

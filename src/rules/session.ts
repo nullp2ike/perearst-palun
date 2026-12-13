@@ -1,0 +1,228 @@
+// Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
+import type { DayContent, Diagnosis, Discrepancy, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool } from '../content/types';
+import { t } from '../i18n';
+import { applyEffects, type GameState } from '../state/gameState';
+import { citationFine, evaluate, factPairKey, findDiscrepancy, type Verdict } from './evaluate';
+
+/** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
+export const CLOCK_SPEED = 1.6;
+/** Tööpäeva pikkus mängu-minutites (08:00–16:00). */
+export const DAY_LENGTH = 480;
+/** Tegevuste hind mängu-minutites. */
+export const COST = { question: 4, tool: 3, evidence: 3, phone: 10, followUp: 6 };
+/** Mitu lisaküsimust võib ühele patsiendile esitada. */
+export const FOLLOWUP_LIMIT = 1;
+/** Kui kaua telefon heliseb, enne kui kõne jääb vastamata (mängu-minutites). */
+export const RING_MINUTES = 40;
+/** Iga patsient, kes jäi päeva lõpuks vastu võtmata. */
+export const UNSEEN_PENALTY = -10;
+/** Saatekiri üle Tervisekassa eelarve. */
+export const OVER_BUDGET_AUDIT = 15;
+
+export interface Citation {
+  name: string;
+  reason: string;
+  fine: number;
+}
+
+export interface DayResult {
+  visitFees: number;
+  fines: number;
+  citations: Citation[];
+  unseen: number;
+  seen: number;
+  log: string[]; // olulised sündmused õhtuks
+}
+
+export type SessionEvent = { kind: 'closed' } | { kind: 'ring'; call: PhoneCall } | { kind: 'missed'; call: PhoneCall };
+
+export type InspectResult = { kind: 'found'; discrepancy: Discrepancy } | { kind: 'already' } | { kind: 'none' };
+
+export interface DecideResult {
+  verdict: Verdict;
+  overBudget: boolean;
+  citation?: Citation;
+}
+
+export class DaySession {
+  minute = 0;
+  closed = false;
+  current: PatientCase | null = null;
+  ringing: { call: PhoneCall; until: number } | null = null;
+  readonly queue: PatientCase[];
+  readonly calls: PhoneCall[];
+  readonly result: DayResult = { visitFees: 0, fines: 0, citations: [], unseen: 0, seen: 0, log: [] };
+  private readonly doneCalls = new Set<PhoneCall>();
+  private readonly found = new Set<string>();
+  private readonly usedTools = new Set<Tool>();
+  private asked = 0;
+
+  constructor(
+    readonly s: GameState,
+    readonly day: DayContent,
+  ) {
+    this.calls = day.calls.filter((c) => !c.ifFlag || s.flags.includes(c.ifFlag));
+    this.queue = day.patients.filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
+  }
+
+  /** Kell liigub edasi (reaalajas või simulaatoris). Tagastab sündmused: uksed kinni, telefon heliseb, kõne jäi vastamata. */
+  advance(minutes: number): SessionEvent[] {
+    this.minute += minutes;
+    const events: SessionEvent[] = [];
+    if (this.minute >= DAY_LENGTH && !this.closed) {
+      this.closed = true;
+      events.push({ kind: 'closed' });
+    }
+    if (this.ringing) {
+      if (this.minute > this.ringing.until) {
+        const call = this.ringing.call;
+        this.ringing = null;
+        applyEffects(this.s, call.ignore.effects);
+        this.result.log.push(call.ignore.note);
+        events.push({ kind: 'missed', call });
+      }
+      return events;
+    }
+    const due = this.calls.find((c) => !this.doneCalls.has(c) && this.minute >= c.atMinute);
+    if (due) {
+      this.doneCalls.add(due);
+      this.ringing = { call: due, until: this.minute + RING_MINUTES };
+      events.push({ kind: 'ring', call: due });
+    }
+    return events;
+  }
+
+  /** Tegevus võtab aega. Sündmused (kõned) tulevad järgmise `advance` ajal. */
+  spend(minutes: number): void {
+    this.minute += minutes;
+  }
+
+  /** Ootesaalis on veel inimesi ja uksed on lahti. */
+  get canCallNext(): boolean {
+    return !this.current && !this.closed && this.queue.length > 0;
+  }
+
+  /** Kutsub järgmise patsiendi. `returning`: korduv tegelane, keda mängija on varem näinud. */
+  next(): { patient: PatientCase; returning: boolean } | undefined {
+    if (!this.canCallNext) return undefined;
+    const p = this.queue.shift()!;
+    this.current = p;
+    this.found.clear();
+    this.usedTools.clear();
+    this.asked = 0;
+    const seenKey = `nahtud:${p.name}`;
+    const returning = !!p.recurring && this.s.flags.includes(seenKey);
+    if (p.recurring && !returning) this.s.flags.push(seenKey);
+    applyEffects(this.s, p.onArrive);
+    return { patient: p, returning };
+  }
+
+  /** Uurimisvahend. `undefined`, kui seda vahendit on sellel patsiendil juba kasutatud. */
+  useTool(tool: Tool): { result?: { result: string; fact?: string } } | undefined {
+    if (!this.current || this.usedTools.has(tool)) return undefined;
+    this.usedTools.add(tool);
+    this.spend(COST.tool);
+    return { result: this.current.exam?.[tool] };
+  }
+
+  /** Mängija väidab, et kaks fakti on vastuolus. */
+  inspect(a: string, b: string): InspectResult {
+    if (!this.current) return { kind: 'none' };
+    const d = findDiscrepancy(this.current, a, b);
+    if (!d) return { kind: 'none' };
+    const key = factPairKey(a, b);
+    if (this.found.has(key)) return { kind: 'already' };
+    this.found.add(key);
+    applyEffects(this.s, d.onFound);
+    this.spend(COST.question);
+    return { kind: 'found', discrepancy: d };
+  }
+
+  get canAskFollowUp(): boolean {
+    return !!this.current?.followUps?.length && this.asked < FOLLOWUP_LIMIT;
+  }
+
+  askFollowUp(i: number): FollowUp | undefined {
+    if (!this.canAskFollowUp) return undefined;
+    const f = this.current!.followUps![i];
+    if (!f) return undefined;
+    this.asked++;
+    applyEffects(this.s, f.effects);
+    this.spend(COST.followUp);
+    return f;
+  }
+
+  takeBribe(): void {
+    const b = this.current?.bribe;
+    if (!b) return;
+    applyEffects(this.s, b.accept);
+    this.result.log.push(t('desk.bribeLog', { item: b.item }));
+  }
+
+  collectEvidence(title: string): void {
+    applyEffects(this.s, { evidence: 1 });
+    this.spend(COST.evidence);
+    this.result.log.push(t('desk.evidenceLog', { title }));
+  }
+
+  /** Võtab heliseva telefoni vastu (laud peatab kella, kuni mängija valib vastuse). */
+  pickUp(): PhoneCall | undefined {
+    const call = this.ringing?.call;
+    this.ringing = null;
+    return call;
+  }
+
+  answer(call: PhoneCall, optionIndex: number): PhoneOption {
+    const o = call.options[optionIndex];
+    applyEffects(this.s, o.effects);
+    if (o.ending) this.s.pendingEnding = o.ending;
+    this.spend(call.cost ?? COST.phone);
+    this.result.log.push(`${call.caller}: ${o.label}`);
+    return o;
+  }
+
+  /** Templi löömine: hinnang, mõjud, tasu, eelarve ja trahv. */
+  decide(stamp: Stamp, diagnosis?: Diagnosis): DecideResult {
+    const c = this.current!;
+    this.current = null;
+    const verdict = evaluate(c, { stamp, diagnosis }, this.day.diagnosis);
+    verdict.effects.forEach((fx) => applyEffects(this.s, fx));
+    const overBudget = stamp === 'saatekiri' && this.s.budget < 0;
+    if (overBudget) {
+      applyEffects(this.s, { auditRisk: OVER_BUDGET_AUDIT });
+      this.result.log.push(t('desk.overBudgetLog'));
+    }
+    this.result.visitFees += verdict.fee;
+    this.result.seen++;
+    this.s.stats.seen++;
+    if (verdict.correct) this.s.stats.correct++;
+    else this.s.stats.wrong++;
+    let citation: Citation | undefined;
+    if (!verdict.correct) {
+      citation = { name: c.name, reason: verdict.reason ?? t('desk.violation'), fine: citationFine(this.result.citations.length) };
+      this.result.citations.push(citation);
+      this.result.fines += citation.fine;
+    }
+    return { verdict, overBudget, citation };
+  }
+
+  /** Kõne, mis pidi täna veel tulema. Kui mängija lõpetab varem, jõuab kell selle kõneni. */
+  nextPendingCall(): PhoneCall | undefined {
+    return this.calls.filter((c) => !this.doneCalls.has(c)).sort((a, b) => a.atMinute - b.atMinute)[0];
+  }
+
+  /** Päeva lõpp: helisev kõne jääb vastamata, ootajad lahkuvad. */
+  finish(): DayResult {
+    if (this.ringing) {
+      applyEffects(this.s, this.ringing.call.ignore.effects);
+      this.result.log.push(this.ringing.call.ignore.note);
+      this.ringing = null;
+    }
+    this.result.unseen = this.queue.length;
+    if (this.queue.length) {
+      applyEffects(this.s, { listSize: UNSEEN_PENALTY * this.queue.length });
+      this.result.log.push(t('desk.unseenLog', { n: this.queue.length }));
+    }
+    return this.result;
+  }
+}

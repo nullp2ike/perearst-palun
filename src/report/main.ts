@@ -1,0 +1,267 @@
+// Story map: an overview of the game's content, generated from the same data the game uses.
+import './report.css';
+import { patientSvg } from '../art/patient';
+import { ARCS } from '../content/arcs';
+import type { Arc } from '../content/arcs/types';
+import { DAYS } from '../content/days';
+import { ENDINGS } from '../content/endings';
+import { DIAGNOSIS_LABEL, STAMP_LABEL, TOOL_LABEL } from '../content/reference';
+import type { Effects, PatientCase, PhoneCall, Stamp } from '../content/types';
+import { CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES } from '../rules/economy';
+import { citationFine, REFERRAL_COST, VISIT_FEE } from '../rules/evaluate';
+import { FLAG_NOTES } from '../rules/evening';
+import { CLOCK_SPEED, COST, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_BUDGET_AUDIT, UNSEEN_PENALTY } from '../rules/session';
+import { newGame } from '../state/gameState';
+
+{
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const $ = (id: string) => document.getElementById(id)!;
+  /** Phone layout: label each cell with its column header. */
+  const labelCells = (table: HTMLElement) =>
+    table.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => ((td as HTMLElement).dataset.l = table.querySelectorAll('th')[i]?.textContent ?? '')));
+
+  // ---------- Model ----------
+  const arcOf = new Map<string, Arc>();
+  ARCS.forEach((a) => a.visits.forEach((v) => arcOf.set(v.id, a)));
+  const cases: { day: number; slot: number; c: PatientCase }[] = DAYS.flatMap((d) => d.patients.map((c, i) => ({ day: d.day, slot: i + 1, c })));
+  const calls: { day: number; call: PhoneCall; arc?: Arc }[] = DAYS.flatMap((d) =>
+    d.calls.map((call) => ({ day: d.day, call, arc: ARCS.find((a) => a.calls?.includes(call as never)) })),
+  );
+
+  type Use = { flag: string; day: number; who: string; how: string; arc?: string };
+  const sets: Use[] = [];
+  const reads: Use[] = [];
+  const set = (e: Effects | undefined, day: number, who: string, how: string, arc?: string) => e?.flag && sets.push({ flag: e.flag, day, who, how, arc });
+  for (const { day, c } of cases) {
+    const arc = arcOf.get(c.id)?.id;
+    set(c.onCorrect, day, c.name, 'correct decision', arc);
+    set(c.onWrong, day, c.name, 'wrong decision', arc);
+    set(c.onArrive, day, c.name, 'arrives', arc);
+    set(c.bribe?.accept, day, c.name, 'bribe accepted', arc);
+    Object.entries(c.onStamp ?? {}).forEach(([st, e]) => set(e, day, c.name, `stamp ${STAMP_LABEL[st as Stamp]}`, arc));
+    c.discrepancies?.forEach((x) => set(x.onFound, day, c.name, 'lie found', arc));
+    if (c.ifFlag) reads.push({ flag: c.ifFlag, day, who: c.name, how: 'visit appears if set', arc });
+    if (c.ifNotFlag) reads.push({ flag: c.ifNotFlag, day, who: c.name, how: 'visit appears unless set', arc });
+  }
+  for (const { day, call, arc } of calls) {
+    call.options.forEach((o) => set(o.effects, day, call.caller, `call: „${o.label}"`, arc?.id));
+    set(call.ignore.effects, day, call.caller, 'call ignored', arc?.id);
+    if (call.ifFlag) reads.push({ flag: call.ifFlag, day, who: call.caller, how: 'call rings if set', arc: arc?.id });
+  }
+  DAYS.forEach((d) => d.resistance?.forEach((r) => set(r.effects, d.day, r.label, 'evening action')));
+  for (const a of ARCS) {
+    a.fates.forEach((f, i) => f.when.forEach((fl) => reads.push({ flag: fl, day: 99, who: a.who, how: `fate ${i + 1}`, arc: a.id })));
+    a.notes?.forEach((n) => reads.push({ flag: n.flag, day: 98, who: a.who, how: 'evening note', arc: a.id }));
+  }
+  FLAG_NOTES.forEach((fl) => reads.push({ flag: fl, day: 98, who: 'Evening', how: 'evening note' }));
+  const allFlags = [...new Set([...sets, ...reads].map((u) => u.flag))];
+  const isRead = (fl: string) => reads.some((r) => r.flag === fl);
+  const isSet = (fl: string) => sets.some((r) => r.flag === fl);
+
+  // ---------- Small renderers ----------
+  const stampChip = (st: Stamp) => `<span class="st st-${st}">${esc(STAMP_LABEL[st])}</span>`;
+  const flagChip = (fl: string, kind = '') => {
+    const arc = ARCS.find((x) => fl.startsWith(`${x.id}_`));
+    const body = arc ? `<span class="pre">${esc(arc.id)}_</span>${esc(fl.slice(arc.id.length + 1))}` : esc(fl);
+    return `<span class="fl ${kind}" title="${esc(fl)}">${body}</span>`;
+  };
+  const fx = (e?: Effects) => {
+    if (!e) return '';
+    const names: Record<string, string> = { money: '€', burnout: 'burnout', listSize: 'list', auditRisk: 'audit', evidence: 'evidence', allies: 'allies', budget: 'budget' };
+    return Object.entries(e)
+      .filter(([k]) => k !== 'flag')
+      .map(([k, v]) => `<span class="${(k === 'burnout' || k === 'auditRisk') === (Number(v) > 0) ? 'neg' : 'pos'}">${esc(names[k] ?? k)} ${Number(v) > 0 ? '+' : '−'}${Math.abs(Number(v))}</span>`)
+      .join(' ');
+  };
+  const face = (c: PatientCase | Arc) => `<span class="face">${patientSvg(c.look, { small: true })}</span>`;
+  const ageLabel = { laps: 'child', teismeline: 'teen', noor: 'young', kesk: 'middle-aged', vana: 'old' };
+  const sexLabel = { M: 'man', N: 'woman' };
+
+  // ---------- Header ----------
+  const arcVisits = ARCS.reduce((n, a) => n + a.visits.length, 0);
+  const oneOff = cases.filter((x) => !arcOf.has(x.c.id)).length;
+  const fates = ARCS.reduce((n, a) => n + a.fates.length, 0);
+  $('headline').textContent = `${ARCS.length} recurring characters weave through ${DAYS.length} days of ${cases.length} cases, connected by ${allFlags.length} flags`;
+  const figs: [number, string][] = [
+    [DAYS.length, 'days'],
+    [oneOff, 'one-off cases'],
+    [arcVisits, 'arc visits'],
+    [ARCS.length, 'story arcs'],
+    [allFlags.length, 'flags'],
+    [calls.length, 'phone calls'],
+    [Object.keys(ENDINGS).length, 'endings'],
+    [fates, 'possible fates'],
+  ];
+  $('figs').innerHTML = figs.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+
+  // ---------- Arc swimlanes ----------
+  const outcomes = (c: PatientCase) => {
+    const rows: string[] = [];
+    const line = (how: string, e?: Effects) => e && (e.flag || Object.keys(e).length) && rows.push(`<li><span class="how">${how}</span> ${e.flag ? flagChip(e.flag, 'set') : ''} ${fx(e)}</li>`);
+    Object.entries(c.onStamp ?? {}).forEach(([st, e]) => line(stampChip(st as Stamp), e));
+    line('correct', c.onCorrect);
+    line('wrong', c.onWrong);
+    line('arrives', c.onArrive);
+    c.discrepancies?.forEach((d) => line('lie found', d.onFound));
+    if (c.bribe) line(`bribe: ${esc(c.bribe.item)}`, c.bribe.accept);
+    return rows.length ? `<ul class="out">${rows.join('')}</ul>` : '';
+  };
+  const fuDots = (c: PatientCase) =>
+    c.followUps?.length ? `<span class="fus" title="Follow-up questions: helpful / empty / backfires">${c.followUps.map((f) => `<i class="fu-${f.value === 'abi' ? 'ok' : f.value === 'tühi' ? 'no' : 'bad'}"></i>`).join('')}</span>` : '';
+  const fuList = (c: PatientCase) =>
+    c.followUps?.length
+      ? `<details class="fud"><summary>${fuDots(c)} questions</summary><ul>${c.followUps.map((f) => `<li class="fu-${f.value === 'abi' ? 'ok' : f.value === 'tühi' ? 'no' : 'bad'}"><b>${esc(f.question)}</b> ${esc(f.answer)} ${fx(f.effects)}</li>`).join('')}</ul></details>`
+      : '';
+  const visitCard = (c: PatientCase) => {
+    const cond = c.ifFlag ? `<div class="cond">if ${flagChip(c.ifFlag, 'read')}</div>` : c.ifNotFlag ? `<div class="cond">unless ${flagChip(c.ifNotFlag, 'read')}</div>` : '';
+    return `<article class="visit ${c.ifFlag || c.ifNotFlag ? 'iff' : ''}">
+      <div class="vh">${face(c)}<div><b>${esc(c.id)}</b>${c.companion ? `<small>with ${esc(c.companion)}</small>` : ''}</div></div>
+      ${cond}
+      <p class="want">${esc(c.wants)}</p>
+      <div class="correct">${c.correct.map(stampChip).join('')}${c.diagnosis ? `<span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</div>
+      ${outcomes(c)}
+      ${fuList(c)}
+    </article>`;
+  };
+  const callCard = (call: PhoneCall) => `<article class="visit call iff">
+      <div class="vh"><span class="face ph">☎</span><div><b>${esc(call.caller)}</b></div></div>
+      ${call.ifFlag ? `<div class="cond">if ${flagChip(call.ifFlag, 'read')}</div>` : ''}
+      <ul class="out">${call.options.map((o) => `<li><span class="how">„${esc(o.label)}"</span> ${o.effects?.flag ? flagChip(o.effects.flag, 'set') : ''} ${fx(o.effects)}</li>`).join('')}<li><span class="how">ignored</span> ${fx(call.ignore.effects)}</li></ul>
+    </article>`;
+  const dayHead = DAYS.map((d) => `<div class="lh">Day ${d.day}<small>${esc(d.weekday)}</small></div>`).join('');
+  $('lanes').style.setProperty('--days', String(DAYS.length));
+  $('lanes').innerHTML =
+    `<div class="lh"></div>${dayHead}<div class="lh">Fates (first match wins)</div>` +
+    ARCS.map((a) => {
+      const who = `<div class="who">${face(a)}<div><b>${esc(a.who)}</b><small>${sexLabel[a.look.sex]}, ${ageLabel[a.look.age]}</small>${
+        a.notes?.length ? `<small class="note">Evening note on ${a.notes.map((n) => flagChip(n.flag, 'read')).join(' ')}</small>` : ''
+      }</div></div>`;
+      const cells = DAYS.map((d) => {
+        const vs = a.visits.filter((v) => v.day === d.day);
+        const cs = (a.calls ?? []).filter((c) => c.day === d.day);
+        return `<div class="cell">${vs.map(visitCard).join('')}${cs.map(callCard).join('')}</div>`;
+      }).join('');
+      const fatesHtml = `<ol class="fates">${a.fates
+        .map((f) => `<li class="t-${f.tone}"><div>${f.when.map((w) => flagChip(w, 'read')).join(' + ')}</div><p>${esc(f.text)}</p></li>`)
+        .join('')}</ol>`;
+      return who + cells + `<div class="cell">${fatesHtml}</div>`;
+    }).join('');
+
+  // ---------- Flags ----------
+  const useList = (us: Use[]) => us.map((u) => `<div><b>${u.day < 90 ? `D${u.day}` : u.day === 98 ? 'Eve' : 'End'}</b> ${esc(u.who)} · <span class="muted">${esc(u.how)}</span></div>`).join('');
+  const flagRows = allFlags
+    .map((fl) => ({ fl, s: sets.filter((u) => u.flag === fl), r: reads.filter((u) => u.flag === fl) }))
+    .sort((a, b) => Math.min(...a.s.map((x) => x.day), 99) - Math.min(...b.s.map((x) => x.day), 99) || a.fl.localeCompare(b.fl));
+  $('flagTable').innerHTML =
+    '<thead><tr><th>Flag</th><th>Story</th><th>Set by</th><th>Read by</th></tr></thead><tbody>' +
+    flagRows
+      .map(({ fl, s, r }) => {
+        const arc = ARCS.find((a) => fl.startsWith(`${a.id}_`));
+        const status = !isSet(fl) ? '<span class="warn">never set</span>' : !isRead(fl) ? '<span class="hook">unused hook</span>' : '';
+        return `<tr><td>${flagChip(fl)} ${status}</td><td>${arc ? esc(arc.who) : '<span class="muted">general</span>'}</td><td>${useList(s)}</td><td>${useList(r)}</td></tr>`;
+      })
+      .join('') +
+    '</tbody>';
+  labelCells($('flagTable'));
+
+  // ---------- Days ----------
+  $('dayCards').innerHTML = DAYS.map((d, i) => {
+    const prev = DAYS[i - 1];
+    const newStamps = d.stamps.filter((s) => !prev?.stamps.includes(s));
+    const newTools = d.tools.filter((t) => !prev?.tools.includes(t));
+    const dayCases = cases.filter((x) => x.day === d.day);
+    const arcN = dayCases.filter((x) => arcOf.has(x.c.id)).length;
+    const unlocks = [
+      ...newStamps.map((s) => `stamp ${stampChip(s)}`),
+      ...newTools.map((t) => `${esc(TOOL_LABEL[t].name)}`),
+      d.digilugu && !prev?.digilugu ? 'Digilugu' : '',
+      d.diagnosis && !prev?.diagnosis ? 'Diagnosis' : '',
+      d.budget && !prev?.budget ? 'Tervisekassa budget' : '',
+    ].filter(Boolean);
+    return `<article class="day">
+      <h3>Day ${d.day} <small>${esc(d.weekday)} ${esc(d.date.split('-').reverse().join('.'))}</small></h3>
+      <p class="paper">${esc(d.newspaper.headline)}</p>
+      <h4>Unlocks</h4><p>${unlocks.join(', ') || '—'}</p>
+      <h4>Memo</h4><ul>${d.memo.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+      <h4>Queue</h4>
+      <div class="bar"><span class="b1" style="width:${((dayCases.length - arcN) / dayCases.length) * 100}%"></span><span class="b2" style="width:${(arcN / dayCases.length) * 100}%"></span></div>
+      <p class="muted">${dayCases.length - arcN} one-off · ${arcN} arc visits (incl. variants) · ${d.rules.length} rules in force</p>
+      <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)}${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
+      ${d.resistance?.length ? `<h4>Evening actions</h4><ul>${d.resistance.map((r) => `<li>${esc(r.label)}${r.cost ? ` (${r.cost} €)` : ''}</li>`).join('')}</ul>` : ''}
+    </article>`;
+  }).join('');
+
+  // ---------- Cases ----------
+  $('fDay').innerHTML += DAYS.map((d) => `<option value="${d.day}">Day ${d.day}</option>`).join('');
+  const caseRow = ({ day, slot, c }: (typeof cases)[number]) => {
+    const arc = arcOf.get(c.id);
+    const cond = [c.ifFlag ? `if ${flagChip(c.ifFlag, 'read')}` : '', c.ifNotFlag ? `unless ${flagChip(c.ifNotFlag, 'read')}` : ''].filter(Boolean).join('<br>');
+    const checks = [
+      c.discrepancies?.length ? `${c.discrepancies.length} lie${c.discrepancies.length > 1 ? 's' : ''}` : '',
+      c.exam ? Object.keys(c.exam).map((t) => TOOL_LABEL[t as keyof typeof TOOL_LABEL].icon).join('') : '',
+      c.bribe ? 'bribe' : '',
+    ].filter(Boolean).join(' · ');
+    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</td><td>${checks}</td><td>${fuList(c)}</td><td>${cond}</td><td>${outcomes(c)}</td></tr>`;
+  };
+  const renderCases = () => {
+    const day = ($('fDay') as HTMLSelectElement).value;
+    const q = ($('fText') as HTMLInputElement).value.trim().toLowerCase();
+    const onlyArc = ($('fArc') as HTMLInputElement).checked;
+    const onlyCond = ($('fCond') as HTMLInputElement).checked;
+    const rows = cases.filter(
+      (x) =>
+        (!day || x.day === Number(day)) &&
+        (!onlyArc || arcOf.has(x.c.id)) &&
+        (!onlyCond || x.c.ifFlag || x.c.ifNotFlag) &&
+        (!q || JSON.stringify(x.c).toLowerCase().includes(q)),
+    );
+    $('caseTable').innerHTML = `<thead><tr><th>Day · slot</th><th>Patient</th><th>Story</th><th>Wants</th><th>Correct</th><th>Checks</th><th>Follow-ups</th><th>Condition</th><th>Consequences</th></tr></thead><tbody>${rows.map(caseRow).join('')}</tbody>`;
+    $('fCount').textContent = `${rows.length} of ${cases.length}`;
+    labelCells($('caseTable'));
+  };
+  ['fDay', 'fText', 'fArc', 'fCond'].forEach((id) => $(id).addEventListener('input', renderCases));
+  renderCases();
+
+  // ---------- Endings ----------
+  const callEndings = calls.flatMap(({ day, call }) => call.options.filter((o) => o.ending).map((o) => ({ ending: o.ending!, how: `Day ${day} call from ${call.caller}: „${o.label}"` })));
+  $('endTable').innerHTML =
+    '<thead><tr><th>Ending</th><th>Trigger</th><th>Text</th></tr></thead><tbody>' +
+    Object.entries(ENDINGS)
+      .map(([id, e]) => {
+        const rule = ENDING_RULES.find((r) => r.ending === id);
+        const trig = rule ? `${esc(rule.stat)} ${esc(rule.test)}` : callEndings.filter((c) => c.ending === id).map((c) => esc(c.how)).join('<br>') || (id === 'jatkub' ? `Survive all ${DAYS.length} days` : '');
+        return `<tr><td><b class="${e.good ? 'pos' : 'neg'}">${esc(e.title)}</b><br><code>${esc(id)}</code></td><td>${trig}</td><td>${esc(e.text)}</td></tr>`;
+      })
+      .join('') +
+    '</tbody>';
+  labelCells($('endTable'));
+
+  // ---------- Mechanics ----------
+  const s0 = newGame();
+  const expenses = dailyExpenses(s0);
+  const mech: [string, [string, string][]][] = [
+    ['Starting state', [['Money', `${s0.money} €`], ['Burnout', `${s0.burnout} / 100`], ['List size', `${s0.listSize} patients`], ['Audit risk', `${s0.auditRisk} / 100`], ['Referral budget', `${s0.budget} €`]]],
+    ['Daily income', [['Capitation', `${CAPITATION_PER_PATIENT} € × list (${Math.round(s0.listSize * CAPITATION_PER_PATIENT)} € at start)`], ['Visit fee', `${VISIT_FEE} € per correct decision`], ['Referral cost', `${REFERRAL_COST} € from budget; over budget → audit +${OVER_BUDGET_AUDIT}`]]],
+    ['Daily expenses', expenses.map((l) => [l.label, `${Math.abs(l.amount)} €${l.optional ? ' (optional)' : ''}`] as [string, string])],
+    ['Clock', [['Workday', `08:00–${String(8 + DAY_LENGTH / 60).padStart(2, '0')}:00 (${DAY_LENGTH} game min)`], ['Speed', `${CLOCK_SPEED} game min per real second ≈ ${Math.round(DAY_LENGTH / CLOCK_SPEED / 60)} real min`], ['Question / tool / evidence / call', `${COST.question} / ${COST.tool} / ${COST.evidence} / ${COST.phone} game min`], ['Follow-up question', `${COST.followUp} game min, ${FOLLOWUP_LIMIT} of 3 per patient`], ['Unseen patient', `list ${UNSEEN_PENALTY} each`]]],
+    ['Mistakes', [['Citations', `first 2 per day: warning; then ${citationFine(2)} € each`], ['Burnout', '+4 every day, more from hunger and a sick child']]],
+  ];
+  $('mech').innerHTML = mech.map(([h, rows]) => `<div><h3>${esc(h)}</h3><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('');
+
+  // ---------- Cast ----------
+  const groups: [string, (a: Arc) => boolean][] = [
+    ['Women', (a) => a.look.sex === 'N'],
+    ['Men', (a) => a.look.sex === 'M'],
+    ['Children', (a) => a.look.age === 'laps'],
+    ['Teens', (a) => a.look.age === 'teismeline'],
+    ['Young adults', (a) => a.look.age === 'noor'],
+    ['Middle-aged', (a) => a.look.age === 'kesk'],
+    ['Old', (a) => a.look.age === 'vana'],
+  ];
+  $('castBars').innerHTML = groups
+    .map(([label, f]) => {
+      const who = ARCS.filter(f);
+      return `<div class="cr"><span>${label}</span><div class="bar"><span class="b2" style="width:${(who.length / ARCS.length) * 100}%"></span></div><b>${who.length}</b><small>${who.map((a) => esc(a.who.split(' ')[0])).join(', ')}</small></div>`;
+    })
+    .join('');
+}

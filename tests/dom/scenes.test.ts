@@ -1,0 +1,222 @@
+// @vitest-environment happy-dom
+// Mängib päevi läbi päris laua- ja õhtustseeniga (nupud, vahendid, uurimisrežiim, telefon), ilma brauserita.
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DAYS } from '../../src/content/days';
+import type { DayContent, PatientCase } from '../../src/content/types';
+import { checkEnding } from '../../src/rules/economy';
+import type { DayResult } from '../../src/rules/session';
+import { runDesk } from '../../src/scenes/desk';
+import { runEvening } from '../../src/scenes/evening';
+import { simulate, STRATEGIES } from '../../src/sim/simulate';
+import { clearSave, load, newGame, save, type GameState } from '../../src/state/gameState';
+
+let root: HTMLElement;
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance', 'Date'] });
+  document.body.innerHTML = '<div id="stage"></div>';
+  root = document.getElementById('stage')!;
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector(sel) as T | null;
+const wait = (ms: number) => vi.advanceTimersByTime(ms);
+const dialogText = () => $('.dialog')!.textContent ?? '';
+const fact = (key: string) => root.querySelector<HTMLElement>(`.fact[data-fact="${CSS.escape(key)}"]`);
+
+/** Vastab helisevale telefonile esimese valikuga, mis ei lõpeta mängu. */
+function answerPhone(day: DayContent): boolean {
+  const phone = $('.phone');
+  if (!phone?.classList.contains('ringing')) return false;
+  phone.click();
+  const head = $('.call-head')!.textContent ?? '';
+  const call = day.calls.find((c) => head.includes(c.caller));
+  expect(call, `tundmatu helistaja: ${head}`).toBeTruthy();
+  const pick = Math.max(0, call!.options.findIndex((o) => !o.ending));
+  const opts = [...root.querySelectorAll<HTMLButtonElement>('.call-opts [data-i]')];
+  expect(opts.length).toBe(call!.options.length);
+  opts[pick].click();
+  $('.btn-hang')!.click();
+  return true;
+}
+
+/** Leiab, kes praegu laua taga istub (nimesildi järgi). */
+function seated(day: DayContent, seen: Set<PatientCase>, s: GameState): PatientCase {
+  const plate = $('.nameplate')!.textContent ?? '';
+  const c = day.patients.find(
+    (p) => !seen.has(p) && plate.includes(p.name) && (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)),
+  );
+  expect(c, `nimesilt „${plate}" ei vasta ühelegi patsiendile`).toBeTruthy();
+  return c!;
+}
+
+function useTools(day: DayContent, c: PatientCase) {
+  for (const tool of day.tools) {
+    if (!c.exam?.[tool]) continue;
+    const btn = $(`.tool[data-tool="${tool}"]`)!;
+    btn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 0, clientY: 0 }));
+    window.dispatchEvent(new PointerEvent('pointerup', { clientX: 0, clientY: 0 }));
+    expect(dialogText(), `${c.id}: ${tool} tulemus`).toContain(c.exam[tool]!.result);
+  }
+}
+
+function inspectAll(c: PatientCase) {
+  for (const d of c.discrepancies ?? []) {
+    const [a, b] = d.facts.map(fact);
+    expect(a, `${c.id}: fakt „${d.facts[0]}" puudub ekraanilt`).toBeTruthy();
+    expect(b, `${c.id}: fakt „${d.facts[1]}" puudub ekraanilt`).toBeTruthy();
+    $('.btn-inspect')!.click();
+    a!.click();
+    b!.click();
+    wait(400);
+    expect(dialogText(), `${c.id}: vastuolu ${d.facts.join(' × ')} ei andnud vastust`).toContain(d.answer);
+  }
+}
+
+function askBestFollowUp(c: PatientCase) {
+  const i = c.followUps?.findIndex((f) => f.value === 'abi') ?? -1;
+  const buttons = root.querySelectorAll<HTMLButtonElement>('.followups .fu');
+  expect(buttons.length, `${c.id}: lisaküsimuste nupud`).toBe(c.followUps?.length ?? 0);
+  if (i < 0) return;
+  buttons[i].click();
+  expect(dialogText()).toContain(c.followUps![i].answer);
+  expect($('.followups')!.classList.contains('hidden'), 'pärast küsimust peidetakse ülejäänud').toBe(true);
+}
+
+function stamp(day: DayContent, c: PatientCase, choice = c.correct[0]) {
+  const dx = $<HTMLSelectElement>('select.dx');
+  if (dx && day.diagnosis && c.diagnosis && choice !== 'keeldu') {
+    dx.value = c.diagnosis;
+    dx.dispatchEvent(new Event('change'));
+  }
+  const btn = $<HTMLButtonElement>(`.stamp-${choice}`);
+  expect(btn, `${c.id}: tempel ${choice} puudub päeval ${day.day}`).toBeTruthy();
+  btn!.click();
+  wait(1700);
+}
+
+/** Mängib päeva veatult läbi päris lauaga. */
+async function playDesk(s: GameState, day: DayContent, onPatient?: (c: PatientCase) => void): Promise<DayResult> {
+  const done = runDesk(root, s, day, () => 1);
+  const seen = new Set<PatientCase>();
+  for (let guard = 0; guard < 40; guard++) {
+    wait(50);
+    if (answerPhone(day)) continue;
+    const next = $<HTMLButtonElement>('.btn-next');
+    if (!next) break; // laud on suletud
+    if (next.disabled) continue;
+    next.click();
+    wait(50);
+    if (!$('.nameplate') || $('.portrait')!.innerHTML === '') continue; // päeva lõpp: kõne või lahkumine
+    wait(1800);
+    const c = seated(day, seen, s);
+    seen.add(c);
+    useTools(day, c);
+    inspectAll(c);
+    askBestFollowUp(c);
+    onPatient?.(c);
+    stamp(day, c);
+  }
+  return done;
+}
+
+async function playEvening(s: GameState, day: DayContent, r: DayResult) {
+  const done = runEvening(root, s, day, r);
+  $('.btn-sleep')!.click();
+  root.querySelector<HTMLButtonElement>('.night-box button')?.click();
+  await done;
+}
+
+describe('lauastseen', () => {
+  // Iga päev mängitakse läbi ilma lippudeta ja iga lipuga, millest mõni tänane visiit sõltub,
+  // nii et iga patsient (ka tingimuslik variant) käib vähemalt korra laua taga.
+  it.each(DAYS.map((d) => [d.day, d] as const))('päev %i: iga patsient, vahend, vastuolu ja lisaküsimus töötab', async (_n, day) => {
+    const flagSets = [[], ...new Set(day.patients.flatMap((p) => (p.ifFlag ? [p.ifFlag] : [])))].map((f) => (Array.isArray(f) ? f : [f]));
+    const visited = new Set<string>();
+    for (const flags of flagSets) {
+      document.body.innerHTML = '<div id="stage"></div>';
+      root = document.getElementById('stage')!;
+      const s = newGame();
+      s.day = day.day;
+      s.flags.push(...flags);
+      const r = await playDesk(s, day, (c) => visited.add(c.id));
+      expect(r.citations, `lipud [${flags}]: veatu mängu korral pole trahve`).toEqual([]);
+      expect(r.unseen).toBe(0);
+    }
+    expect([...visited].sort()).toEqual(day.patients.map((p) => p.id).sort());
+  });
+
+  it('vale tempel annab hoiatuse lehe', async () => {
+    const s = newGame();
+    const day = DAYS[0];
+    runDesk(root, s, day, () => 1);
+    $('.btn-next')!.click();
+    wait(1900);
+    const c = seated(day, new Set(), s);
+    stamp(day, c, c.correct[0] === 'kinnita' ? 'keeldu' : 'kinnita');
+    expect($('.citation')?.textContent).toContain(c.wrongReason);
+    expect(s.stats.wrong).toBe(1);
+  });
+
+  it('solvav lisaküsimus vähendab nimistut ja annab teate', () => {
+    const s = newGame();
+    const day = DAYS[0];
+    runDesk(root, s, day, () => 1);
+    $('.btn-next')!.click();
+    wait(1900);
+    const c = seated(day, new Set(), s);
+    const i = c.followUps!.findIndex((f) => (f.effects?.listSize ?? 0) < 0);
+    expect(i, `${c.id} peaks olema solvav küsimus (päeva 1 esimene patsient)`).toBeGreaterThanOrEqual(0);
+    root.querySelectorAll<HTMLButtonElement>('.fu')[i].click();
+    expect(s.listSize).toBe(1400 + c.followUps![i].effects!.listSize!);
+    expect($('.flash-bad')).toBeTruthy();
+  });
+});
+
+describe('õhtustseen', () => {
+  it('arveldus: valikud muudavad lõppsaldot ja magama minek salvestab selle', async () => {
+    const s = newGame();
+    const day = DAYS[0];
+    const r: DayResult = { visitFees: 30, fines: 20, citations: [], unseen: 0, seen: 5, log: [] };
+    const done = runEvening(root, s, day, r);
+    const total = () => Number(($('.ledger-total')!.textContent ?? '').replace(/[^\d−-]/g, '').replace('−', '-'));
+    const before = total();
+    const food = $<HTMLInputElement>('[data-opt="toit"]')!;
+    food.checked = false;
+    food.dispatchEvent(new Event('change'));
+    expect(total()).toBe(before + 12);
+    $('.btn-sleep')!.click();
+    expect(s.money).toBe(before + 12);
+    expect(s.family.hungry).toBe(1);
+    root.querySelector<HTMLButtonElement>('.night-box button')?.click();
+    await done;
+  });
+});
+
+describe('terve mäng', () => {
+  it('päris stseenidega veatu läbimäng annab sama tulemuse kui simulaatori kiire veatu mängija', async () => {
+    const s = newGame();
+    for (let i = 0; i < DAYS.length; i++) {
+      s.day = i + 1;
+      const r = await playDesk(s, DAYS[i]);
+      await playEvening(s, DAYS[i], r);
+      expect(checkEnding(s)).toBeUndefined();
+    }
+    const sim = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, fast'))!).state;
+    const pick = (g: GameState) => ({ money: g.money, burnout: g.burnout, list: g.listSize, audit: g.auditRisk, budget: g.budget, evidence: g.evidence, allies: g.allies, stats: g.stats, flags: [...g.flags].sort() });
+    expect(pick(s)).toEqual(pick(sim));
+  });
+});
+
+describe('salvestus', () => {
+  it('salvestab, laeb ja kustutab mänguseisu', () => {
+    const s = newGame();
+    s.day = 3;
+    s.flags.push('hilda_solvatud');
+    save(s);
+    expect(load()).toEqual(s);
+    clearSave();
+    expect(load()).toBeNull();
+  });
+});
