@@ -28,6 +28,10 @@ export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean
   const effects: Effects[] = [];
   if (correct) {
     if (c.onCorrect) effects.push(c.onCorrect);
+  } else if (stampOk) {
+    // Õige tempel, vale diagnoos: patsient sai õiget abi (lugu läheb edasi nagu õige otsuse puhul),
+    // aga paberid on valesti — hoiatus/trahv, tasu ja boonused jäävad saamata.
+    if (c.onCorrect?.flag) effects.push({ flag: c.onCorrect.flag });
   } else if (c.onWrong) {
     effects.push(c.onWrong);
   }

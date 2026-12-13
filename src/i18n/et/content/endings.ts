@@ -13,5 +13,6 @@ export const endings = {
   'endings.loobusid.title': 'Rikas ja tühi',
   'endings.loobusid.text': 'Allkirjastasid loobumisavalduse. Laen on makstud, kontol on rohkem raha kui kunagi varem. Tervisekassa kuulutas nimistule välja konkursi: esimesele ei tulnud ühtegi kandidaati, teise võitja loobus enne alustamist. Seniks teenindab nimistut „ajutine asendaja" MegaKliinik AS. Kuu aega hiljem kohtad poes vanaproua Hilda, kes ütleb, et MegaKliiniku äpp ei saa tema häälest aru. Ta ei ole vihane. Ta on lihtsalt kurb.',
   'endings.jatkub.title': 'Esimene nädal on läbi',
+  'endings.jatkub.text_kaalumisel': 'Sa pidasid vastu — seni. Nimistu on veel sinu oma, aga MegaKliiniku pakkumine lebab laual ja kehtib esmaspäevani. Oligarhi ajaleht valmistab midagi ette. Riigikogus räägitakse omandipiirangu kaotamisest. Lugu jätkub…',
   'endings.jatkub.text': 'Sa pidasid vastu. Nimistu on sinu oma, MegaKliinik on tähele pannud, et sa ei loobu, ja Oligarhi ajaleht valmistab midagi ette. Riigikogus räägitakse omandipiirangu kaotamisest. Lugu jätkub…',
 };

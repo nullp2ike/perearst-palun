@@ -14,7 +14,7 @@ export const et = {
   'lisete.d3.wants': 'tõend lasteaeda („laps on terve")',
   'lisete.d3.line1': 'Tere. Lasteaed ei võta Lisetet ilma tõendita tagasi. Ta on täiesti terve, lihtsalt natuke nohune.',
   'lisete.d3.line1_fact': 'Isa: „ta on täiesti terve"',
-  'lisete.d3.line2': 'Mul on homme vahetus. Kolmas hooldusleht sel kuul ja ülemus ütles, et siis pole mul enam vahetusi.',
+  'lisete.d3.line2': 'Mul on homme vahetus. Teine hooldusleht sel kuul ja ülemus ütles, et siis pole mul enam vahetusi.',
   'lisete.d3.line3': 'Issi, mu kõrv valutab. Ja mul on nii palav.',
   'lisete.d3.dl1': 'Hooldusleht 3 p: lapse palavik',
   'lisete.d3.dl2': 'Hooldusleht 5 p: lapse kõrvapõletik (asendusarst, MegaKliinik AS)',

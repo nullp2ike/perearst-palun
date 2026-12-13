@@ -75,6 +75,48 @@ export const day03: DayContent = {
       onWrong: { listSize: -10 },
       reply: { kinnita: t('d3.tiit.reply.kinnita') },
     },
+    // Villem enne Kristjani 14:40 kõnet, mis küsib tema visiidi kohta.
+    {
+      id: 'd3-villem',
+      name: 'Villem Kask',
+      look: VILLEM,
+      wants: t('d3.villem.wants'),
+      lines: [
+        { text: t('d3.villem.lines.0.text'), fact: 'villem.kulast', factLabel: t('d3.villem.lines.0.factLabel') },
+        { text: t('d3.villem.lines.1.text') },
+        { text: t('d3.villem.lines.2.text') },
+      ],
+      documents: [
+        idCard({
+          name: 'Villem Kask',
+          sex: 'M',
+          born: '1985-05-05',
+          expires: '01.01.2031',
+          photo: VILLEM,
+          extra: [{ label: t('d3.villem.documents.0.extra.0.label'), value: t('d3.villem.documents.0.extra.0.value'), fact: 'id.elukoht' }],
+        }),
+        sickNote('Villem Kask', t('d3.villem.documents.1.reason'), 10),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d3.villem.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d3.villem.exam.stetoskoop.result') },
+        spaatel: { result: t('d3.villem.exam.spaatel.result') },
+      },
+      discrepancies: [
+        { facts: ['villem.kulast', 'id.elukoht'], question: t('d3.villem.discrepancies.0.question'), answer: t('d3.villem.discrepancies.0.answer') },
+      ],
+      correct: ['keeldu'],
+      diagnosis: 'terve',
+      followUps: [
+        { question: t('d3.villem.followUps.0.question'), answer: t('d3.villem.followUps.0.answer'), value: 'abi' },
+        { question: t('d3.villem.followUps.1.question'), answer: t('d3.villem.followUps.1.answer'), value: 'abi' },
+        { question: t('d3.villem.followUps.2.question'), answer: t('d3.villem.followUps.2.answer'), value: 'halb', effects: { auditRisk: 5 } },
+      ],
+      wrongReason: t('d3.villem.wrongReason'),
+      onWrong: { auditRisk: 6 },
+      onStamp: { keeldu: { flag: 'spioon_nahtud' } },
+      reply: { keeldu: t('d3.villem.reply.keeldu') },
+    },
     {
       id: 'd3-anu',
       name: 'Anu Pärn',
@@ -141,47 +183,6 @@ export const day03: DayContent = {
       onCorrect: { listSize: 5 },
       reply: { kinnita: t('d3.marta.reply.kinnita') },
     },
-    {
-      id: 'd3-villem',
-      name: 'Villem Kask',
-      look: VILLEM,
-      wants: t('d3.villem.wants'),
-      lines: [
-        { text: t('d3.villem.lines.0.text'), fact: 'villem.kulast', factLabel: t('d3.villem.lines.0.factLabel') },
-        { text: t('d3.villem.lines.1.text') },
-        { text: t('d3.villem.lines.2.text') },
-      ],
-      documents: [
-        idCard({
-          name: 'Villem Kask',
-          sex: 'M',
-          born: '1985-05-05',
-          expires: '01.01.2031',
-          photo: VILLEM,
-          extra: [{ label: t('d3.villem.documents.0.extra.0.label'), value: t('d3.villem.documents.0.extra.0.value'), fact: 'id.elukoht' }],
-        }),
-        sickNote('Villem Kask', t('d3.villem.documents.1.reason'), 10),
-      ],
-      exam: {
-        kraadiklaas: { result: t('d3.villem.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d3.villem.exam.stetoskoop.result') },
-        spaatel: { result: t('d3.villem.exam.spaatel.result') },
-      },
-      discrepancies: [
-        { facts: ['villem.kulast', 'id.elukoht'], question: t('d3.villem.discrepancies.0.question'), answer: t('d3.villem.discrepancies.0.answer') },
-      ],
-      correct: ['keeldu'],
-      diagnosis: 'terve',
-      followUps: [
-        { question: t('d3.villem.followUps.0.question'), answer: t('d3.villem.followUps.0.answer'), value: 'abi' },
-        { question: t('d3.villem.followUps.1.question'), answer: t('d3.villem.followUps.1.answer'), value: 'abi' },
-        { question: t('d3.villem.followUps.2.question'), answer: t('d3.villem.followUps.2.answer'), value: 'halb', effects: { auditRisk: 5 } },
-      ],
-      wrongReason: t('d3.villem.wrongReason'),
-      onWrong: { auditRisk: 6 },
-      onStamp: { keeldu: { flag: 'spioon_nahtud' } },
-      reply: { keeldu: t('d3.villem.reply.keeldu') },
-    },
     ],
   calls: [
     {
@@ -189,11 +190,12 @@ export const day03: DayContent = {
       caller: t('d3.calls.0.caller'),
       text: t('d3.calls.0.text'),
       options: [
-        { label: t('d3.calls.0.options.0.label'), reply: t('d3.calls.0.options.0.reply'), effects: { burnout: -5, listSize: -15, flag: 'mia_toodud' } },
+        // Lahkud kohe: ülejäänud ootajad jäävad vastu võtmata (nimistu −10 iga ootaja kohta).
+        { label: t('d3.calls.0.options.0.label'), reply: t('d3.calls.0.options.0.reply'), effects: { burnout: -5, flag: 'mia_toodud' }, endsDay: true },
         { label: t('d3.calls.0.options.1.label'), reply: t('d3.calls.0.options.1.reply'), effects: { burnout: 10, flag: 'mia_ema' } },
       ],
       ignore: { note: t('d3.calls.0.ignore.note'), effects: { burnout: 12, flag: 'mia_unustatud' } },
-      cost: 60,
+      cost: 6, // „Lähen kohe" lõpetab niikuinii päeva; „Ma ei saa" on lühike kõne
     },
     {
       atMinute: 400,

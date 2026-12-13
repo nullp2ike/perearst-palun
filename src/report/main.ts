@@ -126,7 +126,7 @@ import { newGame } from '../state/gameState';
   const callCard = (call: PhoneCall) => `<article class="visit call iff">
       <div class="vh"><span class="face ph">☎</span><div><b>${esc(call.caller)}</b></div></div>
       ${call.ifFlag ? `<div class="cond">if ${flagChip(call.ifFlag, 'read')}</div>` : ''}
-      <ul class="out">${call.options.map((o) => `<li><span class="how">„${esc(o.label)}"</span> ${o.effects?.flag ? flagChip(o.effects.flag, 'set') : ''} ${fx(o.effects)}</li>`).join('')}<li><span class="how">ignored</span> ${fx(call.ignore.effects)}</li></ul>
+      <ul class="out">${call.options.map((o) => `<li><span class="how">„${esc(o.label)}"</span> ${o.effects?.flag ? flagChip(o.effects.flag, 'set') : ''} ${fx(o.effects)}${o.endsDay ? ' <span class="warn">closes the practice for the day</span>' : ''}</li>`).join('')}<li><span class="how">ignored</span> ${fx(call.ignore.effects)}</li></ul>
     </article>`;
   const dayHead = DAYS.map((d) => `<div class="lh">Day ${d.day}<small>${esc(d.weekday)}</small></div>`).join('');
   $('lanes').style.setProperty('--days', String(DAYS.length));
@@ -186,7 +186,7 @@ import { newGame } from '../state/gameState';
       <h4>Queue</h4>
       <div class="bar"><span class="b1" style="width:${((dayCases.length - arcN) / dayCases.length) * 100}%"></span><span class="b2" style="width:${(arcN / dayCases.length) * 100}%"></span></div>
       <p class="muted">${dayCases.length - arcN} one-off · ${arcN} arc visits (incl. variants) · ${d.rules.length} rules in force</p>
-      <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)}${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
+      <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)}${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}${c.options.some((o) => o.endsDay) ? ' <span class="warn">can close the practice early</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
       ${d.resistance?.length ? `<h4>Evening actions</h4><ul>${d.resistance.map((r) => `<li>${esc(r.label)}${r.cost ? ` (${r.cost} €)` : ''}</li>`).join('')}</ul>` : ''}
     </article>`;
   }).join('');

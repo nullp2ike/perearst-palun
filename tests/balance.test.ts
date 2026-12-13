@@ -26,6 +26,15 @@ describe('tasakaal', () => {
     expect(simulate(byName('perfect, skips food')).ending).toBe('pere_lahkus');
   });
 
+  it('lapsele järele minek sulgeb 3. päeva vastuvõtu, aga mäng jätkub', () => {
+    const careful = simulate(byName('perfect, careful'));
+    const family = simulate(byName('perfect, family first'));
+    expect(family.ending).toBe('jatkub');
+    expect(family.days[2].unseen).toBeGreaterThan(0);
+    expect(family.state.flags).toContain('mia_toodud');
+    expect(family.state.listSize).toBeLessThan(careful.state.listSize);
+  });
+
   it('aeglane mängija ei jõua kõigi patsientideni', () => {
     const r = simulate(byName('perfect, slow'));
     expect(r.days.some((d) => d.unseen > 0)).toBe(true);
@@ -51,7 +60,7 @@ describe('tasakaal', () => {
   });
 
   it('lisaeelarvet küsimata jääb eelarvest puudu', () => {
-    const r = simulate({ ...byName('perfect, careful'), call: (call) => Math.max(0, call.options.findIndex((o) => !o.ending && !o.effects?.budget)) });
+    const r = simulate({ ...byName('perfect, careful'), call: (call) => Math.max(0, call.options.findIndex((o) => !o.ending && !o.endsDay && !o.effects?.budget)) });
     expect(r.days.some((d) => d.budget < 0)).toBe(true);
   });
 });

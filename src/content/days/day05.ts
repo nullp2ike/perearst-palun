@@ -86,6 +86,7 @@ export const day05: DayContent = {
       look: HELJU,
       wants: t('d5.helju.wants'),
       recurring: true,
+      ifFlag: 'helju_leht', // 1. päeval sai lehe
       lines: [
         { text: t('d5.helju.lines.0.text') },
         { text: t('d5.helju.lines.1.text') },
@@ -110,6 +111,41 @@ export const day05: DayContent = {
         { question: t('d5.helju.followUps.2.question'), answer: t('d5.helju.followUps.2.answer'), value: 'abi' },
       ],
       wrongReason: t('d5.helju.wrongReason'),
+      onCorrect: { listSize: 10 },
+      onWrong: { listSize: -25 },
+      reply: { kinnita: t('d5.helju.reply.kinnita') },
+    },
+    {
+      id: 'd5-helju-uus',
+      name: 'Helju Rebane',
+      look: HELJU,
+      wants: t('d5.helju.wants'),
+      recurring: true,
+      ifNotFlag: 'helju_leht', // 1. päeval jäi lehest ilma (või ei jõudnud vastuvõtule)
+      lines: [
+        { text: t('d5.helju_uus.lines.0.text') },
+        { text: t('d5.helju.lines.1.text') },
+        { text: t('d5.helju.lines.2.text') },
+      ],
+      documents: [
+        idCard({ name: 'Helju Rebane', sex: 'N', born: '1961-10-09', expires: '23.01.2028', photo: { ...HELJU, pale: false } }),
+        sickNote('Helju Rebane', t('d5.helju.documents.1.reason'), 5),
+      ],
+      digilugu: [{ date: '2026-03-02', text: t('d5.helju_uus.digilugu.0.text') }],
+      exam: {
+        kraadiklaas: { result: t('d5.helju.exam.kraadiklaas.result') },
+        stetoskoop: { result: t('d5.helju.exam.stetoskoop.result') },
+        vererohk: { result: t('d5.helju.exam.vererohk.result') },
+        spaatel: { result: t('d5.helju.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'gripp',
+      followUps: [
+        { question: t('d5.helju.followUps.0.question'), answer: t('d5.helju.followUps.0.answer'), value: 'halb', effects: { burnout: 4 } },
+        { question: t('d5.helju.followUps.1.question'), answer: t('d5.helju.followUps.1.answer'), value: 'tühi' },
+        { question: t('d5.helju.followUps.2.question'), answer: t('d5.helju.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d5.helju_uus.wrongReason'),
       onCorrect: { listSize: 10 },
       onWrong: { listSize: -25 },
       reply: { kinnita: t('d5.helju.reply.kinnita') },

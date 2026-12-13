@@ -178,12 +178,28 @@ export class DaySession {
     if (o.ending) this.s.pendingEnding = o.ending;
     this.spend(call.cost ?? COST.phone);
     this.result.log.push(`${call.caller}: ${o.label}`);
+    if (o.endsDay) this.leaveEarly();
     return o;
+  }
+
+  /** Arst lahkub enne aega: uksed kinni, laua taga istuja läheb tagasi ootajate hulka, tänased kõned jäävad vastamata. */
+  private leaveEarly(): void {
+    this.closed = true;
+    if (this.current) this.queue.unshift(this.current);
+    this.current = null;
+    for (const c of this.calls) {
+      if (this.doneCalls.has(c)) continue;
+      this.doneCalls.add(c);
+      applyEffects(this.s, c.ignore.effects);
+      this.result.log.push(c.ignore.note);
+    }
+    this.result.log.push(t('desk.leftEarlyLog'));
   }
 
   /** Templi löömine: hinnang, mõjud, tasu, eelarve ja trahv. */
   decide(stamp: Stamp, diagnosis?: Diagnosis): DecideResult {
-    const c = this.current!;
+    const c = this.current;
+    if (!c) throw new Error('decide(): laua taga pole kedagi (arst võis kõne peale lahkuda)');
     this.current = null;
     const verdict = evaluate(c, { stamp, diagnosis }, this.day.diagnosis);
     verdict.effects.forEach((fx) => applyEffects(this.s, fx));

@@ -136,6 +136,8 @@ export interface PhoneOption {
   reply: string;
   effects?: Effects;
   ending?: string; // käivitab lõpu õhtul
+  /** Arst lahkub: vastuvõtt suletakse kohe, ootajad (ka laua taga istuja) jäävad vastu võtmata, ülejäänud kõned vastamata. */
+  endsDay?: boolean;
 }
 
 export interface PhoneCall {

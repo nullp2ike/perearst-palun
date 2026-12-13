@@ -1,6 +1,6 @@
 // Eesti keel · src/content/days/day03.ts
 export const d3 = {
-  'd3.rules.1': 'Enne töövõimetuslehe KINNITAMIST vali diagnoos (vt diagnostikatabel).',
+  'd3.rules.1': 'Enne templit vali diagnoos (vt diagnostikatabel). Ainult KEELDU ei vaja diagnoosi.',
   'd3.rules.2': 'Ära usalda patsiendi väidet palaviku kohta — mõõda ise.',
   'd3.rules.3': 'Simulandi puhul (kõik näidud normis) → KEELDU.',
   'd3.weekday': 'Kolmapäev',

@@ -155,11 +155,26 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
             m.close();
             paused = false;
             ses.answer(call, i);
+            if (o.endsDay) leaveEarly();
             spent();
           });
         }),
       );
     });
+
+    /** Arst läks ära: patsient lahkub vastu võtmata, laud tühjaks. */
+    function leaveEarly() {
+      setInspect(false);
+      stampBtns.forEach((x) => (x.disabled = true));
+      followBox.classList.add('hidden');
+      surface.innerHTML = '';
+      portrait.innerHTML = '';
+      nameplate.textContent = t('desk.free');
+      current = null;
+      busy = false;
+      renderDigilugu();
+      say('maie', t('desk.leftEarly'));
+    }
 
     // ---------- Reeglid ----------
     $('.btn-rules').addEventListener('click', () => {
@@ -413,6 +428,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       surface.appendChild(node);
       makeDraggable(node, surface, getScale);
       node.querySelector('.btn-take')!.addEventListener('click', (e) => {
+        if (ses.current !== c) return; // otsus on tehtud, patsient lahkub — kinki enam ei võeta
         ses.takeBribe();
         (e.target as HTMLButtonElement).replaceWith(el(`<em>${esc(t('desk.bribeTaken'))}</em>`));
       });

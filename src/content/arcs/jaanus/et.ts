@@ -63,7 +63,7 @@ export const et = {
   'jaanus.d4_b.followUps.2.answer': 'Pool vahetust köhib. Juhataja ütles, et köha on motivatsiooniprobleem.',
   'jaanus.fate1': 'Jaanus rääkis külapoes, et „uue doktori juurest saab lehe angerja eest". Tervisekassa audit leidis kaks põhjendamatut lehte ja ühe kalalõhna.',
   'jaanus.fate2': 'Jaanus sai kaks lehte järjest ja jäi tööle. Ehitusfirma juht hakkas imestama, miks just tema töötajad nii tihti haiged on.',
-  'jaanus.fate3': 'Jaanuse ema paranes ja Jaanus jäi tööle. Teist korda ta enam lehte ei küsinud. Kevadel parandas ta tasuta su praksise katuse.',
+  'jaanus.fate3': 'Jaanuse ema paranes ja Jaanus jäi tööle. Teist lehte ta sinult ei saanud ega pahandanud ka. Kevadel parandas ta tasuta su praksise katuse.',
   'jaanus.fate4': 'Jaanus andis MegaApteegi sisememo ajakirjanikule. Teda vallandati jälle. Nüüd töötab ta kohaliku ehitusühistu juures ja ütleb sulle tänaval tere.',
   'jaanus.fate5': 'Jaanus kaotas töö ja kolis Soome ehitustele. Ema jäi üksi külla.',
 };

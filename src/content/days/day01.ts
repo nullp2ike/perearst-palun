@@ -182,6 +182,7 @@ export const day01: DayContent = {
       wrongReason: t('d1.helju.wrongReason'),
       onCorrect: { listSize: 10 },
       onWrong: { listSize: -25 },
+      onStamp: { kinnita: { flag: 'helju_leht' } },
       reply: {
         kinnita: t('d1.helju.reply.kinnita'),
         keeldu: t('d1.helju.reply.keeldu'),

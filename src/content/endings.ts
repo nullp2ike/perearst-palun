@@ -3,6 +3,12 @@ export interface Ending {
   title: string;
   text: string;
   good?: boolean;
+  /** Teksti variandid: esimene, mille lipp on seatud, asendab `text`. */
+  variants?: { flag: string; text: string }[];
+}
+
+export function endingText(e: Ending, flags: string[]): string {
+  return e.variants?.find((v) => flags.includes(v.flag))?.text ?? e.text;
 }
 
 export const ENDINGS: Record<string, Ending> = {
@@ -33,6 +39,8 @@ export const ENDINGS: Record<string, Ending> = {
   jatkub: {
     title: t('endings.jatkub.title'),
     text: t('endings.jatkub.text'),
+    // MegaKliiniku pakkumine jäi õhku (ütlesid „pean mõtlema" või ei vastanud) — ära väida, et sa ei loobu.
+    variants: [{ flag: 'loobumine_kaalumisel', text: t('endings.jatkub.text_kaalumisel') }],
     good: true,
   },
 };

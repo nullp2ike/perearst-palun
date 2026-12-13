@@ -4,7 +4,7 @@ export const ui = {
   'app.rotate': '📱 Pööra telefon püsti',
 
   'title.logo_html': 'PEREARST,<br><span>palun</span>',
-  'title.tagline': 'Satiiriline lauamäng väikesest perearstipraksisest suures süsteemis.',
+  'title.tagline': 'Videomäng väikesest perearstipraksisest suures süsteemis.',
   'title.intro1': 'Eelmine perearst dr. Kuusk esitas ootamatult nimistust loobumise avalduse. Pool aastat teenindas Lõuna-Eesti väikelinna nimistut „ajutine asendaja" — MegaKliinik AS.',
   'title.intro2': 'Siis kuulutas Tervisekassa välja konkursi ja vestluskomisjon valis sinu. Praksise avamiseks võtsid pangalaenu: ruumid, sisseseade, arvutid.',
   'title.intro3': 'Sinu käes on 1400 patsienti, õde Maie, kellel on 30 aastat staaži, ja pere, kes ootab kodus.',
@@ -71,6 +71,8 @@ export const ui = {
   'desk.withCompanion': '{name} · koos: {companion} · soovib: {wants}',
   'desk.followUpHead': 'Küsi lisaks (üks küsimus, +{min} min):',
   'desk.followUpOffended': 'Patsient solvus — sellest räägitakse külas.',
+  'desk.leftEarly': 'Maie paneb ukse lukku: „Minge-minge. Ootajatele ütlen, et doktoril on kodus häda."',
+  'desk.leftEarlyLog': 'Sulgesid vastuvõtu enne aega. Ootajad läksid koju.',
   'desk.photoLabel': 'ID-kaardi foto',
   'desk.copyEvidence': '📎 Kopeeri tõendite kausta',
   'desk.copied': '📁 Kopeeritud',

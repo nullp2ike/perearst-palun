@@ -97,6 +97,29 @@ describe('tööpäev (DaySession)', () => {
     expect(answered.minute).toBe(67);
   });
 
+  it('lahkumine kõne peale: uksed kinni, laua taga istuja ja ootajad jäävad vastu võtmata, ülejäänud kõned vastamata', () => {
+    const s = newGame();
+    const leave = call({ atMinute: 10, options: [{ label: 'Lähen', reply: 'Aitäh', endsDay: true, effects: { flag: 'laksin' } }] });
+    const later = call({ atMinute: 300, ignore: { effects: { burnout: 2 }, note: 'hiljem vastamata' } });
+    const ses = new DaySession(s, day({ patients: [patient({ id: '1' }), patient({ id: '2' }), patient({ id: '3' })], calls: [leave, later] }));
+    ses.next();
+    ses.decide('kinnita');
+    ses.next(); // patsient 2 istub laua taga, kui telefon heliseb
+    expect(ses.advance(10).map((e) => e.kind)).toEqual(['ring']);
+    const burnout0 = s.burnout;
+    ses.answer(ses.pickUp()!, 0);
+    expect(ses.closed).toBe(true);
+    expect(ses.current).toBeNull();
+    expect(ses.canCallNext).toBe(false);
+    expect(ses.nextPendingCall()).toBeUndefined();
+    expect(s.burnout).toBe(burnout0 + 2);
+    const r = ses.finish();
+    expect(r.seen).toBe(1);
+    expect(r.unseen).toBe(2);
+    expect(s.listSize).toBe(1400 + 2 * UNSEEN_PENALTY);
+    expect(s.flags).toContain('laksin');
+  });
+
   it('päeva lõpp: uksed sulguvad ja ootajad lahkuvad nimistust', () => {
     const s = newGame();
     const ses = new DaySession(s, day({ patients: [patient(), patient()] }));

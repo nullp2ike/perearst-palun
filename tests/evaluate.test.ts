@@ -30,6 +30,14 @@ describe('evaluate', () => {
     expect(v.reason).toMatch(/Vale diagnoos/);
   });
 
+  it('õige tempel, vale diagnoos: lugu läheb edasi nagu õige otsuse puhul, aga ilma tasu ja boonuseta', () => {
+    const c = { ...base, correct: ['kiirabi' as const], onCorrect: { flag: 'paastetud', listSize: 10 }, onWrong: { flag: 'suri', listSize: -20 } };
+    const v = evaluate(c, { stamp: 'kiirabi', diagnosis: 'kulmetus' }, true);
+    expect(v.correct).toBe(false);
+    expect(v.fee).toBe(0);
+    expect(v.effects).toEqual([{ flag: 'paastetud' }]);
+  });
+
   it('diagnoosi ei kontrollita päevadel, kus seda pole', () => {
     expect(evaluate(base, { stamp: 'kinnita' }, false).correct).toBe(true);
   });

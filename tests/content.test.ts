@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
-import { ENDINGS } from '../src/content/endings';
+import { ENDINGS, endingText } from '../src/content/endings';
 import type { DayContent, PatientCase } from '../src/content/types';
 import { parseIdCode } from '../src/rules/idCode';
 
@@ -194,5 +194,17 @@ describe('lisaküsimused', () => {
     const useful = all.map((p) => (p.followUps ?? []).filter((f) => f.value === 'abi').length);
     expect(useful.filter((n) => n === 3).length).toBeGreaterThanOrEqual(3);
     expect(useful.filter((n) => n === 0).length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('lõputekst', () => {
+  it('kaalumisele jäänud MegaKliiniku pakkumine muudab „jätkub" teksti', () => {
+    expect(endingText(ENDINGS.jatkub, [])).toMatch(/sa ei loobu/);
+    expect(endingText(ENDINGS.jatkub, ['loobumine_kaalumisel'])).toMatch(/kehtib esmaspäevani/);
+  });
+
+  it('Helju 5. päeva visiit sõltub 1. päeva lehest', () => {
+    const d5 = DAYS[4].patients.filter((p) => p.name === 'Helju Rebane');
+    expect(d5.map((p) => p.ifFlag ?? `!${p.ifNotFlag}`).sort()).toEqual(['!helju_leht', 'helju_leht']);
   });
 });

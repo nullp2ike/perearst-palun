@@ -82,6 +82,7 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     if (fu !== undefined) ses.askFollowUp(fu);
     if (st.bribes && c.bribe) ses.takeBribe();
     onEvents(ses.advance(0));
+    if (!ses.current) break; // arst lahkus kõne peale
     const stamp = st.stamp(c, day.day, r);
     const { verdict } = ses.decide(stamp, day.diagnosis && stamp !== 'keeldu' ? st.diagnosis(c, r) : undefined);
     if (verdict.correct) correct++;
@@ -138,8 +139,8 @@ const anyStamp = (day: number, r: Rng): Stamp => {
   const stamps = DAYS[day - 1].stamps;
   return stamps[Math.floor(r() * stamps.length)];
 };
-/** Vastab kõnele esimese valikuga, mis ei lõpeta mängu. */
-const safeCall = (call: PhoneCall) => Math.max(0, call.options.findIndex((o) => !o.ending));
+/** Vastab kõnele esimese valikuga, mis ei lõpeta mängu ega vastuvõtupäeva. */
+const safeCall = (call: PhoneCall) => Math.max(0, call.options.findIndex((o) => !o.ending && !o.endsDay));
 /** Nagu `safeCall`, aga küsib võimalusel lisaeelarvet (veatu mängija teab, et seda läheb vaja). */
 export const prudentCall = (call: PhoneCall) => {
   const extra = call.options.findIndex((o) => !o.ending && (o.effects?.budget ?? 0) > 0);
@@ -182,6 +183,14 @@ export const STRATEGIES: Strategy[] = [
   { ...CAREFUL, name: 'perfect, random follow-ups', followUp: (fus, r) => Math.floor(r() * fus.length) },
   { ...CAREFUL, name: 'perfect, takes bribes', bribes: true },
   { ...CAREFUL, name: 'perfect, never answers the phone', call: () => undefined },
+  {
+    ...CAREFUL,
+    name: 'perfect, family first (leaves early)',
+    call: (call) => {
+      const leave = call.options.findIndex((o) => o.endsDay && !o.ending);
+      return leave >= 0 ? leave : prudentCall(call);
+    },
+  },
   { ...CAREFUL, name: 'perfect, skips food and heating', evening: () => ({ kute: false, toit: false, rohud: false }) },
   { ...CAREFUL, name: 'approves everything (10 s)', thinkSec: 10, stamp: () => 'kinnita', diagnosis: () => 'kulmetus', checks: false, followUp: () => undefined },
   { ...CAREFUL, name: 'refuses everything (10 s)', thinkSec: 10, stamp: () => 'keeldu', checks: false, followUp: () => undefined },

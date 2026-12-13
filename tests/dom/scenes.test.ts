@@ -147,6 +147,63 @@ describe('lauastseen', () => {
     expect([...visited].sort()).toEqual(day.patients.map((p) => p.id).sort());
   });
 
+  it('päev 3: „Lähen kohe" sulgeb vastuvõtu ja ootajad jäävad vastu võtmata', async () => {
+    const s = newGame();
+    s.day = 3;
+    const day = DAYS[2];
+    const call = day.calls.find((c) => c.options.some((o) => o.endsDay))!;
+    const done = runDesk(root, s, day, () => 1);
+    $('.btn-next')!.click();
+    wait(1900);
+    const waiting = day.patients.length; // laua taga istuja + ootesaal
+    // Kell jookseb, kuni Kai helistab (mängu-minut 220 ≈ 138 reaalset sekundit).
+    for (let i = 0; i < 300 && !$('.phone')!.classList.contains('ringing'); i++) wait(1000);
+    expect($('.phone')!.classList.contains('ringing'), 'Kai kõne peaks helisema').toBe(true);
+    $('.phone')!.click();
+    expect($('.call-head')!.textContent).toContain(call.caller);
+    root.querySelectorAll<HTMLButtonElement>('.call-opts [data-i]')[call.options.findIndex((o) => o.endsDay)].click();
+    $('.btn-hang')!.click();
+    expect($('.portrait')!.innerHTML).toBe('');
+    expect(dialogText()).toContain('Maie paneb ukse lukku');
+    expect($('.btn-next')!.textContent).toMatch(/lõpeta päev/);
+    $('.btn-next')!.click();
+    const r = await done;
+    expect(r.seen).toBe(0);
+    expect(r.unseen).toBe(waiting);
+    expect(s.flags).toContain('mia_toodud');
+  });
+
+  it('altkäemaksu ei saa võtta pärast templit (patsient on juba lahkumas)', () => {
+    const s = newGame();
+    s.day = 4;
+    const day = DAYS[3];
+    runDesk(root, s, day, () => 1);
+    const seen = new Set<PatientCase>();
+    for (let i = 0; i < day.patients.length; i++) {
+      $('.btn-next')!.click();
+      wait(1900);
+      const c = seated(day, seen, s);
+      seen.add(c);
+      if (!c.bribe) {
+        stamp(day, c);
+        continue;
+      }
+      const dx = $<HTMLSelectElement>('select.dx');
+      if (dx && c.diagnosis && c.correct[0] !== 'keeldu') {
+        dx.value = c.diagnosis;
+        dx.dispatchEvent(new Event('change'));
+      }
+      $<HTMLButtonElement>(`.stamp-${c.correct[0]}`)!.click();
+      const before = JSON.stringify({ m: s.money, a: s.auditRisk, b: s.burnout, f: s.flags });
+      wait(300); // kaart on veel laual
+      $<HTMLButtonElement>('.btn-take')?.click();
+      expect(JSON.stringify({ m: s.money, a: s.auditRisk, b: s.burnout, f: s.flags })).toBe(before);
+      expect(root.textContent).not.toContain('Võetud');
+      return;
+    }
+    throw new Error('päeval 4 pole altkäemaksuga patsienti');
+  });
+
   it('vale tempel annab hoiatuse lehe', async () => {
     const s = newGame();
     const day = DAYS[0];

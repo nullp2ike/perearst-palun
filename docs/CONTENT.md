@@ -54,6 +54,8 @@ They can pick `FOLLOWUP_LIMIT` (1) of them, at `COST.followUp` game minutes each
 `{ burnout: 4 }`). Vary them: sometimes all three help, sometimes none.
 An answer can carry a `fact`, so the player can use it to catch a contradiction.
 
+**Questions must not give away the check.** Players read all three questions before choosing one, so a question's wording must follow from what the patient *said* (their lines, their request), never point at what the player has to find on the documents or in digilugu. „Millal te dokumente uuendasite?" for an expired ID card, or „Mis kuupäeval te sündisite?" for a wrong ID code, tells the player where to look for free. Put the hint in the *answer* instead: a natural question („Mis tööd te teete?") whose answer lets the truth slip („…sadamas ei lastud mind laevale — mingi paberijama").
+
 Looks: `age` is `laps`, `teismeline`, `noor`, `kesk` or `vana`.
 
 ## What the tests check

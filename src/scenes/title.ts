@@ -1,5 +1,5 @@
 import { patientSvg } from '../art/patient';
-import { ENDINGS } from '../content/endings';
+import { ENDINGS, endingText } from '../content/endings';
 import { resolveFates } from '../content/fates';
 import type { GameState } from '../state/gameState';
 import { el, esc, fmtMoney } from '../ui';
@@ -46,7 +46,7 @@ export function runEnding(root: HTMLElement, id: string, s: GameState): Promise<
         <div class="ending-box">
           <div class="ending-kicker">${esc(t('ending.kicker'))}</div>
           <h1>${esc(e.title)}</h1>
-          <p>${esc(e.text)}</p>
+          <p>${esc(endingText(e, s.flags))}</p>
           <div class="ending-stats">
             <div>${t('ending.days', { n: s.day })}</div>
             <div>${t('ending.patients', { seen: s.stats.seen, correct: s.stats.correct, wrong: s.stats.wrong })}</div>

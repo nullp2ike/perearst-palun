@@ -184,6 +184,8 @@ export const hilda: Arc = {
     { flag: F.suri, text: t('hilda.note_suri') },
   ],
   fates: [
+      // Solvunud Hilda ei toonud 4. päeval moosi — moosipurgiga lõpp sobib ainult teisele harule.
+      { when: [F.suri, F.solvatud], tone: 'bad', text: t('hilda.fate1_solvatud') },
       { when: [F.suri], tone: 'bad', text: t('hilda.fate1') },
       { when: [F.paastetud], tone: 'neutral', text: t('hilda.fate2') },
       { when: [F.suunatud, F.solvatud], tone: 'neutral', text: t('hilda.fate3') },

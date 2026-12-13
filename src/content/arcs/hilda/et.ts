@@ -85,7 +85,8 @@ export const et = {
   'hilda.fate2': 'Hilda pääses napilt: kiirabi jõudis õigel ajal ja kardioloog pani talle stendi. „Oleks võinud ju varem," ütles kardioloog. Hilda ei kurtnud. Hilda ei kurda kunagi.',
   'hilda.fate3': 'Hilda sai lõpuks saatekirja ja oma rohud tagasi. Kardioloog leidis ahenenud pärgarteri. Kaks rohuta päeva ei läinud talle odavalt maksma, aga ta elab.',
   'hilda.fate4': 'Hilda kardioloogi aeg tuli neli kuud hiljem. Leiti ahenenud pärgarter, pandi stent. Ta toob sulle igal kuul moosi. Sa ei jõua seda kõike ära süüa.',
-  'hilda.note_suri': 'Helju helistas õhtul nuttes. Hilda Tamm suri kodus. Moosipurk on ikka veel su aknalaual.',
+  'hilda.fate1_solvatud': 'Hilda Tamm suri reede õhtul kodus. Ta ei tulnud enam kaebama — vanainimene ei käi kaks korda sama ukse taga. Helju ei tule enam raamatukogu juttudega.',
+  'hilda.note_suri': 'Helju helistas õhtul nuttes. Hilda Tamm suri kodus, teleka ees. Ta ei tahtnud kedagi tülitada.',
   'hilda.note_paastetud': 'Kiirabi viis Hilda Tamme otse kardioloogiasse. „Veel tund ja oleks hilja olnud," ütles kiirabiarst telefonis.',
   'hilda.note_suunamata': 'Helju rääkis raamatukogus, et uus doktor ei saatnud Hilda Tamme kardioloogi juurde. Hilda ise ei räägi midagi. Ta lihtsalt ootab.',
 };
