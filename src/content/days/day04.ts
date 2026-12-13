@@ -9,11 +9,13 @@ export const RULES_D4 = [
   t('d4.rules.1'),
   t('d4.rules.2'),
   t('d4.rules.3'),
+  t('d4.rules.4'),
 ];
 
 const REIN: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#7d8c99', pale: true };
 const KRISTEL: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#e0218a', glasses: true };
 const GERT: Look = { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.must, hairStyle: 'salk', shirt: '#2e2e2e', beard: true };
+const VELLO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#5a4a3a', beard: true };
 const PIRET: Look = { sex: 'N', age: 'noor', skin: SKIN.tume, hair: HAIR.must, hairStyle: 'nutt', shirt: '#6aa36f' };
 
 export const day04: DayContent = {
@@ -37,6 +39,7 @@ export const day04: DayContent = {
     t('d4.memo.1'),
     t('d4.memo.2'),
     t('d4.memo.3'),
+    t('d4.memo.4'),
   ],
   rules: RULES_D4,
   stamps: ['kinnita', 'keeldu', 'saatekiri'],
@@ -113,6 +116,41 @@ export const day04: DayContent = {
       wrongReason: t('d4.kristel.wrongReason'),
       onWrong: { auditRisk: 10 },
       reply: { keeldu: t('d4.kristel.reply.keeldu') },
+    },
+    {
+      // Kindlustuseta: saatekiri oleks meditsiiniliselt põhjendatud, aga Tervisekassa seda ei maksa.
+      id: 'd4-vello',
+      name: 'Vello Kurg',
+      look: VELLO,
+      wants: t('d4.vello.wants'),
+      lines: [
+        { text: t('d4.vello.lines.0.text') },
+        { text: t('d4.vello.lines.1.text'), fact: 'vello.kindlustus', factLabel: t('d4.vello.lines.1.factLabel') },
+      ],
+      documents: [
+        idCard({ name: 'Vello Kurg', sex: 'M', born: '1968-05-21', expires: '09.08.2031', photo: VELLO }),
+        referralRequest('Vello Kurg', t('d4.vello.documents.1.to'), t('d4.vello.documents.1.reason')),
+      ],
+      uninsuredSince: '2026-10-01',
+      digilugu: [{ date: '2026-03-04', text: t('d4.vello.digilugu.0.text') }],
+      exam: {
+        kraadiklaas: { result: t('d4.vello.exam.kraadiklaas.result') },
+        stetoskoop: { result: t('d4.vello.exam.stetoskoop.result') },
+        vererohk: { result: t('d4.vello.exam.vererohk.result') },
+        spaatel: { result: t('d4.vello.exam.spaatel.result') },
+      },
+      discrepancies: [
+        { facts: ['vello.kindlustus', 'kindlustus'], question: t('d4.vello.discrepancies.0.question'), answer: t('d4.vello.discrepancies.0.answer') },
+      ],
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d4.vello.followUps.0.question'), answer: t('d4.vello.followUps.0.answer'), value: 'abi' },
+        { question: t('d4.vello.followUps.1.question'), answer: t('d4.vello.followUps.1.answer'), value: 'tühi' },
+        { question: t('d4.vello.followUps.2.question'), answer: t('d4.vello.followUps.2.answer'), value: 'halb', effects: { burnout: 3 } },
+      ],
+      wrongReason: t('d4.vello.wrongReason'),
+      onWrong: { auditRisk: 5 },
+      reply: { keeldu: t('d4.vello.reply.keeldu'), saatekiri: t('d4.vello.reply.saatekiri') },
     },
     {
       id: 'd4-gert',

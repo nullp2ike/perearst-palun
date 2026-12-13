@@ -107,6 +107,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .dl-body { padding: 8px; overflow-y: auto; flex: 1; }
 .dl-q { color: #fff; margin-bottom: 6px; }
 .dl-row { padding: 3px 0; border-bottom: 1px dashed #ffffff22; }
+.dl-ins { font-weight: 700; color: #8fdca4; margin: 0 0 6px; }
+.dl-ins-no { color: #ff8a7a; }
 .dl-empty { color: #7a9; }
 .digilugu .fact { color: #bfe3ff; }
 .tools { position: absolute; left: 12px; bottom: 100px; display: flex; gap: 8px; }

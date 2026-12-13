@@ -5,7 +5,6 @@ import type { DayContent } from '../types';
 
 export const RULES_D1 = [
   t('d1.rules.0'),
-  t('d1.rules.1'),
   t('d1.rules.2'),
   t('d1.rules.3'),
 ];
@@ -70,21 +69,18 @@ export const day01: DayContent = {
       wants: t('d1.toomas.wants'),
       lines: [{ text: t('d1.toomas.lines.0.text') }],
       documents: [
-        idCard({ name: 'Toomas Saar', sex: 'M', born: '1981-09-17', expires: '02.11.2026', photo: { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#3d6b4f', beard: true } }),
+        idCard({ name: 'Toomas Saar', sex: 'M', born: '1981-09-17', expires: '02.11.2030', photo: { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#3d6b4f', beard: true } }),
         sickNote('Toomas Saar', t('d1.toomas.documents.1.reason'), 2),
       ],
-      discrepancies: [
-        { facts: ['id.kehtiv', 'kuupaev'], question: t('d1.toomas.discrepancies.0.question'), answer: t('d1.toomas.discrepancies.0.answer') },
-      ],
-      correct: ['keeldu'],
+      correct: ['kinnita'],
       followUps: [
         { question: t('d1.toomas.followUps.0.question'), answer: t('d1.toomas.followUps.0.answer'), value: 'abi' },
         { question: t('d1.toomas.followUps.1.question'), answer: t('d1.toomas.followUps.1.answer'), value: 'tühi' },
         { question: t('d1.toomas.followUps.2.question'), answer: t('d1.toomas.followUps.2.answer'), value: 'halb', effects: { burnout: 3 } },
       ],
       wrongReason: t('d1.toomas.wrongReason'),
-      onWrong: { auditRisk: 5 },
-      reply: { keeldu: t('d1.toomas.reply.keeldu') },
+      onWrong: { listSize: -10 },
+      reply: { kinnita: t('d1.toomas.reply.kinnita'), keeldu: t('d1.toomas.reply.keeldu') },
     },
     {
       id: 'd1-rasmus',

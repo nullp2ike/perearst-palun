@@ -101,6 +101,8 @@ export interface PatientCase {
   wants: string;
   documents: Document[];
   digilugu?: DigiluguEntry[];
+  /** Ravikindlustus puudub alates sellest kuupäevast (YYYY-MM-DD). Digilugu näitab seda päises; fakt `kindlustus`. */
+  uninsuredSince?: string;
   exam?: Partial<Record<Tool, { result: string; fact?: string }>>;
   discrepancies?: Discrepancy[];
   /** Kolm lisaküsimust, millest mängija saab valida. */

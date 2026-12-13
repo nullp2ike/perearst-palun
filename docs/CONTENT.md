@@ -54,7 +54,7 @@ They can pick `FOLLOWUP_LIMIT` (1) of them, at `COST.followUp` game minutes each
 `{ burnout: 4 }`). Vary them: sometimes all three help, sometimes none.
 An answer can carry a `fact`, so the player can use it to catch a contradiction.
 
-**Questions must not give away the check.** Players read all three questions before choosing one, so a question's wording must follow from what the patient *said* (their lines, their request), never point at what the player has to find on the documents or in digilugu. „Millal te dokumente uuendasite?" for an expired ID card, or „Mis kuupäeval te sündisite?" for a wrong ID code, tells the player where to look for free. Put the hint in the *answer* instead: a natural question („Mis tööd te teete?") whose answer lets the truth slip („…sadamas ei lastud mind laevale — mingi paberijama").
+**Questions must not give away the check.** Players read all three questions before choosing one, so a question's wording must follow from what the patient *said* (their lines, their request), never point at what the player has to find on the documents or in digilugu. „Mis kuupäeval te sündisite?" for a wrong ID code, tells the player where to look for free. Put the hint in the *answer* instead: a natural question („Kuidas põlv teid tööl segab?") whose answer lets the truth slip („Praegu ma tööl ei käi. Saeveski pandi kevadel kinni.").
 
 Looks: `age` is `laps`, `teismeline`, `noor`, `kesk` or `vana`.
 
@@ -100,3 +100,9 @@ Add a player to `STRATEGIES` to test a new idea.
 story ending well, careless players lose, and more mistakes mean fewer survivors. Known
 balance problems are marked `it.fails`. When a change fixes one, the test starts
 passing, which counts as a failure, so remove the `.fails`.
+
+## Health insurance
+
+ID card expiry doesn't matter to a family doctor, so it is never a reason to refuse. What matters is health insurance (ravikindlustus). From day 2, digilugu shows it in its header: „Ravikindlustus: kehtib", or in red „PUUDUB (alates …)" for a case with `uninsuredSince: 'YYYY-MM-DD'`. The header is the fact `kindlustus`, so a patient's claim can be paired with it in inspect mode.
+
+Working people are insured, so uninsured cases are people outside work (a closed sawmill, a builder back from Finland). From day 4 an uninsured patient gets no Tervisekassa referral (KEELDU: they can pay the specialist themselves). From day 5 an emergency still gets KIIRABI: emergency care is for everyone. `tests/content.test.ts` checks that uninsured cases only appear on days with digilugu.

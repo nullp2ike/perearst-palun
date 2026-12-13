@@ -349,7 +349,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         void dlToggle.offsetWidth;
         dlToggle.classList.add('ping');
       }
-      dlBody.innerHTML = `<div class="dl-q">${esc(t('desk.dlQuery', { code }))}</div>${
+      const ins = current.uninsuredSince ? t('desk.dlUninsured', { date: fmtDate(current.uninsuredSince) }) : t('desk.dlInsured');
+      const insRow = `<div class="dl-ins ${current.uninsuredSince ? 'dl-ins-no' : ''}"><span class="fact" data-fact="kindlustus" data-label="${esc(ins)}">${esc(ins)}</span></div>`;
+      dlBody.innerHTML = `<div class="dl-q">${esc(t('desk.dlQuery', { code }))}</div>${insRow}${
         entries.length
           ? entries
               .map((e) => {

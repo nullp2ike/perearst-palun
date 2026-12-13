@@ -203,6 +203,29 @@ describe('lauastseen', () => {
     throw new Error('päeval 4 pole altkäemaksuga patsienti');
   });
 
+  it('digilugu näitab ravikindlustust; kindlustuseta patsiendil punaselt PUUDUB', () => {
+    const s = newGame();
+    s.day = 4;
+    const day = DAYS[3];
+    runDesk(root, s, day, () => 1);
+    const seen = new Set<PatientCase>();
+    for (let i = 0; i < day.patients.length; i++) {
+      $('.btn-next')!.click();
+      wait(1900);
+      const c = seated(day, seen, s);
+      seen.add(c);
+      const ins = $('.dl-ins')!;
+      if (c.uninsuredSince) {
+        expect(ins.textContent).toMatch(/PUUDUB/);
+        expect(ins.classList.contains('dl-ins-no')).toBe(true);
+        return;
+      }
+      expect(ins.textContent).toBe('Ravikindlustus: kehtib');
+      stamp(day, c);
+    }
+    throw new Error('päeval 4 pole kindlustuseta patsienti');
+  });
+
   it('vale tempel annab hoiatuse lehe', async () => {
     const s = newGame();
     const day = DAYS[0];

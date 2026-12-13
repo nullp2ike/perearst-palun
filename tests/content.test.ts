@@ -12,6 +12,7 @@ function factsOf(c: PatientCase): Set<string> {
     d.fields.forEach((x) => x.fact && f.add(x.fact));
   });
   c.digilugu?.forEach((e) => e.fact && f.add(e.fact));
+  if (c.digilugu) f.add('kindlustus'); // digiloo päis näitab alati ravikindlustust
   Object.values(c.exam ?? {}).forEach((e) => e?.fact && f.add(e.fact));
   return f;
 }
@@ -45,6 +46,7 @@ describe('sisu valideerimine', () => {
     Object.keys(p.exam ?? {}).forEach((t) => expect(d.tools).toContain(t));
     // Vastuolud viitavad olemasolevatele faktidele
     const facts = factsOf(p);
+    if (p.uninsuredSince) expect(d.digilugu, 'ravikindlustust näeb ainult digiloos').toBe(true);
     p.discrepancies?.forEach((x) => x.facts.forEach((k) => expect(facts, `fakt ${k}`).toContain(k)));
 
     const id = p.documents.find((x) => x.kind === 'id');

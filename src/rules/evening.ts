@@ -7,7 +7,7 @@ import { applyFamily, dailyExpenses, dailyIncome, type EveningChoice, type Ledge
 import type { DayResult } from './session';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
-export const FLAG_NOTES = ['mia_unustatud', 'spioon_nahtud'] as const;
+export const FLAG_NOTES = ['mia_unustatud', 'spioon_nahtud', 'ants_paastetud', 'ants_suri'] as const;
 
 /** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
 const NOTES = [...FLAG_NOTES.map((flag) => ({ flag, text: () => t(`flagNote.${flag}`) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];

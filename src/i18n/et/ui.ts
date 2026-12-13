@@ -45,6 +45,8 @@ export const ui = {
   'desk.dlHead': 'DIGILUGU · arstiportaal',
   'desk.dlWaiting': 'Ootan patsienti…',
   'desk.dlQuery': 'Päring: {code}',
+  'desk.dlInsured': 'Ravikindlustus: kehtib',
+  'desk.dlUninsured': 'Ravikindlustus: PUUDUB (alates {date})',
   'desk.dlEmpty': 'Kirjed puuduvad.',
   'desk.dxPlaceholder': '— diagnoos —',
   'desk.inspectBar': 'Uurimisrežiim: vali kaks vastuolulist fakti',
@@ -138,6 +140,8 @@ export const ui = {
   'evening.newDay': 'Uus päev →',
 
   'flagNote.mia_unustatud': 'Mia ootas lasteaia väravas tund aega. Kai ei räägi sinuga terve õhtu.',
+  'flagNote.ants_paastetud': 'Haiglast helistati: Ants Mägi infarkt avastati õigel ajal. Ta küsis kiirabis kolm korda, kes selle kinni maksab.',
+  'flagNote.ants_suri': 'Naaber helistas: Ants Mägi kukkus õhtul apteegi ees kokku. Kiirabi ei jõudnud õigel ajal.',
   'flagNote.spioon_nahtud': 'Maie: „See Villem on ka doktor Kuuse juures käinud. Samasugune ülikond, samad küsimused."',
 
   'ledger.capitation': 'Pearaha ({n} patsienti)',

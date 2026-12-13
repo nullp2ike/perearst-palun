@@ -18,6 +18,7 @@ export const d2 = {
   'd2.memo.1': 'Uus teenus: e-retseptide pikendamine. Kontrollige, kas ravim on varem määratud.',
   'd2.memo.2': 'Kontrollige isikukoodi: esimene number näitab sugu ja sajandit, järgmised kuus sünnikuupäeva.',
   'd2.memo.3': 'Töövõimetuslehtede kuritarvitamise vastu: sel kuul juba 2 lehte → keelduge.',
+  'd2.memo.5': 'Digiloo päises näete ka patsiendi ravikindlustust. Töötavatel inimestel on see üldjuhul korras.',
   'd2.memo.4': 'Taotlusel on nüüd väli „Alates". Leht ei tohi alata enne tänast visiiti.',
   'd2.marko.wants': 'töövõimetusleht',
   'd2.marko.lines.0.text': 'Tere. Pea valutab, iiveldab. Migreen vist.',

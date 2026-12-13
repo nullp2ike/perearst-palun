@@ -4,11 +4,14 @@ import { idCard, referralRequest, rxRenewal, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D4 } from './day04';
 
+const ANTS: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#7a2e2e', pale: true };
+
 export const RULES_D5 = [
   ...RULES_D4,
   t('d5.rules.1'),
   t('d5.rules.2'),
   t('d5.rules.3'),
+  t('d5.rules.4'),
 ];
 
 const MART: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#3c5a99' };
@@ -149,6 +152,40 @@ export const day05: DayContent = {
       onCorrect: { listSize: 10 },
       onWrong: { listSize: -25 },
       reply: { kinnita: t('d5.helju.reply.kinnita') },
+    },
+    {
+      // Kindlustuseta, aga erakorraline: kiirabi on kõigile.
+      id: 'd5-ants',
+      name: 'Ants Mägi',
+      look: ANTS,
+      wants: t('d5.ants.wants'),
+      lines: [
+        { text: t('d5.ants.lines.0.text') },
+        { text: t('d5.ants.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Ants Mägi', sex: 'M', born: '1961-02-27', expires: '14.06.2027', photo: { ...ANTS, pale: false } }),
+        rxRenewal('Ants Mägi', t('d5.ants.documents.1.drug')),
+      ],
+      uninsuredSince: '2026-09-01',
+      digilugu: [],
+      exam: {
+        kraadiklaas: { result: t('d5.ants.exam.kraadiklaas.result') },
+        stetoskoop: { result: t('d5.ants.exam.stetoskoop.result') },
+        vererohk: { result: t('d5.ants.exam.vererohk.result') },
+        spaatel: { result: t('d5.ants.exam.spaatel.result') },
+      },
+      correct: ['kiirabi'],
+      diagnosis: 'infarkt',
+      followUps: [
+        { question: t('d5.ants.followUps.0.question'), answer: t('d5.ants.followUps.0.answer'), value: 'abi' },
+        { question: t('d5.ants.followUps.1.question'), answer: t('d5.ants.followUps.1.answer'), value: 'tühi' },
+        { question: t('d5.ants.followUps.2.question'), answer: t('d5.ants.followUps.2.answer'), value: 'halb', effects: { burnout: 4 } },
+      ],
+      wrongReason: t('d5.ants.wrongReason'),
+      onCorrect: { flag: 'ants_paastetud', listSize: 5 },
+      onWrong: { flag: 'ants_suri', listSize: -20, burnout: 10 },
+      reply: { kiirabi: t('d5.ants.reply.kiirabi'), keeldu: t('d5.ants.reply.keeldu'), kinnita: t('d5.ants.reply.kinnita') },
     },
     {
       id: 'd5-kertu',
