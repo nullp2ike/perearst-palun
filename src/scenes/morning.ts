@@ -1,5 +1,7 @@
 import type { DayContent } from '../content/types';
 import { el, esc, fmtDate } from '../ui';
+import { DAYS } from '../content/days';
+import { t } from '../i18n';
 
 export function runMorning(root: HTMLElement, day: DayContent): Promise<void> {
   return new Promise((resolve) => {
@@ -8,7 +10,7 @@ export function runMorning(root: HTMLElement, day: DayContent): Promise<void> {
       <div class="scene morning">
         <div class="paper">
           <div class="paper-mast">${esc(n.masthead)}</div>
-          <div class="paper-date">${day.weekday}, ${fmtDate(day.date)} · Hind 3,90 € · Tellijatele tasuta MegaKliiniku Premium-paketiga</div>
+          <div class="paper-date">${esc(t('morning.paperDate', { weekday: day.weekday, date: fmtDate(day.date) }))}</div>
           <h1>${esc(n.headline)}</h1>
           <p class="paper-sub">${esc(n.sub)}</p>
           <div class="paper-cols">${n.side.map((x) => `<p>${esc(x)}</p>`).join('')}</div>
@@ -16,8 +18,8 @@ export function runMorning(root: HTMLElement, day: DayContent): Promise<void> {
         <div class="memo">
           <div class="memo-head">${esc(day.memoTitle)}</div>
           <ul>${day.memo.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
-          <div class="memo-foot">Päev ${day.day} / 5</div>
-          <button class="btn btn-big btn-open">Ava vastuvõtt →</button>
+          <div class="memo-foot">${esc(t('morning.dayOf', { day: day.day, total: DAYS.length }))}</div>
+          <button class="btn btn-big btn-open">${esc(t('morning.open'))}</button>
         </div>
       </div>`);
     root.appendChild(scene);

@@ -1,4 +1,5 @@
 import type { GameState } from '../state/gameState';
+import { t } from '../i18n';
 
 /** Pearaha päeva kohta ühe nimistupatsiendi eest (lihtsustatud, satiiriline). */
 export const CAPITATION_PER_PATIENT = 0.06;
@@ -12,22 +13,22 @@ export interface LedgerLine {
 
 export function dailyIncome(s: GameState, visitFees: number, fines: number): LedgerLine[] {
   const lines: LedgerLine[] = [
-    { id: 'pearaha', label: `Pearaha (${s.listSize} patsienti)`, amount: Math.round(s.listSize * CAPITATION_PER_PATIENT) },
-    { id: 'visiidid', label: 'Visiiditasud', amount: visitFees },
+    { id: 'pearaha', label: t('ledger.capitation', { n: s.listSize }), amount: Math.round(s.listSize * CAPITATION_PER_PATIENT) },
+    { id: 'visiidid', label: t('ledger.visits'), amount: visitFees },
   ];
-  if (fines > 0) lines.push({ id: 'trahvid', label: 'Tervisekassa trahvid', amount: -fines });
+  if (fines > 0) lines.push({ id: 'trahvid', label: t('ledger.fines'), amount: -fines });
   return lines;
 }
 
 export function dailyExpenses(s: GameState): LedgerLine[] {
   const lines: LedgerLine[] = [
-    { id: 'laen', label: 'Pangalaen (praksise sisustus)', amount: -45 },
-    { id: 'rent', label: 'Ruumide üür', amount: -20 },
-    { id: 'ode', label: 'Õde Maie palk', amount: -25 },
-    { id: 'kute', label: 'Küte', amount: -10, optional: true },
-    { id: 'toit', label: 'Toit', amount: -12, optional: true },
+    { id: 'laen', label: t('ledger.loan'), amount: -45 },
+    { id: 'rent', label: t('ledger.rent'), amount: -20 },
+    { id: 'ode', label: t('ledger.nurse'), amount: -25 },
+    { id: 'kute', label: t('ledger.heating'), amount: -10, optional: true },
+    { id: 'toit', label: t('ledger.food'), amount: -12, optional: true },
   ];
-  if (s.family.childSick) lines.push({ id: 'rohud', label: 'Lapse rohud', amount: -15, optional: true });
+  if (s.family.childSick) lines.push({ id: 'rohud', label: t('ledger.childMeds'), amount: -15, optional: true });
   return lines;
 }
 
@@ -45,24 +46,24 @@ export function applyFamily(s: GameState, ch: EveningChoice): string[] {
   else {
     f.hungry++;
     s.burnout = Math.min(100, s.burnout + 8);
-    notes.push(f.hungry > 1 ? 'Pere on mitu päeva näljas.' : 'Pere on näljas.');
+    notes.push(f.hungry > 1 ? t('family.hungryLong') : t('family.hungry'));
   }
   if (ch.kute) f.cold = 0;
   else {
     f.cold++;
-    notes.push('Kodus on külm.');
+    notes.push(t('family.cold'));
     if (f.cold >= 2 && !f.childSick) {
       f.childSick = true;
-      notes.push('Laps jäi külmas majas haigeks.');
+      notes.push(t('family.childGotSick'));
     }
   }
   if (f.childSick) {
     if (ch.rohud) {
       f.childSick = false;
-      notes.push('Laps sai rohtu ja paraneb.');
+      notes.push(t('family.childHealing'));
     } else {
       s.burnout = Math.min(100, s.burnout + 10);
-      notes.push('Laps on haige. Sa muretsed.');
+      notes.push(t('family.childSick'));
     }
   }
   // Iga tööpäev väsitab

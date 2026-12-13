@@ -1,5 +1,6 @@
 import { makeIdCode, type Sex } from '../rules/idCode';
 import type { DayContent, DocField, Document, Look } from './types';
+import { t } from '../i18n';
 
 export interface IdOpts {
   name: string;
@@ -18,12 +19,12 @@ export function idCard(o: IdOpts): Document {
   const code = makeIdCode(o.codeSex ?? o.sex, o.codeBorn ?? o.born, o.serial ?? 271);
   return {
     kind: 'id',
-    title: 'Eesti Vabariik · ID-kaart',
+    title: t('doc.idTitle'),
     photo: o.photo,
     fields: [
-      { label: 'Nimi', value: o.name, fact: 'id.nimi' },
-      { label: 'Isikukood', value: code, fact: 'id.kood' },
-      { label: 'Kehtiv kuni', value: o.expires, fact: 'id.kehtiv' },
+      { label: t('doc.name'), value: o.name, fact: 'id.nimi' },
+      { label: t('doc.idCode'), value: code, fact: 'id.kood' },
+      { label: t('doc.validUntil'), value: o.expires, fact: 'id.kehtiv' },
       ...(o.extra ?? []),
     ],
   };
@@ -31,7 +32,7 @@ export function idCard(o: IdOpts): Document {
 
 /** Töövõimetuslehe alguskuupäeva väli (DD.MM.YYYY). */
 export function startField(dmy: string): DocField {
-  return { label: 'Alates', value: dmy, fact: 'avaldus.alates' };
+  return { label: t('doc.startDate'), value: dmy, fact: 'avaldus.alates' };
 }
 
 /** Lisab alguskuupäeva (= visiidi päev) kõigile taotlustele, kus see puudub. */
@@ -40,18 +41,18 @@ export function withStartDates(day: DayContent): DayContent {
   const today = `${d}.${m}.${y}`;
   for (const p of day.patients)
     for (const doc of p.documents)
-      if (doc.kind === 'avaldus' && !doc.fields.some((f) => f.label === 'Alates')) doc.fields.push(startField(today));
+      if (doc.kind === 'avaldus' && !doc.fields.some((f) => f.fact === 'avaldus.alates')) doc.fields.push(startField(today));
   return day;
 }
 
 export function sickNote(name: string, reason: string, days: number, extra: DocField[] = []): Document {
   return {
     kind: 'avaldus',
-    title: 'Töövõimetuslehe taotlus',
+    title: t('doc.sickTitle'),
     fields: [
-      { label: 'Patsient', value: name, fact: 'avaldus.nimi' },
-      { label: 'Põhjus', value: reason, fact: 'avaldus.pohjus' },
-      { label: 'Soovitud päevi', value: String(days), fact: 'avaldus.paevi' },
+      { label: t('doc.patient'), value: name, fact: 'avaldus.nimi' },
+      { label: t('doc.reason'), value: reason, fact: 'avaldus.pohjus' },
+      { label: t('doc.days'), value: String(days), fact: 'avaldus.paevi' },
       ...extra,
     ],
   };
@@ -60,10 +61,10 @@ export function sickNote(name: string, reason: string, days: number, extra: DocF
 export function rxRenewal(name: string, drug: string, extra: DocField[] = []): Document {
   return {
     kind: 'retsept',
-    title: 'Retsepti pikendamise soov',
+    title: t('doc.rxTitle'),
     fields: [
-      { label: 'Patsient', value: name, fact: 'avaldus.nimi' },
-      { label: 'Ravim', value: drug, fact: 'retsept.ravim' },
+      { label: t('doc.patient'), value: name, fact: 'avaldus.nimi' },
+      { label: t('doc.drug'), value: drug, fact: 'retsept.ravim' },
       ...extra,
     ],
   };
@@ -72,15 +73,15 @@ export function rxRenewal(name: string, drug: string, extra: DocField[] = []): D
 export function referralRequest(name: string, to: string, reason: string): Document {
   return {
     kind: 'saatekiri_soov',
-    title: 'Saatekirja soov',
+    title: t('doc.referralTitle'),
     fields: [
-      { label: 'Patsient', value: name, fact: 'avaldus.nimi' },
-      { label: 'Eriarst', value: to, fact: 'saatekiri.eriarst' },
-      { label: 'Põhjus', value: reason, fact: 'saatekiri.pohjus' },
+      { label: t('doc.patient'), value: name, fact: 'avaldus.nimi' },
+      { label: t('doc.specialist'), value: to, fact: 'saatekiri.eriarst' },
+      { label: t('doc.reason'), value: reason, fact: 'saatekiri.pohjus' },
     ],
   };
 }
 
 export function megaNote(title: string, fields: DocField[]): Document {
-  return { kind: 'kliinik', title: `MegaKliinik Premium · ${title}`, fields, evidence: true };
+  return { kind: 'kliinik', title: t('doc.megaTitle', { title }), fields, evidence: true };
 }

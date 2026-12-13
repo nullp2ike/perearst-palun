@@ -6,10 +6,14 @@ import { runEvening } from './scenes/evening';
 import { runMorning } from './scenes/morning';
 import { runEnding, runTitle } from './scenes/title';
 import { clearSave, load, newGame, save, type GameState } from './state/gameState';
+import { getLocale, t } from './i18n';
 
 const DESKTOP = { w: 1280, h: 760 };
 const MOBILE_W = 420;
 const stage = document.getElementById('stage')!;
+document.documentElement.lang = getLocale();
+document.title = t('app.title');
+document.getElementById('rotate')!.textContent = t('app.rotate');
 let scale = 1;
 
 /** Püstine telefon → kitsas „mobile" lava; muidu laud 1280×760. */

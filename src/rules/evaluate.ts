@@ -1,4 +1,5 @@
 import type { Diagnosis, Effects, PatientCase, Stamp } from '../content/types';
+import { t } from '../i18n';
 
 export interface Decision {
   stamp: Stamp;
@@ -36,7 +37,7 @@ export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean
 
   let reason: string | undefined;
   if (!correct) {
-    reason = stampOk && !diagOk ? `Vale diagnoos. ${c.wrongReason}` : c.wrongReason;
+    reason = stampOk && !diagOk ? t('eval.wrongDx', { reason: c.wrongReason }) : c.wrongReason;
   }
   return { correct, fee: correct ? VISIT_FEE : 0, reason, effects };
 }

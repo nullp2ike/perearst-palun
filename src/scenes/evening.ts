@@ -3,27 +3,19 @@ import { applyFamily, dailyExpenses, dailyIncome, type EveningChoice } from '../
 import { applyEffects, type GameState } from '../state/gameState';
 import { el, esc, fmtMoney } from '../ui';
 import type { DayResult } from './desk';
+import { t } from '../i18n';
 
-/** Lugude tagajärjed, mis jõuavad sinuni õhtul (üks kord). */
-const FLAG_NOTES: Record<string, string> = {
-  urmas_suri: 'Õhtul helistati haiglast: Urmas Kivi toodi kiirabiga sisse liiga hilja. Infarkt. Ta palus ju ainult üht päeva lehte.',
-  urmas_paastetud: 'Haiglast helistati: Urmas Kivi infarkt avastati õigel ajal. Ta jääb ellu. Tema naine tõi kabineti ukse taha lilled.',
-  hilda_suunamata: 'Helju rääkis raamatukogus, et uus doktor ei saatnud Hilda Tamme kardioloogi juurde. Hilda ise ei räägi midagi. Ta lihtsalt ootab.',
-  mia_unustatud: 'Mia ootas lasteaia väravas tund aega. Kai ei räägi sinuga terve õhtu.',
-  hilda_paastetud: 'Kiirabi viis Hilda Tamme otse kardioloogiasse. „Veel tund ja oleks hilja olnud," ütles kiirabiarst telefonis.',
-  hilda_suri: 'Helju helistas õhtul nuttes. Hilda Tamm suri kodus. Moosipurk on ikka veel su aknalaual.',
-  endel_ravile: 'Maie: „Endel helistas valukliinikusse ise. Esimest korda kahe aasta jooksul ütles ta, et tal on vaja abi."',
-  endel_spiraal: 'Maie vaatab sind kaua. „Kolmapäeval oli ta EMO-s. Te teate seda, eks?"',
-  kevin_paljastatud: 'Maie: „#tänudoktor. Uskumatu. Ma panin selle postituse välja printima — kunagi võib vaja minna."',
-  ants_kopsud_ravimata: 'Naaber helistas: Ants viidi õhtul traktoriga haiglasse. Ta ei saanud enam hingata.',
-  spioon_nahtud: 'Maie: „See Villem on ka doktor Kuuse juures käinud. Samasugune ülikond, samad küsimused."',
-};
+/** Lugude tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
+const FLAG_NOTES = [
+  'urmas_suri', 'urmas_paastetud', 'hilda_suunamata', 'mia_unustatud', 'hilda_paastetud', 'hilda_suri',
+  'endel_ravile', 'endel_spiraal', 'kevin_paljastatud', 'ants_kopsud_ravimata', 'spioon_nahtud',
+] as const;
 
 export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: DayResult): Promise<void> {
   return new Promise((resolve) => {
-    for (const [flag, note] of Object.entries(FLAG_NOTES)) {
+    for (const flag of FLAG_NOTES) {
       if (s.flags.includes(flag) && !s.flags.includes(`teatatud:${flag}`)) {
-        r.log.unshift(note);
+        r.log.unshift(t(`flagNote.${flag}`));
         s.flags.push(`teatatud:${flag}`);
       }
     }
@@ -36,24 +28,24 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const scene = el(`
       <div class="scene evening">
         <div class="ledger">
-          <h2>Päev ${day.day} — õhtu</h2>
-          <div class="ledger-sub">Vastu võetud: ${r.seen} · vigu: ${r.citations.length} · ootama jäi: ${r.unseen}</div>
+          <h2>${esc(t('evening.title', { day: day.day }))}</h2>
+          <div class="ledger-sub">${esc(t('evening.sub', { seen: r.seen, wrong: r.citations.length, unseen: r.unseen }))}</div>
           <div class="ledger-lines"></div>
           <div class="ledger-total"></div>
-          ${r.citations.length ? `<div class="ledger-cites"><h3>Tervisekassa märkused</h3>${r.citations.map((c) => `<div class="lc">• ${esc(c.name)}: ${esc(c.reason)} ${c.fine ? `<b>(${c.fine} €)</b>` : '<i>(hoiatus)</i>'}</div>`).join('')}</div>` : ''}
+          ${r.citations.length ? `<div class="ledger-cites"><h3>${esc(t('evening.citesTitle'))}</h3>${r.citations.map((c) => `<div class="lc">• ${esc(c.name)}: ${esc(c.reason)} ${c.fine ? `<b>(${c.fine} €)</b>` : `<i>(${esc(t('evening.warning'))})</i>`}</div>`).join('')}</div>` : ''}
         </div>
         <div class="side">
           <div class="family card">
-            <h3>Kodu</h3>
+            <h3>${esc(t('evening.home'))}</h3>
             <div class="fam-status"></div>
           </div>
           <div class="resist card">
-            <h3>Perearstide vastupanu</h3>
+            <h3>${esc(t('evening.resistance'))}</h3>
             <div class="res-stats"></div>
-            ${actions.length ? `<div class="res-actions">${actions.map((a) => `<label class="ra"><input type="checkbox" data-a="${a.id}"> <b>${esc(a.label)}</b>${a.cost ? ` (${a.cost} €)` : ''}<br><small>${esc(a.desc)}</small></label>`).join('')}</div>` : '<p class="muted">Täna õhtul pole kellelegi helistada.</p>'}
+            ${actions.length ? `<div class="res-actions">${actions.map((a) => `<label class="ra"><input type="checkbox" data-a="${a.id}"> <b>${esc(a.label)}</b>${a.cost ? ` (${a.cost} €)` : ''}<br><small>${esc(a.desc)}</small></label>`).join('')}</div>` : `<p class="muted">${esc(t('evening.noActions'))}</p>`}
           </div>
-          ${r.log.length || day.eveningNote ? `<div class="card log"><h3>Päeva sündmused</h3>${day.eveningNote ? `<p>${esc(day.eveningNote)}</p>` : ''}${r.log.map((l) => `<p>• ${esc(l)}</p>`).join('')}</div>` : ''}
-          <button class="btn btn-big btn-sleep">Mine magama →</button>
+          ${r.log.length || day.eveningNote ? `<div class="card log"><h3>${esc(t('evening.events'))}</h3>${day.eveningNote ? `<p>${esc(day.eveningNote)}</p>` : ''}${r.log.map((l) => `<p>• ${esc(l)}</p>`).join('')}</div>` : ''}
+          <button class="btn btn-big btn-sleep">${esc(t('evening.sleep'))}</button>
         </div>
       </div>`);
     root.appendChild(scene);
@@ -65,9 +57,9 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
 
     function render() {
       const opt = (id: string) => (id === 'kute' ? choice.kute : id === 'toit' ? choice.toit : id === 'rohud' ? choice.rohud : true);
-      const actionCost = actions.filter((a) => chosenActions.has(a.id)).reduce((t, a) => t + (a.cost ?? 0), 0);
+      const actionCost = actions.filter((a) => chosenActions.has(a.id)).reduce((sum, a) => sum + (a.cost ?? 0), 0);
       linesEl.innerHTML =
-        `<div class="ll ll-head">Säästud</div><div class="ll"><span>Algsaldo</span><span>${fmtMoney(s.money)}</span></div>` +
+        `<div class="ll ll-head">${esc(t('evening.savings'))}</div><div class="ll"><span>${esc(t('evening.opening'))}</span><span>${fmtMoney(s.money)}</span></div>` +
         income.map((l) => `<div class="ll"><span>${esc(l.label)}</span><span class="${l.amount < 0 ? 'neg' : 'pos'}">${fmtMoney(l.amount)}</span></div>`).join('') +
         expenses
           .map(
@@ -75,13 +67,13 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
               `<div class="ll ${l.optional && !opt(l.id) ? 'off' : ''}"><span>${l.optional ? `<label><input type="checkbox" data-opt="${l.id}" ${opt(l.id) ? 'checked' : ''}> ` : ''}${esc(l.label)}${l.optional ? '</label>' : ''}</span><span class="neg">${fmtMoney(l.amount)}</span></div>`,
           )
           .join('') +
-        (actionCost ? `<div class="ll"><span>Vastupanu kulud</span><span class="neg">${fmtMoney(-actionCost)}</span></div>` : '');
+        (actionCost ? `<div class="ll"><span>${esc(t('evening.resistanceCost'))}</span><span class="neg">${fmtMoney(-actionCost)}</span></div>` : '');
       const total =
         s.money +
-        income.reduce((t, l) => t + l.amount, 0) +
-        expenses.filter((l) => !l.optional || opt(l.id)).reduce((t, l) => t + l.amount, 0) -
+        income.reduce((sum, l) => sum + l.amount, 0) +
+        expenses.filter((l) => !l.optional || opt(l.id)).reduce((sum, l) => sum + l.amount, 0) -
         actionCost;
-      totalEl.innerHTML = `<span>Lõppsaldo</span><span class="${total < 0 ? 'neg' : 'pos'}">${fmtMoney(total)}</span>`;
+      totalEl.innerHTML = `<span>${esc(t('evening.closing'))}</span><span class="${total < 0 ? 'neg' : 'pos'}">${fmtMoney(total)}</span>`;
       linesEl.querySelectorAll<HTMLInputElement>('[data-opt]').forEach((cb) =>
         cb.addEventListener('change', () => {
           (choice as unknown as Record<string, boolean>)[cb.dataset.opt!] = cb.checked;
@@ -90,11 +82,11 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       );
       const f = s.family;
       famEl.innerHTML = [
-        `<div>Partner Kai: ${f.hungry ? '😟 näljane' : '🙂 korras'}</div>`,
-        `<div>Laps Mia: ${f.childSick ? '🤒 haige' : f.cold ? '🥶 külmetab' : '🙂 korras'}</div>`,
-        `<div>Sinu läbipõlemine: <meter min="0" max="100" low="50" high="80" optimum="0" value="${s.burnout}"></meter> ${s.burnout}%</div>`,
+        `<div>${esc(t('evening.partner', { state: f.hungry ? t('evening.hungry') : t('evening.ok') }))}</div>`,
+        `<div>${esc(t('evening.child', { state: f.childSick ? t('evening.sick') : f.cold ? t('evening.cold') : t('evening.ok') }))}</div>`,
+        `<div>${esc(t('evening.burnout'))} <meter min="0" max="100" low="50" high="80" optimum="0" value="${s.burnout}"></meter> ${s.burnout}%</div>`,
       ].join('');
-      resEl.innerHTML = `<div>📁 Tõendid: <b>${s.evidence}</b></div><div>🤝 Liitlased: <b>${s.allies}</b></div><div>👥 Nimistu: <b>${s.listSize}</b></div><div>⚠️ Auditirisk: <b>${s.auditRisk}%</b></div>`;
+      resEl.innerHTML = `<div>${t('evening.evidence', { n: s.evidence })}</div><div>${t('evening.allies', { n: s.allies })}</div><div>${t('evening.list', { n: s.listSize })}</div><div>${t('evening.audit', { n: s.auditRisk })}</div>`;
       return total;
     }
     render();
@@ -114,7 +106,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       const notes = applyFamily(s, choice);
       scene.remove();
       if (notes.length) {
-        const n = el(`<div class="scene night"><div class="night-box">${notes.map((x) => `<p>${esc(x)}</p>`).join('')}<button class="btn btn-big">Uus päev →</button></div></div>`);
+        const n = el(`<div class="scene night"><div class="night-box">${notes.map((x) => `<p>${esc(x)}</p>`).join('')}<button class="btn btn-big">${esc(t('evening.newDay'))}</button></div></div>`);
         root.appendChild(n);
         n.querySelector('button')!.addEventListener('click', () => {
           n.remove();

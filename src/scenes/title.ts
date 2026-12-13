@@ -2,26 +2,27 @@ import { patientSvg } from '../art/patient';
 import { ENDINGS } from '../content/endings';
 import { resolveFates } from '../content/fates';
 import type { GameState } from '../state/gameState';
-import { el, esc } from '../ui';
+import { el, esc, fmtMoney } from '../ui';
+import { t } from '../i18n';
 
 export function runTitle(root: HTMLElement, hasSave: boolean): Promise<'new' | 'continue'> {
   return new Promise((resolve) => {
     const scene = el(`
       <div class="scene title">
         <div class="title-box">
-          <div class="logo">PEREARST,<br><span>palun</span></div>
-          <p class="tagline">Satiiriline lauamäng väikesest perearstipraksisest suures süsteemis.</p>
+          <div class="logo">${t('title.logo_html')}</div>
+          <p class="tagline">${esc(t('title.tagline'))}</p>
           <div class="intro">
-            <p>Eelmine perearst dr. Kuusk esitas ootamatult nimistust loobumise avalduse. Pool aastat teenindas Lõuna-Eesti väikelinna nimistut „ajutine asendaja" — MegaKliinik AS.</p>
-            <p>Siis kuulutas Tervisekassa välja konkursi ja vestluskomisjon valis sinu. Praksise avamiseks võtsid pangalaenu: ruumid, sisseseade, arvutid.</p>
-            <p>Sinu käes on 1400 patsienti, õde Maie, kellel on 30 aastat staaži, ja pere, kes ootab kodus.</p>
-            <p>Linnas on kuuldused: <b>MegaKliinik AS</b> tahab, et nimistud ei kuuluks enam arstidele.</p>
+            <p>${esc(t('title.intro1'))}</p>
+            <p>${esc(t('title.intro2'))}</p>
+            <p>${esc(t('title.intro3'))}</p>
+            <p>${t('title.intro4_html')}</p>
           </div>
           <div class="title-btns">
-            ${hasSave ? `<button class="btn btn-big btn-cont">Jätka</button>` : ''}
-            <button class="btn btn-big btn-new">Uus mäng</button>
+            ${hasSave ? `<button class="btn btn-big btn-cont">${esc(t('title.continue'))}</button>` : ''}
+            <button class="btn btn-big btn-new">${esc(t('title.new'))}</button>
           </div>
-          <p class="muted small">Kõik tegelased ja ettevõtted on väljamõeldud. Meditsiin on lihtsustatud ja absurdne — ära ravi selle järgi kedagi.</p>
+          <p class="muted small">${esc(t('title.disclaimer'))}</p>
         </div>
       </div>`);
     root.appendChild(scene);
@@ -43,21 +44,21 @@ export function runEnding(root: HTMLElement, id: string, s: GameState): Promise<
     const scene = el(`
       <div class="scene ending ${e.good ? 'good' : 'bad'}">
         <div class="ending-box">
-          <div class="ending-kicker">LÕPP</div>
+          <div class="ending-kicker">${esc(t('ending.kicker'))}</div>
           <h1>${esc(e.title)}</h1>
           <p>${esc(e.text)}</p>
           <div class="ending-stats">
-            <div>Päevi: <b>${s.day}</b></div>
-            <div>Patsiente: <b>${s.stats.seen}</b> (õigeid ${s.stats.correct}, vigu ${s.stats.wrong})</div>
-            <div>Nimistu: <b>${s.listSize}</b> · Raha: <b>${s.money} €</b></div>
-            <div>Tõendeid: <b>${s.evidence}</b> · Liitlasi: <b>${s.allies}</b></div>
+            <div>${t('ending.days', { n: s.day })}</div>
+            <div>${t('ending.patients', { seen: s.stats.seen, correct: s.stats.correct, wrong: s.stats.wrong })}</div>
+            <div>${t('ending.listMoney', { list: s.listSize, money: fmtMoney(s.money) })}</div>
+            <div>${t('ending.evidenceAllies', { evidence: s.evidence, allies: s.allies })}</div>
           </div>
-          ${fates.length ? `<h2 class="fates-title">Mis neist sai?</h2><div class="fates">${fates
+          ${fates.length ? `<h2 class="fates-title">${esc(t('ending.fatesTitle'))}</h2><div class="fates">${fates
             .map(
               ({ fate, outcome }) => `<div class="fate fate-${outcome.tone}"><div class="fate-face">${patientSvg(fate.look)}</div><div><b>${esc(fate.who)}</b><p>${esc(outcome.text)}</p></div></div>`,
             )
             .join('')}</div>` : ''}
-          <button class="btn btn-big">Uuesti</button>
+          <button class="btn btn-big">${esc(t('ending.again'))}</button>
         </div>
       </div>`);
     root.appendChild(scene);

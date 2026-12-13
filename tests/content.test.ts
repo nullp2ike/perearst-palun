@@ -49,7 +49,7 @@ describe('sisu valideerimine', () => {
 
     const id = p.documents.find((x) => x.kind === 'id');
     expect(id, 'ID-kaart puudub').toBeDefined();
-    const code = id!.fields.find((f) => f.label === 'Isikukood')!.value;
+    const code = id!.fields.find((f) => f.fact === 'id.kood')!.value;
     const parsed = parseIdCode(code);
     expect(parsed?.checksumOk).toBe(true);
 
@@ -58,7 +58,7 @@ describe('sisu valideerimine', () => {
     if (!codeIsLie) expect(parsed!.sex).toBe(p.look.sex);
 
     // Aegunud ID-kaart → keeldumine peab olema õige otsus
-    const expires = parseDmy(id!.fields.find((f) => f.label === 'Kehtiv kuni')!.value);
+    const expires = parseDmy(id!.fields.find((f) => f.fact === 'id.kehtiv')!.value);
     if (expires < new Date(d.date + 'T00:00:00Z')) expect(p.correct).toContain('keeldu');
 
     // Õige otsus peab olema patsiendile ka diagnoosiga saavutatav

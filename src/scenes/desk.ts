@@ -4,6 +4,7 @@ import type { DayContent, Diagnosis, Document, PatientCase, PhoneCall, Stamp, To
 import { citationFine, evaluate, findDiscrepancy } from '../rules/evaluate';
 import { applyEffects, type GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
+import { t } from '../i18n';
 
 export interface Citation {
   name: string;
@@ -48,37 +49,37 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const scene = el(`
       <div class="scene desk-scene">
         <header class="topbar">
-          <div class="tb-day">Päev ${day.day} · <span class="fact" data-fact="kuupaev" data-label="Tänane kuupäev"><span class="m-hide">${day.weekday} </span>${fmtDate(day.date)}</span></div>
+          <div class="tb-day">${esc(t('desk.day', { day: day.day }))} · <span class="fact" data-fact="kuupaev" data-label="${esc(t('desk.todayLabel'))}"><span class="m-hide">${day.weekday} </span>${fmtDate(day.date)}</span></div>
           <div class="tb-clock">08:00</div>
-          <div class="tb-item">Ootesaal: <b class="tb-queue"></b></div>
-          <div class="tb-item">Nimistu: <b class="tb-list"></b></div>
-          ${day.budget ? `<div class="tb-item"><span class="m-hide">Tervisekassa eelarve</span><span class="m-show">Eelarve</span>: <b class="tb-budget"></b></div>` : ''}
+          <div class="tb-item">${esc(t('desk.queue'))}: <b class="tb-queue"></b></div>
+          <div class="tb-item">${esc(t('desk.list'))}: <b class="tb-list"></b></div>
+          ${day.budget ? `<div class="tb-item"><span class="m-hide">${esc(t('desk.budgetLong'))}</span><span class="m-show">${esc(t('desk.budgetShort'))}</span>: <b class="tb-budget"></b></div>` : ''}
           <div class="tb-spacer"></div>
-          <button class="btn btn-inspect" title="Uuri (tühik)">🔍<span class="m-hide"> Uuri <kbd>tühik</kbd></span></button>
-          <button class="btn btn-rules" title="Reeglid">📖<span class="m-hide"> Reeglid</span></button>
+          <button class="btn btn-inspect" title="${esc(t('desk.inspectTitle'))}">🔍<span class="m-hide"> ${esc(t('desk.inspect'))} <kbd>${esc(t('desk.spaceKey'))}</kbd></span></button>
+          <button class="btn btn-rules" title="${esc(t('desk.rules'))}">📖<span class="m-hide"> ${esc(t('desk.rules'))}</span></button>
         </header>
         <section class="booth">
           <div class="window">
             <div class="crowd"></div>
-            <div class="portrait fact" data-fact="patient.look" data-label="Patsiendi välimus"></div>
-            <div class="drop-hint">Lohista vahend siia</div>
+            <div class="portrait fact" data-fact="patient.look" data-label="${esc(t('desk.lookLabel'))}"></div>
+            <div class="drop-hint">${esc(t('desk.dropHint'))}</div>
           </div>
-          <div class="nameplate">Vastuvõtt on vaba</div>
+          <div class="nameplate">${esc(t('desk.free'))}</div>
           <div class="dialog"></div>
-          <button class="btn btn-next">📢 Järgmine!</button>
+          <button class="btn btn-next">${esc(t('desk.next'))}</button>
         </section>
         <section class="desk">
           <div class="desk-surface"></div>
-          <div class="phone" title="Telefon">☎</div>
-          ${day.digilugu ? `<button class="btn dl-toggle">💻 Digilugu</button>` : ''}
-          ${day.digilugu ? `<div class="digilugu"><div class="dl-head">DIGILUGU · arstiportaal</div><div class="dl-body"><div class="dl-empty">Ootan patsienti…</div></div></div>` : ''}
-          <div class="tools">${day.tools.map((t) => `<button class="tool" data-tool="${t}" title="${TOOL_LABEL[t].name}">${TOOL_LABEL[t].icon}<span>${TOOL_LABEL[t].name}</span></button>`).join('')}</div>
+          <div class="phone" title="${esc(t('desk.phone'))}">☎</div>
+          ${day.digilugu ? `<button class="btn dl-toggle">${esc(t('desk.digilugu'))}</button>` : ''}
+          ${day.digilugu ? `<div class="digilugu"><div class="dl-head">${esc(t('desk.dlHead'))}</div><div class="dl-body"><div class="dl-empty">${esc(t('desk.dlWaiting'))}</div></div></div>` : ''}
+          <div class="tools">${day.tools.map((tl) => `<button class="tool" data-tool="${tl}" title="${esc(TOOL_LABEL[tl].name)}">${TOOL_LABEL[tl].icon}<span>${esc(TOOL_LABEL[tl].name)}</span></button>`).join('')}</div>
           <div class="stampbar">
-            ${day.diagnosis ? `<select class="dx"><option value="">— diagnoos —</option>${(day.diagnoses ?? (Object.keys(DIAGNOSIS_LABEL) as Diagnosis[])).map((d) => `<option value="${d}">${DIAGNOSIS_LABEL[d]}</option>`).join('')}</select>` : ''}
-            ${day.stamps.map((st) => `<button class="stamp stamp-${st}" data-stamp="${st}" disabled>${STAMP_LABEL[st]}</button>`).join('')}
+            ${day.diagnosis ? `<select class="dx"><option value="">${esc(t('desk.dxPlaceholder'))}</option>${(day.diagnoses ?? (Object.keys(DIAGNOSIS_LABEL) as Diagnosis[])).map((d) => `<option value="${d}">${esc(DIAGNOSIS_LABEL[d])}</option>`).join('')}</select>` : ''}
+            ${day.stamps.map((st) => `<button class="stamp stamp-${st}" data-stamp="${st}" disabled>${esc(STAMP_LABEL[st])}</button>`).join('')}
           </div>
         </section>
-        <div class="inspect-bar hidden"><span class="ib-text">Uurimisrežiim: vali kaks vastuolulist fakti</span></div>
+        <div class="inspect-bar hidden"><span class="ib-text">${esc(t('desk.inspectBar'))}</span></div>
       </div>`);
     root.appendChild(scene);
 
@@ -117,14 +118,14 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       }
       crowd.innerHTML = Array.from({ length: Math.min(queue.length, 9) }, (_, i) => `<span class="sil" style="left:${8 + i * 10}%"></span>`).join('');
       if (!current && !busy) {
-        if (closed || queue.length === 0) nextBtn.textContent = closed ? '🔒 Vastuvõtuaeg läbi — lõpeta päev' : '✅ Ootesaal tühi — lõpeta päev';
-        else nextBtn.textContent = '📢 Järgmine!';
+        if (closed || queue.length === 0) nextBtn.textContent = closed ? t('desk.closedEnd') : t('desk.emptyEnd');
+        else nextBtn.textContent = t('desk.next');
         nextBtn.disabled = false;
       } else nextBtn.disabled = true;
     }
 
     function say(who: 'arst' | 'patsient' | 'süsteem' | 'maie', text: string, fact?: string, factLabel?: string) {
-      const name = { arst: 'Sina', patsient: current?.name.split(' ')[0] ?? 'Patsient', süsteem: '', maie: 'Õde Maie' }[who];
+      const name = { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: t('desk.nurse') }[who];
       const inner = fact ? `<span class="fact" data-fact="${fact}" data-label="${esc(factLabel ?? text)}">${esc(text)}</span>` : esc(text);
       const line = el(`<div class="line line-${who}">${name ? `<b>${esc(name)}:</b> ` : ''}${inner}</div>`);
       dialog.appendChild(line);
@@ -145,7 +146,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         minute += dt * CLOCK_SPEED;
         if (minute >= DAY_LENGTH && !closed) {
           closed = true;
-          say('maie', 'Kell on neli. Uksed lähevad kinni, kes jäi, see jäi.');
+          say('maie', t('desk.closing'));
         }
         checkCalls();
       }
@@ -164,7 +165,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           phone.classList.remove('ringing');
           applyEffects(s, call.ignore.effects);
           result.log.push(call.ignore.note);
-          say('süsteem', `☎ Vastamata kõne: ${call.caller}`);
+          say('süsteem', t('desk.missedCall', { caller: call.caller }));
         }
         return;
       }
@@ -195,7 +196,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           applyEffects(s, o.effects);
           if (o.ending) s.pendingEnding = o.ending;
           const box = m.box.querySelector('.call-opts')!;
-          box.innerHTML = `<p class="call-reply">${esc(o.reply)}</p><button class="btn btn-hang">Pane toru ära</button>`;
+          box.innerHTML = `<p class="call-reply">${esc(o.reply)}</p><button class="btn btn-hang">${esc(t('desk.hangUp'))}</button>`;
           box.querySelector('.btn-hang')!.addEventListener('click', () => {
             m.close();
             paused = false;
@@ -210,12 +211,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     $('.btn-rules').addEventListener('click', () => {
       const m = modal(
         scene,
-        `<div class="rulebook"><h2>Perearsti käsiraamat</h2>
-          <p class="rb-sub">Tervisekassa ja ministeeriumi kehtivad juhised seisuga ${fmtDate(day.date)}</p>
+        `<div class="rulebook"><h2>${esc(t('desk.rulebookTitle'))}</h2>
+          <p class="rb-sub">${esc(t('desk.rulebookSub', { date: fmtDate(day.date) }))}</p>
           <ol>${day.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>
-          ${day.digilugu ? `<h3>Isikukood</h3><ul>${ID_CODE_HELP.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
-          ${day.diagnosis ? `<h3>Lihtsustatud diagnostikatabel</h3><table>${DIAGNOSIS_CHART.filter((r) => !day.diagnoses || day.diagnoses.includes(r.dx)).map((r) => `<tr><th>${DIAGNOSIS_LABEL[r.dx]}</th><td>${esc(r.signs)}</td><td>${esc(r.action)}</td></tr>`).join('')}</table>` : ''}
-          <button class="btn btn-close">Sulge</button></div>`,
+          ${day.digilugu ? `<h3>${esc(t('desk.idCodeTitle'))}</h3><ul>${ID_CODE_HELP.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+          ${day.diagnosis ? `<h3>${esc(t('desk.dxChartTitle'))}</h3><table>${DIAGNOSIS_CHART.filter((r) => !day.diagnoses || day.diagnoses.includes(r.dx)).map((r) => `<tr><th>${esc(DIAGNOSIS_LABEL[r.dx])}</th><td>${esc(r.signs)}</td><td>${esc(r.action)}</td></tr>`).join('')}</table>` : ''}
+          <button class="btn btn-close">${esc(t('desk.close'))}</button></div>`,
         'rules-modal',
       );
       m.box.querySelector('.btn-close')!.addEventListener('click', m.close);
@@ -251,7 +252,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         if (!picked) {
           picked = { key, label, node: f };
           f.classList.add('picked');
-          inspectBar.querySelector('.ib-text')!.textContent = `Valitud: „${label}". Vali teine fakt.`;
+          inspectBar.querySelector('.ib-text')!.textContent = t('desk.inspectPicked', { label });
           return;
         }
         if (picked.key === key) return;
@@ -261,7 +262,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         setTimeout(() => {
           f.classList.remove('picked');
           setInspect(false);
-          inspectBar.querySelector('.ib-text')!.textContent = 'Uurimisrežiim: vali kaks vastuolulist fakti';
+          inspectBar.querySelector('.ib-text')!.textContent = t('desk.inspectBar');
         }, 350);
         if (d) {
           const k = [a.key, key].sort().join('|');
@@ -271,9 +272,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           say('patsient', d.answer);
           applyEffects(s, d.onFound);
           spend(COST.question);
-          flash(scene, 'Vastuolu leitud!', 'good');
+          flash(scene, t('desk.found'), 'good');
         } else {
-          flash(scene, 'Need andmed ei ole vastuolus.', 'neutral');
+          flash(scene, t('desk.notFound'), 'neutral');
         }
       },
       true,
@@ -314,8 +315,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (!current || usedTools.has(tool)) return;
       usedTools.add(tool);
       const r = current.exam?.[tool];
-      const t = TOOL_LABEL[tool];
-      say('süsteem', `${t.icon} ${t.name}: ${r ? r.result : 'midagi erilist ei leia.'}`, r?.fact, r ? `${t.name}: ${r.result}` : undefined);
+      const tl = TOOL_LABEL[tool];
+      say('süsteem', `${tl.icon} ${tl.name}: ${r ? r.result : t('desk.toolNothing')}`, r?.fact, r ? `${tl.name}: ${r.result}` : undefined);
       spend(COST.tool);
     }
 
@@ -323,13 +324,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     nextBtn.addEventListener('click', () => {
       if (current || busy) return;
       if (closed || queue.length === 0) {
-        if (ringing) return flash(scene, 'Telefon heliseb!', 'neutral');
+        if (ringing) return flash(scene, t('desk.phoneRinging'), 'neutral');
         // Lõpetad varem? Päeva pooleli jäänud kõned tulevad ikkagi läbi.
         const pending = calls.filter((c) => !doneCalls.has(c)).sort((a, b) => a.atMinute - b.atMinute)[0];
         if (pending) {
           minute = Math.max(minute, pending.atMinute);
           checkCalls();
-          say('maie', 'Enne kui lähete — telefon heliseb.');
+          say('maie', t('desk.callBeforeLeave'));
           return;
         }
         return finish();
@@ -350,7 +351,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const seenKey = `nahtud:${current.name}`;
       const returning = !!current.recurring && s.flags.includes(seenKey);
       if (current.recurring && !returning) s.flags.push(seenKey);
-      nameplate.innerHTML = `${returning ? '<span class="badge-return">🔁 Tuttav</span> ' : ''}${esc(current.name)} · soovib: ${esc(current.wants)}`;
+      nameplate.innerHTML = `${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(t('desk.wants', { name: current.name, wants: current.wants }))}`;
       applyEffects(s, current.onArrive);
       dialog.innerHTML = '';
       hud();
@@ -374,18 +375,18 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (!current) {
         dlPanel?.classList.remove('open');
         dlToggle?.classList.remove('on');
-        dlBody.innerHTML = `<div class="dl-empty">Ootan patsienti…</div>`;
+        dlBody.innerHTML = `<div class="dl-empty">${esc(t('desk.dlWaiting'))}</div>`;
         return;
       }
       const idDoc = current.documents.find((d) => d.kind === 'id');
-      const code = idDoc?.fields.find((f) => f.label === 'Isikukood')?.value ?? '—';
+      const code = idDoc?.fields.find((f) => f.fact === 'id.kood')?.value ?? '—';
       const entries = current.digilugu ?? [];
       if (dlToggle) {
         dlToggle.classList.remove('ping');
         void dlToggle.offsetWidth;
         dlToggle.classList.add('ping');
       }
-      dlBody.innerHTML = `<div class="dl-q">Päring: ${esc(code)}</div>${
+      dlBody.innerHTML = `<div class="dl-q">${esc(t('desk.dlQuery', { code }))}</div>${
         entries.length
           ? entries
               .map((e) => {
@@ -393,14 +394,14 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
                 return `<div class="dl-row">${e.fact ? `<span class="fact" data-fact="${e.fact}" data-label="${esc(txt)}">${esc(txt)}</span>` : esc(txt)}</div>`;
               })
               .join('')
-          : '<div class="dl-empty">Kirjed puuduvad.</div>'
+          : `<div class="dl-empty">${esc(t('desk.dlEmpty'))}</div>`
       }`;
     }
 
     function placeDoc(d: Document, i: number) {
       const node = el(`<div class="doc doc-${d.kind}">
         <div class="doc-title">${esc(d.title)}</div>
-        ${d.photo ? `<div class="doc-photo fact" data-fact="id.foto" data-label="ID-kaardi foto">${patientSvg(d.photo, { small: true })}</div>` : ''}
+        ${d.photo ? `<div class="doc-photo fact" data-fact="id.foto" data-label="${esc(t('desk.photoLabel'))}">${patientSvg(d.photo, { small: true })}</div>` : ''}
         <div class="doc-fields">${d.fields
           .map(
             (f) =>
@@ -409,7 +410,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
               }</div>`,
           )
           .join('')}</div>
-        ${d.evidence ? `<button class="btn btn-evidence">📎 Kopeeri tõendite kausta</button>` : ''}
+        ${d.evidence ? `<button class="btn btn-evidence">${esc(t('desk.copyEvidence'))}</button>` : ''}
       </div>`);
       if (isMobile()) {
         node.style.left = `${6 + (i % 2) * 196 + Math.floor(i / 2) * 20}px`;
@@ -426,24 +427,24 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       evBtn?.addEventListener('click', () => {
         applyEffects(s, { evidence: 1 });
         evBtn.disabled = true;
-        evBtn.textContent = '📁 Kopeeritud';
+        evBtn.textContent = t('desk.copied');
         spend(COST.evidence);
-        result.log.push(`Tõend kogutud: ${d.title}`);
-        flash(scene, 'Tõend lisatud kausta (+1)', 'good');
+        result.log.push(t('desk.evidenceLog', { title: d.title }));
+        flash(scene, t('desk.evidenceAdded'), 'good');
       });
     }
 
     function placeBribe(c: PatientCase) {
       const b = c.bribe!;
-      const node = el(`<div class="doc doc-bribe"><div class="doc-title">🎁 ${esc(b.item)}</div><p>${esc(b.text)}</p><button class="btn btn-take">Võta vastu</button></div>`);
+      const node = el(`<div class="doc doc-bribe"><div class="doc-title">🎁 ${esc(b.item)}</div><p>${esc(b.text)}</p><button class="btn btn-take">${esc(t('desk.takeBribe'))}</button></div>`);
       node.style.left = isMobile() ? '120px' : '420px';
       node.style.top = isMobile() ? '250px' : '230px';
       surface.appendChild(node);
       makeDraggable(node, surface, getScale);
       node.querySelector('.btn-take')!.addEventListener('click', (e) => {
         applyEffects(s, b.accept);
-        (e.target as HTMLButtonElement).replaceWith(el(`<em>Võetud. Maie kergitab kulmu.</em>`));
-        result.log.push(`Võtsid vastu: ${b.item}`);
+        (e.target as HTMLButtonElement).replaceWith(el(`<em>${esc(t('desk.bribeTaken'))}</em>`));
+        result.log.push(t('desk.bribeLog', { item: b.item }));
       });
     }
 
@@ -456,7 +457,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         if (day.diagnosis && current.diagnosis && stamp !== 'keeldu' && !chosenDx) {
           dxSel?.classList.add('shake');
           setTimeout(() => dxSel?.classList.remove('shake'), 500);
-          flash(scene, 'Vali enne templit diagnoos.', 'neutral');
+          flash(scene, t('desk.pickDx'), 'neutral');
           return;
         }
         decide(stamp);
@@ -472,8 +473,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       v.effects.forEach((fx) => applyEffects(s, fx));
       if (stamp === 'saatekiri' && s.budget < 0) {
         applyEffects(s, { auditRisk: 15 });
-        result.log.push('Saatekiri üle Tervisekassa eelarve — auditirisk kasvab.');
-        flash(scene, 'Eelarve ületatud! Auditirisk +15', 'neutral');
+        result.log.push(t('desk.overBudgetLog'));
+        flash(scene, t('desk.overBudget'), 'neutral');
       }
       result.visitFees += v.fee;
       result.seen++;
@@ -483,7 +484,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
       // Tempel dokumendile
       const target = surface.querySelector('.doc-avaldus, .doc-retsept, .doc-saatekiri_soov, .doc-kliinik, .doc-muu') as HTMLElement | null;
-      const mark = el(`<div class="stamp-mark mark-${stamp}">${STAMP_MARK[stamp]}</div>`);
+      const mark = el(`<div class="stamp-mark mark-${stamp}">${esc(STAMP_MARK[stamp])}</div>`);
       (target ?? surface).appendChild(mark);
       const reply = c.reply?.[stamp];
       if (reply) say('patsient', reply);
@@ -495,13 +496,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         setTimeout(() => {
           surface.innerHTML = '';
           portrait.innerHTML = '';
-          nameplate.textContent = 'Vastuvõtt on vaba';
+          nameplate.textContent = t('desk.free');
           current = null;
           busy = false;
           chosenDx = '';
           if (dxSel) dxSel.value = '';
           renderDigilugu();
-          if (!v.correct) citation(c.name, v.reason ?? 'Rikkumine.');
+          if (!v.correct) citation(c.name, v.reason ?? t('desk.violation'));
           hud();
         }, 450);
       }, 1100);
@@ -511,9 +512,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const fine = citationFine(result.citations.length);
       result.citations.push({ name, reason, fine });
       result.fines += fine;
-      const slip = el(`<div class="citation"><div class="ct-head">TERVISEKASSA · ${fine ? 'TRAHV' : 'HOIATUS'}</div>
-        <div class="ct-body">Patsient: ${esc(name)}<br>${esc(reason)}</div>
-        <div class="ct-foot">${fine ? `Trahv: ${fine} €` : 'Hoiatus — järgmised rikkumised toovad trahvi.'}</div></div>`);
+      const slip = el(`<div class="citation"><div class="ct-head">${esc(t('desk.citeHead', { kind: fine ? t('desk.citeFine') : t('desk.citeWarning') }))}</div>
+        <div class="ct-body">${esc(t('desk.citePatient', { name }))}<br>${esc(reason)}</div>
+        <div class="ct-foot">${esc(fine ? t('desk.citeFineAmount', { fine }) : t('desk.citeWarningText'))}</div></div>`);
       scene.appendChild(slip);
       const kill = () => slip.remove();
       slip.addEventListener('click', kill);
@@ -531,14 +532,14 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       result.unseen = queue.length;
       if (queue.length) {
         applyEffects(s, { listSize: -10 * queue.length });
-        result.log.push(`${queue.length} patsienti jäi vastu võtmata. Mõni neist kolib MegaKliiniku nimistusse.`);
+        result.log.push(t('desk.unseenLog', { n: queue.length }));
       }
       scene.remove();
       resolve(result);
     }
 
     hud();
-    say('maie', day.day === 1 ? 'Tere tulemast, doktor. Ootesaal on täis. Vajuta „Järgmine!", kui oled valmis.' : 'Hommikust. Rahvas juba ootab.');
+    say('maie', day.day === 1 ? t('desk.welcome') : t('desk.morning'));
   });
 }
 
