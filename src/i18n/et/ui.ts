@@ -36,7 +36,6 @@ export const ui = {
   'desk.spaceKey': 'tühik',
   'desk.rules': 'Reeglid',
   'desk.lookLabel': 'Patsiendi välimus',
-  'desk.dropHint': 'Lohista vahend siia',
   'desk.free': 'Vastuvõtt on vaba',
   'desk.next': '📢 Järgmine!',
   'desk.closedEnd': '🔒 Vastuvõtuaeg läbi — lõpeta päev',

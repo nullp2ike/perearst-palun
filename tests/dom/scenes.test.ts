@@ -55,8 +55,7 @@ function useTools(day: DayContent, c: PatientCase) {
   for (const tool of day.tools) {
     if (!c.exam?.[tool]) continue;
     const btn = $(`.tool[data-tool="${tool}"]`)!;
-    btn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 0, clientY: 0 }));
-    window.dispatchEvent(new PointerEvent('pointerup', { clientX: 0, clientY: 0 }));
+    btn.click();
     expect(dialogText(), `${c.id}: ${tool} tulemus`).toContain(c.exam[tool]!.result);
   }
 }

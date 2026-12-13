@@ -33,7 +33,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="window">
             <div class="crowd"></div>
             <div class="portrait fact" data-fact="patient.look" data-label="${esc(t('desk.lookLabel'))}"></div>
-            <div class="drop-hint">${esc(t('desk.dropHint'))}</div>
           </div>
           <div class="nameplate">${esc(t('desk.free'))}</div>
           <div class="dialog"></div>
@@ -249,32 +248,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     // ---------- Vahendid ----------
     scene.querySelectorAll<HTMLButtonElement>('.tool').forEach((btn) => {
-      btn.addEventListener('pointerdown', (ev) => {
+      btn.addEventListener('click', () => {
         if (!current || busy) return;
-        ev.preventDefault();
-        const tool = btn.dataset.tool as Tool;
-        const ghost = el(`<div class="tool-ghost">${TOOL_LABEL[tool].icon}</div>`);
-        document.body.appendChild(ghost);
-        const place = (e: PointerEvent) => {
-          ghost.style.left = `${e.clientX}px`;
-          ghost.style.top = `${e.clientY}px`;
-        };
-        place(ev);
-        scene.classList.add('tool-drag');
-        const startX = ev.clientX;
-        const startY = ev.clientY;
-        const up = (e: PointerEvent) => {
-          window.removeEventListener('pointermove', place);
-          window.removeEventListener('pointerup', up);
-          ghost.remove();
-          scene.classList.remove('tool-drag');
-          const r = portrait.getBoundingClientRect();
-          const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-          const clicked = Math.hypot(e.clientX - startX, e.clientY - startY) < 6;
-          if (inside || clicked) useTool(tool);
-        };
-        window.addEventListener('pointermove', place);
-        window.addEventListener('pointerup', up);
+        useTool(btn.dataset.tool as Tool);
       });
     });
 

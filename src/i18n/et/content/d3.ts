@@ -13,7 +13,7 @@ export const d3 = {
   'd3.newspaper.side.3': 'Lugejakiri: „Minu perearst teab mu nime. Kas see on üldse turvaline?"',
   'd3.memoTitle': 'Sotsiaalministeerium · Lihtsustatud diagnostika',
   'd3.memo.0': 'Teie kasutuses on nüüd uurimisvahendid: kraadiklaas, stetoskoop ja spaatel.',
-  'd3.memo.1': 'Lohistage vahend patsiendile (või klõpsake sellel). Iga uuring võtab aega.',
+  'd3.memo.1': 'Uuringuvahendi kasutamiseks vajutage sellel. Iga uuring võtab aega.',
   'd3.memo.2': 'Töövõimetuslehe kinnitamisel valige diagnoos: Külmetus, Gripp või Terve (simulant).',
   'd3.memo.3': 'Diagnostikatabel on käsiraamatus.',
   'd3.tiit.wants': 'töövõimetusleht',
