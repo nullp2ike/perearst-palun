@@ -61,6 +61,7 @@ export function makeDraggable(node: HTMLElement, bounds: HTMLElement, getScale: 
   });
 }
 let zTop = 10;
+/** Tõstab dokumendi teiste peale. z-index kehtib ainult `.desk-surface` sees (see on oma kihtide kontekst). */
 export function bringToFront(node: HTMLElement): void {
   node.style.zIndex = String(++zTop);
 }

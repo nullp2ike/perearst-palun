@@ -423,6 +423,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       node.style.left = isMobile() ? '120px' : '420px';
       node.style.top = isMobile() ? '250px' : '300px';
       surface.appendChild(node);
+      bringToFront(node);
       makeDraggable(node, surface, getScale);
       node.querySelector('.btn-take')!.addEventListener('click', (e) => {
         if (ses.current !== c) return; // otsus on tehtud, patsient lahkub — kinki enam ei võeta

@@ -126,7 +126,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .back-wall svg, .desk-top svg, .blotter svg { display: block; width: 100%; height: 100%; }
 .desk-top { position: absolute; left: 0; right: 0; top: 136px; bottom: 90px; pointer-events: none; }
 .blotter { position: absolute; left: 22px; right: 266px; top: 152px; bottom: 172px; pointer-events: none; filter: drop-shadow(0 3px 0 #0000003a); }
-.desk-surface { position: absolute; left: 0; top: 0; right: 240px; bottom: 96px; }
+/* Dokumendid on oma kihis (z-index 1): laua vidinate (alus, templid) kohal nagu varem, aga nende sisemine z-index
+   (bringToFront kasvab terve mängu) ei tõuse kunagi mobiili telefoni, digiloo, teadete ega modaalide kohale. */
+.desk-surface { position: absolute; left: 0; top: 0; right: 240px; bottom: 96px; z-index: 1; }
 .desk-props { position: absolute; right: 14px; top: 462px; width: 112px; pointer-events: none; }
 .desk-props svg { display: block; width: 100%; }
 .desk-sign { position: absolute; right: 56px; top: 552px; pointer-events: none; padding: 6px 14px 8px; border-radius: 3px;
