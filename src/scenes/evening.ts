@@ -6,7 +6,11 @@ import type { GameState } from '../state/gameState';
 import { el, esc, fmtMoney } from '../ui';
 import { t } from '../i18n';
 
-export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: DayResult): Promise<void> {
+/**
+ * Õhtune arveldus. `persist` kutsutakse kohe pärast õhtu tulemuse rakendamist (enne ööekraani), et lehe uuesti
+ * laadimine ööekraanil ei kordaks sama päeva.
+ */
+export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: DayResult, persist: (s: GameState) => void = () => {}): Promise<void> {
   return new Promise((resolve) => {
     r.log.unshift(...takeEveningNotes(s).reverse());
     const books = ledger(s, r);
@@ -87,6 +91,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
 
     scene.querySelector('.btn-sleep')!.addEventListener('click', () => {
       const notes = settleEvening(s, day, r, choice, chosenActions);
+      persist(s);
       scene.remove();
       if (notes.length) {
         const n = el(`<div class="scene night"><div class="night-box">${notes.map((x) => `<p>${esc(x)}</p>`).join('')}<button class="btn btn-big">${esc(t('evening.newDay'))}</button></div></div>`);

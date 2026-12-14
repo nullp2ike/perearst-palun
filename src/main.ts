@@ -67,7 +67,9 @@ async function play(s: GameState, persist = true) {
       return;
     }
     const result = await runDesk(stage, s, day, getScale);
-    await runEvening(stage, s, day, result);
+    // Õhtu tulemus salvestatakse kohe (järgmise päeva algusena) või, kui mäng lõppes, kustutatakse salvestus:
+    // lehe uuesti laadimine ööekraanil ei lase päeva uuesti mängida.
+    await runEvening(stage, s, day, result, (st) => (checkEnding(st) ? forget() : store({ ...st, day: st.day + 1 })));
     const end = checkEnding(s);
     if (end) {
       forget();

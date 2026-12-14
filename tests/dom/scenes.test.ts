@@ -345,6 +345,21 @@ describe('õhtustseen', () => {
     root.querySelector<HTMLButtonElement>('.night-box button')?.click();
     await done;
   });
+
+  it('õhtu tulemus salvestatakse magama minnes, enne ööekraani sulgemist', async () => {
+    const s = newGame();
+    const day = DAYS[0];
+    const r: DayResult = { visitFees: 30, fines: 20, citations: [], unseen: 0, seen: 5, log: [] };
+    const persisted: number[] = [];
+    const done = runEvening(root, s, day, r, (st) => persisted.push(st.money));
+    const money = s.money;
+    $('.btn-sleep')!.click();
+    expect(persisted).toEqual([s.money]);
+    expect(s.money).not.toBe(money);
+    root.querySelector<HTMLButtonElement>('.night-box button')?.click();
+    await done;
+    expect(persisted).toHaveLength(1);
+  });
 });
 
 describe('terve mäng', () => {
