@@ -199,6 +199,9 @@ export class DaySession {
   /** Arst lahkub enne aega: uksed kinni, laua taga istuja läheb tagasi ootajate hulka, tänased kõned jäävad vastamata. */
   private leaveEarly(): void {
     this.closed = true;
+    // Vastu võetud kink jääb ajalukku ka siis, kui otsust ei jõutud teha (audit leiab selle).
+    if (this.current && this.bribed) this.s.history.push({ day: this.day.day, caseId: this.current.id, stamp: 'keeldu', correct: true, overBudget: false, bribe: true });
+    this.bribed = false;
     if (this.current) this.queue.unshift(this.current);
     this.current = null;
     for (const c of this.calls) {

@@ -132,7 +132,7 @@ export const day29: DayContent = {
     },
     {
       id: 'd29-peeter',
-      name: 'Peeter Mänd',
+      name: 'Peeter Mäesalu',
       look: PEETER,
       wants: t('d29.peeter.wants'),
       lines: [
@@ -140,7 +140,7 @@ export const day29: DayContent = {
         { text: t('d29.peeter.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Peeter Mänd', sex: 'M', born: '1950-03-30', expires: '12.11.2028', photo: photoOf(PEETER) }),
+        idCard({ name: 'Peeter Mäesalu', sex: 'M', born: '1950-03-30', expires: '12.11.2028', photo: photoOf(PEETER) }),
         { kind: 'retsept', title: t('d29.peeter.documents.1.title'), fields: [{ label: t('d29.peeter.documents.1.fields.0.label'), value: t('d29.peeter.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d29.peeter.documents.1.fields.1.label'), value: t('d29.peeter.documents.1.fields.1.value'), fact: 'retsept.ravim' }, { label: t('d29.peeter.documents.1.fields.2.label'), value: t('d29.peeter.documents.1.fields.2.value') }, { label: t('d29.peeter.documents.1.fields.3.label'), value: t('d29.peeter.documents.1.fields.3.value') }] },
       ],
       digilugu: [

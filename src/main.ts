@@ -56,12 +56,15 @@ async function play(s: GameState, persist = true) {
   while (s.day <= DAYS.length) {
     const day = DAYS[s.day - 1];
     await runMorning(stage, day);
+    const auditsBefore = s.audits;
     const audited = await auditIfNeeded(s);
     if (audited) {
       forget();
       await runEnding(stage, audited, s);
       return;
     }
+    // Auditi tulemus salvestatakse kohe: lehe uuesti laadimine ei korda sama auditit.
+    if (s.audits !== auditsBefore) store(s);
     const result = await runDesk(stage, s, day, getScale);
     await runEvening(stage, s, day, result);
     const end = checkEnding(s);

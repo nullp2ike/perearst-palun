@@ -229,7 +229,7 @@ export const day22: DayContent = {
     },
     {
       id: 'd22-malle',
-      name: 'Malle Tooming',
+      name: 'Malle Kuusemets',
       look: MALLE,
       wants: t('d22.malle.wants'),
       lines: [
@@ -237,7 +237,7 @@ export const day22: DayContent = {
         { text: t('d22.malle.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Malle Tooming', sex: 'N', born: '1959-08-25', expires: '05.03.2029', photo: photoOf(MALLE) }),
+        idCard({ name: 'Malle Kuusemets', sex: 'N', born: '1959-08-25', expires: '05.03.2029', photo: photoOf(MALLE) }),
         { kind: 'retsept', title: t('d22.malle.documents.1.title'), fields: [{ label: t('d22.malle.documents.1.fields.0.label'), value: t('d22.malle.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d22.malle.documents.1.fields.1.label'), value: t('d22.malle.documents.1.fields.1.value'), fact: 'retsept.ravim' }, { label: t('d22.malle.documents.1.fields.2.label'), value: t('d22.malle.documents.1.fields.2.value') }] },
       ],
       exam: {

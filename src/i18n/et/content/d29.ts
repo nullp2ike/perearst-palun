@@ -80,7 +80,7 @@ export const d29 = {
   'd29.peeter.lines.0.text': 'Tere. Pea valutab. Äpp ütles: aspiriin, suur doos. Ma olen alati aspiriini võtnud.',
   'd29.peeter.lines.1.text': 'Muidu olen terve. Noh, süda on vilets, aga selle jaoks on rohud.',
   'd29.peeter.documents.1.fields.0.label': 'Patsient',
-  'd29.peeter.documents.1.fields.0.value': 'Peeter Mänd',
+  'd29.peeter.documents.1.fields.0.value': 'Peeter Mäesalu',
   'd29.peeter.documents.1.fields.1.label': 'Ravim',
   'd29.peeter.documents.1.fields.1.value': 'Aspiriin 500 mg',
   'd29.peeter.documents.1.fields.2.label': 'Põhjus',

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import { endingText, ENDINGS } from '../src/content/endings';
-import { applyFamily, dailyExpenses } from '../src/rules/economy';
+import { applyAudit } from '../src/rules/audit';
+import { applyFamily, checkEnding, dailyExpenses } from '../src/rules/economy';
+import { settleEvening } from '../src/rules/evening';
 import { claimsFor, HearingSession } from '../src/rules/hearing';
 import { DaySession } from '../src/rules/session';
 import { newGame, type GameState } from '../src/state/gameState';
@@ -46,4 +48,55 @@ describe('ülevaatuse parandused', () => {
     const ses = new DaySession(s, DAYS[0]);
     expect(ses.result.startMoney).toBe(s.money);
   });
+});
+
+describe('teine ülevaatus', () => {
+  const audit = (kind: 'altkaemaks' | 'vale_otsus' | null) => ({
+    outcomes: kind ? [{ finding: { kind } as never, outcome: 'admitted' as const }] : [],
+    fines: 0,
+    points: 0,
+    limit: 4,
+    revoked: false,
+  });
+
+  it('reedel 100% läbipõlemine lõpetab mängu enne, kui nädalavahetus seda vähendab', () => {
+    const s = newGame();
+    s.burnout = 99;
+    const friday = DAYS.find((d) => d.day === 5)!;
+    const r = { visitFees: 0, fines: 0, citations: [], unseen: 0, seen: 0, log: [] };
+    settleEvening(s, friday, r, { kute: true, toit: true, rohud: true }, new Set());
+    expect(checkEnding(s)).toBe('labipolemine');
+  });
+
+  it('kehtib viimase auditi otsus: puhast akti ja leide ei ole korraga', () => {
+    const s = newGame();
+    applyAudit(s, audit(null));
+    expect(s.flags).toContain('audit_puhas');
+    applyAudit(s, audit('vale_otsus'));
+    expect(s.flags).toContain('audit_leiti');
+    expect(s.flags).not.toContain('audit_puhas');
+  });
+
+  it('altkäemaksu lõputekst ainult siis, kui viimane audit leidis altkäemaksu', () => {
+    const s = newGame();
+    applyAudit(s, audit('altkaemaks'));
+    expect(s.flags).toContain('audit_altkaemaks');
+    applyAudit(s, audit('vale_otsus'));
+    expect(s.flags).not.toContain('audit_altkaemaks');
+  });
+});
+
+it('enne otsust võetud kink jääb ajalukku ka siis, kui arst lahkub kõne peale', () => {
+  const briber = DAYS.flatMap((d) => d.patients).find((p) => p.bribe && !p.bribe.small && !p.ifFlag && !p.ifNotFlag)!;
+  const leave = DAYS.flatMap((d) => d.calls).find((c) => c.options.some((o) => o.endsDay))!;
+  const day = { ...DAYS[2], patients: [briber], calls: [{ ...leave, ifFlag: undefined, atMinute: 0 }] };
+  const s = newGame();
+  const ses = new DaySession(s, day);
+  expect(ses.next()?.patient.id).toBe(briber.id);
+  ses.takeBribe();
+  ses.advance(1);
+  const call = ses.pickUp()!;
+  expect(call).toBeTruthy();
+  ses.answer(call, call.options.findIndex((o) => o.endsDay));
+  expect(s.history).toEqual([expect.objectContaining({ caseId: briber.id, bribe: true })]);
 });

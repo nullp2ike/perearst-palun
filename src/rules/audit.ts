@@ -172,9 +172,14 @@ export function applyAudit(s: GameState, r: AuditResult): void {
   s.audits++;
   for (const rec of s.history) rec.audited = true;
   const flag = (f: string) => !s.flags.includes(f) && s.flags.push(f);
+  const unflag = (f: string) => (s.flags = s.flags.filter((x) => x !== f));
   flag('auditeeritud');
+  // Kehtib viimase auditi otsus: puhas akt ja leiud ei saa korraga käes olla.
   const unjustified = r.outcomes.some((o) => o.outcome !== 'dropped');
+  unflag(unjustified ? 'audit_puhas' : 'audit_leiti');
   flag(unjustified ? 'audit_leiti' : 'audit_puhas');
+  // Altkäemaksu lõputekst ainult siis, kui just see audit leidis altkäemaksu.
   if (r.outcomes.some((o) => o.finding.kind === 'altkaemaks')) flag('audit_altkaemaks');
+  else unflag('audit_altkaemaks');
   if (r.revoked) s.pendingEnding = 'litsents';
 }

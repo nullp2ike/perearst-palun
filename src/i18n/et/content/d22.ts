@@ -131,7 +131,7 @@ export const d22 = {
   'd22.malle.lines.0.factLabel': 'Patsient: „Haige reedest saati"',
   'd22.malle.lines.1.text': 'Mul on parem juba, aga tütar sundis tulema. Ta luges, et see rohi on vanadele.',
   'd22.malle.documents.1.fields.0.label': 'Patsient',
-  'd22.malle.documents.1.fields.0.value': 'Malle Tooming',
+  'd22.malle.documents.1.fields.0.value': 'Malle Kuusemets',
   'd22.malle.documents.1.fields.1.label': 'Ravim',
   'd22.malle.documents.1.fields.1.value': 'Oseltamiviir 75 mg',
   'd22.malle.documents.1.fields.2.label': 'Põhjus',
