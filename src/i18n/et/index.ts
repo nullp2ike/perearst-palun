@@ -13,6 +13,11 @@ import { d12 } from './content/d12';
 import { d13 } from './content/d13';
 import { d14 } from './content/d14';
 import { d15 } from './content/d15';
+import { d16 } from './content/d16';
+import { d17 } from './content/d17';
+import { d18 } from './content/d18';
+import { d19 } from './content/d19';
+import { d20 } from './content/d20';
 import { endings } from './content/endings';
 import { arcsEt } from '../../content/arcs/et';
 import { et as hearingEt } from '../../content/hearing/et';
@@ -21,4 +26,4 @@ import { ref } from './content/ref';
 import { ui } from './ui';
 
 /** Eesti keel — lähtekeel. Kõik võtmed peavad siin olemas olema. */
-export const et = { ...ui, ...ref, ...endings, ...arcsEt, ...hearingEt, ...auditEt, ...d1, ...d2, ...d3, ...d4, ...d5, ...d6, ...d7, ...d8, ...d9, ...d10, ...d11, ...d12, ...d13, ...d14, ...d15 };
+export const et = { ...ui, ...ref, ...endings, ...arcsEt, ...hearingEt, ...auditEt, ...d1, ...d2, ...d3, ...d4, ...d5, ...d6, ...d7, ...d8, ...d9, ...d10, ...d11, ...d12, ...d13, ...d14, ...d15, ...d16, ...d17, ...d18, ...d19, ...d20 };

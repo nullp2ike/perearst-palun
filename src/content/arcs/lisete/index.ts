@@ -5,7 +5,7 @@ import type { Document, Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
 /** Loo lipud: kasuta `F.nimi`, mitte stringi — kirjaviga annab tüübivea. */
-export const F = arcFlags('lisete', ['kodus', 'lasteaeda', 'tunnistas', 'ravitud', 'ravimata', 'terve'] as const);
+export const F = arcFlags('lisete', ['kodus', 'lasteaeda', 'tunnistas', 'ravitud', 'ravimata', 'terve', 'angiin'] as const);
 
 const LISETE: Look = { sex: 'N', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#e07aa0' };
 const ID = { name: 'Lisete Saar', sex: 'N' as const, born: '2020-03-08', expires: '08.03.2030', photo: LISETE };
@@ -153,9 +153,50 @@ export const lisete: Arc = {
       onCorrect: { flag: F.terve, burnout: -3 },
       reply: { kinnita: t('lisete.d5_hooldus.reply_kinnita'), keeldu: t('lisete.d5_hooldus.reply_keeldu') },
     },
+    {
+      day: 17, slot: 3,
+      id: 'd17-lisete',
+      name: 'Lisete Saar',
+      look: LISETE,
+      ifFlag: F.terve,
+      recurring: true,
+      companion: t('lisete.d17.companion'),
+      maieNote: t('lisete.d17.maie'),
+      wants: t('lisete.d17.wants'),
+      lines: [
+        { text: t('lisete.d17.lines.0.text') },
+        { text: t('lisete.d17.lines.1.text'), byPatient: true },
+        { text: t('lisete.d17.lines.2.text') },
+      ],
+      documents: [
+        idCard({ name: 'Lisete Saar', sex: 'N', born: '2020-03-08', expires: '08.03.2030', photo: photoOf(LISETE) }),
+        { kind: 'avaldus', title: t('lisete.d17.documents.1.title'), fields: [{ label: t('lisete.d17.documents.1.fields.0.label'), value: t('lisete.d17.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('lisete.d17.documents.1.fields.1.label'), value: t('lisete.d17.documents.1.fields.1.value'), fact: 'avaldus.taotleja' }, { label: t('lisete.d17.documents.1.fields.2.label'), value: t('lisete.d17.documents.1.fields.2.value') }] },
+      ],
+      digilugu: [
+        { date: '2026-12-18', text: t('lisete.d17.digilugu.0.text') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('lisete.d17.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('lisete.d17.exam.stetoskoop.result') },
+        spaatel: { result: t('lisete.d17.exam.spaatel.result'), fact: 'exam.kurk' },
+      },
+      correct: ['kinnita'],
+      auditTool: 'spaatel',
+      diagnosis: 'angiin',
+      followUps: [
+        { question: t('lisete.d17.followUps.0.question'), answer: t('lisete.d17.followUps.0.answer'), value: 'abi', byPatient: true },
+        { question: t('lisete.d17.followUps.1.question'), answer: t('lisete.d17.followUps.1.answer'), value: 'abi' },
+        { question: t('lisete.d17.followUps.2.question'), answer: t('lisete.d17.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('lisete.d17.wrongReason'),
+      onCorrect: { flag: F.angiin, burnout: -2 },
+      onWrong: { listSize: -10, burnout: 6 },
+      reply: { kinnita: t('lisete.d17.reply.kinnita'), keeldu: t('lisete.d17.reply.keeldu') },
+    },
   ],
   notes: [{ flag: F.ravimata, text: t('lisete.note_ravimata') }],
   fates: [
+    { when: [F.terve, F.angiin], tone: 'good', text: t('lisete.fate7') },
     { when: [F.ravimata], tone: 'bad', text: t('lisete.fate1') },
     { when: [F.ravitud], tone: 'neutral', text: t('lisete.fate2') },
     { when: [F.terve], tone: 'good', text: t('lisete.fate3') },

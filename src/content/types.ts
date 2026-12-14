@@ -2,7 +2,7 @@ import type { Sex } from '../rules/idCode';
 
 export type Stamp = 'kinnita' | 'keeldu' | 'saatekiri' | 'kiirabi';
 export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel' | 'nagemine';
-export type Diagnosis = 'terve' | 'kulmetus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument' | 'ennetus';
+export type Diagnosis = 'terve' | 'kulmetus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument' | 'ennetus' | 'angiin';
 
 export interface Look {
   sex: Sex;

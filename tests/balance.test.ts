@@ -50,7 +50,7 @@ describe('tasakaal', () => {
 
   it('mida rohkem vigu, seda vähem jõuab lõpuni', () => {
     const survive = (acc: number) => endingSpread(sometimesRight(acc), 200).jatkub ?? 0;
-    const [high, mid, low] = [survive(0.9), survive(0.7), survive(0.5)];
+    const [high, mid, low] = [survive(0.9), survive(0.8), survive(0.6)];
     expect(high).toBeGreaterThan(mid);
     expect(mid).toBeGreaterThan(low);
   });

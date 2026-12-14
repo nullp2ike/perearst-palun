@@ -162,3 +162,8 @@ If you add a flag that code reads directly (like `toendid_ajakirjanikule` in the
 
 From day 11 the branch across the street takes patients from your list every evening. A day sets `poaching` (base loss); `poachingLoss` in `src/rules/economy.ts` adds `POACH_PER_UNSEEN` per patient left in the waiting room and subtracts the evening-hours flag `ohtune_vastuvott` (`EVENING_HOURS_SAVE`, but it costs `EVENING_HOURS_BURNOUT` every evening) and allies (up to `ALLY_SAVE_MAX`). The night screen shows how many left. The monthly Tervisekassa budget (`MONTHLY_BUDGET`) refills when the next workday is in a new month.
 
+
+## Nurse Maie (from day 17)
+On day 17 MegaKliinik offers Maie a job. Matching the offer sets `maie_palk`: her salary rises from 25 € to 35 € a day. Letting her go, or ignoring the knock, sets `maie_lahkus`: an agency nurse costs 30 € a day, adds +2 burnout every workday and never comments on patients (`maieNote` is hidden). The amounts are `NURSE` in `src/rules/economy.ts`.
+
+Paid services: a health certificate (the gun-licence certificate from day 18) earns 15 € through `onCorrect: { money: 15 }` when the decision is right.

@@ -96,9 +96,11 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       } else nextBtn.disabled = true;
     }
 
+    /** Õde Maie läks MegaKliinikusse: agentuuri õde ei tunne patsiente ega räägi neist. */
+    const maieLeft = s.flags.includes('maie_lahkus');
     function say(who: 'arst' | 'patsient' | 'süsteem' | 'maie', text: string, fact?: string, factLabel?: string, speaker?: string) {
       const label = speaker && speaker[0].toUpperCase() + speaker.slice(1);
-      const name = label ?? { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: t('desk.nurse') }[who];
+      const name = label ?? { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: maieLeft ? t('desk.agencyNurse') : t('desk.nurse') }[who];
       const inner = fact ? `<span class="fact" data-fact="${fact}" data-label="${esc(factLabel ?? text)}">${esc(text)}</span>` : esc(text);
       const line = el(`<div class="line line-${who}">${name ? `<b>${esc(name)}:</b> ` : ''}${inner}</div>`);
       dialog.appendChild(line);
@@ -297,7 +299,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       hud();
       setTimeout(() => {
         if (!current) return;
-        if (current.maieNote) say('maie', current.maieNote);
+        if (current.maieNote && !maieLeft) say('maie', current.maieNote);
         current.lines.forEach((l, i) =>
           setTimeout(() => current && say('patsient', l.text, l.fact, l.factLabel, current.companion && !l.byPatient ? current.companion : undefined), 350 * i),
         );

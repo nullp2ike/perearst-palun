@@ -33,6 +33,7 @@ export const DIAGNOSIS_LABEL: Record<Diagnosis, string> = {
   kriis: t('ref.dx.kriis'),
   dokument: t('ref.dx.dokument'),
   ennetus: t('ref.dx.ennetus'),
+  angiin: t('ref.dx.angiin'),
 };
 
 /** Ministeeriumi „lihtsustatud diagnostikatabel" (memo, päev 3). */
@@ -46,6 +47,7 @@ export const DIAGNOSIS_CHART: { dx: Diagnosis; signs: string; action: string }[]
   { dx: 'kriis', signs: t('ref.dxChart.6.signs'), action: t('ref.dxChart.6.action') },
   { dx: 'dokument', signs: t('ref.dxChart.7.signs'), action: t('ref.dxChart.7.action') },
   { dx: 'ennetus', signs: t('ref.dxChart.8.signs'), action: t('ref.dxChart.8.action') },
+  { dx: 'angiin', signs: t('ref.dxChart.9.signs'), action: t('ref.dxChart.9.action') },
 ];
 
 export const ID_CODE_HELP = [

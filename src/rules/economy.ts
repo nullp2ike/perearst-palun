@@ -20,11 +20,20 @@ export function dailyIncome(s: GameState, visitFees: number, fines: number): Led
   return lines;
 }
 
+/** Õe palk: Maie tavapalk, tõstetud palk (kui jäi) või agentuuri õde (kui lahkus). */
+export const NURSE = { base: 25, raised: 35, agency: 30, agencyBurnout: 2 };
+
+function nurseLine(s: GameState): LedgerLine {
+  if (s.flags.includes('maie_lahkus')) return { id: 'ode', label: t('ledger.nurseAgency'), amount: -NURSE.agency };
+  if (s.flags.includes('maie_palk')) return { id: 'ode', label: t('ledger.nurseRaised'), amount: -NURSE.raised };
+  return { id: 'ode', label: t('ledger.nurse'), amount: -NURSE.base };
+}
+
 export function dailyExpenses(s: GameState): LedgerLine[] {
   const lines: LedgerLine[] = [
     { id: 'laen', label: t('ledger.loan'), amount: -45 },
     { id: 'rent', label: t('ledger.rent'), amount: -20 },
-    { id: 'ode', label: t('ledger.nurse'), amount: -25 },
+    nurseLine(s),
     { id: 'kute', label: t('ledger.heating'), amount: -10, optional: true },
     { id: 'toit', label: t('ledger.food'), amount: -12, optional: true },
   ];
@@ -66,8 +75,8 @@ export function applyFamily(s: GameState, ch: EveningChoice): string[] {
       notes.push(t('family.childSick'));
     }
   }
-  // Iga tööpäev väsitab
-  s.burnout = Math.min(100, s.burnout + 4);
+  // Iga tööpäev väsitab; ilma Maieta veel rohkem.
+  s.burnout = Math.min(100, s.burnout + 4 + (s.flags.includes('maie_lahkus') ? NURSE.agencyBurnout : 0));
   return notes;
 }
 

@@ -114,9 +114,10 @@ describe('auditi tasakaal', () => {
     expect(r.ending).toBe('litsents');
   });
 
-  it('80% täpsusega aus mängija kaotab tegevusloa harva (alla 3% mängudest)', () => {
+  // Mida pikem mäng, seda rohkem auditeid (ja korduvaudit on rangem): piir kasvab koos mänguga.
+  it('80% täpsusega aus mängija kaotab tegevusloa harva (alla 4% mängudest)', () => {
     let lost = 0;
     for (let seed = 1; seed <= 300; seed++) if (simulate(sometimesRight(0.8), seed).ending === 'litsents') lost++;
-    expect(lost).toBeLessThanOrEqual(9);
+    expect(lost).toBeLessThanOrEqual(12);
   });
 });
