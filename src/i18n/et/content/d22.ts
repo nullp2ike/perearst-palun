@@ -157,5 +157,5 @@ export const d22 = {
   'd22.calls.0.ignore.note': 'Kiirabi dispetšer helistas. Sõnum: „Palun helistage oma riskirühmale."',
   'd22.resistance.oksumeeter.label': 'Osta kümme pulssoksümeetrit ja laena need riskirühmale koju',
   'd22.resistance.oksumeeter.desc': 'Vanad inimesed saavad ise mõõta ja helistada, kui number langeb. Kaks neist kaovad. Kaheksa päästavad kellegi päeva.',
-  'd22.eveningNote': 'Kaks kiirabiautot sõitis täna su praksise eest ära. Mõlemad olid sinu kutsutud. Mõlemad jõudsid õigel ajal.',
+  'd22.eveningNote': 'Õhtuuudistes öeldakse, et maakonna kiirabi tegi täna rekordarvu väljakutseid. Gripp ei vali, kelle juurde minna.',
 };

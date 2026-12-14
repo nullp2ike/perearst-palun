@@ -137,5 +137,5 @@ export const d18 = {
   'd18.calls.0.ignore.note': 'MegaKliiniku filiaali juhataja helistas. Sõnum: „Maie alustas meil täna. Ta on suurepärane."',
   'd18.resistance.jahiselts.label': 'Pea jahiseltsis loeng „Verejooksu esmaabi metsas"',
   'd18.resistance.jahiselts.desc': 'Kolmkümmend jahimeest, kaks termost ja üks väga detailne küsimus põdra kohta. Pärast loengut ei lahku keegi su nimistust.',
-  'd18.eveningNote': 'Õhtul on ootesaali põrandal lumi ja männiokkad. Jahimehed käisid. Üks unustas kindad, teine jättis lauale vorsti ja sedeli: „Seaduslik."',
+  'd18.eveningNote': 'Õhtul on ootesaali põrandal lumi ja männiokkad. Jahimehed käisid. Üks unustas kindad. Sa paned need radiaatorile kuivama ja ootad, kes neile järele tuleb.',
 };

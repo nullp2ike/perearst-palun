@@ -123,7 +123,7 @@ export const d19 = {
   'd19.merle.reply.keeldu': '*kirjutab*: ???',
   'd19.calls.0.caller': 'Triin Laur (MegaKliinik)',
   'd19.calls.0.text': 'Mind kutsuti juhataja juurde. Nad teavad, et sisedokument lekkis. Nad ei tea, kes. Nad küsivad kõigilt õdedelt telefone. Ma ei tea, mida teha.',
-  'd19.calls.0.options.0.label': 'Kui midagi juhtub, helista mulle. Selts aitab juristiga.',
+  'd19.calls.0.options.0.label': 'Kui midagi juhtub, helista mulle. Ma leian sulle juristi.',
   'd19.calls.0.options.0.reply': 'Aitäh. Ma ei teadnud, et keegi aitab. Ma kustutasin kõik. Ma ei kustutanud koopiat.',
   'd19.calls.0.options.1.label': 'Ära riski rohkem. Ma ei taha, et sa kannataksid.',
   'd19.calls.0.options.1.reply': 'Ma ei kannata. Ma lihtsalt ei maga. Head ööd.',

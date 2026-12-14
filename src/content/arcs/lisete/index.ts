@@ -136,7 +136,10 @@ export const lisete: Arc = {
           ],
         },
       ],
-      digilugu: [{ date: '2026-12-16', text: t('lisete.d5_hooldus.dl1') }],
+      digilugu: [
+        { date: '2026-12-02', text: t('lisete.d3.dl1') },
+        { date: '2026-12-16', text: t('lisete.d5_hooldus.dl1') },
+      ],
       exam: {
         kraadiklaas: { result: t('lisete.d5_hooldus.exam_kraadiklaas') },
         stetoskoop: { result: t('lisete.d5_hooldus.exam_stetoskoop') },

@@ -152,7 +152,7 @@ export const d29 = {
   'd29.janar.reply.keeldu': 'Otse? Ma helistan kohe. Ja ma räägin sellest ka teistele. Keegi ei tea seda.',
   'd29.calls.0.caller': 'Perearstide Seltsi esimees',
   'd29.calls.0.text': 'Homme kell 13. Meil on 15 minutit. Sina räägid, sest sinu juures on kõik juhtunud. Mida sa vajad?',
-  'd29.calls.0.options.0.label': 'Seltsi juristi minu kõrvale ja kõik liikmed saali.',
+  'd29.calls.0.options.0.label': 'Juristi minu kõrvale ja kõik, kes saavad, saali.',
   'd29.calls.0.options.0.reply': 'Jurist on. Saal on täis. Mõned tulevad vahetuse pealt, valges kitlis.',
   'd29.calls.0.options.1.label': 'Ainult rahu. Ma olen valmis.',
   'd29.calls.0.options.1.reply': 'Hea. Meie oleme ka. Näeme Toompeal.',
