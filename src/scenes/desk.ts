@@ -1,3 +1,4 @@
+import { cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, diplomaSvg } from '../art/cabinet';
 import { patientSvg } from '../art/patient';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
@@ -31,7 +32,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         </header>
         <section class="booth">
           <div class="window">
-            <div class="crowd"></div>
+            <div class="cab-left">${cabinetWindowSvg()}</div>
+            <div class="cab-diploma">${diplomaSvg()}</div>
+            <div class="cab-door"><div class="crowd"></div>${cabinetDoorSvg()}</div>
             <div class="portrait fact" data-fact="patient.look" data-label="${esc(t('desk.lookLabel'))}"></div>
           </div>
           <div class="nameplate">${esc(t('desk.free'))}</div>
@@ -40,12 +43,16 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <button class="btn btn-next">${esc(t('desk.next'))}</button>
         </section>
         <section class="desk">
+          <div class="desk-props" aria-hidden="true">${deskPropsSvg()}</div>
+          <div class="desk-sign" aria-hidden="true"><span>${esc(t('desk.deskSign'))}</span></div>
+          ${day.digilugu ? '' : '<div class="monitor monitor-off" aria-hidden="true"></div>'}
           <div class="desk-surface"></div>
-          <div class="phone" title="${esc(t('desk.phone'))}">☎</div>
+          <div class="phone" title="${esc(t('desk.phone'))}">${deskPhoneSvg()}</div>
           ${day.digilugu ? `<button class="btn dl-toggle">${esc(t('desk.digilugu'))}</button>` : ''}
-          ${day.digilugu ? `<div class="digilugu"><div class="dl-head">${esc(t('desk.dlHead'))}</div><div class="dl-body"><div class="dl-empty">${esc(t('desk.dlWaiting'))}</div></div></div>` : ''}
+          ${day.digilugu ? `<div class="digilugu monitor"><div class="dl-head">${esc(t('desk.dlHead'))}</div><div class="dl-body"><div class="dl-empty">${esc(t('desk.dlWaiting'))}</div></div></div>` : ''}
           <div class="tools">${day.tools.map((tl) => `<button class="tool" data-tool="${tl}" title="${esc(TOOL_LABEL[tl].name)}">${TOOL_LABEL[tl].icon}<span>${esc(TOOL_LABEL[tl].name)}</span></button>`).join('')}</div>
           <div class="stampbar">
+            <div class="inkpad" aria-hidden="true"></div>
             ${day.diagnosis ? `<select class="dx"><option value="">${esc(t('desk.dxPlaceholder'))}</option>${(day.diagnoses ?? (Object.keys(DIAGNOSIS_LABEL) as Diagnosis[])).map((d) => `<option value="${d}">${esc(DIAGNOSIS_LABEL[d])}</option>`).join('')}</select>` : ''}
             ${day.stamps.map((st) => `<button class="stamp stamp-${st}" data-stamp="${st}" disabled>${esc(STAMP_LABEL[st])}</button>`).join('')}
           </div>
@@ -88,7 +95,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         budgetEl.textContent = `${s.budget} €`;
         budgetEl.classList.toggle('neg', s.budget < 0);
       }
-      crowd.innerHTML = Array.from({ length: Math.min(queue.length, 9) }, (_, i) => `<span class="sil" style="left:${8 + i * 10}%"></span>`).join('');
+      crowd.innerHTML = Array.from({ length: Math.min(queue.length, 9) }, (_, i) => `<span class="sil" style="left:${-6 + i * 10}%;height:${54 + ((i * 7) % 3) * 7}%"></span>`).join('');
       if (!current && !busy) {
         if (ses.closed || queue.length === 0) nextBtn.textContent = ses.closed ? t('desk.closedEnd') : t('desk.emptyEnd');
         else nextBtn.textContent = t('desk.next');

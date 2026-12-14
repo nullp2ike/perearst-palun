@@ -41,6 +41,7 @@ export const ui = {
   'desk.closedEnd': '🔒 Vastuvõtuaeg läbi — lõpeta päev',
   'desk.emptyEnd': '✅ Ootesaal tühi — lõpeta päev',
   'desk.phone': 'Telefon',
+  'desk.deskSign': 'Perearst',
   'desk.digilugu': '💻 Digilugu',
   'desk.dlHead': 'DIGILUGU · arstiportaal',
   'desk.dlWaiting': 'Ootan patsienti…',
