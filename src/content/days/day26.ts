@@ -1,0 +1,241 @@
+import { t } from '../../i18n';
+import { HAIR, SKIN } from '../../art/patient';
+import { idCard, photoOf, sickNote } from '../helpers';
+import type { DayContent, Look } from '../types';
+import { RULES_D25 } from './day25';
+
+export const RULES_D26 = [
+  ...RULES_D25,
+  t('d26.rules.1'),
+  t('d26.rules.2'),
+];
+
+const KAIRE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#6c5ce7', pale: true };
+const RAUNO: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#e0218a' };
+const MIHKEL: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#636e72', pale: true };
+const INGRID: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#00b894', pale: true };
+const LEELO: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'nutt', shirt: '#81ecec', pale: true };
+
+export const day26: DayContent = {
+  day: 26,
+  date: '2027-01-25',
+  weekday: t('d26.weekday'),
+  newspaper: {
+    masthead: t('d26.newspaper.masthead'),
+    headline: t('d26.newspaper.headline'),
+    sub: t('d26.newspaper.sub'),
+    side: [
+      t('d26.newspaper.side.0'),
+      t('d26.newspaper.side.1'),
+      t('d26.newspaper.side.2'),
+      t('d26.newspaper.side.3'),
+    ],
+  },
+  memoTitle: t('d26.memoTitle'),
+  memo: [
+    t('d26.memo.0'),
+    t('d26.memo.1'),
+    t('d26.memo.2'),
+    t('d26.memo.3'),
+  ],
+  rules: RULES_D26,
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks'],
+  digilugu: true,
+  diagnosis: true,
+  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus'],
+  budget: true,
+  patients: [
+    {
+      id: 'd26-kaire',
+      name: 'Kaire Lepasaar',
+      look: KAIRE,
+      wants: t('d26.kaire.wants'),
+      lines: [
+        { text: t('d26.kaire.lines.0.text') },
+        { text: t('d26.kaire.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Kaire Lepasaar', sex: 'N', born: '1978-03-12', expires: '04.11.2029', photo: photoOf(KAIRE) }),
+        { kind: 'muu', title: t('d26.kaire.documents.1.title'), fields: [{ label: t('d26.kaire.documents.1.fields.0.label'), value: t('d26.kaire.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d26.kaire.documents.1.fields.1.label'), value: t('d26.kaire.documents.1.fields.1.value'), fact: 'estq.dep' }, { label: t('d26.kaire.documents.1.fields.2.label'), value: t('d26.kaire.documents.1.fields.2.value') }, { label: t('d26.kaire.documents.1.fields.3.label'), value: t('d26.kaire.documents.1.fields.3.value'), fact: 'estq.kurn' }, { label: t('d26.kaire.documents.1.fields.4.label'), value: t('d26.kaire.documents.1.fields.4.value'), fact: 'estq.suits' }] },
+        sickNote('Kaire Lepasaar', t('d26.kaire.documents.2.reason'), 14),
+      ],
+      exam: {
+        vererohk: { result: t('d26.kaire.exam.vererohk.result') },
+        kraadiklaas: { result: t('d26.kaire.exam.kraadiklaas.result') },
+        pulsoks: { result: t('d26.kaire.exam.pulsoks.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'kurnatus',
+      followUps: [
+        { question: t('d26.kaire.followUps.0.question'), answer: t('d26.kaire.followUps.0.answer'), value: 'abi' },
+        { question: t('d26.kaire.followUps.1.question'), answer: t('d26.kaire.followUps.1.answer'), value: 'abi' },
+        { question: t('d26.kaire.followUps.2.question'), answer: t('d26.kaire.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d26.kaire.wrongReason'),
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { kinnita: t('d26.kaire.reply.kinnita'), keeldu: t('d26.kaire.reply.keeldu') },
+    },
+    {
+      id: 'd26-rauno',
+      name: 'Rauno Kask',
+      look: RAUNO,
+      wants: t('d26.rauno.wants'),
+      lines: [
+        { text: t('d26.rauno.lines.0.text') },
+        { text: t('d26.rauno.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Rauno Kask', sex: 'M', born: '1995-09-06', expires: '18.03.2031', photo: photoOf(RAUNO) }),
+        { kind: 'muu', title: t('d26.rauno.documents.1.title'), fields: [{ label: t('d26.rauno.documents.1.fields.0.label'), value: t('d26.rauno.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d26.rauno.documents.1.fields.1.label'), value: t('d26.rauno.documents.1.fields.1.value'), fact: 'estq.dep' }, { label: t('d26.rauno.documents.1.fields.2.label'), value: t('d26.rauno.documents.1.fields.2.value') }, { label: t('d26.rauno.documents.1.fields.3.label'), value: t('d26.rauno.documents.1.fields.3.value'), fact: 'estq.kurn' }, { label: t('d26.rauno.documents.1.fields.4.label'), value: t('d26.rauno.documents.1.fields.4.value'), fact: 'estq.suits' }] },
+        sickNote('Rauno Kask', t('d26.rauno.documents.2.reason'), 14),
+      ],
+      exam: {
+        vererohk: { result: t('d26.rauno.exam.vererohk.result') },
+        kraadiklaas: { result: t('d26.rauno.exam.kraadiklaas.result') },
+        pulsoks: { result: t('d26.rauno.exam.pulsoks.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d26.rauno.followUps.0.question'), answer: t('d26.rauno.followUps.0.answer'), value: 'tühi' },
+        { question: t('d26.rauno.followUps.1.question'), answer: t('d26.rauno.followUps.1.answer'), value: 'tühi' },
+        { question: t('d26.rauno.followUps.2.question'), answer: t('d26.rauno.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d26.rauno.wrongReason'),
+      onWrong: { auditRisk: 8 },
+      reply: { keeldu: t('d26.rauno.reply.keeldu') },
+    },
+    {
+      id: 'd26-mihkel',
+      name: 'Mihkel Aru',
+      look: MIHKEL,
+      maieNote: t('d26.mihkel.maie'),
+      wants: t('d26.mihkel.wants'),
+      lines: [
+        { text: t('d26.mihkel.lines.0.text') },
+        { text: t('d26.mihkel.lines.1.text'), fact: 'mihkel.hasti', factLabel: t('d26.mihkel.lines.1.factLabel') },
+      ],
+      documents: [
+        idCard({ name: 'Mihkel Aru', sex: 'M', born: '2002-05-27', expires: '01.08.2031', photo: photoOf(MIHKEL) }),
+        { kind: 'muu', title: t('d26.mihkel.documents.1.title'), fields: [{ label: t('d26.mihkel.documents.1.fields.0.label'), value: t('d26.mihkel.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d26.mihkel.documents.1.fields.1.label'), value: t('d26.mihkel.documents.1.fields.1.value'), fact: 'estq.dep' }, { label: t('d26.mihkel.documents.1.fields.2.label'), value: t('d26.mihkel.documents.1.fields.2.value') }, { label: t('d26.mihkel.documents.1.fields.3.label'), value: t('d26.mihkel.documents.1.fields.3.value'), fact: 'estq.kurn' }, { label: t('d26.mihkel.documents.1.fields.4.label'), value: t('d26.mihkel.documents.1.fields.4.value'), fact: 'estq.suits' }] },
+        sickNote('Mihkel Aru', t('d26.mihkel.documents.2.reason'), 3),
+      ],
+      exam: {
+        vererohk: { result: t('d26.mihkel.exam.vererohk.result') },
+        kraadiklaas: { result: t('d26.mihkel.exam.kraadiklaas.result') },
+        pulsoks: { result: t('d26.mihkel.exam.pulsoks.result') },
+      },
+      discrepancies: [
+        { facts: ['mihkel.hasti', 'estq.suits'], question: t('d26.mihkel.discrepancies.0.question'), answer: t('d26.mihkel.discrepancies.0.answer') },
+      ],
+      correct: ['kiirabi'],
+      diagnosis: 'kurnatus',
+      followUps: [
+        { question: t('d26.mihkel.followUps.0.question'), answer: t('d26.mihkel.followUps.0.answer'), value: 'abi' },
+        { question: t('d26.mihkel.followUps.1.question'), answer: t('d26.mihkel.followUps.1.answer'), value: 'abi' },
+        { question: t('d26.mihkel.followUps.2.question'), answer: t('d26.mihkel.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d26.mihkel.wrongReason'),
+      onCorrect: { flag: 'mihkel_abi' },
+      onWrong: { listSize: -15, burnout: 12 },
+      reply: { kiirabi: t('d26.mihkel.reply.kiirabi'), kinnita: t('d26.mihkel.reply.kinnita'), keeldu: t('d26.mihkel.reply.keeldu') },
+    },
+    {
+      id: 'd26-ingrid',
+      name: 'Ingrid Ojasoo',
+      look: INGRID,
+      wants: t('d26.ingrid.wants'),
+      lines: [
+        { text: t('d26.ingrid.lines.0.text') },
+        { text: t('d26.ingrid.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Ingrid Ojasoo', sex: 'N', born: '1968-08-30', expires: '15.01.2030', photo: photoOf(INGRID) }),
+        sickNote('Ingrid Ojasoo', t('d26.ingrid.documents.1.reason'), 5),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d26.ingrid.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d26.ingrid.exam.stetoskoop.result') },
+        pulsoks: { result: t('d26.ingrid.exam.pulsoks.result'), fact: 'exam.spo2' },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'gripp',
+      followUps: [
+        { question: t('d26.ingrid.followUps.0.question'), answer: t('d26.ingrid.followUps.0.answer'), value: 'abi' },
+        { question: t('d26.ingrid.followUps.1.question'), answer: t('d26.ingrid.followUps.1.answer'), value: 'tühi' },
+        { question: t('d26.ingrid.followUps.2.question'), answer: t('d26.ingrid.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d26.ingrid.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { kinnita: t('d26.ingrid.reply.kinnita'), keeldu: t('d26.ingrid.reply.keeldu') },
+    },
+    {
+      id: 'd26-leelo',
+      name: 'Leelo Tamm',
+      look: LEELO,
+      wants: t('d26.leelo.wants'),
+      lines: [
+        { text: t('d26.leelo.lines.0.text') },
+        { text: t('d26.leelo.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Leelo Tamm', sex: 'N', born: '1984-12-19', expires: '22.06.2030', photo: photoOf(LEELO) }),
+        { kind: 'muu', title: t('d26.leelo.documents.1.title'), fields: [{ label: t('d26.leelo.documents.1.fields.0.label'), value: t('d26.leelo.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d26.leelo.documents.1.fields.1.label'), value: t('d26.leelo.documents.1.fields.1.value'), fact: 'estq.dep' }, { label: t('d26.leelo.documents.1.fields.2.label'), value: t('d26.leelo.documents.1.fields.2.value') }, { label: t('d26.leelo.documents.1.fields.3.label'), value: t('d26.leelo.documents.1.fields.3.value'), fact: 'estq.kurn' }, { label: t('d26.leelo.documents.1.fields.4.label'), value: t('d26.leelo.documents.1.fields.4.value'), fact: 'estq.suits' }] },
+        sickNote('Leelo Tamm', t('d26.leelo.documents.2.reason'), 14),
+      ],
+      exam: {
+        vererohk: { result: t('d26.leelo.exam.vererohk.result') },
+        kraadiklaas: { result: t('d26.leelo.exam.kraadiklaas.result') },
+        pulsoks: { result: t('d26.leelo.exam.pulsoks.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'kurnatus',
+      followUps: [
+        { question: t('d26.leelo.followUps.0.question'), answer: t('d26.leelo.followUps.0.answer'), value: 'abi' },
+        { question: t('d26.leelo.followUps.1.question'), answer: t('d26.leelo.followUps.1.answer'), value: 'abi' },
+        { question: t('d26.leelo.followUps.2.question'), answer: t('d26.leelo.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d26.leelo.wrongReason'),
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { kinnita: t('d26.leelo.reply.kinnita'), keeldu: t('d26.leelo.reply.keeldu') },
+    },
+  ],
+  calls: [
+    {
+      ifFlag: 'keeldus_loobumast',
+      atMinute: 200,
+      caller: t('d26.calls.0.caller'),
+      text: t('d26.calls.0.text'),
+      options: [
+        { label: t('d26.calls.0.options.0.label'), reply: t('d26.calls.0.options.0.reply'), ending: 'loobusid' },
+        { label: t('d26.calls.0.options.1.label'), reply: t('d26.calls.0.options.1.reply'), effects: { flag: 'keeldus_kolmandat_korda', burnout: -2 } },
+      ],
+      ignore: { note: t('d26.calls.0.ignore.note') },
+      cost: 8,
+    },
+    {
+      ifFlag: 'loobumine_kaalumisel',
+      atMinute: 200,
+      caller: t('d26.calls.1.caller'),
+      text: t('d26.calls.1.text'),
+      options: [
+        { label: t('d26.calls.1.options.0.label'), reply: t('d26.calls.1.options.0.reply'), ending: 'loobusid' },
+        { label: t('d26.calls.1.options.1.label'), reply: t('d26.calls.1.options.1.reply'), effects: { flag: 'keeldus_kolmandat_korda', burnout: -2 } },
+      ],
+      ignore: { note: t('d26.calls.1.ignore.note') },
+      cost: 8,
+    },
+  ],
+  resistance: [
+    {
+      id: 'd26-tugigrupp',
+      label: t('d26.resistance.tugigrupp.label'),
+      desc: t('d26.resistance.tugigrupp.desc'),
+      effects: { allies: 1, burnout: -2, flag: 'tugigrupp' },
+      ifFlag: 'selts_liige',
+    },
+  ],
+  poaching: 15,
+  visitBonus: 4,
+  eveningNote: t('d26.eveningNote'),
+};

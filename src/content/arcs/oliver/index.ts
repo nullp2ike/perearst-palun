@@ -1,10 +1,13 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
-import { idCard, sickNote } from '../../helpers';
+import { idCard, photoOf, sickNote } from '../../helpers';
+import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
 /** Loo lipud: kasuta `F.nimi`, mitte stringi — kirjaviga annab tüübivea. */
-export const F = arcFlags('oliver', ['keelatud', 'leht'] as const);
+export const F = arcFlags('oliver', ['keelatud', 'leht', 'too'] as const);
+
+const OLIVER: Look = { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'salk', shirt: '#5a3f8a' };
 
 export const oliver: Arc = {
   id: 'oliver',
@@ -81,9 +84,43 @@ export const oliver: Arc = {
         keeldu: t('oliver.d4_ulle.reply_keeldu'),
       },
     },
+    {
+      day: 27, slot: 2,
+      id: 'd27-oliver',
+      name: 'Oliver Raudsepp',
+      look: OLIVER,
+      ifFlag: F.keelatud,
+      recurring: true,
+      maieNote: t('oliver.d27.maie'),
+      wants: t('oliver.d27.wants'),
+      lines: [
+        { text: t('oliver.d27.lines.0.text') },
+        { text: t('oliver.d27.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Oliver Raudsepp', sex: 'M', born: '2010-04-03', expires: '03.04.2030', photo: photoOf(OLIVER) }),
+        { kind: 'avaldus', title: t('oliver.d27.documents.1.title'), fields: [{ label: t('oliver.d27.documents.1.fields.0.label'), value: t('oliver.d27.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('oliver.d27.documents.1.fields.1.label'), value: t('oliver.d27.documents.1.fields.1.value'), fact: 'avaldus.too' }, { label: t('oliver.d27.documents.1.fields.2.label'), value: t('oliver.d27.documents.1.fields.2.value'), fact: 'avaldus.kohulahtisus' }] },
+      ],
+      exam: {
+        kraadiklaas: { result: t('oliver.d27.exam.kraadiklaas.result') },
+        vererohk: { result: t('oliver.d27.exam.vererohk.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'dokument',
+      followUps: [
+        { question: t('oliver.d27.followUps.0.question'), answer: t('oliver.d27.followUps.0.answer'), value: 'tühi' },
+        { question: t('oliver.d27.followUps.1.question'), answer: t('oliver.d27.followUps.1.answer'), value: 'tühi' },
+        { question: t('oliver.d27.followUps.2.question'), answer: t('oliver.d27.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('oliver.d27.wrongReason'),
+      onCorrect: { flag: F.too, money: 15 },
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t('oliver.d27.reply.kinnita'), keeldu: t('oliver.d27.reply.keeldu') },
+    },
   ],
   fates: [
       { when: [F.leht], tone: 'bad', text: t('oliver.fate1') },
+      { when: [F.keelatud, F.too], tone: 'good', text: t('oliver.fate3') },
       { when: [F.keelatud], tone: 'good', text: t('oliver.fate2') },
     ],
 };

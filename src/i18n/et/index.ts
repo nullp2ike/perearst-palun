@@ -23,6 +23,11 @@ import { d22 } from './content/d22';
 import { d23 } from './content/d23';
 import { d24 } from './content/d24';
 import { d25 } from './content/d25';
+import { d26 } from './content/d26';
+import { d27 } from './content/d27';
+import { d28 } from './content/d28';
+import { d29 } from './content/d29';
+import { d30 } from './content/d30';
 import { endings } from './content/endings';
 import { arcsEt } from '../../content/arcs/et';
 import { et as hearingEt } from '../../content/hearing/et';
@@ -31,4 +36,4 @@ import { ref } from './content/ref';
 import { ui } from './ui';
 
 /** Eesti keel — lähtekeel. Kõik võtmed peavad siin olemas olema. */
-export const et = { ...ui, ...ref, ...endings, ...arcsEt, ...hearingEt, ...auditEt, ...d1, ...d2, ...d3, ...d4, ...d5, ...d6, ...d7, ...d8, ...d9, ...d10, ...d11, ...d12, ...d13, ...d14, ...d15, ...d16, ...d17, ...d18, ...d19, ...d20, ...d21, ...d22, ...d23, ...d24, ...d25 };
+export const et = { ...ui, ...ref, ...endings, ...arcsEt, ...hearingEt, ...auditEt, ...d1, ...d2, ...d3, ...d4, ...d5, ...d6, ...d7, ...d8, ...d9, ...d10, ...d11, ...d12, ...d13, ...d14, ...d15, ...d16, ...d17, ...d18, ...d19, ...d20, ...d21, ...d22, ...d23, ...d24, ...d25, ...d26, ...d27, ...d28, ...d29, ...d30 };

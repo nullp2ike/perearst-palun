@@ -1,10 +1,13 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
-import { idCard, rxRenewal, referralRequest } from '../../helpers';
+import { idCard, photoOf, referralRequest, rxRenewal } from '../../helpers';
+import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
 /** Loo lipud: kasuta `F.nimi`, mitte stringi — kirjaviga annab tüübivea. */
-export const F = arcFlags('endel', ['hylatud', 'keelatud', 'ravile', 'retsept', 'spiraal', 'teine_ei', 'vastamisi'] as const);
+export const F = arcFlags('endel', ['hylatud', 'keelatud', 'ravile', 'retsept', 'spiraal', 'teine_ei', 'vastamisi', 'kindel'] as const);
+
+const ENDEL: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'salk', shirt: '#2f3e58', beard: true };
 
 export const endel: Arc = {
   id: 'endel',
@@ -143,6 +146,43 @@ export const endel: Arc = {
         kinnita: t('endel.d4_uuesti.reply_kinnita'),
       },
     },
+    {
+      day: 28, slot: 0,
+      id: 'd28-endel',
+      name: 'Endel Mets',
+      look: ENDEL,
+      ifFlag: F.ravile,
+      recurring: true,
+      maieNote: t('endel.d28.maie'),
+      wants: t('endel.d28.wants'),
+      lines: [
+        { text: t('endel.d28.lines.0.text') },
+        { text: t('endel.d28.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Endel Mets', sex: 'M', born: '1953-01-20', expires: '12.12.2027', photo: photoOf(ENDEL) }),
+        { kind: 'retsept', title: t('endel.d28.documents.1.title'), fields: [{ label: t('endel.d28.documents.1.fields.0.label'), value: t('endel.d28.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('endel.d28.documents.1.fields.1.label'), value: t('endel.d28.documents.1.fields.1.value'), fact: 'retsept.ravim' }, { label: t('endel.d28.documents.1.fields.2.label'), value: t('endel.d28.documents.1.fields.2.value') }, { label: t('endel.d28.documents.1.fields.3.label'), value: t('endel.d28.documents.1.fields.3.value') }] },
+      ],
+      digilugu: [
+        { date: '2026-12-20', text: t('endel.d28.digilugu.0.text'), fact: 'dl.buprenorfiin' },
+        { date: '2027-01-18', text: t('endel.d28.digilugu.1.text') },
+      ],
+      exam: {
+        vererohk: { result: t('endel.d28.exam.vererohk.result') },
+        kraadiklaas: { result: t('endel.d28.exam.kraadiklaas.result') },
+        pulsoks: { result: t('endel.d28.exam.pulsoks.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('endel.d28.followUps.0.question'), answer: t('endel.d28.followUps.0.answer'), value: 'abi' },
+        { question: t('endel.d28.followUps.1.question'), answer: t('endel.d28.followUps.1.answer'), value: 'tühi' },
+        { question: t('endel.d28.followUps.2.question'), answer: t('endel.d28.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('endel.d28.wrongReason'),
+      onCorrect: { flag: F.kindel },
+      onWrong: { auditRisk: 12, listSize: -10, burnout: 8 },
+      reply: { keeldu: t('endel.d28.reply.keeldu'), kinnita: t('endel.d28.reply.kinnita') },
+    },
   ],
   notes: [
     { flag: F.ravile, text: t('endel.note_ravile') },
@@ -150,6 +190,7 @@ export const endel: Arc = {
   ],
   fates: [
       { when: [F.spiraal], tone: 'bad', text: t('endel.fate1') },
+      { when: [F.ravile, F.kindel], tone: 'good', text: t('endel.fate7') },
       { when: [F.ravile], tone: 'good', text: t('endel.fate2') },
       { when: [F.hylatud], tone: 'bad', text: t('endel.fate3') },
       { when: [F.teine_ei, F.vastamisi], tone: 'neutral', text: t('endel.fate4') },

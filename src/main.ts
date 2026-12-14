@@ -80,7 +80,7 @@ async function play(s: GameState, persist = true) {
     await runEnding(stage, audited, s);
     return;
   }
-  // Kampaania lõpus (päev HEARING_DAY) otsustavad kuulamine ja hääletus lõpu. Praegu mäng sinna veel ei jõua.
+  // Kampaania lõpus (päev HEARING_DAY) otsustavad kuulamine ja hääletus lõpu.
   const end = DAYS.length >= HEARING_DAY ? await runHearing(stage, s) : 'jatkub';
   await runEnding(stage, end, s);
 }

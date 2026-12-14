@@ -70,10 +70,15 @@ export class DaySession {
   }
 
   /** Kell liigub edasi (reaalajas või simulaatoris). Tagastab sündmused: uksed kinni, telefon heliseb, kõne jäi vastamata. */
+  /** Tänase vastuvõtu pikkus (vaikimisi `DAY_LENGTH`). */
+  get dayLength(): number {
+    return this.day.dayLength ?? DAY_LENGTH;
+  }
+
   advance(minutes: number): SessionEvent[] {
     this.minute += minutes;
     const events: SessionEvent[] = [];
-    if (this.minute >= DAY_LENGTH && !this.closed) {
+    if (this.minute >= this.dayLength && !this.closed) {
       this.closed = true;
       events.push({ kind: 'closed' });
     }

@@ -2,7 +2,7 @@ import type { Sex } from '../rules/idCode';
 
 export type Stamp = 'kinnita' | 'keeldu' | 'saatekiri' | 'kiirabi';
 export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel' | 'nagemine' | 'pulsoks';
-export type Diagnosis = 'terve' | 'kulmetus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument' | 'ennetus' | 'angiin';
+export type Diagnosis = 'terve' | 'kulmetus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument' | 'ennetus' | 'angiin' | 'kurnatus';
 
 export interface Look {
   sex: Sex;
@@ -192,6 +192,8 @@ export interface DayContent {
   poaching?: number;
   /** Tervisekassa lisatasu iga õigesti lahendatud visiidi eest (nt epideemia ajal). */
   visitBonus?: number;
+  /** Tööpäeva pikkus mängu-minutites, kui see erineb tavalisest (08:00–16:00). */
+  dayLength?: number;
   /** Õhtul vastupanulaual saadaolevad tegevused. */
   resistance?: ResistanceAction[];
 }

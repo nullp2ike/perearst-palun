@@ -111,7 +111,7 @@ Working people are insured, so uninsured cases are people outside work (a closed
 
 ## Riigikogu hearing and vote
 
-The campaign ends with a Riigikogu committee hearing on lifting the ownership restriction, followed by the vote. It runs after the last day only once the game has `HEARING_DAY` (30) days (`src/rules/hearing.ts`), so the current 15-day game doesn't reach it. To try it, open the game with `?kuulamine`: it plays the hearing on the end state of the simulated "perfect, activist" player and doesn't touch the save.
+The campaign ends with a Riigikogu committee hearing on lifting the ownership restriction, followed by the vote. It runs after day 30 (`HEARING_DAY` in `src/rules/hearing.ts`). To try it without playing the month, open the game with `?kuulamine`: it plays the hearing on the end state of the simulated "perfect, activist" player and doesn't touch the save.
 
 - **Evidence** (`src/content/hearing/evidence.ts`): named items, each granted by a flag.
   - A MegaKliinik document becomes evidence with `megaNote(title, fields, evidenceId)`. Copying it at the desk sets `toend:<id>`.
@@ -124,7 +124,7 @@ The campaign ends with a Riigikogu committee hearing on lifting the ownership re
 - **Vote** (`src/rules/vote.ts`): the weights live in `VOTE`. `tallyVote` returns the lines the vote board shows, and `voteEnding` picks `piirang_jaab`, `piirang_jaab_labipolenud` or `piirang_kaob`.
 - **Evening actions** can require a flag (`ifFlag`) or a number of pieces of evidence (`minEvidence`). For example, sending evidence to Kertu needs her number and at least one piece of evidence.
 
-`tests/content.test.ts` checks that every evidence item, witness and attack condition has a source in the content, and that every normal claim can be answered. `npm run sim` prints the vote for each simulated player. Today only the activist (who collects evidence and takes the evening actions) wins.
+`tests/content.test.ts` checks that every evidence item, witness and attack condition has a source in the content, and that every normal claim can be answered. `npm run sim` prints the vote for each simulated player. Today only the activist (who collects evidence and takes the evening actions) wins. Two flags from the last week also add votes: `artikkel_teine` (Kertu's second article, `VOTE.media2`) and `kone_valmis` (the prepared speech, `VOTE.speech`).
 
 ## Tervisekassa audit
 
@@ -173,3 +173,11 @@ Paid services: a health certificate (the gun-licence certificate from day 18) ea
 - **Epidemic fee:** `DayContent.visitBonus` adds a fee for every correct visit that day. It shows on the evening ledger as "Tervisekassa epideemiatasu". Days 21–25 use 6 €.
 - **Reserve budget:** on day 23 Tervisekassa offers an epidemic reserve budget of 180 €, which also arrives by letter if the call is missed. It covers the X-ray referrals, which would otherwise go over January's budget.
 - **Hearing:** new evidence `ylekoormus` (Triin's anonymised schedule, day 23) and `gripiplaan` (MegaKliinik's epidemic memo, day 24). The witness `triin` comes from `triin_tunnistab`, set in Triin's day 25 call. Taking MegaKliinik's cash envelope on day 24 (`kart_ymbrik`) becomes a hearing attack.
+
+## The last week (days 26–30)
+- **New diagnosis:** `kurnatus` (depression or exhaustion). The EST-Q questionnaire (`estq(...)` in the generator) gives depression, anxiety and exhaustion scores. A score of 12 or more means KINNITA with `kurnatus`; suicidal thoughts mean KIIRABI.
+- **New rules, one a day:** food-handler certificates (day 27, 15 € each), drug interactions (day 28: warfarin with a painkiller, or an opioid with another opioid or a sleeping pill, means KEELDU), and specialists who take patients without a referral (day 29: psychiatrist, gynaecologist, eye doctor, dermatologist mean KEELDU). January's budget is used up, so the last week has no case where a referral is the right answer.
+- **Shorter day:** `DayContent.dayLength` (minutes) overrides the 8-hour day. Day 30 is 08:00–12:00 with three patients and Raivo, and the hearing runs straight after it.
+- **Epidemic fee:** stays at 4 € a correct visit until the end of January.
+- **Maie:** if she left on day 17, she can come back on day 27 (`maie_tagasi`: the raised salary, no agency burnout). If her salary was raised, she offers to testify (`maie_tunnistab` gives the `maie` witness against the new `personal` claim).
+- **Arc finales:** Urmas (day 26, post-infarct depression), Oliver (day 27, a bakery job), Endel (day 28, Tramadol on top of his buprenorphine treatment) and Raivo (day 30, on his way to Toompea). Each sets a flag that picks the arc's first fate.

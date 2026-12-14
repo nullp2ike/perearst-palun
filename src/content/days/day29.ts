@@ -1,0 +1,265 @@
+import { t } from '../../i18n';
+import { HAIR, SKIN } from '../../art/patient';
+import { idCard, photoOf } from '../helpers';
+import type { DayContent, Look } from '../types';
+import { RULES_D28 } from './day28';
+
+export const RULES_D29 = [
+  ...RULES_D28,
+  t('d29.rules.1'),
+];
+
+const MARGE: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#fd79a8' };
+const KALLE: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#34495e', glasses: true };
+const LIIS: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#a29bfe' };
+const PEETER: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#7f8c8d', beard: true };
+const RUTT: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'nutt', shirt: '#e17055' };
+const JANAR: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#e0218a' };
+
+export const day29: DayContent = {
+  day: 29,
+  date: '2027-01-28',
+  weekday: t('d29.weekday'),
+  newspaper: {
+    masthead: t('d29.newspaper.masthead'),
+    headline: t('d29.newspaper.headline'),
+    sub: t('d29.newspaper.sub'),
+    side: [
+      t('d29.newspaper.side.0'),
+      t('d29.newspaper.side.1'),
+      t('d29.newspaper.side.2'),
+      t('d29.newspaper.side.3'),
+    ],
+  },
+  memoTitle: t('d29.memoTitle'),
+  memo: [
+    t('d29.memo.0'),
+    t('d29.memo.1'),
+    t('d29.memo.2'),
+  ],
+  rules: RULES_D29,
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks'],
+  digilugu: true,
+  diagnosis: true,
+  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus'],
+  budget: true,
+  patients: [
+    {
+      id: 'd29-marge',
+      name: 'Marge Koppel',
+      look: MARGE,
+      wants: t('d29.marge.wants'),
+      lines: [
+        { text: t('d29.marge.lines.0.text') },
+        { text: t('d29.marge.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Marge Koppel', sex: 'N', born: '1991-04-15', expires: '25.06.2031', photo: photoOf(MARGE) }),
+        { kind: 'saatekiri_soov', title: t('d29.marge.documents.1.title'), fields: [{ label: t('d29.marge.documents.1.fields.0.label'), value: t('d29.marge.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d29.marge.documents.1.fields.1.label'), value: t('d29.marge.documents.1.fields.1.value'), fact: 'saatekiri.eriarst' }, { label: t('d29.marge.documents.1.fields.2.label'), value: t('d29.marge.documents.1.fields.2.value') }] },
+      ],
+      exam: {
+        vererohk: { result: t('d29.marge.exam.vererohk.result') },
+        kraadiklaas: { result: t('d29.marge.exam.kraadiklaas.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d29.marge.followUps.0.question'), answer: t('d29.marge.followUps.0.answer'), value: 'tühi' },
+        { question: t('d29.marge.followUps.1.question'), answer: t('d29.marge.followUps.1.answer'), value: 'abi' },
+        { question: t('d29.marge.followUps.2.question'), answer: t('d29.marge.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d29.marge.wrongReason'),
+      onWrong: { auditRisk: 4 },
+      reply: { keeldu: t('d29.marge.reply.keeldu') },
+    },
+    {
+      id: 'd29-kalle',
+      name: 'Kalle Saks',
+      look: KALLE,
+      wants: t('d29.kalle.wants'),
+      lines: [
+        { text: t('d29.kalle.lines.0.text') },
+        { text: t('d29.kalle.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Kalle Saks', sex: 'M', born: '1963-12-07', expires: '01.05.2029', photo: photoOf(KALLE) }),
+        { kind: 'saatekiri_soov', title: t('d29.kalle.documents.1.title'), fields: [{ label: t('d29.kalle.documents.1.fields.0.label'), value: t('d29.kalle.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d29.kalle.documents.1.fields.1.label'), value: t('d29.kalle.documents.1.fields.1.value'), fact: 'saatekiri.eriarst' }, { label: t('d29.kalle.documents.1.fields.2.label'), value: t('d29.kalle.documents.1.fields.2.value') }] },
+      ],
+      exam: {
+        nagemine: { result: t('d29.kalle.exam.nagemine.result'), fact: 'exam.nagemine' },
+        vererohk: { result: t('d29.kalle.exam.vererohk.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d29.kalle.followUps.0.question'), answer: t('d29.kalle.followUps.0.answer'), value: 'tühi' },
+        { question: t('d29.kalle.followUps.1.question'), answer: t('d29.kalle.followUps.1.answer'), value: 'tühi' },
+        { question: t('d29.kalle.followUps.2.question'), answer: t('d29.kalle.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d29.kalle.wrongReason'),
+      onWrong: { auditRisk: 4 },
+      reply: { keeldu: t('d29.kalle.reply.keeldu') },
+    },
+    {
+      id: 'd29-liis',
+      name: 'Liis Raudsepp',
+      look: LIIS,
+      wants: t('d29.liis.wants'),
+      lines: [
+        { text: t('d29.liis.lines.0.text') },
+        { text: t('d29.liis.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Liis Raudsepp', sex: 'N', born: '1997-09-22', expires: '30.10.2031', photo: photoOf(LIIS) }),
+        { kind: 'saatekiri_soov', title: t('d29.liis.documents.1.title'), fields: [{ label: t('d29.liis.documents.1.fields.0.label'), value: t('d29.liis.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d29.liis.documents.1.fields.1.label'), value: t('d29.liis.documents.1.fields.1.value'), fact: 'saatekiri.eriarst' }, { label: t('d29.liis.documents.1.fields.2.label'), value: t('d29.liis.documents.1.fields.2.value') }] },
+      ],
+      digilugu: [
+        { date: '2026-12-15', text: t('d29.liis.digilugu.0.text') },
+      ],
+      exam: {
+        vererohk: { result: t('d29.liis.exam.vererohk.result') },
+        kraadiklaas: { result: t('d29.liis.exam.kraadiklaas.result') },
+        pulsoks: { result: t('d29.liis.exam.pulsoks.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d29.liis.followUps.0.question'), answer: t('d29.liis.followUps.0.answer'), value: 'abi' },
+        { question: t('d29.liis.followUps.1.question'), answer: t('d29.liis.followUps.1.answer'), value: 'abi' },
+        { question: t('d29.liis.followUps.2.question'), answer: t('d29.liis.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d29.liis.wrongReason'),
+      onWrong: { auditRisk: 4 },
+      reply: { keeldu: t('d29.liis.reply.keeldu') },
+    },
+    {
+      id: 'd29-peeter',
+      name: 'Peeter Mänd',
+      look: PEETER,
+      wants: t('d29.peeter.wants'),
+      lines: [
+        { text: t('d29.peeter.lines.0.text') },
+        { text: t('d29.peeter.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Peeter Mänd', sex: 'M', born: '1950-03-30', expires: '12.11.2028', photo: photoOf(PEETER) }),
+        { kind: 'retsept', title: t('d29.peeter.documents.1.title'), fields: [{ label: t('d29.peeter.documents.1.fields.0.label'), value: t('d29.peeter.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d29.peeter.documents.1.fields.1.label'), value: t('d29.peeter.documents.1.fields.1.value'), fact: 'retsept.ravim' }, { label: t('d29.peeter.documents.1.fields.2.label'), value: t('d29.peeter.documents.1.fields.2.value') }, { label: t('d29.peeter.documents.1.fields.3.label'), value: t('d29.peeter.documents.1.fields.3.value') }] },
+      ],
+      digilugu: [
+        { date: '2023-09-09', text: t('d29.peeter.digilugu.0.text'), fact: 'dl.varfariin' },
+      ],
+      exam: {
+        vererohk: { result: t('d29.peeter.exam.vererohk.result') },
+        kraadiklaas: { result: t('d29.peeter.exam.kraadiklaas.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d29.peeter.followUps.0.question'), answer: t('d29.peeter.followUps.0.answer'), value: 'abi' },
+        { question: t('d29.peeter.followUps.1.question'), answer: t('d29.peeter.followUps.1.answer'), value: 'abi' },
+        { question: t('d29.peeter.followUps.2.question'), answer: t('d29.peeter.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d29.peeter.wrongReason'),
+      onWrong: { auditRisk: 10, listSize: -5 },
+      reply: { keeldu: t('d29.peeter.reply.keeldu') },
+    },
+    {
+      id: 'd29-rutt',
+      name: 'Rutt Tamm',
+      look: RUTT,
+      wants: t('d29.rutt.wants'),
+      lines: [
+        { text: t('d29.rutt.lines.0.text') },
+        { text: t('d29.rutt.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Rutt Tamm', sex: 'N', born: '1985-01-08', expires: '19.07.2030', photo: photoOf(RUTT) }),
+        { kind: 'avaldus', title: t('d29.rutt.documents.1.title'), fields: [{ label: t('d29.rutt.documents.1.fields.0.label'), value: t('d29.rutt.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d29.rutt.documents.1.fields.1.label'), value: t('d29.rutt.documents.1.fields.1.value'), fact: 'avaldus.too' }, { label: t('d29.rutt.documents.1.fields.2.label'), value: t('d29.rutt.documents.1.fields.2.value'), fact: 'avaldus.kohulahtisus' }] },
+      ],
+      digilugu: [
+        { date: '2023-12-20', text: t('d29.rutt.digilugu.0.text') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d29.rutt.exam.kraadiklaas.result') },
+        vererohk: { result: t('d29.rutt.exam.vererohk.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'dokument',
+      followUps: [
+        { question: t('d29.rutt.followUps.0.question'), answer: t('d29.rutt.followUps.0.answer'), value: 'tühi' },
+        { question: t('d29.rutt.followUps.1.question'), answer: t('d29.rutt.followUps.1.answer'), value: 'tühi' },
+        { question: t('d29.rutt.followUps.2.question'), answer: t('d29.rutt.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d29.rutt.wrongReason'),
+      onCorrect: { money: 15 },
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t('d29.rutt.reply.kinnita'), keeldu: t('d29.rutt.reply.keeldu') },
+    },
+    {
+      id: 'd29-janar',
+      name: 'Janar Pukk',
+      look: JANAR,
+      wants: t('d29.janar.wants'),
+      lines: [
+        { text: t('d29.janar.lines.0.text') },
+        { text: t('d29.janar.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Janar Pukk', sex: 'M', born: '1993-06-03', expires: '08.01.2032', photo: photoOf(JANAR) }),
+        { kind: 'saatekiri_soov', title: t('d29.janar.documents.1.title'), fields: [{ label: t('d29.janar.documents.1.fields.0.label'), value: t('d29.janar.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d29.janar.documents.1.fields.1.label'), value: t('d29.janar.documents.1.fields.1.value'), fact: 'saatekiri.eriarst' }, { label: t('d29.janar.documents.1.fields.2.label'), value: t('d29.janar.documents.1.fields.2.value') }] },
+        { kind: 'muu', title: t('d29.janar.documents.2.title'), fields: [{ label: t('d29.janar.documents.2.fields.0.label'), value: t('d29.janar.documents.2.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d29.janar.documents.2.fields.1.label'), value: t('d29.janar.documents.2.fields.1.value'), fact: 'avaldus.kood' }, { label: t('d29.janar.documents.2.fields.2.label'), value: t('d29.janar.documents.2.fields.2.value'), fact: 'nimistu.arst' }, { label: t('d29.janar.documents.2.fields.3.label'), value: t('d29.janar.documents.2.fields.3.value') }] },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d29.janar.exam.kraadiklaas.result') },
+        vererohk: { result: t('d29.janar.exam.vererohk.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d29.janar.followUps.0.question'), answer: t('d29.janar.followUps.0.answer'), value: 'abi' },
+        { question: t('d29.janar.followUps.1.question'), answer: t('d29.janar.followUps.1.answer'), value: 'abi' },
+        { question: t('d29.janar.followUps.2.question'), answer: t('d29.janar.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d29.janar.wrongReason'),
+      onWrong: { auditRisk: 4 },
+      reply: { keeldu: t('d29.janar.reply.keeldu') },
+    },
+  ],
+  calls: [
+    {
+      atMinute: 180,
+      caller: t('d29.calls.0.caller'),
+      text: t('d29.calls.0.text'),
+      options: [
+        { label: t('d29.calls.0.options.0.label'), reply: t('d29.calls.0.options.0.reply'), effects: { allies: 1, burnout: 2 } },
+        { label: t('d29.calls.0.options.1.label'), reply: t('d29.calls.0.options.1.reply'), effects: { burnout: -2 } },
+      ],
+      ignore: { note: t('d29.calls.0.ignore.note') },
+      cost: 6,
+    },
+    {
+      atMinute: 330,
+      caller: t('d29.calls.1.caller'),
+      text: t('d29.calls.1.text'),
+      options: [
+        { label: t('d29.calls.1.options.0.label'), reply: t('d29.calls.1.options.0.reply'), effects: { flag: 'kart_head_onne' } },
+      ],
+      ignore: { note: t('d29.calls.1.ignore.note') },
+      cost: 5,
+    },
+  ],
+  resistance: [
+    {
+      id: 'd29-kaart',
+      label: t('d29.resistance.kaart.label'),
+      desc: t('d29.resistance.kaart.desc'),
+      cost: 6,
+      effects: { listSize: 6 },
+    },
+    {
+      id: 'd29-uni',
+      label: t('d29.resistance.uni.label'),
+      desc: t('d29.resistance.uni.desc'),
+      effects: { burnout: -5 },
+    },
+  ],
+  poaching: 15,
+  visitBonus: 4,
+  eveningNote: t('d29.eveningNote'),
+};

@@ -1,7 +1,7 @@
 import { patientSvg } from '../art/patient';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
-import { type Citation, CLOCK_SPEED, COST, DAY_LENGTH, DaySession, type DayResult, OVER_BUDGET_AUDIT } from '../rules/session';
+import { type Citation, CLOCK_SPEED, COST, DaySession, type DayResult, OVER_BUDGET_AUDIT } from '../rules/session';
 import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
@@ -80,8 +80,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     // ---------- HUD ----------
     function hud() {
-      clockEl.textContent = fmtClock(Math.min(ses.minute, DAY_LENGTH));
-      clockEl.classList.toggle('late', ses.minute > DAY_LENGTH - 60);
+      clockEl.textContent = fmtClock(Math.min(ses.minute, ses.dayLength));
+      clockEl.classList.toggle('late', ses.minute > ses.dayLength - 60);
       queueEl.textContent = String(queue.length);
       listEl.textContent = String(s.listSize);
       if (budgetEl) {
@@ -97,7 +97,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     }
 
     /** Õde Maie läks MegaKliinikusse: agentuuri õde ei tunne patsiente ega räägi neist. */
-    const maieLeft = s.flags.includes('maie_lahkus');
+    const maieLeft = s.flags.includes('maie_lahkus') && !s.flags.includes('maie_tagasi');
     function say(who: 'arst' | 'patsient' | 'süsteem' | 'maie', text: string, fact?: string, factLabel?: string, speaker?: string) {
       const label = speaker && speaker[0].toUpperCase() + speaker.slice(1);
       const name = label ?? { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: maieLeft ? t('desk.agencyNurse') : t('desk.nurse') }[who];

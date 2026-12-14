@@ -131,6 +131,11 @@ export const CLAIMS: Claim[] = [
     onRefuted: t('hearing.cl.ymbrik.refuted'), onSilent: t('hearing.cl.ymbrik.silent'),
   },
   {
+    id: 'personal', speaker: 'nounik', label: t('hearing.cl.personal.label'), text: t('hearing.cl.personal.text'),
+    refutedBy: ['ylekoormus'], witnesses: ['maie', 'triin'], swing: 4,
+    onRefuted: t('hearing.cl.personal.refuted'), onSilent: t('hearing.cl.personal.silent'),
+  },
+  {
     id: 'epideemia', speaker: 'nounik', label: t('hearing.cl.epideemia.label'), text: t('hearing.cl.epideemia.text'),
     refutedBy: ['gripiplaan'], witnesses: ['triin'], swing: 5,
     onRefuted: t('hearing.cl.epideemia.refuted'), onSilent: t('hearing.cl.epideemia.silent'),

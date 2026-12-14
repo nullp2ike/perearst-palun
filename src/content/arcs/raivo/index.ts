@@ -1,11 +1,11 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
-import { idCard, photoOf, sickNote } from '../../helpers';
+import { idCard, photoOf, rxRenewal, sickNote } from '../../helpers';
 import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
 /** Loo lipud: kasuta `F.nimi`, mitte stringi — kirjaviga annab tüübivea. */
-export const F = arcFlags('raivo', ['insult', 'leht', 'paastetud', 'rehvid'] as const);
+export const F = arcFlags('raivo', ['insult', 'leht', 'paastetud', 'rehvid', 'toompeal'] as const);
 
 const RAIVO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#3b3b3b', beard: true };
 const RAIVO_HAIGE: Look = { ...RAIVO, pale: true };
@@ -118,6 +118,44 @@ export const raivo: Arc = {
       onWrong: { listSize: -5, auditRisk: 6 },
       reply: { keeldu: t('raivo.d13.reply.keeldu'), kinnita: t('raivo.d13.reply.kinnita') },
     },
+    {
+      day: 30, slot: 1,
+      id: 'd30-raivo',
+      name: 'Raivo Saar',
+      look: RAIVO,
+      ifFlag: F.paastetud,
+      recurring: true,
+      maieNote: t('raivo.d30.maie'),
+      wants: t('raivo.d30.wants'),
+      lines: [
+        { text: t('raivo.d30.lines.0.text') },
+        { text: t('raivo.d30.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Raivo Saar', sex: 'M', born: '1974-08-08', expires: '19.05.2029', photo: photoOf(RAIVO) }),
+        rxRenewal('Raivo Saar', t('raivo.d30.documents.1.drug')),
+      ],
+      digilugu: [
+        { date: '2026-12-28', text: t('raivo.d30.digilugu.0.text') },
+        { date: '2027-01-02', text: t('raivo.d30.digilugu.1.text'), fact: 'dl.amlodipiin' },
+      ],
+      exam: {
+        vererohk: { result: t('raivo.d30.exam.vererohk.result'), fact: 'exam.rr' },
+        kraadiklaas: { result: t('raivo.d30.exam.kraadiklaas.result') },
+        pulsoks: { result: t('raivo.d30.exam.pulsoks.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'dokument',
+      followUps: [
+        { question: t('raivo.d30.followUps.0.question'), answer: t('raivo.d30.followUps.0.answer'), value: 'tühi' },
+        { question: t('raivo.d30.followUps.1.question'), answer: t('raivo.d30.followUps.1.answer'), value: 'tühi' },
+        { question: t('raivo.d30.followUps.2.question'), answer: t('raivo.d30.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('raivo.d30.wrongReason'),
+      onCorrect: { flag: F.toompeal },
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t('raivo.d30.reply.kinnita'), keeldu: t('raivo.d30.reply.keeldu') },
+    },
   ],
   notes: [
     { flag: F.insult, text: t('raivo.note_insult') },
@@ -125,6 +163,7 @@ export const raivo: Arc = {
   ],
   fates: [
     { when: [F.insult], tone: 'bad', text: t('raivo.fate1') },
+    { when: [F.paastetud, F.toompeal], tone: 'good', text: t('raivo.fate_toompea') },
     { when: [F.paastetud, F.rehvid], tone: 'neutral', text: t('raivo.fate2') },
     { when: [F.paastetud, F.leht], tone: 'neutral', text: t('raivo.fate3') },
     { when: [F.paastetud], tone: 'good', text: t('raivo.fate4') },
