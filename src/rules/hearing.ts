@@ -24,7 +24,9 @@ export interface HearingResult {
 
 /** Väited, mis selle mängija kuulamisel esitatakse. */
 export function claimsFor(s: GameState): Claim[] {
-  return CLAIMS.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (c.ifAuditRisk === undefined || s.auditRisk >= c.ifAuditRisk));
+  return CLAIMS.filter(
+    (c) => (c.orFlag !== undefined && s.flags.includes(c.orFlag)) || ((!c.ifFlag || s.flags.includes(c.ifFlag)) && (c.ifAuditRisk === undefined || s.auditRisk >= c.ifAuditRisk)),
+  );
 }
 
 export function heldEvidence(s: GameState): EvidenceItem[] {

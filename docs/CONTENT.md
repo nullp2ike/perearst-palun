@@ -144,3 +144,14 @@ When the evening audit risk is `AUDIT.threshold` (50) or more, the next morning 
   - **Violation points:** admitted 1, bribe 2, false justification 2. The licence is revoked at 4, or at 3 on a repeat audit. This replaced the old "audit risk 100 ends the game" rule.
   - **Afterwards:** risk drops to 20 and the reviewed decisions aren't audited again.
   - **Flags:** `auditeeritud`, plus `audit_puhas` or `audit_leiti`.
+
+## Every flag must lead somewhere
+
+`tests/content.test.ts` ("iga lipp, mida sisu seab, viib kuhugi") fails if a flag that content sets is never read. The flag has to be used by at least one of:
+- an evening note (`FLAG_NOTES` or an arc's `notes`)
+- a later case, call or evening action (`ifFlag` / `ifNotFlag`)
+- a hearing claim, evidence item or witness
+- an ending variant
+- a fate on the end screen
+
+If you add a flag that code reads directly (like `toendid_ajakirjanikule` in the vote), add it to the test's list.

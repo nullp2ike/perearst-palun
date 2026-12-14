@@ -1,6 +1,7 @@
 // Tasakaalu piirid: simulaator mängib mängu läbi päris sisu ja reeglitega.
 // Kui muudad trahve, eelarvet, aega või sisu ja mõni piir murdub, vaata `npm run sim` väljundit.
 import { describe, expect, it } from 'vitest';
+import { ARCS } from '../src/content/arcs';
 import { DAYS } from '../src/content/days';
 import { endingSpread, simulate, simulateHearing, sometimesRight, STRATEGIES } from '../src/sim/simulate';
 
@@ -11,7 +12,14 @@ describe('tasakaal', () => {
     const r = simulate(byName('perfect, careful'));
     expect(r.ending).toBe('jatkub');
     expect(r.days).toHaveLength(DAYS.length);
-    expect(r.fates.every((f) => f.tone === 'good')).toBe(true);
+    const patients = new Set(ARCS.map((a) => a.who));
+    expect(r.fates.filter((f) => patients.has(f.who)).every((f) => f.tone === 'good')).toBe(true);
+  });
+
+  it('Mia saatus: pere esikohale seadja toob ta ise ära, hoolikas arst saadab vanaema', () => {
+    const mia = (name: string) => simulate(byName(name)).fates.find((f) => !ARCS.some((a) => a.who === f.who))?.tone;
+    expect(mia('perfect, family first')).toBe('good');
+    expect(mia('perfect, careful')).toBe('neutral');
   });
 
   it('kõike kinnitav mängija kaotab litsentsi', () => {

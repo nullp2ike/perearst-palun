@@ -175,5 +175,6 @@ export function applyAudit(s: GameState, r: AuditResult): void {
   flag('auditeeritud');
   const unjustified = r.outcomes.some((o) => o.outcome !== 'dropped');
   flag(unjustified ? 'audit_leiti' : 'audit_puhas');
+  if (r.outcomes.some((o) => o.finding.kind === 'altkaemaks')) flag('audit_altkaemaks');
   if (r.revoked) s.pendingEnding = 'litsents';
 }

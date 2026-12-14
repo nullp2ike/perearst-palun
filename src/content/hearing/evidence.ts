@@ -23,6 +23,8 @@ export const EVIDENCE: EvidenceItem[] = [
   { id: 'apteek', title: t('hearing.ev.apteek.title'), desc: t('hearing.ev.apteek.desc'), from: 'toend:apteek' },
   { id: 'kuusk', title: t('hearing.ev.kuusk.title'), desc: t('hearing.ev.kuusk.desc'), from: 'kuusk_raakis' },
   { id: 'spioon', title: t('hearing.ev.spioon.title'), desc: t('hearing.ev.spioon.desc'), from: 'spioon_nahtud' },
+  { id: 'brosuur', title: t('hearing.ev.brosuur.title'), desc: t('hearing.ev.brosuur.desc'), from: 'mega_info' },
+  { id: 'auditiakt', title: t('hearing.ev.auditiakt.title'), desc: t('hearing.ev.auditiakt.desc'), from: 'audit_puhas' },
 ];
 
 export const WITNESSES: Witness[] = [

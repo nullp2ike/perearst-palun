@@ -65,5 +65,6 @@ export const et = {
   'jaanus.fate2': 'Jaanus sai kaks lehte järjest ja jäi tööle. Ehitusfirma juht hakkas imestama, miks just tema töötajad nii tihti haiged on.',
   'jaanus.fate3': 'Jaanuse ema paranes ja Jaanus jäi tööle. Teist lehte ta sinult ei saanud ega pahandanud ka. Kevadel parandas ta tasuta su praksise katuse.',
   'jaanus.fate4': 'Jaanus andis MegaApteegi sisememo ajakirjanikule. Teda vallandati jälle. Nüüd töötab ta kohaliku ehitusühistu juures ja ütleb sulle tänaval tere.',
+  'jaanus.fate6': 'Jaanus töötas gripiga nädal aega tellingutel ja nakatas pool brigaadi. MegaApteegi sisememo jäi tema jope taskusse ja läks pesumasinasse.',
   'jaanus.fate5': 'Jaanus kaotas töö ja kolis Soome ehitustele. Ema jäi üksi külla.',
 };

@@ -132,6 +132,7 @@ export const jaanus: Arc = {
       { when: [F.teine_leht], tone: 'neutral', text: t('jaanus.fate2') },
       { when: [F.aidatud], tone: 'good', text: t('jaanus.fate3') },
       { when: [F.b_ravitud], tone: 'good', text: t('jaanus.fate4') },
+      { when: [F.b_keelatud], tone: 'bad', text: t('jaanus.fate6') },
       { when: [F.keelatud], tone: 'bad', text: t('jaanus.fate5') },
     ],
 };

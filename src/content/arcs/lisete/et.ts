@@ -81,5 +81,6 @@ export const et = {
   'lisete.fate2': 'Lisete sai haiglas antibiootikumid ja paranes. Marek tuleb nüüd iga nohuga kohe vastuvõtule. Iga nohuga.',
   'lisete.fate3': 'Lisete pilt rippus su kabineti seinal veel aastaid. Marek räägib kõigile, et perearst ütles talle kord „ei" — ja see oli parim, mis tema pere jaoks tehti.',
   'lisete.fate4': 'Lisete paranes kodus multikaid vaadates. Marek sai hoolduslehe ja kaotas ühe vahetuse. Ta ütleb, et see oli seda väärt.',
+  'lisete.fate6': 'Lisete paranes kodus. Marek rääkis oma ülemusele sama ausalt kui sulle — ja too andis talle jõuludeks päevased vahetused. Marek ei tea siiani, kumb teda rohkem üllatas.',
   'lisete.fate5': 'Lisete läks palavikuga lasteaeda ja nakatas pool rühma. Lasteaed saatis kõigile vanematele kirja „palun hoidke haiged lapsed kodus". Marek luges seda kaks korda.',
 };

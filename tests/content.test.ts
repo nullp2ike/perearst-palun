@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import { ENDINGS, endingText } from '../src/content/endings';
 import { CLAIMS } from '../src/content/hearing';
+import { FLAG_NOTES } from '../src/rules/evening';
 import { EVIDENCE, WITNESSES } from '../src/content/hearing/evidence';
 import type { DayContent, PatientCase } from '../src/content/types';
 import { parseIdCode } from '../src/rules/idCode';
@@ -225,6 +226,8 @@ describe('kuulamine', () => {
     for (const c of d.calls) [...c.options.map((o) => o.effects), c.ignore.effects].forEach(addFx);
     d.resistance?.forEach((a) => addFx(a.effects));
   }
+  // Auditi seatud lipud (src/rules/audit.ts applyAudit).
+  ['auditeeritud', 'audit_puhas', 'audit_leiti', 'audit_altkaemaks'].forEach((f) => setFlags.add(f));
 
   it('iga tõendi ja tunnistaja lipp on sisus kuskil saadaval', () => {
     for (const x of [...EVIDENCE, ...WITNESSES]) expect(setFlags, `${x.id}: ${x.from}`).toContain(x.from);
@@ -239,6 +242,41 @@ describe('kuulamine', () => {
       if (!c.attack) expect(c.refutedBy.length + c.witnesses.length, c.id).toBeGreaterThan(0);
       if (c.attack) expect(c.refutedBy, `${c.id}: rünnakut ei lükata tõendiga ümber`).toEqual([]);
       if (c.ifFlag) expect(setFlags, `${c.id}: ${c.ifFlag}`).toContain(c.ifFlag);
+      if (c.orFlag) expect(setFlags, `${c.id}: ${c.orFlag}`).toContain(c.orFlag);
     }
+  });
+});
+
+describe('lipud', () => {
+  it('iga lipp, mida sisu seab, viib kuhugi (märge, juhtum, kõne, tegevus, kuulamine, lõpp või saatus)', () => {
+    const set = new Map<string, string>();
+    const addFx = (where: string, e?: { flag?: string }) => e?.flag && set.set(e.flag, where);
+    for (const d of DAYS) {
+      for (const p of d.patients) {
+        [p.onCorrect, p.onWrong, p.onArrive, p.bribe?.accept, ...Object.values(p.onStamp ?? {}), ...(p.followUps ?? []).map((f) => f.effects), ...(p.discrepancies ?? []).map((x) => x.onFound)].forEach((e) => addFx(p.id, e));
+        p.documents.forEach((doc) => doc.evidenceId && set.set(`toend:${doc.evidenceId}`, p.id));
+      }
+      for (const c of d.calls) [...c.options.map((o) => o.effects), c.ignore.effects].forEach((e) => addFx(`päev ${d.day} kõne ${c.caller}`, e));
+      d.resistance?.forEach((a) => addFx(`päev ${d.day} õhtu ${a.id}`, a.effects));
+    }
+    // Auditi seatud lipud (src/rules/audit.ts applyAudit).
+    ['auditeeritud', 'audit_puhas', 'audit_leiti', 'audit_altkaemaks'].forEach((f) => set.set(f, 'audit'));
+
+    const read = new Set<string>([
+      'toendid_ajakirjanikule', // rules/vote.ts: ajakirjandus
+      ...FLAG_NOTES,
+      ...ARCS.flatMap((a) => (a.notes ?? []).map((n) => n.flag)),
+      ...FATES.flatMap((f) => f.outcomes.flatMap((o) => o.when)),
+      ...Object.values(ENDINGS).flatMap((e) => (e.variants ?? []).map((v) => v.flag)),
+      ...CLAIMS.flatMap((c) => [c.ifFlag, c.orFlag]),
+      ...[...EVIDENCE, ...WITNESSES].map((x) => x.from),
+      ...DAYS.flatMap((d) => [
+        ...d.patients.flatMap((p) => [p.ifFlag, p.ifNotFlag]),
+        ...d.calls.flatMap((c) => [(c as { ifFlag?: string }).ifFlag, (c as { ifNotFlag?: string }).ifNotFlag]),
+        ...(d.resistance ?? []).map((a) => a.ifFlag),
+      ]),
+    ].filter((f): f is string => !!f));
+    const dead = [...set].filter(([f]) => !read.has(f)).map(([f, where]) => `${f} (${where})`);
+    expect(dead).toEqual([]);
   });
 });

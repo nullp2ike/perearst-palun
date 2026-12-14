@@ -23,6 +23,7 @@ export const ENDINGS: Record<string, Ending> = {
   litsents: {
     title: t('endings.litsents.title'),
     text: t('endings.litsents.text'),
+    variants: [{ flag: 'audit_altkaemaks', text: t('endings.litsents.text_altkaemaks') }],
   },
   pere_lahkus: {
     title: t('endings.pere_lahkus.title'),
@@ -40,6 +41,7 @@ export const ENDINGS: Record<string, Ending> = {
   piirang_jaab: {
     title: t('endings.piirang_jaab.title'),
     text: t('endings.piirang_jaab.text'),
+    variants: [{ flag: 'keeldus_loobumast', text: t('endings.piirang_jaab.text_keeldus') }],
     good: true,
   },
   piirang_jaab_labipolenud: {
@@ -50,13 +52,19 @@ export const ENDINGS: Record<string, Ending> = {
   piirang_kaob: {
     title: t('endings.piirang_kaob.title'),
     text: t('endings.piirang_kaob.text'),
-    variants: [{ flag: 'loobumine_kaalumisel', text: t('endings.piirang_kaob.text_muudud') }],
+    variants: [
+      { flag: 'loobumine_kaalumisel', text: t('endings.piirang_kaob.text_muudud') },
+      { flag: 'keeldus_loobumast', text: t('endings.piirang_kaob.text_keeldus') },
+    ],
   },
   jatkub: {
     title: t('endings.jatkub.title'),
     text: t('endings.jatkub.text'),
     // MegaKliiniku pakkumine jäi õhku (ütlesid „pean mõtlema" või ei vastanud) — ära väida, et sa ei loobu.
-    variants: [{ flag: 'loobumine_kaalumisel', text: t('endings.jatkub.text_kaalumisel') }],
+    variants: [
+      { flag: 'loobumine_kaalumisel', text: t('endings.jatkub.text_kaalumisel') },
+      { flag: 'keeldus_loobumast', text: t('endings.jatkub.text_keeldus') },
+    ],
     good: true,
   },
 };

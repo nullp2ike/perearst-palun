@@ -159,6 +159,7 @@ export const lisete: Arc = {
     { when: [F.ravimata], tone: 'bad', text: t('lisete.fate1') },
     { when: [F.ravitud], tone: 'neutral', text: t('lisete.fate2') },
     { when: [F.terve], tone: 'good', text: t('lisete.fate3') },
+    { when: [F.tunnistas, F.kodus], tone: 'good', text: t('lisete.fate6') },
     { when: [F.kodus], tone: 'good', text: t('lisete.fate4') },
     { when: [F.lasteaeda], tone: 'bad', text: t('lisete.fate5') },
   ],

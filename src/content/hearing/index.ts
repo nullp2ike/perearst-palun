@@ -32,6 +32,8 @@ export interface Claim {
   /** Väide tuleb ainult siis, kui lipp on seatud / auditirisk on vähemalt nii suur. */
   ifFlag?: string;
   ifAuditRisk?: number;
+  /** Väide tuleb ka siis, kui see lipp on seatud (muudest tingimustest sõltumata). */
+  orFlag?: string;
 }
 
 export const SPEAKERS: Speaker[] = [
@@ -50,7 +52,7 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'raha', speaker: 'nounik', label: t('hearing.cl.raha.label'), text: t('hearing.cl.raha.text'),
-    refutedBy: ['ennetus'], witnesses: ['selts'], swing: 4,
+    refutedBy: ['ennetus', 'brosuur'], witnesses: ['selts'], swing: 4,
     onRefuted: t('hearing.cl.raha.refuted'), onSilent: t('hearing.cl.raha.silent'),
   },
   {
@@ -80,8 +82,13 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'audit', speaker: 'nounik', label: t('hearing.cl.audit.label'), text: t('hearing.cl.audit.text'),
-    refutedBy: [], witnesses: ['selts', 'blogi'], swing: 4, attack: true, ifAuditRisk: 50,
+    refutedBy: [], witnesses: ['selts', 'blogi'], swing: 4, attack: true, ifAuditRisk: 50, orFlag: 'audit_leiti',
     onRefuted: t('hearing.cl.audit.refuted'), onSilent: t('hearing.cl.audit.silent'),
+  },
+  {
+    id: 'kontroll', speaker: 'nounik', label: t('hearing.cl.kontroll.label'), text: t('hearing.cl.kontroll.text'),
+    refutedBy: ['auditiakt'], witnesses: [], swing: 3, ifFlag: 'auditeeritud',
+    onRefuted: t('hearing.cl.kontroll.refuted'), onSilent: t('hearing.cl.kontroll.silent'),
   },
   {
     id: 'kaalumine', speaker: 'mega', label: t('hearing.cl.kaalumine.label'), text: t('hearing.cl.kaalumine.text'),

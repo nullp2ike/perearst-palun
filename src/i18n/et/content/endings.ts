@@ -12,6 +12,14 @@ export const endings = {
   'endings.nimistu_kadunud.text': 'Patsiendid kolisid ükshaaval MegaKliiniku Premiumi, kus vastuvõtt on 7 minutit ja ekraanil naeratab avatar. Sinu nimistu jäi liiga väikeseks, et ära elada.',
   'endings.loobusid.title': 'Rikas ja tühi',
   'endings.loobusid.text': 'Allkirjastasid loobumisavalduse. Laen on makstud, kontol on rohkem raha kui kunagi varem. Tervisekassa kuulutas nimistule välja konkursi: esimesele ei tulnud ühtegi kandidaati, teise võitja loobus enne alustamist. Seniks teenindab nimistut „ajutine asendaja" MegaKliinik AS. Kuu aega hiljem kohtad poes vanaproua Hilda, kes ütleb, et MegaKliiniku äpp ei saa tema häälest aru. Ta ei ole vihane. Ta on lihtsalt kurb.',
+  'endings.litsents.text_altkaemaks':
+    'Audiitori kaustas oli kingitus, mille sa vastu võtsid. Kaks nädalat hiljem oli see Oligarhi ajalehe esikaanel: „PEREARST VÕTTIS ALTKÄEMAKSU". Terviseamet peatas su tegevusloa, prokuratuur alustas menetlust ja MegaKliinik AS võttis su nimistu „ajutiselt" üle. Tema pressiteade algas sõnadega „Kahjuks ei saa kõiki perearste usaldada".',
+  'endings.piirang_jaab.text_keeldus':
+    'Riigikogu jättis omandipiirangu alles. Kuulamise järel peatas sind koridoris MegaKliiniku juhatuse esimees: „85 000 oli hea pakkumine." „Patsiendid ei ole kaubaartikkel," vastasid sa teist korda. Esmaspäeval on ootesaal jälle täis ja Maie on kohvi juba keetnud.',
+  'endings.piirang_kaob.text_keeldus':
+    'Riigikogu kaotas omandipiirangu. Aastaga ostis MegaKliinik ära kõik naabervallade praksised. Sinu oma on viimane. Kunagi ütlesid sa 85 000 eurole ei; nüüd pakutakse 40 000 ja kirjas on sõna „viimane". Sa paned selle sahtlisse teiste juurde.',
+  'endings.jatkub.text_keeldus':
+    'Sa pidasid vastu ja ütlesid MegaKliinikule 85 000 euro peale otse ei. Nimistu on sinu oma. Juhatuse esimees ei helista enam; nüüd helistavad tema juristid. Oligarhi ajaleht valmistab midagi ette ja Riigikogus räägitakse omandipiirangu kaotamisest. Lugu jätkub…',
   'endings.piirang_jaab.title': 'Omandipiirang jääb',
   'endings.piirang_jaab.text': 'Riigikogu jättis omandipiirangu alles. MegaKliiniku juhatuse esimees ütles kaamerale, et „turg teeb oma otsuse hiljem". Oligarhi ajaleht kirjutas tagaküljel väikese uudise. Esmaspäeval on ootesaal jälle täis ja Maie keedab kohvi. Nimistu on sinu oma — ja nüüd tead, et sa pole üksi.',
   'endings.piirang_jaab_labipolenud.title': 'Pyrrhose võit',
