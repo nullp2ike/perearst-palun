@@ -5,7 +5,7 @@ import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
 /** Loo lipud: kasuta `F.nimi`, mitte stringi — kirjaviga annab tüübivea. */
-export const F = arcFlags('jaanus', ['aidatud', 'angerjas', 'b_keelatud', 'b_ravitud', 'keelatud', 'teine_leht'] as const);
+export const F = arcFlags('jaanus', ['aidatud', 'angerjas', 'b_keelatud', 'b_ravitud', 'keelatud', 'teine_keelatud', 'teine_leht'] as const);
 
 const JAANUS: Look = { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e8a33d', hat: '#d9632b' };
 const JAANUS_PHOTO: Look = { ...JAANUS, hat: undefined };
@@ -81,6 +81,7 @@ export const jaanus: Arc = {
       ],
       wrongReason: t('jaanus.d4_a.wrong'),
       onWrong: { auditRisk: 15, flag: F.teine_leht },
+      onCorrect: { flag: F.teine_keelatud },
       bribe: { item: t('jaanus.d4_a.bribe_item'), text: t('jaanus.d4_a.bribe_text'), accept: { auditRisk: 10, money: 12, flag: F.angerjas } },
       reply: { keeldu: t('jaanus.d4_a.reply_keeldu'), kinnita: t('jaanus.d4_a.reply_kinnita') },
     },
@@ -131,7 +132,9 @@ export const jaanus: Arc = {
       id: 'd6-jaanus',
       name: 'Jaanus Põder',
       look: JAANUS,
+      // Angerjas võeti vastu JA teine leht anti (angerja saab võtta ka keeldudes).
       ifFlag: F.angerjas,
+      ifNotFlag: F.teine_keelatud,
       recurring: true,
       maieNote: t('jaanus.d6.maie'),
       wants: t('jaanus.d6.wants'),

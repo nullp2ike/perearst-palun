@@ -15,7 +15,7 @@ it('playtest', () => {
   console.table(
     STRATEGIES.map((st) => {
       const r = simulate(st);
-      const [best, silent] = [simulateHearing(r.state, 'best'), simulateHearing(r.state, 'silent')];
+      const [best, silent] = [simulateHearing(r.hearingState, 'best'), simulateHearing(r.hearingState, 'silent')];
       return { player: st.name, evidence: r.state.evidence, allies: r.state.allies, claims: best.hearing.outcomes.length, 'best: keep votes': best.vote.against, 'best →': best.ending, 'silent: keep votes': silent.vote.against };
     }),
   );

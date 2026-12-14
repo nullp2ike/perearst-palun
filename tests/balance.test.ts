@@ -75,7 +75,7 @@ describe('tasakaal', () => {
 
 // Kuulamine ja hääletus (mängus päeval 30; siin 5 päeva lõppseisu peal).
 describe('Riigikogu hääletus', () => {
-  const activist = simulate(byName('perfect, activist')).state;
+  const activist = simulate(byName('perfect, activist')).hearingState;
 
   it('tõendeid koguv ja liitlasi leidnud veatu mängija võidab hääletuse', () => {
     expect(simulateHearing(activist, 'best').vote.kept).toBe(true);
@@ -86,7 +86,7 @@ describe('Riigikogu hääletus', () => {
   });
 
   it('ilma tõendite ja liitlasteta ei aita ka veatu töö', () => {
-    expect(simulateHearing(simulate(byName('perfect, careful')).state, 'best').vote.kept).toBe(false);
+    expect(simulateHearing(simulate(byName('perfect, careful')).hearingState, 'best').vote.kept).toBe(false);
   });
 
   it('kõike kinnitav mängija kaotab', () => {

@@ -113,7 +113,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     // ---------- Kell ----------
     let last = performance.now();
     const tick = (now: number) => {
-      const dt = (now - last) / 1000;
+      // Taustakaardil peatub requestAnimationFrame: tagasi tulles ei hüppa kell edasi.
+      const dt = Math.min((now - last) / 1000, 0.25);
       last = now;
       if (!paused) handle(ses.advance(dt * CLOCK_SPEED));
       hud();
@@ -174,7 +175,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       current = null;
       busy = false;
       renderDigilugu();
-      say('maie', t('desk.leftEarly'));
+      say('maie', t(maieLeft ? 'desk.leftEarlyAgency' : 'desk.leftEarly'));
     }
 
     // ---------- Reeglid ----------
@@ -189,7 +190,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <button class="btn btn-close">${esc(t('desk.close'))}</button></div>`,
         'rules-modal',
       );
-      m.box.querySelector('.btn-close')!.addEventListener('click', m.close);
+      // Reeglite lugemise ajal kell seisab (muidu heliseks telefon kinnikaetud laual välja).
+      const wasPaused = paused;
+      paused = true;
+      m.box.querySelector('.btn-close')!.addEventListener('click', () => {
+        paused = wasPaused;
+        m.close();
+      });
     });
 
     // ---------- Uurimisrežiim ----------
@@ -410,7 +417,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       node.querySelector('.btn-take')!.addEventListener('click', (e) => {
         if (ses.current !== c) return; // otsus on tehtud, patsient lahkub — kinki enam ei võeta
         ses.takeBribe();
-        (e.target as HTMLButtonElement).replaceWith(el(`<em>${esc(t('desk.bribeTaken'))}</em>`));
+        (e.target as HTMLButtonElement).replaceWith(el(`<em>${esc(t(maieLeft ? 'desk.bribeTakenAgency' : 'desk.bribeTaken'))}</em>`));
       });
     }
 

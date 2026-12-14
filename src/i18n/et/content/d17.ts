@@ -134,7 +134,7 @@ export const d17 = {
   'd17.calls.0.options.0.label': 'Ma tõstan su palka. Mitte topelt, aga nii palju, kui saan.',
   'd17.calls.0.options.0.reply': 'Maie vaatab sind kaua. „Doktor Kuusk ei tõstnud kunagi. Ta tõi ainult kooki." Ta naeratab. „Ma jään."',
   'd17.calls.0.options.1.label': 'Ma ei suuda sulle rohkem maksta. Ma saan aru, kui lähed.',
-  'd17.calls.0.options.1.reply': 'Maie noogutab. „Ma teadsin." Ta paneb termose lauale. „Esmaspäeval tuleb agentuurist keegi. Ta ei tea, kus on kohvifiltrid. Need on alumises sahtlis."',
+  'd17.calls.0.options.1.reply': 'Maie noogutab. „Ma teadsin." Ta paneb termose lauale. „Homme tuleb agentuurist keegi. Ta ei tea, kus on kohvifiltrid. Need on alumises sahtlis."',
   'd17.calls.0.ignore.note': 'Maie koputas uksele. Sa olid telefonis. Õhtul leidsid laualt paberi: „Ma võtsin pakkumise vastu. Filtrid on alumises sahtlis. M."',
   'd17.resistance.lasteaed.label': 'Räägi lasteaia vanemate koosolekul gripist',
   'd17.resistance.lasteaed.desc': 'Kakskümmend vanemat, kaks kasvatajat ja üks väga küsiv vanaisa. Keegi ei maini MegaKliinikut. Kõik mõtlevad sellele.',

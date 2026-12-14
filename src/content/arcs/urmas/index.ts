@@ -111,7 +111,7 @@ export const urmas: Arc = {
         sickNote('Urmas Kivi', t('urmas.d26.documents.2.reason'), 14),
       ],
       digilugu: [
-        { date: '2026-12-22', text: t('urmas.d26.digilugu.0.text') },
+        { date: '2026-12-19', text: t('urmas.d26.digilugu.0.text') },
         { date: '2027-01-20', text: t('urmas.d26.digilugu.1.text') },
       ],
       exam: {

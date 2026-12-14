@@ -34,6 +34,8 @@ export interface DayResult {
   unseen: number;
   seen: number;
   log: string[]; // olulised sündmused õhtuks
+  /** Raha päeva alguses: õhtune vahe (patsientide tasud, kõned, kingid) näidatakse eraldi real. */
+  startMoney?: number;
 }
 
 export type SessionEvent = { kind: 'closed' } | { kind: 'ring'; call: PhoneCall } | { kind: 'missed'; call: PhoneCall };
@@ -65,7 +67,8 @@ export class DaySession {
     readonly s: GameState,
     readonly day: DayContent,
   ) {
-    this.calls = day.calls.filter((c) => !c.ifFlag || s.flags.includes(c.ifFlag));
+    this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)));
+    this.result.startMoney = s.money;
     this.queue = day.patients.filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
   }
 

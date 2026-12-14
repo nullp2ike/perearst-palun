@@ -145,7 +145,7 @@ export const asta: Arc = {
       ],
       digilugu: [
         { date: '2026-06-20', text: t('asta.d12.digilugu.0.text') },
-        { date: '2026-12-17', text: t('asta.d12.digilugu.1.text') },
+        { date: '2026-12-16', text: t('asta.d12.digilugu.1.text') },
       ],
       exam: {
         kraadiklaas: { result: t('asta.d12.exam.kraadiklaas.result') },

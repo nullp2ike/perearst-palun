@@ -60,7 +60,7 @@ export const d7 = {
   'd7.margus.followUps.2.answer': 'Viis aastat tagasi. Siis oli kõik korras.',
   'd7.margus.wrongReason': 'Bussijuhil (D-kategooria) peab nägemine olema vähemalt 0,8 — 0,6 ei piisa.',
   'd7.margus.reply.keeldu': 'Kaksteist reisi. Kes need nüüd sõidab? …Hea küll. Lähen silmaarsti juurde. Jaanuaris.',
-  'd7.kevin.maie': 'See on juba kolmas koolipoiss sel nädalal, kes tuli „seljavaluga". Oliver Raudsepa klassist.',
+  'd7.kevin.maie': 'See on juba kolmas koolipoiss sel kuul, kes tuli „seljavaluga". Oliver Raudsepa klassist.',
   'd7.kevin.wants': 'töövõimetusleht',
   'd7.kevin.lines.0.text': 'Tere. Seljavalu. Tõstsin… raskeid asju. Tööl.',
   'd7.kevin.lines.1.text': 'Olen üheksateist. Täiskasvanu. Täiesti.',

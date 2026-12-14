@@ -124,7 +124,7 @@ export const et = {
   'hearing.cl.ymbrik.silent': 'Sa ei ütle midagi. Ümbrik oli päris. Mitu saadikut kirjutab midagi üles.',
   'hearing.cl.personal.label': 'Väikestes praksistes pole enam õdesid',
   'hearing.cl.personal.text': 'Õed lahkuvad perearstide juurest, sest seal on palk väike ja töö üksildane. Ainult suur võrgustik suudab tagada personali. Omandipiirang hoiab kinni süsteemi, kus keegi ei taha töötada.',
-  'hearing.cl.personal.refuted': '„Kolmkümmend aastat," ütleb õde ja paneb termose lauale. „Ma ei lahkunud palga pärast. Need, kes lahkusid ketti, töötavad nüüd neliteist tundi." Nõunik vaatab oma slaidi ja paneb arvuti kinni.',
+  'hearing.cl.personal.refuted': 'Õdede graafikud räägivad muud: ketis on vahetused neliteist tundi ja õed lahkuvad sealt, mitte väikestest praksistest. Nõunik vaatab oma slaidi ja paneb arvuti kinni.',
   'hearing.cl.personal.silent': 'Keegi ei räägi õdede eest. Õdesid saalis ei ole. Nad on tööl.',
   'hearing.cl.epideemia.label': 'Ketid saavad kriisiga paremini hakkama',
   'hearing.cl.epideemia.text': 'Jaanuari gripiepideemia näitas: suurel võrgustikul on reservid, väikesel perearstil ei ole. Ministeerium hindab süsteemi vastupidavust.',

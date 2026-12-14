@@ -47,14 +47,16 @@ export const ENDINGS: Record<string, Ending> = {
   piirang_jaab_labipolenud: {
     title: t('endings.piirang_jaab_labipolenud.title'),
     text: t('endings.piirang_jaab_labipolenud.text'),
+    variants: [{ flag: 'leida_myys', text: t('endings.piirang_jaab_labipolenud.text_leida_myys') }],
     good: true,
   },
   piirang_kaob: {
     title: t('endings.piirang_kaob.title'),
     text: t('endings.piirang_kaob.text'),
     variants: [
-      { flag: 'loobumine_kaalumisel', text: t('endings.piirang_kaob.text_muudud') },
+      // Hilisem „ei" kaalub üles varasema „pean mõtlema".
       { flag: 'keeldus_loobumast', text: t('endings.piirang_kaob.text_keeldus') },
+      { flag: 'loobumine_kaalumisel', text: t('endings.piirang_kaob.text_muudud') },
     ],
   },
   jatkub: {
@@ -62,8 +64,8 @@ export const ENDINGS: Record<string, Ending> = {
     text: t('endings.jatkub.text'),
     // MegaKliiniku pakkumine jäi õhku (ütlesid „pean mõtlema" või ei vastanud) — ära väida, et sa ei loobu.
     variants: [
-      { flag: 'loobumine_kaalumisel', text: t('endings.jatkub.text_kaalumisel') },
       { flag: 'keeldus_loobumast', text: t('endings.jatkub.text_keeldus') },
+      { flag: 'loobumine_kaalumisel', text: t('endings.jatkub.text_kaalumisel') },
     ],
     good: true,
   },

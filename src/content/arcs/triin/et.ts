@@ -19,7 +19,7 @@ export const et = {
   'triin.d9.reply.keeldu': 'Selge. Lähen siis palavikuga tööle. KPI on rahul.',
   'triin.note_usaldab': 'Õhtul tuli sõnum tundmatult numbrilt: „Siin Triin, MegaKliiniku õde. Aitäh, et kuulasite. Kui te kunagi tahate teada, kuidas seal asjad päriselt käivad — küsige."',
   'triin.fate1': 'Triin läks palavikuga tööle, sest KPI ei oota. Ta lahkus MegaKliinikust veebruaris ja ka meditsiinist. Nüüd müüb ta kosmeetikat.',
-  'triin.fate2': 'Triin Laur kirjutas jaanuaris uuesti: „Mul on teile midagi näidata. Mitte telefonis." Lugu jätkub.',
+  'triin.fate2': 'Triin Laur jäi MegaKliinikusse. Ta käib ikka sinu juures astmapumba retseptiga ja vaatab enne sisse tulemist kaks korda selja taha. Ühel päeval, ütleb ta, räägib ta kõik ära.',
   'triin.d15.maie': 'Triin Laur, see õde üle tee. Ta vaatas enne sisse tulemist kaks korda selja taha.',
   'triin.d15.wants': 'astmapumba retsepti pikendus',
   'triin.d15.lines.0.text': 'Tere. Mul on vaja astmapumba retsepti. Ma ei taha, et meie juures keegi seda näeks — seal loetakse ka õdede retsepte.',
@@ -76,6 +76,6 @@ export const et = {
   'triin.d23.reply.kinnita': 'Aitäh. Viis päeva. Ma ei mäleta, millal mul viimati viis päeva oli.',
   'triin.d23.reply.keeldu': 'Selge. Siis ma lähen tagasi. Gripiga. Nagu kõik teised.',
   'triin.note_puhkab': 'Triin saatis pildi: tekk, tee ja astmapump öökapil. „Päev üks viiest. Keegi ei helista. See on kummaline."',
-  'triin.fate4': 'Triin Laur rääkis Riigikogus oma nimega. Tema igav kampsun jõudis kõigi uudiste esilehele. Õdede Liit valis ta oma esimeheks. Ta töötab nüüd sinu praksises kolm päeva nädalas ja ütleb, et Maie termos on parim töötingimus.',
+  'triin.fate4': 'Triin Laur rääkis Riigikogus oma nimega. Tema igav kampsun jõudis kõigi uudiste esilehele. Õdede Liit valis ta oma esimeheks. Ta töötab nüüd sinu praksises kolm päeva nädalas ja ütleb, et ootesaali termos on parim töötingimus.',
   'triin.fate5': 'Triin ei tulnud Riigikokku. Ta saatis Kertule kirja, mida keegi ei avaldanud. Kevadel kolis ta Soome, kus haiguspäev ei ole miinuspunkt. Ta saadab vahel kaardi.',
 };

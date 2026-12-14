@@ -42,7 +42,7 @@ export const et = {
   'urmas.d9.wrongReason': 'Atorvastatiin on haigla määratud ja digiloos olemas — pikendus oli õigustatud.',
   'urmas.d9.reply.kinnita': 'Aitäh. Ja vabandust, et ma tol korral ainult lehte tahtsin.',
   'urmas.d9.reply.keeldu': 'Haigla määras ju! Ma ei saa aru…',
-  'urmas.d26.maie': 'Urmas Kivi. Ta kõnnib nüüd iga päev viis kilomeetrit. Täna kõndis ta siia ja istus kaua autos, enne kui sisse tuli.',
+  'urmas.d26.maie': 'Urmas Kivi. Ta kõnnib nüüd iga päev viis kilomeetrit. Täna kõndis ta siia ja seisis kaua ukse taga, enne kui sisse tuli.',
   'urmas.d26.wants': 'töövõimetusleht',
   'urmas.d26.lines.0.text': 'Tere, doktor. Süda on korras. Kardioloog ütles, et nagu uus. Aga mina ei ole nagu uus.',
   'urmas.d26.lines.1.text': 'Ma ärkan öösel ja kuulan, kas süda lööb. Ma ei taha tööle minna. Ma ei taha midagi. Naine pani mind seda küsimustikku täitma.',

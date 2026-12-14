@@ -35,7 +35,7 @@ export const d16 = {
   'd16.rando.followUps.2.question': 'Kas olete varem antibiootikumi võtnud?',
   'd16.rando.followUps.2.answer': 'Igal talvel. Sõber annab. Tal on kapis.',
   'd16.rando.wrongReason': 'Külmetus on viirus — antibiootikum ei aita ja kapis tagavarana hoitud kuurid teevad bakterid resistentseks.',
-  'd16.rando.reply.keeldu': 'Siis ma nuusan pulmas. Kõik nutavad niikuinii.',
+  'd16.rando.reply.keeldu': 'Siis ma nuuskan pulmas. Kõik nutavad niikuinii.',
   'd16.tiina.wants': 'antibiootikum',
   'd16.tiina.lines.0.text': 'Tere… kurk on nii valus, et ma ei saa neelata. Isegi vett.',
   'd16.tiina.lines.1.text': 'Palavik on kõrge. Köha ei ole, ainult see kurk. Nagu klaasikilde neelaks.',

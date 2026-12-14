@@ -112,7 +112,7 @@ export const d8 = {
   'd8.pille.followUps.2.question': 'Kas tööl on keegi, kes saaks teid asendada?',
   'd8.pille.followUps.2.answer': 'Kõik on puhkusel. Sellepärast ma tulingi.',
   'd8.pille.wrongReason': 'Kõik näidud normis, „igaks juhuks" ei ole haigus.',
-  'd8.pille.reply.keeldu': 'Hea küll. Ma võtan siis puhkusepäeva. Ämm ütleb, et ma olen laisk. Ämm on alati õigus.',
+  'd8.pille.reply.keeldu': 'Hea küll. Ma võtan siis puhkusepäeva. Ämm ütleb, et ma olen laisk. Ämmal on alati õigus.',
   'd8.calls.0.caller': 'Kai (kodu)',
   'd8.calls.0.text': 'Mia jõulupidu algab poole tunni pärast. Ta on päkapikk, tal on kolm sõna. Ta harjutas neid terve nädala. Kas sa jõuad?',
   'd8.calls.0.options.0.label': 'Jõuan. Maie, paneme kinni!',

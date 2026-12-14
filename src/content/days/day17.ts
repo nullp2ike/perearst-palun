@@ -70,7 +70,7 @@ export const day17: DayContent = {
       ],
       correct: ['keeldu'],
       followUps: [
-        { question: t('d17.uku.followUps.0.question'), answer: t('d17.uku.followUps.0.answer'), value: 'abi' },
+        { question: t('d17.uku.followUps.0.question'), answer: t('d17.uku.followUps.0.answer'), value: 'abi', byPatient: true },
         { question: t('d17.uku.followUps.1.question'), answer: t('d17.uku.followUps.1.answer'), value: 'tühi' },
         { question: t('d17.uku.followUps.2.question'), answer: t('d17.uku.followUps.2.answer'), value: 'tühi' },
       ],
@@ -103,7 +103,7 @@ export const day17: DayContent = {
       followUps: [
         { question: t('d17.mirtel.followUps.0.question'), answer: t('d17.mirtel.followUps.0.answer'), value: 'abi' },
         { question: t('d17.mirtel.followUps.1.question'), answer: t('d17.mirtel.followUps.1.answer'), value: 'abi' },
-        { question: t('d17.mirtel.followUps.2.question'), answer: t('d17.mirtel.followUps.2.answer'), value: 'abi' },
+        { question: t('d17.mirtel.followUps.2.question'), answer: t('d17.mirtel.followUps.2.answer'), value: 'abi', byPatient: true },
       ],
       wrongReason: t('d17.mirtel.wrongReason'),
       onWrong: { listSize: -8, burnout: 3 },

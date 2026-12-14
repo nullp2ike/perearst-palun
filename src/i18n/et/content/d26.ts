@@ -5,7 +5,7 @@ export const d26 = {
   'd26.rules.2': 'Enesetapumõtted küsimustikus → KIIRABI, ükskõik milline on skoor. Skoorid alla 12 ja mõtteid pole → KEELDU.',
   'd26.weekday': 'Esmaspäev',
   'd26.newspaper.masthead': 'PÄEVALEHT PLUSS',
-  'd26.newspaper.headline': 'Pärast gripi tuleb väsimus: perearstid näevad rekordarvu kurnatud patsiente',
+  'd26.newspaper.headline': 'Pärast grippi tuleb väsimus: perearstid näevad rekordarvu kurnatud patsiente',
   'd26.newspaper.sub': 'Psühhiaatrite järjekord on neli kuud. MegaKliinik pakub „Mindfulness Premiumit" 49 € kuus. Esimene kuu tasuta, ülejäänud ka väsitavad.',
   'd26.newspaper.side.0': 'MegaKliiniku filiaal avas uuesti: „Tere tulemast tagasi!" kampaania lubab igale tagasitulijale kinkekaarti.',
   'd26.newspaper.side.1': 'Riigikogu sotsiaalkomisjon avaldas kuulamise päevakava. Perearstidele on ette nähtud 15 minutit. MegaKliinikule 45.',

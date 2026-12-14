@@ -15,6 +15,8 @@ export interface Witness {
   name: string;
   desc: string;
   from: string;
+  /** Tunnistajat ei saa kutsuda, kui see lipp on seatud. */
+  unless?: string;
 }
 
 export const EVIDENCE: EvidenceItem[] = [
@@ -35,7 +37,7 @@ export const EVIDENCE: EvidenceItem[] = [
 ];
 
 export const WITNESSES: Witness[] = [
-  { id: 'leida', name: t('hearing.wit.leida.name'), desc: t('hearing.wit.leida.desc'), from: 'leida_liitlane' },
+  { id: 'leida', name: t('hearing.wit.leida.name'), desc: t('hearing.wit.leida.desc'), from: 'leida_liitlane', unless: 'leida_myys' },
   { id: 'selts', name: t('hearing.wit.selts.name'), desc: t('hearing.wit.selts.desc'), from: 'selts_liige' },
   { id: 'blogi', name: t('hearing.wit.blogi.name'), desc: t('hearing.wit.blogi.desc'), from: 'blogi' },
   { id: 'kertu', name: t('hearing.wit.kertu.name'), desc: t('hearing.wit.kertu.desc'), from: 'ajakirjanik_tuttav' },

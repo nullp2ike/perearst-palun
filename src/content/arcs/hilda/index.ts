@@ -84,7 +84,7 @@ export const hilda: Arc = {
       wrongReason: t('hilda.d4.wrong'),
       onWrong: { listSize: -20, flag: F.suunamata },
       onStamp: { saatekiri: { flag: F.suunatud } },
-      bribe: { item: t('hilda.d4.bribe_item'), text: t('hilda.d4.bribe_text'), accept: { burnout: -3 } },
+      bribe: { item: t('hilda.d4.bribe_item'), text: t('hilda.d4.bribe_text'), accept: { burnout: -3 }, small: true },
       reply: {
         saatekiri: t('hilda.d4.reply_saatekiri'),
         keeldu: t('hilda.d4.reply_keeldu'),

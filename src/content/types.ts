@@ -160,6 +160,8 @@ export interface PhoneCall {
   cost?: number;
   /** Kõne tuleb ainult siis, kui lipp on seatud (varasema otsuse tagajärg). */
   ifFlag?: string;
+  /** Kõne jääb ära, kui see lipp on seatud. */
+  ifNotFlag?: string;
 }
 
 export interface Newspaper {

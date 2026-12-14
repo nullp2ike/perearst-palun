@@ -74,21 +74,18 @@ async function play(s: GameState, persist = true) {
     store(s);
   }
   s.day = DAYS.length;
+  // Kampaania lõpus (päev HEARING_DAY) otsustavad kuulamine ja hääletus lõpu. Kuulamine on viimase päeva
+  // pärastlõunal, enne järgmise hommiku auditit: komisjon näeb auditiriski sellisena, nagu see päeva lõpus oli.
+  const end = DAYS.length >= HEARING_DAY ? await runHearing(stage, s) : 'jatkub';
   const audited = await auditIfNeeded(s);
   forget();
-  if (audited) {
-    await runEnding(stage, audited, s);
-    return;
-  }
-  // Kampaania lõpus (päev HEARING_DAY) otsustavad kuulamine ja hääletus lõpu.
-  const end = DAYS.length >= HEARING_DAY ? await runHearing(stage, s) : 'jatkub';
-  await runEnding(stage, end, s);
+  await runEnding(stage, audited ?? end, s);
 }
 
 /** Peidetud eelvaade `?kuulamine`: simuleeritud aktivisti 5 päeva lõppseis → kuulamine → lõpp. Salvestust ei puututa. */
 async function previewHearing() {
   const { simulate, STRATEGIES } = await import('./sim/simulate');
-  const s = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, activist'))!).state;
+  const s = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, activist'))!).hearingState;
   const end = await runHearing(stage, s);
   await runEnding(stage, end, s);
   history.replaceState(null, '', location.pathname);

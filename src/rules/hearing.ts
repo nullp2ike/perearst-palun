@@ -25,7 +25,7 @@ export interface HearingResult {
 /** Väited, mis selle mängija kuulamisel esitatakse. */
 export function claimsFor(s: GameState): Claim[] {
   return CLAIMS.filter(
-    (c) => (c.orFlag !== undefined && s.flags.includes(c.orFlag)) || ((!c.ifFlag || s.flags.includes(c.ifFlag)) && (c.ifAuditRisk === undefined || s.auditRisk >= c.ifAuditRisk)),
+    (c) => (c.orFlag !== undefined && s.flags.includes(c.orFlag)) || ((!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)) && (c.ifAuditRisk === undefined || s.auditRisk >= c.ifAuditRisk)),
   );
 }
 
@@ -34,7 +34,7 @@ export function heldEvidence(s: GameState): EvidenceItem[] {
 }
 
 export function heldWitnesses(s: GameState): Witness[] {
-  return WITNESSES.filter((w) => s.flags.includes(w.from));
+  return WITNESSES.filter((w) => s.flags.includes(w.from) && !(w.unless && s.flags.includes(w.unless)));
 }
 
 /** Kuulamise loogika ilma kasutajaliideseta (kasutavad stseen, simulaator ja testid). */

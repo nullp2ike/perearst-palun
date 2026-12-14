@@ -5,7 +5,7 @@ import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
 /** Loo lipud: kasuta `F.nimi`, mitte stringi — kirjaviga annab tüübivea. */
-export const F = arcFlags('raivo', ['insult', 'leht', 'paastetud', 'rehvid', 'toompeal'] as const);
+export const F = arcFlags('raivo', ['insult', 'leht', 'paastetud', 'rehvid', 'toompeal', 'viidud'] as const);
 
 const RAIVO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#3b3b3b', beard: true };
 const RAIVO_HAIGE: Look = { ...RAIVO, pale: true };
@@ -115,7 +115,7 @@ export const raivo: Arc = {
         { question: t('raivo.d13.followUps.2.question'), answer: t('raivo.d13.followUps.2.answer'), value: 'abi' },
       ],
       wrongReason: t('raivo.d13.wrongReason'),
-      onWrong: { listSize: -5, auditRisk: 6 },
+      onWrong: { listSize: -5, auditRisk: 6, flag: F.viidud },
       reply: { keeldu: t('raivo.d13.reply.keeldu'), kinnita: t('raivo.d13.reply.kinnita') },
     },
     {
@@ -124,6 +124,7 @@ export const raivo: Arc = {
       name: 'Raivo Saar',
       look: RAIVO,
       ifFlag: F.paastetud,
+      ifNotFlag: F.viidud,
       recurring: true,
       maieNote: t('raivo.d30.maie'),
       wants: t('raivo.d30.wants'),
@@ -163,6 +164,7 @@ export const raivo: Arc = {
   ],
   fates: [
     { when: [F.insult], tone: 'bad', text: t('raivo.fate1') },
+    { when: [F.paastetud, F.viidud], tone: 'neutral', text: t('raivo.fate_viidud') },
     { when: [F.paastetud, F.toompeal], tone: 'good', text: t('raivo.fate_toompea') },
     { when: [F.paastetud, F.rehvid], tone: 'neutral', text: t('raivo.fate2') },
     { when: [F.paastetud, F.leht], tone: 'neutral', text: t('raivo.fate3') },

@@ -166,7 +166,7 @@ export const d21 = {
   'd21.calls.0.caller': 'Triin Laur',
   'd21.calls.0.text': 'Mind kõrvaldati töölt. „Uurimise ajaks." Nad ei öelnud, mida nad uurivad. Ma tean. Ja nüüd on epideemia ja ma istun kodus. Kas… kas teil on abi vaja?',
   'd21.calls.0.options.0.label': 'Jah. Tule gripinädalaks appi: telefon, triaaž, kraadiklaasid.',
-  'd21.calls.0.options.0.reply': 'Ma olen homme kell kaheksa seal. Ma toon oma termose. Ma ei tea, kas Maiel on vaba riiul.',
+  'd21.calls.0.options.0.reply': 'Ma olen homme kell kaheksa seal. Ma toon oma termose. Ma ei tea, kas teil on vaba riiul.',
   'd21.calls.0.options.1.label': 'Hoia praegu madalat profiili. Ära anna neile põhjust.',
   'd21.calls.0.options.1.reply': 'Jah. Õige. Ma istun kodus ja loen seadusi. Seadused on huvitavamad, kui keegi sind kohtusse kaebab.',
   'd21.calls.0.ignore.note': 'Triin helistas. Sõnum: „Mind kõrvaldati töölt. Helista, kui saad."',

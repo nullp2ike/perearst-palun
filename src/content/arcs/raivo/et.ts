@@ -92,4 +92,5 @@ export const et = {
   'raivo.d30.reply.kinnita': 'Aitäh! Näeme kell üks. Me oleme need, kellel on rehvid kaasas. Igaks juhuks.',
   'raivo.d30.reply.keeldu': 'Mis? Aga ma mõõtsin ju iga päev!',
   'raivo.fate_toompea': 'Raivo tuli Toompeale kolme autoga ja seisis kuulamise ajal ukse taga plakatiga „MINU PEREARST PÄÄSTIS MU ELU". Plakat oli kirjutatud rehvikriidiga. Seda näidati õhtuuudistes.',
+  'raivo.fate_viidud': 'Raivo elab ja võtab rõhurohtu, aga paberite järgi on ta nüüd MegaKliiniku patsient. Võltsitud avaldus jäi kehtima. Kui rõhk tõuseb, helistab ta ikka sulle. Sa vastad.',
 };

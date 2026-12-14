@@ -40,6 +40,8 @@ export function runHearing(root: HTMLElement, s: GameState): Promise<string> {
     /** Selle väite juures juba valeks osutunud tõendid (ei saa sama viga kaks korda teha). */
     let tried = new Set<string>();
     let answered = false;
+    /** Pärast valet vastust kaardid nihkuvad: lühike paus, et topeltklõps ei kulutaks järgmist kaarti. */
+    let lockUntil = 0;
 
     function renderCards() {
       const lock = answered;
@@ -70,10 +72,12 @@ export function runHearing(root: HTMLElement, s: GameState): Promise<string> {
     }
 
     function answer(a: Answer) {
+      if (performance.now() < lockUntil) return;
       const c = ses.current!;
       const res = ses.present(a);
       if (res.outcome === 'wrong') {
         if (a.kind === 'evidence') tried.add(a.id);
+        lockUntil = performance.now() + 400;
         reply.innerHTML = `<div class="hr-wrong">${esc(t('hearing.wrong'))}</div>`;
         renderCards();
         return;

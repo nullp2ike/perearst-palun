@@ -44,7 +44,7 @@ export const d5 = {
   'd5.helju.exam.vererohk.result': '135/85 mmHg',
   'd5.helju.exam.spaatel.result': 'kurk punane',
   'd5.helju.wrongReason': 'Palavik üle 38, kopsud puhtad = gripp. (Uus haigusjuhtum, mitte teine leht samale haigusele.)',
-  'd5.helju_uus.lines.0.text': 'Doktor, jälle mina. Esmaspäeval oli nohu, siis läks üle, ja nüüd on päris gripp. Kraadiklaas ei valeta.',
+  'd5.helju_uus.lines.0.text': 'Doktor, jälle mina. Esmaspäeval oli palavik, siis läks üle, ja nüüd on päris gripp tagasi. Kraadiklaas ei valeta.',
   'd5.helju_uus.digilugu.0.text': 'Visiit: vererõhu kontroll',
   'd5.helju_uus.wrongReason': 'Palavik üle 38, kopsud puhtad = gripp.',
   'd5.helju.reply.kinnita': 'Te olete kuldne! Ma panen raamatukogu stendile teie kohta artikli.',

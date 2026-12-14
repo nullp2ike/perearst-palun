@@ -215,12 +215,13 @@ export const day26: DayContent = {
     },
     {
       ifFlag: 'loobumine_kaalumisel',
+      ifNotFlag: 'keeldus_loobumast',
       atMinute: 200,
       caller: t('d26.calls.1.caller'),
       text: t('d26.calls.1.text'),
       options: [
         { label: t('d26.calls.1.options.0.label'), reply: t('d26.calls.1.options.0.reply'), ending: 'loobusid' },
-        { label: t('d26.calls.1.options.1.label'), reply: t('d26.calls.1.options.1.reply'), effects: { flag: 'keeldus_kolmandat_korda', burnout: -2 } },
+        { label: t('d26.calls.1.options.1.label'), reply: t('d26.calls.1.options.1.reply'), effects: { flag: 'keeldus_loobumast', burnout: -2 } },
       ],
       ignore: { note: t('d26.calls.1.ignore.note') },
       cost: 8,

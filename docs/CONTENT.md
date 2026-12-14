@@ -111,12 +111,13 @@ Working people are insured, so uninsured cases are people outside work (a closed
 
 ## Riigikogu hearing and vote
 
-The campaign ends with a Riigikogu committee hearing on lifting the ownership restriction, followed by the vote. It runs after day 30 (`HEARING_DAY` in `src/rules/hearing.ts`). To try it without playing the month, open the game with `?kuulamine`: it plays the hearing on the end state of the simulated "perfect, activist" player and doesn't touch the save.
+The campaign ends with a Riigikogu committee hearing on lifting the ownership restriction, followed by the vote. It runs on the afternoon of day 30 (`HEARING_DAY` in `src/rules/hearing.ts`), before the next morning's audit: the committee sees the audit risk as it was at the end of the day, and a failed audit afterwards still overrides the vote's ending. To try it without playing the month, open the game with `?kuulamine`: it plays the hearing on the end state of the simulated "perfect, activist" player and doesn't touch the save.
 
 - **Evidence** (`src/content/hearing/evidence.ts`): named items, each granted by a flag.
   - A MegaKliinik document becomes evidence with `megaNote(title, fields, evidenceId)`. Copying it at the desk sets `toend:<id>`.
   - Other items come from story flags (Dr. Kuusk's call sets `kuusk_raakis`, Maie spotting Villem sets `spioon_nahtud`).
-- **Witnesses:** allies the player has won (Leida, Perearstide Selts, the blog, Kertu). Each can be called once.
+- **Witnesses:** allies the player has won (Leida, Perearstide Selts, the blog, Kertu, Maie, Triin). Each can be called once. `unless` takes a witness away (Leida can't testify after she sold).
+- **Conditions:** cases, calls and claims take `ifFlag` and `ifNotFlag`. Use `ifNotFlag` when a later choice overrides an earlier one (e.g. a later refusal of MegaKliinik's offer, `keeldus_loobumast`, beats an earlier "I'll think about it").
 - **Claims** (`src/content/hearing/index.ts`, texts in `et.ts`):
   - Each claim lists the evidence (`refutedBy`) and witnesses that answer it, and the votes it moves (`swing`).
   - Attacks (`attack: true`) only come with `ifFlag` or `ifAuditRisk`. Evidence can't refute them, but a witness can take them off.

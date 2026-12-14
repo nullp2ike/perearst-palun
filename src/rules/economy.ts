@@ -53,6 +53,8 @@ export interface EveningChoice {
 export function applyFamily(s: GameState, ch: EveningChoice): string[] {
   const notes: string[] = [];
   const f = s.family;
+  // Rohtu saab anda ainult lapsele, kes oli juba haige (arvel on siis rohtude rida).
+  const wasSick = f.childSick;
   if (ch.toit) f.hungry = 0;
   else {
     f.hungry++;
@@ -68,7 +70,7 @@ export function applyFamily(s: GameState, ch: EveningChoice): string[] {
       notes.push(t('family.childGotSick'));
     }
   }
-  if (f.childSick) {
+  if (wasSick) {
     if (ch.rohud) {
       f.childSick = false;
       notes.push(t('family.childHealing'));

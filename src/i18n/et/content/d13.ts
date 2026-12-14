@@ -44,7 +44,7 @@ export const d13 = {
   'd13.kadri.wants': 'nimistuvahetuse kinnitus',
   'd13.kadri.lines.0.text': 'Tere. Mul on natuke piinlik. Ma tahan tõesti üle minna. Ma kirjutasin ise alla.',
   'd13.kadri.lines.0.factLabel': 'Patsient: „Ma kirjutasin ise alla"',
-  'd13.kadri.lines.1.text': 'Mul on kaks last ja vahetustega töö. Nende vastuvõtt on kella üheksani õhtul. Teie oma lõpeb neljal.',
+  'd13.kadri.lines.1.text': 'Mul on kaks last ja vahetustega töö. Nende vastuvõtt on kella üheksani õhtul, iga päev.',
   'd13.kadri.documents.1.fields.0.label': 'Patsient',
   'd13.kadri.documents.1.fields.0.value': 'Kadri Mänd',
   'd13.kadri.documents.1.fields.1.label': 'Isikukood',

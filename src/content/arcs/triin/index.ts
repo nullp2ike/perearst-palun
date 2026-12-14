@@ -92,6 +92,8 @@ export const triin: Arc = {
       name: 'Triin Laur',
       look: TRIIN,
       ifFlag: F.andis,
+      // Kui Triin juba töötab sinu juures (päev 21), ei tule ta MegaKliiniku vahetustest haigena.
+      ifNotFlag: 'triin_appi',
       recurring: true,
       maieNote: t('triin.d23.maie'),
       wants: t('triin.d23.wants'),

@@ -133,7 +133,7 @@ export const d20 = {
   'd20.eve.reply.keeldu': 'Hea küll. Ma pesen käsi. Ja magan diivanil.',
   'd20.kertu.maie': 'Kertu, see ajakirjanik. Ta näeb välja, nagu oleks kolm päeva magamata. Ja palavikus.',
   'd20.kertu.wants': 'töövõimetusleht',
-  'd20.kertu.lines.0.text': 'Tere. Gripp. Ma ei ole kolm päeva maganud. MegaKliinik kaebas meid kohtusse, nüüd on gripp ka.',
+  'd20.kertu.lines.0.text': 'Tere. Gripp. Ma ei ole kolm päeva maganud. Pool toimetust on haige, nüüd on gripp ka mul.',
   'd20.kertu.lines.1.text': 'Riigikogu kuulamine on 29. jaanuaril. Ma pean selleks ajaks terve olema. Sina ka.',
   'd20.kertu.documents.1.reason': 'Palavik, valud',
   'd20.kertu.exam.kraadiklaas.result': '38,6 °C',

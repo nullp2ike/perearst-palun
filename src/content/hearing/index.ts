@@ -31,6 +31,8 @@ export interface Claim {
   attack?: boolean;
   /** Väide tuleb ainult siis, kui lipp on seatud / auditirisk on vähemalt nii suur. */
   ifFlag?: string;
+  /** Väide jääb ära, kui see lipp on seatud. */
+  ifNotFlag?: string;
   ifAuditRisk?: number;
   /** Väide tuleb ka siis, kui see lipp on seatud (muudest tingimustest sõltumata). */
   orFlag?: string;
@@ -122,7 +124,7 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'kaalumine', speaker: 'mega', label: t('hearing.cl.kaalumine.label'), text: t('hearing.cl.kaalumine.text'),
-    refutedBy: [], witnesses: [], swing: 3, attack: true, ifFlag: 'loobumine_kaalumisel',
+    refutedBy: [], witnesses: [], swing: 3, attack: true, ifFlag: 'loobumine_kaalumisel', ifNotFlag: 'keeldus_loobumast',
     onRefuted: t('hearing.cl.kaalumine.refuted'), onSilent: t('hearing.cl.kaalumine.silent'),
   },
   {

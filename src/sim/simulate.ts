@@ -11,6 +11,9 @@ import { tallyVote, voteEnding, type VoteTally } from '../rules/vote';
 import { CLOCK_SPEED, DaySession, type SessionEvent } from '../rules/session';
 import { newGame, type GameState } from '../state/gameState';
 
+/** Laua animatsioonide kestus patsiendi kohta päris mängus (src/scenes/desk.ts), sekundites. */
+const ANIMATION_SEC = 2.05;
+
 export type Rng = () => number;
 
 /** Mängija käitumine. Iga otsus saab juhuarvude generaatori, et sama seemne korral tulemus korduks. */
@@ -74,6 +77,8 @@ export interface GameRun {
   audits: AuditResult[];
   fates: { who: string; tone: string }[];
   state: GameState;
+  /** Seis enne viimast auditit: selle peal toimub kuulamine. */
+  hearingState: GameState;
 }
 
 /** Deterministlik juhuarvude generaator (mulberry32). */
@@ -115,6 +120,8 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     const stamp = st.stamp(c, day.day, r);
     const { verdict } = ses.decide(stamp, day.diagnosis && stamp !== 'keeldu' ? st.diagnosis(c, r) : undefined);
     if (verdict.correct) correct++;
+    // Laua animatsioonid (saabumine ~0,5 s, tempel ja lahkumine 1,55 s) võtavad ka mänguaega.
+    onEvents(ses.advance(ANIMATION_SEC * CLOCK_SPEED));
   }
   const endMinute = Math.round(ses.minute);
   // Enne lahkumist tulevad tänased kõned veel läbi.
@@ -157,9 +164,11 @@ export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean; days?
     days.push(playDay(s, i, st, r));
     ending = checkEnding(s);
   }
+  // Kuulamine on viimase päeva pärastlõunal, enne järgmise hommiku auditit (nagu main.ts).
+  const hearingState = structuredClone(s);
   // Viimase päeva õhtul ületatud risk: audit enne kampaania lõppu.
   if (!opts.days) ending ??= audit();
-  return { ending: ending ?? 'jatkub', days, audits, fates: resolveFates(s.flags).map((f) => ({ who: f.fate.who, tone: f.outcome.tone })), state: s };
+  return { ending: ending ?? 'jatkub', days, audits, fates: resolveFates(s.flags).map((f) => ({ who: f.fate.who, tone: f.outcome.tone })), state: s, hearingState };
 }
 
 export type HearingPolicy = 'best' | 'random' | 'silent';

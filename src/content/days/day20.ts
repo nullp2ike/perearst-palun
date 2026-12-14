@@ -101,7 +101,7 @@ export const day20: DayContent = {
       followUps: [
         { question: t('d20.johanna.followUps.0.question'), answer: t('d20.johanna.followUps.0.answer'), value: 'abi' },
         { question: t('d20.johanna.followUps.1.question'), answer: t('d20.johanna.followUps.1.answer'), value: 'abi' },
-        { question: t('d20.johanna.followUps.2.question'), answer: t('d20.johanna.followUps.2.answer'), value: 'abi' },
+        { question: t('d20.johanna.followUps.2.question'), answer: t('d20.johanna.followUps.2.answer'), value: 'abi', byPatient: true },
       ],
       wrongReason: t('d20.johanna.wrongReason'),
       onWrong: { listSize: -8, burnout: 3 },
