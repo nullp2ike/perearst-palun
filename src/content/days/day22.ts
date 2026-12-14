@@ -1,0 +1,284 @@
+import { t } from '../../i18n';
+import { HAIR, SKIN } from '../../art/patient';
+import { idCard, photoOf, sickNote } from '../helpers';
+import type { DayContent, Look } from '../types';
+import { RULES_D21 } from './day21';
+
+export const RULES_D22 = [
+  ...RULES_D21,
+  t('d22.rules.1'),
+];
+
+const VALDO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#34495e', pale: true };
+const ANU: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#e17055', pale: true };
+const REIN: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#7f8c8d', glasses: true, pale: true };
+const LAURA: Look = { sex: 'N', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#ffeaa7', pale: true };
+const GERT: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#00cec9' };
+const MATI: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#6d214f' };
+const MALLE: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#8e44ad', pale: true };
+
+export const day22: DayContent = {
+  day: 22,
+  date: '2027-01-19',
+  weekday: t('d22.weekday'),
+  newspaper: {
+    masthead: t('d22.newspaper.masthead'),
+    headline: t('d22.newspaper.headline'),
+    sub: t('d22.newspaper.sub'),
+    side: [
+      t('d22.newspaper.side.0'),
+      t('d22.newspaper.side.1'),
+      t('d22.newspaper.side.2'),
+      t('d22.newspaper.side.3'),
+    ],
+  },
+  memoTitle: t('d22.memoTitle'),
+  memo: [
+    t('d22.memo.0'),
+    t('d22.memo.1'),
+    t('d22.memo.2'),
+  ],
+  rules: RULES_D22,
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks'],
+  digilugu: true,
+  diagnosis: true,
+  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  budget: true,
+  patients: [
+    {
+      id: 'd22-valdo',
+      name: 'Valdo Kärner',
+      look: VALDO,
+      wants: t('d22.valdo.wants'),
+      lines: [
+        { text: t('d22.valdo.lines.0.text') },
+        { text: t('d22.valdo.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Valdo Kärner', sex: 'M', born: '1965-11-08', expires: '22.08.2029', photo: photoOf(VALDO) }),
+        sickNote('Valdo Kärner', t('d22.valdo.documents.1.reason'), 5),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d22.valdo.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d22.valdo.exam.stetoskoop.result'), fact: 'exam.kopsud' },
+        pulsoks: { result: t('d22.valdo.exam.pulsoks.result'), fact: 'exam.spo2' },
+      },
+      correct: ['kiirabi'],
+      auditTool: 'pulsoks',
+      diagnosis: 'kopsupoletik',
+      followUps: [
+        { question: t('d22.valdo.followUps.0.question'), answer: t('d22.valdo.followUps.0.answer'), value: 'abi' },
+        { question: t('d22.valdo.followUps.1.question'), answer: t('d22.valdo.followUps.1.answer'), value: 'abi' },
+        { question: t('d22.valdo.followUps.2.question'), answer: t('d22.valdo.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d22.valdo.wrongReason'),
+      onWrong: { listSize: -15, burnout: 8 },
+      reply: { kiirabi: t('d22.valdo.reply.kiirabi'), kinnita: t('d22.valdo.reply.kinnita') },
+    },
+    {
+      id: 'd22-anu',
+      name: 'Anu Lõhmus',
+      look: ANU,
+      wants: t('d22.anu.wants'),
+      lines: [
+        { text: t('d22.anu.lines.0.text') },
+        { text: t('d22.anu.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Anu Lõhmus', sex: 'N', born: '1993-05-14', expires: '03.10.2030', photo: photoOf(ANU) }),
+        sickNote('Anu Lõhmus', t('d22.anu.documents.1.reason'), 5),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d22.anu.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d22.anu.exam.stetoskoop.result') },
+        pulsoks: { result: t('d22.anu.exam.pulsoks.result'), fact: 'exam.spo2' },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'gripp',
+      followUps: [
+        { question: t('d22.anu.followUps.0.question'), answer: t('d22.anu.followUps.0.answer'), value: 'abi' },
+        { question: t('d22.anu.followUps.1.question'), answer: t('d22.anu.followUps.1.answer'), value: 'tühi' },
+        { question: t('d22.anu.followUps.2.question'), answer: t('d22.anu.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d22.anu.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { kinnita: t('d22.anu.reply.kinnita'), keeldu: t('d22.anu.reply.keeldu') },
+    },
+    {
+      id: 'd22-rein',
+      name: 'Rein Lill',
+      look: REIN,
+      wants: t('d22.rein.wants'),
+      lines: [
+        { text: t('d22.rein.lines.0.text') },
+        { text: t('d22.rein.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Rein Lill', sex: 'M', born: '1956-01-23', expires: '17.07.2028', photo: photoOf(REIN) }),
+        { kind: 'retsept', title: t('d22.rein.documents.1.title'), fields: [{ label: t('d22.rein.documents.1.fields.0.label'), value: t('d22.rein.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d22.rein.documents.1.fields.1.label'), value: t('d22.rein.documents.1.fields.1.value'), fact: 'retsept.ravim' }, { label: t('d22.rein.documents.1.fields.2.label'), value: t('d22.rein.documents.1.fields.2.value') }] },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d22.rein.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d22.rein.exam.stetoskoop.result') },
+        pulsoks: { result: t('d22.rein.exam.pulsoks.result'), fact: 'exam.spo2' },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'gripp',
+      followUps: [
+        { question: t('d22.rein.followUps.0.question'), answer: t('d22.rein.followUps.0.answer'), value: 'abi' },
+        { question: t('d22.rein.followUps.1.question'), answer: t('d22.rein.followUps.1.answer'), value: 'abi' },
+        { question: t('d22.rein.followUps.2.question'), answer: t('d22.rein.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d22.rein.wrongReason'),
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { kinnita: t('d22.rein.reply.kinnita'), keeldu: t('d22.rein.reply.keeldu') },
+    },
+    {
+      id: 'd22-laura',
+      name: 'Laura Pärn',
+      look: LAURA,
+      companion: t('d22.laura.companion'),
+      wants: t('d22.laura.wants'),
+      lines: [
+        { text: t('d22.laura.lines.0.text') },
+        { text: t('d22.laura.lines.1.text'), byPatient: true },
+      ],
+      documents: [
+        idCard({ name: 'Laura Pärn', sex: 'N', born: '2018-09-30', expires: '30.09.2028', photo: photoOf(LAURA) }),
+        { kind: 'avaldus', title: t('d22.laura.documents.1.title'), fields: [{ label: t('d22.laura.documents.1.fields.0.label'), value: t('d22.laura.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d22.laura.documents.1.fields.1.label'), value: t('d22.laura.documents.1.fields.1.value'), fact: 'avaldus.taotleja' }, { label: t('d22.laura.documents.1.fields.2.label'), value: t('d22.laura.documents.1.fields.2.value') }] },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d22.laura.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d22.laura.exam.stetoskoop.result') },
+        pulsoks: { result: t('d22.laura.exam.pulsoks.result'), fact: 'exam.spo2' },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'gripp',
+      followUps: [
+        { question: t('d22.laura.followUps.0.question'), answer: t('d22.laura.followUps.0.answer'), value: 'abi' },
+        { question: t('d22.laura.followUps.1.question'), answer: t('d22.laura.followUps.1.answer'), value: 'abi' },
+        { question: t('d22.laura.followUps.2.question'), answer: t('d22.laura.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d22.laura.wrongReason'),
+      onWrong: { listSize: -8, burnout: 3 },
+      reply: { kinnita: t('d22.laura.reply.kinnita'), keeldu: t('d22.laura.reply.keeldu') },
+    },
+    {
+      id: 'd22-gert',
+      name: 'Gert Lepp',
+      look: GERT,
+      wants: t('d22.gert.wants'),
+      lines: [
+        { text: t('d22.gert.lines.0.text'), fact: 'gert.hasti', factLabel: t('d22.gert.lines.0.factLabel') },
+        { text: t('d22.gert.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Gert Lepp', sex: 'M', born: '1982-07-16', expires: '08.04.2030', photo: photoOf(GERT) }),
+        sickNote('Gert Lepp', t('d22.gert.documents.1.reason'), 5),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d22.gert.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d22.gert.exam.stetoskoop.result') },
+        pulsoks: { result: t('d22.gert.exam.pulsoks.result'), fact: 'exam.spo2' },
+      },
+      discrepancies: [
+        { facts: ['gert.hasti', 'exam.spo2'], question: t('d22.gert.discrepancies.0.question'), answer: t('d22.gert.discrepancies.0.answer') },
+      ],
+      correct: ['kiirabi'],
+      auditTool: 'pulsoks',
+      diagnosis: 'kopsupoletik',
+      followUps: [
+        { question: t('d22.gert.followUps.0.question'), answer: t('d22.gert.followUps.0.answer'), value: 'abi' },
+        { question: t('d22.gert.followUps.1.question'), answer: t('d22.gert.followUps.1.answer'), value: 'abi' },
+        { question: t('d22.gert.followUps.2.question'), answer: t('d22.gert.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d22.gert.wrongReason'),
+      onWrong: { listSize: -15, burnout: 8 },
+      reply: { kiirabi: t('d22.gert.reply.kiirabi'), kinnita: t('d22.gert.reply.kinnita') },
+    },
+    {
+      id: 'd22-mati',
+      name: 'Mati Kask',
+      look: MATI,
+      wants: t('d22.mati.wants'),
+      lines: [
+        { text: t('d22.mati.lines.0.text') },
+        { text: t('d22.mati.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Mati Kask', sex: 'M', born: '1975-02-04', expires: '11.11.2029', photo: photoOf(MATI) }),
+        sickNote('Mati Kask', t('d22.mati.documents.1.reason'), 5),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d22.mati.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d22.mati.exam.stetoskoop.result') },
+        pulsoks: { result: t('d22.mati.exam.pulsoks.result'), fact: 'exam.spo2' },
+        spaatel: { result: t('d22.mati.exam.spaatel.result'), fact: 'exam.kurk' },
+      },
+      correct: ['keeldu'],
+      diagnosis: 'terve',
+      followUps: [
+        { question: t('d22.mati.followUps.0.question'), answer: t('d22.mati.followUps.0.answer'), value: 'tühi' },
+        { question: t('d22.mati.followUps.1.question'), answer: t('d22.mati.followUps.1.answer'), value: 'tühi' },
+        { question: t('d22.mati.followUps.2.question'), answer: t('d22.mati.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d22.mati.wrongReason'),
+      onWrong: { auditRisk: 8 },
+      reply: { keeldu: t('d22.mati.reply.keeldu') },
+    },
+    {
+      id: 'd22-malle',
+      name: 'Malle Tooming',
+      look: MALLE,
+      wants: t('d22.malle.wants'),
+      lines: [
+        { text: t('d22.malle.lines.0.text'), fact: 'malle.algus', factLabel: t('d22.malle.lines.0.factLabel') },
+        { text: t('d22.malle.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Malle Tooming', sex: 'N', born: '1959-08-25', expires: '05.03.2029', photo: photoOf(MALLE) }),
+        { kind: 'retsept', title: t('d22.malle.documents.1.title'), fields: [{ label: t('d22.malle.documents.1.fields.0.label'), value: t('d22.malle.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d22.malle.documents.1.fields.1.label'), value: t('d22.malle.documents.1.fields.1.value'), fact: 'retsept.ravim' }, { label: t('d22.malle.documents.1.fields.2.label'), value: t('d22.malle.documents.1.fields.2.value') }] },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d22.malle.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d22.malle.exam.stetoskoop.result') },
+        pulsoks: { result: t('d22.malle.exam.pulsoks.result'), fact: 'exam.spo2' },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d22.malle.followUps.0.question'), answer: t('d22.malle.followUps.0.answer'), value: 'abi' },
+        { question: t('d22.malle.followUps.1.question'), answer: t('d22.malle.followUps.1.answer'), value: 'tühi' },
+        { question: t('d22.malle.followUps.2.question'), answer: t('d22.malle.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d22.malle.wrongReason'),
+      onWrong: { auditRisk: 6 },
+      reply: { keeldu: t('d22.malle.reply.keeldu') },
+    },
+  ],
+  calls: [
+    {
+      atMinute: 240,
+      caller: t('d22.calls.0.caller'),
+      text: t('d22.calls.0.text'),
+      options: [
+        { label: t('d22.calls.0.options.0.label'), reply: t('d22.calls.0.options.0.reply'), effects: { flag: 'kiirabi_tanab', burnout: 3, listSize: 5 } },
+        { label: t('d22.calls.0.options.1.label'), reply: t('d22.calls.0.options.1.reply') },
+      ],
+      ignore: { note: t('d22.calls.0.ignore.note') },
+      cost: 6,
+    },
+  ],
+  resistance: [
+    {
+      id: 'd22-oksumeeter',
+      label: t('d22.resistance.oksumeeter.label'),
+      desc: t('d22.resistance.oksumeeter.desc'),
+      cost: 15,
+      effects: { listSize: 10, flag: 'oksumeetrid_laenatud' },
+    },
+  ],
+  poaching: 10,
+  visitBonus: 6,
+  eveningNote: t('d22.eveningNote'),
+};

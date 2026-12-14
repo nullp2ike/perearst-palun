@@ -27,6 +27,8 @@ export interface Citation {
 
 export interface DayResult {
   visitFees: number;
+  /** Päeva lisatasu õigete visiitide eest (`DayContent.visitBonus`). */
+  bonusFees?: number;
   fines: number;
   citations: Citation[];
   unseen: number;
@@ -215,6 +217,7 @@ export class DaySession {
     this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, correct: verdict.correct, overBudget, bribe: this.bribed });
     this.bribed = false;
     this.result.visitFees += verdict.fee;
+    if (verdict.correct && this.day.visitBonus) this.result.bonusFees = (this.result.bonusFees ?? 0) + this.day.visitBonus;
     this.result.seen++;
     this.s.stats.seen++;
     if (verdict.correct) this.s.stats.correct++;

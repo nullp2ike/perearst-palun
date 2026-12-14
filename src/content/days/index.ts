@@ -21,6 +21,11 @@ import { day17 } from './day17';
 import { day18 } from './day18';
 import { day19 } from './day19';
 import { day20 } from './day20';
+import { day21 } from './day21';
+import { day22 } from './day22';
+import { day23 } from './day23';
+import { day24 } from './day24';
+import { day25 } from './day25';
 
 /** Lisab päeva järjekorda ja kõnede hulka korduvate tegelaste lood. */
 function withArcs(day: DayContent): DayContent {
@@ -33,7 +38,7 @@ function withArcs(day: DayContent): DayContent {
   return { ...day, patients, calls };
 }
 
-const RAW = [day01, day02, day03, day04, day05, day06, day07, day08, day09, day10, day11, day12, day13, day14, day15, day16, day17, day18, day19, day20];
+const RAW = [day01, day02, day03, day04, day05, day06, day07, day08, day09, day10, day11, day12, day13, day14, day15, day16, day17, day18, day19, day20, day21, day22, day23, day24, day25];
 
 // Alates päevast 2 on taotlusel alguskuupäev (vt reegel tagantjärele lehtede kohta).
 export const DAYS: DayContent[] = RAW.map(withArcs).map((d) => (d.day >= 2 ? withStartDates(d) : d));

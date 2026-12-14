@@ -125,6 +125,21 @@ export const CLAIMS: Claim[] = [
     refutedBy: [], witnesses: [], swing: 3, attack: true, ifFlag: 'loobumine_kaalumisel',
     onRefuted: t('hearing.cl.kaalumine.refuted'), onSilent: t('hearing.cl.kaalumine.silent'),
   },
+  {
+    id: 'ymbrik', speaker: 'mega', label: t('hearing.cl.ymbrik.label'), text: t('hearing.cl.ymbrik.text'),
+    refutedBy: [], witnesses: [], swing: 5, attack: true, ifFlag: 'kart_ymbrik',
+    onRefuted: t('hearing.cl.ymbrik.refuted'), onSilent: t('hearing.cl.ymbrik.silent'),
+  },
+  {
+    id: 'epideemia', speaker: 'nounik', label: t('hearing.cl.epideemia.label'), text: t('hearing.cl.epideemia.text'),
+    refutedBy: ['gripiplaan'], witnesses: ['triin'], swing: 5,
+    onRefuted: t('hearing.cl.epideemia.refuted'), onSilent: t('hearing.cl.epideemia.silent'),
+  },
+  {
+    id: 'ohed', speaker: 'mega', label: t('hearing.cl.ohed.label'), text: t('hearing.cl.ohed.text'),
+    refutedBy: ['ylekoormus'], witnesses: ['triin', 'kertu'], swing: 4,
+    onRefuted: t('hearing.cl.ohed.refuted'), onSilent: t('hearing.cl.ohed.silent'),
+  },
 ];
 
 export function speaker(id: SpeakerId): Speaker {

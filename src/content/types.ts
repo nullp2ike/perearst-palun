@@ -1,7 +1,7 @@
 import type { Sex } from '../rules/idCode';
 
 export type Stamp = 'kinnita' | 'keeldu' | 'saatekiri' | 'kiirabi';
-export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel' | 'nagemine';
+export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel' | 'nagemine' | 'pulsoks';
 export type Diagnosis = 'terve' | 'kulmetus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument' | 'ennetus' | 'angiin';
 
 export interface Look {
@@ -190,6 +190,8 @@ export interface DayContent {
   eveningNote?: string;
   /** MegaKliiniku filiaal meelitab sel õhtul üle nii mitu nimistupatsienti (enne kaitseid). */
   poaching?: number;
+  /** Tervisekassa lisatasu iga õigesti lahendatud visiidi eest (nt epideemia ajal). */
+  visitBonus?: number;
   /** Õhtul vastupanulaual saadaolevad tegevused. */
   resistance?: ResistanceAction[];
 }

@@ -167,3 +167,9 @@ From day 11 the branch across the street takes patients from your list every eve
 On day 17 MegaKliinik offers Maie a job. Matching the offer sets `maie_palk`: her salary rises from 25 € to 35 € a day. Letting her go, or ignoring the knock, sets `maie_lahkus`: an agency nurse costs 30 € a day, adds +2 burnout every workday and never comments on patients (`maieNote` is hidden). The amounts are `NURSE` in `src/rules/economy.ts`.
 
 Paid services: a health certificate (the gun-licence certificate from day 18) earns 15 € through `onCorrect: { money: 15 }` when the decision is right.
+
+## Flu epidemic (days 21–25)
+- **New tool:** the oximeter (`pulsoks`) gives blood oxygen. Below 92% means KIIRABI.
+- **Epidemic fee:** `DayContent.visitBonus` adds a fee for every correct visit that day. It shows on the evening ledger as "Tervisekassa epideemiatasu". Days 21–25 use 6 €.
+- **Reserve budget:** on day 23 Tervisekassa offers an epidemic reserve budget of 180 €, which also arrives by letter if the call is missed. It covers the X-ray referrals, which would otherwise go over January's budget.
+- **Hearing:** new evidence `ylekoormus` (Triin's anonymised schedule, day 23) and `gripiplaan` (MegaKliinik's epidemic memo, day 24). The witness `triin` comes from `triin_tunnistab`, set in Triin's day 25 call. Taking MegaKliinik's cash envelope on day 24 (`kart_ymbrik`) becomes a hearing attack.

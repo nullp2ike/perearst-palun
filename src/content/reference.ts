@@ -21,6 +21,7 @@ export const TOOL_LABEL: Record<Tool, { icon: string; name: string }> = {
   vererohk: { icon: '⏱️', name: t('ref.tool.vererohk.name') },
   spaatel: { icon: '🥄', name: t('ref.tool.spaatel.name') },
   nagemine: { icon: '👁️', name: t('ref.tool.nagemine.name') },
+  pulsoks: { icon: '☝️', name: t('ref.tool.pulsoks.name') },
 };
 
 export const DIAGNOSIS_LABEL: Record<Diagnosis, string> = {

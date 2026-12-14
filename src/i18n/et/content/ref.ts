@@ -13,6 +13,7 @@ export const ref = {
   'ref.tool.vererohk.name': 'Vererõhumõõtja',
   'ref.tool.spaatel.name': 'Spaatel',
   'ref.tool.nagemine.name': 'Nägemistabel',
+  'ref.tool.pulsoks.name': 'Oksümeeter',
   'ref.dx.terve': 'Terve (simulant)',
   'ref.dx.kulmetus': 'Külmetus',
   'ref.dx.gripp': 'Gripp',

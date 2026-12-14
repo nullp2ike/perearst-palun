@@ -26,7 +26,7 @@ export const endings = {
   'endings.piirang_kaob.title': 'Viimane vastupanija',
   'endings.piirang_kaob.text': 'Riigikogu kaotas omandipiirangu. Aastaga ostis MegaKliinik ära kõik naabervallade praksised. Sinu oma on viimane. Üür tõuseb, pakkumised tulevad iga kuu ja Oligarhi ajaleht nimetab sind „muuseumieksponaadiks". Hilda toob ikka moosi. Sa ei müü. Veel mitte.',
   'endings.piirang_kaob.text_muudud': 'Riigikogu kaotas omandipiirangu. Pakkumine, mida sa „kaalusid", tuli tagasi — ja seekord sa allkirjastasid. Sinu nimistu kannab nüüd roosat logo. Sa töötad samas kabinetis, aga visiit on seitse minutit ja ekraan loeb aega. Maie ei tulnud kaasa.',
-  'endings.jatkub.title': 'Kaks nädalat filiaaliga',
+  'endings.jatkub.title': 'Gripinädal on läbi',
   'endings.jatkub.text_kaalumisel': 'Sa pidasid vastu — seni. MegaKliiniku pakkumine lebab laual, sa ei vastanud kunagi. Üle tee on filiaal, mis kasvab sinu nimistu arvel. Riigikogus räägitakse omandipiirangu kaotamisest. Lugu jätkub…',
-  'endings.jatkub.text': 'Sa pidasid vastu neli nädalat, jõulud ja kaks nädalat filiaaliga. Üle tee põleb roosa silt hiliste õhtuteni ja iga õhtu läheb keegi su nimistust sinna. Aga MegaKliinik on tähele pannud, et sa ei loobu. Su laual on kutse: Riigikogu kuulamine on 29. jaanuaril. Enne seda tuleb gripp. Lugu jätkub…',
+  'endings.jatkub.text': 'Sa pidasid vastu viis nädalat, jõulud, filiaali ja gripiepideemia. Kui üle tee uks kinni läks, oli sinu ootesaal ikka lahti. Nüüd teab ka MegaKliinik, et sa ei loobu. Järgmisel reedel on Riigikogu kuulamine. Lugu jätkub…',
 };

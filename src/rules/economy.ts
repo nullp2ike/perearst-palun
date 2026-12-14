@@ -11,11 +11,12 @@ export interface LedgerLine {
   optional?: boolean;
 }
 
-export function dailyIncome(s: GameState, visitFees: number, fines: number): LedgerLine[] {
+export function dailyIncome(s: GameState, visitFees: number, fines: number, bonusFees = 0): LedgerLine[] {
   const lines: LedgerLine[] = [
     { id: 'pearaha', label: t('ledger.capitation', { n: s.listSize }), amount: Math.round(s.listSize * CAPITATION_PER_PATIENT) },
     { id: 'visiidid', label: t('ledger.visits'), amount: visitFees },
   ];
+  if (bonusFees > 0) lines.push({ id: 'lisatasu', label: t('ledger.visitBonus'), amount: bonusFees });
   if (fines > 0) lines.push({ id: 'trahvid', label: t('ledger.fines'), amount: -fines });
   return lines;
 }

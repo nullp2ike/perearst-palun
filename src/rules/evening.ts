@@ -8,7 +8,7 @@ import { applyFamily, applyNewMonth, applyPoaching, applyRest, dailyExpenses, da
 import type { DayResult } from './session';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
-export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis', 'artikkel_ilmus', 'ohtune_vastuvott', 'avaldused_teatatud', 'apiblogi', 'keeldus_teist_korda', 'leida_jaab', 'leida_myys', 'kertu_toetatud', 'kiirretsept_teatatud', 'maie_palk', 'maie_lahkus', 'triin_kaitse'] as const;
+export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis', 'artikkel_ilmus', 'ohtune_vastuvott', 'avaldused_teatatud', 'apiblogi', 'keeldus_teist_korda', 'leida_jaab', 'leida_myys', 'kertu_toetatud', 'kiirretsept_teatatud', 'maie_palk', 'maie_lahkus', 'triin_kaitse', 'triin_appi', 'kiirabi_tanab', 'oie_paastetud', 'kart_keeldutud', 'kaust_korras'] as const;
 
 /** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
 const NOTES = [...FLAG_NOTES.map((flag) => ({ flag, text: () => t(`flagNote.${flag}`) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
@@ -31,7 +31,7 @@ export interface Ledger {
 }
 
 export function ledger(s: GameState, r: DayResult): Ledger {
-  return { income: dailyIncome(s, r.visitFees, r.fines), expenses: dailyExpenses(s) };
+  return { income: dailyIncome(s, r.visitFees, r.fines, r.bonusFees), expenses: dailyExpenses(s) };
 }
 
 export function isPaid(l: LedgerLine, choice: EveningChoice): boolean {
