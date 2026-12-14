@@ -1,6 +1,6 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
-import { idCard, sickNote } from '../../helpers';
+import { idCard, rxRenewal, sickNote } from '../../helpers';
 import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
@@ -8,6 +8,7 @@ import { arcFlags, type Arc } from '../types';
 export const F = arcFlags('urmas', ['paastetud', 'suri'] as const);
 
 const URMAS: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#7a3b2e', beard: true, pale: true };
+const URMAS_TERVE: Look = { ...URMAS, pale: false };
 
 export const urmas: Arc = {
   id: 'urmas',
@@ -54,6 +55,42 @@ export const urmas: Arc = {
         kiirabi: t('urmas.d5.reply_kiirabi'),
         kinnita: t('urmas.d5.reply_kinnita'),
       },
+    },
+    {
+      day: 9, slot: 3,
+      id: 'd9-urmas',
+      name: 'Urmas Kivi',
+      look: URMAS_TERVE,
+      ifFlag: F.paastetud,
+      recurring: true,
+      maieNote: t('urmas.d9.maie'),
+      wants: t('urmas.d9.wants'),
+      lines: [
+        { text: t('urmas.d9.lines.0.text') },
+        { text: t('urmas.d9.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Urmas Kivi', sex: 'M', born: '1968-01-11', expires: '22.06.2028', photo: { ...URMAS, pale: false } }),
+        rxRenewal('Urmas Kivi', t('urmas.d9.documents.1.drug')),
+      ],
+      digilugu: [
+        { date: '2026-12-19', text: t('urmas.d9.digilugu.0.text'), fact: 'dl.atorvastatiin' },
+      ],
+      exam: {
+        kraadiklaas: { result: t('urmas.d9.exam.kraadiklaas.result') },
+        stetoskoop: { result: t('urmas.d9.exam.stetoskoop.result') },
+        vererohk: { result: t('urmas.d9.exam.vererohk.result'), fact: 'exam.rr' },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'dokument',
+      followUps: [
+        { question: t('urmas.d9.followUps.0.question'), answer: t('urmas.d9.followUps.0.answer'), value: 'tühi' },
+        { question: t('urmas.d9.followUps.1.question'), answer: t('urmas.d9.followUps.1.answer'), value: 'tühi' },
+        { question: t('urmas.d9.followUps.2.question'), answer: t('urmas.d9.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('urmas.d9.wrongReason'),
+      onWrong: { listSize: -10 },
+      reply: { kinnita: t('urmas.d9.reply.kinnita'), keeldu: t('urmas.d9.reply.keeldu') },
     },
   ],
   notes: [

@@ -205,7 +205,7 @@ describe('lisaküsimused', () => {
 describe('lõputekst', () => {
   it('kaalumisele jäänud MegaKliiniku pakkumine muudab „jätkub" teksti', () => {
     expect(endingText(ENDINGS.jatkub, [])).toMatch(/sa ei loobu/);
-    expect(endingText(ENDINGS.jatkub, ['loobumine_kaalumisel'])).toMatch(/kehtib esmaspäevani/);
+    expect(endingText(ENDINGS.jatkub, ['loobumine_kaalumisel'])).toMatch(/pakkumine lebab laual/);
   });
 
   it('Helju 5. päeva visiit sõltub 1. päeva lehest', () => {

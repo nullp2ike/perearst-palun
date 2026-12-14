@@ -1,6 +1,6 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
-import { idCard, photoOf, sickNote } from '../../helpers';
+import { idCard, photoOf, rxRenewal, sickNote } from '../../helpers';
 import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
@@ -8,6 +8,7 @@ import { arcFlags, type Arc } from '../types';
 export const F = arcFlags('asta', ['haige', 'kopsud_ravimata', 'kopsud_ravitud', 'ravitud'] as const);
 
 const ASTA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#5b6e3a', pale: true };
+const ASTA_TERVE: Look = { ...ASTA, pale: false };
 
 export const asta: Arc = {
   id: 'asta',
@@ -87,6 +88,43 @@ export const asta: Arc = {
         saatekiri: t('asta.d5_kopsud.reply_saatekiri'),
         kinnita: t('asta.d5_kopsud.reply_kinnita'),
       },
+    },
+    {
+      day: 8, slot: 2,
+      id: 'd8-asta',
+      name: 'Asta Kägu',
+      look: ASTA_TERVE,
+      ifFlag: F.ravitud,
+      recurring: true,
+      maieNote: t('asta.d8.maie'),
+      wants: t('asta.d8.wants'),
+      lines: [
+        { text: t('asta.d8.lines.0.text') },
+        { text: t('asta.d8.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Asta Kägu', sex: 'N', born: '1952-07-30', expires: '15.06.2027', photo: photoOf(ASTA) }),
+        rxRenewal('Asta Kägu', t('asta.d8.documents.1.drug')),
+      ],
+      digilugu: [
+        { date: '2026-06-20', text: t('asta.d8.digilugu.0.text'), fact: 'dl.amlodipiin' },
+      ],
+      exam: {
+        kraadiklaas: { result: t('asta.d8.exam.kraadiklaas.result') },
+        stetoskoop: { result: t('asta.d8.exam.stetoskoop.result') },
+        vererohk: { result: t('asta.d8.exam.vererohk.result'), fact: 'exam.rr' },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'dokument',
+      followUps: [
+        { question: t('asta.d8.followUps.0.question'), answer: t('asta.d8.followUps.0.answer'), value: 'tühi' },
+        { question: t('asta.d8.followUps.1.question'), answer: t('asta.d8.followUps.1.answer'), value: 'tühi' },
+        { question: t('asta.d8.followUps.2.question'), answer: t('asta.d8.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('asta.d8.wrongReason'),
+      onWrong: { listSize: -5 },
+      bribe: { item: t('asta.d8.bribe.item'), text: t('asta.d8.bribe.text'), accept: { burnout: -3 }, small: true },
+      reply: { kinnita: t('asta.d8.reply.kinnita'), keeldu: t('asta.d8.reply.keeldu') },
     },
   ],
   notes: [

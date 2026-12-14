@@ -71,6 +71,24 @@ export function applyFamily(s: GameState, ch: EveningChoice): string[] {
   return notes;
 }
 
+/** Iga vaba päev (nädalavahetus, pühad) enne järgmist tööpäeva võtab läbipõlemist maha. */
+export const REST_PER_DAY_OFF = 8;
+
+/** Vabad päevad kahe tööpäeva vahel (kuupäevad kujul YYYY-MM-DD). */
+export function daysOffBetween(date: string, next: string | undefined): number {
+  if (!next) return 0;
+  const gap = Math.round((Date.parse(next) - Date.parse(date)) / 86_400_000);
+  return Math.max(0, gap - 1);
+}
+
+/** Vabad päevad puhkavad: läbipõlemine langeb. Tagastab öise teate või undefined. */
+export function applyRest(s: GameState, date: string, next: string | undefined): string | undefined {
+  const off = daysOffBetween(date, next);
+  if (!off) return undefined;
+  s.burnout = Math.max(0, s.burnout - off * REST_PER_DAY_OFF);
+  return t(off > 2 ? 'family.restLong' : 'family.rest', { n: off });
+}
+
 /** Lõpud, mis käivituvad näitajate piirväärtustest (kontrollitakse igal õhtul selles järjekorras). */
 export const ENDING_RULES: { ending: string; stat: string; test: string; hit: (s: GameState) => boolean }[] = [
   { ending: 'labipolemine', stat: 'Läbipõlemine', test: '≥ 100', hit: (s) => s.burnout >= 100 },

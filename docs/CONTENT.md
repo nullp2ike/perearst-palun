@@ -4,7 +4,7 @@
 
 ```
 src/content/
-  days/day01.ts … day05.ts   day settings (memo, newspaper, rules, stamps, tools)
+  days/day01.ts … day10.ts   day settings (memo, newspaper, rules, stamps, tools)
                              + one-off patients and general phone calls
   arcs/<id>/index.ts         one recurring character: all visits, calls,
                              evening notes and end-screen fates
@@ -96,6 +96,8 @@ and difficulty should rise later, so judge balance per phase, not by whether pla
 how many endings each player reaches over 300 runs, and how the characters' stories end.
 Add a player to `STRATEGIES` to test a new idea.
 
+To play from a given day, open the game with `?paev=N` (e.g. `?paev=8`): it starts from the simulated "perfect, activist" state after days 1…N−1 and never writes or clears the save.
+
 `tests/balance.test.ts` sets limits that must hold: a perfect player survives with every
 story ending well, careless players lose, and more mistakes mean fewer survivors. Known
 balance problems are marked `it.fails`. When a change fixes one, the test starts
@@ -109,7 +111,7 @@ Working people are insured, so uninsured cases are people outside work (a closed
 
 ## Riigikogu hearing and vote
 
-The campaign ends with a Riigikogu committee hearing on lifting the ownership restriction, followed by the vote. It runs after the last day only once the game has `HEARING_DAY` (30) days (`src/rules/hearing.ts`), so the current 5-day game doesn't reach it. To try it, open the game with `?kuulamine`: it plays the hearing on the end state of the simulated "perfect, activist" player and doesn't touch the save.
+The campaign ends with a Riigikogu committee hearing on lifting the ownership restriction, followed by the vote. It runs after the last day only once the game has `HEARING_DAY` (30) days (`src/rules/hearing.ts`), so the current 10-day game doesn't reach it. To try it, open the game with `?kuulamine`: it plays the hearing on the end state of the simulated "perfect, activist" player and doesn't touch the save.
 
 - **Evidence** (`src/content/hearing/evidence.ts`): named items, each granted by a flag.
   - A MegaKliinik document becomes evidence with `megaNote(title, fields, evidenceId)`. Copying it at the desk sets `toend:<id>`.

@@ -1,8 +1,8 @@
 import type { Sex } from '../rules/idCode';
 
 export type Stamp = 'kinnita' | 'keeldu' | 'saatekiri' | 'kiirabi';
-export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel';
-export type Diagnosis = 'terve' | 'kulmetus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu';
+export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel' | 'nagemine';
+export type Diagnosis = 'terve' | 'kulmetus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument';
 
 export interface Look {
   sex: Sex;
@@ -89,6 +89,8 @@ export interface Bribe {
   item: string;
   text: string;
   accept: Effects;
+  /** Väike tänuavaldus (alla 30 €): lubatud, ei lähe auditisse altkäemaksuna. */
+  small?: boolean;
 }
 
 export interface PatientCase {
@@ -103,6 +105,8 @@ export interface PatientCase {
   wants: string;
   documents: Document[];
   digilugu?: DigiluguEntry[];
+  /** Digilugu on teise inimese oma (nt volitusega retsept lähedasele): päringu nimi ja isikukood. */
+  dlSubject?: { name: string; code: string };
   /** Ravikindlustus puudub alates sellest kuupäevast (YYYY-MM-DD). Digilugu näitab seda päises; fakt `kindlustus`. */
   uninsuredSince?: string;
   exam?: Partial<Record<Tool, { result: string; fact?: string }>>;

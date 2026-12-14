@@ -129,3 +129,21 @@ describe('tööpäev (DaySession)', () => {
     expect(s.listSize).toBe(1400 + 2 * UNSEEN_PENALTY);
   });
 });
+
+describe('vabad päevad', () => {
+  it('nädalavahetus ja pühad võtavad läbipõlemist maha', async () => {
+    const { applyRest, daysOffBetween, REST_PER_DAY_OFF } = await import('../src/rules/economy');
+    const { newGame } = await import('../src/state/gameState');
+    expect(daysOffBetween('2026-12-14', '2026-12-15')).toBe(0);
+    expect(daysOffBetween('2026-12-18', '2026-12-21')).toBe(2);
+    expect(daysOffBetween('2026-12-23', '2026-12-28')).toBe(4);
+    expect(daysOffBetween('2026-12-29', undefined)).toBe(0);
+    const s = newGame();
+    s.burnout = 50;
+    expect(applyRest(s, '2026-12-15', '2026-12-16')).toBeUndefined();
+    expect(applyRest(s, '2026-12-18', '2026-12-21')).toBeTruthy();
+    expect(s.burnout).toBe(50 - 2 * REST_PER_DAY_OFF);
+    applyRest(s, '2026-12-23', '2026-12-28');
+    expect(s.burnout).toBe(50 - 6 * REST_PER_DAY_OFF);
+  });
+});

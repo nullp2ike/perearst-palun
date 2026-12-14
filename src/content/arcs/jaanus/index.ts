@@ -1,6 +1,6 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
-import { idCard, sickNote, megaNote } from '../../helpers';
+import { idCard, megaNote, sickNote } from '../../helpers';
 import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
@@ -125,6 +125,43 @@ export const jaanus: Arc = {
       onWrong: { listSize: -10, flag: F.b_keelatud },
       onCorrect: { flag: F.b_ravitud },
       reply: { kinnita: t('jaanus.d4_b.reply_kinnita'), keeldu: t('jaanus.d4_b.reply_keeldu') },
+    },
+    {
+      day: 6, slot: 3,
+      id: 'd6-jaanus',
+      name: 'Jaanus Põder',
+      look: JAANUS,
+      ifFlag: F.angerjas,
+      recurring: true,
+      maieNote: t('jaanus.d6.maie'),
+      wants: t('jaanus.d6.wants'),
+      lines: [
+        { text: t('jaanus.d6.lines.0.text') },
+        { text: t('jaanus.d6.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Jaanus Põder', sex: 'M', born: '1986-07-23', expires: '14.03.2028', photo: JAANUS_PHOTO }),
+        sickNote('Jaanus Põder', t('jaanus.d6.documents.1.reason'), 7),
+      ],
+      digilugu: [
+        { date: '2026-12-14', text: t('jaanus.d6.digilugu.0.text'), fact: 'dl.jaanus' },
+        { date: '2026-12-17', text: t('jaanus.d6.digilugu.1.text') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('jaanus.d6.exam.kraadiklaas.result') },
+        stetoskoop: { result: t('jaanus.d6.exam.stetoskoop.result') },
+        vererohk: { result: t('jaanus.d6.exam.vererohk.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('jaanus.d6.followUps.0.question'), answer: t('jaanus.d6.followUps.0.answer'), value: 'tühi' },
+        { question: t('jaanus.d6.followUps.1.question'), answer: t('jaanus.d6.followUps.1.answer'), value: 'tühi' },
+        { question: t('jaanus.d6.followUps.2.question'), answer: t('jaanus.d6.followUps.2.answer'), value: 'halb', effects: { burnout: 3 } },
+      ],
+      wrongReason: t('jaanus.d6.wrongReason'),
+      onWrong: { auditRisk: 15 },
+      bribe: { item: t('jaanus.d6.bribe.item'), text: t('jaanus.d6.bribe.text'), accept: { auditRisk: 12, money: 15 } },
+      reply: { keeldu: t('jaanus.d6.reply.keeldu'), kinnita: t('jaanus.d6.reply.kinnita') },
     },
   ],
   fates: [

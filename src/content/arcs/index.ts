@@ -8,6 +8,8 @@ import { urmas } from './urmas';
 import { renate } from './renate';
 import { oliver } from './oliver';
 import { lisete } from './lisete';
+import { raivo } from './raivo';
+import { triin } from './triin';
 
 /** Kõik korduvad tegelased. Uue loo lisamiseks loo kaust ning lisa see siia ja failis ./et.ts. */
-export const ARCS: Arc[] = [hilda, endel, jaanus, katlin, asta, urmas, renate, oliver, lisete];
+export const ARCS: Arc[] = [hilda, endel, jaanus, katlin, asta, urmas, renate, oliver, lisete, raivo, triin];

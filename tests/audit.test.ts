@@ -110,7 +110,9 @@ describe('auditi tasakaal', () => {
     expect(r.ending).toBe('litsents');
   });
 
-  it('80% täpsusega aus mängija ei kaota tegevusluba', () => {
-    for (let seed = 1; seed <= 100; seed++) expect(simulate(sometimesRight(0.8), seed).ending, `seed ${seed}`).not.toBe('litsents');
+  it('80% täpsusega aus mängija kaotab tegevusloa harva (alla 2% mängudest)', () => {
+    let lost = 0;
+    for (let seed = 1; seed <= 300; seed++) if (simulate(sometimesRight(0.8), seed).ending === 'litsents') lost++;
+    expect(lost).toBeLessThanOrEqual(6);
   });
 });

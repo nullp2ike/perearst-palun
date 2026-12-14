@@ -18,8 +18,7 @@ export const endings = {
     'Riigikogu jättis omandipiirangu alles. Kuulamise järel peatas sind koridoris MegaKliiniku juhatuse esimees: „85 000 oli hea pakkumine." „Patsiendid ei ole kaubaartikkel," vastasid sa teist korda. Esmaspäeval on ootesaal jälle täis ja Maie on kohvi juba keetnud.',
   'endings.piirang_kaob.text_keeldus':
     'Riigikogu kaotas omandipiirangu. Aastaga ostis MegaKliinik ära kõik naabervallade praksised. Sinu oma on viimane. Kunagi ütlesid sa 85 000 eurole ei; nüüd pakutakse 40 000 ja kirjas on sõna „viimane". Sa paned selle sahtlisse teiste juurde.',
-  'endings.jatkub.text_keeldus':
-    'Sa pidasid vastu ja ütlesid MegaKliinikule 85 000 euro peale otse ei. Nimistu on sinu oma. Juhatuse esimees ei helista enam; nüüd helistavad tema juristid. Oligarhi ajaleht valmistab midagi ette ja Riigikogus räägitakse omandipiirangu kaotamisest. Lugu jätkub…',
+  'endings.jatkub.text_keeldus': 'Sa pidasid vastu ja ütlesid MegaKliinikule 85 000 euro peale otse ei. Nimistu on sinu oma. Üle tee avatakse esmaspäeval filiaal — juhatuse esimees ei helista enam, nüüd helistab filiaali juhataja. Riigikogus räägitakse omandipiirangu kaotamisest. Lugu jätkub…',
   'endings.piirang_jaab.title': 'Omandipiirang jääb',
   'endings.piirang_jaab.text': 'Riigikogu jättis omandipiirangu alles. MegaKliiniku juhatuse esimees ütles kaamerale, et „turg teeb oma otsuse hiljem". Oligarhi ajaleht kirjutas tagaküljel väikese uudise. Esmaspäeval on ootesaal jälle täis ja Maie keedab kohvi. Nimistu on sinu oma — ja nüüd tead, et sa pole üksi.',
   'endings.piirang_jaab_labipolenud.title': 'Pyrrhose võit',
@@ -27,7 +26,7 @@ export const endings = {
   'endings.piirang_kaob.title': 'Viimane vastupanija',
   'endings.piirang_kaob.text': 'Riigikogu kaotas omandipiirangu. Aastaga ostis MegaKliinik ära kõik naabervallade praksised. Sinu oma on viimane. Üür tõuseb, pakkumised tulevad iga kuu ja Oligarhi ajaleht nimetab sind „muuseumieksponaadiks". Hilda toob ikka moosi. Sa ei müü. Veel mitte.',
   'endings.piirang_kaob.text_muudud': 'Riigikogu kaotas omandipiirangu. Pakkumine, mida sa „kaalusid", tuli tagasi — ja seekord sa allkirjastasid. Sinu nimistu kannab nüüd roosat logo. Sa töötad samas kabinetis, aga visiit on seitse minutit ja ekraan loeb aega. Maie ei tulnud kaasa.',
-  'endings.jatkub.title': 'Esimene nädal on läbi',
-  'endings.jatkub.text_kaalumisel': 'Sa pidasid vastu — seni. Nimistu on veel sinu oma, aga MegaKliiniku pakkumine lebab laual ja kehtib esmaspäevani. Oligarhi ajaleht valmistab midagi ette. Riigikogus räägitakse omandipiirangu kaotamisest. Lugu jätkub…',
-  'endings.jatkub.text': 'Sa pidasid vastu. Nimistu on sinu oma, MegaKliinik on tähele pannud, et sa ei loobu, ja Oligarhi ajaleht valmistab midagi ette. Riigikogus räägitakse omandipiirangu kaotamisest. Lugu jätkub…',
+  'endings.jatkub.title': 'Aasta on läbi',
+  'endings.jatkub.text_kaalumisel': 'Sa pidasid vastu — seni. Nimistu on veel sinu oma, aga MegaKliiniku pakkumine lebab laual ja üle tee avatakse esmaspäeval filiaal. Riigikogus räägitakse omandipiirangu kaotamisest. Lugu jätkub…',
+  'endings.jatkub.text': 'Sa pidasid vastu esimesed kaks nädalat ja jõulud. Nimistu on sinu oma ja MegaKliinik on tähele pannud, et sa ei loobu. Üle tee on roosa silt ja esmaspäeval avatakse MegaKliiniku filiaal. Riigikogu sotsiaalkomisjon kutsub perearste ütlusi andma. Lugu jätkub…',
 };

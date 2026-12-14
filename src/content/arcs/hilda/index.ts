@@ -1,6 +1,6 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
-import { idCard, rxRenewal, referralRequest } from '../../helpers';
+import { idCard, referralRequest, rxRenewal } from '../../helpers';
 import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
@@ -177,6 +177,43 @@ export const hilda: Arc = {
         kiirabi: t('hilda.d5_hadaolukord.reply_kiirabi'),
         kinnita: t('hilda.d5_hadaolukord.reply_kinnita'),
       },
+    },
+    {
+      day: 10, slot: 4,
+      id: 'd10-hilda',
+      name: 'Hilda Tamm',
+      look: HILDA,
+      ifFlag: F.paastetud,
+      recurring: true,
+      maieNote: t('hilda.d10.maie'),
+      wants: t('hilda.d10.wants'),
+      lines: [
+        { text: t('hilda.d10.lines.0.text') },
+        { text: t('hilda.d10.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Hilda Tamm', sex: 'N', born: '1944-04-12', expires: '01.02.2029', photo: HILDA_PHOTO }),
+        rxRenewal('Hilda Tamm', t('hilda.d10.documents.1.drug')),
+      ],
+      digilugu: [
+        { date: '2026-12-18', text: t('hilda.d10.digilugu.0.text'), fact: 'dl.klopidogreel' },
+      ],
+      exam: {
+        kraadiklaas: { result: t('hilda.d10.exam.kraadiklaas.result') },
+        stetoskoop: { result: t('hilda.d10.exam.stetoskoop.result') },
+        vererohk: { result: t('hilda.d10.exam.vererohk.result'), fact: 'exam.rr' },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'dokument',
+      followUps: [
+        { question: t('hilda.d10.followUps.0.question'), answer: t('hilda.d10.followUps.0.answer'), value: 'tühi' },
+        { question: t('hilda.d10.followUps.1.question'), answer: t('hilda.d10.followUps.1.answer'), value: 'tühi' },
+        { question: t('hilda.d10.followUps.2.question'), answer: t('hilda.d10.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('hilda.d10.wrongReason'),
+      onWrong: { listSize: -15, burnout: 5 },
+      bribe: { item: t('hilda.d10.bribe.item'), text: t('hilda.d10.bribe.text'), accept: { burnout: -3 }, small: true },
+      reply: { kinnita: t('hilda.d10.reply.kinnita'), keeldu: t('hilda.d10.reply.keeldu') },
     },
   ],
   notes: [

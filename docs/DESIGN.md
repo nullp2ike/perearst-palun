@@ -43,7 +43,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 
 ## Resources and pressures
 - **Raha** (money) — falls below zero → debt collector → ending.
-- **Läbipõlemine** (burnout, 0–100) — overtime, ignoring family, tough cases raise it; a day off/family evening lowers it.
+- **Läbipõlemine** (burnout, 0–100) — overtime, ignoring family, tough cases raise it; a day off/family evening lowers it. Every free day between workdays (weekend, holidays) takes off `REST_PER_DAY_OFF` (8, in `src/rules/economy.ts`).
 - **Nimistu suurus** (list size) = patient trust. Good visits keep patients; mistakes and long waits push them toward MegaKliinik's „Premium" offer. Size sets capitation income.
 - **Tervisekassa eelarve** (budget) — monthly limit on referrals/tests; overspend → audit.
 - **Auditirisk** (audit risk) — rule-bending and bribes build it up; an audit can find them.
@@ -94,7 +94,7 @@ doctor-please/
       rulebook.ts           # day → active rules
       evaluate.ts           # patient case + decision → correct/wrong + consequences
     content/
-      days/day01.ts…day05.ts  # schedule, memo, phone calls
+      days/day01.ts…day10.ts  # schedule, memo, phone calls
       patients/*.ts           # case data (docs, truth, lies, clues)
       characters.ts
       strings.et.ts           # all text in Estonian

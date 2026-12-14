@@ -20,6 +20,7 @@ export const TOOL_LABEL: Record<Tool, { icon: string; name: string }> = {
   stetoskoop: { icon: '🩺', name: t('ref.tool.stetoskoop.name') },
   vererohk: { icon: '⏱️', name: t('ref.tool.vererohk.name') },
   spaatel: { icon: '🥄', name: t('ref.tool.spaatel.name') },
+  nagemine: { icon: '👁️', name: t('ref.tool.nagemine.name') },
 };
 
 export const DIAGNOSIS_LABEL: Record<Diagnosis, string> = {
@@ -29,6 +30,8 @@ export const DIAGNOSIS_LABEL: Record<Diagnosis, string> = {
   kopsupoletik: t('ref.dx.kopsupoletik'),
   infarkt: t('ref.dx.infarkt'),
   pohjus_tundmatu: t('ref.dx.pohjus_tundmatu'),
+  kriis: t('ref.dx.kriis'),
+  dokument: t('ref.dx.dokument'),
 };
 
 /** Ministeeriumi „lihtsustatud diagnostikatabel" (memo, päev 3). */
@@ -39,6 +42,8 @@ export const DIAGNOSIS_CHART: { dx: Diagnosis; signs: string; action: string }[]
   { dx: 'kopsupoletik', signs: t('ref.dxChart.3.signs'), action: t('ref.dxChart.3.action') },
   { dx: 'infarkt', signs: t('ref.dxChart.4.signs'), action: t('ref.dxChart.4.action') },
   { dx: 'pohjus_tundmatu', signs: t('ref.dxChart.5.signs'), action: t('ref.dxChart.5.action') },
+  { dx: 'kriis', signs: t('ref.dxChart.6.signs'), action: t('ref.dxChart.6.action') },
+  { dx: 'dokument', signs: t('ref.dxChart.7.signs'), action: t('ref.dxChart.7.action') },
 ];
 
 export const ID_CODE_HELP = [

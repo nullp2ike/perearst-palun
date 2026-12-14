@@ -138,8 +138,8 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
 }
 
 /** Mängib uue mängu algusest lõpuni (või kuni lõpuni, mis tuleb varem). */
-/** `audits: false` jätab Tervisekassa auditid vahele (nt auditi eelvaate jaoks, et ajalugu jääks alles). */
-export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean } = {}): GameRun {
+/** `audits: false` jätab Tervisekassa auditid vahele (nt auditi eelvaate jaoks, et ajalugu jääks alles). `days` peatab varem (päeva eelvaade). */
+export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean; days?: number } = {}): GameRun {
   const s = newGame();
   const r = rng(seed);
   const days: DayStats[] = [];
@@ -150,7 +150,7 @@ export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean } = {}
     return checkEnding(s);
   };
   let ending: string | undefined;
-  for (let i = 0; i < DAYS.length && !ending; i++) {
+  for (let i = 0; i < (opts.days ?? DAYS.length) && !ending; i++) {
     s.day = i + 1;
     // Audit tuleb hommikul enne tööpäeva.
     if (i > 0 && (ending = audit())) break;
@@ -158,7 +158,7 @@ export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean } = {}
     ending = checkEnding(s);
   }
   // Viimase päeva õhtul ületatud risk: audit enne kampaania lõppu.
-  ending ??= audit();
+  if (!opts.days) ending ??= audit();
   return { ending: ending ?? 'jatkub', days, audits, fates: resolveFates(s.flags).map((f) => ({ who: f.fate.who, tone: f.outcome.tone })), state: s };
 }
 

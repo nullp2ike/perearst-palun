@@ -17,7 +17,7 @@ export const RING_MINUTES = 40;
 /** Iga patsient, kes jäi päeva lõpuks vastu võtmata. */
 export const UNSEEN_PENALTY = -10;
 /** Saatekiri üle Tervisekassa eelarve. */
-export const OVER_BUDGET_AUDIT = 15;
+export const OVER_BUDGET_AUDIT = 10;
 
 export interface Citation {
   name: string;
@@ -159,7 +159,7 @@ export class DaySession {
     const b = this.current?.bribe;
     if (!b) return;
     applyEffects(this.s, b.accept);
-    this.bribed = true;
+    if (!b.small) this.bribed = true;
     this.result.log.push(t('desk.bribeLog', { item: b.item }));
   }
 

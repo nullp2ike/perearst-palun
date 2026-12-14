@@ -1,7 +1,7 @@
 import { patientSvg } from '../art/patient';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
-import { type Citation, CLOCK_SPEED, COST, DAY_LENGTH, DaySession, type DayResult } from '../rules/session';
+import { type Citation, CLOCK_SPEED, COST, DAY_LENGTH, DaySession, type DayResult, OVER_BUDGET_AUDIT } from '../rules/session';
 import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
@@ -342,7 +342,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         return;
       }
       const idDoc = current.documents.find((d) => d.kind === 'id');
-      const code = idDoc?.fields.find((f) => f.fact === 'id.kood')?.value ?? '—';
+      const code = current.dlSubject ? `${current.dlSubject.code} (${current.dlSubject.name})` : (idDoc?.fields.find((f) => f.fact === 'id.kood')?.value ?? '—');
       const entries = current.digilugu ?? [];
       if (dlToggle) {
         dlToggle.classList.remove('ping');
@@ -434,7 +434,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       setInspect(false);
       stampBtns.forEach((x) => (x.disabled = true));
       const { overBudget, citation: cite } = ses.decide(stamp, chosenDx || undefined);
-      if (overBudget) flash(scene, t('desk.overBudget'), 'neutral');
+      if (overBudget) flash(scene, t('desk.overBudget', { n: OVER_BUDGET_AUDIT }), 'neutral');
 
       // Tempel dokumendile
       const target = surface.querySelector('.doc-avaldus, .doc-retsept, .doc-saatekiri_soov, .doc-kliinik, .doc-muu') as HTMLElement | null;

@@ -1,0 +1,23 @@
+// Eesti keel · Triin Laur
+export const et = {
+  'triin.d9.wants': 'töövõimetusleht',
+  'triin.d9.lines.0.text': 'Tere. Palavik ja köha. Olen ise ka meditsiinitöötaja, ma tean, et see on gripp.',
+  'triin.d9.lines.1.text': 'Ma töötan MegaKliinikus, õena. Ma ei taha, et nemad mu lehte kirjutaksid. Seal… loetakse kõike.',
+  'triin.d9.documents.1.reason': 'Palavik, köha',
+  'triin.d9.exam.kraadiklaas.result': '38,5 °C',
+  'triin.d9.exam.stetoskoop.result': 'kopsud puhtad',
+  'triin.d9.exam.vererohk.result': '112/72 mmHg',
+  'triin.d9.exam.spaatel.result': 'kurk punane',
+  'triin.d9.followUps.0.question': 'Miks te ei taha, et MegaKliinik teie lehte kirjutaks?',
+  'triin.d9.followUps.0.answer': 'Seal on igal õel KPI. Haiguspäevad on miinus. Juhataja näeb kõike reaalajas.',
+  'triin.d9.followUps.1.question': 'Mitu patsienti teil seal päevas on?',
+  'triin.d9.followUps.1.answer': 'Kaksteist tunnis. Kui keegi räägib kauem kui viis minutit, tuleb süsteemist hoiatus.',
+  'triin.d9.followUps.2.question': 'Kas teil on veel kaebusi peale palaviku?',
+  'triin.d9.followUps.2.answer': 'Kõik valutab. Ja ma ei ole kolm nädalat maganud. See viimane pole gripi süü.',
+  'triin.d9.wrongReason': 'Palavik 38,5 °C ja kopsud puhtad = gripp, leht oli õigustatud.',
+  'triin.d9.reply.kinnita': 'Aitäh. Te kuulasite mind. Seal, kus ma töötan, ei kuula keegi kedagi.',
+  'triin.d9.reply.keeldu': 'Selge. Lähen siis palavikuga tööle. KPI on rahul.',
+  'triin.note_usaldab': 'Õhtul tuli sõnum tundmatult numbrilt: „Siin Triin, MegaKliiniku õde. Aitäh, et kuulasite. Kui te kunagi tahate teada, kuidas seal asjad päriselt käivad — küsige."',
+  'triin.fate1': 'Triin läks palavikuga tööle, sest KPI ei oota. Ta lahkus MegaKliinikust veebruaris ja ka meditsiinist. Nüüd müüb ta kosmeetikat.',
+  'triin.fate2': 'Triin Laur kirjutas jaanuaris uuesti: „Mul on teile midagi näidata. Mitte telefonis." Lugu jätkub.',
+};

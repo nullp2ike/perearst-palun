@@ -11,7 +11,7 @@ it('playtest', () => {
     const tones = r.fates.reduce<Record<string, number>>((acc, f) => ({ ...acc, [f.tone]: (acc[f.tone] ?? 0) + 1 }), {});
     console.log('fates:', JSON.stringify(tones));
   }
-  console.log('\n### Riigikogu vote on top of the day-5 state (gated to day 30 in the game)');
+  console.log('\n### Riigikogu vote on top of the final state (gated to day 30 in the game)');
   console.table(
     STRATEGIES.map((st) => {
       const r = simulate(st);

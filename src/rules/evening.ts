@@ -1,13 +1,14 @@
 // Õhtune arveldus ilma kasutajaliideseta. Õhtustseen (scenes/evening.ts) ja simulaator kasutavad mõlemad seda.
 import { ARCS } from '../content/arcs';
+import { DAYS } from '../content/days';
 import type { DayContent, ResistanceAction } from '../content/types';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
-import { applyFamily, dailyExpenses, dailyIncome, type EveningChoice, type LedgerLine } from './economy';
+import { applyFamily, applyRest, dailyExpenses, dailyIncome, type EveningChoice, type LedgerLine } from './economy';
 import type { DayResult } from './session';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
-export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis'] as const;
+export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis'] as const;
 
 /** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
 const NOTES = [...FLAG_NOTES.map((flag) => ({ flag, text: () => t(`flagNote.${flag}`) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
@@ -56,5 +57,8 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
   const actions = availableActions(day, s);
   s.money = closingBalance(s, ledger(s, r), choice, actionsCost(actions, chosen));
   for (const a of actions) if (chosen.has(a.id)) applyEffects(s, a.effects);
-  return applyFamily(s, choice);
+  const notes = applyFamily(s, choice);
+  const rest = applyRest(s, day.date, DAYS.find((d) => d.day === day.day + 1)?.date);
+  if (rest) notes.push(rest);
+  return notes;
 }

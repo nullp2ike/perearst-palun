@@ -14,6 +14,7 @@ export const FATES: Fate[] = [
     who: t('fate.mia.who'),
     look: { sex: 'N', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#e88aa8' },
     outcomes: [
+      { when: ['mia_pidu_kaisid'], text: t('fate.mia.pidu'), tone: 'good' },
       { when: ['mia_toodud'], text: t('fate.mia.toodud'), tone: 'good' },
       { when: ['mia_ema'], text: t('fate.mia.ema'), tone: 'neutral' },
       { when: ['mia_unustatud'], text: t('fate.mia.unustatud'), tone: 'bad' },

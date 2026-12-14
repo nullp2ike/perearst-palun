@@ -49,13 +49,16 @@ async function auditIfNeeded(s: GameState): Promise<string | undefined> {
   return checkEnding(s);
 }
 
-async function play(s: GameState) {
+/** `persist: false` (eelvaated) ei kirjuta ega kustuta salvestust. */
+async function play(s: GameState, persist = true) {
+  const store = persist ? save : () => {};
+  const forget = persist ? clearSave : () => {};
   while (s.day <= DAYS.length) {
     const day = DAYS[s.day - 1];
     await runMorning(stage, day);
     const audited = await auditIfNeeded(s);
     if (audited) {
-      clearSave();
+      forget();
       await runEnding(stage, audited, s);
       return;
     }
@@ -63,16 +66,16 @@ async function play(s: GameState) {
     await runEvening(stage, s, day, result);
     const end = checkEnding(s);
     if (end) {
-      clearSave();
+      forget();
       await runEnding(stage, end, s);
       return;
     }
     s.day++;
-    save(s);
+    store(s);
   }
   s.day = DAYS.length;
   const audited = await auditIfNeeded(s);
-  clearSave();
+  forget();
   if (audited) {
     await runEnding(stage, audited, s);
     return;
@@ -101,10 +104,21 @@ async function previewAudit() {
   history.replaceState(null, '', location.pathname);
 }
 
+/** `?paev=N`: hoolika mängija simuleeritud seis päevade 1…N−1 järel, mäng jätkub päevast N. Salvestust ei puututa. */
+async function previewDay(n: number) {
+  const { simulate, STRATEGIES } = await import('./sim/simulate');
+  const s = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, activist'))!, 1, { days: n - 1 }).state;
+  s.day = n;
+  history.replaceState(null, '', location.pathname);
+  await play(s, false);
+}
+
 async function main() {
   const params = new URLSearchParams(location.search);
   if (params.has('kuulamine')) await previewHearing();
   if (params.has('audit')) await previewAudit();
+  const day = Number(params.get('paev'));
+  if (day >= 1 && day <= DAYS.length) await previewDay(day);
   for (;;) {
     const saved = load();
     const choice = await runTitle(stage, !!saved);

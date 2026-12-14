@@ -67,7 +67,7 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'luure', speaker: 'mega', label: t('hearing.cl.luure.label'), text: t('hearing.cl.luure.text'),
-    refutedBy: ['spioon'], witnesses: ['kertu'], swing: 3,
+    refutedBy: ['spioon', 'andmeparing'], witnesses: ['kertu'], swing: 3,
     onRefuted: t('hearing.cl.luure.refuted'), onSilent: t('hearing.cl.luure.silent'),
   },
   {
@@ -89,6 +89,11 @@ export const CLAIMS: Claim[] = [
     id: 'kontroll', speaker: 'nounik', label: t('hearing.cl.kontroll.label'), text: t('hearing.cl.kontroll.text'),
     refutedBy: ['auditiakt'], witnesses: [], swing: 3, ifFlag: 'auditeeritud',
     onRefuted: t('hearing.cl.kontroll.refuted'), onSilent: t('hearing.cl.kontroll.silent'),
+  },
+  {
+    id: 'kinkekaart', speaker: 'mega', label: t('hearing.cl.kinkekaart.label'), text: t('hearing.cl.kinkekaart.text'),
+    refutedBy: [], witnesses: ['selts'], swing: 4, attack: true, ifFlag: 'mega_kinkekaart',
+    onRefuted: t('hearing.cl.kinkekaart.refuted'), onSilent: t('hearing.cl.kinkekaart.silent'),
   },
   {
     id: 'kaalumine', speaker: 'mega', label: t('hearing.cl.kaalumine.label'), text: t('hearing.cl.kaalumine.text'),
