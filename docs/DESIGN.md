@@ -94,7 +94,7 @@ doctor-please/
       rulebook.ts           # day → active rules
       evaluate.ts           # patient case + decision → correct/wrong + consequences
     content/
-      days/day01.ts…day10.ts  # schedule, memo, phone calls
+      days/day01.ts…day15.ts  # schedule, memo, phone calls
       patients/*.ts           # case data (docs, truth, lies, clues)
       characters.ts
       strings.et.ts           # all text in Estonian

@@ -126,6 +126,43 @@ export const asta: Arc = {
       bribe: { item: t('asta.d8.bribe.item'), text: t('asta.d8.bribe.text'), accept: { burnout: -3 }, small: true },
       reply: { kinnita: t('asta.d8.reply.kinnita'), keeldu: t('asta.d8.reply.keeldu') },
     },
+    {
+      day: 12, slot: 1,
+      id: 'd12-asta',
+      name: 'Asta Kägu',
+      look: ASTA_TERVE,
+      ifFlag: F.ravitud,
+      recurring: true,
+      maieNote: t('asta.d12.maie'),
+      wants: t('asta.d12.wants'),
+      lines: [
+        { text: t('asta.d12.lines.0.text') },
+        { text: t('asta.d12.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Asta Kägu', sex: 'N', born: '1952-07-30', expires: '15.06.2027', photo: photoOf(ASTA) }),
+        { kind: 'avaldus', title: t('asta.d12.documents.1.title'), fields: [{ label: t('asta.d12.documents.1.fields.0.label'), value: t('asta.d12.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('asta.d12.documents.1.fields.1.label'), value: t('asta.d12.documents.1.fields.1.value') }, { label: t('asta.d12.documents.1.fields.2.label'), value: t('asta.d12.documents.1.fields.2.value'), fact: 'avaldus.tasu' }] },
+      ],
+      digilugu: [
+        { date: '2026-06-20', text: t('asta.d12.digilugu.0.text') },
+        { date: '2026-12-17', text: t('asta.d12.digilugu.1.text') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('asta.d12.exam.kraadiklaas.result') },
+        vererohk: { result: t('asta.d12.exam.vererohk.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'ennetus',
+      followUps: [
+        { question: t('asta.d12.followUps.0.question'), answer: t('asta.d12.followUps.0.answer'), value: 'tühi' },
+        { question: t('asta.d12.followUps.1.question'), answer: t('asta.d12.followUps.1.answer'), value: 'tühi' },
+        { question: t('asta.d12.followUps.2.question'), answer: t('asta.d12.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('asta.d12.wrongReason'),
+      onWrong: { listSize: -5 },
+      bribe: { item: t('asta.d12.bribe.item'), text: t('asta.d12.bribe.text'), accept: { burnout: -2 }, small: true },
+      reply: { kinnita: t('asta.d12.reply.kinnita'), keeldu: t('asta.d12.reply.keeldu') },
+    },
   ],
   notes: [
     { flag: F.kopsud_ravimata, text: t('asta.note_kopsud_ravimata') },

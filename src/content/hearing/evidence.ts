@@ -25,6 +25,10 @@ export const EVIDENCE: EvidenceItem[] = [
   { id: 'spioon', title: t('hearing.ev.spioon.title'), desc: t('hearing.ev.spioon.desc'), from: 'spioon_nahtud' },
   { id: 'brosuur', title: t('hearing.ev.brosuur.title'), desc: t('hearing.ev.brosuur.desc'), from: 'mega_info' },
   { id: 'andmeparing', title: t('hearing.ev.andmeparing.title'), desc: t('hearing.ev.andmeparing.desc'), from: 'andmeparing_teatatud' },
+  { id: 'voltsavaldus', title: t('hearing.ev.voltsavaldus.title'), desc: t('hearing.ev.voltsavaldus.desc'), from: 'toend:voltsavaldus' },
+  { id: 'loosimine', title: t('hearing.ev.loosimine.title'), desc: t('hearing.ev.loosimine.desc'), from: 'toend:loosimine' },
+  { id: 'megaapp', title: t('hearing.ev.megaapp.title'), desc: t('hearing.ev.megaapp.desc'), from: 'toend:megaapp' },
+  { id: 'kpi', title: t('hearing.ev.kpi.title'), desc: t('hearing.ev.kpi.desc'), from: 'toend:kpi' },
   { id: 'auditiakt', title: t('hearing.ev.auditiakt.title'), desc: t('hearing.ev.auditiakt.desc'), from: 'audit_puhas' },
 ];
 

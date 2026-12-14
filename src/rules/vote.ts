@@ -6,10 +6,12 @@ import type { HearingResult } from './hearing';
 export const VOTE = {
   seats: 101,
   /** Säilitamise poolt enne kuulamist (erakondade seisukohad). Võiduks on vaja `majority`. */
-  baseAgainst: 38,
+  baseAgainst: 34,
   majority: 51,
   perWrong: 2,
   perAlly: 1,
+  /** Liitlastest tuleb kõige rohkem nii mitu häält: kuulamine peab loeb rohkem kui kontaktid. */
+  allyMax: 8,
   media: 3,
   /** Iga nii mitu patsienti üle/alla 1400 annab/võtab ühe hääle. */
   listStep: 25,
@@ -39,7 +41,7 @@ export function tallyVote(s: GameState, h: HearingResult): VoteTally {
     if (o.claim.attack && o.outcome !== 'refuted') lines.push({ reason: t('vote.attackLost', { label: o.claim.label }), votes: -o.claim.swing });
   }
   if (h.wrong) lines.push({ reason: t('vote.credibility', { n: h.wrong }), votes: -h.wrong * VOTE.perWrong });
-  if (s.allies) lines.push({ reason: t('vote.allies', { n: s.allies }), votes: s.allies * VOTE.perAlly });
+  if (s.allies) lines.push({ reason: t('vote.allies', { n: s.allies }), votes: Math.min(s.allies * VOTE.perAlly, VOTE.allyMax) });
   if (s.flags.includes('toendid_ajakirjanikule')) lines.push({ reason: t('vote.media'), votes: VOTE.media });
   const list = Math.trunc((s.listSize - VOTE.listBase) / VOTE.listStep);
   if (list) lines.push({ reason: t('vote.list', { n: s.listSize }), votes: list });

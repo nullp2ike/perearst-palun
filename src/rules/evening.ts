@@ -4,11 +4,11 @@ import { DAYS } from '../content/days';
 import type { DayContent, ResistanceAction } from '../content/types';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
-import { applyFamily, applyRest, dailyExpenses, dailyIncome, type EveningChoice, type LedgerLine } from './economy';
+import { applyFamily, applyNewMonth, applyPoaching, applyRest, dailyExpenses, dailyIncome, type EveningChoice, type LedgerLine } from './economy';
 import type { DayResult } from './session';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
-export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis'] as const;
+export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis', 'artikkel_ilmus', 'ohtune_vastuvott', 'avaldused_teatatud', 'apiblogi', 'keeldus_teist_korda', 'leida_jaab', 'leida_myys'] as const;
 
 /** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
 const NOTES = [...FLAG_NOTES.map((flag) => ({ flag, text: () => t(`flagNote.${flag}`) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
@@ -58,7 +58,7 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
   s.money = closingBalance(s, ledger(s, r), choice, actionsCost(actions, chosen));
   for (const a of actions) if (chosen.has(a.id)) applyEffects(s, a.effects);
   const notes = applyFamily(s, choice);
-  const rest = applyRest(s, day.date, DAYS.find((d) => d.day === day.day + 1)?.date);
-  if (rest) notes.push(rest);
+  const next = DAYS.find((d) => d.day === day.day + 1)?.date;
+  for (const note of [applyPoaching(s, day.poaching, r.unseen), applyRest(s, day.date, next), applyNewMonth(s, day.date, next)]) if (note) notes.push(note);
   return notes;
 }

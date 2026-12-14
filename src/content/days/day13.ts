@@ -1,0 +1,240 @@
+import { t } from '../../i18n';
+import { HAIR, SKIN } from '../../art/patient';
+import { idCard, photoOf, sickNote } from '../helpers';
+import type { DayContent, Look } from '../types';
+import { RULES_D12 } from './day12';
+
+export const RULES_D13 = [
+  ...RULES_D12,
+  t('d13.rules.1'),
+  t('d13.rules.2'),
+];
+
+const ELMAR: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#5d4037', glasses: true };
+const KADRI: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#e67e22' };
+const LEMBIT: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#95a5a6' };
+const KART: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#e0218a' };
+const VIIVE: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'nutt', shirt: '#2980b9', pale: true };
+const OSKAR: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'salk', shirt: '#1abc9c' };
+
+export const day13: DayContent = {
+  day: 13,
+  date: '2027-01-06',
+  weekday: t('d13.weekday'),
+  newspaper: {
+    masthead: t('d13.newspaper.masthead'),
+    headline: t('d13.newspaper.headline'),
+    sub: t('d13.newspaper.sub'),
+    side: [
+      t('d13.newspaper.side.0'),
+      t('d13.newspaper.side.1'),
+      t('d13.newspaper.side.2'),
+      t('d13.newspaper.side.3'),
+    ],
+  },
+  memoTitle: t('d13.memoTitle'),
+  memo: [
+    t('d13.memo.0'),
+    t('d13.memo.1'),
+    t('d13.memo.2'),
+  ],
+  rules: RULES_D13,
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
+  digilugu: true,
+  diagnosis: true,
+  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus'],
+  budget: true,
+  patients: [
+    {
+      id: 'd13-elmar',
+      name: 'Elmar Rand',
+      look: ELMAR,
+      wants: t('d13.elmar.wants'),
+      lines: [
+        { text: t('d13.elmar.lines.0.text'), fact: 'elmar.allkiri', factLabel: t('d13.elmar.lines.0.factLabel') },
+        { text: t('d13.elmar.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Elmar Rand', sex: 'M', born: '1941-02-17', expires: '30.06.2027', photo: photoOf(ELMAR) }),
+        { kind: 'avaldus', title: t('d13.elmar.documents.1.title'), fields: [{ label: t('d13.elmar.documents.1.fields.0.label'), value: t('d13.elmar.documents.1.fields.0.value') }, { label: t('d13.elmar.documents.1.fields.1.label'), value: t('d13.elmar.documents.1.fields.1.value'), fact: 'avaldus.kood' }, { label: t('d13.elmar.documents.1.fields.2.label'), value: t('d13.elmar.documents.1.fields.2.value'), fact: 'avaldus.allkiri' }, { label: t('d13.elmar.documents.1.fields.3.label'), value: t('d13.elmar.documents.1.fields.3.value') }, { label: t('d13.elmar.documents.1.fields.4.label'), value: t('d13.elmar.documents.1.fields.4.value') }], evidence: true, evidenceId: 'voltsavaldus' },
+      ],
+      discrepancies: [
+        { facts: ['avaldus.kood', 'id.kood'], question: t('d13.elmar.discrepancies.0.question'), answer: t('d13.elmar.discrepancies.0.answer') },
+      ],
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d13.elmar.followUps.0.question'), answer: t('d13.elmar.followUps.0.answer'), value: 'abi' },
+        { question: t('d13.elmar.followUps.1.question'), answer: t('d13.elmar.followUps.1.answer'), value: 'abi' },
+        { question: t('d13.elmar.followUps.2.question'), answer: t('d13.elmar.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d13.elmar.wrongReason'),
+      onWrong: { listSize: -5, auditRisk: 8 },
+      reply: { keeldu: t('d13.elmar.reply.keeldu'), kinnita: t('d13.elmar.reply.kinnita') },
+    },
+    {
+      id: 'd13-kadri',
+      name: 'Kadri Mänd',
+      look: KADRI,
+      wants: t('d13.kadri.wants'),
+      lines: [
+        { text: t('d13.kadri.lines.0.text'), fact: 'kadri.soov', factLabel: t('d13.kadri.lines.0.factLabel') },
+        { text: t('d13.kadri.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Kadri Mänd', sex: 'N', born: '1988-09-30', expires: '12.12.2031', photo: photoOf(KADRI) }),
+        { kind: 'avaldus', title: t('d13.kadri.documents.1.title'), fields: [{ label: t('d13.kadri.documents.1.fields.0.label'), value: t('d13.kadri.documents.1.fields.0.value') }, { label: t('d13.kadri.documents.1.fields.1.label'), value: t('d13.kadri.documents.1.fields.1.value'), fact: 'avaldus.kood' }, { label: t('d13.kadri.documents.1.fields.2.label'), value: t('d13.kadri.documents.1.fields.2.value'), fact: 'avaldus.allkiri' }, { label: t('d13.kadri.documents.1.fields.3.label'), value: t('d13.kadri.documents.1.fields.3.value') }, { label: t('d13.kadri.documents.1.fields.4.label'), value: t('d13.kadri.documents.1.fields.4.value') }] },
+      ],
+      correct: ['kinnita'],
+      diagnosis: 'dokument',
+      followUps: [
+        { question: t('d13.kadri.followUps.0.question'), answer: t('d13.kadri.followUps.0.answer'), value: 'tühi' },
+        { question: t('d13.kadri.followUps.1.question'), answer: t('d13.kadri.followUps.1.answer'), value: 'tühi' },
+        { question: t('d13.kadri.followUps.2.question'), answer: t('d13.kadri.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d13.kadri.wrongReason'),
+      onCorrect: { listSize: -1 },
+      onWrong: { auditRisk: 8 },
+      reply: { kinnita: t('d13.kadri.reply.kinnita'), keeldu: t('d13.kadri.reply.keeldu') },
+    },
+    {
+      id: 'd13-lembit',
+      name: 'Lembit Ots',
+      look: LEMBIT,
+      wants: t('d13.lembit.wants'),
+      lines: [
+        { text: t('d13.lembit.lines.0.text') },
+        { text: t('d13.lembit.lines.1.text'), fact: 'lembit.soov', factLabel: t('d13.lembit.lines.1.factLabel') },
+      ],
+      documents: [
+        idCard({ name: 'Lembit Ots', sex: 'M', born: '1949-11-03', expires: '25.10.2028', photo: photoOf(LEMBIT) }),
+        { kind: 'avaldus', title: t('d13.lembit.documents.1.title'), fields: [{ label: t('d13.lembit.documents.1.fields.0.label'), value: t('d13.lembit.documents.1.fields.0.value') }, { label: t('d13.lembit.documents.1.fields.1.label'), value: t('d13.lembit.documents.1.fields.1.value'), fact: 'avaldus.kood' }, { label: t('d13.lembit.documents.1.fields.2.label'), value: t('d13.lembit.documents.1.fields.2.value'), fact: 'avaldus.allkiri' }, { label: t('d13.lembit.documents.1.fields.3.label'), value: t('d13.lembit.documents.1.fields.3.value') }, { label: t('d13.lembit.documents.1.fields.4.label'), value: t('d13.lembit.documents.1.fields.4.value') }] },
+      ],
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d13.lembit.followUps.0.question'), answer: t('d13.lembit.followUps.0.answer'), value: 'abi' },
+        { question: t('d13.lembit.followUps.1.question'), answer: t('d13.lembit.followUps.1.answer'), value: 'tühi' },
+        { question: t('d13.lembit.followUps.2.question'), answer: t('d13.lembit.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d13.lembit.wrongReason'),
+      onWrong: { listSize: -5, auditRisk: 5 },
+      reply: { keeldu: t('d13.lembit.reply.keeldu') },
+    },
+    {
+      id: 'd13-kart',
+      name: 'Kärt Roos',
+      look: KART,
+      maieNote: t('d13.kart.maie'),
+      wants: t('d13.kart.wants'),
+      lines: [
+        { text: t('d13.kart.lines.0.text') },
+        { text: t('d13.kart.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Kärt Roos', sex: 'N', born: '1990-04-04', expires: '01.04.2032', photo: photoOf(KART) }),
+        { kind: 'kliinik', title: t('d13.kart.documents.1.title'), fields: [{ label: t('d13.kart.documents.1.fields.0.label'), value: t('d13.kart.documents.1.fields.0.value') }, { label: t('d13.kart.documents.1.fields.1.label'), value: t('d13.kart.documents.1.fields.1.value') }, { label: t('d13.kart.documents.1.fields.2.label'), value: t('d13.kart.documents.1.fields.2.value') }], evidence: true, evidenceId: 'loosimine' },
+      ],
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d13.kart.followUps.0.question'), answer: t('d13.kart.followUps.0.answer'), value: 'abi' },
+        { question: t('d13.kart.followUps.1.question'), answer: t('d13.kart.followUps.1.answer'), value: 'abi' },
+        { question: t('d13.kart.followUps.2.question'), answer: t('d13.kart.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d13.kart.wrongReason'),
+      onWrong: { listSize: -30, auditRisk: 10 },
+      bribe: { item: t('d13.kart.bribe.item'), text: t('d13.kart.bribe.text'), accept: { auditRisk: 15, burnout: -3, flag: 'mega_kohvimasin' } },
+      reply: { keeldu: t('d13.kart.reply.keeldu'), kinnita: t('d13.kart.reply.kinnita') },
+    },
+    {
+      id: 'd13-viive',
+      name: 'Viive Mägi',
+      look: VIIVE,
+      wants: t('d13.viive.wants'),
+      lines: [
+        { text: t('d13.viive.lines.0.text') },
+        { text: t('d13.viive.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Viive Mägi', sex: 'N', born: '1972-07-15', expires: '19.08.2029', photo: photoOf(VIIVE) }),
+        sickNote('Viive Mägi', t('d13.viive.documents.1.reason'), 5),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d13.viive.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d13.viive.exam.stetoskoop.result') },
+        vererohk: { result: t('d13.viive.exam.vererohk.result') },
+        spaatel: { result: t('d13.viive.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'gripp',
+      followUps: [
+        { question: t('d13.viive.followUps.0.question'), answer: t('d13.viive.followUps.0.answer'), value: 'abi' },
+        { question: t('d13.viive.followUps.1.question'), answer: t('d13.viive.followUps.1.answer'), value: 'abi' },
+        { question: t('d13.viive.followUps.2.question'), answer: t('d13.viive.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d13.viive.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { kinnita: t('d13.viive.reply.kinnita'), keeldu: t('d13.viive.reply.keeldu') },
+    },
+    {
+      id: 'd13-oskar',
+      name: 'Oskar Rüütel',
+      look: OSKAR,
+      wants: t('d13.oskar.wants'),
+      lines: [
+        { text: t('d13.oskar.lines.0.text') },
+        { text: t('d13.oskar.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Oskar Rüütel', sex: 'M', born: '2001-02-09', expires: '07.03.2031', photo: photoOf(OSKAR) }),
+        sickNote('Oskar Rüütel', t('d13.oskar.documents.1.reason'), 3),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d13.oskar.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d13.oskar.exam.stetoskoop.result') },
+        vererohk: { result: t('d13.oskar.exam.vererohk.result') },
+        spaatel: { result: t('d13.oskar.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'kulmetus',
+      followUps: [
+        { question: t('d13.oskar.followUps.0.question'), answer: t('d13.oskar.followUps.0.answer'), value: 'abi' },
+        { question: t('d13.oskar.followUps.1.question'), answer: t('d13.oskar.followUps.1.answer'), value: 'abi' },
+        { question: t('d13.oskar.followUps.2.question'), answer: t('d13.oskar.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d13.oskar.wrongReason'),
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t('d13.oskar.reply.kinnita'), keeldu: t('d13.oskar.reply.keeldu') },
+    },
+  ],
+  calls: [
+    {
+      atMinute: 330,
+      caller: t('d13.calls.0.caller'),
+      text: t('d13.calls.0.text'),
+      options: [
+        { label: t('d13.calls.0.options.0.label'), reply: t('d13.calls.0.options.0.reply'), effects: { burnout: -2 } },
+        { label: t('d13.calls.0.options.1.label'), reply: t('d13.calls.0.options.1.reply') },
+      ],
+      ignore: { note: t('d13.calls.0.ignore.note') },
+      cost: 5,
+    },
+  ],
+  resistance: [
+    {
+      id: 'd13-terviseamet',
+      label: t('d13.resistance.terviseamet.label'),
+      desc: t('d13.resistance.terviseamet.desc'),
+      effects: { allies: 1, listSize: 15, flag: 'avaldused_teatatud' },
+      ifFlag: 'toend:voltsavaldus',
+    },
+    {
+      id: 'd13-kirjad',
+      label: t('d13.resistance.kirjad.label'),
+      desc: t('d13.resistance.kirjad.desc'),
+      cost: 15,
+      effects: { listSize: 12, burnout: 2 },
+    },
+  ],
+  poaching: 20,
+  eveningNote: t('d13.eveningNote'),
+};

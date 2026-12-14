@@ -79,8 +79,13 @@ describe('tallyVote', () => {
     expect(tallyVote(newGame(), attackLost).against).toBe(base - claim('angerjas').swing);
   });
 
+  it('liitlastest tuleb kõige rohkem VOTE.allyMax häält', () => {
+    const base = tallyVote(newGame(), none).against;
+    expect(tallyVote({ ...newGame(), allies: 30 }, none).against).toBe(base + VOTE.allyMax);
+  });
+
   it('read liituvad kokku ja lõpp sõltub tulemusest ning läbipõlemisest', () => {
-    const s = { ...newGame(), allies: 20 };
+    const s = { ...newGame(), allies: 20, listSize: 1900 };
     const v = tallyVote(s, none);
     expect(v.lines.reduce((sum, l) => sum + l.votes, 0)).toBe(v.against);
     expect(v.against + v.for).toBe(VOTE.seats);

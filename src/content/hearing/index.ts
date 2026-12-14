@@ -96,6 +96,31 @@ export const CLAIMS: Claim[] = [
     onRefuted: t('hearing.cl.kinkekaart.refuted'), onSilent: t('hearing.cl.kinkekaart.silent'),
   },
   {
+    id: 'vabatahtlik', speaker: 'mega', label: t('hearing.cl.vabatahtlik.label'), text: t('hearing.cl.vabatahtlik.text'),
+    refutedBy: ['voltsavaldus', 'loosimine'], witnesses: ['kertu'], swing: 5,
+    onRefuted: t('hearing.cl.vabatahtlik.refuted'), onSilent: t('hearing.cl.vabatahtlik.silent'),
+  },
+  {
+    id: 'digi', speaker: 'nounik', label: t('hearing.cl.digi.label'), text: t('hearing.cl.digi.text'),
+    refutedBy: ['megaapp'], witnesses: ['blogi'], swing: 4,
+    onRefuted: t('hearing.cl.digi.refuted'), onSilent: t('hearing.cl.digi.silent'),
+  },
+  {
+    id: 'kvaliteet', speaker: 'mega', label: t('hearing.cl.kvaliteet.label'), text: t('hearing.cl.kvaliteet.text'),
+    refutedBy: ['kpi'], witnesses: ['selts'], swing: 4,
+    onRefuted: t('hearing.cl.kvaliteet.refuted'), onSilent: t('hearing.cl.kvaliteet.silent'),
+  },
+  {
+    id: 'kohvimasin', speaker: 'saadik', label: t('hearing.cl.kohvimasin.label'), text: t('hearing.cl.kohvimasin.text'),
+    refutedBy: [], witnesses: ['selts'], swing: 3, attack: true, ifFlag: 'mega_kohvimasin',
+    onRefuted: t('hearing.cl.kohvimasin.refuted'), onSilent: t('hearing.cl.kohvimasin.silent'),
+  },
+  {
+    id: 'leida', speaker: 'mega', label: t('hearing.cl.leida.label'), text: t('hearing.cl.leida.text'),
+    refutedBy: [], witnesses: ['selts', 'blogi'], swing: 4, attack: true, ifFlag: 'leida_myys',
+    onRefuted: t('hearing.cl.leida.refuted'), onSilent: t('hearing.cl.leida.silent'),
+  },
+  {
     id: 'kaalumine', speaker: 'mega', label: t('hearing.cl.kaalumine.label'), text: t('hearing.cl.kaalumine.text'),
     refutedBy: [], witnesses: [], swing: 3, attack: true, ifFlag: 'loobumine_kaalumisel',
     onRefuted: t('hearing.cl.kaalumine.refuted'), onSilent: t('hearing.cl.kaalumine.silent'),

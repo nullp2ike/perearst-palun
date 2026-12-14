@@ -89,6 +89,40 @@ export function applyRest(s: GameState, date: string, next: string | undefined):
   return t(off > 2 ? 'family.restLong' : 'family.rest', { n: off });
 }
 
+/** Tervisekassa kuu-eelarve saatekirjadele; uue kuu esimesel tööpäeval algab uuesti. */
+export const MONTHLY_BUDGET = 180;
+
+/** Uus kuu järgmisel tööpäeval → eelarve täis. Tagastab öise teate või undefined. */
+export function applyNewMonth(s: GameState, date: string, next: string | undefined): string | undefined {
+  if (!next || next.slice(0, 7) === date.slice(0, 7)) return undefined;
+  s.budget = MONTHLY_BUDGET;
+  return t('family.newMonth', { n: MONTHLY_BUDGET });
+}
+
+/** Ülemeelitamine: iga vastuvõtmata patsient läheb üle tee. */
+export const POACH_PER_UNSEEN = 4;
+/** Õhtune vastuvõtt hoiab patsiente, aga väsitab. */
+export const EVENING_HOURS_SAVE = 8;
+export const EVENING_HOURS_BURNOUT = 2;
+/** Liitlased (seltsi, blogi, kolleegide toetus) kaitsevad kuni nii mitme patsiendi võrra. */
+export const ALLY_SAVE_MAX = 5;
+
+/** Mitu patsienti MegaKliinik täna õhtul üle meelitab. */
+export function poachingLoss(s: GameState, base: number | undefined, unseen: number): number {
+  if (!base) return 0;
+  const evening = s.flags.includes('ohtune_vastuvott') ? EVENING_HOURS_SAVE : 0;
+  return Math.max(0, base + unseen * POACH_PER_UNSEEN - evening - Math.min(s.allies, ALLY_SAVE_MAX));
+}
+
+/** Rakendab ülemeelitamise. Tagastab öise teate või undefined. */
+export function applyPoaching(s: GameState, base: number | undefined, unseen: number): string | undefined {
+  if (!base) return undefined;
+  const loss = poachingLoss(s, base, unseen);
+  if (s.flags.includes('ohtune_vastuvott')) s.burnout = Math.min(100, s.burnout + EVENING_HOURS_BURNOUT);
+  s.listSize = Math.max(0, s.listSize - loss);
+  return loss ? t('family.poached', { n: loss }) : t('family.poachedNone');
+}
+
 /** Lõpud, mis käivituvad näitajate piirväärtustest (kontrollitakse igal õhtul selles järjekorras). */
 export const ENDING_RULES: { ending: string; stat: string; test: string; hit: (s: GameState) => boolean }[] = [
   { ending: 'labipolemine', stat: 'Läbipõlemine', test: '≥ 100', hit: (s) => s.burnout >= 100 },

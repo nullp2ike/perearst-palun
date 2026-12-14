@@ -147,3 +147,31 @@ describe('vabad päevad', () => {
     expect(s.burnout).toBe(50 - 6 * REST_PER_DAY_OFF);
   });
 });
+
+describe('MegaKliiniku filiaal ja uus kuu', () => {
+  it('ülemeelitamine kasvab vastuvõtmata patsientidega ja kahaneb õhtuse vastuvõtu ning liitlastega', async () => {
+    const { applyPoaching, poachingLoss, ALLY_SAVE_MAX, EVENING_HOURS_BURNOUT, EVENING_HOURS_SAVE, POACH_PER_UNSEEN } = await import('../src/rules/economy');
+    const s = newGame();
+    expect(poachingLoss(s, undefined, 3)).toBe(0);
+    expect(poachingLoss(s, 20, 0)).toBe(20);
+    expect(poachingLoss(s, 20, 2)).toBe(20 + 2 * POACH_PER_UNSEEN);
+    s.allies = 50;
+    expect(poachingLoss(s, 20, 0)).toBe(20 - ALLY_SAVE_MAX);
+    s.flags.push('ohtune_vastuvott');
+    expect(poachingLoss(s, 20, 0)).toBe(20 - ALLY_SAVE_MAX - EVENING_HOURS_SAVE);
+    const before = { list: s.listSize, burnout: s.burnout };
+    expect(applyPoaching(s, 20, 0)).toBeTruthy();
+    expect(s.listSize).toBe(before.list - (20 - ALLY_SAVE_MAX - EVENING_HOURS_SAVE));
+    expect(s.burnout).toBe(before.burnout + EVENING_HOURS_BURNOUT);
+  });
+
+  it('uue kuu esimesel tööpäeval on eelarve jälle täis', async () => {
+    const { applyNewMonth, MONTHLY_BUDGET } = await import('../src/rules/economy');
+    const s = newGame();
+    s.budget = 0;
+    expect(applyNewMonth(s, '2026-12-28', '2026-12-29')).toBeUndefined();
+    expect(s.budget).toBe(0);
+    expect(applyNewMonth(s, '2026-12-29', '2027-01-04')).toBeTruthy();
+    expect(s.budget).toBe(MONTHLY_BUDGET);
+  });
+});

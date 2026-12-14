@@ -2,7 +2,7 @@ import type { Sex } from '../rules/idCode';
 
 export type Stamp = 'kinnita' | 'keeldu' | 'saatekiri' | 'kiirabi';
 export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel' | 'nagemine';
-export type Diagnosis = 'terve' | 'kulmetus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument';
+export type Diagnosis = 'terve' | 'kulmetus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument' | 'ennetus';
 
 export interface Look {
   sex: Sex;
@@ -188,6 +188,8 @@ export interface DayContent {
   calls: PhoneCall[];
   /** Õhtused perekonnasündmused jms. */
   eveningNote?: string;
+  /** MegaKliiniku filiaal meelitab sel õhtul üle nii mitu nimistupatsienti (enne kaitseid). */
+  poaching?: number;
   /** Õhtul vastupanulaual saadaolevad tegevused. */
   resistance?: ResistanceAction[];
 }

@@ -1,13 +1,14 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
-import { idCard, photoOf, sickNote } from '../../helpers';
+import { idCard, photoOf, rxRenewal, sickNote } from '../../helpers';
 import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
 /** Loo lipud: kasuta `F.nimi`, mitte stringi — kirjaviga annab tüübivea. */
-export const F = arcFlags('triin', ['keelatud', 'usaldab'] as const);
+export const F = arcFlags('triin', ['andis', 'keelatud', 'usaldab'] as const);
 
 const TRIIN: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#e7a1c0', pale: true };
+const TRIIN_TERVE: Look = { ...TRIIN, pale: false };
 
 
 export const triin: Arc = {
@@ -47,12 +48,51 @@ export const triin: Arc = {
       onWrong: { flag: F.keelatud, listSize: -5 },
       reply: { kinnita: t('triin.d9.reply.kinnita'), keeldu: t('triin.d9.reply.keeldu') },
     },
+    {
+      day: 15, slot: 0,
+      id: 'd15-triin',
+      name: 'Triin Laur',
+      look: TRIIN_TERVE,
+      ifFlag: F.usaldab,
+      recurring: true,
+      maieNote: t('triin.d15.maie'),
+      wants: t('triin.d15.wants'),
+      lines: [
+        { text: t('triin.d15.lines.0.text') },
+        { text: t('triin.d15.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Triin Laur', sex: 'N', born: '1996-02-14', expires: '07.07.2031', photo: photoOf(TRIIN) }),
+        rxRenewal('Triin Laur', t('triin.d15.documents.1.drug')),
+        { kind: 'kliinik', title: t('triin.d15.documents.2.title'), fields: [{ label: t('triin.d15.documents.2.fields.0.label'), value: t('triin.d15.documents.2.fields.0.value') }, { label: t('triin.d15.documents.2.fields.1.label'), value: t('triin.d15.documents.2.fields.1.value') }, { label: t('triin.d15.documents.2.fields.2.label'), value: t('triin.d15.documents.2.fields.2.value') }, { label: t('triin.d15.documents.2.fields.3.label'), value: t('triin.d15.documents.2.fields.3.value') }], evidence: true, evidenceId: 'kpi' },
+      ],
+      digilugu: [
+        { date: '2023-04-11', text: t('triin.d15.digilugu.0.text'), fact: 'dl.astma' },
+        { date: '2026-12-28', text: t('triin.d15.digilugu.1.text') },
+      ],
+      exam: {
+        stetoskoop: { result: t('triin.d15.exam.stetoskoop.result') },
+        kraadiklaas: { result: t('triin.d15.exam.kraadiklaas.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'dokument',
+      followUps: [
+        { question: t('triin.d15.followUps.0.question'), answer: t('triin.d15.followUps.0.answer'), value: 'tühi' },
+        { question: t('triin.d15.followUps.1.question'), answer: t('triin.d15.followUps.1.answer'), value: 'tühi' },
+        { question: t('triin.d15.followUps.2.question'), answer: t('triin.d15.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('triin.d15.wrongReason'),
+      onCorrect: { flag: F.andis },
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t('triin.d15.reply.kinnita'), keeldu: t('triin.d15.reply.keeldu') },
+    },
   ],
   notes: [
     { flag: F.usaldab, text: t('triin.note_usaldab') },
   ],
   fates: [
     { when: [F.keelatud], tone: 'bad', text: t('triin.fate1') },
+    { when: [F.andis], tone: 'good', text: t('triin.fate3') },
     { when: [F.usaldab], tone: 'good', text: t('triin.fate2') },
   ],
 };

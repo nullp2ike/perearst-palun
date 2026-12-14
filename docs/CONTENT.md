@@ -4,7 +4,7 @@
 
 ```
 src/content/
-  days/day01.ts … day10.ts   day settings (memo, newspaper, rules, stamps, tools)
+  days/day01.ts … day15.ts   day settings (memo, newspaper, rules, stamps, tools)
                              + one-off patients and general phone calls
   arcs/<id>/index.ts         one recurring character: all visits, calls,
                              evening notes and end-screen fates
@@ -111,7 +111,7 @@ Working people are insured, so uninsured cases are people outside work (a closed
 
 ## Riigikogu hearing and vote
 
-The campaign ends with a Riigikogu committee hearing on lifting the ownership restriction, followed by the vote. It runs after the last day only once the game has `HEARING_DAY` (30) days (`src/rules/hearing.ts`), so the current 10-day game doesn't reach it. To try it, open the game with `?kuulamine`: it plays the hearing on the end state of the simulated "perfect, activist" player and doesn't touch the save.
+The campaign ends with a Riigikogu committee hearing on lifting the ownership restriction, followed by the vote. It runs after the last day only once the game has `HEARING_DAY` (30) days (`src/rules/hearing.ts`), so the current 15-day game doesn't reach it. To try it, open the game with `?kuulamine`: it plays the hearing on the end state of the simulated "perfect, activist" player and doesn't touch the save.
 
 - **Evidence** (`src/content/hearing/evidence.ts`): named items, each granted by a flag.
   - A MegaKliinik document becomes evidence with `megaNote(title, fields, evidenceId)`. Copying it at the desk sets `toend:<id>`.
@@ -157,3 +157,8 @@ When the evening audit risk is `AUDIT.threshold` (50) or more, the next morning 
 - a fate on the end screen
 
 If you add a flag that code reads directly (like `toendid_ajakirjanikule` in the vote), add it to the test's list.
+
+## MegaKliinik's branch: poaching
+
+From day 11 the branch across the street takes patients from your list every evening. A day sets `poaching` (base loss); `poachingLoss` in `src/rules/economy.ts` adds `POACH_PER_UNSEEN` per patient left in the waiting room and subtracts the evening-hours flag `ohtune_vastuvott` (`EVENING_HOURS_SAVE`, but it costs `EVENING_HOURS_BURNOUT` every evening) and allies (up to `ALLY_SAVE_MAX`). The night screen shows how many left. The monthly Tervisekassa budget (`MONTHLY_BUDGET`) refills when the next workday is in a new month.
+

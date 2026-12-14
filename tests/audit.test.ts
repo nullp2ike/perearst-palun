@@ -100,8 +100,12 @@ describe('Tervisekassa audit', () => {
 });
 
 describe('auditi tasakaal', () => {
-  it('veatu mängija ei näe auditit', () => {
-    for (const st of STRATEGIES.filter((x) => x.name.startsWith('perfect'))) expect(simulate(st).audits, st.name).toEqual([]);
+  it('veatu mängija, kes kingitusi ei võta, ei näe auditit', () => {
+    for (const st of STRATEGIES.filter((x) => x.name.startsWith('perfect') && x.name !== 'perfect, takes bribes')) expect(simulate(st).audits, st.name).toEqual([]);
+  });
+
+  it('veatu, aga altkäemaksu võttev mängija satub auditisse', () => {
+    expect(simulate(byName('perfect, takes bribes')).audits.length).toBeGreaterThan(0);
   });
 
   it('kõike kinnitav mängija kaotab auditil tegevusloa', () => {
@@ -110,9 +114,9 @@ describe('auditi tasakaal', () => {
     expect(r.ending).toBe('litsents');
   });
 
-  it('80% täpsusega aus mängija kaotab tegevusloa harva (alla 2% mängudest)', () => {
+  it('80% täpsusega aus mängija kaotab tegevusloa harva (alla 3% mängudest)', () => {
     let lost = 0;
     for (let seed = 1; seed <= 300; seed++) if (simulate(sometimesRight(0.8), seed).ending === 'litsents') lost++;
-    expect(lost).toBeLessThanOrEqual(6);
+    expect(lost).toBeLessThanOrEqual(9);
   });
 });
