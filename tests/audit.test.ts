@@ -1,0 +1,116 @@
+import { describe, expect, it } from 'vitest';
+import { DAYS } from '../src/content/days';
+import type { PatientCase } from '../src/content/types';
+import { applyAudit, AUDIT, AuditSession, findingCount, findingsFor, needsAudit, supportOf } from '../src/rules/audit';
+import { checkEnding } from '../src/rules/economy';
+import { simulate, simulateAudit, sometimesRight, STRATEGIES } from '../src/sim/simulate';
+import { newGame, type DecisionRecord, type GameState } from '../src/state/gameState';
+
+const byName = (prefix: string) => STRATEGIES.find((s) => s.name.startsWith(prefix))!;
+const allCases = DAYS.flatMap((d) => d.patients.map((p) => ({ day: d.day, p })));
+const find = (pred: (p: PatientCase) => boolean) => allCases.find(({ p }) => pred(p))!;
+
+function stateWith(records: Partial<DecisionRecord>[], risk = 95): GameState {
+  const s = newGame();
+  s.auditRisk = risk;
+  s.history = records.map((r) => ({ day: 3, caseId: 'd3-tiit', stamp: 'kinnita', correct: true, overBudget: false, bribe: false, ...r }));
+  return s;
+}
+
+describe('Tervisekassa audit', () => {
+  it('tuleb ainult siis, kui risk ületab piiri', () => {
+    expect(needsAudit({ ...newGame(), auditRisk: AUDIT.threshold - 1 })).toBe(false);
+    expect(needsAudit({ ...newGame(), auditRisk: AUDIT.threshold })).toBe(true);
+  });
+
+  it('vaatab üle ainult kulutusi: vale keeldumine pole leid, vale kinnitus on', () => {
+    const f = findingsFor(stateWith([{ stamp: 'keeldu', correct: false }, { stamp: 'kinnita', correct: false }, { stamp: 'kinnita', correct: true }]));
+    expect(f.map((x) => x.record.stamp)).toEqual(['kinnita']);
+  });
+
+  it('leidude arv sõltub riskist ja altkäemaks tuleb esimesena', () => {
+    expect([findingCount(50), findingCount(75), findingCount(95)]).toEqual([2, 3, 4]);
+    const recs = Array.from({ length: 6 }, () => ({ correct: false }));
+    expect(findingsFor(stateWith(recs, 60))).toHaveLength(2);
+    const f = findingsFor(stateWith([...recs, { bribe: true }], 95));
+    expect(f).toHaveLength(4);
+    expect(f[0].kind).toBe('altkaemaks');
+  });
+
+  it('õige otsus õige tõendiga kaob; vale põhjendus on tõsine; tunnistamine on trahv', () => {
+    const tiit = find((p) => p.id === 'd3-tiit');
+    const ses = new AuditSession(stateWith([{ stamp: 'kiirabi', correct: true }, { correct: true, overBudget: true, stamp: 'saatekiri' }], 95));
+    const [a, b] = ses.findings;
+    expect(a.options[a.real]).toBe(supportOf(tiit.p));
+    expect(ses.answer(a.real)).toBe('dropped');
+    expect(ses.answer((b.real + 1) % b.options.length)).toBe('false');
+    const r = ses.result();
+    expect(r.fines).toBe(AUDIT.fineFalse);
+    expect(r.points).toBe(AUDIT.points.false);
+  });
+
+  it('vale otsust ei saa põhjendada ka õige tõendiga', () => {
+    const ses = new AuditSession(stateWith([{ correct: false }]));
+    expect(ses.answer(ses.current!.real)).toBe('false');
+  });
+
+  it('altkäemaksu ei saa põhjendada, ainult tunnistada', () => {
+    const ses = new AuditSession(stateWith([{ bribe: true }]));
+    expect(ses.current!.options).toEqual([]);
+    expect(() => ses.answer(0)).toThrow();
+    expect(ses.answer('admit')).toBe('admitted');
+    expect(ses.result().points).toBe(AUDIT.points.bribe);
+  });
+
+  it('pärast auditit: trahv, risk langeb, ajalugu on üle vaadatud, lipud', () => {
+    const s = stateWith([{ correct: false }], 80);
+    const money = s.money;
+    const r = simulateAudit(s, 'admit');
+    expect(s.money).toBe(money - r.fines);
+    expect(s.auditRisk).toBe(AUDIT.resetTo);
+    expect(s.audits).toBe(1);
+    expect(findingsFor({ ...s, auditRisk: 95 })).toEqual([]);
+    expect(s.flags).toEqual(expect.arrayContaining(['auditeeritud', 'audit_leiti']));
+    expect(checkEnding(s)).toBeUndefined();
+  });
+
+  it('liiga palju rikkumispunkte peatab tegevusloa; korduval auditil on piir madalam', () => {
+    const four = Array.from({ length: 4 }, () => ({ correct: false }));
+    const s = stateWith(four, 95);
+    expect(simulateAudit(s, 'admit').revoked).toBe(true);
+    expect(checkEnding(s)).toBe('litsents');
+    const again = stateWith(four.slice(0, 3), 80);
+    again.audits = 1;
+    const r = new AuditSession(again);
+    while (!r.done) r.answer('admit');
+    expect(r.result()).toMatchObject({ limit: AUDIT.revokeAtRepeat, revoked: true });
+    const first = stateWith(four.slice(0, 3), 80);
+    applyAudit(first, (() => { const x = new AuditSession(first); while (!x.done) x.answer('admit'); return x.result(); })());
+    expect(first.pendingEnding).toBeUndefined();
+  });
+
+  it('valikud: kolm erinevat, üks neist on selle patsiendi oma', () => {
+    for (const { day, p } of allCases.filter(({ p }) => p.correct.some((c) => c !== 'keeldu'))) {
+      const [f] = findingsFor(stateWith([{ day, caseId: p.id, stamp: p.correct.find((c) => c !== 'keeldu')!, correct: true, overBudget: true }]));
+      expect(new Set(f.options).size, p.id).toBe(f.options.length);
+      expect(f.options.length, p.id).toBeGreaterThanOrEqual(2);
+      expect(f.options[f.real], p.id).toBe(supportOf(p));
+    }
+  });
+});
+
+describe('auditi tasakaal', () => {
+  it('veatu mängija ei näe auditit', () => {
+    for (const st of STRATEGIES.filter((x) => x.name.startsWith('perfect'))) expect(simulate(st).audits, st.name).toEqual([]);
+  });
+
+  it('kõike kinnitav mängija kaotab auditil tegevusloa', () => {
+    const r = simulate(byName('approves everything'));
+    expect(r.audits.at(-1)?.revoked).toBe(true);
+    expect(r.ending).toBe('litsents');
+  });
+
+  it('80% täpsusega aus mängija ei kaota tegevusluba', () => {
+    for (let seed = 1; seed <= 100; seed++) expect(simulate(sometimesRight(0.8), seed).ending, `seed ${seed}`).not.toBe('litsents');
+  });
+});

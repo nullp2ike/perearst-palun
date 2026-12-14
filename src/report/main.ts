@@ -16,6 +16,7 @@ import { CLAIMS, speaker } from '../content/hearing';
 import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
 import { HEARING_DAY } from '../rules/hearing';
 import { VOTE } from '../rules/vote';
+import { AUDIT } from '../rules/audit';
 
 {
   const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -233,7 +234,7 @@ import { VOTE } from '../rules/vote';
     Object.entries(ENDINGS)
       .map(([id, e]) => {
         const rule = ENDING_RULES.find((r) => r.ending === id);
-        const trig = rule ? `${esc(rule.stat)} ${esc(rule.test)}` : callEndings.filter((c) => c.ending === id).map((c) => esc(c.how)).join('<br>') || (id === 'jatkub' ? `Survive all ${DAYS.length} days` : id.startsWith('piirang') ? `Riigikogu vote on day ${HEARING_DAY}: ${id === 'piirang_kaob' ? 'restriction lifted' : id.endsWith('labipolenud') ? 'kept, burnout ≥ 80' : 'kept'}` : '');
+        const trig = rule ? `${esc(rule.stat)} ${esc(rule.test)}` : callEndings.filter((c) => c.ending === id).map((c) => esc(c.how)).join('<br>') || (id === 'jatkub' ? `Survive all ${DAYS.length} days` : id === 'litsents' ? `Tervisekassa audit: ${AUDIT.revokeAt} violation points (${AUDIT.revokeAtRepeat} on a repeat audit)` : id.startsWith('piirang') ? `Riigikogu vote on day ${HEARING_DAY}: ${id === 'piirang_kaob' ? 'restriction lifted' : id.endsWith('labipolenud') ? 'kept, burnout ≥ 80' : 'kept'}` : '');
         return `<tr><td><b class="${e.good ? 'pos' : 'neg'}">${esc(e.title)}</b><br><code>${esc(id)}</code></td><td>${trig}</td><td>${esc(e.text)}</td></tr>`;
       })
       .join('') +
@@ -274,6 +275,14 @@ import { VOTE } from '../rules/vote';
     ['Daily income', [['Capitation', `${CAPITATION_PER_PATIENT} € × list (${Math.round(s0.listSize * CAPITATION_PER_PATIENT)} € at start)`], ['Visit fee', `${VISIT_FEE} € per correct decision`], ['Referral cost', `${REFERRAL_COST} € from budget; over budget → audit +${OVER_BUDGET_AUDIT}`]]],
     ['Daily expenses', expenses.map((l) => [l.label, `${Math.abs(l.amount)} €${l.optional ? ' (optional)' : ''}`] as [string, string])],
     ['Clock', [['Workday', `08:00–${String(8 + DAY_LENGTH / 60).padStart(2, '0')}:00 (${DAY_LENGTH} game min)`], ['Speed', `${CLOCK_SPEED} game min per real second ≈ ${Math.round(DAY_LENGTH / CLOCK_SPEED / 60)} real min`], ['Question / tool / evidence / call', `${COST.question} / ${COST.tool} / ${COST.evidence} / ${COST.phone} game min`], ['Follow-up question', `${COST.followUp} game min, ${FOLLOWUP_LIMIT} of 3 per patient`], ['Unseen patient', `list ${UNSEEN_PENALTY} each`]]],
+    ['Tervisekassa audit', [
+      ['When', `next morning after the evening audit risk reaches ${AUDIT.threshold}`],
+      ['Depth', AUDIT.depth.map(([min, n]) => `${n} findings at risk ≥ ${min}`).join(', ')],
+      ['Looks at', 'bribes, over-budget referrals, ambulance calls, wrong sick notes or referrals (not wrong refusals)'],
+      ['Answers', `justify with the right exam/record → dropped; admit → ${AUDIT.fineAdmit} € (bribe ${AUDIT.fineBribe} €); false justification → ${AUDIT.fineFalse} €`],
+      ['Points', `admit ${AUDIT.points.admitted}, bribe ${AUDIT.points.bribe}, false ${AUDIT.points.false}; licence revoked at ${AUDIT.revokeAt} (${AUDIT.revokeAtRepeat} on a repeat audit)`],
+      ['After', `audit risk drops to ${AUDIT.resetTo}; flags auditeeritud + audit_puhas / audit_leiti`],
+    ]],
     ['Mistakes', [['Citations', `first 2 per day: warning; then ${citationFine(2)} € each`], ['Burnout', '+4 every day, more from hunger and a sick child']]],
   ];
   $('mech').innerHTML = mech.map(([h, rows]) => `<div><h3>${esc(h)}</h3><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('');

@@ -5,7 +5,9 @@ import { runDesk } from './scenes/desk';
 import { runEvening } from './scenes/evening';
 import { runMorning } from './scenes/morning';
 import { runEnding, runTitle } from './scenes/title';
+import { runAudit } from './scenes/audit';
 import { runHearing } from './scenes/hearing';
+import { needsAudit } from './rules/audit';
 import { HEARING_DAY } from './rules/hearing';
 import { clearSave, load, newGame, save, type GameState } from './state/gameState';
 import { getLocale, t } from './i18n';
@@ -40,10 +42,23 @@ window.addEventListener('orientationchange', fit);
 fit();
 const getScale = () => scale;
 
+/** Kui eelmise õhtu auditirisk ületas piiri, tuleb Tervisekassa. Tagastab lõpu, kui audit (või trahv) mängu lõpetas. */
+async function auditIfNeeded(s: GameState): Promise<string | undefined> {
+  if (!needsAudit(s)) return undefined;
+  await runAudit(stage, s);
+  return checkEnding(s);
+}
+
 async function play(s: GameState) {
   while (s.day <= DAYS.length) {
     const day = DAYS[s.day - 1];
     await runMorning(stage, day);
+    const audited = await auditIfNeeded(s);
+    if (audited) {
+      clearSave();
+      await runEnding(stage, audited, s);
+      return;
+    }
     const result = await runDesk(stage, s, day, getScale);
     await runEvening(stage, s, day, result);
     const end = checkEnding(s);
@@ -56,7 +71,12 @@ async function play(s: GameState) {
     save(s);
   }
   s.day = DAYS.length;
+  const audited = await auditIfNeeded(s);
   clearSave();
+  if (audited) {
+    await runEnding(stage, audited, s);
+    return;
+  }
   // Kampaania lõpus (päev HEARING_DAY) otsustavad kuulamine ja hääletus lõpu. Praegu mäng sinna veel ei jõua.
   const end = DAYS.length >= HEARING_DAY ? await runHearing(stage, s) : 'jatkub';
   await runEnding(stage, end, s);
@@ -71,8 +91,20 @@ async function previewHearing() {
   history.replaceState(null, '', location.pathname);
 }
 
+/** `?audit`: Tervisekassa audit mündiviskaja 5 päeva otsuste peal (salvestust ei puuduta). */
+async function previewAudit() {
+  const { simulate, STRATEGIES } = await import('./sim/simulate');
+  const s = simulate(STRATEGIES.find((x) => x.name.startsWith('coin-flipper'))!, 1, { audits: false }).state;
+  s.auditRisk = Math.max(s.auditRisk, 50);
+  await runAudit(stage, s);
+  if (s.pendingEnding) await runEnding(stage, s.pendingEnding, s);
+  history.replaceState(null, '', location.pathname);
+}
+
 async function main() {
-  if (new URLSearchParams(location.search).has('kuulamine')) await previewHearing();
+  const params = new URLSearchParams(location.search);
+  if (params.has('kuulamine')) await previewHearing();
+  if (params.has('audit')) await previewAudit();
   for (;;) {
     const saved = load();
     const choice = await runTitle(stage, !!saved);

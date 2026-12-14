@@ -1,0 +1,103 @@
+import { HAIR, patientSvg, SKIN } from '../art/patient';
+import { STAMP_LABEL } from '../content/reference';
+import type { Look } from '../content/types';
+import { t, type TKey } from '../i18n';
+import { applyAudit, AUDIT, AuditSession, type AuditResult, type FindingOutcome } from '../rules/audit';
+import type { GameState } from '../state/gameState';
+import { el, esc, fmtMoney } from '../ui';
+
+const INSPECTOR: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#5d6470' };
+
+/** Tervisekassa audit hommikul enne tööpäeva. Rakendab tulemuse olekule ja tagastab selle. */
+export function runAudit(root: HTMLElement, s: GameState): Promise<AuditResult> {
+  const ses = new AuditSession(s);
+  return new Promise((resolve) => {
+    const scene = el(`
+      <div class="scene hearing audit">
+        <div class="hr-head">
+          <div class="hr-kicker">${esc(t('audit.kicker'))}</div>
+          <h2>${esc(t('audit.title'))}</h2>
+          <div class="hr-progress"></div>
+        </div>
+        <div class="au-desk">
+          <div class="au-face">${patientSvg(INSPECTOR, { small: true })}<small>${esc(t('audit.inspector'))}</small></div>
+          <div class="hr-speech card"></div>
+        </div>
+        <div class="hr-reply"></div>
+        <div class="au-options"></div>
+        <div class="hr-actions">
+          <button class="btn btn-big hr-next hidden">${esc(t('audit.next'))}</button>
+        </div>
+      </div>`);
+    root.appendChild(scene);
+    const $ = <T extends HTMLElement>(q: string) => scene.querySelector<T>(q)!;
+    const speech = $('.hr-speech');
+    const reply = $('.hr-reply');
+    const opts = $('.au-options');
+    const nextBtn = $<HTMLButtonElement>('.hr-next');
+
+    function renderFinding() {
+      const f = ses.current!;
+      $('.hr-progress').textContent = t('audit.progress', { n: ses.findings.indexOf(f) + 1, total: ses.findings.length });
+      const rec = t('audit.record', { day: f.record.day, name: f.case.name, stamp: STAMP_LABEL[f.record.stamp] });
+      const ask = t(`audit.ask.${f.kind}` as TKey, { item: f.case.bribe?.item ?? '' });
+      speech.innerHTML = `<div class="hr-who"><b>${esc(rec)}</b></div><p>${esc(ask)}</p>`;
+      reply.textContent = '';
+      reply.className = 'hr-reply';
+      const justify = f.options.map((o, i) => `<button class="hr-card au-opt" data-i="${i}"><b>📋 ${esc(o)}</b></button>`).join('');
+      opts.innerHTML =
+        (f.options.length ? `<h3>${esc(t('audit.justify'))}</h3><div class="hr-cards">${justify}</div>` : '') +
+        `<button class="btn au-admit">${esc(t(f.kind === 'altkaemaks' ? 'audit.admitBribe' : 'audit.admit'))}</button>`;
+      nextBtn.classList.add('hidden');
+    }
+
+    function answered(outcome: FindingOutcome, bribe: boolean) {
+      const key: TKey = outcome === 'dropped' ? 'audit.dropped' : outcome === 'false' ? 'audit.false' : bribe ? 'audit.admittedBribe' : 'audit.admitted';
+      reply.textContent = t(key);
+      reply.className = `hr-reply ${outcome === 'dropped' ? 'ok' : 'bad'}`;
+      opts.querySelectorAll('button').forEach((b) => ((b as HTMLButtonElement).disabled = true));
+      nextBtn.textContent = ses.done ? t('audit.finish') : t('audit.next');
+      nextBtn.classList.remove('hidden');
+    }
+
+    opts.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b || b.disabled) return;
+      const bribe = ses.current!.kind === 'altkaemaks';
+      answered(ses.answer(b.classList.contains('au-admit') ? 'admit' : Number(b.dataset.i)), bribe);
+    });
+
+    function summary() {
+      const r = ses.result();
+      applyAudit(s, r);
+      const closing = r.revoked ? 'audit.revoked' : !ses.findings.length ? 'audit.none' : r.fines ? 'audit.withFines' : 'audit.clean';
+      scene.innerHTML = `
+        <div class="vote-card card au-summary">
+          <div class="hr-kicker">${esc(t('audit.kicker'))}</div>
+          <h2>${esc(t('audit.summary'))}</h2>
+          <div class="vote-lines">
+            <div class="vl"><span>${esc(t('audit.fines'))}</span><b class="${r.fines ? 'neg' : ''}">${esc(fmtMoney(-r.fines))}</b></div>
+            <div class="vl"><span>${esc(t('audit.points'))}</span><b class="${r.points ? 'neg' : ''}">${r.points} / ${r.limit}</b></div>
+          </div>
+          ${r.limit < AUDIT.revokeAt ? `<p class="muted">${esc(t('audit.repeat'))}</p>` : ''}
+          <p>${esc(t(closing))}</p>
+          ${r.revoked ? '' : `<p class="muted">${esc(t('audit.riskAfter', { n: s.auditRisk }))}</p>`}
+          <button class="btn btn-big au-continue">${esc(t(r.revoked ? 'audit.revokedContinue' : 'audit.continue'))}</button>
+        </div>`;
+      scene.querySelector<HTMLButtonElement>('.au-continue')!.addEventListener('click', () => {
+        scene.remove();
+        resolve(r);
+      });
+    }
+
+    nextBtn.addEventListener('click', () => (ses.done ? summary() : renderFinding()));
+
+    const intro = el(`<div class="hr-intro"><div class="card"><div class="hr-kicker">${esc(t('audit.kicker'))}</div><h2>${esc(t('audit.title'))}</h2><p>${esc(t('audit.intro'))}</p><button class="btn btn-big au-start">${esc(t('audit.start'))}</button></div></div>`);
+    scene.appendChild(intro);
+    intro.querySelector('button')!.addEventListener('click', () => {
+      intro.remove();
+      if (ses.done) summary();
+      else renderFinding();
+    });
+  });
+}

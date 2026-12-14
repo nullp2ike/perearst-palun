@@ -366,3 +366,19 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .hr-actions { order: 1; margin-top: 0; justify-content: space-between; }
 .mobile .hr-card { padding: 6px 8px; }
 .mobile .hr-card small { font-size: 10px; }
+/* Tervisekassa audit (kasutab kuulamise stiile) */
+.audit { background: linear-gradient(#4a4f57, #2c3036); }
+.au-desk { display: flex; gap: 14px; align-items: flex-start; }
+.au-face { display: flex; flex-direction: column; align-items: center; color: #ddd; width: 96px; flex: none; }
+.au-face svg { width: 80px; height: 80px; }
+.au-desk .hr-speech { flex: 1; }
+.au-options { display: flex; flex-direction: column; gap: 10px; }
+.au-options h3 { color: #fff; margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+.au-opt { width: 320px; }
+.au-admit { align-self: flex-start; }
+.hr-reply.ok { color: #9fe0a8; }
+.hr-reply.bad { color: #ffb3a8; }
+.au-summary { margin: auto; }
+.mobile .au-opt { width: 100%; }
+.mobile .au-face { width: 64px; }
+.mobile .au-face svg { width: 56px; height: 56px; }

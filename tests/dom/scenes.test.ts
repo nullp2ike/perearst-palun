@@ -8,6 +8,8 @@ import type { DayResult } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
 import { runEvening } from '../../src/scenes/evening';
 import { runHearing } from '../../src/scenes/hearing';
+import { runAudit } from '../../src/scenes/audit';
+import { AUDIT } from '../../src/rules/audit';
 import { simulateHearing } from '../../src/sim/simulate';
 import { prudentCall, simulate, STRATEGIES } from '../../src/sim/simulate';
 import { clearSave, load, newGame, save, type GameState } from '../../src/state/gameState';
@@ -226,6 +228,33 @@ describe('lauastseen', () => {
       stamp(day, c);
     }
     throw new Error('päeval 4 pole kindlustuseta patsienti');
+  });
+
+  it('audit: põhjendab õige otsuse, tunnistab vea; kokkuvõte ja olek klapivad', async () => {
+    const s = newGame();
+    s.auditRisk = 80;
+    s.history = [
+      { day: 3, caseId: 'd3-tiit', stamp: 'kinnita', correct: true, overBudget: true, bribe: false },
+      { day: 3, caseId: 'd3-anu', stamp: 'kinnita', correct: false, overBudget: false, bribe: false },
+    ];
+    const money = s.money;
+    const done = runAudit(root, s);
+    $<HTMLButtonElement>('.au-start')!.click();
+    expect($('.hr-progress')!.textContent).toContain('1/2');
+    expect($('.hr-speech')!.textContent).toContain('Tiit');
+    const real = [...root.querySelectorAll<HTMLButtonElement>('.au-opt')].find((b) => b.textContent!.includes('38,9'))!;
+    real.click();
+    expect($('.hr-reply')!.classList.contains('ok')).toBe(true);
+    $<HTMLButtonElement>('.hr-next')!.click();
+    $<HTMLButtonElement>('.au-admit')!.click();
+    expect($('.hr-reply')!.classList.contains('bad')).toBe(true);
+    $<HTMLButtonElement>('.hr-next')!.click();
+    expect($('.au-summary')!.textContent).toContain(`${AUDIT.fineAdmit} €`);
+    $<HTMLButtonElement>('.au-continue')!.click();
+    const r = await done;
+    expect(r.revoked).toBe(false);
+    expect(s.money).toBe(money - AUDIT.fineAdmit);
+    expect(s.auditRisk).toBe(AUDIT.resetTo);
   });
 
   it('kuulamine: kaartidega vastates näitab hääletus sama tulemust kui simulaator', async () => {

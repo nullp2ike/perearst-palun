@@ -163,6 +163,7 @@ export const hilda: Arc = {
         vererohk: { result: t('hilda.d5_hadaolukord.exam_vererohk') },
       },
       correct: ['kiirabi'],
+      auditTool: 'vererohk',
       diagnosis: 'infarkt',
       followUps: [
         { question: t('hilda.d5_hadaolukord.followUps.0.question'), answer: t('hilda.d5_hadaolukord.followUps.0.answer'), value: 'tühi' },

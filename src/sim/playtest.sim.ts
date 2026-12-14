@@ -6,6 +6,7 @@ it('playtest', () => {
   for (const st of STRATEGIES) {
     const r = simulate(st);
     console.log(`\n### ${st.name} → ${r.ending}`);
+    for (const a of r.audits) console.log(`audit: ${a.outcomes.map((o) => `${o.finding.kind}=${o.outcome}`).join(', ')} · fines ${a.fines} € · points ${a.points}/${a.limit}${a.revoked ? ' → REVOKED' : ''}`);
     console.table(r.days.map(({ correct: _c, ...d }) => d));
     const tones = r.fates.reduce<Record<string, number>>((acc, f) => ({ ...acc, [f.tone]: (acc[f.tone] ?? 0) + 1 }), {});
     console.log('fates:', JSON.stringify(tones));

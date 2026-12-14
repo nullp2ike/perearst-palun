@@ -123,3 +123,24 @@ The campaign ends with a Riigikogu committee hearing on lifting the ownership re
 - **Evening actions** can require a flag (`ifFlag`) or a number of pieces of evidence (`minEvidence`). For example, sending evidence to Kertu needs her number and at least one piece of evidence.
 
 `tests/content.test.ts` checks that every evidence item, witness and attack condition has a source in the content, and that every normal claim can be answered. `npm run sim` prints the vote for each simulated player. Today only the activist (who collects evidence and takes the evening actions) wins.
+
+## Tervisekassa audit
+
+When the evening audit risk is `AUDIT.threshold` (50) or more, the next morning an inspector visits after the newspaper and before the first patient (`src/rules/audit.ts`, scene `src/scenes/audit.ts`, texts `src/content/audit/et.ts`). To try it, open the game with `?audit`. It doesn't touch the save.
+
+- **What's reviewed:** every decision goes into `GameState.history`. The inspector looks only at spending:
+  - accepted bribes (always first)
+  - over-budget referrals
+  - ambulance calls
+  - wrong sick notes or referrals
+
+  Wrong refusals don't count. The higher the risk, the more findings (`AUDIT.depth`: 2, 3 or 4).
+- **Answering:** for each finding the player either justifies it by picking the fact that supported the decision, or admits it.
+  - The fact (`supportOf`) is the first exam result with a fact, then the application's reason, then a digilugu entry with a fact. The two wrong options are facts from other patients, in the same format.
+  - If the automatic pick doesn't fit, set `auditTool` on the case (for example Ants: the stethoscope).
+  - A bribe can only be admitted.
+- **Outcome:**
+  - **Fines:** admitted 30 €, bribe 40 €, false justification 60 €.
+  - **Violation points:** admitted 1, bribe 2, false justification 2. The licence is revoked at 4, or at 3 on a repeat audit. This replaced the old "audit risk 100 ends the game" rule.
+  - **Afterwards:** risk drops to 20 and the reviewed decisions aren't audited again.
+  - **Flags:** `auditeeritud`, plus `audit_puhas` or `audit_leiti`.

@@ -1,6 +1,6 @@
 import { ARCS } from '../arcs';
 import { withStartDates } from '../helpers';
-import type { DayContent } from '../types';
+import type { DayContent, PatientCase } from '../types';
 import { day01 } from './day01';
 import { day02 } from './day02';
 import { day03 } from './day03';
@@ -22,3 +22,12 @@ const RAW = [day01, day02, day03, day04, day05];
 
 // Alates päevast 2 on taotlusel alguskuupäev (vt reegel tagantjärele lehtede kohta).
 export const DAYS: DayContent[] = RAW.map(withArcs).map((d) => (d.day >= 2 ? withStartDates(d) : d));
+
+/** Juhtum id järgi (nt auditi jaoks salvestatud otsuse juurde). */
+export function findCase(id: string): PatientCase | undefined {
+  for (const d of DAYS) {
+    const c = d.patients.find((p) => p.id === id);
+    if (c) return c;
+  }
+  return undefined;
+}

@@ -6,8 +6,9 @@ import { d5 } from './content/d5';
 import { endings } from './content/endings';
 import { arcsEt } from '../../content/arcs/et';
 import { et as hearingEt } from '../../content/hearing/et';
+import { et as auditEt } from '../../content/audit/et';
 import { ref } from './content/ref';
 import { ui } from './ui';
 
 /** Eesti keel — lähtekeel. Kõik võtmed peavad siin olemas olema. */
-export const et = { ...ui, ...ref, ...endings, ...arcsEt, ...hearingEt, ...d1, ...d2, ...d3, ...d4, ...d5 };
+export const et = { ...ui, ...ref, ...endings, ...arcsEt, ...hearingEt, ...auditEt, ...d1, ...d2, ...d3, ...d4, ...d5 };

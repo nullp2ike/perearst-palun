@@ -176,6 +176,7 @@ export const day05: DayContent = {
         spaatel: { result: t('d5.ants.exam.spaatel.result') },
       },
       correct: ['kiirabi'],
+      auditTool: 'stetoskoop',
       diagnosis: 'infarkt',
       followUps: [
         { question: t('d5.ants.followUps.0.question'), answer: t('d5.ants.followUps.0.answer'), value: 'abi' },

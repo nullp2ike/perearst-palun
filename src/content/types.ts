@@ -113,6 +113,8 @@ export interface PatientCase {
   correct: Stamp[];
   /** Kui nõutakse diagnoosi (päev 3+). */
   diagnosis?: Diagnosis;
+  /** Läbivaatus, mis otsust auditil toetab (kui automaatne valik ei sobi, nt tulemusel pole fakti). */
+  auditTool?: Tool;
   /** Miks vale otsus on vale (trahvikviitungil). */
   wrongReason: string;
   /** Õige otsuse mõju (lisaks tavalisele). */

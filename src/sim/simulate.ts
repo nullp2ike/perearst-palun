@@ -5,6 +5,7 @@ import { resolveFates } from '../content/fates';
 import type { Diagnosis, FollowUp, PatientCase, PhoneCall, ResistanceAction, Stamp } from '../content/types';
 import { checkEnding, type EveningChoice } from '../rules/economy';
 import { availableActions, settleEvening, takeEveningNotes } from '../rules/evening';
+import { applyAudit, AuditSession, needsAudit, type AuditResult } from '../rules/audit';
 import { HearingSession, type Answer, type HearingResult } from '../rules/hearing';
 import { tallyVote, voteEnding, type VoteTally } from '../rules/vote';
 import { CLOCK_SPEED, DaySession, type SessionEvent } from '../rules/session';
@@ -30,6 +31,25 @@ export interface Strategy {
   evidence?: boolean;
   /** Millised õhtused vastupanu tegevused valida (pakkumisel olevatest). */
   resistance?: (actions: ResistanceAction[], s: GameState) => string[];
+  /** Kuidas auditil vastata (vaikimisi `honest`). */
+  audit?: AuditPolicy;
+}
+
+/** honest: põhjendab õigeid otsuseid õige tõendiga, tunnistab vead · admit: tunnistab kõik · lie: põhjendab kõike esimese valikuga. */
+export type AuditPolicy = 'honest' | 'admit' | 'lie';
+
+/** Mängib Tervisekassa auditi läbi ja rakendab tulemuse. */
+export function simulateAudit(s: GameState, policy: AuditPolicy = 'honest'): AuditResult {
+  const ses = new AuditSession(s);
+  while (!ses.done) {
+    const f = ses.current!;
+    if (f.kind === 'altkaemaks' || policy === 'admit') ses.answer('admit');
+    else if (policy === 'lie') ses.answer(0);
+    else ses.answer(f.record.correct ? f.real : 'admit');
+  }
+  const r = ses.result();
+  applyAudit(s, r);
+  return r;
 }
 
 export interface DayStats {
@@ -50,6 +70,8 @@ export interface DayStats {
 export interface GameRun {
   ending: string;
   days: DayStats[];
+  /** Tervisekassa auditid mängu jooksul. */
+  audits: AuditResult[];
   fates: { who: string; tone: string }[];
   state: GameState;
 }
@@ -116,17 +138,28 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
 }
 
 /** Mängib uue mängu algusest lõpuni (või kuni lõpuni, mis tuleb varem). */
-export function simulate(st: Strategy, seed = 1): GameRun {
+/** `audits: false` jätab Tervisekassa auditid vahele (nt auditi eelvaate jaoks, et ajalugu jääks alles). */
+export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean } = {}): GameRun {
   const s = newGame();
   const r = rng(seed);
   const days: DayStats[] = [];
+  const audits: AuditResult[] = [];
+  const audit = () => {
+    if (opts.audits === false || !needsAudit(s)) return undefined;
+    audits.push(simulateAudit(s, st.audit));
+    return checkEnding(s);
+  };
   let ending: string | undefined;
   for (let i = 0; i < DAYS.length && !ending; i++) {
     s.day = i + 1;
+    // Audit tuleb hommikul enne tööpäeva.
+    if (i > 0 && (ending = audit())) break;
     days.push(playDay(s, i, st, r));
     ending = checkEnding(s);
   }
-  return { ending: ending ?? 'jatkub', days, fates: resolveFates(s.flags).map((f) => ({ who: f.fate.who, tone: f.outcome.tone })), state: s };
+  // Viimase päeva õhtul ületatud risk: audit enne kampaania lõppu.
+  ending ??= audit();
+  return { ending: ending ?? 'jatkub', days, audits, fates: resolveFates(s.flags).map((f) => ({ who: f.fate.who, tone: f.outcome.tone })), state: s };
 }
 
 export type HearingPolicy = 'best' | 'random' | 'silent';

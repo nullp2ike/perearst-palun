@@ -56,6 +56,8 @@ export class DaySession {
   private readonly found = new Set<string>();
   private readonly usedTools = new Set<Tool>();
   private asked = 0;
+  /** Laua taga istuja kinki võeti vastu (auditi ajaloo jaoks). */
+  private bribed = false;
 
   constructor(
     readonly s: GameState,
@@ -107,6 +109,7 @@ export class DaySession {
     if (!this.canCallNext) return undefined;
     const p = this.queue.shift()!;
     this.current = p;
+    this.bribed = false;
     this.found.clear();
     this.usedTools.clear();
     this.asked = 0;
@@ -156,6 +159,7 @@ export class DaySession {
     const b = this.current?.bribe;
     if (!b) return;
     applyEffects(this.s, b.accept);
+    this.bribed = true;
     this.result.log.push(t('desk.bribeLog', { item: b.item }));
   }
 
@@ -208,6 +212,8 @@ export class DaySession {
       applyEffects(this.s, { auditRisk: OVER_BUDGET_AUDIT });
       this.result.log.push(t('desk.overBudgetLog'));
     }
+    this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, correct: verdict.correct, overBudget, bribe: this.bribed });
+    this.bribed = false;
     this.result.visitFees += verdict.fee;
     this.result.seen++;
     this.s.stats.seen++;

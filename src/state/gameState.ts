@@ -1,10 +1,23 @@
-import type { Effects } from '../content/types';
+import type { Diagnosis, Effects, Stamp } from '../content/types';
 
 export interface FamilyState {
   hungry: number; // päevi järjest söömata
   cold: number;
   childSick: boolean;
   childMedsGiven: boolean;
+}
+
+/** Üks otsus, mida Tervisekassa audit saab hiljem üle vaadata. */
+export interface DecisionRecord {
+  day: number;
+  caseId: string;
+  stamp: Stamp;
+  diagnosis?: Diagnosis;
+  correct: boolean;
+  overBudget: boolean;
+  bribe: boolean;
+  /** Audit on selle otsuse juba üle vaadanud. */
+  audited?: boolean;
 }
 
 export interface GameState {
@@ -20,6 +33,10 @@ export interface GameState {
   family: FamilyState;
   pendingEnding?: string;
   stats: { correct: number; wrong: number; seen: number };
+  /** Kõik otsused (auditi jaoks). */
+  history: DecisionRecord[];
+  /** Mitu auditit on olnud. */
+  audits: number;
 }
 
 export const SAVE_KEY = 'perearst-palun-save-v2';
@@ -37,6 +54,8 @@ export function newGame(): GameState {
     flags: [],
     family: { hungry: 0, cold: 0, childSick: false, childMedsGiven: false },
     stats: { correct: 0, wrong: 0, seen: 0 },
+    history: [],
+    audits: 0,
   };
 }
 
@@ -65,7 +84,8 @@ export function save(s: GameState): void {
 export function load(): GameState | null {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
-    return raw ? (JSON.parse(raw) as GameState) : null;
+    // Vanemates salvestustes uusi välju pole: täida need uue mängu vaikeväärtustega.
+    return raw ? { ...newGame(), ...(JSON.parse(raw) as Partial<GameState>) } : null;
   } catch {
     return null;
   }
