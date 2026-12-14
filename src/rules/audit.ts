@@ -2,7 +2,7 @@ import { DAYS, findCase } from '../content/days';
 import { TOOL_LABEL } from '../content/reference';
 import type { PatientCase, Tool } from '../content/types';
 import { t } from '../i18n';
-import type { DecisionRecord, GameState } from '../state/gameState';
+import type { AuditAnswer, DecisionRecord, GameState } from '../state/gameState';
 
 /** Tervisekassa auditi numbrid (tasakaalustamiseks siin). */
 export const AUDIT = {
@@ -124,6 +124,15 @@ export class AuditSession {
   constructor(s: GameState) {
     this.findings = findingsFor(s);
     this.limit = s.audits > 0 ? AUDIT.revokeAtRepeat : AUDIT.revokeAt;
+    // Pooleli audit (leht laaditi uuesti): antud vastused jäävad kehtima.
+    const saved = s.auditAnswers ?? [];
+    try {
+      for (const a of saved) this.answer(a);
+    } catch {
+      // Salvestus ei sobi enam leidudega (nt sisu muutus) — alusta puhtalt.
+      this.outcomes.length = 0;
+      delete s.auditAnswers;
+    }
   }
 
   get current(): Finding | undefined {
@@ -135,7 +144,7 @@ export class AuditSession {
   }
 
   /** Vastab praegusele leiule: põhjenduse indeks `options` hulgas või 'admit'. */
-  answer(choice: number | 'admit'): FindingOutcome {
+  answer(choice: AuditAnswer): FindingOutcome {
     const f = this.current;
     if (!f) throw new Error('answer(): audit on läbi');
     let outcome: FindingOutcome;
@@ -167,6 +176,7 @@ export class AuditSession {
 
 /** Rakendab auditi tulemuse: trahvid, riski langus, lipud; liiga palju tõsiseid leide → tegevusloa peatamine. */
 export function applyAudit(s: GameState, r: AuditResult): void {
+  delete s.auditAnswers;
   s.money -= r.fines;
   s.auditRisk = Math.min(s.auditRisk, AUDIT.resetTo);
   s.audits++;

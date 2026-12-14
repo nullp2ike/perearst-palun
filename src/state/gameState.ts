@@ -37,7 +37,12 @@ export interface GameState {
   history: DecisionRecord[];
   /** Mitu auditit on olnud. */
   audits: number;
+  /** Pooleli auditi senised vastused (salvestatakse kohe, et lehe uuesti laadimine ei laseks vastust muuta). */
+  auditAnswers?: AuditAnswer[];
 }
+
+/** Auditi vastus: põhjenduse indeks või ülestunnistus. */
+export type AuditAnswer = number | 'admit';
 
 export const SAVE_KEY = 'perearst-palun-save-v2';
 

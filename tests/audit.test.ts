@@ -49,6 +49,29 @@ describe('Tervisekassa audit', () => {
     expect(r.points).toBe(AUDIT.points.false);
   });
 
+  it('pooleli audit jätkub salvestatud vastustest; sobimatu salvestus alustab puhtalt', () => {
+    const recs = [{ stamp: 'kiirabi' as const, correct: true }, { correct: false }];
+    const s = stateWith(recs);
+    s.auditAnswers = ['admit'];
+    const ses = new AuditSession(s);
+    expect(ses.current).toBe(ses.findings[1]);
+    expect(ses.result().outcomes.map((o) => o.outcome)).toEqual(['admitted']);
+
+    const bad = stateWith(recs);
+    bad.auditAnswers = ['admit', 'admit', 'admit'];
+    const fresh = new AuditSession(bad);
+    expect(fresh.current).toBe(fresh.findings[0]);
+    expect(bad.auditAnswers).toBeUndefined();
+  });
+
+  it('tulemuse rakendamine kustutab pooleli vastused', () => {
+    const s = stateWith([{ correct: false }]);
+    s.auditAnswers = ['admit'];
+    applyAudit(s, new AuditSession(s).result());
+    expect(s.auditAnswers).toBeUndefined();
+    expect(s.audits).toBe(1);
+  });
+
   it('vale otsust ei saa põhjendada ka õige tõendiga', () => {
     const ses = new AuditSession(stateWith([{ correct: false }]));
     expect(ses.answer(ses.current!.real)).toBe('false');

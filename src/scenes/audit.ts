@@ -3,13 +3,17 @@ import { STAMP_LABEL } from '../content/reference';
 import type { Look } from '../content/types';
 import { t, type TKey } from '../i18n';
 import { applyAudit, AUDIT, AuditSession, type AuditResult, type FindingOutcome } from '../rules/audit';
-import type { GameState } from '../state/gameState';
+import type { AuditAnswer, GameState } from '../state/gameState';
 import { el, esc, fmtMoney } from '../ui';
 
 const INSPECTOR: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#5d6470' };
 
-/** Tervisekassa audit hommikul enne tööpäeva. Rakendab tulemuse olekule ja tagastab selle. */
-export function runAudit(root: HTMLElement, s: GameState): Promise<AuditResult> {
+/**
+ * Tervisekassa audit hommikul enne tööpäeva. Rakendab tulemuse olekule ja tagastab selle.
+ * `persist` kutsutakse pärast iga vastust ja kohe pärast tulemuse rakendamist, et lehe uuesti
+ * laadimine ei laseks auditit korrata.
+ */
+export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState) => void = () => {}): Promise<AuditResult> {
   const ses = new AuditSession(s);
   return new Promise((resolve) => {
     const scene = el(`
@@ -64,12 +68,17 @@ export function runAudit(root: HTMLElement, s: GameState): Promise<AuditResult> 
       const b = (e.target as HTMLElement).closest('button');
       if (!b || b.disabled) return;
       const bribe = ses.current!.kind === 'altkaemaks';
-      answered(ses.answer(b.classList.contains('au-admit') ? 'admit' : Number(b.dataset.i)), bribe);
+      const choice: AuditAnswer = b.classList.contains('au-admit') ? 'admit' : Number(b.dataset.i);
+      const outcome = ses.answer(choice);
+      (s.auditAnswers ??= []).push(choice);
+      persist(s);
+      answered(outcome, bribe);
     });
 
     function summary() {
       const r = ses.result();
       applyAudit(s, r);
+      persist(s);
       const closing = r.revoked ? 'audit.revoked' : !ses.findings.length ? 'audit.none' : r.fines ? 'audit.withFines' : 'audit.clean';
       scene.innerHTML = `
         <div class="vote-card card au-summary">

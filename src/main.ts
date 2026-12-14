@@ -42,10 +42,14 @@ window.addEventListener('orientationchange', fit);
 fit();
 const getScale = () => scale;
 
-/** Kui eelmise õhtu auditirisk ületas piiri, tuleb Tervisekassa. Tagastab lõpu, kui audit (või trahv) mängu lõpetas. */
-async function auditIfNeeded(s: GameState): Promise<string | undefined> {
+/**
+ * Kui eelmise õhtu auditirisk ületas piiri, tuleb Tervisekassa. Tagastab lõpu, kui audit (või trahv) mängu lõpetas.
+ * Iga vastus ja tulemus salvestatakse kohe; kui audit mängu lõpetab, kustutatakse salvestus kohe — lehe uuesti
+ * laadimine ei too tegevusluba tagasi.
+ */
+async function auditIfNeeded(s: GameState, store: (s: GameState) => void, forget: () => void): Promise<string | undefined> {
   if (!needsAudit(s)) return undefined;
-  await runAudit(stage, s);
+  await runAudit(stage, s, (st) => (checkEnding(st) ? forget() : store(st)));
   return checkEnding(s);
 }
 
@@ -56,15 +60,12 @@ async function play(s: GameState, persist = true) {
   while (s.day <= DAYS.length) {
     const day = DAYS[s.day - 1];
     await runMorning(stage, day);
-    const auditsBefore = s.audits;
-    const audited = await auditIfNeeded(s);
+    const audited = await auditIfNeeded(s, store, forget);
     if (audited) {
       forget();
       await runEnding(stage, audited, s);
       return;
     }
-    // Auditi tulemus salvestatakse kohe: lehe uuesti laadimine ei korda sama auditit.
-    if (s.audits !== auditsBefore) store(s);
     const result = await runDesk(stage, s, day, getScale);
     await runEvening(stage, s, day, result);
     const end = checkEnding(s);
@@ -80,7 +81,9 @@ async function play(s: GameState, persist = true) {
   // Kampaania lõpus (päev HEARING_DAY) otsustavad kuulamine ja hääletus lõpu. Kuulamine on viimase päeva
   // pärastlõunal, enne järgmise hommiku auditit: komisjon näeb auditiriski sellisena, nagu see päeva lõpus oli.
   const end = DAYS.length >= HEARING_DAY ? await runHearing(stage, s) : 'jatkub';
-  const audited = await auditIfNeeded(s);
+  // Pooleli viimane audit salvestatakse „kampaania läbi" seisuna (päev 31), et uuesti laadimine ei kordaks viimast
+  // tööpäeva. Pärast tulemust on mäng niikuinii läbi, nii et salvestus kustutatakse.
+  const audited = await auditIfNeeded(s, (st) => (st.auditAnswers ? store({ ...st, day: DAYS.length + 1 }) : forget()), forget);
   forget();
   await runEnding(stage, audited ?? end, s);
 }

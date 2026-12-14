@@ -238,7 +238,8 @@ describe('lauastseen', () => {
       { day: 3, caseId: 'd3-anu', stamp: 'kinnita', correct: false, overBudget: false, bribe: false },
     ];
     const money = s.money;
-    const done = runAudit(root, s);
+    const saved: { answers?: unknown[]; audits: number }[] = [];
+    const done = runAudit(root, s, (st) => saved.push({ answers: st.auditAnswers && [...st.auditAnswers], audits: st.audits }));
     $<HTMLButtonElement>('.au-start')!.click();
     expect($('.hr-progress')!.textContent).toContain('1/2');
     expect($('.hr-speech')!.textContent).toContain('Tiit');
@@ -250,6 +251,12 @@ describe('lauastseen', () => {
     expect($('.hr-reply')!.classList.contains('bad')).toBe(true);
     $<HTMLButtonElement>('.hr-next')!.click();
     expect($('.au-summary')!.textContent).toContain(`${AUDIT.fineAdmit} €`);
+    // Iga vastus ja tulemus salvestati enne „Jätka" vajutamist: uuesti laadimine ei kordaks auditit.
+    expect(saved).toEqual([
+      { answers: [expect.any(Number)], audits: 0 },
+      { answers: [expect.any(Number), 'admit'], audits: 0 },
+      { answers: undefined, audits: 1 },
+    ]);
     $<HTMLButtonElement>('.au-continue')!.click();
     const r = await done;
     expect(r.revoked).toBe(false);
