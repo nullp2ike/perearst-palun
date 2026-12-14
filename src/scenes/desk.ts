@@ -1,4 +1,4 @@
-import { cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, diplomaSvg } from '../art/cabinet';
+import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, deskTopSvg, diplomaSvg } from '../art/cabinet';
 import { patientSvg } from '../art/patient';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
@@ -43,6 +43,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <button class="btn btn-next">${esc(t('desk.next'))}</button>
         </section>
         <section class="desk">
+          <div class="back-wall" aria-hidden="true">${backWallSvg()}</div>
+          <div class="desk-top" aria-hidden="true">${deskTopSvg()}</div>
+          <div class="blotter" aria-hidden="true">${blotterSvg()}</div>
           <div class="desk-props" aria-hidden="true">${deskPropsSvg()}</div>
           <div class="desk-sign" aria-hidden="true"><span>${esc(t('desk.deskSign'))}</span></div>
           ${day.digilugu ? '' : '<div class="monitor monitor-off" aria-hidden="true"></div>'}
@@ -398,7 +401,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         node.style.top = `${62 + Math.floor(i / 2) * 150 + (i % 2) * 14}px`;
       } else {
         node.style.left = `${24 + (i % 2) * 290 + Math.floor(i / 2) * 40}px`;
-        node.style.top = `${24 + Math.floor(i / 2) * 200 + (i % 2) * 20}px`;
+        node.style.top = `${158 + Math.floor(i / 2) * 190 + (i % 2) * 18}px`;
       }
       surface.appendChild(node);
       bringToFront(node);
@@ -418,7 +421,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const b = c.bribe!;
       const node = el(`<div class="doc doc-bribe"><div class="doc-title">🎁 ${esc(b.item)}</div><p>${esc(b.text)}</p><button class="btn btn-take">${esc(t('desk.takeBribe'))}</button></div>`);
       node.style.left = isMobile() ? '120px' : '420px';
-      node.style.top = isMobile() ? '250px' : '230px';
+      node.style.top = isMobile() ? '250px' : '300px';
       surface.appendChild(node);
       makeDraggable(node, surface, getScale);
       node.querySelector('.btn-take')!.addEventListener('click', (e) => {

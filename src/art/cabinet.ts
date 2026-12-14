@@ -121,18 +121,100 @@ export function deskPhoneSvg(): string {
   );
 }
 
-/** Lauakraam: kohvitass ja pliiatsitops. viewBox 0 0 120 70. */
+/** Lauakraam külgvaates: kohvitass ja pliiatsitops. viewBox 0 0 120 70. */
 export function deskPropsSvg(): string {
   return svg(
     '0 0 120 70',
-    `<ellipse cx="34" cy="38" rx="26" ry="26" fill="#00000026"/>
-    <circle cx="30" cy="34" r="24" fill="#f3f1ec"/>
-    <circle cx="30" cy="34" r="18" fill="#6b4226"/>
-    <circle cx="25" cy="29" r="5" fill="#8a5a38" opacity=".7"/>
-    <path d="M52 26 q12 0 12 8 q0 8 -12 8" stroke="#f3f1ec" stroke-width="6" fill="none"/>
-    <ellipse cx="96" cy="40" rx="18" ry="18" fill="#00000026"/>
-    <circle cx="92" cy="36" r="16" fill="#5b6f7c"/>
-    <circle cx="92" cy="36" r="12" fill="#3e4c55"/>
-    <circle cx="86" cy="32" r="3" fill="#2f6fb0"/><circle cx="96" cy="30" r="3" fill="#c4473a"/><circle cx="94" cy="41" r="3" fill="#2c2a26"/><circle cx="85" cy="40" r="2.6" fill="#e0218a"/>`,
+    `<ellipse cx="28" cy="66" rx="24" ry="3.5" fill="#0000002e"/>
+    <path d="M24 4 q-4 5 0 9 q4 4 0 9 M34 2 q-4 5 0 9 q4 4 0 9" stroke="#ffffff99" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M44 30 q14 0 14 12 q0 12 -14 12" stroke="#ece8df" stroke-width="5" fill="none"/>
+    <path d="M8 24 H48 V60 Q48 66 42 66 H14 Q8 66 8 60 Z" fill="#f3f1ec"/>
+    <path d="M8 24 H48 V30 H8 Z" fill="#e4dfd4"/>
+    <path d="M38 26 V62" stroke="#ffffff" stroke-width="4" opacity=".6"/>
+    <path d="M20 40 q4 -5 8 0 q4 -5 8 0 q0 6 -8 11 q-8 -5 -8 -11 Z" fill="#e0218a"/>
+    <ellipse cx="94" cy="66" rx="19" ry="3" fill="#0000002e"/>
+    <path d="M84 34 L78 4 M92 32 L96 2 M100 34 L110 10 M88 34 L86 14" stroke-width="3.5" stroke-linecap="round" fill="none" stroke="#2f6fb0"/>
+    <path d="M92 32 L96 2" stroke="#c4473a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M100 34 L110 10" stroke="#e8b54a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M88 34 L86 14" stroke="#2c2a26" stroke-width="3" stroke-linecap="round"/>
+    <path d="M78 30 H110 V62 Q110 66 106 66 H82 Q78 66 78 62 Z" fill="#5b6f7c"/>
+    <path d="M78 30 H110 V35 H78 Z" fill="#4a5c68"/>
+    <path d="M102 34 V62" stroke="#ffffff" stroke-width="3" opacity=".25"/>`,
+  );
+}
+
+/** Sein laua taga: nägemistabel, korkplaat märkmetega ja riiul kaustadega. viewBox 0 0 600 140. */
+export function backWallSvg(): string {
+  const ring = (cx: number, cy: number, r: number, rot: number) =>
+    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#222" stroke-width="${(r * 0.4).toFixed(2)}" stroke-dasharray="${(2 * Math.PI * r * 0.86).toFixed(2)} ${(2 * Math.PI * r * 0.14).toFixed(2)}" transform="rotate(${rot} ${cx} ${cy})"/>`;
+  const rows: [number, number, number][] = [[30, 7, 1], [50, 5, 2], [66, 3.6, 3], [80, 2.7, 4], [92, 2, 5], [102, 1.5, 6], [111, 1.2, 7]];
+  const rots = [0, 90, 180, 270, 45, 135, 225];
+  let k = 0;
+  const chart = rows
+    .map(([y, r, n]) => {
+      const gap = 52 / (n + 1);
+      return Array.from({ length: n }, (_, i) => ring(32 + gap * (i + 1), y, r, rots[k++ % rots.length])).join('');
+    })
+    .join('');
+  const binders = [
+    ['#3c6ea8', 0], ['#4c705d', 0], ['#c4473a', 0], ['#e8b54a', 0], ['#3c6ea8', 0], ['#7a6a9a', 0], ['#e0218a', -14],
+  ]
+    .map(([c, rot], i) => {
+      const x = 386 + i * 19;
+      const h = 54 - (i % 3) * 6;
+      return `<g transform="rotate(${rot} ${x + 16} 96)"><rect x="${x}" y="${96 - h}" width="16" height="${h}" rx="1.5" fill="${c}"/><rect x="${x + 3}" y="${100 - h}" width="10" height="14" rx="1" fill="#fbf7ec"/><circle cx="${x + 8}" cy="${84}" r="2.4" fill="#00000040"/></g>`;
+    })
+    .join('');
+  return svg(
+    '0 0 600 140',
+    `<rect x="26" y="10" width="64" height="122" rx="2" fill="#00000018"/>
+    <rect x="24" y="8" width="64" height="122" rx="2" fill="#fdfdfb"/>
+    <rect x="24" y="8" width="64" height="10" rx="2" fill="#c4473a"/>
+    ${chart}
+    <rect x="128" y="16" width="206" height="112" rx="3" fill="#00000018"/>
+    <rect x="126" y="14" width="206" height="112" rx="3" fill="#8e6340"/>
+    <rect x="132" y="20" width="194" height="100" fill="#c99a62"/>
+    <g fill="#b3854f" opacity=".7"><circle cx="150" cy="40" r="1.4"/><circle cx="210" cy="104" r="1.2"/><circle cx="300" cy="34" r="1.3"/><circle cx="260" cy="78" r="1.1"/><circle cx="176" cy="96" r="1.2"/></g>
+    <g transform="rotate(-4 170 56)"><rect x="142" y="30" width="56" height="54" fill="#fff6a8"/><rect x="148" y="42" width="40" height="2" fill="#a59a5a"/><rect x="148" y="50" width="34" height="2" fill="#a59a5a"/><rect x="148" y="58" width="38" height="2" fill="#a59a5a"/><rect x="148" y="66" width="26" height="2" fill="#a59a5a"/></g>
+    <g transform="rotate(3 236 70)"><rect x="208" y="28" width="58" height="74" fill="#fbf7ec"/><rect x="208" y="28" width="58" height="12" fill="#c4473a"/>
+      ${Array.from({ length: 20 }, (_, i) => `<rect x="${212 + (i % 5) * 10.5}" y="${46 + Math.floor(i / 5) * 13}" width="8" height="9" fill="${i === 13 ? '#e8b54a' : '#e6dfcd'}"/>`).join('')}</g>
+    <g transform="rotate(-6 300 92)"><rect x="276" y="64" width="44" height="50" fill="#fde3f0"/><rect x="276" y="64" width="44" height="9" fill="#e0218a"/><path d="M290 86 q5 -6 9 0 q5 -6 9 0 q0 8 -9 14 q-9 -6 -9 -14 Z" fill="#e0218a"/></g>
+    <g transform="rotate(5 296 44)"><rect x="278" y="24" width="38" height="40" fill="#fff"/><rect x="282" y="28" width="30" height="26" fill="#a9c7b4"/><circle cx="297" cy="38" r="6" fill="#f2d3b8"/><path d="M287 54 q10 -12 20 0 Z" fill="#3c6ea8"/></g>
+    <circle cx="170" cy="32" r="3" fill="#c4473a"/><circle cx="236" cy="30" r="3" fill="#3c6ea8"/><circle cx="298" cy="66" r="3" fill="#4c705d"/><circle cx="297" cy="26" r="3" fill="#e8b54a"/>
+    ${binders}
+    <rect x="532" y="70" width="34" height="26" rx="2" fill="#efe6d2"/><rect x="532" y="70" width="34" height="6" fill="#d8cbb0"/>
+    <path d="M540 70 q4 -16 10 -10 q6 -12 10 2" stroke="#4f7d4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="372" y="96" width="206" height="7" rx="1" fill="#a77c52"/>
+    <rect x="372" y="102" width="206" height="3" fill="#0000002a"/>
+    <path d="M392 103 v10 h10 Z M548 103 v10 h10 Z" fill="#8e9599"/>`,
+    'preserveAspectRatio="xMinYMin meet"',
+  );
+}
+
+/** Lauaplaat perspektiivis (venitatakse kasti suuruseks). */
+export function deskTopSvg(): string {
+  const grain = [6, 15, 26, 39, 54, 71, 90]
+    .map((y, i) => `<path d="M${5 - y * 0.05} ${y} Q50 ${y + (i % 2 ? 1.2 : -1)} ${95 + y * 0.05} ${y}" stroke="#00000014" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>`)
+    .join('');
+  return svg(
+    '0 0 100 100',
+    `<defs><linearGradient id="cab-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c6e45"/><stop offset=".25" stop-color="#b3824f"/><stop offset="1" stop-color="#c79563"/></linearGradient></defs>
+    <path d="M5 0 H95 L100 100 H0 Z" fill="url(#cab-top)"/>
+    ${grain}
+    <path d="M5 0 H95" stroke="#6e4a2c" stroke-width="3" vector-effect="non-scaling-stroke"/>`,
+    'preserveAspectRatio="none"',
+  );
+}
+
+/** Nahast lauamatt perspektiivis (venitatakse kasti suuruseks). */
+export function blotterSvg(): string {
+  const c = '#263f33';
+  return svg(
+    '0 0 100 100',
+    `<defs><radialGradient id="cab-felt" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#4b6f5e"/><stop offset="1" stop-color="#3a5a4b"/></radialGradient></defs>
+    <path d="M4 0 H96 L100 100 H0 Z" fill="url(#cab-felt)"/>
+    <path d="M4 0 H11 L10.5 12 H3.5 Z M89 0 H96 L96.5 12 H89.5 Z M0 88 H7.5 L7 100 H0 Z M92.5 88 H100 L100 100 H93 Z" fill="${c}"/>
+    <path d="M5.2 1.6 H94.8 L98.6 98.2 H1.4 Z" fill="none" stroke="#ffffff30" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>`,
+    'preserveAspectRatio="none"',
   );
 }
