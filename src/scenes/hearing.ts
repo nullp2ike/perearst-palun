@@ -35,6 +35,7 @@ export function runHearing(root: HTMLElement, s: GameState): Promise<string> {
     const reply = $('.hr-reply');
     const evBox = $('.hr-ev');
     const witBox = $('.hr-wit');
+    const answersBox = $('.hr-answers');
     const silentBtn = $<HTMLButtonElement>('.hr-silent');
     const nextBtn = $<HTMLButtonElement>('.hr-next');
     /** Selle väite juures juba valeks osutunud tõendid (ei saa sama viga kaks korda teha). */
@@ -69,6 +70,9 @@ export function runHearing(root: HTMLElement, s: GameState): Promise<string> {
       reply.innerHTML = '';
       nextBtn.classList.add('hidden');
       renderCards();
+      // Uus väide algab ülevalt: kaardid ja (mobiilis) kogu vaade keritakse algusesse.
+      answersBox.scrollTop = 0;
+      scene.scrollTop = 0;
     }
 
     function answer(a: Answer) {
