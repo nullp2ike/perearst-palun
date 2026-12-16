@@ -191,6 +191,12 @@ Paid services: a health certificate (the gun-licence certificate from day 18) ea
 - **In a case:** put `kiirtest: FLU_POSITIVE` in `exam` (from `content/reference.ts`). Without it the test is negative. Use `diagnosis: 'gripp'` only for antiviral requests; sick notes use `viirus`.
 - **Antivirals** need a risk group, under 48 hours and a positive test. Two cases test this: Siim (day 23) is negative and refused; Elmar (day 25) is negative, but his wife's flu is confirmed in digilugu, so he gets the drug (day 25 rule).
 
+## Tonsillitis (from day 16)
+- The rapid strep test (`streptotest`, 8 minutes) decides between `angiin` and a virus. White patches, fever and no cough are the reason to test, not the answer.
+- **In a case:** put `streptotest: STREP_POSITIVE` or `STREP_NEGATIVE` after `spaatel` whenever the throat has white patches. Positive: KINNITA with `angiin`. Negative: a sick note is KINNITA with `viirus`, an antibiotic request is KEELDU. Never ask for both in one case, because then no stamp is right.
+- Positive: Tiina (16), Lisete (17), Merle (19). Negative: Hugo (16, sick note) and Kristiina (17, antibiotic).
+- `angiin` and `gripp` share the "needs a positive test" rule: `CONFIRMED_BY` in `src/rules/evaluate.ts`.
+
 ## Flu epidemic (days 21–25)
 - **New tool:** the oximeter (`pulsoks`) gives blood oxygen. Below 92% means KIIRABI.
 - **Epidemic fee:** `DayContent.visitBonus` adds a fee for every correct visit that day. It shows on the evening ledger as "Tervisekassa epideemiatasu". Days 21–25 use 6 €.

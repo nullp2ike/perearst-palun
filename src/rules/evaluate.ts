@@ -1,11 +1,11 @@
-import type { Diagnosis, Effects, PatientCase, Stamp } from '../content/types';
+import type { Diagnosis, Effects, PatientCase, Stamp, Tool } from '../content/types';
 import { t } from '../i18n';
 
 export interface Decision {
   stamp: Stamp;
   diagnosis?: Diagnosis;
-  /** Kas arst tegi gripi kiirtesti. */
-  fluTested?: boolean;
+  /** Vahendid, mida arst sellel patsiendil kasutas. */
+  tools?: Tool[];
 }
 
 export interface Verdict {
@@ -19,11 +19,22 @@ export interface Verdict {
 export const REFERRAL_COST = 60;
 export const VISIT_FEE = 6;
 
-const fluPositive = (c: PatientCase) => c.exam?.kiirtest?.fact === 'exam.gripp';
+/** Diagnoosid, mida tohib panna alles pärast positiivset kiirtesti. */
+const CONFIRMED_BY: Partial<Record<Diagnosis, { tool: Tool; positive: string }>> = {
+  gripp: { tool: 'kiirtest', positive: 'exam.gripp' },
+  angiin: { tool: 'streptotest', positive: 'exam.strept' },
+};
 
-/** „Gripp" vajab positiivset kiirtesti. Kui viirusnakkusega patsiendi test on positiivne, on „Gripp" sama õige kui „Viirusnakkus". */
+/** Kas test oleks olnud positiivne, aga jäi tegemata. */
+function untested(c: PatientCase, d: Decision): boolean {
+  const by = d.diagnosis && CONFIRMED_BY[d.diagnosis];
+  return !!by && c.exam?.[by.tool]?.fact === by.positive && !d.tools?.includes(by.tool);
+}
+
 function diagnosisOk(c: PatientCase, d: Decision): boolean {
-  if (d.diagnosis === 'gripp' && fluPositive(c) && (c.diagnosis === 'gripp' || c.diagnosis === 'viirus')) return !!d.fluTested;
+  if (untested(c, d)) return false;
+  // Lehe jaoks piisab „Viirusnakkusest", aga positiivse testiga on ka „Gripp" õige.
+  if (d.diagnosis === 'gripp' && c.diagnosis === 'viirus') return c.exam?.kiirtest?.fact === 'exam.gripp';
   return d.diagnosis === c.diagnosis;
 }
 
@@ -51,8 +62,9 @@ export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean
 
   let reason: string | undefined;
   if (!correct) {
-    const untested = d.diagnosis === 'gripp' && !d.fluTested && fluPositive(c);
-    reason = stampOk && !diagOk ? t(untested ? 'eval.untested' : 'eval.wrongDx', { reason: c.wrongReason }) : c.wrongReason;
+    reason = !stampOk
+      ? c.wrongReason
+      : t(!untested(c, d) ? 'eval.wrongDx' : d.diagnosis === 'gripp' ? 'eval.untestedFlu' : 'eval.untestedStrep', { reason: c.wrongReason });
   }
   return { correct, fee: correct ? VISIT_FEE : 0, reason, effects };
 }

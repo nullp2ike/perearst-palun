@@ -1,6 +1,6 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
 import type { DayContent, Diagnosis, Discrepancy, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool } from '../content/types';
-import { FLU_NEGATIVE } from '../content/reference';
+import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
 import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
@@ -11,7 +11,9 @@ export const CLOCK_SPEED = 1.6;
 /** Tööpäeva pikkus mängu-minutites (08:00–16:00). */
 export const DAY_LENGTH = 480;
 /** Tegevuste hind mängu-minutites. */
-export const COST = { question: 4, tool: 3, fluTest: 8, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7 };
+export const COST = { question: 4, tool: 3, rapidTest: 8, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7 };
+/** Kiirtestid: võtavad kauem aega ja on negatiivsed, kui juhtum ei ütle teisiti. */
+const RAPID_NEGATIVE: Partial<Record<Tool, { result: string; fact: string }>> = { kiirtest: FLU_NEGATIVE, streptotest: STREP_NEGATIVE };
 /** Mitu lisaküsimust võib ühele patsiendile esitada. */
 export const FOLLOWUP_LIMIT = 1;
 /** Kui kaua telefon heliseb, enne kui kõne jääb vastamata (mängu-minutites). */
@@ -158,8 +160,9 @@ export class DaySession {
   useTool(tool: Tool): { result?: { result: string; fact?: string } } | undefined {
     if (!this.current || this.usedTools.has(tool)) return undefined;
     this.usedTools.add(tool);
-    this.spend(tool === 'kiirtest' ? COST.fluTest : COST.tool);
-    return { result: this.current.exam?.[tool] ?? (tool === 'kiirtest' ? FLU_NEGATIVE : undefined) };
+    const negative = RAPID_NEGATIVE[tool];
+    this.spend(negative ? COST.rapidTest : COST.tool);
+    return { result: this.current.exam?.[tool] ?? negative };
   }
 
   /** Mängija väidab, et kaks fakti on vastuolus. */
@@ -271,7 +274,7 @@ export class DaySession {
     const c = this.current;
     if (!c) throw new Error('decide(): laua taga pole kedagi (arst võis kõne peale lahkuda)');
     this.current = null;
-    const verdict = evaluate(c, { stamp, diagnosis, fluTested: this.usedTools.has('kiirtest') }, this.day.diagnosis);
+    const verdict = evaluate(c, { stamp, diagnosis, tools: [...this.usedTools] }, this.day.diagnosis);
     verdict.effects.forEach((fx) => applyEffects(this.s, fx));
     const overBudget = stamp === 'saatekiri' && this.s.budget < 0;
     if (overBudget) {

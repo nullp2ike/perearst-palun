@@ -41,7 +41,7 @@ export const day18: DayContent = {
   ],
   rules: RULES_D18,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
-  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest'],
   digilugu: true,
   diagnosis: true,
   diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],

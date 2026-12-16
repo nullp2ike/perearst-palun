@@ -118,7 +118,7 @@ export const d19 = {
   'd19.merle.followUps.1.answer': '*kirjutab*: Ei. Viimati märtsis, teie käest.',
   'd19.merle.followUps.2.question': 'Kas saate juua?',
   'd19.merle.followUps.2.answer': '*kirjutab*: Natuke. Kõrrega. Nagu laps.',
-  'd19.merle.wrongReason': 'Palavik, valged katud ja köha pole = angiin. Sel kuul pole antibiootikumi mujalt saanud — kuur oli vajalik.',
+  'd19.merle.wrongReason': 'Palavik, valged katud, köha pole ja streptotest on positiivne = angiin. Sel kuul pole antibiootikumi mujalt saanud — kuur oli vajalik.',
   'd19.merle.reply.kinnita': '*kirjutab*: AITÄH. Suurte tähtedega.',
   'd19.merle.reply.keeldu': '*kirjutab*: ???',
   'd19.calls.0.caller': 'Triin Laur (MegaKliinik)',

@@ -12,7 +12,7 @@ function visit(id: string, test: boolean, stamp: Stamp, diagnosis?: Diagnosis) {
   ses.next();
   const before = ses.minute;
   const result = test ? ses.useTool('kiirtest')?.result?.result : undefined;
-  if (test) expect(ses.minute - before).toBe(COST.fluTest);
+  if (test) expect(ses.minute - before).toBe(COST.rapidTest);
   return { result, verdict: ses.decide(stamp, diagnosis).verdict };
 }
 

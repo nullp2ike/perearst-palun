@@ -43,7 +43,7 @@ export const day25: DayContent = {
   ],
   rules: RULES_D25,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
-  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks', 'kiirtest'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
   diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],

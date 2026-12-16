@@ -22,12 +22,17 @@ export const TOOL_LABEL: Record<Tool, { icon: string; name: string }> = {
   spaatel: { icon: '🥄', name: t('ref.tool.spaatel.name') },
   nagemine: { icon: '👁️', name: t('ref.tool.nagemine.name') },
   pulsoks: { icon: '☝️', name: t('ref.tool.pulsoks.name') },
+  streptotest: { icon: '🧫', name: t('ref.tool.streptotest.name') },
   kiirtest: { icon: '🧪', name: t('ref.tool.kiirtest.name') },
 };
 
 /** Gripi kiirtesti tulemused (alates päevast 21). Juhtumid, kus tulemust pole märgitud, on negatiivsed. */
 export const FLU_POSITIVE = { result: t('ref.flu.positive'), fact: 'exam.gripp' };
 export const FLU_NEGATIVE = { result: t('ref.flu.negative'), fact: 'exam.gripp_neg' };
+
+/** Streptokoki kiirtesti tulemused (alates päevast 16). Märkimata tulemus on samuti negatiivne. */
+export const STREP_POSITIVE = { result: t('ref.strep.positive'), fact: 'exam.strept' };
+export const STREP_NEGATIVE = { result: t('ref.strep.negative'), fact: 'exam.strept_neg' };
 
 export const DIAGNOSIS_LABEL: Record<Diagnosis, string> = {
   terve: t('ref.dx.terve'),

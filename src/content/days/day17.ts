@@ -1,4 +1,5 @@
 import { t } from '../../i18n';
+import { STREP_NEGATIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
@@ -39,7 +40,7 @@ export const day17: DayContent = {
   ],
   rules: RULES_D17,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
-  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest'],
   digilugu: true,
   diagnosis: true,
   diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
@@ -152,24 +153,23 @@ export const day17: DayContent = {
       ],
       documents: [
         idCard({ name: 'Kristiina Allas', sex: 'N', born: '1984-06-19', expires: '05.12.2030', photo: photoOf(KRISTIINA) }),
-        sickNote('Kristiina Allas', t('d17.kristiina.documents.1.reason'), 5),
         { kind: 'retsept', title: t('d17.kristiina.documents.2.title'), fields: [{ label: t('d17.kristiina.documents.2.fields.0.label'), value: t('d17.kristiina.documents.2.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d17.kristiina.documents.2.fields.1.label'), value: t('d17.kristiina.documents.2.fields.1.value'), fact: 'retsept.ravim' }, { label: t('d17.kristiina.documents.2.fields.2.label'), value: t('d17.kristiina.documents.2.fields.2.value') }] },
       ],
       exam: {
         kraadiklaas: { result: t('d17.kristiina.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d17.kristiina.exam.stetoskoop.result') },
         spaatel: { result: t('d17.kristiina.exam.spaatel.result'), fact: 'exam.kurk' },
+        streptotest: STREP_NEGATIVE,
       },
-      correct: ['kinnita'],
+      correct: ['keeldu'],
       auditTool: 'spaatel',
-      diagnosis: 'angiin',
       followUps: [
         { question: t('d17.kristiina.followUps.0.question'), answer: t('d17.kristiina.followUps.0.answer'), value: 'abi' },
         { question: t('d17.kristiina.followUps.1.question'), answer: t('d17.kristiina.followUps.1.answer'), value: 'abi' },
         { question: t('d17.kristiina.followUps.2.question'), answer: t('d17.kristiina.followUps.2.answer'), value: 'abi' },
       ],
       wrongReason: t('d17.kristiina.wrongReason'),
-      onWrong: { listSize: -8, burnout: 3 },
+      onWrong: { auditRisk: 6 },
       reply: { kinnita: t('d17.kristiina.reply.kinnita'), keeldu: t('d17.kristiina.reply.keeldu') },
     },
     {

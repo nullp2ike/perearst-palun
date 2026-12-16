@@ -1,4 +1,5 @@
 import { HAIR, SKIN } from '../../../art/patient';
+import { STREP_POSITIVE } from '../../reference';
 import { t } from '../../../i18n';
 import { idCard, photoOf, referralRequest } from '../../helpers';
 import type { Document, Look } from '../../types';
@@ -182,6 +183,7 @@ export const lisete: Arc = {
         kraadiklaas: { result: t('lisete.d17.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('lisete.d17.exam.stetoskoop.result') },
         spaatel: { result: t('lisete.d17.exam.spaatel.result'), fact: 'exam.kurk' },
+        streptotest: STREP_POSITIVE,
       },
       correct: ['kinnita'],
       auditTool: 'spaatel',

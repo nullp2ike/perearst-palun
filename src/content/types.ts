@@ -1,7 +1,7 @@
 import type { Sex } from '../rules/idCode';
 
 export type Stamp = 'kinnita' | 'keeldu' | 'saatekiri' | 'kiirabi';
-export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel' | 'nagemine' | 'pulsoks' | 'kiirtest';
+export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel' | 'nagemine' | 'pulsoks' | 'kiirtest' | 'streptotest';
 export type Diagnosis = 'terve' | 'viirus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument' | 'ennetus' | 'angiin' | 'kurnatus';
 
 export interface Look {

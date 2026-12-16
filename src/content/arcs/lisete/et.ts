@@ -106,7 +106,7 @@ export const et = {
   'lisete.d17.followUps.1.answer': 'Pool rühma. Kasvataja ka. Lasteaed on nagu MegaKliinik: kõik on seal, keegi ei tea, miks.',
   'lisete.d17.followUps.2.question': 'Kas te saate temaga terve nädala kodus olla?',
   'lisete.d17.followUps.2.answer': 'Saan. Ma ütlesin ülemusele, et perearst ütles. Ta ei vaidle teie vastu. Keegi ei vaidle.',
-  'lisete.d17.wrongReason': 'Lisete on 6, palavik, valged katud ja köha pole = angiin. Hooldusleht ja antibiootikum olid vajalikud.',
+  'lisete.d17.wrongReason': 'Lisete on 6, palavik, valged katud, köha pole ja streptotest on positiivne = angiin. Hooldusleht ja antibiootikum olid vajalikud.',
   'lisete.d17.reply.kinnita': 'Aitäh. Lisete, mis me ütleme? — Aitäh. Kas ma saan nüüd jäätist? — Ei saa. — Okei.',
   'lisete.d17.reply.keeldu': 'Aga tal on ju katud… Ma olen nüüd see isa, kes ei lähe tööle. Ja te ütlete ei?',
   'lisete.fate7': 'Lisete läks kooli. Marek jääb nüüd iga kord haige lapsega koju ja ütleb ülemusele: „Perearst ütles." Ülemus sai vahepeal ise isaks ja ütleb nüüd sama.',

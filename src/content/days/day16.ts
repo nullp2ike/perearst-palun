@@ -1,4 +1,5 @@
 import { t } from '../../i18n';
+import { STREP_NEGATIVE, STREP_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
@@ -41,7 +42,7 @@ export const day16: DayContent = {
   ],
   rules: RULES_D16,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
-  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest'],
   digilugu: true,
   diagnosis: true,
   diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
@@ -93,6 +94,7 @@ export const day16: DayContent = {
         kraadiklaas: { result: t('d16.tiina.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d16.tiina.exam.stetoskoop.result') },
         spaatel: { result: t('d16.tiina.exam.spaatel.result'), fact: 'exam.kurk' },
+        streptotest: STREP_POSITIVE,
       },
       correct: ['kinnita'],
       auditTool: 'spaatel',
@@ -177,16 +179,16 @@ export const day16: DayContent = {
       documents: [
         idCard({ name: 'Hugo Saks', sex: 'M', born: '2005-09-17', expires: '17.09.2030', photo: photoOf(HUGO) }),
         sickNote('Hugo Saks', t('d16.hugo.documents.1.reason'), 5),
-        { kind: 'retsept', title: t('d16.hugo.documents.2.title'), fields: [{ label: t('d16.hugo.documents.2.fields.0.label'), value: t('d16.hugo.documents.2.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d16.hugo.documents.2.fields.1.label'), value: t('d16.hugo.documents.2.fields.1.value'), fact: 'retsept.ravim' }, { label: t('d16.hugo.documents.2.fields.2.label'), value: t('d16.hugo.documents.2.fields.2.value') }] },
       ],
       exam: {
         kraadiklaas: { result: t('d16.hugo.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d16.hugo.exam.stetoskoop.result') },
         spaatel: { result: t('d16.hugo.exam.spaatel.result'), fact: 'exam.kurk' },
+        streptotest: STREP_NEGATIVE,
       },
       correct: ['kinnita'],
       auditTool: 'spaatel',
-      diagnosis: 'angiin',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d16.hugo.followUps.0.question'), answer: t('d16.hugo.followUps.0.answer'), value: 'abi' },
         { question: t('d16.hugo.followUps.1.question'), answer: t('d16.hugo.followUps.1.answer'), value: 'abi' },

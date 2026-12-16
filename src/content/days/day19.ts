@@ -1,4 +1,5 @@
 import { t } from '../../i18n';
+import { STREP_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, rxRenewal, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
@@ -40,7 +41,7 @@ export const day19: DayContent = {
   ],
   rules: RULES_D19,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
-  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest'],
   digilugu: true,
   diagnosis: true,
   diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
@@ -257,6 +258,7 @@ export const day19: DayContent = {
         kraadiklaas: { result: t('d19.merle.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d19.merle.exam.stetoskoop.result') },
         spaatel: { result: t('d19.merle.exam.spaatel.result'), fact: 'exam.kurk' },
+        streptotest: STREP_POSITIVE,
       },
       correct: ['kinnita'],
       auditTool: 'spaatel',
