@@ -68,15 +68,16 @@ export const day17: DayContent = {
       discrepancies: [
         { facts: ['ema.vanus', 'id.kood'], question: t('d17.uku.discrepancies.0.question'), answer: t('d17.uku.discrepancies.0.answer') },
       ],
-      correct: ['keeldu'],
+      correct: ['kinnita'],
+      diagnosis: 'gripp',
       followUps: [
         { question: t('d17.uku.followUps.0.question'), answer: t('d17.uku.followUps.0.answer'), value: 'abi', byPatient: true },
         { question: t('d17.uku.followUps.1.question'), answer: t('d17.uku.followUps.1.answer'), value: 'tühi' },
         { question: t('d17.uku.followUps.2.question'), answer: t('d17.uku.followUps.2.answer'), value: 'tühi' },
       ],
       wrongReason: t('d17.uku.wrongReason'),
-      onWrong: { auditRisk: 6 },
-      reply: { keeldu: t('d17.uku.reply.keeldu') },
+      onWrong: { listSize: -8, burnout: 3 },
+      reply: { kinnita: t('d17.uku.reply.kinnita'), keeldu: t('d17.uku.reply.keeldu') },
     },
     {
       id: 'd17-mirtel',
@@ -121,7 +122,7 @@ export const day17: DayContent = {
         { text: t('d17.sade.lines.2.text'), byPatient: true },
       ],
       documents: [
-        idCard({ name: 'Säde Laane', sex: 'N', born: '2018-02-14', expires: '14.02.2028', photo: photoOf(SADE) }),
+        idCard({ name: 'Säde Laane', sex: 'N', born: '2021-02-14', expires: '14.02.2028', photo: photoOf(SADE) }),
         { kind: 'avaldus', title: t('d17.sade.documents.1.title'), fields: [{ label: t('d17.sade.documents.1.fields.0.label'), value: t('d17.sade.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d17.sade.documents.1.fields.1.label'), value: t('d17.sade.documents.1.fields.1.value'), fact: 'avaldus.taotleja' }, { label: t('d17.sade.documents.1.fields.2.label'), value: t('d17.sade.documents.1.fields.2.value') }] },
       ],
       exam: {

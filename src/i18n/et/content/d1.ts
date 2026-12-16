@@ -1,6 +1,7 @@
 // Eesti keel · src/content/days/day01.ts
 export const d1 = {
   'd1.rules.0': 'Töövõimetusleht antakse ainult haiguse korral. „Väsimus", „esmaspäev" ja „ülemus on tobe" ei ole haigused.',
+  'd1.rules.1': 'Hooldusleht: töötaja, kes põetab kodus haiget pereliiget, saab lehe kuni 7 päevaks. Hooldaja ise ei pea haige olema.',
   'd1.rules.2': 'ID-kaardi foto peab vastama patsiendile.',
   'd1.rules.3': 'Taotlusel olev nimi peab vastama ID-kaardile. Teise inimese eest lehte ei taotleta.',
   'd1.weekday': 'Esmaspäev',
@@ -12,7 +13,7 @@ export const d1 = {
   'd1.newspaper.side.2': 'Ilm: Lõuna-Eestis lörtsi. MegaKliiniku Premium-klientidele lubatakse päikest.',
   'd1.newspaper.side.3': 'Arvamus: „Miks peaks perearst omama nimistut? Kas ka postiljon omab postkaste?"',
   'd1.memoTitle': 'Tervisekassa · Teatis uuele perearstile',
-  'd1.memo.0': 'Palju õnne konkursi võidu puhul! Nimistu on teile kinnitatud. Täna, esimesel vastuvõtupäeval, menetlete ainult töövõimetuslehtede taotlusi.',
+  'd1.memo.0': 'Palju õnne konkursi võidu puhul! Nimistu on teile kinnitatud. Täna, esimesel vastuvõtupäeval, menetlete ainult töövõimetuslehti: haigele endale või haige pereliikme hooldajale.',
   'd1.memo.1': 'Kontrollige ID-kaardil fotot ja nime.',
   'd1.memo.2': 'Vastuolude leidmiseks vajutage „Uuri" (tühik) ja klõpsake kahel vastuolulisel faktil.',
   'd1.memo.3': 'Vead toovad hoiatuse, kolmandast veast alates trahvi.',

@@ -56,7 +56,9 @@ An answer can carry a `fact`, so the player can use it to catch a contradiction.
 
 **Questions must not give away the check.** Players read all three questions before choosing one, so a question's wording must follow from what the patient *said* (their lines, their request), never point at what the player has to find on the documents or in digilugu. „Mis kuupäeval te sündisite?" for a wrong ID code, tells the player where to look for free. Put the hint in the *answer* instead: a natural question („Kuidas põlv teid tööl segab?") whose answer lets the truth slip („Praegu ma tööl ei käi. Saeveski pandi kevadel kinni.").
 
-**Only check what a real family doctor would.** Don't unmask a patient by the gender or a faked age in their ID code, and don't write schoolkids posing as adults. Catch a fake illness the way a doctor does: the story doesn't match how the patient moves, the exam or digilugu. Reading the birth date is fine when a rule depends on age (free vaccine at 65, care leave under 12).
+**Only check what a real family doctor would.** Don't unmask a patient by the gender or a faked age in their ID code, and don't write schoolkids posing as adults. Catch a fake illness the way a doctor does: the story doesn't match how the patient moves, the exam or digilugu. Reading the birth date is fine when a rule depends on age (free vaccine at 65).
+
+**Care leave (hooldusleht) follows the law** (Ravikindlustuse seadus § 51 lg 4, § 59 lg 1; checked December 2026). The carer doesn't have to be ill. A child under 12 (or a disabled person under 19) can be nursed for up to 60 days, and any other sick family member, such as a parent, spouse or older child, at home for up to 7. A healthy child whose kindergarten is closed doesn't qualify. There is also no monthly limit on sick notes: several in one month are a warning sign, so a refusal needs its own reason.
 
 Looks: `age` is `laps`, `teismeline`, `noor`, `kesk` or `vana`.
 

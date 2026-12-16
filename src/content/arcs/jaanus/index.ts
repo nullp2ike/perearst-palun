@@ -1,7 +1,7 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
 import { idCard, megaNote, sickNote } from '../../helpers';
-import type { Look } from '../../types';
+import type { Document, Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
 /** Loo lipud: kasuta `F.nimi`, mitte stringi — kirjaviga annab tüübivea. */
@@ -9,6 +9,26 @@ export const F = arcFlags('jaanus', ['aidatud', 'angerjas', 'b_keelatud', 'b_rav
 
 const JAANUS: Look = { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e8a33d', hat: '#d9632b' };
 const JAANUS_PHOTO: Look = { ...JAANUS, hat: undefined };
+
+/** Laos pildistatud memo. Jõuab sinuni mõlemal teel: naise kaudu (d4_a) või Jaanuse enda käest (d4_b). */
+const APTEEK_MEMO = megaNote(t('jaanus.d4_b.doc3_title'), [
+  { label: t('jaanus.d4_b.doc3_extra1_label'), value: t('jaanus.d4_b.doc3_extra1_value') },
+  { label: t('jaanus.d4_b.doc3_extra2_label'), value: t('jaanus.d4_b.doc3_extra2_value') },
+  { label: t('jaanus.d4_b.doc3_extra3_label'), value: t('jaanus.d4_b.doc3_extra3_value') },
+  { label: t('jaanus.d4_b.doc3_extra4_label'), value: t('jaanus.d4_b.doc3_extra4_value') },
+], 'apteek');
+
+/** Hoolduslehe taotlus: Jaanus põetab ema, ise on ta terve. */
+const careNote = (reason: string, days: number): Document => ({
+  kind: 'avaldus',
+  title: t('jaanus.care.title'),
+  fields: [
+    { label: t('jaanus.care.carer'), value: 'Jaanus Põder', fact: 'avaldus.nimi' },
+    { label: t('jaanus.care.sick'), value: t('jaanus.care.sickValue'), fact: 'avaldus.poetatav' },
+    { label: t('jaanus.care.reason'), value: reason, fact: 'avaldus.pohjus' },
+    { label: t('jaanus.care.days'), value: String(days), fact: 'avaldus.paevi' },
+  ],
+});
 
 export const jaanus: Arc = {
   id: 'jaanus',
@@ -30,9 +50,18 @@ export const jaanus: Arc = {
       ],
       documents: [
         idCard({ name: 'Jaanus Põder', sex: 'M', born: '1986-07-23', expires: '14.03.2028', photo: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e8a33d' } }),
-        sickNote('Jaanus Põder', t('jaanus.d1.doc2_reason'), 5),
+        careNote(t('jaanus.d1.doc2_reason'), 5),
+        {
+          kind: 'muu',
+          title: t('jaanus.d1.emo_title'),
+          fields: [
+            { label: t('jaanus.d1.emo_patient_label'), value: t('jaanus.d1.emo_patient') },
+            { label: t('jaanus.d1.emo_diag_label'), value: t('jaanus.d1.emo_diag') },
+            { label: t('jaanus.d1.emo_advice_label'), value: t('jaanus.d1.emo_advice') },
+          ],
+        },
       ],
-      correct: ['keeldu'],
+      correct: ['kinnita'],
       followUps: [
         { question: t('jaanus.d1.followUps.0.question'), answer: t('jaanus.d1.followUps.0.answer'), value: 'tühi' },
         { question: t('jaanus.d1.followUps.1.question'), answer: t('jaanus.d1.followUps.1.answer'), value: 'abi' },
@@ -40,7 +69,7 @@ export const jaanus: Arc = {
       ],
       wrongReason: t('jaanus.d1.wrong'),
       onStamp: {
-        kinnita: { flag: F.aidatud, listSize: 5, auditRisk: 5 },
+        kinnita: { flag: F.aidatud, listSize: 5 },
         keeldu: { flag: F.keelatud, burnout: 5 },
       },
       reply: {
@@ -61,10 +90,12 @@ export const jaanus: Arc = {
         { text: t('jaanus.d4_a.line1') },
         { text: t('jaanus.d4_a.line2') },
         { text: t('jaanus.d4_a.line3') },
+        { text: t('jaanus.d4_a.line4') },
       ],
       documents: [
         idCard({ name: 'Jaanus Põder', sex: 'M', born: '1986-07-23', expires: '14.03.2028', photo: JAANUS_PHOTO }),
         sickNote('Jaanus Põder', t('jaanus.d4_a.doc2_reason'), 7),
+        APTEEK_MEMO,
       ],
       digilugu: [{ date: '2026-12-14', text: t('jaanus.d4_a.dl1'), fact: 'dl.jaanus' }],
       exam: {
@@ -102,12 +133,7 @@ export const jaanus: Arc = {
       documents: [
         idCard({ name: 'Jaanus Põder', sex: 'M', born: '1986-07-23', expires: '14.03.2028', photo: JAANUS_PHOTO }),
         sickNote('Jaanus Põder', t('jaanus.d4_b.doc2_reason'), 5),
-        megaNote(t('jaanus.d4_b.doc3_title'), [
-          { label: t('jaanus.d4_b.doc3_extra1_label'), value: t('jaanus.d4_b.doc3_extra1_value') },
-          { label: t('jaanus.d4_b.doc3_extra2_label'), value: t('jaanus.d4_b.doc3_extra2_value') },
-          { label: t('jaanus.d4_b.doc3_extra3_label'), value: t('jaanus.d4_b.doc3_extra3_value') },
-          { label: t('jaanus.d4_b.doc3_extra4_label'), value: t('jaanus.d4_b.doc3_extra4_value') },
-        ], 'apteek'),
+        APTEEK_MEMO,
       ],
       digilugu: [{ date: '2026-12-14', text: t('jaanus.d4_b.dl1') }],
       exam: {
@@ -139,16 +165,20 @@ export const jaanus: Arc = {
       maieNote: t('jaanus.d6.maie'),
       wants: t('jaanus.d6.wants'),
       lines: [
-        { text: t('jaanus.d6.lines.0.text') },
+        { text: t('jaanus.d6.lines.0.text'), fact: 'jaanus.ema', factLabel: t('jaanus.d6.line1_fact') },
         { text: t('jaanus.d6.lines.1.text') },
       ],
       documents: [
         idCard({ name: 'Jaanus Põder', sex: 'M', born: '1986-07-23', expires: '14.03.2028', photo: JAANUS_PHOTO }),
-        sickNote('Jaanus Põder', t('jaanus.d6.documents.1.reason'), 7),
+        careNote(t('jaanus.d6.documents.1.reason'), 7),
       ],
       digilugu: [
         { date: '2026-12-14', text: t('jaanus.d6.digilugu.0.text'), fact: 'dl.jaanus' },
         { date: '2026-12-17', text: t('jaanus.d6.digilugu.1.text') },
+        { date: '2026-12-18', text: t('jaanus.d6.digilugu.2.text'), fact: 'dl.ema' },
+      ],
+      discrepancies: [
+        { facts: ['jaanus.ema', 'dl.ema'], question: t('jaanus.d6.q1'), answer: t('jaanus.d6.a1') },
       ],
       exam: {
         kraadiklaas: { result: t('jaanus.d6.exam.kraadiklaas.result') },

@@ -84,6 +84,7 @@ export const day02: DayContent = {
       wants: t('d2.karl.wants'),
       lines: [
         { text: t('d2.karl.lines.0.text'), fact: 'karl.kunagi', factLabel: t('d2.karl.lines.0.factLabel') },
+        { text: t('d2.karl.lines.1.text') },
       ],
       documents: [
         idCard({ name: 'Karl Org', sex: 'M', born: '1979-11-27', expires: '08.07.2028', photo: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#8a6b3d', beard: true } }),

@@ -5,6 +5,7 @@ import type { DayContent } from '../types';
 
 export const RULES_D1 = [
   t('d1.rules.0'),
+  t('d1.rules.1'),
   t('d1.rules.2'),
   t('d1.rules.3'),
 ];

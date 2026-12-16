@@ -25,7 +25,7 @@ export const d10 = {
   'd10.tonis.documents.1.fields.2.label': 'Mida soovitakse',
   'd10.tonis.documents.1.fields.2.value': 'Diagnoosid ja haiguslehtede põhjused',
   'd10.tonis.documents.1.title': 'Terviseandmete päring',
-  'd10.tonis.digilugu.0.text': 'Töövõimetusleht: ema hooldamine',
+  'd10.tonis.digilugu.0.text': 'Hooldusleht 5 p: haige ema põetamine',
   'd10.tonis.digilugu.1.text': 'Töövõimetusleht 7 p',
   'd10.tonis.followUps.0.question': 'Kas Jaanus teab, et te siin olete?',
   'd10.tonis.followUps.0.answer': 'Milleks? See on firma asi.',
