@@ -383,7 +383,7 @@ describe('terve mäng', () => {
     const sim = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, fast'))!).state;
     const pick = (g: GameState) => ({ money: g.money, burnout: g.burnout, list: g.listSize, audit: g.auditRisk, budget: g.budget, evidence: g.evidence, allies: g.allies, stats: g.stats, flags: [...g.flags].sort() });
     expect(pick(s)).toEqual(pick(sim));
-  });
+  }, 30_000); // 30 päeva läbimäng: CI masinas üle vaikimisi 5 s
 });
 
 describe('salvestus', () => {
