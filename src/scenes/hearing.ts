@@ -17,7 +17,7 @@ export function runHearing(root: HTMLElement, s: GameState): Promise<string> {
           <h2>${esc(t('hearing.title'))}</h2>
           <div class="hr-progress"></div>
         </div>
-        <div class="hr-bench">${SPEAKERS.map((sp) => `<div class="hr-sp" data-sp="${sp.id}"><div class="hr-face">${patientSvg(sp.look, { small: true })}</div><small>${esc(sp.name)}</small></div>`).join('')}</div>
+        <div class="hr-bench">${SPEAKERS.map((sp) => `<div class="hr-sp" data-sp="${sp.id}"><div class="hr-face">${patientSvg(sp.look)}</div><small>${esc(sp.name)}</small></div>`).join('')}</div>
         <div class="hr-speech card"></div>
         <div class="hr-reply"></div>
         <div class="hr-answers">

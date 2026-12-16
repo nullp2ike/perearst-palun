@@ -1,5 +1,6 @@
 import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, deskTopSvg, diplomaSvg } from '../art/cabinet';
 import { patientSvg } from '../art/patient';
+import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
 import { type Citation, CLOCK_SPEED, COST, DaySession, type DayResult, OVER_BUDGET_AUDIT } from '../rules/session';
@@ -324,7 +325,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       chosenDx = '';
       if (dxSel) dxSel.value = '';
       busy = true;
-      portrait.innerHTML = patientSvg(current.look);
+      portrait.innerHTML = patientSvg(current.look, { mood: moodOf(current), animate: true });
       portrait.classList.remove('leave');
       portrait.classList.add('enter');
       const { returning } = arrival;
@@ -402,7 +403,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     function placeDoc(d: Document, i: number) {
       const node = el(`<div class="doc doc-${d.kind}">
         <div class="doc-title">${esc(d.title)}</div>
-        ${d.photo ? `<div class="doc-photo fact" data-fact="id.foto" data-label="${esc(t('desk.photoLabel'))}">${patientSvg(d.photo, { small: true })}</div>` : ''}
+        ${d.photo ? `<div class="doc-photo fact" data-fact="id.foto" data-label="${esc(t('desk.photoLabel'))}">${patientSvg(d.photo)}</div>` : ''}
         <div class="doc-fields">${d.fields
           .map(
             (f) =>
@@ -480,6 +481,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       followBox.classList.add('hidden');
       const reply = c.reply?.[stamp];
       if (reply) say('patsient', reply, undefined, undefined, c.companion);
+      portrait.innerHTML = patientSvg(c.look, { mood: reactionTo(stamp, c), animate: true });
 
       setTimeout(() => {
         portrait.classList.remove('enter');

@@ -1,80 +1,194 @@
-import type { Look } from '../content/types';
+import type { Look, Mood } from '../content/types';
 
-/** Lame vektor-portree modulaarsetest osadest. viewBox 0 0 200 240. */
-export function patientSvg(l: Look, opts: { small?: boolean } = {}): string {
-  const skin = l.pale ? mix(l.skin, '#d8e0d0', 0.45) : l.skin;
-  const hair = l.age === 'vana' ? mix(l.hair, '#d9d9d9', 0.7) : l.hair;
-  const shoulders = `<path d="M20 240 Q24 175 100 168 Q176 175 180 240 Z" fill="${l.shirt}"/>
-    <path d="M82 170 L100 196 L118 170" fill="none" stroke="${shade(l.shirt, -25)}" stroke-width="4"/>`;
-  const neck = `<rect x="84" y="140" width="32" height="34" rx="8" fill="${shade(skin, -12)}"/>`;
-  const headW = l.sex === 'M' ? 58 : 54;
-  const head = `<ellipse cx="100" cy="104" rx="${headW}" ry="64" fill="${skin}"/>`;
-  const ears = `<ellipse cx="${100 - headW}" cy="108" rx="9" ry="13" fill="${shade(skin, -8)}"/>
-    <ellipse cx="${100 + headW}" cy="108" rx="9" ry="13" fill="${shade(skin, -8)}"/>`;
+/**
+ * Patsiendi portree „sametises" stiilis: pehmed üleminekud, sügavad kangatoonid, kuldsed detailid.
+ * Kõik on vektor, viewBox 0 0 200 240. Liikumine on style.css-is (.pt-*) ja käib ainult siis, kui `animate` on sees.
+ */
 
-  let hairBack = '';
-  let hairFront = '';
+interface Face {
+  body: string; // kogu keha liikumine
+  tilt: number; // pea kalle kraadides
+  cheek: number; // põsepuna tugevus
+  eye: number; // silma avatus
+  dart?: boolean; // pilk käib ringi
+  browL: string;
+  browR: string;
+  mouth: string;
+}
+
+const FACE: Record<Mood, Face> = {
+  rahulik: { body: 'breathe', tilt: 0, cheek: 0.22, eye: 6.1, browL: 'M66 80 Q78 75 90 79', browR: 'M110 79 Q122 75 134 80', mouth: 'M87 146 Q100 151 113 146' },
+  roomus: { body: 'bob', tilt: 3, cheek: 0.45, eye: 5, browL: 'M66 77 Q78 70 90 76', browR: 'M110 76 Q122 70 134 77', mouth: 'M84 141 Q100 162 116 141' },
+  haige: { body: 'shiver', tilt: -5, cheek: 0.5, eye: 4.5, browL: 'M66 80 Q78 79 90 83', browR: 'M110 83 Q122 79 134 80', mouth: 'M89 150 Q100 143 111 150' },
+  arev: { body: 'fidget', tilt: 2, cheek: 0.1, eye: 6.5, dart: true, browL: 'M66 83 Q78 80 90 74', browR: 'M110 74 Q122 80 134 83', mouth: 'M88 149 q4 -4 8 0 t8 0 t8 0' },
+  vihane: { body: 'tremble', tilt: 0, cheek: 0.6, eye: 5.1, browL: 'M65 74 Q78 78 91 86', browR: 'M109 86 Q122 78 135 74', mouth: 'M86 152 Q100 141 114 152' },
+  kurb: { body: 'breathe', tilt: -3, cheek: 0.15, eye: 4.9, browL: 'M66 84 Q78 80 90 76', browR: 'M110 76 Q122 80 134 84', mouth: 'M88 151 Q100 143 112 151' },
+};
+
+/** Silmavärv juuksevärvi järgi: [hele, tume]. */
+function irisOf(hair: string): [string, string] {
+  if (hair === HAIR.blond) return ['#86b4dc', '#3f6f9c'];
+  if (hair === HAIR.punane) return ['#a3b98a', '#56704a'];
+  if (hair === HAIR.hall) return ['#9cb6c8', '#56758c'];
+  if (hair === HAIR.must) return ['#9a7250', '#513522'];
+  return ['#9aa88a', '#5b6a52'];
+}
+
+// Gradientide id-d peavad olema lehel kordumatud: korraga on ekraanil mitu nägu.
+let uid = 0;
+
+export function patientSvg(l: Look, opts: { mood?: Mood; animate?: boolean } = {}): string {
+  const id = `pt${++uid}`;
+  const url = (n: string) => `url(#${id}${n})`;
+  const child = l.age === 'laps';
+  const teen = l.age === 'teismeline';
+  const old = l.age === 'vana';
+  const male = l.sex === 'M';
+  const grown = !child && !teen;
+  const f = FACE[opts.mood ?? (l.pale ? 'haige' : 'rahulik')];
+  const anim = (n: string) => (opts.animate ? ` class="pt-${n}"` : '');
+
+  const skin = l.pale ? mix(l.skin, '#dadec6', 0.5) : l.skin;
+  const skinShade = mix(skin, '#8a5a40', 0.18);
+  const skinDeep = mix(skinShade, '#7a4a3a', 0.35);
+  const hair = old ? mix(l.hair, '#f4f0ea', 0.72) : l.hair;
+  const hairLo = mix(hair, old ? '#a39a90' : '#5a2c12', old ? 0.35 : 0.36);
+  const hairHi = mix(hair, '#ffffff', old ? 0.8 : 0.38);
+  const brow = old ? mix(hair, '#8d8278', 0.6) : mix(hair, '#3a281e', 0.3);
+  const cloth = mix(l.shirt, '#3a2233', 0.08);
+  const clothLo = mix(l.shirt, '#23141f', 0.38);
+  const [irisHi, irisLo] = irisOf(l.hair);
+  const lip = male ? '#a0605a' : '#9a4c56';
+
+  const rx = child ? 62 : male ? 58 : 59;
+  const ry = child ? 61 : male ? 67 : 64;
+
+  const stop = (o: number, c: string, a = 1) => `<stop offset="${o}" stop-color="${c}"${a < 1 ? ` stop-opacity="${a}"` : ''}/>`;
+  const lin = (n: string, a: string, b: string) => `<linearGradient id="${id}${n}" x1="0" y1="0" x2="0.35" y2="1">${stop(0, a)}${stop(1, b)}</linearGradient>`;
+  const glow = (n: string, c: string) => `<radialGradient id="${id}${n}">${stop(0, c)}${stop(0.45, c, 0.6)}${stop(1, c, 0)}</radialGradient>`;
+  const defs = `<defs>
+    <radialGradient id="${id}sk" cx="0.38" cy="0.32" r="0.8">${stop(0, mix(skin, '#ffffff', 0.45))}${stop(0.55, skin)}${stop(1, skinShade)}</radialGradient>
+    ${lin('hr', hair, hairLo)}${lin('cl', cloth, clothLo)}${l.hat ? lin('ht', mix(l.hat, '#ffffff', 0.08), mix(l.hat, '#23141f', 0.3)) : ''}
+    <radialGradient id="${id}ir">${stop(0, irisHi)}${stop(0.8, irisLo)}${stop(1, '#3a3f44')}</radialGradient>
+    <radialGradient id="${id}pl" cx="0.35" cy="0.3" r="0.8">${stop(0, '#ffffff')}${stop(0.6, '#efe8de')}${stop(1, '#c9bba8')}</radialGradient>
+    ${glow('bl', '#ea8e98')}${glow('ch', skinDeep)}
+  </defs>`;
+
+  // ---------- Keha ----------
+  const bodyD = male && grown ? 'M28 250 Q30 184 100 174 Q170 184 172 250 Z' : 'M38 250 Q40 188 100 177 Q160 188 162 250 Z';
+  const neckW = male && grown ? 31 : 25;
+  const cream = '#f6efe4';
+  const gold = '#d8b46a';
+  let trim: string;
+  if (!grown) {
+    trim = `<clipPath id="${id}bc"><path d="${bodyD}"/></clipPath>
+      <g clip-path="${url('bc')}" fill="#ffffff" opacity="${child ? 0.5 : 0.22}"><rect x="20" y="206" width="160" height="7"/><rect x="20" y="224" width="160" height="7"/></g>
+      <path d="M82 180 Q100 197 118 180 Q100 190 82 180 Z" fill="${mix(clothLo, '#000000', 0.15)}"/>`;
+  } else if (male && l.age !== 'noor') {
+    trim = `<path d="M86 176 L100 196 L114 176 Z" fill="${skinShade}"/>
+      <path d="M84 174 L100 196 L90 204 L78 184 Z" fill="${cream}"/><path d="M116 174 L100 196 L110 204 L122 184 Z" fill="${cream}"/>
+      <path d="M100 196 V250" stroke="${mix(clothLo, '#000000', 0.25)}" stroke-width="2"/><circle cx="105" cy="214" r="2.6" fill="${gold}"/><circle cx="105" cy="232" r="2.6" fill="${gold}"/>`;
+  } else if (male) {
+    trim = `<path d="M80 178 Q100 202 120 178 L116 175 Q100 190 84 175 Z" fill="${clothLo}"/><path d="M84 176 Q100 190 116 176 L112 172 H88 Z" fill="${skinShade}"/>`;
+  } else if (l.age === 'noor') {
+    trim = `<path d="M80 180 Q100 210 120 180 L112 172 H88 Z" fill="${skin}"/><path d="M80 180 Q100 210 120 180" fill="none" stroke="${clothLo}" stroke-width="3"/>
+      <path d="M85 179 Q100 200 115 179" fill="none" stroke="${gold}" stroke-width="1.2"/><circle cx="100" cy="191" r="2.4" fill="${gold}"/>`;
+  } else {
+    const pearls = old
+      ? Array.from({ length: 13 }, (_, i) => `<circle cx="${(84 + (32 * i) / 12).toFixed(1)}" cy="${(182 + 14 * Math.sin((Math.PI * i) / 12)).toFixed(1)}" r="2.6" fill="${url('pl')}"/>`).join('')
+      : '';
+    trim = `<path d="M84 179 Q92 192 100 201 Q108 192 116 179 Q100 188 84 179 Z" fill="${cream}"/><circle cx="100" cy="213" r="3" fill="${gold}"/><circle cx="100" cy="230" r="3" fill="${gold}"/>${pearls}`;
+  }
+  const sheen = `<path d="M52 246 Q52 206 80 192" stroke="#ffffff" stroke-width="5" fill="none" opacity=".13" stroke-linecap="round"/>`;
+  const body = `<g transform="translate(0 -7)"><rect x="${100 - neckW / 2}" y="146" width="${neckW}" height="40" rx="11" fill="${skinShade}"/><path d="${bodyD}" fill="${url('cl')}"/>${sheen}${trim}</g>
+    <ellipse cx="100" cy="162" rx="26" ry="11" fill="${url('ch')}" opacity=".5"/>`;
+
+  // ---------- Juuksed ----------
+  const H = `fill="${url('hr')}"`;
+  const shine = (d: string) => `<path d="${d}" stroke="${hairHi}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/>`;
+  let behind = ''; // keha taga
+  let back = ''; // pea taga
+  let front = '';
   switch (l.hairStyle) {
     case 'pikk':
-      hairBack = `<path d="M38 100 Q30 190 62 200 L138 200 Q170 190 162 100 Z" fill="${hair}"/>`;
-      hairFront = `<path d="M44 96 Q48 34 100 36 Q152 34 156 96 Q140 62 100 64 Q66 62 44 96 Z" fill="${hair}"/>`;
+      behind = `<path d="M36 92 Q24 168 40 206 Q100 222 160 206 Q176 168 164 92 Z" fill="${hairLo}"/>`;
+      front = `<path d="M100 30 Q164 30 165 98 Q168 140 160 172 Q148 168 150 142 Q154 98 138 74 Q122 64 110 46 Q92 68 66 74 Q48 94 50 142 Q52 168 40 172 Q32 140 35 98 Q36 30 100 30 Z" ${H}/>${shine('M54 72 Q66 48 96 40 M122 44 Q144 54 152 80')}`;
       break;
     case 'nutt':
-      hairBack = `<circle cx="100" cy="34" r="22" fill="${hair}"/>`;
-      hairFront = `<path d="M44 96 Q46 38 100 38 Q154 38 156 96 Q136 60 100 60 Q64 60 44 96 Z" fill="${hair}"/>`;
+      back = `<circle cx="100" cy="30" r="23" ${H}/>${shine('M86 22 Q98 12 112 20')}`;
+      front = `<path d="M37 96 Q38 32 100 34 Q162 32 163 96 Q150 54 118 54 Q104 66 88 54 Q52 56 37 96 Z" ${H}/>${shine('M52 74 Q64 50 94 44 M118 46 Q138 50 150 70')}`;
       break;
     case 'kiilas':
-      hairFront = `<path d="M42 104 Q42 80 52 72 L56 112 Z" fill="${hair}"/><path d="M158 104 Q158 80 148 72 L144 112 Z" fill="${hair}"/>`;
+      front = `<path d="M41 106 Q37 78 51 64 Q53 84 49 104 Z M159 106 Q163 78 149 64 Q147 84 151 104 Z" ${H}/><path d="M72 50 Q86 40 104 42" stroke="#ffffff" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/>`;
       break;
     case 'salk':
-      hairFront = `<path d="M42 92 Q50 30 108 34 Q160 40 158 92 Q150 66 120 60 Q130 80 96 78 Q70 66 42 92 Z" fill="${hair}"/>`;
+      front = grown
+        ? `<path d="M41 98 Q32 42 78 30 Q132 14 154 44 Q166 62 159 98 Q156 74 146 64 Q114 70 84 54 Q58 60 50 74 Q44 84 41 98 Z" ${H}/>${shine('M62 46 Q88 30 120 36 M94 48 Q120 56 142 52')}`
+        : `<path d="M${100 - rx - 2} 98 Q32 30 100 30 Q168 30 ${102 + rx} 98 Q158 70 148 62 L142 78 L130 58 L120 74 L108 56 L96 72 L86 56 L76 74 L64 60 Q50 72 ${100 - rx - 2} 98 Z" ${H}/><path d="M98 32 Q94 16 108 12 Q102 22 110 30" ${H}/>${shine('M60 52 Q76 40 96 38 M116 40 Q136 44 148 58')}`;
       break;
     default:
-      hairFront = `<path d="M42 92 Q46 36 100 36 Q154 36 158 92 Q148 58 100 58 Q52 58 42 92 Z" fill="${hair}"/>`;
+      if (!male) {
+        // Naiste lühike soeng: kõrvu kattev poisipea.
+        back = `<path d="M32 92 Q26 138 44 150 Q60 156 64 138 L136 138 Q140 156 156 150 Q174 138 168 92 Z" fill="${hairLo}"/>`;
+        front = `<path d="M100 28 Q166 28 168 94 Q172 126 160 142 Q150 144 151 126 Q156 96 144 74 Q112 72 84 52 Q70 72 54 80 Q45 100 49 126 Q50 144 40 142 Q28 126 32 94 Q34 28 100 28 Z" ${H}/>${shine('M54 66 Q68 44 98 38 M98 46 Q126 62 150 64')}`;
+        break;
+      }
+      front = `<path d="M40 98 Q36 34 100 32 Q164 34 160 98 Q157 68 148 60 Q130 48 100 52 Q70 48 54 60 Q43 70 40 98 Z" ${H}/>${shine('M62 46 Q84 36 108 38 M120 40 Q140 44 150 54')}`;
+  }
+  if (l.hat) {
+    back = '';
+    const strands = l.hairStyle === 'pikk' || l.hairStyle === 'nutt' ? 112 : 96;
+    front = `${l.hairStyle === 'kiilas' ? '' : `<path d="M40 76 L38 ${strands} Q48 ${strands - 8} 52 76 Z M160 76 L162 ${strands} Q152 ${strands - 8} 148 76 Z" ${H}/>`}
+      <circle cx="100" cy="16" r="10" fill="${mix(l.hat, '#ffffff', 0.3)}"/>
+      <path d="M38 76 Q38 18 100 18 Q162 18 162 76 Z" fill="${url('ht')}"/><path d="M60 46 Q74 30 98 27" stroke="#ffffff" stroke-width="4" fill="none" opacity=".25" stroke-linecap="round"/>
+      <rect x="33" y="62" width="134" height="17" rx="8" fill="${mix(l.hat, '#23141f', 0.25)}"/>
+      <path d="M50 65 v11 M66 65 v11 M82 65 v11 M98 65 v11 M114 65 v11 M130 65 v11 M146 65 v11" stroke="#ffffff" stroke-width="1.6" opacity=".18"/>`;
   }
 
-  const eyeY = 104;
-  const child = l.age === 'laps';
-  const eyeR = child ? 8 : 6;
-  const eyes = `<ellipse cx="78" cy="${eyeY}" rx="${eyeR}" ry="${l.age === 'vana' ? 4 : eyeR}" fill="#2a2a2a"/>
-    <ellipse cx="122" cy="${eyeY}" rx="${eyeR}" ry="${l.age === 'vana' ? 4 : eyeR}" fill="#2a2a2a"/>
-    ${child ? `<circle cx="${80}" cy="${eyeY - 2}" r="2.5" fill="#fff"/><circle cx="${124}" cy="${eyeY - 2}" r="2.5" fill="#fff"/>` : ''}
-    <path d="M66 ${eyeY - 14} Q78 ${eyeY - 20} 90 ${eyeY - 14}" stroke="${shade(hair, -20)}" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <path d="M110 ${eyeY - 14} Q122 ${eyeY - 20} 134 ${eyeY - 14}" stroke="${shade(hair, -20)}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-  const wrinkles =
-    l.age === 'vana'
-      ? `<path d="M60 ${eyeY + 2} l-8 4 M140 ${eyeY + 2} l8 4 M84 70 q16 -5 32 0" stroke="${shade(skin, -30)}" stroke-width="2" fill="none"/>`
-      : '';
-  // Lapsel roosad põsed, teismelisel paar vistrikku.
-  const cheeks = child
-    ? `<circle cx="64" cy="128" r="10" fill="#f08a8a" opacity="0.45"/><circle cx="136" cy="128" r="10" fill="#f08a8a" opacity="0.45"/>`
-    : l.age === 'teismeline'
-      ? `<circle cx="66" cy="126" r="2.5" fill="${shade(skin, -40)}"/><circle cx="132" cy="132" r="2" fill="${shade(skin, -40)}"/><circle cx="118" cy="74" r="2" fill="${shade(skin, -40)}"/>`
-      : '';
-  const nose = `<path d="M100 108 Q94 128 100 132 Q106 132 108 128" stroke="${shade(skin, -30)}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  const mouth = l.pale
-    ? `<path d="M86 148 Q100 142 114 148" stroke="#7a4a4a" stroke-width="4" fill="none" stroke-linecap="round"/>`
-    : `<path d="M86 144 Q100 154 114 144" stroke="#7a4a4a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-  const sweat = l.pale
-    ? `<path d="M146 78 q5 9 0 13 q-5 -4 0 -13" fill="#a8d4f0"/><path d="M58 84 q4 7 0 10 q-4 -3 0 -10" fill="#a8d4f0"/>`
-    : '';
-  const beard = l.beard && !child
-    ? `<path d="M50 120 Q56 180 100 182 Q144 180 150 120 Q140 150 100 156 Q60 150 50 120 Z" fill="${hair}"/>`
-    : '';
-  const glasses = l.glasses
-    ? `<g stroke="#333" stroke-width="3" fill="rgba(255,255,255,0.15)"><circle cx="78" cy="${eyeY}" r="15"/><circle cx="122" cy="${eyeY}" r="15"/><path d="M93 ${eyeY} h14"/></g>`
-    : '';
-  const hat = l.hat
-    ? `<path d="M40 82 Q44 24 100 22 Q156 24 160 82 Z" fill="${l.hat}"/><rect x="36" y="74" width="128" height="14" rx="6" fill="${shade(l.hat, -20)}"/><circle cx="100" cy="20" r="10" fill="${shade(l.hat, 25)}"/>`
+  // ---------- Nägu ----------
+  const ear = (x: number) => `<circle cx="${x}" cy="104" r="10" fill="${skinShade}"/>`;
+  const head = `${ear(98 - rx)}${ear(102 + rx)}<ellipse cx="100" cy="98" rx="${rx}" ry="${ry}" fill="${url('sk')}"/>`;
+  let marks = '';
+  if (child) marks = [[60, 114], [66, 118], [56, 120], [140, 114], [134, 118], [144, 120]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.5" fill="${skinDeep}" opacity=".5"/>`).join('');
+  if (teen) marks = `<circle cx="64" cy="126" r="2.1" fill="#d0706a" opacity=".7"/><circle cx="135" cy="132" r="1.8" fill="#d0706a" opacity=".7"/><circle cx="118" cy="76" r="1.7" fill="#d0706a" opacity=".6"/>`;
+  if (old) marks = `<path d="M60 112 l-7 4 M140 112 l7 4 M80 ${l.hat ? 88 : 69} q20 -5 40 0 M78 128 q-5 6 -4 12 M122 128 q5 6 4 12" stroke="${skinDeep}" stroke-width="1.5" fill="none" opacity=".5" stroke-linecap="round"/>`;
+  const earrings = !male && grown && !l.hat && l.hairStyle !== 'pikk' && l.hairStyle !== 'luhike' ? `<circle cx="${97 - rx}" cy="117" r="3.6" fill="${url('pl')}"/><circle cx="${103 + rx}" cy="117" r="3.6" fill="${url('pl')}"/>` : '';
+  const cheeks = `<g opacity="${f.cheek}"><g${f.cheek >= 0.5 ? anim('pulse') : ''}><ellipse cx="62" cy="122" rx="22" ry="17" fill="${url('bl')}"/><ellipse cx="138" cy="122" rx="22" ry="17" fill="${url('bl')}"/></g></g>`;
+  const beard = l.beard && grown
+    ? `<path d="M41 104 Q42 172 100 178 Q158 172 159 104 Q153 130 134 131 Q117 124 100 130 Q83 124 66 131 Q47 130 41 104 Z" ${H}/><path d="M86 139 Q100 ${opts.mood === 'roomus' ? 160 : 150} 114 139 Q100 133 86 139 Z" fill="${mix(skin, '#b5605c', 0.35)}"/>${shine('M58 144 Q70 162 90 168')}`
     : '';
 
-  const size = opts.small ? 'width="100%" height="100%"' : 'width="100%" height="100%"';
+  const erx = child ? 9 : 7.8;
+  const ery = f.eye + (child ? 0.8 : 0);
+  const ir = child ? 5.2 : 4.5;
+  const eye = (k: string, x: number) => `<clipPath id="${id}${k}"><ellipse cx="${x}" cy="101" rx="${erx}" ry="${ery}"/></clipPath>
+    <ellipse cx="${x}" cy="101" rx="${erx}" ry="${ery}" fill="#fbf8f3"/>
+    <g clip-path="${url(k)}"><g${f.dart ? anim('dart') : ''}><circle cx="${x}" cy="101" r="${ir}" fill="${url('ir')}"/><circle cx="${x}" cy="101" r="${(ir * 0.45).toFixed(2)}" fill="#1e1a18"/><circle cx="${x + 1.6}" cy="99.4" r="1.3" fill="#fff"/></g>
+    <ellipse cx="${x}" cy="${101 - ery}" rx="${erx + 2}" ry="${(ery * 0.45).toFixed(2)}" fill="${skinShade}" opacity=".35"/></g>
+    <path d="M${x - erx - 1} 102 Q${x} ${(101 - ery * 1.45).toFixed(2)} ${x + erx + 1} 101.5" stroke="#4a3830" stroke-width="${male ? 1.8 : 2.4}" fill="none" stroke-linecap="round"/>
+    <path d="M${x - erx + 2} ${(102.2 + ery).toFixed(2)} Q${x} ${(103.6 + ery).toFixed(2)} ${x + erx - 2} ${(102.2 + ery).toFixed(2)}" stroke="${skinDeep}" stroke-width="${l.pale ? 2 : 1}" fill="none" opacity=".45"/>`;
+  const lashes = !male && grown ? `<path d="M${78 - erx} 102 l-4 -3 M${122 + erx} 101.5 l4 -3" stroke="#4a3830" stroke-width="2" stroke-linecap="round"/>` : '';
+  const eyes = `<g${anim('blink')}>${eye('el', 79)}${eye('er', 121)}${lashes}</g>`;
+  const browY = l.hat ? 4 : -2;
+  const brows = `<g transform="translate(0 ${browY})" stroke="${brow}" stroke-width="${male && grown ? 4.8 : child ? 3 : 3.4}" fill="none" stroke-linecap="round"><path d="${f.browL}"/><path d="${f.browR}"/></g>`;
+  const glasses = l.glasses
+    ? `<g fill="#fff" fill-opacity=".1" stroke="${male ? '#5b4636' : '#c9a25a'}" stroke-width="2.4"><circle cx="79" cy="101" r="16.5"/><circle cx="121" cy="101" r="16.5"/><path d="M95.5 99 Q100 96 104.5 99 M62.5 99 L${100 - rx} 95 M137.5 99 L${100 + rx} 95" fill="none"/></g>
+      <path d="M68 91 Q73 87 79 87 M110 91 Q115 87 121 87" stroke="#fff" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>`
+    : '';
+  const nose = `<path d="${child ? 'M96 119 Q100 123 104 119' : 'M98 104 Q96.5 114 94 120 Q97 124 101 122 Q104 124 107 120'}" stroke="${skinDeep}" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M103 106 Q105 113 106 117" stroke="#fff" stroke-width="2.4" fill="none" opacity=".35" stroke-linecap="round"/>`;
+  const mouth = `<path transform="translate(0 -8)" d="${f.mouth}" stroke="${lip}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+  const sweat = l.pale
+    ? `<g${anim('drip')}><path d="M148 ${l.hat ? 84 : 66} q7 11 0 17 q-7 -6 0 -17" fill="#a9d6f2"/></g><path d="M55 ${l.hat ? 86 : 76} q5 8 0 12 q-5 -4 0 -12" fill="#a9d6f2"/>`
+    : '';
+
+  const tilt = f.tilt ? ` transform="rotate(${f.tilt} 100 170)"` : '';
+  const figure = `<g${anim(f.body)}>${behind ? `<g${tilt}>${behind}</g>` : ''}${body}<g${tilt}>${back}${head}${marks}${cheeks}${beard}${front}${earrings}${eyes}${brows}${glasses}${nose}${mouth}${sweat}</g></g>`;
   // Laps ja teismeline on väiksemad: kogu kuju skaleeritakse alumise serva keskelt.
-  const scale = child ? 0.74 : l.age === 'teismeline' ? 0.9 : 1;
-  const figure = `${hairBack}${shoulders}${neck}${ears}${head}${wrinkles}${cheeks}${eyes}${nose}${beard}${mouth}${sweat}${glasses}${l.hat ? hat : hairFront}`;
-  return `<svg viewBox="0 0 200 240" ${size} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    ${scale === 1 ? figure : `<g transform="translate(100 240) scale(${scale}) translate(-100 -240)">${figure}</g>`}
-  </svg>`;
+  const scale = child ? 0.8 : teen ? 0.9 : 1;
+  return `<svg viewBox="0 0 200 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs}${
+    scale === 1 ? figure : `<g transform="translate(100 240) scale(${scale}) translate(-100 -240)">${figure}</g>`
+  }</svg>`;
 }
 
 function hexToRgb(h: string): [number, number, number] {
@@ -96,5 +210,5 @@ export function mix(a: string, b: string, t: number): string {
 }
 
 /** Valmis-värvid sisu kirjutamiseks. */
-export const SKIN = { hele: '#f2d3b8', roosa: '#eec1a4', keskmine: '#d9a77f', tume: '#8d5a3b' };
-export const HAIR = { blond: '#d8b86a', pruun: '#6b4a2e', must: '#2b2420', punane: '#a8502a', hall: '#9a9a9a' };
+export const SKIN = { hele: '#f6dccd', roosa: '#f1c9b6', keskmine: '#dcae8c', tume: '#8d5a3b' };
+export const HAIR = { blond: '#e6c988', pruun: '#6b4a2e', must: '#2b2420', punane: '#a8502a', hall: '#9a9a9a' };

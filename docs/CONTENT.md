@@ -58,6 +58,8 @@ An answer can carry a `fact`, so the player can use it to catch a contradiction.
 
 Looks: `age` is `laps`, `teismeline`, `noor`, `kesk` or `vana`.
 
+Moods: the face follows `src/content/moods.ts`. A patient with `pale: true` looks ill and everyone else calm, unless `MOODS` lists them. Only use what the patient *says*: never make a liar look nervous, or the face gives away the check. After the stamp the patient looks happy (approved), sad (refused) or worried (ambulance); if their `reply` doesn't fit that, add them to `REACTIONS`.
+
 ## What the tests check
 
 `tests/content.test.ts` validates every case against its day (stamps, tools,

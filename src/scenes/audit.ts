@@ -24,7 +24,7 @@ export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState
           <div class="hr-progress"></div>
         </div>
         <div class="au-desk">
-          <div class="au-face">${patientSvg(INSPECTOR, { small: true })}<small>${esc(t('audit.inspector'))}</small></div>
+          <div class="au-face">${patientSvg(INSPECTOR)}<small>${esc(t('audit.inspector'))}</small></div>
           <div class="hr-speech card"></div>
         </div>
         <div class="hr-reply"></div>

@@ -78,7 +78,7 @@ import { AUDIT } from '../rules/audit';
       .map(([k, v]) => `<span class="${(k === 'burnout' || k === 'auditRisk') === (Number(v) > 0) ? 'neg' : 'pos'}">${esc(names[k] ?? k)} ${Number(v) > 0 ? '+' : '−'}${Math.abs(Number(v))}</span>`)
       .join(' ');
   };
-  const face = (c: PatientCase | Arc) => `<span class="face">${patientSvg(c.look, { small: true })}</span>`;
+  const face = (c: PatientCase | Arc) => `<span class="face">${patientSvg(c.look)}</span>`;
   const ageLabel = { laps: 'child', teismeline: 'teen', noor: 'young', kesk: 'middle-aged', vana: 'old' };
   const sexLabel = { M: 'man', N: 'woman' };
 

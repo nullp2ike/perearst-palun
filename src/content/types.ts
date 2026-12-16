@@ -17,6 +17,9 @@ export interface Look {
   pale?: boolean; // kahvatu / higine
 }
 
+/** Patsiendi meeleolu portreel. Vaikimisi `haige`, kui nägu on kahvatu, muidu `rahulik` (vt content/moods.ts). */
+export type Mood = 'rahulik' | 'roomus' | 'haige' | 'arev' | 'vihane' | 'kurb';
+
 /** Effektid ressurssidele (deltad). */
 export interface Effects {
   money?: number;

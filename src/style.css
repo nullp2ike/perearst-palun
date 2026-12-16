@@ -101,6 +101,27 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .portrait { position: absolute; left: 50%; bottom: 0; width: 230px; height: 276px; transform: translateX(-50%); transition: transform .45s, opacity .45s; }
 .portrait.enter { animation: enter .5s ease-out; }
 .portrait.leave { transform: translateX(160%); opacity: 0; }
+/* Patsiendi liikumine: aeglane ja väike. */
+.pt-breathe, .pt-tremble { transform-box: fill-box; transform-origin: 50% 100%; }
+.pt-breathe { animation: pt-breathe 6s ease-in-out infinite; }
+.pt-bob { animation: pt-bob 3s ease-in-out infinite; }
+.pt-shiver { animation: pt-shiver .5s ease-in-out infinite; }
+.pt-fidget { animation: pt-fidget 4.5s ease-in-out infinite; }
+.pt-tremble { animation: pt-tremble 1.1s ease-in-out infinite; }
+.pt-blink { animation: pt-blink 6s infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.pt-dart { animation: pt-dart 4s infinite; }
+.pt-drip { animation: pt-drip 4s ease-in infinite; }
+.pt-pulse { animation: pt-pulse 3s ease-in-out infinite; }
+@keyframes pt-breathe { 50% { transform: scale(1.008, 1.016); } }
+@keyframes pt-bob { 50% { transform: translateY(-2.5px); } }
+@keyframes pt-shiver { 25% { transform: translateX(-.7px); } 75% { transform: translateX(.7px); } }
+@keyframes pt-fidget { 15% { transform: translateX(-1.6px); } 30% { transform: translateX(.6px); } 45% { transform: translateX(-1px); } 60% { transform: none; } }
+@keyframes pt-tremble { 25% { transform: rotate(-.6deg); } 75% { transform: rotate(.6deg); } }
+@keyframes pt-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+@keyframes pt-dart { 0%, 25%, 90%, 100% { transform: none; } 30%, 55% { transform: translateX(-1.8px); } 60%, 85% { transform: translateX(1.8px); } }
+@keyframes pt-drip { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(18px); } }
+@keyframes pt-pulse { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { [class^='pt-'] { animation: none; } }
 @keyframes enter { from { transform: translateX(-180%); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
 .nameplate { font-weight: 700; background: linear-gradient(#557a66, var(--green-d)); color: #fff; padding: 6px 10px; border-radius: 4px; font-size: 13px; box-shadow: 0 2px 0 #2f4a3d; }
 .dialog { flex: 1; overflow-y: auto; background: #fffdf7; border-radius: 4px; padding: 8px 10px; font-size: 14px; line-height: 1.4; min-height: 0;
