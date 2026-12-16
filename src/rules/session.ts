@@ -10,7 +10,7 @@ export const CLOCK_SPEED = 1.6;
 /** Tööpäeva pikkus mängu-minutites (08:00–16:00). */
 export const DAY_LENGTH = 480;
 /** Tegevuste hind mängu-minutites. */
-export const COST = { question: 4, tool: 3, evidence: 3, phone: 10, followUp: 6 };
+export const COST = { question: 4, tool: 3, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7 };
 /** Mitu lisaküsimust võib ühele patsiendile esitada. */
 export const FOLLOWUP_LIMIT = 1;
 /** Kui kaua telefon heliseb, enne kui kõne jääb vastamata (mängu-minutites). */
@@ -19,6 +19,9 @@ export const RING_MINUTES = 40;
 export const UNSEEN_PENALTY = -10;
 /** Saatekiri üle Tervisekassa eelarve. */
 export const OVER_BUDGET_AUDIT = 10;
+
+/** Kes tõlgib: Maie oskab vene keelt, inglise keelt oskab ta lapselaps, asendusõe ajal aitab tõlketelefon. */
+export type Translator = 'maie' | 'lapselaps' | 'telefon';
 
 export interface Citation {
   name: string;
@@ -61,6 +64,7 @@ export class DaySession {
   private readonly found = new Set<string>();
   private readonly usedTools = new Set<Tool>();
   private asked = 0;
+  private translated = false;
   /** Laua taga istuja kinki võeti vastu (auditi ajaloo jaoks). */
   private bribed = false;
   /** Kes täna kohale ei ilmu (harva). */
@@ -141,6 +145,7 @@ export class DaySession {
     this.found.clear();
     this.usedTools.clear();
     this.asked = 0;
+    this.translated = false;
     const seenKey = `nahtud:${p.name}`;
     const returning = !!p.recurring && this.s.flags.includes(seenKey);
     if (p.recurring && !returning) this.s.flags.push(seenKey);
@@ -167,6 +172,35 @@ export class DaySession {
     applyEffects(this.s, d.onFound);
     this.spend(COST.question);
     return { kind: 'found', discrepancy: d };
+  }
+
+  /** Õde Maie läks MegaKliinikusse ja pole tagasi: tema asemel on agentuuri õde. */
+  get maieLeft(): boolean {
+    return this.s.flags.includes('maie_lahkus') && !this.s.flags.includes('maie_tagasi');
+  }
+
+  /** Kes saaks praeguse patsiendi jutu tõlkida. `undefined`, kui patsient räägib eesti keelt. */
+  get translator(): Translator | undefined {
+    if (!this.current?.language) return undefined;
+    if (this.maieLeft) return 'telefon';
+    return this.current.language === 'vene' ? 'maie' : 'lapselaps';
+  }
+
+  get translateCost(): number {
+    return this.translator === 'telefon' ? COST.translatePhone : COST.translate;
+  }
+
+  /** Võõrkeelse patsiendi juttu saab veel tõlkida lasta. */
+  get canTranslate(): boolean {
+    return !!this.translator && !this.translated;
+  }
+
+  /** Tõlge kehtib kogu visiidi: ka hilisemad vastused tulevad koos tõlkega. */
+  translate(): boolean {
+    if (!this.canTranslate) return false;
+    this.translated = true;
+    this.spend(this.translateCost);
+    return true;
   }
 
   get canAskFollowUp(): boolean {

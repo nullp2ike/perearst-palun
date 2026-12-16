@@ -12,6 +12,7 @@ export const RULES_D6 = [
   t('d6.rules.4'),
 ];
 
+const IGOR: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#2f6f8f' };
 const ULO: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#6b4f3a', glasses: true };
 const MARJU: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#c0504d', pale: true };
 const TIIU: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#e0218a' };
@@ -39,6 +40,7 @@ export const day06: DayContent = {
     t('d6.memo.1'),
     t('d6.memo.2'),
     t('d6.memo.3'),
+    t('d6.memo.4'),
   ],
   rules: RULES_D6,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
@@ -146,6 +148,39 @@ export const day06: DayContent = {
       wrongReason: t('d6.tiiu.wrongReason'),
       onWrong: { auditRisk: 10 },
       reply: { keeldu: t('d6.tiiu.reply.keeldu') },
+    },
+    {
+      id: 'd6-igor',
+      name: 'Igor Smirnov',
+      look: IGOR,
+      language: 'vene',
+      wants: t('d6.igor.wants'),
+      lines: [
+        { text: t('d6.igor.lines.0.text'), translation: t('d6.igor.lines.0.translation') },
+        { text: t('d6.igor.lines.1.text'), translation: t('d6.igor.lines.1.translation'), fact: 'igor.juubel', factLabel: t('d6.igor.lines.1.factLabel') },
+      ],
+      documents: [
+        idCard({ name: 'Igor Smirnov', sex: 'M', born: '1978-03-19', expires: '19.03.2029', photo: photoOf(IGOR) }),
+        sickNote('Igor Smirnov', t('d6.igor.documents.1.reason'), 3),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d6.igor.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d6.igor.exam.vererohk.result') },
+      },
+      discrepancies: [
+        { facts: ['igor.juubel', 'avaldus.pohjus'], question: t('d6.igor.discrepancies.0.question'), answer: t('d6.igor.discrepancies.0.answer'), translation: t('d6.igor.discrepancies.0.translation') },
+      ],
+      correct: ['keeldu'],
+      diagnosis: 'terve',
+      followUps: [
+        { question: t('d6.igor.followUps.0.question'), answer: t('d6.igor.followUps.0.answer'), translation: t('d6.igor.followUps.0.translation'), value: 'abi' },
+        { question: t('d6.igor.followUps.1.question'), answer: t('d6.igor.followUps.1.answer'), translation: t('d6.igor.followUps.1.translation'), value: 'abi' },
+        { question: t('d6.igor.followUps.2.question'), answer: t('d6.igor.followUps.2.answer'), translation: t('d6.igor.followUps.2.translation'), value: 'tühi' },
+      ],
+      wrongReason: t('d6.igor.wrongReason'),
+      onWrong: { auditRisk: 6 },
+      reply: { keeldu: t('d6.igor.reply.keeldu'), kinnita: t('d6.igor.reply.kinnita') },
+      replyTranslation: { keeldu: t('d6.igor.replyTranslation.keeldu'), kinnita: t('d6.igor.replyTranslation.kinnita') },
     },
     {
       id: 'd6-kalle',

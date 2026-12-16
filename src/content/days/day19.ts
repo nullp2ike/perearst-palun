@@ -9,6 +9,7 @@ export const RULES_D19 = [
   t('d19.rules.1'),
 ];
 
+const JAVIER: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'salk', shirt: '#d9822b', beard: true };
 const AARE: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#34495e' };
 const LIIVI: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#8e44ad' };
 const HELDUR: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#7f8c8d', beard: true };
@@ -101,6 +102,45 @@ export const day19: DayContent = {
       wrongReason: t('d19.liivi.wrongReason'),
       onWrong: { auditRisk: 9 },
       reply: { keeldu: t('d19.liivi.reply.keeldu') },
+    },
+    {
+      id: 'd19-javier',
+      name: 'Javier Moreno',
+      look: JAVIER,
+      language: 'inglise',
+      wants: t('d19.javier.wants'),
+      lines: [
+        { text: t('d19.javier.lines.0.text'), translation: t('d19.javier.lines.0.translation') },
+        { text: t('d19.javier.lines.1.text'), translation: t('d19.javier.lines.1.translation') },
+      ],
+      documents: [
+        idCard({ name: 'Javier Moreno', sex: 'M', born: '1993-07-28', expires: '28.07.2029', photo: photoOf(JAVIER) }),
+        {
+          kind: 'retsept',
+          title: t('d19.javier.documents.1.title'),
+          fields: [
+            { label: t('d19.javier.documents.1.fields.0.label'), value: t('d19.javier.documents.1.fields.0.value'), fact: 'avaldus.nimi' },
+            { label: t('d19.javier.documents.1.fields.1.label'), value: t('d19.javier.documents.1.fields.1.value'), fact: 'retsept.ravim' },
+            { label: t('d19.javier.documents.1.fields.2.label'), value: t('d19.javier.documents.1.fields.2.value') },
+          ],
+        },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d19.javier.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d19.javier.exam.stetoskoop.result') },
+        spaatel: { result: t('d19.javier.exam.spaatel.result'), fact: 'exam.kurk' },
+      },
+      correct: ['keeldu'],
+      diagnosis: 'kulmetus',
+      followUps: [
+        { question: t('d19.javier.followUps.0.question'), answer: t('d19.javier.followUps.0.answer'), translation: t('d19.javier.followUps.0.translation'), value: 'abi' },
+        { question: t('d19.javier.followUps.1.question'), answer: t('d19.javier.followUps.1.answer'), translation: t('d19.javier.followUps.1.translation'), value: 'abi' },
+        { question: t('d19.javier.followUps.2.question'), answer: t('d19.javier.followUps.2.answer'), translation: t('d19.javier.followUps.2.translation'), value: 'tühi' },
+      ],
+      wrongReason: t('d19.javier.wrongReason'),
+      onWrong: { auditRisk: 6 },
+      reply: { keeldu: t('d19.javier.reply.keeldu'), kinnita: t('d19.javier.reply.kinnita') },
+      replyTranslation: { keeldu: t('d19.javier.replyTranslation.keeldu'), kinnita: t('d19.javier.replyTranslation.kinnita') },
     },
     {
       id: 'd19-heldur',

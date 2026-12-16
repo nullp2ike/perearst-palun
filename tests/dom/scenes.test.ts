@@ -64,6 +64,18 @@ function useTools(day: DayContent, c: PatientCase) {
   }
 }
 
+function translate(c: PatientCase) {
+  const btn = $('.btn-translate');
+  expect(!!btn, `${c.id}: tõlkenupp`).toBe(!!c.language);
+  if (!btn) return;
+  expect($('.dialog')!.lastElementChild, `${c.id}: tõlkenupp on vestluse lõpus`).toBe(btn);
+  expect($('.dialog')!.classList.contains('translated')).toBe(false);
+  btn.click();
+  expect($('.btn-translate')).toBeNull();
+  expect($('.dialog')!.classList.contains('translated')).toBe(true);
+  for (const l of c.lines) if (l.translation) expect(dialogText()).toContain(l.translation);
+}
+
 function inspectAll(c: PatientCase) {
   for (const d of c.discrepancies ?? []) {
     const [a, b] = d.facts.map(fact);
@@ -122,6 +134,7 @@ async function playDesk(s: GameState, day: DayContent, onPatient?: (c: PatientCa
     wait(1800);
     const c = seated(day, seen, s);
     seen.add(c);
+    translate(c);
     useTools(day, c);
     inspectAll(c);
     askBestFollowUp(c);

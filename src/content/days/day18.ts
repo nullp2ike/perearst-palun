@@ -10,6 +10,7 @@ export const RULES_D18 = [
   t('d18.rules.2'),
 ];
 
+const HALYNA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'pikk', shirt: '#4f7cac', pale: true };
 const ARVO: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#556b2f', beard: true };
 const KALEV: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#8b4513' };
 const HANNES: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#4b5d67', glasses: true };
@@ -115,6 +116,45 @@ export const day18: DayContent = {
       onCorrect: { money: 15 },
       onWrong: { auditRisk: 9 },
       reply: { keeldu: t('d18.kalev.reply.keeldu') },
+    },
+    {
+      id: 'd18-halyna',
+      name: 'Halyna Bondarenko',
+      look: HALYNA,
+      companion: t('d18.halyna.companion'),
+      wants: t('d18.halyna.wants'),
+      lines: [
+        { text: t('d18.halyna.lines.0.text') },
+        { text: t('d18.halyna.lines.1.text') },
+        { text: t('d18.halyna.lines.2.text'), byPatient: true },
+      ],
+      documents: [
+        idCard({ name: 'Halyna Bondarenko', sex: 'N', born: '1958-06-02', expires: '02.06.2029', photo: photoOf(HALYNA) }),
+        {
+          kind: 'avaldus',
+          title: t('d18.halyna.documents.1.title'),
+          fields: [
+            { label: t('d18.halyna.documents.1.fields.0.label'), value: t('d18.halyna.documents.1.fields.0.value'), fact: 'avaldus.nimi' },
+            { label: t('d18.halyna.documents.1.fields.1.label'), value: t('d18.halyna.documents.1.fields.1.value'), fact: 'avaldus.taotleja' },
+            { label: t('d18.halyna.documents.1.fields.2.label'), value: t('d18.halyna.documents.1.fields.2.value') },
+          ],
+        },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d18.halyna.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d18.halyna.exam.stetoskoop.result') },
+        spaatel: { result: t('d18.halyna.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'gripp',
+      followUps: [
+        { question: t('d18.halyna.followUps.0.question'), answer: t('d18.halyna.followUps.0.answer'), value: 'abi' },
+        { question: t('d18.halyna.followUps.1.question'), answer: t('d18.halyna.followUps.1.answer'), value: 'tühi' },
+        { question: t('d18.halyna.followUps.2.question'), answer: t('d18.halyna.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d18.halyna.wrongReason'),
+      onWrong: { listSize: -8, burnout: 3 },
+      reply: { kinnita: t('d18.halyna.reply.kinnita'), keeldu: t('d18.halyna.reply.keeldu') },
     },
     {
       id: 'd18-hannes',

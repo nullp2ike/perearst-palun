@@ -9,6 +9,7 @@ export const RULES_D25 = [
   t('d25.rules.1'),
 ];
 
+const RAISSA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#8c5a3c', glasses: true, pale: true };
 const VELLO: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'salk', shirt: '#2f3e58', pale: true };
 const TIIU: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#e88aa8' };
 const MAARJA: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#e0218a', pale: true };
@@ -135,6 +136,51 @@ export const day25: DayContent = {
       wrongReason: t('d25.maarja.wrongReason'),
       onWrong: { listSize: -5, burnout: 3 },
       reply: { kinnita: t('d25.maarja.reply.kinnita'), keeldu: t('d25.maarja.reply.keeldu') },
+    },
+    {
+      id: 'd25-raissa',
+      name: 'Raissa Ivanova',
+      look: RAISSA,
+      language: 'vene',
+      companion: t('d25.raissa.companion'),
+      wants: t('d25.raissa.wants'),
+      lines: [
+        { text: t('d25.raissa.lines.0.text'), fact: 'artjom.koha', factLabel: t('d25.raissa.lines.0.factLabel') },
+        { text: t('d25.raissa.lines.1.text'), translation: t('d25.raissa.lines.1.translation'), fact: 'raissa.hingamine', factLabel: t('d25.raissa.lines.1.factLabel'), byPatient: true },
+        { text: t('d25.raissa.lines.2.text') },
+      ],
+      documents: [
+        idCard({ name: 'Raissa Ivanova', sex: 'N', born: '1946-10-30', expires: '30.10.2028', photo: photoOf(RAISSA) }),
+        {
+          kind: 'retsept',
+          title: t('d25.raissa.documents.1.title'),
+          fields: [
+            { label: t('d25.raissa.documents.1.fields.0.label'), value: t('d25.raissa.documents.1.fields.0.value'), fact: 'avaldus.nimi' },
+            { label: t('d25.raissa.documents.1.fields.1.label'), value: t('d25.raissa.documents.1.fields.1.value'), fact: 'retsept.ravim' },
+            { label: t('d25.raissa.documents.1.fields.2.label'), value: t('d25.raissa.documents.1.fields.2.value') },
+          ],
+        },
+      ],
+      digilugu: [{ date: '2027-01-15', text: t('d25.raissa.digilugu.0.text') }],
+      exam: {
+        kraadiklaas: { result: t('d25.raissa.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d25.raissa.exam.stetoskoop.result'), fact: 'exam.kops' },
+        pulsoks: { result: t('d25.raissa.exam.pulsoks.result'), fact: 'exam.spo2' },
+      },
+      discrepancies: [
+        { facts: ['artjom.koha', 'raissa.hingamine'], question: t('d25.raissa.discrepancies.0.question'), answer: t('d25.raissa.discrepancies.0.answer') },
+      ],
+      correct: ['kiirabi'],
+      auditTool: 'pulsoks',
+      diagnosis: 'kopsupoletik',
+      followUps: [
+        { question: t('d25.raissa.followUps.0.question'), answer: t('d25.raissa.followUps.0.answer'), value: 'abi' },
+        { question: t('d25.raissa.followUps.1.question'), answer: t('d25.raissa.followUps.1.answer'), translation: t('d25.raissa.followUps.1.translation'), byPatient: true, value: 'abi' },
+        { question: t('d25.raissa.followUps.2.question'), answer: t('d25.raissa.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d25.raissa.wrongReason'),
+      onWrong: { listSize: -20, burnout: 10 },
+      reply: { kiirabi: t('d25.raissa.reply.kiirabi'), keeldu: t('d25.raissa.reply.keeldu'), kinnita: t('d25.raissa.reply.kinnita') },
     },
     {
       id: 'd25-kristjan',

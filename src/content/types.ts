@@ -20,6 +20,9 @@ export interface Look {
 /** Patsiendi meeleolu portreel. Vaikimisi `haige`, kui nägu on kahvatu, muidu `rahulik` (vt content/moods.ts). */
 export type Mood = 'rahulik' | 'roomus' | 'haige' | 'arev' | 'vihane' | 'kurb';
 
+/** Keel, mida patsient räägib, kui see pole eesti keel. */
+export type Language = 'vene' | 'inglise';
+
 /** Effektid ressurssidele (deltad). */
 export interface Effects {
   money?: number;
@@ -36,6 +39,8 @@ export interface Line {
   text: string;
   fact?: string; // klõpsatav fakt inspekteerimisrežiimis
   factLabel?: string;
+  /** Rida on võõrkeeles: mida see eesti keeles tähendab. Mängija näeb seda pärast tõlke palumist. */
+  translation?: string;
   /** Kui juhtumil on saatja, räägib vaikimisi saatja; see rida on patsiendi enda oma. */
   byPatient?: boolean;
 }
@@ -66,6 +71,8 @@ export interface Discrepancy {
   facts: [string, string];
   question: string;
   answer: string;
+  /** Vastus on võõrkeeles: tähendus eesti keeles. */
+  translation?: string;
   /** Mõju, kui mängija selle vastuolu avastab. */
   onFound?: Effects;
 }
@@ -77,6 +84,8 @@ export interface Discrepancy {
 export interface FollowUp {
   question: string;
   answer: string;
+  /** Vastus on võõrkeeles: tähendus eesti keeles. */
+  translation?: string;
   /** Vastus muutub klõpsatavaks faktiks (saab kasutada vastuolu leidmiseks). */
   fact?: string;
   factLabel?: string;
@@ -102,6 +111,8 @@ export interface PatientCase {
   look: Look;
   /** Mida patsient räägib. Esimene rida = tervitus/kaebus. */
   lines: Line[];
+  /** Patsient räägib selles keeles; tema võõrkeelsetel ridadel on `translation`. Vigane eesti keel ei vaja seda. */
+  language?: Language;
   /** Saatja (nt lapsevanem), kes räägib patsiendi eest: ridade, vastuste ja ülestunnistuste kõneleja. */
   companion?: string;
   /** Mida patsient soovib (lühidalt, kuvatakse päises). */
@@ -132,6 +143,8 @@ export interface PatientCase {
   onStamp?: Partial<Record<Stamp, Effects>>;
   /** Mida patsient vastab pärast otsust. */
   reply?: Partial<Record<Stamp, string>>;
+  /** Võõrkeelse vastuse tähendus eesti keeles. */
+  replyTranslation?: Partial<Record<Stamp, string>>;
   bribe?: Bribe;
   /** Mõju kohe, kui patsient sisse astub (nt eelmise otsuse tagajärg). */
   onArrive?: Effects;

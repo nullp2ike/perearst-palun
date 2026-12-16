@@ -117,12 +117,12 @@ import { moodOf } from '../content/moods';
     c.followUps?.length ? `<span class="fus" title="Follow-up questions: helpful / empty / backfires">${c.followUps.map((f) => `<i class="fu-${f.value === 'abi' ? 'ok' : f.value === 'tühi' ? 'no' : 'bad'}"></i>`).join('')}</span>` : '';
   const fuList = (c: PatientCase) =>
     c.followUps?.length
-      ? `<details class="fud"><summary>${fuDots(c)} questions</summary><ul>${c.followUps.map((f) => `<li class="fu-${f.value === 'abi' ? 'ok' : f.value === 'tühi' ? 'no' : 'bad'}"><b>${esc(f.question)}</b> ${esc(f.answer)} ${fx(f.effects)}</li>`).join('')}</ul></details>`
+      ? `<details class="fud"><summary>${fuDots(c)} questions</summary><ul>${c.followUps.map((f) => `<li class="fu-${f.value === 'abi' ? 'ok' : f.value === 'tühi' ? 'no' : 'bad'}"><b>${esc(f.question)}</b> ${esc(f.answer)} ${f.translation ? `<i>(${esc(f.translation)})</i> ` : ''}${fx(f.effects)}</li>`).join('')}</ul></details>`
       : '';
   const visitCard = (c: PatientCase) => {
     const cond = c.ifFlag ? `<div class="cond">if ${flagChip(c.ifFlag, 'read')}</div>` : c.ifNotFlag ? `<div class="cond">unless ${flagChip(c.ifNotFlag, 'read')}</div>` : '';
     return `<article class="visit ${c.ifFlag || c.ifNotFlag ? 'iff' : ''}">
-      <div class="vh">${face(c)}<div><b>${esc(c.id)}</b>${c.companion ? `<small>with ${esc(c.companion)}</small>` : ''}</div></div>
+      <div class="vh">${face(c)}<div><b>${esc(c.id)}</b>${c.companion ? `<small>with ${esc(c.companion)}</small>` : ''}${c.language ? `<small>speaks ${c.language === 'vene' ? 'Russian' : 'English'}</small>` : ''}</div></div>
       ${cond}
       <p class="want">${esc(c.wants)}</p>
       <div class="correct">${c.correct.map(stampChip).join('')}${c.diagnosis ? `<span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</div>
@@ -210,7 +210,7 @@ import { moodOf } from '../content/moods';
       c.exam ? Object.keys(c.exam).map((t) => TOOL_LABEL[t as keyof typeof TOOL_LABEL].icon).join('') : '',
       c.bribe ? 'bribe' : '',
     ].filter(Boolean).join(' · ');
-    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</td><td>${checks}</td><td>${fuList(c)}</td><td>${note}</td><td>${outcomes(c)}</td></tr>`;
+    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}${c.language ? `, speaks ${c.language === 'vene' ? 'Russian' : 'English'}` : ''}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</td><td>${checks}</td><td>${fuList(c)}</td><td>${note}</td><td>${outcomes(c)}</td></tr>`;
   };
   const renderCases = () => {
     const day = ($('fDay') as HTMLSelectElement).value;
@@ -278,7 +278,7 @@ import { moodOf } from '../content/moods';
     ['Starting state', [['Money', `${s0.money} €`], ['Burnout', `${s0.burnout} / 100`], ['List size', `${s0.listSize} patients`], ['Audit risk', `${s0.auditRisk} / 100`], ['Referral budget', `${s0.budget} €`]]],
     ['Daily income', [['Capitation', `${CAPITATION_PER_PATIENT} € × list (${Math.round(s0.listSize * CAPITATION_PER_PATIENT)} € at start)`], ['Visit fee', `${VISIT_FEE} € per correct decision`], ['Referral cost', `${REFERRAL_COST} € from budget; over budget → audit +${OVER_BUDGET_AUDIT}`]]],
     ['Daily expenses', expenses.map((l) => [l.label, `${Math.abs(l.amount)} €${l.optional ? ' (optional)' : ''}`] as [string, string])],
-    ['Clock', [['Workday', `08:00–${String(8 + DAY_LENGTH / 60).padStart(2, '0')}:00 (${DAY_LENGTH} game min)`], ['Speed', `${CLOCK_SPEED} game min per real second ≈ ${Math.round(DAY_LENGTH / CLOCK_SPEED / 60)} real min`], ['Question / tool / evidence / call', `${COST.question} / ${COST.tool} / ${COST.evidence} / ${COST.phone} game min`], ['Follow-up question', `${COST.followUp} game min, ${FOLLOWUP_LIMIT} of 3 per patient`], ['Unseen patient', `list ${UNSEEN_PENALTY} each`]]],
+    ['Clock', [['Workday', `08:00–${String(8 + DAY_LENGTH / 60).padStart(2, '0')}:00 (${DAY_LENGTH} game min)`], ['Speed', `${CLOCK_SPEED} game min per real second ≈ ${Math.round(DAY_LENGTH / CLOCK_SPEED / 60)} real min`], ['Question / tool / evidence / call', `${COST.question} / ${COST.tool} / ${COST.evidence} / ${COST.phone} game min`], ['Follow-up question', `${COST.followUp} game min, ${FOLLOWUP_LIMIT} of 3 per patient`], ['Translation help', `${COST.translate} game min (Maie: Russian, her grandchild: English), ${COST.translatePhone} by phone line if Maie left`], ['Unseen patient', `list ${UNSEEN_PENALTY} each`]]],
     ['Tervisekassa audit', [
       ['When', `next morning after the evening audit risk reaches ${AUDIT.threshold}`],
       ['Depth', AUDIT.depth.map(([min, n]) => `${n} findings at risk ≥ ${min}`).join(', ')],

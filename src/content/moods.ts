@@ -12,7 +12,7 @@ export const MOODS: Record<string, Mood> = {
   'd6-tiiu': 'roomus', 'd7-heino': 'roomus', 'd7-sandra': 'roomus', 'd8-asta': 'roomus', 'd9-urmas': 'roomus',
   'd10-villem': 'roomus', 'd12-asta': 'roomus', 'd12-vaike': 'roomus', 'd13-kart': 'roomus', 'd15-ilse': 'roomus',
   'd18-reet': 'roomus', 'd20-aino': 'roomus', 'd22-gert': 'roomus', 'd25-tiiu': 'roomus', 'd28-kersti': 'roomus',
-  'd30-raivo': 'roomus',
+  'd30-raivo': 'roomus', 'd6-igor': 'roomus', 'd19-javier': 'roomus',
   // Ärevad: ütlevad ise, et kardavad või muretsevad
   'd1-jaanus': 'arev', 'd5-mart': 'arev', 'd9-salme': 'arev', 'd10-riina': 'arev',
   'd11-allan': 'arev', 'd13-elmar': 'arev', 'd13-lembit': 'arev', 'd14-liis': 'arev', 'd14-milvi': 'arev',
@@ -41,7 +41,7 @@ export const REACTIONS: Record<string, Partial<Record<Stamp, Mood>>> = {
   'd21-margus': { keeldu: 'rahulik' }, 'd22-malle': { keeldu: 'roomus' }, 'd28-endel': { keeldu: 'roomus' },
   'd28-hilja': { keeldu: 'roomus' }, 'd29-marge': { keeldu: 'roomus' }, 'd29-kalle': { keeldu: 'roomus' },
   'd29-liis': { keeldu: 'roomus' }, 'd29-peeter': { keeldu: 'rahulik' }, 'd29-janar': { keeldu: 'roomus' },
-  'd30-edgar': { keeldu: 'rahulik' },
+  'd30-edgar': { keeldu: 'rahulik' }, 'd6-igor': { keeldu: 'roomus' }, 'd19-javier': { keeldu: 'roomus' },
   // Vihastavad
   'd2-endel': { keeldu: 'vihane' }, 'd4-endel-uuesti': { keeldu: 'vihane' }, 'd6-ulo': { keeldu: 'vihane' },
   'd7-asko': { keeldu: 'vihane' }, 'd8-asta': { keeldu: 'vihane' }, 'd10-helgi': { keeldu: 'vihane' },

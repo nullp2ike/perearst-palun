@@ -11,6 +11,7 @@ export const RULES_D8 = [
   t('d8.rules.2'),
 ];
 
+const DANIEL: Look = { sex: 'M', age: 'noor', skin: SKIN.tume, hair: HAIR.must, hairStyle: 'luhike', shirt: '#3f7f5f', glasses: true, pale: true };
 const ENE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#a05252' };
 const PRIIT: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#556b2f' };
 const MARGIT: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#3c6e71', glasses: true };
@@ -103,6 +104,37 @@ export const day08: DayContent = {
       wrongReason: t('d8.priit.wrongReason'),
       onWrong: { auditRisk: 12 },
       reply: { keeldu: t('d8.priit.reply.keeldu') },
+    },
+    {
+      id: 'd8-daniel',
+      name: 'Daniel Okafor',
+      look: DANIEL,
+      language: 'inglise',
+      wants: t('d8.daniel.wants'),
+      lines: [
+        { text: t('d8.daniel.lines.0.text'), translation: t('d8.daniel.lines.0.translation') },
+        { text: t('d8.daniel.lines.1.text'), translation: t('d8.daniel.lines.1.translation') },
+      ],
+      documents: [
+        idCard({ name: 'Daniel Okafor', sex: 'M', born: '1995-09-04', expires: '04.09.2030', photo: photoOf(DANIEL) }),
+        sickNote('Daniel Okafor', t('d8.daniel.documents.1.reason'), 5),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d8.daniel.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d8.daniel.exam.stetoskoop.result') },
+        spaatel: { result: t('d8.daniel.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'gripp',
+      followUps: [
+        { question: t('d8.daniel.followUps.0.question'), answer: t('d8.daniel.followUps.0.answer'), translation: t('d8.daniel.followUps.0.translation'), value: 'abi' },
+        { question: t('d8.daniel.followUps.1.question'), answer: t('d8.daniel.followUps.1.answer'), translation: t('d8.daniel.followUps.1.translation'), value: 'tühi' },
+        { question: t('d8.daniel.followUps.2.question'), answer: t('d8.daniel.followUps.2.answer'), translation: t('d8.daniel.followUps.2.translation'), value: 'tühi' },
+      ],
+      wrongReason: t('d8.daniel.wrongReason'),
+      onWrong: { listSize: -10 },
+      reply: { kinnita: t('d8.daniel.reply.kinnita'), keeldu: t('d8.daniel.reply.keeldu') },
+      replyTranslation: { kinnita: t('d8.daniel.replyTranslation.kinnita'), keeldu: t('d8.daniel.replyTranslation.keeldu') },
     },
     {
       id: 'd8-margit',

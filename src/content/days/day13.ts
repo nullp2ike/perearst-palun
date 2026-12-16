@@ -10,6 +10,7 @@ export const RULES_D13 = [
   t('d13.rules.2'),
 ];
 
+const VALENTINA: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#7a4b6d', pale: true };
 const ELMAR: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#5d4037', glasses: true };
 const KADRI: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#e67e22' };
 const LEMBIT: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#95a5a6' };
@@ -144,6 +145,50 @@ export const day13: DayContent = {
       onWrong: { listSize: -30, auditRisk: 10 },
       bribe: { item: t('d13.kart.bribe.item'), text: t('d13.kart.bribe.text'), accept: { auditRisk: 15, burnout: -3, flag: 'mega_kohvimasin' } },
       reply: { keeldu: t('d13.kart.reply.keeldu'), kinnita: t('d13.kart.reply.kinnita') },
+    },
+    {
+      id: 'd13-valentina',
+      name: 'Valentina Kozlova',
+      look: VALENTINA,
+      language: 'vene',
+      wants: t('d13.valentina.wants'),
+      lines: [
+        { text: t('d13.valentina.lines.0.text'), translation: t('d13.valentina.lines.0.translation'), fact: 'valentina.rind', factLabel: t('d13.valentina.lines.0.factLabel') },
+        { text: t('d13.valentina.lines.1.text'), translation: t('d13.valentina.lines.1.translation') },
+        { text: t('d13.valentina.lines.2.text'), translation: t('d13.valentina.lines.2.translation') },
+      ],
+      documents: [
+        idCard({ name: 'Valentina Kozlova', sex: 'N', born: '1951-02-11', expires: '11.02.2029', photo: photoOf(VALENTINA) }),
+        {
+          kind: 'muu',
+          title: t('d13.valentina.documents.1.title'),
+          fields: [
+            { label: t('d13.valentina.documents.1.fields.0.label'), value: t('d13.valentina.documents.1.fields.0.value'), fact: 'app.tolge' },
+            { label: t('d13.valentina.documents.1.fields.1.label'), value: t('d13.valentina.documents.1.fields.1.value') },
+            { label: t('d13.valentina.documents.1.fields.2.label'), value: t('d13.valentina.documents.1.fields.2.value') },
+          ],
+        },
+      ],
+      exam: {
+        vererohk: { result: t('d13.valentina.exam.vererohk.result'), fact: 'exam.rohk' },
+        stetoskoop: { result: t('d13.valentina.exam.stetoskoop.result') },
+        kraadiklaas: { result: t('d13.valentina.exam.kraadiklaas.result') },
+      },
+      discrepancies: [
+        { facts: ['valentina.rind', 'app.tolge'], question: t('d13.valentina.discrepancies.0.question'), answer: t('d13.valentina.discrepancies.0.answer'), translation: t('d13.valentina.discrepancies.0.translation') },
+      ],
+      correct: ['kiirabi'],
+      auditTool: 'vererohk',
+      diagnosis: 'infarkt',
+      followUps: [
+        { question: t('d13.valentina.followUps.0.question'), answer: t('d13.valentina.followUps.0.answer'), translation: t('d13.valentina.followUps.0.translation'), value: 'abi' },
+        { question: t('d13.valentina.followUps.1.question'), answer: t('d13.valentina.followUps.1.answer'), translation: t('d13.valentina.followUps.1.translation'), value: 'abi' },
+        { question: t('d13.valentina.followUps.2.question'), answer: t('d13.valentina.followUps.2.answer'), translation: t('d13.valentina.followUps.2.translation'), value: 'tühi' },
+      ],
+      wrongReason: t('d13.valentina.wrongReason'),
+      onWrong: { listSize: -20, burnout: 10 },
+      reply: { kiirabi: t('d13.valentina.reply.kiirabi'), keeldu: t('d13.valentina.reply.keeldu'), kinnita: t('d13.valentina.reply.kinnita') },
+      replyTranslation: { kiirabi: t('d13.valentina.replyTranslation.kiirabi'), keeldu: t('d13.valentina.replyTranslation.keeldu'), kinnita: t('d13.valentina.replyTranslation.kinnita') },
     },
     {
       id: 'd13-viive',

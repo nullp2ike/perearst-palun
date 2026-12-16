@@ -60,6 +60,12 @@ An answer can carry a `fact`, so the player can use it to catch a contradiction.
 
 **Care leave (hooldusleht) follows the law** (Ravikindlustuse seadus § 51 lg 4, § 59 lg 1; checked December 2026). The carer doesn't have to be ill. A child under 12 (or a disabled person under 19) can be nursed for up to 60 days, and any other sick family member, such as a parent, spouse or older child, at home for up to 7. A healthy child whose kindergarten is closed doesn't qualify. There is also no monthly limit on sick notes: several in one month are a warning sign, so a refusal needs its own reason.
 
+**Patients who don't speak Estonian.** About one day in five has a patient who speaks Russian or English, or weak Estonian. Nobody is funny because of their language: the joke is on the translation app, the paperwork or the situation, and these patients are honest, ill or chancing it as often as anyone else.
+- Set `language: 'vene' | 'inglise'` and write what they say in that language (`text`, `answer`, `reply`), with the Estonian meaning in `translation` (`replyTranslation` for replies). The player sees only the original until they ask for a translation, which costs time: `COST.translate` with Maie (Russian) or her grandchild (English), `COST.translatePhone` through the phone line if Maie has left.
+- Put something that matters in the speech, so translating is worth it, and keep at least one other way to reach the right decision.
+- `wants`, documents and the doctor's questions stay in Estonian. Lines without `translation` are Estonian, so a companion can speak Estonian while the patient doesn't.
+- Weak Estonian needs no `language`: write it readable, with the mistakes a learner really makes.
+
 Looks: `age` is `laps`, `teismeline`, `noor`, `kesk` or `vana`.
 
 Moods: the face follows `src/content/moods.ts`. A patient with `pale: true` looks ill and everyone else calm, unless `MOODS` lists them. Only use what the patient *says*: never make a liar look nervous, or the face gives away the check. After the stamp the patient looks happy (approved), sad (refused) or worried (ambulance); if their `reply` doesn't fit that, add them to `REACTIONS`.

@@ -109,13 +109,38 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     }
 
     /** Õde Maie läks MegaKliinikusse: agentuuri õde ei tunne patsiente ega räägi neist. */
-    const maieLeft = s.flags.includes('maie_lahkus') && !s.flags.includes('maie_tagasi');
-    function say(who: 'arst' | 'patsient' | 'süsteem' | 'maie', text: string, fact?: string, factLabel?: string, speaker?: string) {
+    const maieLeft = ses.maieLeft;
+    function say(who: 'arst' | 'patsient' | 'süsteem' | 'maie', text: string, fact?: string, factLabel?: string, speaker?: string, translation?: string) {
       const label = speaker && speaker[0].toUpperCase() + speaker.slice(1);
       const name = label ?? { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: maieLeft ? t('desk.agencyNurse') : t('desk.nurse') }[who];
-      const inner = fact ? `<span class="fact" data-fact="${fact}" data-label="${esc(factLabel ?? text)}">${esc(text)}</span>` : esc(text);
-      const line = el(`<div class="line line-${who}">${name ? `<b>${esc(name)}:</b> ` : ''}${inner}</div>`);
+      // Võõrkeelse rea silt on originaalkeeles: eestikeelne silt reedaks tähenduse enne tõlkimist.
+      const inner = fact ? `<span class="fact" data-fact="${fact}" data-label="${esc(translation ? text : (factLabel ?? text))}">${esc(text)}</span>` : esc(text);
+      const foreign = translation ? ` lang="${current?.language === 'vene' ? 'ru' : 'en'}"` : '';
+      const line = el(`<div class="line line-${who}">${name ? `<b>${esc(name)}:</b> ` : ''}${translation ? `<span${foreign}>${inner}</span><div class="tr">${esc(translation)}</div>` : inner}</div>`);
       dialog.appendChild(line);
+      // Tõlkenupp püsib vestluse lõpus, kuni seda on vaja.
+      const ask = dialog.querySelector('.btn-translate');
+      if (ask) dialog.appendChild(ask);
+      dialog.scrollTop = dialog.scrollHeight;
+    }
+
+    /** Tõlkeabi: seni näeb mängija võõrkeelset juttu ainult originaalis. */
+    function offerTranslation() {
+      const by = ses.translator;
+      if (!by || !ses.canTranslate) return;
+      const b = el(`<button class="btn btn-translate">🗣 ${esc(t(`desk.translate.${by}`, { min: ses.translateCost }))}</button>`);
+      b.addEventListener('click', () => {
+        if (!current || busy || !ses.translate()) return;
+        b.remove();
+        dialog.classList.add('translated');
+        if (by !== 'telefon') say('maie', t(`desk.translated.${by}`));
+        else say('süsteem', t('desk.translated.telefon'));
+        // Kitsal ekraanil lükkaks viimane rida tõlke vaateväljast välja: keri esimese tõlgitud rea juurde.
+        const first = dialog.querySelector<HTMLElement>('.tr')?.parentElement;
+        if (first) dialog.scrollTop = first.offsetTop - dialog.offsetTop - 6;
+        spent();
+      });
+      dialog.appendChild(b);
       dialog.scrollTop = dialog.scrollHeight;
     }
 
@@ -257,7 +282,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         if (r.kind === 'found') {
           const d = r.discrepancy;
           say('arst', d.question);
-          say('patsient', d.answer, undefined, undefined, current?.companion);
+          say('patsient', d.answer, undefined, undefined, current?.companion, d.translation);
           spent();
           flash(scene, t('desk.found'), 'good');
         } else {
@@ -329,15 +354,17 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       portrait.classList.remove('leave');
       portrait.classList.add('enter');
       const { returning } = arrival;
-      nameplate.innerHTML = `${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(current.companion ? t('desk.withCompanion', { name: current.name, companion: current.companion, wants: current.wants }) : t('desk.wants', { name: current.name, wants: current.wants }))}`;
+      nameplate.innerHTML = `${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(current.companion ? t('desk.withCompanion', { name: current.name, companion: current.companion, wants: current.wants }) : t('desk.wants', { name: current.name, wants: current.wants }))}${current.language ? ` <span class="badge-lang">${esc(t(`desk.lang.${current.language}`))}</span>` : ''}`;
       dialog.innerHTML = '';
+      dialog.classList.remove('translated');
       hud();
       setTimeout(() => {
         if (!current) return;
         if (current.maieNote && !maieLeft) say('maie', current.maieNote);
         current.lines.forEach((l, i) =>
-          setTimeout(() => current && say('patsient', l.text, l.fact, l.factLabel, current.companion && !l.byPatient ? current.companion : undefined), 350 * i),
+          setTimeout(() => current && say('patsient', l.text, l.fact, l.factLabel, current.companion && !l.byPatient ? current.companion : undefined, l.translation), 350 * i),
         );
+        offerTranslation();
         current.documents.forEach((d, i) => setTimeout(() => current && placeDoc(d, i), 250 + i * 220));
         if (current.bribe) setTimeout(() => current?.bribe && placeBribe(current), 900);
         renderDigilugu();
@@ -362,7 +389,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           const f = ses.askFollowUp(Number(b.dataset.i));
           if (!f) return;
           say('arst', f.question);
-          say('patsient', f.answer, f.fact, f.factLabel ?? f.answer, current.companion && !f.byPatient ? current.companion : undefined);
+          say('patsient', f.answer, f.fact, f.factLabel ?? f.answer, current.companion && !f.byPatient ? current.companion : undefined, f.translation);
           spent();
           if (f.effects?.listSize && f.effects.listSize < 0) flash(scene, t('desk.followUpOffended'), 'bad');
           renderFollowUps();
@@ -479,8 +506,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const mark = el(`<div class="stamp-mark mark-${stamp}">${esc(STAMP_MARK[stamp])}</div>`);
       (target ?? surface).appendChild(mark);
       followBox.classList.add('hidden');
+      // Pärast otsust pole enam midagi varjata: hüvastijätt tuleb alati koos tõlkega.
+      dialog.querySelector('.btn-translate')?.remove();
       const reply = c.reply?.[stamp];
-      if (reply) say('patsient', reply, undefined, undefined, c.companion);
+      if (reply) {
+        say('patsient', reply, undefined, undefined, c.companion, c.replyTranslation?.[stamp]);
+        dialog.lastElementChild?.classList.add('tr-show');
+      }
       portrait.innerHTML = patientSvg(c.look, { mood: reactionTo(stamp, c), animate: true });
 
       setTimeout(() => {

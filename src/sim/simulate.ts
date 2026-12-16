@@ -114,6 +114,7 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     const { patient: c } = ses.next()!;
     onEvents(ses.advance(st.thinkSec * CLOCK_SPEED));
     if (st.checks) {
+      ses.translate();
       for (const d of c.discrepancies ?? []) ses.inspect(d.facts[0], d.facts[1]);
       for (const tool of day.tools) if (c.exam?.[tool]) ses.useTool(tool);
     }
