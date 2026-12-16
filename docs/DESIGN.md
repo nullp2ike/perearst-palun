@@ -29,7 +29,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 1. Patient enters → greeting, complaint as a speech bubble.
 2. Documents slide onto the desk: **ID card**, request (sick note, prescription renewal, referral, certificate), possibly a note from a chain clinic.
 3. Tools (unlocked by day): **digilugu terminal**, **examination tools** (thermometer, stethoscope, blood-pressure cuff, spatula, lamp), **rulebook** (the memos).
-4. **Inspect mode** (the Papers Please core): click two conflicting facts → a question is asked → the patient answers/admits. Examples: ID code gender/birth date ≠ person; digilugu already has 3 sick notes this month; patient says „no fever", thermometer shows 39.
+4. **Inspect mode** (the Papers Please core): click two conflicting facts → a question is asked → the patient answers/admits. Examples: „I can't bend down" from a patient who just picked up a phone; digilugu already has 3 sick notes this month; patient says „no fever", thermometer shows 39.
 5. **Decision stamp**: APPROVE / DENY / DIAGNOSIS X / REFERRAL / AMBULANCE.
 6. The game clock moves ~15 min per patient; overrunning grows the waiting-room crowd and lowers reputation.
 7. **The phone rings** mid-appointment: MegaKliinik recruiter, partner, Tervisekassa auditor, a panicked patient. Answer (costs time) or ignore (has consequences).
@@ -52,7 +52,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 ## Day-by-day rule unlocks
 **Vertical slice (days 1–5):**
 1. **Sick notes only.** Check the ID card (photo, name, validity date). Rule: a sick note only for an illness (not for „I'm tired"). Tutorial patients + one sympathetic rule-bender (a builder who gets fired without a note).
-2. **Digilugu terminal + e-prescription renewals.** Cross-checking against history; a drug-seeker who already got a prescription from another doctor last week. **ID code check** (first digit = century/sex, next 6 = birth date) — a real Estonian detail and a great inspect mechanic.
+2. **Digilugu terminal + e-prescription renewals.** Cross-checking against history; a drug-seeker who already got a prescription from another doctor last week. **History-taking:** what the patient says has to match how they behave and what the record shows. (An ID-code gender check was dropped: real doctors don't do that.)
 3. **Examination tools + diagnosis.** Drag a tool onto the patient → clue. A simplified diagnosis chart from the memo (absurd but logical). The first patient with a **MegaKliinik note** (upsold MRI for a cold) → the first piece of **evidence**.
 4. **Referrals + Tervisekassa monthly budget.** Specialist queue 3–6 months; budget counter on screen. Dilemma: a grandmother needs a cardiologist, the budget is running out.
 5. **Triage + emergency.** One patient in genuine danger amid a stream of malingerers → ambulance decision. **First phone call from MegaKliinik**: lists can't be sold, so they pay you (a „consulting fee" + buying your equipment, enough to erase the loan) to file a waiver (loobumisavaldus). The vacated list then needs a temporary substitute provider — MegaKliinik. Evening: the first resistance-board unlock.

@@ -13,7 +13,7 @@ export const RULES_D7 = [
 
 const HEINO: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#3e5f8a', glasses: true };
 const MARGUS: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#2f5d50', beard: true };
-const KEVIN: Look = { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#222222' };
+const KEVIN: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#222222' };
 const SANDRA: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#6a4c93' };
 const TOIVO: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'luhike', shirt: '#8a6d3b', pale: true };
 const LEA: Look = { sex: 'N', age: 'noor', skin: SKIN.tume, hair: HAIR.must, hairStyle: 'nutt', shirt: '#4f8a8b' };
@@ -123,20 +123,20 @@ export const day07: DayContent = {
       wants: t('d7.kevin.wants'),
       lines: [
         { text: t('d7.kevin.lines.0.text') },
-        { text: t('d7.kevin.lines.1.text'), fact: 'kevin.vanus', factLabel: t('d7.kevin.lines.1.factLabel') },
+        { text: t('d7.kevin.lines.1.text'), fact: 'kevin.valu', factLabel: t('d7.kevin.lines.1.factLabel') },
       ],
       documents: [
-        idCard({ name: 'Kevin Lill', sex: 'M', born: '2010-03-03', expires: '05.09.2029', photo: photoOf(KEVIN) }),
+        idCard({ name: 'Kevin Lill', sex: 'M', born: '2004-03-03', expires: '05.09.2029', photo: photoOf(KEVIN) }),
         sickNote('Kevin Lill', t('d7.kevin.documents.1.reason'), 3),
       ],
       exam: {
         kraadiklaas: { result: t('d7.kevin.exam.kraadiklaas.result') },
-        stetoskoop: { result: t('d7.kevin.exam.stetoskoop.result') },
+        stetoskoop: { result: t('d7.kevin.exam.stetoskoop.result'), fact: 'exam.liikumine' },
         vererohk: { result: t('d7.kevin.exam.vererohk.result') },
         spaatel: { result: t('d7.kevin.exam.spaatel.result') },
       },
       discrepancies: [
-        { facts: ['kevin.vanus', 'id.kood'], question: t('d7.kevin.discrepancies.0.question'), answer: t('d7.kevin.discrepancies.0.answer') },
+        { facts: ['kevin.valu', 'exam.liikumine'], question: t('d7.kevin.discrepancies.0.question'), answer: t('d7.kevin.discrepancies.0.answer') },
       ],
       correct: ['keeldu'],
       followUps: [

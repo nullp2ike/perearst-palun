@@ -8,9 +8,6 @@ export interface IdOpts {
   born: string; // YYYY-MM-DD
   expires: string; // DD.MM.YYYY
   photo: Look;
-  /** Kui isikukood peab olema teise soo/kuupäevaga (pettus). */
-  codeSex?: Sex;
-  codeBorn?: string;
   serial?: number;
   extra?: DocField[];
 }
@@ -21,7 +18,7 @@ export function photoOf(l: Look): Look {
 }
 
 export function idCard(o: IdOpts): Document {
-  const code = makeIdCode(o.codeSex ?? o.sex, o.codeBorn ?? o.born, o.serial ?? 271);
+  const code = makeIdCode(o.sex, o.born, o.serial ?? 271);
   return {
     kind: 'id',
     title: t('doc.idTitle'),

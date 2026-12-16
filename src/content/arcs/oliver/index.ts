@@ -22,16 +22,16 @@ export const oliver: Arc = {
       look: { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'salk', shirt: '#5a3f8a' },
       wants: t('oliver.d2.wants'),
       lines: [
-        { text: t('oliver.d2.line1'), fact: 'oliver.vanus', factLabel: t('oliver.d2.line1_fact') },
-        { text: t('oliver.d2.line2') },
+        { text: t('oliver.d2.line1'), fact: 'oliver.selg', factLabel: t('oliver.d2.line1_fact') },
+        { text: t('oliver.d2.line2'), fact: 'oliver.telefon' },
       ],
       documents: [
-        idCard({ name: 'Oliver Raudsepp', sex: 'M', born: '2010-04-03', expires: '03.04.2030', photo: { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'salk', shirt: '#5a3f8a' } }),
+        idCard({ name: 'Oliver Raudsepp', sex: 'M', born: '2007-04-03', expires: '03.04.2030', photo: { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'salk', shirt: '#5a3f8a' } }),
         sickNote('Oliver Raudsepp', t('oliver.d2.doc2_reason'), 1),
       ],
       digilugu: [{ date: '2026-09-01', text: t('oliver.d2.dl1') }],
       discrepancies: [
-        { facts: ['oliver.vanus', 'id.kood'], question: t('oliver.d2.q1'), answer: t('oliver.d2.a1') },
+        { facts: ['oliver.selg', 'oliver.telefon'], question: t('oliver.d2.q1'), answer: t('oliver.d2.a1') },
       ],
       correct: ['keeldu'],
       followUps: [
@@ -98,7 +98,7 @@ export const oliver: Arc = {
         { text: t('oliver.d27.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Oliver Raudsepp', sex: 'M', born: '2010-04-03', expires: '03.04.2030', photo: photoOf(OLIVER) }),
+        idCard({ name: 'Oliver Raudsepp', sex: 'M', born: '2007-04-03', expires: '03.04.2030', photo: photoOf(OLIVER) }),
         { kind: 'avaldus', title: t('oliver.d27.documents.1.title'), fields: [{ label: t('oliver.d27.documents.1.fields.0.label'), value: t('oliver.d27.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('oliver.d27.documents.1.fields.1.label'), value: t('oliver.d27.documents.1.fields.1.value'), fact: 'avaldus.too' }, { label: t('oliver.d27.documents.1.fields.2.label'), value: t('oliver.d27.documents.1.fields.2.value'), fact: 'avaldus.kohulahtisus' }] },
       ],
       exam: {

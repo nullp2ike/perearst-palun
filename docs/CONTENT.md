@@ -56,6 +56,8 @@ An answer can carry a `fact`, so the player can use it to catch a contradiction.
 
 **Questions must not give away the check.** Players read all three questions before choosing one, so a question's wording must follow from what the patient *said* (their lines, their request), never point at what the player has to find on the documents or in digilugu. „Mis kuupäeval te sündisite?" for a wrong ID code, tells the player where to look for free. Put the hint in the *answer* instead: a natural question („Kuidas põlv teid tööl segab?") whose answer lets the truth slip („Praegu ma tööl ei käi. Saeveski pandi kevadel kinni.").
 
+**Only check what a real family doctor would.** Don't unmask a patient by the gender or a faked age in their ID code, and don't write schoolkids posing as adults. Catch a fake illness the way a doctor does: the story doesn't match how the patient moves, the exam or digilugu. Reading the birth date is fine when a rule depends on age (free vaccine at 65, care leave under 12).
+
 Looks: `age` is `laps`, `teismeline`, `noor`, `kesk` or `vana`.
 
 Moods: the face follows `src/content/moods.ts`. A patient with `pale: true` looks ill and everyone else calm, unless `MOODS` lists them. Only use what the patient *says*: never make a liar look nervous, or the face gives away the check. After the stamp the patient looks happy (approved), sad (refused) or worried (ambulance); if their `reply` doesn't fit that, add them to `REACTIONS`.

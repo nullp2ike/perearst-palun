@@ -58,9 +58,8 @@ describe('sisu valideerimine', () => {
     const parsed = parseIdCode(code);
     expect(parsed?.checksumOk).toBe(true);
 
-    // Kui isikukood pole vastuolu osa, peab sugu vastama välimusele
-    const codeIsLie = p.discrepancies?.some((x) => x.facts.includes('id.kood'));
-    if (!codeIsLie) expect(parsed!.sex).toBe(p.look.sex);
+    // Isikukoodi sugu vastab alati välimusele: soo kontrollimine ei ole arsti töö (vt docs/CONTENT.md)
+    expect(parsed!.sex).toBe(p.look.sex);
 
     // Aegunud ID-kaart → keeldumine peab olema õige otsus
     const expires = parseDmy(id!.fields.find((f) => f.fact === 'id.kehtiv')!.value);

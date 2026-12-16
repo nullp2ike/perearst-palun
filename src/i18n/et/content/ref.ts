@@ -47,7 +47,7 @@ export const ref = {
   'ref.dxChart.9.action': 'KINNITA (antibiootikum)',
   'ref.dxChart.10.signs': 'EST-Q küsimustiku depressiooni või kurnatuse skoor 12 või üle. Enesetapumõtted → kohe KIIRABI.',
   'ref.dxChart.10.action': 'KINNITA (leht); enesetapumõtetega KIIRABI',
-  'ref.idHelp.0': 'Isikukoodi 1. number: 3 = mees (1900–1999), 4 = naine (1900–1999), 5 = mees (2000–), 6 = naine (2000–).',
+  'ref.idHelp.0': 'Isikukoodi 1. number näitab sünnisajandit: 3 ja 4 = 1900–1999, 5 ja 6 = 2000 ja hiljem.',
   'ref.idHelp.1': 'Numbrid 2–7: sünnikuupäev kujul AAKKPP.',
-  'ref.idHelp.2': 'Näide: 38503150123 → mees, sündinud 15.03.1985.',
+  'ref.idHelp.2': 'Näide: 38503150123 → sündinud 15.03.1985.',
 };

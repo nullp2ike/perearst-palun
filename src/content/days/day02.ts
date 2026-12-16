@@ -49,13 +49,15 @@ export const day02: DayContent = {
       name: 'Marko Kuusik',
       look: { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#2b7a78' },
       wants: t('d2.marko.wants'),
-      lines: [{ text: t('d2.marko.lines.0.text') }],
+      lines: [
+        { text: t('d2.marko.lines.0.text'), fact: 'marko.heli', factLabel: t('d2.marko.lines.0.factLabel') },
+        { text: t('d2.marko.lines.1.text'), fact: 'marko.klapid' },
+      ],
       documents: [
         idCard({
           name: 'Marko Kuusik',
           sex: 'M',
           born: '1995-06-14',
-          codeSex: 'N',
           expires: '22.09.2030',
           photo: { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#2b7a78' },
         }),
@@ -63,7 +65,7 @@ export const day02: DayContent = {
       ],
       digilugu: [{ date: '2025-11-02', text: t('d2.marko.digilugu.0.text') }],
       discrepancies: [
-        { facts: ['id.kood', 'patient.look'], question: t('d2.marko.discrepancies.0.question'), answer: t('d2.marko.discrepancies.0.answer') },
+        { facts: ['marko.heli', 'marko.klapid'], question: t('d2.marko.discrepancies.0.question'), answer: t('d2.marko.discrepancies.0.answer') },
       ],
       correct: ['keeldu'],
       followUps: [
