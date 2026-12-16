@@ -1,0 +1,27 @@
+# Perearst, palun
+
+Content rules are in `docs/CONTENT.md`, translations in `docs/I18N.md`, design in `docs/DESIGN.md`.
+
+## Keep the story map up to date
+
+The story map is a private artifact titled "Story map", built from the game's content by `src/report/`. Update it yourself, without asking, as the last step of any task that changes what it shows. Do this once the change is pushed to `main`, so the map matches the live game.
+
+It needs an update when a change touches:
+
+- patients, arcs, flags, fates, calls, evening actions, days, rules or memos (`src/content/`, `src/i18n/et/`)
+- the hearing, evidence, witnesses or endings
+- the numbers or mechanics it lists (`src/rules/`, starting state in `src/state/gameState.ts`)
+- character art or moods (`src/art/patient.ts`, `src/content/moods.ts`)
+- the map itself (`src/report/`, `report.html`)
+
+Skip it for changes the map doesn't show, such as scene layout, tests or docs.
+
+How:
+
+1. If you added a new mechanic, add it to `src/report/main.ts` first. The map only shows what that file reads. Include it in the same commit as the mechanic.
+2. `rm -rf dist-report && npm run report`
+3. Find the artifact by its title and get its current version. If someone else changed it since the last update, read it before replacing it.
+4. Replace its files: `dist-report/report.html` as `index.html`, plus everything in `dist-report/assets/` as `assets/…`. Update the existing artifact, never create a second one, and leave its sharing as it is.
+5. Tell the user it's updated, with the link.
+
+If the session has no artifact tools, say that the story map is out of date.
