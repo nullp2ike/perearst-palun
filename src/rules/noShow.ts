@@ -18,7 +18,7 @@ export interface NoShowReason {
   effects?: Effects;
 }
 
-const REASONS: NoShowReason[] = [
+export const REASONS: NoShowReason[] = [
   { text: t('noshow.unustas') },
   { text: t('noshow.buss') },
   { text: t('noshow.lumi') },

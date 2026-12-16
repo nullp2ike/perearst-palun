@@ -17,6 +17,8 @@ import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
 import { HEARING_DAY } from '../rules/hearing';
 import { VOTE } from '../rules/vote';
 import { AUDIT } from '../rules/audit';
+import { canMiss, NO_SHOW, REASONS } from '../rules/noShow';
+import { moodOf } from '../content/moods';
 
 {
   const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -78,7 +80,7 @@ import { AUDIT } from '../rules/audit';
       .map(([k, v]) => `<span class="${(k === 'burnout' || k === 'auditRisk') === (Number(v) > 0) ? 'neg' : 'pos'}">${esc(names[k] ?? k)} ${Number(v) > 0 ? '+' : '−'}${Math.abs(Number(v))}</span>`)
       .join(' ');
   };
-  const face = (c: PatientCase | Arc) => `<span class="face">${patientSvg(c.look)}</span>`;
+  const face = (c: PatientCase | Arc) => `<span class="face">${patientSvg(c.look, { mood: moodOf(c) })}</span>`;
   const ageLabel = { laps: 'child', teismeline: 'teen', noor: 'young', kesk: 'middle-aged', vana: 'old' };
   const sexLabel = { M: 'man', N: 'woman' };
 
@@ -198,15 +200,17 @@ import { AUDIT } from '../rules/audit';
 
   // ---------- Cases ----------
   $('fDay').innerHTML += DAYS.map((d) => `<option value="${d.day}">Day ${d.day}</option>`).join('');
+  const mayMiss = (day: number, c: PatientCase) => day >= NO_SHOW.fromDay && canMiss(c);
   const caseRow = ({ day, slot, c }: (typeof cases)[number]) => {
     const arc = arcOf.get(c.id);
     const cond = [c.ifFlag ? `if ${flagChip(c.ifFlag, 'read')}` : '', c.ifNotFlag ? `unless ${flagChip(c.ifNotFlag, 'read')}` : ''].filter(Boolean).join('<br>');
+    const note = cond || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
     const checks = [
       c.discrepancies?.length ? `${c.discrepancies.length} lie${c.discrepancies.length > 1 ? 's' : ''}` : '',
       c.exam ? Object.keys(c.exam).map((t) => TOOL_LABEL[t as keyof typeof TOOL_LABEL].icon).join('') : '',
       c.bribe ? 'bribe' : '',
     ].filter(Boolean).join(' · ');
-    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</td><td>${checks}</td><td>${fuList(c)}</td><td>${cond}</td><td>${outcomes(c)}</td></tr>`;
+    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</td><td>${checks}</td><td>${fuList(c)}</td><td>${note}</td><td>${outcomes(c)}</td></tr>`;
   };
   const renderCases = () => {
     const day = ($('fDay') as HTMLSelectElement).value;
@@ -282,6 +286,14 @@ import { AUDIT } from '../rules/audit';
       ['Answers', `justify with the right exam/record → dropped; admit → ${AUDIT.fineAdmit} € (bribe ${AUDIT.fineBribe} €); false justification → ${AUDIT.fineFalse} €`],
       ['Points', `admit ${AUDIT.points.admitted}, bribe ${AUDIT.points.bribe}, false ${AUDIT.points.false}; licence revoked at ${AUDIT.revokeAt} (${AUDIT.revokeAtRepeat} on a repeat audit)`],
       ['After', `audit risk drops to ${AUDIT.resetTo}; flags auditeeritud + audit_puhas / audit_leiti`],
+    ]],
+    ['No-shows', [
+      ['When', `from day ${NO_SHOW.fromDay}, ${NO_SHOW.chance}% of days, at most one patient a day`],
+      ['Cost', `${NO_SHOW.wait} game min of waiting and no visit fee`],
+      ['Who', `${cases.filter((x) => mayMiss(x.day, x.c)).length} of ${cases.length} cases; never story characters, emergencies, or anyone with evidence or a bribe`],
+      ['Fixed per game', 'picked from the save\'s seed, so a reload changes nothing'],
+      ...REASONS.filter((x) => x.effects).map((x) => [Object.entries(x.effects!).map(([k, v]) => `${k === 'listSize' ? 'List' : 'Burnout'} ${Number(v) < 0 ? '−' : '+'}${Math.abs(Number(v))}`).join(', '), `„${x.text}"`] as [string, string]),
+      ['No effect', `${REASONS.filter((x) => !x.effects).length} other reasons`],
     ]],
     ['Mistakes', [['Citations', `first 2 per day: warning; then ${citationFine(2)} € each`], ['Burnout', '+4 every day, more from hunger and a sick child']]],
   ];
