@@ -2,6 +2,7 @@
 import type { DayContent, Diagnosis, Discrepancy, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool } from '../content/types';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
+import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
 import { citationFine, evaluate, factPairKey, findDiscrepancy, type Verdict } from './evaluate';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
@@ -62,6 +63,8 @@ export class DaySession {
   private asked = 0;
   /** Laua taga istuja kinki võeti vastu (auditi ajaloo jaoks). */
   private bribed = false;
+  /** Kes täna kohale ei ilmu (harva). */
+  private readonly absent?: NoShow;
 
   constructor(
     readonly s: GameState,
@@ -70,6 +73,7 @@ export class DaySession {
     this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)));
     this.result.startMoney = s.money;
     this.queue = day.patients.filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
+    this.absent = pickNoShow(s.seed, day.day, this.queue);
   }
 
   /** Kell liigub edasi (reaalajas või simulaatoris). Tagastab sündmused: uksed kinni, telefon heliseb, kõne jäi vastamata. */
@@ -112,6 +116,20 @@ export class DaySession {
   /** Ootesaalis on veel inimesi ja uksed on lahti. */
   get canCallNext(): boolean {
     return !this.current && !this.closed && this.queue.length > 0;
+  }
+
+  /**
+   * Kui järgmisena kutsutav ei ilmunud kohale: ta läheb järjekorrast maha, ootamine võtab aega ja visiiditasu
+   * jääb saamata. Muidu `undefined`. Kutsu enne `next()`-i.
+   */
+  takeNoShow(): NoShow | undefined {
+    const a = this.absent;
+    if (!a || !this.canCallNext || this.queue[0] !== a.patient) return undefined;
+    this.queue.shift();
+    applyEffects(this.s, a.reason.effects);
+    this.spend(NO_SHOW.wait);
+    this.result.log.push(t('noshow.log', { name: a.patient.name }));
+    return a;
   }
 
   /** Kutsub järgmise patsiendi. `returning`: korduv tegelane, keda mängija on varem näinud. */

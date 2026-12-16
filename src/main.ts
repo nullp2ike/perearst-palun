@@ -9,7 +9,7 @@ import { runAudit } from './scenes/audit';
 import { runHearing } from './scenes/hearing';
 import { needsAudit } from './rules/audit';
 import { HEARING_DAY } from './rules/hearing';
-import { clearSave, load, newGame, save, type GameState } from './state/gameState';
+import { clearSave, load, newGame, randomSeed, save, type GameState } from './state/gameState';
 import { getLocale, t } from './i18n';
 
 const DESKTOP = { w: 1280, h: 760 };
@@ -127,7 +127,7 @@ async function main() {
   for (;;) {
     const saved = load();
     const choice = await runTitle(stage, !!saved);
-    await play(choice === 'continue' && saved ? saved : newGame());
+    await play(choice === 'continue' && saved ? saved : newGame(randomSeed()));
   }
 }
 

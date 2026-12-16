@@ -3,6 +3,7 @@ import { patientSvg } from '../art/patient';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
 import { type Citation, CLOCK_SPEED, COST, DaySession, type DayResult, OVER_BUDGET_AUDIT } from '../rules/session';
+import type { NoShow } from '../rules/noShow';
 import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
@@ -300,7 +301,23 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       callNext();
     });
 
+    /** Kutsutud, aga kedagi ei tule: õde selgitab ja järjekord liigub edasi. */
+    function noShow({ patient, reason }: NoShow) {
+      busy = true;
+      dialog.innerHTML = '';
+      nameplate.textContent = t('noshow.nameplate', { name: patient.name });
+      say('süsteem', t('noshow.nobody', { name: patient.name }));
+      hud();
+      setTimeout(() => {
+        say('maie', reason.text);
+        busy = false;
+        hud();
+      }, 1200);
+    }
+
     function callNext() {
+      const missing = ses.takeNoShow();
+      if (missing) return noShow(missing);
       const arrival = ses.next()!;
       current = arrival.patient;
       followBox.classList.add('hidden');

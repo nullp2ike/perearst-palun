@@ -13,6 +13,8 @@ import { newGame, type GameState } from '../state/gameState';
 
 /** Laua animatsioonide kestus patsiendi kohta päris mängus (src/scenes/desk.ts), sekundites. */
 const ANIMATION_SEC = 2.05;
+/** Sama puuduva patsiendi kohta: tühja ukse vaatamine ja õe selgitus. */
+const NO_SHOW_SEC = 2;
 
 export type Rng = () => number;
 
@@ -105,6 +107,10 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     }
   };
   while (ses.canCallNext) {
+    if (ses.takeNoShow()) {
+      onEvents(ses.advance(NO_SHOW_SEC * CLOCK_SPEED));
+      continue;
+    }
     const { patient: c } = ses.next()!;
     onEvents(ses.advance(st.thinkSec * CLOCK_SPEED));
     if (st.checks) {
@@ -147,7 +153,7 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
 /** Mängib uue mängu algusest lõpuni (või kuni lõpuni, mis tuleb varem). */
 /** `audits: false` jätab Tervisekassa auditid vahele (nt auditi eelvaate jaoks, et ajalugu jääks alles). `days` peatab varem (päeva eelvaade). */
 export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean; days?: number } = {}): GameRun {
-  const s = newGame();
+  const s = newGame(seed);
   const r = rng(seed);
   const days: DayStats[] = [];
   const audits: AuditResult[] = [];

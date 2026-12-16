@@ -37,6 +37,8 @@ export interface GameState {
   history: DecisionRecord[];
   /** Mitu auditit on olnud. */
   audits: number;
+  /** Mängu seeme juhuslikele sündmustele (src/rules/noShow.ts). 0: juhuslikke sündmusi pole. */
+  seed: number;
   /** Pooleli auditi senised vastused (salvestatakse kohe, et lehe uuesti laadimine ei laseks vastust muuta). */
   auditAnswers?: AuditAnswer[];
 }
@@ -46,7 +48,10 @@ export type AuditAnswer = number | 'admit';
 
 export const SAVE_KEY = 'perearst-palun-save-v2';
 
-export function newGame(): GameState {
+/** Juhuslik seeme uuele mängule (kunagi mitte 0). */
+export const randomSeed = () => 1 + Math.floor(Math.random() * 0x7fffffff);
+
+export function newGame(seed = 0): GameState {
   return {
     day: 1,
     money: 120,
@@ -61,6 +66,7 @@ export function newGame(): GameState {
     stats: { correct: 0, wrong: 0, seen: 0 },
     history: [],
     audits: 0,
+    seed,
   };
 }
 
@@ -90,7 +96,7 @@ export function load(): GameState | null {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     // Vanemates salvestustes uusi välju pole: täida need uue mängu vaikeväärtustega.
-    return raw ? { ...newGame(), ...(JSON.parse(raw) as Partial<GameState>) } : null;
+    return raw ? { ...newGame(randomSeed()), ...(JSON.parse(raw) as Partial<GameState>) } : null;
   } catch {
     return null;
   }

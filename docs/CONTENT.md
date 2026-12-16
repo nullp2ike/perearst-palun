@@ -163,6 +163,10 @@ If you add a flag that code reads directly (like `toendid_ajakirjanikule` in the
 
 From day 11 the branch across the street takes patients from your list every evening. A day sets `poaching` (base loss); `poachingLoss` in `src/rules/economy.ts` adds `POACH_PER_UNSEEN` per patient left in the waiting room and subtracts the evening-hours flag `ohtune_vastuvott` (`EVENING_HOURS_SAVE`, but it costs `EVENING_HOURS_BURNOUT` every evening) and allies (up to `ALLY_SAVE_MAX`). The night screen shows how many left. The monthly Tervisekassa budget (`MONTHLY_BUDGET`) refills when the next workday is in a new month.
 
+## No-shows
+On about one day in five (never days 1–2), one patient is called but doesn't turn up. It costs 5 minutes and the visit fee, and nurse Maie says why. The numbers and reasons are in `src/rules/noShow.ts`.
+- Only side characters can miss: no recurring patients, flags, gifts, evidence, allies or KIIRABI cases (`canMiss`). A one-off patient whose visit matters to the story needs one of these.
+- The pick depends on the game's `seed`, so reloading doesn't change it. Seed 0 (the default in tests) turns no-shows off.
 
 ## Nurse Maie (from day 17)
 On day 17 MegaKliinik offers Maie a job. Matching the offer sets `maie_palk`: her salary rises from 25 € to 35 € a day. Letting her go, or ignoring the knock, sets `maie_lahkus`: an agency nurse costs 30 € a day, adds +2 burnout every workday and never comments on patients (`maieNote` is hidden). The amounts are `NURSE` in `src/rules/economy.ts`.

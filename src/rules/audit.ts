@@ -3,6 +3,7 @@ import { TOOL_LABEL } from '../content/reference';
 import type { PatientCase, Tool } from '../content/types';
 import { t } from '../i18n';
 import type { AuditAnswer, DecisionRecord, GameState } from '../state/gameState';
+import { hash } from './hash';
 
 /** Tervisekassa auditi numbrid (tasakaalustamiseks siin). */
 export const AUDIT = {
@@ -64,13 +65,6 @@ function kindOf(r: DecisionRecord): FindingKind | undefined {
   // Vale keeldumine on patsiendi kaebus, mitte Tervisekassa raha: audit vaatab ainult kulutusi.
   if (!r.correct && r.stamp !== 'keeldu') return 'vale_otsus';
   return undefined;
-}
-
-/** Väike deterministlik räsi, et valikud ja nende järjekord oleksid igal korral samad. */
-function hash(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
-  return h >>> 0;
 }
 
 /** Mis otsust toetas: läbivaatuse tulemus, digiloo kanne või taotluse põhjus (alati kujul „Allikas: sisu"). */

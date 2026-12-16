@@ -100,7 +100,7 @@ function stamp(day: DayContent, c: PatientCase, choice = c.correct[0]) {
 }
 
 /** Mängib päeva veatult läbi päris lauaga. */
-async function playDesk(s: GameState, day: DayContent, onPatient?: (c: PatientCase) => void): Promise<DayResult> {
+async function playDesk(s: GameState, day: DayContent, onPatient?: (c: PatientCase) => void, onNoShow?: () => void): Promise<DayResult> {
   const done = runDesk(root, s, day, () => 1);
   const seen = new Set<PatientCase>();
   for (let guard = 0; guard < 40; guard++) {
@@ -111,6 +111,13 @@ async function playDesk(s: GameState, day: DayContent, onPatient?: (c: PatientCa
     if (next.disabled) continue;
     next.click();
     wait(50);
+    if ($('.nameplate')?.textContent?.includes('ei ilmunud kohale') && $<HTMLButtonElement>('.btn-next')!.disabled) {
+      onNoShow?.();
+      wait(1250); // õde selgitab, siis saab järgmise kutsuda
+      expect($<HTMLButtonElement>('.btn-next')!.disabled).toBe(false);
+      expect(dialogText()).toContain('Õde Maie:');
+      continue;
+    }
     if (!$('.nameplate') || $('.portrait')!.innerHTML === '') continue; // päeva lõpp: kõne või lahkumine
     wait(1800);
     const c = seated(day, seen, s);
@@ -364,13 +371,15 @@ describe('õhtustseen', () => {
 
 describe('terve mäng', () => {
   it('päris stseenidega veatu läbimäng annab sama tulemuse kui simulaatori kiire veatu mängija', async () => {
-    const s = newGame();
+    const s = newGame(1); // sama seeme mis simulaatoril: samad patsiendid jäävad tulemata
+    let missing = 0;
     for (let i = 0; i < DAYS.length; i++) {
       s.day = i + 1;
-      const r = await playDesk(s, DAYS[i]);
+      const r = await playDesk(s, DAYS[i], undefined, () => missing++);
       await playEvening(s, DAYS[i], r);
       expect(checkEnding(s)).toBeUndefined();
     }
+    expect(missing).toBeGreaterThan(0);
     const sim = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, fast'))!).state;
     const pick = (g: GameState) => ({ money: g.money, burnout: g.burnout, list: g.listSize, audit: g.auditRisk, budget: g.budget, evidence: g.evidence, allies: g.allies, stats: g.stats, flags: [...g.flags].sort() });
     expect(pick(s)).toEqual(pick(sim));
