@@ -1,5 +1,6 @@
 // Mängu simulaator: mängib kõik päevad läbi ilma kasutajaliideseta, samade reeglitega nagu laud.
 // Kasutus: `npm run sim` (tabelid) ja tests/balance.test.ts (tasakaalu piirid).
+import { FLU_NEGATIVE } from '../content/reference';
 import { DAYS } from '../content/days';
 import { resolveFates } from '../content/fates';
 import type { Diagnosis, FollowUp, PatientCase, PhoneCall, ResistanceAction, Stamp } from '../content/types';
@@ -93,6 +94,9 @@ export function rng(seed: number): Rng {
   };
 }
 
+/** Hea arst teeb kiirtesti ainult siis, kui tulemus otsustab ravimi üle: mitte lehe jaoks ega siis, kui riskirühm või 48 tundi juba välistab ravimi. */
+const needsFluTest = (c: PatientCase) => (c.correct.includes('kinnita') || c.exam?.kiirtest === FLU_NEGATIVE) && c.documents.some((d) => d.fields.some((f) => f.fact === 'retsept.ravim'));
+
 function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats {
   const day = DAYS[dayIndex];
   const ses = new DaySession(s, day);
@@ -116,7 +120,7 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     if (st.checks) {
       ses.translate();
       for (const d of c.discrepancies ?? []) ses.inspect(d.facts[0], d.facts[1]);
-      for (const tool of day.tools) if (c.exam?.[tool]) ses.useTool(tool);
+      for (const tool of day.tools) if (c.exam?.[tool] && (tool !== 'kiirtest' || needsFluTest(c))) ses.useTool(tool);
     }
     const fu = c.followUps?.length ? st.followUp(c.followUps, r) : undefined;
     if (fu !== undefined) ses.askFollowUp(fu);
@@ -263,7 +267,7 @@ export function sometimesRight(accuracy: number, thinkSec = 25): Strategy {
     name: `${Math.round(accuracy * 100)}% right`,
     thinkSec,
     stamp: (c, day, r) => (r() < accuracy ? right(c) : anyStamp(day, r)),
-    diagnosis: (c, r) => (r() < accuracy ? c.diagnosis : 'kulmetus'),
+    diagnosis: (c, r) => (r() < accuracy ? c.diagnosis : 'viirus'),
     followUp: (fus, r) => Math.floor(r() * fus.length),
   };
 }
@@ -291,7 +295,7 @@ export const STRATEGIES: Strategy[] = [
     call: activistCall,
   },
   { ...CAREFUL, name: 'perfect, skips food and heating', evening: () => ({ kute: false, toit: false, rohud: false }) },
-  { ...CAREFUL, name: 'approves everything (10 s)', thinkSec: 10, stamp: () => 'kinnita', diagnosis: () => 'kulmetus', checks: false, followUp: () => undefined },
+  { ...CAREFUL, name: 'approves everything (10 s)', thinkSec: 10, stamp: () => 'kinnita', diagnosis: () => 'viirus', checks: false, followUp: () => undefined },
   { ...CAREFUL, name: 'refuses everything (10 s)', thinkSec: 10, stamp: () => 'keeldu', checks: false, followUp: () => undefined },
   { ...sometimesRight(0.5, 10), name: 'coin-flipper (10 s)', checks: false },
 ];

@@ -4,6 +4,8 @@ import { t } from '../i18n';
 export interface Decision {
   stamp: Stamp;
   diagnosis?: Diagnosis;
+  /** Kas arst tegi gripi kiirtesti. */
+  fluTested?: boolean;
 }
 
 export interface Verdict {
@@ -17,12 +19,20 @@ export interface Verdict {
 export const REFERRAL_COST = 60;
 export const VISIT_FEE = 6;
 
+const fluPositive = (c: PatientCase) => c.exam?.kiirtest?.fact === 'exam.gripp';
+
+/** „Gripp" vajab positiivset kiirtesti. Kui viirusnakkusega patsiendi test on positiivne, on „Gripp" sama õige kui „Viirusnakkus". */
+function diagnosisOk(c: PatientCase, d: Decision): boolean {
+  if (d.diagnosis === 'gripp' && fluPositive(c) && (c.diagnosis === 'gripp' || c.diagnosis === 'viirus')) return !!d.fluTested;
+  return d.diagnosis === c.diagnosis;
+}
+
 export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean): Verdict {
   const stampOk = c.correct.includes(d.stamp);
   // Diagnoosi kontrollime ainult siis, kui päev seda nõuab ja juhtumil on diagnoos
   // ning otsus pole keeldumine (simulandile keeldumine ei vaja diagnoosi).
   const needDiag = diagnosisRequired && !!c.diagnosis && d.stamp !== 'keeldu';
-  const diagOk = !needDiag || d.diagnosis === c.diagnosis;
+  const diagOk = !needDiag || diagnosisOk(c, d);
   const correct = stampOk && diagOk;
 
   const effects: Effects[] = [];
@@ -41,7 +51,8 @@ export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean
 
   let reason: string | undefined;
   if (!correct) {
-    reason = stampOk && !diagOk ? t('eval.wrongDx', { reason: c.wrongReason }) : c.wrongReason;
+    const untested = d.diagnosis === 'gripp' && !d.fluTested && fluPositive(c);
+    reason = stampOk && !diagOk ? t(untested ? 'eval.untested' : 'eval.wrongDx', { reason: c.wrongReason }) : c.wrongReason;
   }
   return { correct, fee: correct ? VISIT_FEE : 0, reason, effects };
 }

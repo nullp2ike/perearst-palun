@@ -123,7 +123,7 @@ export const d12 = {
   'd12.katre.followUps.1.answer': 'Pühapäeval. Täpselt enne tööle minekut.',
   'd12.katre.followUps.2.question': 'Kas lapsed on terved?',
   'd12.katre.followUps.2.answer': 'Praegu. Ma panin nad vanaema juurde. Vanaema on vaktsineeritud.',
-  'd12.katre.wrongReason': 'Palavik 38,8 °C ja kopsud puhtad = gripp, leht oli õigustatud.',
+  'd12.katre.wrongReason': 'Palavik 38,8 °C ja kopsud puhtad = viirusnakkus, leht oli õigustatud.',
   'd12.katre.reply.kinnita': 'Aitäh. Järgmisel aastal vaktsineerin. Kirjutan kalendrisse kohe, kui pea lõpetab valutamise.',
   'd12.katre.reply.keeldu': 'Siis lähen haigena tööle. Ja jagan gripi kõigiga. Tasuta.',
   'd12.tarmo.wants': 'tasuta gripivaktsiin',

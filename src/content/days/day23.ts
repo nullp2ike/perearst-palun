@@ -1,4 +1,5 @@
 import { t } from '../../i18n';
+import { FLU_NEGATIVE, FLU_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
@@ -40,10 +41,10 @@ export const day23: DayContent = {
   ],
   rules: RULES_D23,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
-  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
   budget: true,
   patients: [
     {
@@ -63,9 +64,10 @@ export const day23: DayContent = {
         kraadiklaas: { result: t('d23.jaan.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d23.jaan.exam.stetoskoop.result') },
         pulsoks: { result: t('d23.jaan.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d23.jaan.followUps.0.question'), answer: t('d23.jaan.followUps.0.answer'), value: 'abi' },
         { question: t('d23.jaan.followUps.1.question'), answer: t('d23.jaan.followUps.1.answer'), value: 'tühi' },
@@ -158,9 +160,9 @@ export const day23: DayContent = {
         kraadiklaas: { result: t('d23.siim.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d23.siim.exam.stetoskoop.result') },
         pulsoks: { result: t('d23.siim.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_NEGATIVE,
       },
-      correct: ['kinnita'],
-      diagnosis: 'gripp',
+      correct: ['keeldu'],
       followUps: [
         { question: t('d23.siim.followUps.0.question'), answer: t('d23.siim.followUps.0.answer'), value: 'abi' },
         { question: t('d23.siim.followUps.1.question'), answer: t('d23.siim.followUps.1.answer'), value: 'abi' },
@@ -220,6 +222,7 @@ export const day23: DayContent = {
         kraadiklaas: { result: t('d23.olev.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d23.olev.exam.stetoskoop.result'), fact: 'exam.kopsud' },
         pulsoks: { result: t('d23.olev.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kiirabi'],
       auditTool: 'pulsoks',

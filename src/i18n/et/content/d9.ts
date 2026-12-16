@@ -53,7 +53,7 @@ export const d9 = {
   'd9.andres.followUps.1.answer': 'Kõik. Isegi koer on kurb.',
   'd9.andres.followUps.2.question': 'Kas olete palavikualandajat võtnud?',
   'd9.andres.followUps.2.answer': 'Paratsetamooli. See aitab kaheks tunniks, siis tuleb kõik tagasi.',
-  'd9.andres.wrongReason': 'Palavik 38,6 °C ja kopsud puhtad = gripp, leht oli õigustatud.',
+  'd9.andres.wrongReason': 'Palavik 38,6 °C ja kopsud puhtad = viirusnakkus, leht oli õigustatud.',
   'd9.andres.reply.kinnita': 'Aitäh. Lähen koju, koer ootab.',
   'd9.andres.reply.keeldu': 'Siis ma lähen tööle ja kukun seal kokku. Vähemalt soojas.',
   'd9.meelis.wants': 'töövõimetusleht (kuni aastavahetuseni)',

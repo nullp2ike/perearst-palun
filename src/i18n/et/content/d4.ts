@@ -70,7 +70,7 @@ export const d4 = {
   'd4.piret.exam.stetoskoop.result': 'kopsud puhtad',
   'd4.piret.exam.vererohk.result': '115/75 mmHg',
   'd4.piret.exam.spaatel.result': 'kurk punane',
-  'd4.piret.wrongReason': 'Tavaline külmetus — leht oli õigustatud.',
+  'd4.piret.wrongReason': 'Tavaline viirusnakkus — leht oli õigustatud.',
   'd4.piret.reply.kinnita': 'Aitäh! Kolm päeva vaikust. Ma ei mäletagi, millal see viimati oli.',
   'd4.rein.followUps.0.question': 'Kas te suitsetate veel?',
   'd4.rein.followUps.0.answer': 'Ainult siis, kui on stress. Või igav. Või hommik. Või õhtu.',

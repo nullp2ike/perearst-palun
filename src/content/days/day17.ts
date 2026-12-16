@@ -42,7 +42,7 @@ export const day17: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
   budget: true,
   patients: [
     {
@@ -69,7 +69,7 @@ export const day17: DayContent = {
         { facts: ['ema.vanus', 'id.kood'], question: t('d17.uku.discrepancies.0.question'), answer: t('d17.uku.discrepancies.0.answer') },
       ],
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d17.uku.followUps.0.question'), answer: t('d17.uku.followUps.0.answer'), value: 'abi', byPatient: true },
         { question: t('d17.uku.followUps.1.question'), answer: t('d17.uku.followUps.1.answer'), value: 'tühi' },
@@ -100,7 +100,7 @@ export const day17: DayContent = {
         spaatel: { result: t('d17.mirtel.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d17.mirtel.followUps.0.question'), answer: t('d17.mirtel.followUps.0.answer'), value: 'abi' },
         { question: t('d17.mirtel.followUps.1.question'), answer: t('d17.mirtel.followUps.1.answer'), value: 'abi' },
@@ -192,7 +192,7 @@ export const day17: DayContent = {
         vererohk: { result: t('d17.ylle.exam.vererohk.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d17.ylle.followUps.0.question'), answer: t('d17.ylle.followUps.0.answer'), value: 'abi' },
         { question: t('d17.ylle.followUps.1.question'), answer: t('d17.ylle.followUps.1.answer'), value: 'abi' },

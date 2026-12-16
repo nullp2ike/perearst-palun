@@ -1,5 +1,6 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
 import type { DayContent, Diagnosis, Discrepancy, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool } from '../content/types';
+import { FLU_NEGATIVE } from '../content/reference';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
 import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
@@ -10,7 +11,7 @@ export const CLOCK_SPEED = 1.6;
 /** Tööpäeva pikkus mängu-minutites (08:00–16:00). */
 export const DAY_LENGTH = 480;
 /** Tegevuste hind mängu-minutites. */
-export const COST = { question: 4, tool: 3, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7 };
+export const COST = { question: 4, tool: 3, fluTest: 8, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7 };
 /** Mitu lisaküsimust võib ühele patsiendile esitada. */
 export const FOLLOWUP_LIMIT = 1;
 /** Kui kaua telefon heliseb, enne kui kõne jääb vastamata (mängu-minutites). */
@@ -157,8 +158,8 @@ export class DaySession {
   useTool(tool: Tool): { result?: { result: string; fact?: string } } | undefined {
     if (!this.current || this.usedTools.has(tool)) return undefined;
     this.usedTools.add(tool);
-    this.spend(COST.tool);
-    return { result: this.current.exam?.[tool] };
+    this.spend(tool === 'kiirtest' ? COST.fluTest : COST.tool);
+    return { result: this.current.exam?.[tool] ?? (tool === 'kiirtest' ? FLU_NEGATIVE : undefined) };
   }
 
   /** Mängija väidab, et kaks fakti on vastuolus. */
@@ -270,7 +271,7 @@ export class DaySession {
     const c = this.current;
     if (!c) throw new Error('decide(): laua taga pole kedagi (arst võis kõne peale lahkuda)');
     this.current = null;
-    const verdict = evaluate(c, { stamp, diagnosis }, this.day.diagnosis);
+    const verdict = evaluate(c, { stamp, diagnosis, fluTested: this.usedTools.has('kiirtest') }, this.day.diagnosis);
     verdict.effects.forEach((fx) => applyEffects(this.s, fx));
     const overBudget = stamp === 'saatekiri' && this.s.budget < 0;
     if (overBudget) {

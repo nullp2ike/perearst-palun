@@ -68,7 +68,7 @@ export const et = {
   'katlin.d5_jalle.followUps.2.question': 'Kus te töötate?',
   'katlin.d5_jalle.followUps.2.answer': 'Kõnekeskuses. Ma ütlen inimestele, et nende kõne on meile väga oluline.',
   'katlin.fate1': 'Kätlini postitus #tänudoktor läks viraalseks. Oligarhi ajaleht kirjutas: „Väikepraksise arst jagab haiguslehti nagu festivalipaela." Tervisekassa helistas.',
-  'katlin.fate2': 'Seekord oli Kätlin päriselt haige ja sa ei mõõtnud. Ta põdes gripi läbi tööl ja nakatas pool kontorit. „Tüdruk, kes hüüdis hunti" — aga hunt tuli.',
+  'katlin.fate2': 'Seekord oli Kätlin päriselt haige ja sa ei mõõtnud. Ta põdes viiruse läbi tööl ja nakatas pool kontorit. „Tüdruk, kes hüüdis hunti" — aga hunt tuli.',
   'katlin.fate3': 'Kätlin oli päriselt haige ja sa mõõtsid, selle asemel et teda mineviku pärast hukka mõista. Ta ei ole sulle enam kordagi valetanud.',
   'katlin.fate4': 'Teine leht jäi saamata. Kätlin kustutas oma #tänudoktor postituse. Peaaegu.',
   'katlin.fate5': 'Kätlin läks Riiga ilma leheta ja võttis puhkusepäeva. Täiesti võimalik oli see algusest peale.',

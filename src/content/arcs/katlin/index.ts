@@ -77,7 +77,7 @@ export const katlin: Arc = {
         spaatel: { result: t('katlin.d5_haige.exam_spaatel') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('katlin.d5_haige.followUps.0.question'), answer: t('katlin.d5_haige.followUps.0.answer'), value: 'halb', effects: { burnout: 3 } },
         { question: t('katlin.d5_haige.followUps.1.question'), answer: t('katlin.d5_haige.followUps.1.answer'), value: 'abi' },

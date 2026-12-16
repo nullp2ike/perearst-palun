@@ -42,7 +42,7 @@ export const day20: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
   budget: true,
   patients: [
     {
@@ -97,7 +97,7 @@ export const day20: DayContent = {
         spaatel: { result: t('d20.johanna.exam.spaatel.result'), fact: 'exam.kurk' },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d20.johanna.followUps.0.question'), answer: t('d20.johanna.followUps.0.answer'), value: 'abi' },
         { question: t('d20.johanna.followUps.1.question'), answer: t('d20.johanna.followUps.1.answer'), value: 'abi' },
@@ -218,7 +218,7 @@ export const day20: DayContent = {
         vererohk: { result: t('d20.kertu.exam.vererohk.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d20.kertu.followUps.0.question'), answer: t('d20.kertu.followUps.0.answer'), value: 'abi' },
         { question: t('d20.kertu.followUps.1.question'), answer: t('d20.kertu.followUps.1.answer'), value: 'abi' },

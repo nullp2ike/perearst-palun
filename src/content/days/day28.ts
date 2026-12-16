@@ -39,10 +39,10 @@ export const day28: DayContent = {
   ],
   rules: RULES_D28,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
-  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus'],
   budget: true,
   patients: [
     {

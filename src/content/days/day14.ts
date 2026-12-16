@@ -41,7 +41,7 @@ export const day14: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus'],
   budget: true,
   patients: [
     {
@@ -218,7 +218,7 @@ export const day14: DayContent = {
         spaatel: { result: t('d14.kaarel.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d14.kaarel.followUps.0.question'), answer: t('d14.kaarel.followUps.0.answer'), value: 'abi' },
         { question: t('d14.kaarel.followUps.1.question'), answer: t('d14.kaarel.followUps.1.answer'), value: 'abi' },

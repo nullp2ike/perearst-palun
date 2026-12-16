@@ -46,7 +46,7 @@ export const day05: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'pohjus_tundmatu'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'pohjus_tundmatu'],
   budget: true,
   patients: [
     {
@@ -107,7 +107,7 @@ export const day05: DayContent = {
         spaatel: { result: t('d5.helju.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d5.helju.followUps.0.question'), answer: t('d5.helju.followUps.0.answer'), value: 'halb', effects: { burnout: 4 } },
         { question: t('d5.helju.followUps.1.question'), answer: t('d5.helju.followUps.1.answer'), value: 'tühi' },
@@ -142,7 +142,7 @@ export const day05: DayContent = {
         spaatel: { result: t('d5.helju.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d5.helju.followUps.0.question'), answer: t('d5.helju.followUps.0.answer'), value: 'halb', effects: { burnout: 4 } },
         { question: t('d5.helju.followUps.1.question'), answer: t('d5.helju.followUps.1.answer'), value: 'tühi' },
@@ -209,7 +209,7 @@ export const day05: DayContent = {
         spaatel: { result: t('d5.kertu.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'kulmetus',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d5.kertu.followUps.0.question'), answer: t('d5.kertu.followUps.0.answer'), value: 'tühi' },
         { question: t('d5.kertu.followUps.1.question'), answer: t('d5.kertu.followUps.1.answer'), value: 'halb', effects: { auditRisk: 5 } },

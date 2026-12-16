@@ -162,7 +162,7 @@ export const d16 = {
   'd16.pirjo.followUps.1.answer': 'Natuke. Ja hääl kõlab nagu tuuba.',
   'd16.pirjo.followUps.2.question': 'Kas hingamine on raske?',
   'd16.pirjo.followUps.2.answer': 'Ei, ainult laulmine.',
-  'd16.pirjo.wrongReason': 'Palavik alla 38 °C, punane kurk ilma katuteta, kopsud puhtad = külmetus, leht oli õigustatud.',
+  'd16.pirjo.wrongReason': 'Palavik alla 38 °C, punane kurk ilma katuteta, kopsud puhtad = viirusnakkus, leht oli õigustatud.',
   'd16.pirjo.reply.kinnita': 'Aitäh. Ja aitäh, et te ei pakkunudki antibiootikumi. Te olete esimene sel nädalal.',
   'd16.pirjo.reply.keeldu': 'Siis ma lähen kooli ja laulan neile kõigile nohu.',
   'd16.calls.0.caller': 'Tervisekassa',

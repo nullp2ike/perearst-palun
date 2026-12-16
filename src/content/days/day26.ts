@@ -1,4 +1,5 @@
 import { t } from '../../i18n';
+import { FLU_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
@@ -40,10 +41,10 @@ export const day26: DayContent = {
   ],
   rules: RULES_D26,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
-  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus'],
   budget: true,
   patients: [
     {
@@ -157,9 +158,10 @@ export const day26: DayContent = {
         kraadiklaas: { result: t('d26.ingrid.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d26.ingrid.exam.stetoskoop.result') },
         pulsoks: { result: t('d26.ingrid.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d26.ingrid.followUps.0.question'), answer: t('d26.ingrid.followUps.0.answer'), value: 'abi' },
         { question: t('d26.ingrid.followUps.1.question'), answer: t('d26.ingrid.followUps.1.answer'), value: 'tühi' },

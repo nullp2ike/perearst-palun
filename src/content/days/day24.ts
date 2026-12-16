@@ -1,4 +1,5 @@
 import { t } from '../../i18n';
+import { FLU_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, rxRenewal, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
@@ -41,10 +42,10 @@ export const day24: DayContent = {
   ],
   rules: RULES_D24,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
-  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
   budget: true,
   patients: [
     {
@@ -66,9 +67,10 @@ export const day24: DayContent = {
         kraadiklaas: { result: t('d24.rasmus.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d24.rasmus.exam.stetoskoop.result') },
         pulsoks: { result: t('d24.rasmus.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d24.rasmus.followUps.0.question'), answer: t('d24.rasmus.followUps.0.answer'), value: 'abi' },
         { question: t('d24.rasmus.followUps.1.question'), answer: t('d24.rasmus.followUps.1.answer'), value: 'abi' },
@@ -125,6 +127,7 @@ export const day24: DayContent = {
         kraadiklaas: { result: t('d24.marina.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d24.marina.exam.stetoskoop.result'), fact: 'exam.kopsud' },
         pulsoks: { result: t('d24.marina.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kiirabi'],
       auditTool: 'pulsoks',
@@ -157,7 +160,7 @@ export const day24: DayContent = {
         pulsoks: { result: t('d24.kaido.exam.pulsoks.result'), fact: 'exam.spo2' },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d24.kaido.followUps.0.question'), answer: t('d24.kaido.followUps.0.answer'), value: 'abi' },
         { question: t('d24.kaido.followUps.1.question'), answer: t('d24.kaido.followUps.1.answer'), value: 'tühi' },
@@ -249,7 +252,7 @@ export const day24: DayContent = {
         pulsoks: { result: t('d24.mirjam.exam.pulsoks.result'), fact: 'exam.spo2' },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d24.mirjam.followUps.0.question'), answer: t('d24.mirjam.followUps.0.answer'), value: 'abi' },
         { question: t('d24.mirjam.followUps.1.question'), answer: t('d24.mirjam.followUps.1.answer'), value: 'abi' },

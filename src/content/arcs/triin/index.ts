@@ -1,4 +1,5 @@
 import { HAIR, SKIN } from '../../../art/patient';
+import { FLU_POSITIVE } from '../../reference';
 import { t } from '../../../i18n';
 import { idCard, photoOf, rxRenewal, sickNote } from '../../helpers';
 import type { Look } from '../../types';
@@ -37,7 +38,7 @@ export const triin: Arc = {
         spaatel: { result: t('triin.d9.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('triin.d9.followUps.0.question'), answer: t('triin.d9.followUps.0.answer'), value: 'abi' },
         { question: t('triin.d9.followUps.1.question'), answer: t('triin.d9.followUps.1.answer'), value: 'abi' },
@@ -113,9 +114,10 @@ export const triin: Arc = {
         kraadiklaas: { result: t('triin.d23.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('triin.d23.exam.stetoskoop.result') },
         pulsoks: { result: t('triin.d23.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('triin.d23.followUps.0.question'), answer: t('triin.d23.followUps.0.answer'), value: 'abi' },
         { question: t('triin.d23.followUps.1.question'), answer: t('triin.d23.followUps.1.answer'), value: 'tühi' },

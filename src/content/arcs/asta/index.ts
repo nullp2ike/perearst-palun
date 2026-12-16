@@ -37,7 +37,7 @@ export const asta: Arc = {
         spaatel: { result: t('asta.d3.exam_spaatel') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('asta.d3.followUps.0.question'), answer: t('asta.d3.followUps.0.answer'), value: 'abi' },
         { question: t('asta.d3.followUps.1.question'), answer: t('asta.d3.followUps.1.answer'), value: 'halb', effects: { listSize: -5 } },

@@ -12,27 +12,27 @@ const base: PatientCase = {
   wants: '',
   documents: [],
   correct: ['kinnita'],
-  diagnosis: 'gripp',
+  diagnosis: 'viirus',
   wrongReason: 'vale',
   discrepancies: [{ facts: ['a', 'b'], question: 'q', answer: 'x' }],
 };
 
 describe('evaluate', () => {
   it('õige tempel ja diagnoos annab visiiditasu', () => {
-    const v = evaluate(base, { stamp: 'kinnita', diagnosis: 'gripp' }, true);
+    const v = evaluate(base, { stamp: 'kinnita', diagnosis: 'viirus' }, true);
     expect(v.correct).toBe(true);
     expect(v.fee).toBe(VISIT_FEE);
   });
 
   it('vale diagnoos on viga, kui päev nõuab diagnoosi', () => {
-    const v = evaluate(base, { stamp: 'kinnita', diagnosis: 'kulmetus' }, true);
+    const v = evaluate(base, { stamp: 'kinnita', diagnosis: 'terve' }, true);
     expect(v.correct).toBe(false);
     expect(v.reason).toMatch(/Vale diagnoos/);
   });
 
   it('õige tempel, vale diagnoos: lugu läheb edasi nagu õige otsuse puhul, aga ilma tasu ja boonuseta', () => {
     const c = { ...base, correct: ['kiirabi' as const], onCorrect: { flag: 'paastetud', listSize: 10 }, onWrong: { flag: 'suri', listSize: -20 } };
-    const v = evaluate(c, { stamp: 'kiirabi', diagnosis: 'kulmetus' }, true);
+    const v = evaluate(c, { stamp: 'kiirabi', diagnosis: 'terve' }, true);
     expect(v.correct).toBe(false);
     expect(v.fee).toBe(0);
     expect(v.effects).toEqual([{ flag: 'paastetud' }]);
@@ -43,7 +43,7 @@ describe('evaluate', () => {
   });
 
   it('saatekiri võtab eelarvest raha', () => {
-    const v = evaluate({ ...base, correct: ['saatekiri'] }, { stamp: 'saatekiri', diagnosis: 'gripp' }, true);
+    const v = evaluate({ ...base, correct: ['saatekiri'] }, { stamp: 'saatekiri', diagnosis: 'viirus' }, true);
     expect(v.effects).toContainEqual({ budget: -REFERRAL_COST });
   });
 

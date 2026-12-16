@@ -1,4 +1,5 @@
 import { t } from '../../i18n';
+import { FLU_NEGATIVE, FLU_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, rxRenewal, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
@@ -7,6 +8,7 @@ import { RULES_D24 } from './day24';
 export const RULES_D25 = [
   ...RULES_D24,
   t('d25.rules.1'),
+  t('d25.rules.2'),
 ];
 
 const RAISSA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#8c5a3c', glasses: true, pale: true };
@@ -36,14 +38,15 @@ export const day25: DayContent = {
   memo: [
     t('d25.memo.0'),
     t('d25.memo.1'),
+    t('d25.memo.3'),
     t('d25.memo.2'),
   ],
   rules: RULES_D25,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
-  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
   budget: true,
   patients: [
     {
@@ -64,6 +67,7 @@ export const day25: DayContent = {
         stetoskoop: { result: t('d25.vello.exam.stetoskoop.result') },
         pulsoks: { result: t('d25.vello.exam.pulsoks.result') },
         spaatel: { result: t('d25.vello.exam.spaatel.result') },
+        kiirtest: FLU_POSITIVE,
       },
       discrepancies: [
         { facts: ['vello.soov', 'exam.temp'], question: t('d25.vello.discrepancies.0.question'), answer: t('d25.vello.discrepancies.0.answer') },
@@ -125,9 +129,10 @@ export const day25: DayContent = {
         kraadiklaas: { result: t('d25.maarja.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d25.maarja.exam.stetoskoop.result') },
         pulsoks: { result: t('d25.maarja.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d25.maarja.followUps.0.question'), answer: t('d25.maarja.followUps.0.answer'), value: 'abi' },
         { question: t('d25.maarja.followUps.1.question'), answer: t('d25.maarja.followUps.1.answer'), value: 'tühi' },
@@ -230,10 +235,12 @@ export const day25: DayContent = {
         idCard({ name: 'Elmar Suits', sex: 'M', born: '1951-08-16', expires: '19.04.2028', photo: photoOf(ELMAR) }),
         { kind: 'retsept', title: t('d25.elmar.documents.1.title'), fields: [{ label: t('d25.elmar.documents.1.fields.0.label'), value: t('d25.elmar.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d25.elmar.documents.1.fields.1.label'), value: t('d25.elmar.documents.1.fields.1.value'), fact: 'retsept.ravim' }, { label: t('d25.elmar.documents.1.fields.2.label'), value: t('d25.elmar.documents.1.fields.2.value') }] },
       ],
+      digilugu: [{ date: '2027-01-20', text: t('d25.elmar.digilugu.0.text') }],
       exam: {
         kraadiklaas: { result: t('d25.elmar.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d25.elmar.exam.stetoskoop.result') },
         pulsoks: { result: t('d25.elmar.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_NEGATIVE,
       },
       correct: ['kinnita'],
       diagnosis: 'gripp',

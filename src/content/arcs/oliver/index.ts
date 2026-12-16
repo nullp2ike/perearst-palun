@@ -71,7 +71,7 @@ export const oliver: Arc = {
         spaatel: { result: t('oliver.d4_ulle.exam_spaatel') },
       },
       correct: ['kinnita'],
-      diagnosis: 'kulmetus',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('oliver.d4_ulle.followUps.0.question'), answer: t('oliver.d4_ulle.followUps.0.answer'), value: 'tühi' },
         { question: t('oliver.d4_ulle.followUps.1.question'), answer: t('oliver.d4_ulle.followUps.1.answer'), value: 'halb', effects: { listSize: -5 } },

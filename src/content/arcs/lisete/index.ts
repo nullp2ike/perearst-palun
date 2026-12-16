@@ -56,7 +56,7 @@ export const lisete: Arc = {
         { facts: ['lisete.terve', 'exam.temp'], question: t('lisete.d3.q1'), answer: t('lisete.d3.a1'), onFound: { flag: F.tunnistas } },
       ],
       correct: ['keeldu'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('lisete.d3.followUps.0.question'), answer: t('lisete.d3.followUps.0.answer'), value: 'halb', effects: { burnout: 4 } },
         { question: t('lisete.d3.followUps.1.question'), answer: t('lisete.d3.followUps.1.answer'), byPatient: true, value: 'abi' },
@@ -146,7 +146,7 @@ export const lisete: Arc = {
         spaatel: { result: t('lisete.d5_hooldus.exam_spaatel') },
       },
       correct: ['kinnita'],
-      diagnosis: 'kulmetus',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('lisete.d5_hooldus.followUps.0.question'), answer: t('lisete.d5_hooldus.followUps.0.answer'), byPatient: true, value: 'tühi' },
         { question: t('lisete.d5_hooldus.followUps.1.question'), answer: t('lisete.d5_hooldus.followUps.1.answer'), byPatient: true, value: 'abi' },

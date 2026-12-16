@@ -45,7 +45,7 @@ export const day03: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'spaatel'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp'],
+  diagnoses: ['terve', 'viirus'],
   budget: false,
   patients: [
     {
@@ -65,7 +65,7 @@ export const day03: DayContent = {
         spaatel: { result: t('d3.tiit.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d3.tiit.followUps.0.question'), answer: t('d3.tiit.followUps.0.answer'), value: 'abi' },
         { question: t('d3.tiit.followUps.1.question'), answer: t('d3.tiit.followUps.1.answer'), value: 'tühi' },
@@ -134,7 +134,7 @@ export const day03: DayContent = {
         spaatel: { result: t('d3.anu.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'kulmetus',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d3.anu.followUps.0.question'), answer: t('d3.anu.followUps.0.answer'), value: 'tühi' },
         { question: t('d3.anu.followUps.1.question'), answer: t('d3.anu.followUps.1.answer'), value: 'halb', effects: { listSize: -5 } },
@@ -172,7 +172,7 @@ export const day03: DayContent = {
         spaatel: { result: t('d3.marta.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'kulmetus',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d3.marta.followUps.0.question'), answer: t('d3.marta.followUps.0.answer'), value: 'halb', effects: { burnout: 3 } },
         { question: t('d3.marta.followUps.1.question'), answer: t('d3.marta.followUps.1.answer'), value: 'abi' },

@@ -44,7 +44,7 @@ export const day18: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
   budget: true,
   patients: [
     {
@@ -146,7 +146,7 @@ export const day18: DayContent = {
         spaatel: { result: t('d18.halyna.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d18.halyna.followUps.0.question'), answer: t('d18.halyna.followUps.0.answer'), value: 'abi' },
         { question: t('d18.halyna.followUps.1.question'), answer: t('d18.halyna.followUps.1.answer'), value: 'tühi' },
@@ -241,7 +241,7 @@ export const day18: DayContent = {
         vererohk: { result: t('d18.marek.exam.vererohk.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d18.marek.followUps.0.question'), answer: t('d18.marek.followUps.0.answer'), value: 'abi' },
         { question: t('d18.marek.followUps.1.question'), answer: t('d18.marek.followUps.1.answer'), value: 'abi' },

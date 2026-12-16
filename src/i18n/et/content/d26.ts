@@ -114,7 +114,7 @@ export const d26 = {
   'd26.ingrid.followUps.1.answer': 'Ei. Ainult apteek.',
   'd26.ingrid.followUps.2.question': 'Kas olete vaktsineeritud?',
   'd26.ingrid.followUps.2.answer': 'Muidugi. Vaktsiin aitab, aga mitte sajaprotsendiliselt. Ma ütlen seda kõigile. Nüüd ka iseendale.',
-  'd26.ingrid.wrongReason': 'Palavik, kopsud puhtad, SpO₂ normis = gripp. Leht oli õigustatud.',
+  'd26.ingrid.wrongReason': 'Palavik, kopsud puhtad, SpO₂ normis = viirusnakkus. Leht oli õigustatud.',
   'd26.ingrid.reply.kinnita': 'Aitäh. Apteek jääb kolmeks päevaks kinni. Liivia saab hakkama. Liivia saab alati hakkama.',
   'd26.ingrid.reply.keeldu': 'Siis ma lähen apteeki tagasi ja müün teed köhides.',
   'd26.leelo.wants': 'töövõimetusleht',

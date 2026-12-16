@@ -138,7 +138,7 @@ export const d15 = {
   'd15.egle.followUps.1.answer': 'Natuke. Lapsed köhivad mulle otse näkku. Nad on väga avatud.',
   'd15.egle.followUps.2.question': 'Kas hingamine on raske?',
   'd15.egle.followUps.2.answer': 'Ei. Ainult rääkimine.',
-  'd15.egle.wrongReason': 'Palavik alla 38 °C, punane kurk, kopsud puhtad = külmetus, leht oli õigustatud.',
+  'd15.egle.wrongReason': 'Palavik alla 38 °C, punane kurk, kopsud puhtad = viirusnakkus, leht oli õigustatud.',
   'd15.egle.reply.kinnita': 'Aitäh. Ma ütlen lastele, et doktor käskis puhata. Nad ei usu.',
   'd15.egle.reply.keeldu': 'Siis ma lähen tagasi lasteaeda ja sosistan.',
   'd15.calls.0.caller': 'Dr. Leida (naabervalla perearst)',

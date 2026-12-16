@@ -142,7 +142,7 @@ export const jaanus: Arc = {
         vererohk: { result: t('jaanus.d4_b.exam_vererohk') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('jaanus.d4_b.followUps.0.question'), answer: t('jaanus.d4_b.followUps.0.answer'), value: 'abi' },
         { question: t('jaanus.d4_b.followUps.1.question'), answer: t('jaanus.d4_b.followUps.1.answer'), value: 'tühi' },

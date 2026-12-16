@@ -1,4 +1,5 @@
 import { t } from '../../i18n';
+import { FLU_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
@@ -8,6 +9,7 @@ export const RULES_D21 = [
   ...RULES_D20,
   t('d21.rules.1'),
   t('d21.rules.2'),
+  t('d21.rules.3'),
 ];
 
 const ILSE: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#a29bfe', pale: true };
@@ -37,15 +39,16 @@ export const day21: DayContent = {
   memo: [
     t('d21.memo.0'),
     t('d21.memo.1'),
+    t('d21.memo.4'),
     t('d21.memo.2'),
     t('d21.memo.3'),
   ],
   rules: RULES_D21,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
-  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
   budget: true,
   patients: [
     {
@@ -65,6 +68,7 @@ export const day21: DayContent = {
         kraadiklaas: { result: t('d21.ilse.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d21.ilse.exam.stetoskoop.result') },
         vererohk: { result: t('d21.ilse.exam.vererohk.result') },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kinnita'],
       diagnosis: 'gripp',
@@ -97,6 +101,7 @@ export const day21: DayContent = {
         kraadiklaas: { result: t('d21.margus.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d21.margus.exam.stetoskoop.result') },
         vererohk: { result: t('d21.margus.exam.vererohk.result') },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['keeldu'],
       followUps: [
@@ -128,6 +133,7 @@ export const day21: DayContent = {
         kraadiklaas: { result: t('d21.kadri.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d21.kadri.exam.stetoskoop.result') },
         vererohk: { result: t('d21.kadri.exam.vererohk.result') },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kinnita'],
       diagnosis: 'gripp',
@@ -161,6 +167,7 @@ export const day21: DayContent = {
         kraadiklaas: { result: t('d21.enn.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d21.enn.exam.stetoskoop.result') },
         vererohk: { result: t('d21.enn.exam.vererohk.result') },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['keeldu'],
       followUps: [
@@ -189,9 +196,10 @@ export const day21: DayContent = {
         kraadiklaas: { result: t('d21.sirje.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d21.sirje.exam.stetoskoop.result') },
         spaatel: { result: t('d21.sirje.exam.spaatel.result'), fact: 'exam.kurk' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d21.sirje.followUps.0.question'), answer: t('d21.sirje.followUps.0.answer'), value: 'abi' },
         { question: t('d21.sirje.followUps.1.question'), answer: t('d21.sirje.followUps.1.answer'), value: 'tühi' },
@@ -221,6 +229,7 @@ export const day21: DayContent = {
         kraadiklaas: { result: t('d21.toomas.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d21.toomas.exam.stetoskoop.result') },
         vererohk: { result: t('d21.toomas.exam.vererohk.result') },
+        kiirtest: FLU_POSITIVE,
       },
       discrepancies: [
         { facts: ['toomas.vanus', 'id.kood'], question: t('d21.toomas.discrepancies.0.question'), answer: t('d21.toomas.discrepancies.0.answer') },

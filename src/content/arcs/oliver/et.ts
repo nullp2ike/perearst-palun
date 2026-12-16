@@ -27,7 +27,7 @@ export const et = {
   'oliver.d4_ulle.exam_stetoskoop': 'kopsud puhtad',
   'oliver.d4_ulle.exam_vererohk': '145/90 mmHg (vihane)',
   'oliver.d4_ulle.exam_spaatel': 'kurk punane',
-  'oliver.d4_ulle.wrong': 'Külmetus — leht oli õigustatud, olenemata sellest, kes patsient on.',
+  'oliver.d4_ulle.wrong': 'Viirusnakkus — leht oli õigustatud, olenemata sellest, kes patsient on.',
   'oliver.d4_ulle.followUps.0.question': 'Mida te terve õhtu karjusite?',
   'oliver.d4_ulle.followUps.0.answer': 'Ehitusgraafikut. Ma lugesin seda talle ette kella üheni öösel. Tema jäi magama. Mina enam ei saa.',
   'oliver.d4_ulle.followUps.1.question': 'Kuidas Oliveril tööl muidu läheb?',

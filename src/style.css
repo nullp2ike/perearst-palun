@@ -363,6 +363,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .tools { left: 6px; right: 6px; bottom: 96px; gap: 5px; padding: 5px; justify-content: center; }
 .mobile .tool { font-size: 20px; padding: 3px 6px; min-width: 64px; }
 .mobile .tool span { font-size: 9px; }
+/* Seitse vahendit (alates päevast 22) ei mahu ühte ritta: kaks madalat rida, ikoon nime kõrval. */
+.mobile .tools:has(.tool:nth-child(7)) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.mobile .tools:has(.tool:nth-child(7)) .tool { flex-direction: row; justify-content: center; gap: 3px; min-width: 0; min-height: 30px; padding: 2px; font-size: 14px; line-height: 1.1; }
 .mobile .stampbar { height: 92px; flex-wrap: wrap; align-content: center; gap: 6px 8px; padding: 6px 8px; }
 .mobile .dx { flex: 1 1 100%; padding: 7px; font-size: 15px; }
 .mobile .stamp { flex: 1 1 0; margin-top: 0; padding: 8px 2px 6px; font-size: 13px; letter-spacing: 0; border-width: 3px; border-bottom-width: 6px; }

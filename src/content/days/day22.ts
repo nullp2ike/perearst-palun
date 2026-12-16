@@ -1,4 +1,5 @@
 import { t } from '../../i18n';
+import { FLU_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
@@ -40,10 +41,10 @@ export const day22: DayContent = {
   ],
   rules: RULES_D22,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
-  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks'],
+  tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
   budget: true,
   patients: [
     {
@@ -63,6 +64,7 @@ export const day22: DayContent = {
         kraadiklaas: { result: t('d22.valdo.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d22.valdo.exam.stetoskoop.result'), fact: 'exam.kopsud' },
         pulsoks: { result: t('d22.valdo.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kiirabi'],
       auditTool: 'pulsoks',
@@ -93,9 +95,10 @@ export const day22: DayContent = {
         kraadiklaas: { result: t('d22.anu.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d22.anu.exam.stetoskoop.result') },
         pulsoks: { result: t('d22.anu.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d22.anu.followUps.0.question'), answer: t('d22.anu.followUps.0.answer'), value: 'abi' },
         { question: t('d22.anu.followUps.1.question'), answer: t('d22.anu.followUps.1.answer'), value: 'tühi' },
@@ -122,6 +125,7 @@ export const day22: DayContent = {
         kraadiklaas: { result: t('d22.rein.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d22.rein.exam.stetoskoop.result') },
         pulsoks: { result: t('d22.rein.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kinnita'],
       diagnosis: 'gripp',
@@ -152,9 +156,10 @@ export const day22: DayContent = {
         kraadiklaas: { result: t('d22.laura.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d22.laura.exam.stetoskoop.result') },
         pulsoks: { result: t('d22.laura.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d22.laura.followUps.0.question'), answer: t('d22.laura.followUps.0.answer'), value: 'abi' },
         { question: t('d22.laura.followUps.1.question'), answer: t('d22.laura.followUps.1.answer'), value: 'abi' },
@@ -181,6 +186,7 @@ export const day22: DayContent = {
         kraadiklaas: { result: t('d22.gert.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d22.gert.exam.stetoskoop.result') },
         pulsoks: { result: t('d22.gert.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       discrepancies: [
         { facts: ['gert.hasti', 'exam.spo2'], question: t('d22.gert.discrepancies.0.question'), answer: t('d22.gert.discrepancies.0.answer') },
@@ -244,6 +250,7 @@ export const day22: DayContent = {
         kraadiklaas: { result: t('d22.malle.exam.kraadiklaas.result'), fact: 'exam.temp' },
         stetoskoop: { result: t('d22.malle.exam.stetoskoop.result') },
         pulsoks: { result: t('d22.malle.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
       },
       correct: ['keeldu'],
       followUps: [

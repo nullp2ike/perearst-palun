@@ -43,7 +43,7 @@ export const day19: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
   budget: true,
   patients: [
     {
@@ -131,7 +131,7 @@ export const day19: DayContent = {
         spaatel: { result: t('d19.javier.exam.spaatel.result'), fact: 'exam.kurk' },
       },
       correct: ['keeldu'],
-      diagnosis: 'kulmetus',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d19.javier.followUps.0.question'), answer: t('d19.javier.followUps.0.answer'), translation: t('d19.javier.followUps.0.translation'), value: 'abi' },
         { question: t('d19.javier.followUps.1.question'), answer: t('d19.javier.followUps.1.answer'), translation: t('d19.javier.followUps.1.translation'), value: 'abi' },
@@ -226,7 +226,7 @@ export const day19: DayContent = {
         vererohk: { result: t('d19.kuldar.exam.vererohk.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d19.kuldar.followUps.0.question'), answer: t('d19.kuldar.followUps.0.answer'), value: 'abi' },
         { question: t('d19.kuldar.followUps.1.question'), answer: t('d19.kuldar.followUps.1.answer'), value: 'abi' },

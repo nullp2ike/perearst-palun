@@ -125,7 +125,7 @@ export const d18 = {
   'd18.marek.followUps.1.answer': 'Kuiv. Öösel kõige rohkem.',
   'd18.marek.followUps.2.question': 'Kas kõik pereliikmed on haiged?',
   'd18.marek.followUps.2.answer': 'Kõik peale koera. Koer on vaktsineeritud.',
-  'd18.marek.wrongReason': 'Palavik 38,7 °C ja kopsud puhtad = gripp, leht oli õigustatud.',
+  'd18.marek.wrongReason': 'Palavik 38,7 °C ja kopsud puhtad = viirusnakkus, leht oli õigustatud.',
   'd18.marek.reply.kinnita': 'Aitäh. Lähen koju, kus kõik on haiged. See on nagu perepuhkus.',
   'd18.marek.reply.keeldu': 'Siis lähen tööle ja toon gripi sinna ka.',
   'd18.calls.0.caller': 'Kärt Roos, MegaKliiniku filiaali juhataja',
@@ -159,7 +159,7 @@ export const d18 = {
   'd18.halyna.followUps.1.answer': 'Minu mees on tööl Soomes. Poeg käib koolis. Ema ütleb, et tema saab ise hakkama, aga ema ütleb nii alati.',
   'd18.halyna.followUps.2.question': 'Kaua te Eestis elanud olete?',
   'd18.halyna.followUps.2.answer': 'Neli aastat. Eesti keele eksam on tehtud! Kõige raskem oli täht „õ". Nüüd on kõige raskem talv.',
-  'd18.halyna.wrongReason': 'Halyna palavik on 38,4 °C ja kopsud puhtad = gripp. Tütar põetab teda kodus: hooldusleht (kuni 7 päeva) oli õigustatud.',
+  'd18.halyna.wrongReason': 'Halyna palavik on 38,4 °C ja kopsud puhtad = viirusnakkus. Tütar põetab teda kodus: hooldusleht (kuni 7 päeva) oli õigustatud.',
   'd18.halyna.reply.kinnita': 'Suur aitäh! Ema tänab ka. Ta tänab teega, palun võtke üks tass.',
   'd18.halyna.reply.keeldu': 'Aga ema on ju haige… Hästi. Ma küsin tööl palgata päevad.',
 };

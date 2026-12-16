@@ -46,7 +46,7 @@ export const day04: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'pohjus_tundmatu'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'pohjus_tundmatu'],
   budget: true,
   patients: [
     {
@@ -199,7 +199,7 @@ export const day04: DayContent = {
         spaatel: { result: t('d4.piret.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'kulmetus',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d4.piret.followUps.0.question'), answer: t('d4.piret.followUps.0.answer'), value: 'tühi' },
         { question: t('d4.piret.followUps.1.question'), answer: t('d4.piret.followUps.1.answer'), value: 'abi' },

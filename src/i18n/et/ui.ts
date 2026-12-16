@@ -119,6 +119,7 @@ export const ui = {
   'desk.welcome': 'Tere tulemast, doktor. Ootesaal on täis. Vajuta „Järgmine!", kui oled valmis.',
   'desk.morning': 'Hommikust. Rahvas juba ootab.',
 
+  'eval.untested': 'Gripi diagnoos vajab positiivset kiirtesti. {reason}',
   'eval.wrongDx': 'Vale diagnoos. {reason}',
 
   'doc.idTitle': 'Eesti Vabariik · ID-kaart',

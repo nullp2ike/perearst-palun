@@ -159,7 +159,7 @@ export const d14 = {
   'd14.kaarel.followUps.1.answer': 'Eile õhtul. Järsku.',
   'd14.kaarel.followUps.2.question': 'Kas köhaga tuleb rögast?',
   'd14.kaarel.followUps.2.answer': 'Ei, kuiv köha.',
-  'd14.kaarel.wrongReason': 'Palavik 38,6 °C ja kopsud puhtad = gripp. Seekord oli äpil õigus — leht oli õigustatud.',
+  'd14.kaarel.wrongReason': 'Palavik 38,6 °C ja kopsud puhtad = viirusnakkus. Äpp arvas „gripp" ilma ühegi testita, aga haige on haige — leht oli õigustatud.',
   'd14.kaarel.reply.kinnita': 'Nii et äpil oli õigus. Ma ei tea, kas see rõõmustab või hirmutab.',
   'd14.kaarel.reply.keeldu': 'Isegi äpp oli lahkem.',
   'd14.calls.0.caller': 'MegaKliinik AS · juhatuse esimees',

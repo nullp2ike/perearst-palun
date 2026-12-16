@@ -44,7 +44,7 @@ export const day10: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument'],
   budget: true,
   patients: [
     {
@@ -176,7 +176,7 @@ export const day10: DayContent = {
         spaatel: { result: t('d10.ott.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'kulmetus',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d10.ott.followUps.0.question'), answer: t('d10.ott.followUps.0.answer'), value: 'abi' },
         { question: t('d10.ott.followUps.1.question'), answer: t('d10.ott.followUps.1.answer'), value: 'abi' },
@@ -206,7 +206,7 @@ export const day10: DayContent = {
         spaatel: { result: t('d10.eha.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d10.eha.followUps.0.question'), answer: t('d10.eha.followUps.0.answer'), value: 'tühi' },
         { question: t('d10.eha.followUps.1.question'), answer: t('d10.eha.followUps.1.answer'), value: 'tühi' },

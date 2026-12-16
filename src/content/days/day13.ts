@@ -44,7 +44,7 @@ export const day13: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'kulmetus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus'],
   budget: true,
   patients: [
     {
@@ -210,7 +210,7 @@ export const day13: DayContent = {
         spaatel: { result: t('d13.viive.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'gripp',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d13.viive.followUps.0.question'), answer: t('d13.viive.followUps.0.answer'), value: 'abi' },
         { question: t('d13.viive.followUps.1.question'), answer: t('d13.viive.followUps.1.answer'), value: 'abi' },
@@ -240,7 +240,7 @@ export const day13: DayContent = {
         spaatel: { result: t('d13.oskar.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'kulmetus',
+      diagnosis: 'viirus',
       followUps: [
         { question: t('d13.oskar.followUps.0.question'), answer: t('d13.oskar.followUps.0.answer'), value: 'abi' },
         { question: t('d13.oskar.followUps.1.question'), answer: t('d13.oskar.followUps.1.answer'), value: 'abi' },
