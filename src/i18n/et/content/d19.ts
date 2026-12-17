@@ -160,4 +160,6 @@ export const d19 = {
   'd19.javier.reply.kinnita': 'Great! I\'ll put them next to the pasta.',
   'd19.javier.replyTranslation.keeldu': 'Niisiis: tee, mesi ja uni. Mu vanaema ütleb sama ja temal on alati õigus.',
   'd19.javier.replyTranslation.kinnita': 'Tore! Panen need makaronide kõrvale.',
+  'd19.aare.ai': 'Digiloos: MegaKliinik kirjutas Zopiklooni 07.01.2027 ja see on välja ostetud. Sama ravim kahelt arstilt korraga.',
+  'd19.liivi.ai': 'Digiloos: MegaKliinik kirjutas Tramadooli 05.01.2027, 40 tabletti. Kuu sees teist retsepti samale ravimile ei anta.',
 };

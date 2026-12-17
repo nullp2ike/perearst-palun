@@ -21,4 +21,5 @@ it('playtest', () => {
   );
   console.log('\n### Endings over 300 runs');
   for (const acc of [0.9, 0.8, 0.7, 0.6, 0.5]) console.log(`${acc * 100}% right:`, JSON.stringify(endingSpread(sometimesRight(acc), 300)));
+  for (const ai of ['expert', 'follow'] as const) for (const acc of [0.8, 0.7]) console.log(`${acc * 100}% right, AI ${ai}:`, JSON.stringify(endingSpread({ ...sometimesRight(acc), ai }, 300)));
 });

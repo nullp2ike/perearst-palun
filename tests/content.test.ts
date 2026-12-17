@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import { ENDINGS, endingText } from '../src/content/endings';
 import { CLAIMS } from '../src/content/hearing';
+import { AI_BLIND_FLAG } from '../src/rules/ai';
 import { FLAG_NOTES } from '../src/rules/evening';
 import { EVIDENCE, WITNESSES } from '../src/content/hearing/evidence';
 import type { DayContent, PatientCase } from '../src/content/types';
@@ -255,6 +256,8 @@ describe('kuulamine', () => {
   }
   // Auditi seatud lipud (src/rules/audit.ts applyAudit).
   ['auditeeritud', 'audit_puhas', 'audit_leiti', 'audit_altkaemaks'].forEach((f) => setFlags.add(f));
+  // TI-abi vale soovituse järgimine (src/rules/session.ts decide).
+  setFlags.add(AI_BLIND_FLAG);
 
   it('iga tõendi ja tunnistaja lipp on sisus kuskil saadaval', () => {
     for (const x of [...EVIDENCE, ...WITNESSES]) expect(setFlags, `${x.id}: ${x.from}`).toContain(x.from);

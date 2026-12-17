@@ -178,6 +178,23 @@ From day 10 (rule 3 and memo 3) a patient who came for something else can be cou
 - The counselling is never what the stamp depends on: decide the case by the usual rules.
 - Cases: Urve (smoking, day 10), Allan (exercise, day 11), Kalev (alcohol, day 18), Mattias, 16 (vaping, day 20), Tiia (eating; she wants Ozempic on a subsidised prescription without diabetes, day 28).
 
+## TI-abi: AI at the desk (from day 15)
+
+The point: AI helps a doctor who checks it, and harms someone who can't. Estonia is really planning AI in healthcare. ERR (2025–2026) reported state plans for AI in primary care, with Tervisekassa noting unresolved data questions and the family doctors' society worried about data security and who is responsible (err.ee/1609996867). It also reported AI drafting epicrises (err.ee/1609776537) and hospital speech recognition, where patients must be told when a conversation is recorded (err.ee/1610166979). The Eesti.ai programme includes AI on the family doctors' platform. Checked December 2026.
+
+- **Tervisekassa pilot „TI-abi"** (`src/rules/ai.ts`). Introduced in the day 15 memo and rule. The desk shows a 🤖 button, which costs `COST.ai` once per patient. TI-abi reads only the papers and digilugu. It never sees, hears or measures the patient.
+- **Suggestions.** A case can carry `ai: { text, stamp, diagnosis? }`, TI-abi's suggestion. `aiRight(c)` checks it against `correct` and `diagnosis`.
+  - Right suggestions are routine paper cases: an early renewal, a missing referral reason.
+  - Wrong ones need something only an exam or follow-up question shows. Examples: low SpO₂ behind a „viral" paper, a red flag on the ID, a MegaKliinik printout it repeats.
+  - Keep right suggestions in the majority, but with enough wrong ones (now 11 right, 9 wrong) that following blindly hurts. A case without `ai` gets a neutral summary of the papers and digilugu, with no suggestion.
+- **Following a wrong suggestion.** If the player asked TI-abi and stamped what it suggested while that was wrong, the session sets `ti_pimesi`. That gives an evening note and the hearing attack `tipimesi`. The stamp itself is judged by the usual rules.
+- **Tanel Lindmäe** (arc `tanel`): MegaKliinik's „terviseassistent" with a 2-week course, who confirms MegaDoc TI's decisions.
+  - Day 16 call: may he confirm antibiotics for a 3-year-old? Warning him (`hoiatatud`) stops the harm. Telling him to trust the machine (`usub`) is a bad fate.
+  - Day 22, unless warned: Siret Ojamaa brings a MegaDoc „viral infection 94%" confirmed by Tanel, but has pneumonia (SpO₂ 90%). Her printout is evidence `tihinnang`.
+  - Day 26: Tanel himself comes, burnt out. His work instructions are evidence `tiprotokoll`.
+  - Day 27, if he was helped: he can testify at the hearing (witness `tanel`) against MegaKliinik's claim `ti`.
+- **Simulator.** `Strategy.ai` is `'follow'` (uses every suggestion) or `'expert'` (uses only suggestions that pass their own exam). `tests/balance.test.ts` checks that an 80%-right expert survives at least as often as without AI, and a follower clearly less often.
+
 ## Health insurance
 
 ID card expiry doesn't matter to a family doctor, so it is never a reason to refuse. What matters is health insurance (ravikindlustus). From day 2, digilugu shows it in its header: „Ravikindlustus: kehtib", or in red „PUUDUB (alates …)" for a case with `uninsuredSince: 'YYYY-MM-DD'`. The header is the fact `kindlustus`, so a patient's claim can be paired with it in inspect mode.

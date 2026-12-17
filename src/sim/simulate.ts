@@ -10,6 +10,7 @@ import { applyAudit, AuditSession, needsAudit, type AuditResult } from '../rules
 import { HearingSession, type Answer, type HearingResult } from '../rules/hearing';
 import { tallyVote, voteEnding, type VoteTally } from '../rules/vote';
 import { MAX_WAIT_DAYS } from '../rules/reschedule';
+import { aiRight } from '../rules/ai';
 import { CLOCK_SPEED, DaySession, type SessionEvent, type WalkInChoice } from '../rules/session';
 import { newGame, type GameState } from '../state/gameState';
 
@@ -48,6 +49,11 @@ export interface Strategy {
   persuade?: (h: Hesitancy, rng: Rng) => number | undefined;
   /** Enne järgmise kutsumist: kelle ootesaalis istujatest saata uue ajaga koju (järjekorra indeks); `undefined` = mitte kedagi. */
   reschedule?: (ses: DaySession) => number | undefined;
+  /**
+   * TI-abi (päevast 15): `follow` küsib ja teeb, mida see soovitab (oskuseta kasutaja);
+   * `expert` küsib ja võtab soovituse vastu ainult siis, kui see läbib tema enda kontrolli (õige), muidu otsustab ise.
+   */
+  ai?: 'follow' | 'expert';
 }
 
 /**
@@ -183,8 +189,18 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     if (st.evidence) for (const d of c.documents) if (d.evidence) ses.collectEvidence(d.title, d.evidenceId);
     onEvents(ses.advance(0));
     if (!ses.current) break; // arst lahkus kõne peale
-    const stamp = st.stamp(c, day.day, r);
-    const { verdict } = ses.decide(stamp, day.diagnosis && stamp !== 'keeldu' ? st.diagnosis(c, r) : undefined);
+    let stamp = st.stamp(c, day.day, r);
+    let dx = day.diagnosis && stamp !== 'keeldu' ? st.diagnosis(c, r) : undefined;
+    if (st.ai && ses.canAskAi) {
+      ses.askAi();
+      onEvents(ses.advance(0));
+      if (c.ai && (st.ai === 'follow' || aiRight(c))) {
+        stamp = c.ai.stamp;
+        dx = day.diagnosis && stamp !== 'keeldu' ? c.ai.diagnosis ?? (st.ai === 'expert' ? c.diagnosis : dx) : undefined;
+      }
+    }
+    if (!ses.current) break;
+    const { verdict } = ses.decide(stamp, dx);
     if (verdict.correct) correct++;
     // Laua animatsioonid (saabumine ~0,5 s, tempel ja lahkumine 1,55 s) võtavad ka mänguaega.
     onEvents(ses.advance(ANIMATION_SEC * CLOCK_SPEED));
@@ -361,6 +377,9 @@ export const STRATEGIES: Strategy[] = [
   { ...CAREFUL, name: 'perfect, careful, reschedules when behind', reschedule: rescheduleWhenBehind(55) },
   { ...CAREFUL, name: 'perfect, never counsels or offers vaccines', persuade: undefined },
   { ...CAREFUL, name: 'perfect, buys MegaApteek vaccines', call: (call) => { const buy = call.options.findIndex((o) => (o.effects?.vaccines ?? 0) > 0); return buy >= 0 ? buy : prudentCall(call); } },
+  { ...CAREFUL, name: 'perfect, follows the AI blindly', ai: 'follow' },
+  { ...sometimesRight(0.8), name: '80% right, expert with AI', ai: 'expert' },
+  { ...sometimesRight(0.8), name: '80% right, follows the AI blindly', ai: 'follow' },
   { ...CAREFUL, name: 'perfect, skips food and heating', evening: () => ({ kute: false, toit: false, rohud: false }) },
   { ...CAREFUL, name: 'approves everything (10 s)', thinkSec: 10, walkIn: () => 'vastu', stamp: () => 'kinnita', diagnosis: () => 'viirus', checks: false, followUp: () => undefined, persuade: undefined },
   { ...CAREFUL, name: 'refuses everything (10 s)', thinkSec: 10, walkIn: () => 'aeg', stamp: () => 'keeldu', checks: false, followUp: () => undefined, persuade: undefined },

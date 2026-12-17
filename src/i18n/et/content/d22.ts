@@ -159,4 +159,5 @@ export const d22 = {
   'd22.resistance.oksumeeter.label': 'Osta kümme pulssoksümeetrit ja laena need riskirühmale koju',
   'd22.resistance.oksumeeter.desc': 'Vanad inimesed saavad ise mõõta ja helistada, kui number langeb. Kaks neist kaovad. Kaheksa päästavad kellegi päeva.',
   'd22.eveningNote': 'Õhtuuudistes öeldakse, et maakonna kiirabi tegi täna rekordarvu väljakutseid. Gripp ei vali, kelle juurde minna.',
+  'd22.gert.ai': 'Taotlus: gripp, 5 päeva, alguskuupäev korras. Epideemia ajal tüüpiline viirusnakkus.',
 };

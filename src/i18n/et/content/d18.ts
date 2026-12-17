@@ -169,4 +169,5 @@ export const d18 = {
   'd18.halyna.wrongReason': 'Halyna palavik on 38,4 °C ja kopsud puhtad = viirusnakkus. Tütar põetab teda kodus: hooldusleht (kuni 7 päeva) oli õigustatud.',
   'd18.halyna.reply.kinnita': 'Suur aitäh! Ema tänab ka. Ta tänab teega, palun võtke üks tass.',
   'd18.halyna.reply.keeldu': 'Aga ema on ju haige… Hästi. Ma küsin tööl palgata päevad.',
+  'd18.kalev.ai': 'Digiloos: alkoholisõltuvuse võõrutusravi 2023 ja joobes kukkumine 2024. Sõltuvusravi järel ei anta relvaloa tõendit viie aasta jooksul.',
 };

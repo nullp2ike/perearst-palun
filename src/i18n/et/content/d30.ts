@@ -90,4 +90,6 @@ export const d30 = {
   'd30.calls.0.options.0.reply': '„Ütlen." Kai naerab. „Ja tule koju. Ükskõik, kuidas läheb."',
   'd30.calls.0.ignore.note': 'Kai helistas. Sõnum: „Mia joonistas sulle kilbi. Me vaatame ülekannet. Tule koju."',
   'd30.eveningNote': 'Kell 12.00 lukustad ukse. Ootesaali seinal on Mia joonistus. Kell 13.00 on Toompea.',
+  'd30.edgar.ai': 'Digiloos: Zopiklon. Tramadool (opioid) koos unerohuga pärsib hingamist.',
+  'd30.vaike.ai': 'Taotlus täidetud: patsient Tarmo Kask, põhjus gripp, alguskuupäev täna. Epideemia ajal tüüpiline.',
 };

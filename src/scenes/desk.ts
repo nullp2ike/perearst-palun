@@ -47,6 +47,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="dialog"></div>
           <div class="followups hidden"></div>
           <div class="vaccine-offer hidden"></div>
+          <button class="btn btn-ai hidden">${esc(t('ai.button', { min: COST.ai }))}</button>
           <button class="btn btn-next">${esc(t('desk.next'))}</button>
         </section>
         <section class="desk">
@@ -82,6 +83,15 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const dialog = $('.dialog');
     const followBox = $('.followups');
     const vacBox = $('.vaccine-offer');
+    const aiBtn = $<HTMLButtonElement>('.btn-ai');
+    // TI-abi loeb paberid; vastus tuleb vestlusse nagu kellegi teise jutt.
+    aiBtn.addEventListener('click', () => {
+      const text = ses.askAi();
+      if (!text) return;
+      say('süsteem', text, undefined, undefined, t('ai.speaker'));
+      aiBtn.classList.add('hidden');
+      spent();
+    });
     const vaccinesEl = scene.querySelector('.tb-vaccines') as HTMLElement | null;
     const nextBtn = $<HTMLButtonElement>('.btn-next');
     const surface = $('.desk-surface');
@@ -221,6 +231,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       setInspect(false);
       stampBtns.forEach((x) => (x.disabled = true));
       followBox.classList.add('hidden');
+      aiBtn.classList.add('hidden');
       surface.innerHTML = '';
       portrait.innerHTML = '';
       nameplate.textContent = t('desk.free');
@@ -447,6 +458,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       current = arrival.patient;
       followBox.classList.add('hidden');
       vacBox.classList.add('hidden');
+      aiBtn.classList.add('hidden');
       chosenDx = '';
       if (dxSel) dxSel.value = '';
       busy = true;
@@ -472,6 +484,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         renderDigilugu();
         renderFollowUps();
         renderVaccineOffer();
+        aiBtn.classList.toggle('hidden', !ses.canAskAi);
         busy = false;
         stampBtns.forEach((b) => (b.disabled = false));
         hud();
@@ -646,6 +659,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       (target ?? surface).appendChild(mark);
       followBox.classList.add('hidden');
       vacBox.classList.add('hidden');
+      aiBtn.classList.add('hidden');
       // Pärast otsust pole enam midagi varjata: hüvastijätt tuleb alati koos tõlkega.
       dialog.querySelector('.btn-translate')?.remove();
       const reply = c.reply?.[stamp];

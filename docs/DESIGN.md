@@ -60,6 +60,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 **Full campaign outline (~30 days, written after the slice):**
 - Days 6–10: Tervisekassa audit, bribe patients (smoked eel, Vana Tallinn, a „cousin" car mechanic), recurring patients come back with consequences of your past decisions.
 - Days 11–18: MegaKliinik opens a branch across the street, the Oligarch's newspaper runs a smear piece, poaching of list patients, a GP association meeting.
+- Day 15 onward: the Tervisekassa **TI-abi** pilot (AI assistant): useful to a doctor who checks it, harmful to MegaKliinik's unqualified „health assistant" who confirms it blindly (see CONTENT.md).
 - Days 19–25: Flu epidemic (volume), the whistleblower nurse arc, the Riigikogu committee hearing.
 - Days 26–30: **Riigikogu vote** on lifting the ownership restriction — the outcome depends on allies + evidence + media + list size.
 

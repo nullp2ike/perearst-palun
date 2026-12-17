@@ -172,4 +172,6 @@ export const d28 = {
   'd28.resistance.apteekrid.label': 'Saada apteekritele nimekiri: „Äpi soovitused, mida mitte väljastada"',
   'd28.resistance.apteekrid.desc': 'Viis rida, kolm koostoimet ja üks tänu. Apteeker Liivia kleebib selle kassa kõrvale. Ta ütleb, et keegi pole neid kunagi tänanud.',
   'd28.eveningNote': 'Õhtul loed läbi MegaKliiniku kuulamise slaidid, mis keegi anonüümselt saatis. Slaidil 7 on sinu praksise foto. Pealkiri: „Minevik".',
+  'd28.hilja.ai': 'Digiloos: varfariin pidevalt, INR 2,6. Ibuprofeen koos varfariiniga: suur verejooksu oht. (Äpp seda ei näinud: äpp digilugu ei loe.) Valuks sobib paratsetamool.',
+  'd28.valter.ai': 'Digiloos: Zopiklon igal õhtul. Kodeiin koos unerohuga pärsib hingamist, eriti öösel.',
 };

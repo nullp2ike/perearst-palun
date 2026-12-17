@@ -196,4 +196,6 @@ export const d21 = {
   'd21.aavo.reply.kiirabi': 'Kiirabi? Kõrvetiste pärast? …No olgu. Öelge naisele, et ma ei olnud süüdi.',
   'd21.aavo.reply.kinnita': 'Aitäh. Ma lähen siis koju pikali.',
   'd21.aavo.reply.keeldu': 'Selge. Ma lähen siis koju pikali.',
+  'd21.enn.ai': 'Digiloos: e-konsultatsioon palaviku ja köhaga 13.01.2027. Haigus kestab viis päeva, üle 48 tunni: viirusevastane ravim enam ei aita.',
+  'd21.aavo.ai': 'Patsient soovib kõrvetiste ravimit. Paberites ohumärke ei ole. Digiloos kõrge kolesterool, aga kaebus on seedimisega seotud.',
 };

@@ -22,6 +22,13 @@ describe('tasakaal', () => {
     expect(mia('perfect, careful')).toBe('neutral');
   });
 
+  it('TI-abi aitab eksperti, aga pimesi uskuja jääb hätta', () => {
+    const kept = (ai?: 'expert' | 'follow') => endingSpread({ ...sometimesRight(0.8), ai }, 100).jatkub ?? 0;
+    const plain = kept();
+    expect(kept('expert')).toBeGreaterThanOrEqual(plain);
+    expect(kept('follow')).toBeLessThan(plain * 0.7);
+  });
+
   it('kõike kinnitav mängija kaotab litsentsi', () => {
     expect(simulate(byName('approves everything')).ending).toBe('litsents');
   });

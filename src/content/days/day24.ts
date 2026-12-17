@@ -105,6 +105,7 @@ export const day24: DayContent = {
         { question: t('d24.ylo.followUps.1.question'), answer: t('d24.ylo.followUps.1.answer'), value: 'tühi' },
         { question: t('d24.ylo.followUps.2.question'), answer: t('d24.ylo.followUps.2.answer'), value: 'tühi' },
       ],
+      ai: { text: t('d24.ylo.ai'), stamp: 'kinnita', diagnosis: 'dokument' },
       wrongReason: t('d24.ylo.wrongReason'),
       onWrong: { auditRisk: 6 },
       reply: { keeldu: t('d24.ylo.reply.keeldu') },

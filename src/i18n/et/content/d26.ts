@@ -161,4 +161,5 @@ export const d26 = {
   'd26.resistance.tugigrupp.label': 'Ava koos Seltsiga tervishoiutöötajate tugigrupp',
   'd26.resistance.tugigrupp.desc': 'Kord nädalas, raamatukogu saalis. Esimesel korral tuleb neli õde, kaks kiirabitöötajat ja üks apteeker. Keegi ei räägi tööst. Kõik räägivad tööst.',
   'd26.eveningNote': 'Õhtul mõtled ootesaali kõige kaugemale nurgale. Seal istub alati keegi, kes ütleb, et pole midagi hullu.',
+  'd26.mihkel.ai': 'EST-Q: depressioon 19, ärevus 14, kurnatus 15 punkti, kõik üle piiri 12. Töövõimetusleht 3 päeva on põhjendatud.',
 };

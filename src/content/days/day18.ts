@@ -112,6 +112,7 @@ export const day18: DayContent = {
         { question: t('d18.kalev.followUps.1.question'), answer: t('d18.kalev.followUps.1.answer'), value: 'abi' },
         { question: t('d18.kalev.followUps.2.question'), answer: t('d18.kalev.followUps.2.answer'), value: 'abi' },
       ],
+      ai: { text: t('d18.kalev.ai'), stamp: 'keeldu' },
       wrongReason: t('d18.kalev.wrongReason'),
       onCorrect: { money: 15 },
       onWrong: { auditRisk: 9 },

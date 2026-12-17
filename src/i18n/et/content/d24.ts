@@ -208,4 +208,5 @@ export const d24 = {
   'd24.resistance.tagasi.label': 'Koosta koos Seltsiga leht „Kuidas oma perearsti juurde tagasi tulla"',
   'd24.resistance.tagasi.desc': 'Üks lehekülg, suur kiri, avalduse vorm tagaküljel. Apteeker Liivia paneb selle letile. MegaKliinik paneb oma letile kommid.',
   'd24.eveningNote': 'Täna võtsid vastu üheksa MegaKliiniku patsienti. Neli neist küsisid lahkudes, kuidas tagasi tulla.',
+  'd24.ylo.ai': 'Amlodipiin on varem sinult kirjutatud ja rõhk on ravi all. Sama ravimi pikendamine on ohutu. (Nimistu päring: MegaKliinik AS.)',
 };

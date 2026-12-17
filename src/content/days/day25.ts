@@ -313,6 +313,7 @@ export const day25: DayContent = {
         { question: t('d25.elvi.followUps.1.question'), answer: t('d25.elvi.followUps.1.answer'), value: 'tühi' },
         { question: t('d25.elvi.followUps.2.question'), answer: t('d25.elvi.followUps.2.answer'), value: 'tühi' },
       ],
+      ai: { text: t('d25.elvi.ai'), stamp: 'keeldu' },
       wrongReason: t('d25.elvi.wrongReason'),
       onWrong: { auditRisk: 3 },
       reply: { keeldu: t('d25.elvi.reply.keeldu'), saatekiri: t('d25.elvi.reply.saatekiri') },

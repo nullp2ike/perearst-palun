@@ -34,6 +34,8 @@ export const EVIDENCE: EvidenceItem[] = [
   { id: 'ylekoormus', title: t('hearing.ev.ylekoormus.title'), desc: t('hearing.ev.ylekoormus.desc'), from: 'toend:ylekoormus' },
   { id: 'gripiplaan', title: t('hearing.ev.gripiplaan.title'), desc: t('hearing.ev.gripiplaan.desc'), from: 'toend:gripiplaan' },
   { id: 'vaktsiiniladu', title: t('hearing.ev.vaktsiiniladu.title'), desc: t('hearing.ev.vaktsiiniladu.desc'), from: 'toend:vaktsiiniladu' },
+  { id: 'tihinnang', title: t('hearing.ev.tihinnang.title'), desc: t('hearing.ev.tihinnang.desc'), from: 'toend:tihinnang' },
+  { id: 'tiprotokoll', title: t('hearing.ev.tiprotokoll.title'), desc: t('hearing.ev.tiprotokoll.desc'), from: 'toend:tiprotokoll' },
   { id: 'auditiakt', title: t('hearing.ev.auditiakt.title'), desc: t('hearing.ev.auditiakt.desc'), from: 'audit_puhas' },
 ];
 
@@ -44,4 +46,5 @@ export const WITNESSES: Witness[] = [
   { id: 'kertu', name: t('hearing.wit.kertu.name'), desc: t('hearing.wit.kertu.desc'), from: 'ajakirjanik_tuttav' },
   { id: 'maie', name: t('hearing.wit.maie.name'), desc: t('hearing.wit.maie.desc'), from: 'maie_tunnistab' },
   { id: 'triin', name: t('hearing.wit.triin.name'), desc: t('hearing.wit.triin.desc'), from: 'triin_tunnistab' },
+  { id: 'tanel', name: t('hearing.wit.tanel.name'), desc: t('hearing.wit.tanel.desc'), from: 'tanel_tunnistab' },
 ];

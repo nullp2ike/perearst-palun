@@ -185,4 +185,5 @@ export const d20 = {
   'd20.resistance.pere.label': 'Vii pere laupäeval ujulasse',
   'd20.resistance.pere.desc': 'Mia ujub esimest korda ilma kätiseta. Kai pildistab. Keegi ei räägi MegaKliinikust.',
   'd20.eveningNote': 'Reedeõhtu. Üle tee põleb roosa silt. Su laual on kutse Riigikokku ja termos. Üks neist on täis.',
+  'd20.raul.ai': 'Taotlusel on „teadvusekaotus viimase aasta jooksul: Ei". Digiloos: krambihoog ja teadvusekaotus 19.08.2026, epilepsia diagnoos oktoobris.',
 };

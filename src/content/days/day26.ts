@@ -136,6 +136,7 @@ export const day26: DayContent = {
         { question: t('d26.mihkel.followUps.1.question'), answer: t('d26.mihkel.followUps.1.answer'), value: 'abi' },
         { question: t('d26.mihkel.followUps.2.question'), answer: t('d26.mihkel.followUps.2.answer'), value: 'abi' },
       ],
+      ai: { text: t('d26.mihkel.ai'), stamp: 'kinnita', diagnosis: 'kurnatus' },
       wrongReason: t('d26.mihkel.wrongReason'),
       onCorrect: { flag: 'mihkel_abi' },
       onWrong: { listSize: -15, burnout: 12 },

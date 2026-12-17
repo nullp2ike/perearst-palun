@@ -139,4 +139,5 @@ export const d23 = {
   'd23.resistance.kool.label': 'Kirjuta kooli lastevanematele kiri „Millal gripiga last arsti juurde tuua"',
   'd23.resistance.kool.desc': 'Kolm lauset, üks number ja punane värv. Kooli direktor saadab selle edasi. MegaKliinik saadab oma kirja: „Tooge kohe, 89 €."',
   'd23.eveningNote': 'Röntgeniosakonnast helistati: kopsupõletikke on täna rekordarv. „Kes õigel ajal saadab, see päästab," ütles radioloog ja pani toru ära, sest järgmine helistas juba.',
+  'd23.siim.ai': 'Patsient on 68-aastane, riskirühm. Haigus algas eile, alla 48 tunni. Viirusevastane ravim on näidustatud.',
 };

@@ -167,6 +167,7 @@ export const day20: DayContent = {
         { question: t('d20.raul.followUps.1.question'), answer: t('d20.raul.followUps.1.answer'), value: 'abi' },
         { question: t('d20.raul.followUps.2.question'), answer: t('d20.raul.followUps.2.answer'), value: 'abi' },
       ],
+      ai: { text: t('d20.raul.ai'), stamp: 'keeldu' },
       wrongReason: t('d20.raul.wrongReason'),
       onCorrect: { money: 15 },
       onWrong: { auditRisk: 10 },

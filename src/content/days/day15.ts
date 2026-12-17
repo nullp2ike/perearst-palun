@@ -8,6 +8,7 @@ import { RULES_D14 } from './day14';
 export const RULES_D15 = [
   ...RULES_D14,
   t('d15.rules.1'),
+  t('d15.rules.2'),
 ];
 
 const ILSE: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#c56cf0' };
@@ -29,6 +30,7 @@ export const day15: DayContent = {
       t('d15.newspaper.side.0'),
       t('d15.newspaper.side.1'),
       t('d15.newspaper.side.2'),
+      t('d15.newspaper.side.4'),
       t('d15.newspaper.side.3'),
     ],
   },
@@ -36,6 +38,8 @@ export const day15: DayContent = {
   memo: [
     t('d15.memo.0'),
     t('d15.memo.1'),
+    t('d15.memo.2'),
+    t('d15.memo.3'),
   ],
   rules: RULES_D15,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
@@ -96,6 +100,7 @@ export const day15: DayContent = {
         { question: t('d15.aivar.followUps.1.question'), answer: t('d15.aivar.followUps.1.answer'), value: 'abi' },
         { question: t('d15.aivar.followUps.2.question'), answer: t('d15.aivar.followUps.2.answer'), value: 'tühi' },
       ],
+      ai: { text: t('d15.aivar.ai'), stamp: 'keeldu' },
       wrongReason: t('d15.aivar.wrongReason'),
       onWrong: { auditRisk: 6, listSize: -1 },
       reply: { keeldu: t('d15.aivar.reply.keeldu'), kinnita: t('d15.aivar.reply.kinnita') },
@@ -130,6 +135,7 @@ export const day15: DayContent = {
         { question: t('d15.sten.followUps.1.question'), answer: t('d15.sten.followUps.1.answer'), value: 'abi' },
         { question: t('d15.sten.followUps.2.question'), answer: t('d15.sten.followUps.2.answer'), value: 'abi' },
       ],
+      ai: { text: t('d15.sten.ai'), stamp: 'saatekiri' },
       wrongReason: t('d15.sten.wrongReason'),
       onWrong: { auditRisk: 8 },
       reply: { keeldu: t('d15.sten.reply.keeldu') },

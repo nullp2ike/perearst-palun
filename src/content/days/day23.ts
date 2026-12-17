@@ -168,6 +168,7 @@ export const day23: DayContent = {
         { question: t('d23.siim.followUps.1.question'), answer: t('d23.siim.followUps.1.answer'), value: 'abi' },
         { question: t('d23.siim.followUps.2.question'), answer: t('d23.siim.followUps.2.answer'), value: 'tühi' },
       ],
+      ai: { text: t('d23.siim.ai'), stamp: 'kinnita', diagnosis: 'gripp' },
       wrongReason: t('d23.siim.wrongReason'),
       onWrong: { listSize: -8, burnout: 4 },
       reply: { kinnita: t('d23.siim.reply.kinnita'), keeldu: t('d23.siim.reply.keeldu') },

@@ -10,6 +10,7 @@ import { DIAGNOSIS_LABEL, STAMP_LABEL, TOOL_LABEL } from '../content/reference';
 import type { Effects, PatientCase, PhoneCall, Stamp } from '../content/types';
 import { BASE_FEE, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, FUND, QUALITY } from '../rules/economy';
 import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
+import { AI_BLIND_FLAG, AI_FROM_DAY, aiRight } from '../rules/ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, RESCHEDULE_FROM_DAY, WAITED_TOO_LONG } from '../rules/reschedule';
 import { FLAG_NOTES } from '../rules/evening';
 import { CLOCK_SPEED, COST, COUNSEL_FEE, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
@@ -40,6 +41,8 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
   const walkIns = cases.filter((x) => x.c.walkIn);
   const hesitant = cases.filter((x) => x.c.hesitant?.topic === 'vaktsiin');
   const counselled = cases.filter((x) => x.c.hesitant && x.c.hesitant.topic !== 'vaktsiin');
+  const aiCases = cases.filter((x) => x.c.ai);
+  const aiWrong = aiCases.filter((x) => !aiRight(x.c));
   const vaccineAsks = cases.filter((x) => x.c.vaccine);
   const calls: { day: number; call: PhoneCall; arc?: Arc }[] = DAYS.flatMap((d) =>
     d.calls.map((call) => ({ day: d.day, call, arc: ARCS.find((a) => a.calls?.includes(call as never)) })),
@@ -59,6 +62,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     c.discrepancies?.forEach((x) => set(x.onFound, day, c.name, 'lie found', arc));
     if (c.hesitant) set({ flag: c.hesitant.flag }, day, c.name, c.hesitant.topic === 'vaktsiin' ? 'convinced to get the flu vaccine (now, or from the waiting list at the next delivery)' : `counselled about ${TOPIC[c.hesitant.topic]}: wants to try`, arc);
     c.hesitant?.options.forEach((o) => set(o.effects, day, c.name, `${c.hesitant!.topic === 'vaktsiin' ? 'vaccine' : 'counselling'} reply: „${o.text}"`, arc));
+    if (c.ai && !aiRight(c)) set({ flag: AI_BLIND_FLAG }, day, c.name, `asked TI-abi and followed its wrong suggestion (${STAMP_LABEL[c.ai.stamp]})`, arc);
     if (c.ifFlag) reads.push({ flag: c.ifFlag, day, who: c.name, how: 'visit appears if set', arc });
     if (c.ifNotFlag) reads.push({ flag: c.ifNotFlag, day, who: c.name, how: 'visit appears unless set', arc });
   }
@@ -224,9 +228,12 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     const persuade = c.hesitant
       ? `<span class="warn">${c.hesitant.topic === 'vaktsiin' ? 'refuses the vaccine' : `counselling: ${TOPIC[c.hesitant.topic]}`}:</span> „${esc(c.hesitant.worry)}"<ul>${c.hesitant.options.map((o) => `<li><b>${{ veendunud: 'convinces', arritatud: 'irritates', neutraalne: 'no change' }[o.result]}</b>: „${esc(o.text)}"</li>`).join('')}</ul>`
       : '';
+    const ai = c.ai
+      ? `<span class="${aiRight(c) ? 'muted' : 'warn'}">TI-abi suggests ${STAMP_LABEL[c.ai.stamp]}${c.ai.diagnosis ? ` · ${DIAGNOSIS_LABEL[c.ai.diagnosis]}` : ''}: ${aiRight(c) ? 'right' : 'wrong'}</span>`
+      : '';
     const dayDate = DAYS.find((d) => d.day === day)!.date;
     const canWait = !c.walkIn && !isAcute(c, dayDate) ? '<span class="muted">can wait: gets a new time if not seen</span>' : '';
-    const note = [cond, walkIn, canWait, vaccine, persuade].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
+    const note = [cond, walkIn, canWait, vaccine, persuade, ai].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
     const checks = [
       c.discrepancies?.length ? `${c.discrepancies.length} lie${c.discrepancies.length > 1 ? 's' : ''}` : '',
       c.exam ? Object.keys(c.exam).map((t) => TOOL_LABEL[t as keyof typeof TOOL_LABEL].icon).join('') : '',
@@ -349,6 +356,15 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Replies', 'the patient states an objection; one reply follows motivational interviewing (asks, listens, agrees a small step) and convinces, one lectures, scares or threatens and irritates (list −3), one is an empty phrase and changes nothing'],
       ['Convinced', 'sets a flag; that evening a note shows how they are doing'],
       ...counselled.map(({ day, c }) => [`D${day}`, `${c.name}: ${TOPIC[c.hesitant!.topic]}`] as [string, string]),
+    ]],
+    ['TI-abi (AI assistant)', [
+      ['What', `from day ${AI_FROM_DAY}: a Tervisekassa pilot. A button at the desk asks TI-abi; it reads the papers and the digilugu only. It cannot see, hear or measure the patient. Estonia really plans AI in primary care; responsibility stays with the doctor`],
+      ['Cost', `${COST.ai} game min, once per patient`],
+      ['Answer', `a suggestion on ${aiCases.length} cases: right on ${aiCases.length - aiWrong.length}, confidently wrong on ${aiWrong.length} (the papers miss what only an exam shows). Other cases: a summary of the papers and digilugu, no suggestion`],
+      ['Following a wrong suggestion', `the stamp is judged as usual, and the pilot log gets the flag ${AI_BLIND_FLAG}: an evening note and a hearing attack`],
+      ['Simulator', 'an 80%-right player who checks the AI (uses only suggestions that pass their own exam) survives more often than without it; one who follows it blindly much less often'],
+      ['MegaKliinik', 'MegaDoc TI with an unqualified "health assistant" (Tanel Lindmäe, 2-week course) who confirms its decisions without a doctor: his arc, two hearing documents and a witness'],
+      ...aiWrong.map(({ day, c }) => [`D${day} wrong`, `${c.name}: suggests ${STAMP_LABEL[c.ai!.stamp]}, right is ${c.correct.map((x) => STAMP_LABEL[x]).join(' / ')}`] as [string, string]),
     ]],
     ['Mistakes', [['Citations', `first 2 per day: warning; then ${citationFine(2)} € each`], ['Burnout', '+4 every day, more from hunger and a sick child']]],
   ];

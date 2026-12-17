@@ -157,6 +157,13 @@ export interface Hesitancy {
   flag: string;
 }
 
+/** TI-abi soovitus: mida ta paberitest leidis ja mida soovitab. */
+export interface AiNote {
+  text: string;
+  stamp: Stamp;
+  diagnosis?: Diagnosis;
+}
+
 export interface PatientCase {
   id: string;
   name: string;
@@ -219,6 +226,12 @@ export interface PatientCase {
    * (vt rules/reschedule.ts `isAcute`); siin saab seda üle kirjutada.
    */
   acute?: boolean;
+  /**
+   * Mida TI-abi (päevast 15) selle patsiendi paberite ja digiloo põhjal soovitab. Õige, kui `stamp` on `correct` hulgas
+   * (ja diagnoos sobib). TI ei näe patsienti, ei kuule teda ega mõõda midagi: vale soovitus peab tulema just sellest.
+   * Puudub → TI teeb ainult kokkuvõtte (vt rules/ai.ts).
+   */
+  ai?: AiNote;
   /**
    * Patsient küsib tasuta gripivaktsiini. KINNITA kulutab kapist doosi. Kui kapp on tühi, on õige KEELDU:
    * riskirühma patsient läheb ootenimekirja ja saab vaktsiini järgmise tarnega (vt rules/vaccine.ts).

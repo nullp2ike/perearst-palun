@@ -201,6 +201,7 @@ export const day22: DayContent = {
         { question: t('d22.gert.followUps.1.question'), answer: t('d22.gert.followUps.1.answer'), value: 'abi' },
         { question: t('d22.gert.followUps.2.question'), answer: t('d22.gert.followUps.2.answer'), value: 'abi' },
       ],
+      ai: { text: t('d22.gert.ai'), stamp: 'kinnita', diagnosis: 'viirus' },
       wrongReason: t('d22.gert.wrongReason'),
       onWrong: { listSize: -15, burnout: 8 },
       reply: { kiirabi: t('d22.gert.reply.kiirabi'), kinnita: t('d22.gert.reply.kinnita') },

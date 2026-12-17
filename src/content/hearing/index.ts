@@ -108,6 +108,16 @@ export const CLAIMS: Claim[] = [
     onRefuted: t('hearing.cl.digi.refuted'), onSilent: t('hearing.cl.digi.silent'),
   },
   {
+    id: 'ti', speaker: 'mega', label: t('hearing.cl.ti.label'), text: t('hearing.cl.ti.text'),
+    refutedBy: ['tiprotokoll', 'tihinnang'], witnesses: ['tanel'], swing: 4,
+    onRefuted: t('hearing.cl.ti.refuted'), onSilent: t('hearing.cl.ti.silent'),
+  },
+  {
+    id: 'tipimesi', speaker: 'nounik', label: t('hearing.cl.tipimesi.label'), text: t('hearing.cl.tipimesi.text'),
+    refutedBy: [], witnesses: ['selts'], swing: 3, attack: true, ifFlag: 'ti_pimesi',
+    onRefuted: t('hearing.cl.tipimesi.refuted'), onSilent: t('hearing.cl.tipimesi.silent'),
+  },
+  {
     id: 'kvaliteet', speaker: 'mega', label: t('hearing.cl.kvaliteet.label'), text: t('hearing.cl.kvaliteet.text'),
     refutedBy: ['kpi'], witnesses: ['selts'], swing: 4,
     onRefuted: t('hearing.cl.kvaliteet.refuted'), onSilent: t('hearing.cl.kvaliteet.silent'),

@@ -6,6 +6,7 @@ import { applyEffects, type GameState } from '../state/gameState';
 import { DAYS } from '../content/days';
 import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
 import { deliver, vaccineCase, type Delivery } from './vaccine';
+import { AI_BLIND_FLAG, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
 import { citationFine, evaluate, factPairKey, findDiscrepancy, referralKind, TEST_COST, type Verdict } from './evaluate';
 
@@ -14,7 +15,7 @@ export const CLOCK_SPEED = 1.6;
 /** Tööpäeva pikkus mängu-minutites (08:00–16:00). */
 export const DAY_LENGTH = 480;
 /** Tegevuste hind mängu-minutites. */
-export const COST = { question: 4, tool: 3, rapidTest: 8, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7, triage: 3, persuade: 5, counsel: 8 };
+export const COST = { question: 4, tool: 3, rapidTest: 8, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7, triage: 3, persuade: 5, counsel: 8, ai: 2 };
 /** Tervisekassa tasu eluviisi lühinõustamise eest (päris tasu on suurem; teenus on perearstil 2022. aastast). */
 export const COUNSEL_FEE = 5;
 /** Kiirtestid: võtavad kauem aega ja on negatiivsed, kui juhtum ei ütle teisiti. */
@@ -99,6 +100,8 @@ export class DaySession {
   private translated = false;
   /** Vaktsiini on sellele patsiendile juba pakutud. */
   private persuaded = false;
+  /** TI-abilt on selle patsiendi kohta juba küsitud. */
+  private aiAsked = false;
   /** Laua taga istuja tuli vaktsiinile, aga kapp oli tühi: KEELDU paneb ta ootenimekirja. */
   private waitlist = false;
   /** Hommikune vaktsiinitarne (kui täna tuli). */
@@ -305,6 +308,7 @@ export class DaySession {
     this.current = p;
     this.bribed = false;
     this.persuaded = false;
+    this.aiAsked = false;
     this.found.clear();
     this.usedTools.clear();
     this.asked = 0;
@@ -379,6 +383,19 @@ export class DaySession {
     applyEffects(this.s, f.effects);
     this.spend(COST.followUp);
     return f;
+  }
+
+  /** TI-abi on olemas (päevast 15) ja selle patsiendi kohta pole veel küsitud. */
+  get canAskAi(): boolean {
+    return !!this.current && this.day.day >= AI_FROM_DAY && !this.aiAsked;
+  }
+
+  /** TI-abi loeb paberid ja digiloo. Tagastab vastuse teksti. */
+  askAi(): string | undefined {
+    if (!this.canAskAi) return undefined;
+    this.aiAsked = true;
+    this.spend(COST.ai);
+    return aiAnswer(this.current!);
   }
 
   /** Vaktsiinist või eluviisist saab patsiendiga rääkida üks kord. */
@@ -497,6 +514,11 @@ export class DaySession {
       ownCost = Math.round(Math.min(TEST_COST, -this.s.budget) * OVER_FUND_SHARE);
       this.result.ownTests = (this.result.ownTests ?? 0) + ownCost;
       this.result.log.push(t('desk.overBudgetLog', { n: ownCost }));
+    }
+    // Arst kinnitas TI-abi vale soovituse: see jääb piloodi logisse.
+    if (this.aiAsked && c.ai && !aiRight(c) && !verdict.correct && stamp === c.ai.stamp) {
+      applyEffects(this.s, { flag: AI_BLIND_FLAG });
+      this.result.log.push(t('ai.followedLog', { name: c.name }));
     }
     this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, correct: verdict.correct, overBudget, bribe: this.bribed });
     this.bribed = false;
