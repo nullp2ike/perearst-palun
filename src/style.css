@@ -190,6 +190,25 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .tools { position: absolute; left: 14px; bottom: 102px; display: flex; gap: 6px; padding: 7px 9px; border-radius: 12px;
   background: linear-gradient(#eef2f3, #c5ced2); box-shadow: inset 0 2px 0 #fff, inset 0 -2px 0 #9aa6ab, 0 4px 0 #0000004d, 0 6px 12px #0003; }
 .tools:empty { display: none; }
+.tools.hidden, .remote-bar.hidden { display: none; }
+/* Arvutitöö: läbivaatuse vahendite asemel kutse vastuvõtule */
+.remote-bar { position: absolute; z-index: 2; left: 14px; bottom: 102px; display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 12px;
+  background: linear-gradient(#eef2f3, #c5ced2); box-shadow: inset 0 2px 0 #fff, inset 0 -2px 0 #9aa6ab, 0 4px 0 #0000004d, 0 6px 12px #0003; }
+.rb-note { font-size: 12px; color: #555; max-width: 170px; }
+.btn-invite { background: #dde9f7; font-weight: 700; }
+.btn-home { font-size: 14px; padding: 9px; background: #e9e3d3; }
+.padi-screen { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); width: 260px; border: 10px solid #26323c; border-bottom-width: 16px; border-radius: 10px; background: #f4f7fa; box-shadow: 0 6px 14px #0004; animation: slidein .3s ease-out; }
+.padi-bar { background: #2f5d8a; color: #fff; font-size: 12px; font-weight: 700; padding: 5px 8px; }
+.padi-epost .padi-bar { background: #8a6d2f; }
+.padi-ekonsult .padi-bar { background: #6a3d8f; }
+.padi-body { display: flex; align-items: center; gap: 8px; padding: 8px; }
+.padi-avatar { width: 64px; height: 76px; flex: none; border-radius: 6px; overflow: hidden; background: #e3ebf2; display: flex; align-items: center; justify-content: center; font-size: 38px; }
+.padi-avatar svg { width: 100%; height: 100%; }
+.padi-from { font-size: 13px; line-height: 1.3; }
+.padi-from span { color: #667; font-size: 12px; }
+.at-computer .window { filter: saturate(.85); }
+.tb-inbox-item.ping { animation: ping .9s 2; border-radius: 6px; }
+.tb-clock.overtime { color: #b7a6ff; }
 .tool { font-size: 26px; background: linear-gradient(#fbfcfc, #e3e8ea); border: 1px solid #b7c1c5; border-radius: 8px; padding: 4px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; color: var(--ink); box-shadow: 0 2px 0 #9aa6ab; }
 .tool span { font-size: 10px; font-weight: 600; }
 .tool:hover:not(:disabled) { background: #fff; }
@@ -200,7 +219,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
   background: linear-gradient(#d3a374 0 4px, #8e6340 4px 8px, #9c6d46 8px, #7f5636); box-shadow: 0 -4px 10px #0003; }
 .inkpad { width: 74px; height: 20px; border-radius: 3px; flex: none; margin: 22px 4px 0 0;
   background: linear-gradient(#4b3f8a 0 5px, #2a2160 5px 7px, #c9d0d4 7px, #8f999e); box-shadow: 0 3px 0 #0006; }
-.stamp { position: relative; margin-top: 16px; font: inherit; font-weight: 900; font-size: 16px; letter-spacing: 1px; padding: 9px 16px 7px; cursor: pointer;
+.stamp { position: relative; white-space: nowrap; margin-top: 16px; font: inherit; font-weight: 900; font-size: 16px; letter-spacing: 1px; padding: 9px 16px 7px; cursor: pointer;
   background: #f6efdc; border: 4px solid #a3744a; border-bottom: 8px solid currentColor; border-radius: 6px 6px 4px 4px;
   box-shadow: 0 4px 0 #0006; transition: transform .08s, box-shadow .08s; }
 .stamp::before { content: ''; position: absolute; left: 50%; top: -24px; width: 34px; height: 22px; transform: translateX(-50%);
@@ -212,6 +231,10 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .stamp-keeldu { color: #b23b2f; }
 .stamp-saatekiri { color: #2f5f99; }
 .stamp-kiirabi { color: #c2610f; }
+.stamp-ekonsult { color: #6a3d8f; }
+/* Viis templit (päevast 13) mahuvad ühte ritta väiksemana. */
+.stampbar:has(.stamp:nth-of-type(5)) { gap: 10px; }
+.stampbar:has(.stamp:nth-of-type(5)) .stamp { font-size: 14px; padding: 8px 11px 6px; letter-spacing: .5px; }
 .dx { font: inherit; padding: 10px; border-radius: 4px; border: 1px solid #c9bfa6; font-weight: 600; background: #fbf7ec; box-shadow: 0 3px 0 #0005; }
 .shake { animation: shake .4s; outline: 3px solid var(--red); }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
@@ -232,7 +255,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .df-v { font-weight: 600; }
 .btn-evidence { margin-top: 6px; font-size: 11px; padding: 5px 8px; background: #fde3f0; }
 .stamp-mark { position: absolute; right: 10px; bottom: 14px; transform: rotate(-14deg); border: 4px solid; padding: 4px 8px; font-weight: 900; font-size: 18px; border-radius: 6px; animation: stampin .2s ease-out; background: #fff8; pointer-events: none; }
-.mark-kinnita { color: #3f8f55; } .mark-keeldu { color: var(--red); } .mark-saatekiri { color: var(--blue); } .mark-kiirabi { color: #e07a1f; }
+.mark-kinnita { color: #3f8f55; } .mark-keeldu { color: var(--red); } .mark-saatekiri { color: var(--blue); } .mark-kiirabi { color: #e07a1f; } .mark-ekonsult { color: #6a3d8f; } .mark-vastuvott { color: #2f5f99; }
 @keyframes stampin { from { transform: rotate(-14deg) scale(2); opacity: 0; } }
 
 /* Uurimisrežiim */
@@ -378,6 +401,17 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .tools { left: 6px; right: 6px; bottom: 96px; gap: 5px; padding: 5px; justify-content: center; }
 .mobile .tool { font-size: 20px; padding: 3px 6px; min-width: 64px; }
 .mobile .tool span { font-size: 9px; }
+.mobile .stampbar:has(.stamp:nth-of-type(5)) { gap: 6px 5px; }
+.mobile .stampbar:has(.stamp:nth-of-type(5)) .stamp { font-size: 12px; padding: 8px 1px 6px; letter-spacing: 0; }
+.mobile .remote-bar { left: 6px; right: 6px; bottom: 96px; padding: 5px 8px; justify-content: space-between; }
+.mobile .rb-note { font-size: 11px; }
+.mobile .btn-home { grid-column: 1 / 3; }
+.mobile .padi-screen { width: 132px; bottom: 4px; border-width: 6px; border-bottom-width: 9px; }
+.mobile .padi-bar { font-size: 9px; padding: 3px 4px; }
+.mobile .padi-body { flex-direction: column; gap: 2px; padding: 4px; }
+.mobile .padi-avatar { width: 44px; height: 52px; font-size: 26px; }
+.mobile .padi-from { font-size: 10px; text-align: center; }
+.mobile .padi-from span { font-size: 9px; }
 /* Seitse või kaheksa vahendit (alates päevast 21) ei mahu ühte ritta: kaks madalat rida, ikoon nime kõrval. */
 .mobile .tools:has(.tool:nth-child(7)) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 .mobile .tools:has(.tool:nth-child(7)) .tool { flex-direction: row; justify-content: center; gap: 3px; min-width: 0; min-height: 30px; padding: 2px; font-size: 14px; line-height: 1.1; }

@@ -186,4 +186,11 @@ export const d20 = {
   'd20.resistance.pere.desc': 'Mia ujub esimest korda ilma kätiseta. Kai pildistab. Keegi ei räägi MegaKliinikust.',
   'd20.eveningNote': 'Reedeõhtu. Üle tee põleb roosa silt. Su laual on kutse Riigikokku ja termos. Üks neist on täis.',
   'd20.raul.ai': 'Taotlusel on „teadvusekaotus viimase aasta jooksul: Ei". Digiloos: krambihoog ja teadvusekaotus 19.08.2026, epilepsia diagnoos oktoobris.',
+  'd20.priidu.remote': 'Tere. Tahan MegaKliinikusse üle minna. Avaldus on manuses, kirjutasin ise alla ja lugesin läbi. Ausalt, mul on teist kahju, aga vahetustega töö ja nende vastuvõtt on ka öösel. Priidu',
+  'd20.lotte.wants': 'kas võib homme lasteaeda',
+  'd20.lotte.remote': 'Tere! Lottel (4) on hommikust palavik 39,5 ja nüüd tulid jalgadele väikesed tumepunased täpid. Vajutasin klaasiga peale, need ei kao. Ta on väga unine. Kas anda Nurofeni ja kas homme võib lasteaeda? Ema',
+  'd20.lotte.wrongReason': 'Palavik ja klaasi all mittekaduv lööve väikesel lapsel — see võib olla meningokokkinfektsioon. Kohe 112, mitte kiri ega homne aeg.',
+  'd20.lotte.reply.kiirabi': 'Kiirabi? …Ma helistan. Ma helistan kohe.',
+  'd20.lotte.reply.kinnita': 'Annan siis Nurofeni. Loodetavasti on homseks parem.',
+  'd20.lotte.reply.keeldu': 'Kas ma pean siis homme tulema? Hea, toome ta hommikul.',
 };

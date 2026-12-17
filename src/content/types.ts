@@ -1,6 +1,10 @@
 import type { Sex } from '../rules/idCode';
 
-export type Stamp = 'kinnita' | 'keeldu' | 'saatekiri' | 'kiirabi';
+/**
+ * Otsus. `ekonsult`: perearst küsib eriarstilt e-konsultatsiooni (päevast 13).
+ * `vastuvott`: kiri (PADI) vajab läbivaatust, patsient kutsutakse homseks vastuvõtule (ainult kirjadel, mitte templiribal).
+ */
+export type Stamp = 'kinnita' | 'keeldu' | 'saatekiri' | 'kiirabi' | 'ekonsult' | 'vastuvott';
 export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel' | 'nagemine' | 'pulsoks' | 'kiirtest' | 'streptotest';
 export type Diagnosis = 'terve' | 'viirus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument' | 'ennetus' | 'angiin' | 'kurnatus';
 
@@ -157,6 +161,26 @@ export interface Hesitancy {
   flag: string;
 }
 
+/**
+ * Patsient ei tule kohale, vaid kirjutab (perearstiabi digiplatvorm PADI, e-post või eriarsti e-konsultatsiooni vastus).
+ * Kiri tuleb arvutisse; arst vastab sellele pärast vastuvõttu. Läbi vaadata ei saa (vahendeid pole).
+ * Kui kiri jääb vastamata või patsient kutsutakse vastuvõtule, tuleb ta järgmisel tööpäeval kohale: siis kehtib tavaline `correct`.
+ */
+export interface RemoteMessage {
+  /** Kirja tekst (asendab vastuvõtul räägitud read). */
+  text: string;
+  /** `padi`: tuvastatud kiri platvormilt · `epost`: tavaline e-kiri, saatjat ei saa tuvastada · `ekonsult`: eriarsti vastus. */
+  channel?: 'padi' | 'epost' | 'ekonsult';
+  /** Mängu-minut, mil kiri saabub (vaikimisi on see hommikul juba arvutis). */
+  atMinute?: number;
+  /** Õige vastus kirja peale (vaikimisi sama mis vastuvõtul). `vastuvott` = vajab läbivaatust. */
+  correct?: Stamp[];
+  /** Miks vale vastus kirjale on vale (vaikimisi `wrongReason`). */
+  wrongReason?: string;
+  /** Vastuvõtule kutsumine on viga (nt äge oht või tuvastamata saatja). Vaikimisi viga ainult siis, kui õige on KIIRABI. */
+  noInvite?: boolean;
+}
+
 /** TI-abi soovitus: mida ta paberitest leidis ja mida soovitab. */
 export interface AiNote {
   text: string;
@@ -176,6 +200,8 @@ export interface PatientCase {
   companion?: string;
   /** Mida patsient soovib (lühidalt, kuvatakse päises). */
   wants: string;
+  /** Patsient kirjutab, mitte ei tule (vt `RemoteMessage`). */
+  remote?: RemoteMessage;
   documents: Document[];
   digilugu?: DigiluguEntry[];
   /** Digilugu on teise inimese oma (nt volitusega retsept lähedasele): päringu nimi ja isikukood. */
@@ -296,6 +322,8 @@ export interface DayContent {
   epidemicPay?: number;
   /** Tööpäeva pikkus mängu-minutites, kui see erineb tavalisest (08:00–16:00). */
   dayLength?: number;
+  /** Mis minutil vastuvõtt lõpeb ja algab arvutitöö (vaikimisi päevast 11 kell 15:00, enne seda kogu päev). */
+  visitsEnd?: number;
   /** Õhtul vastupanulaual saadaolevad tegevused. */
   resistance?: ResistanceAction[];
   /** Hommikul saabub nii mitu tasuta gripivaktsiini doosi (ootenimekiri saab need esimesena). */

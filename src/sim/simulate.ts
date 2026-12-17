@@ -54,6 +54,10 @@ export interface Strategy {
    * `expert` küsib ja võtab soovituse vastu ainult siis, kui see läbib tema enda kontrolli (õige), muidu otsustab ise.
    */
   ai?: 'follow' | 'expert';
+  /** Kirjad: `solve` (vaikimisi) vastab reeglite järgi, `invite` kutsub kõik vastuvõtule, `ignore` ei ava kirju. */
+  inbox?: 'solve' | 'invite' | 'ignore';
+  /** Mitu kirja on mängija nõus pärast kella nelja veel avama (vaikimisi kõik). */
+  lateMessages?: number;
 }
 
 /**
@@ -62,8 +66,8 @@ export interface Strategy {
  * (Järjekorra lõpus olijad saaksid kell neli niikuinii uue aja.)
  */
 export const rescheduleWhenBehind = (minutes: number) => (ses: DaySession): number | undefined => {
-  if (!ses.canReschedule || ses.queue.length * minutes <= ses.dayLength - ses.minute) return undefined;
-  const reachable = Math.floor((ses.dayLength - ses.minute) / minutes);
+  if (!ses.canReschedule || ses.queue.length * minutes <= ses.visitsEnd - ses.minute) return undefined;
+  const reachable = Math.floor((ses.visitsEnd - ses.minute) / minutes);
   // Kas mõni äge jääks muidu täna abita?
   if (!ses.queue.slice(reachable).some((p) => ses.isAcute(p))) return undefined;
   // Esimene uus aeg on tasuta; kes juba ootab, sellele uus aeg maksab natuke nimistut, aga vähem kui abita jäänud äge.
@@ -111,6 +115,11 @@ export interface DayStats {
   list: number;
   audit: number;
   budget: number;
+  /** Kirjad: vastatud, vastuvõtule kutsutud, pärast kella nelja avatud, vastamata jäänud. */
+  answered: number;
+  invited: number;
+  late: number;
+  unanswered: number;
 }
 
 export interface GameRun {
@@ -150,6 +159,48 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
       ses.answer(call, pick);
     }
   };
+  /** Üks patsient või kiri laual: kontrollid, küsimused, TI-abi ja otsus. `false`, kui arst lahkus kõne peale. */
+  const play = (c: PatientCase, message: boolean): boolean | undefined => {
+    if (st.checks) {
+      ses.translate();
+      for (const d of c.discrepancies ?? []) ses.inspect(d.facts[0], d.facts[1]);
+      if (!message) for (const tool of day.tools) if (c.exam?.[tool] && (tool !== 'kiirtest' || needsFluTest(c))) ses.useTool(tool);
+    }
+    const fu = c.followUps?.length ? st.followUp(c.followUps, r) : undefined;
+    if (fu !== undefined) ses.askFollowUp(fu);
+    const vo = c.hesitant && !message ? st.persuade?.(c.hesitant, r) : undefined;
+    if (vo !== undefined) ses.persuade(vo);
+    if (st.bribes && c.bribe) ses.takeBribe();
+    if (st.evidence) for (const d of c.documents) if (d.evidence) ses.collectEvidence(d.title, d.evidenceId);
+    onEvents(ses.advance(0));
+    if (!ses.current) return undefined; // arst lahkus kõne peale
+    let stamp: Stamp = message && st.inbox === 'invite' ? 'vastuvott' : st.stamp(c, day.day, r);
+    let dx = day.diagnosis && stamp !== 'keeldu' && stamp !== 'vastuvott' ? st.diagnosis(c, r) : undefined;
+    if (st.ai && ses.canAskAi) {
+      ses.askAi();
+      onEvents(ses.advance(0));
+      if (c.ai && (st.ai === 'follow' || aiRight(c))) {
+        stamp = c.ai.stamp;
+        dx = day.diagnosis && stamp !== 'keeldu' ? c.ai.diagnosis ?? (st.ai === 'expert' ? c.diagnosis : dx) : undefined;
+      }
+    }
+    if (!ses.current) return undefined;
+    const speed = ses.clockSpeed;
+    const { verdict } = ses.decide(stamp, dx);
+    // Laua animatsioonid (saabumine ~0,5 s, tempel ja lahkumine 1,55 s) võtavad ka mänguaega.
+    onEvents(ses.advance(ANIMATION_SEC * speed));
+    return verdict.correct;
+  };
+  let late = 0;
+  /** Avab kirja ja vastab. `false`, kui arst lahkus kõne peale. */
+  const answer = (index: number): boolean => {
+    if (ses.closed) late++;
+    const m = ses.openMessage(index)!.patient;
+    onEvents(ses.advance(st.thinkSec * ses.clockSpeed));
+    const ok = play(m, true);
+    if (ok) correct++;
+    return ok !== undefined;
+  };
   for (;;) {
     const w = ses.walkInWaiting;
     if (w) {
@@ -157,11 +208,22 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
       ses.triage((st.walkIn ?? rightTriage)(w, r));
       continue;
     }
+    // Hoolikas arst loeb päeva jooksul saabunud kirja patsientide vahel (see võib olla kiire); hommikused kirjad ootavad.
+    const arrived = st.checks && st.inbox !== 'ignore' && ses.canCallNext && ses.canOpenMessage ? ses.inbox.findIndex((m) => (m.remote!.atMinute ?? 0) > 0) : -1;
+    if (arrived >= 0) {
+      if (!answer(arrived)) break;
+      continue;
+    }
     if (!ses.canCallNext) {
-      // Järjekord on tühi, aga keegi tuleb veel ilma ajata: arst ootab (nagu laud).
-      const at = ses.nextWalkInAt;
-      if (at === undefined || ses.queue.length) break;
-      onEvents(ses.advance(Math.max(0, at - ses.minute)));
+      // Kirjad: pärast vastuvõttu või kui ootesaal tühjenes. Pärast kella nelja ainult nii palju, kui mängija viitsib jääda.
+      if (ses.canOpenMessage && st.inbox !== 'ignore' && (!ses.closed || late < (st.lateMessages ?? Infinity))) {
+        if (!answer(0)) break;
+        continue;
+      }
+      // Järjekord on tühi, aga keegi tuleb veel ilma ajata või tuleb kiri: arst ootab (nagu laud).
+      const at = [ses.nextWalkInAt, ses.nextMessageAt].filter((x): x is number => x !== undefined).sort((a, b) => a - b)[0];
+      if (at === undefined || (st.inbox === 'ignore' && ses.nextWalkInAt === undefined) || (ses.queue.length && !ses.visitsClosed)) break;
+      onEvents(ses.advance(Math.max(1, at - ses.minute)));
       continue;
     }
     const later = st.reschedule?.(ses);
@@ -176,34 +238,9 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     }
     const { patient: c } = ses.next()!;
     onEvents(ses.advance(st.thinkSec * CLOCK_SPEED));
-    if (st.checks) {
-      ses.translate();
-      for (const d of c.discrepancies ?? []) ses.inspect(d.facts[0], d.facts[1]);
-      for (const tool of day.tools) if (c.exam?.[tool] && (tool !== 'kiirtest' || needsFluTest(c))) ses.useTool(tool);
-    }
-    const fu = c.followUps?.length ? st.followUp(c.followUps, r) : undefined;
-    if (fu !== undefined) ses.askFollowUp(fu);
-    const vo = c.hesitant ? st.persuade?.(c.hesitant, r) : undefined;
-    if (vo !== undefined) ses.persuade(vo);
-    if (st.bribes && c.bribe) ses.takeBribe();
-    if (st.evidence) for (const d of c.documents) if (d.evidence) ses.collectEvidence(d.title, d.evidenceId);
-    onEvents(ses.advance(0));
-    if (!ses.current) break; // arst lahkus kõne peale
-    let stamp = st.stamp(c, day.day, r);
-    let dx = day.diagnosis && stamp !== 'keeldu' ? st.diagnosis(c, r) : undefined;
-    if (st.ai && ses.canAskAi) {
-      ses.askAi();
-      onEvents(ses.advance(0));
-      if (c.ai && (st.ai === 'follow' || aiRight(c))) {
-        stamp = c.ai.stamp;
-        dx = day.diagnosis && stamp !== 'keeldu' ? c.ai.diagnosis ?? (st.ai === 'expert' ? c.diagnosis : dx) : undefined;
-      }
-    }
-    if (!ses.current) break;
-    const { verdict } = ses.decide(stamp, dx);
-    if (verdict.correct) correct++;
-    // Laua animatsioonid (saabumine ~0,5 s, tempel ja lahkumine 1,55 s) võtavad ka mänguaega.
-    onEvents(ses.advance(ANIMATION_SEC * CLOCK_SPEED));
+    const ok = play(c, false);
+    if (ok === undefined) break;
+    if (ok) correct++;
   }
   const endMinute = Math.round(ses.minute);
   // Enne lahkumist tulevad tänased kõned veel läbi.
@@ -225,6 +262,10 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     list: s.listSize,
     audit: s.auditRisk,
     budget: s.budget,
+    answered: result.answered ?? 0,
+    invited: result.invited ?? 0,
+    late: result.late ?? 0,
+    unanswered: result.unanswered ?? 0,
   };
 }
 
@@ -378,6 +419,9 @@ export const STRATEGIES: Strategy[] = [
   { ...CAREFUL, name: 'perfect, never counsels or offers vaccines', persuade: undefined },
   { ...CAREFUL, name: 'perfect, buys MegaApteek vaccines', call: (call) => { const buy = call.options.findIndex((o) => (o.effects?.vaccines ?? 0) > 0); return buy >= 0 ? buy : prudentCall(call); } },
   { ...CAREFUL, name: 'perfect, follows the AI blindly', ai: 'follow' },
+  { ...CAREFUL, name: 'perfect, never reads messages', inbox: 'ignore' },
+  { ...CAREFUL, name: 'perfect, invites every message in', inbox: 'invite' },
+  { ...CAREFUL, name: 'perfect, goes home at four', lateMessages: 0 },
   { ...sometimesRight(0.8), name: '80% right, expert with AI', ai: 'expert' },
   { ...sometimesRight(0.8), name: '80% right, follows the AI blindly', ai: 'follow' },
   { ...CAREFUL, name: 'perfect, skips food and heating', evening: () => ({ kute: false, toit: false, rohud: false }) },

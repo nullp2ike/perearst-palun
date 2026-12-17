@@ -8,6 +8,8 @@ export const RULES_D13 = [
   ...RULES_D12,
   t('d13.rules.1'),
   t('d13.rules.2'),
+  t('d13.rules.3'),
+  t('d13.rules.4'),
 ];
 
 const VALENTINA: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#7a4b6d', pale: true };
@@ -38,9 +40,11 @@ export const day13: DayContent = {
     t('d13.memo.0'),
     t('d13.memo.1'),
     t('d13.memo.2'),
+    t('d13.memo.3'),
+    t('d13.memo.4'),
   ],
   rules: RULES_D13,
-  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
@@ -78,6 +82,7 @@ export const day13: DayContent = {
       name: 'Kadri Mänd',
       look: KADRI,
       wants: t('d13.kadri.wants'),
+      remote: { text: t('d13.kadri.remote') },
       lines: [
         { text: t('d13.kadri.lines.0.text'), fact: 'kadri.soov', factLabel: t('d13.kadri.lines.0.factLabel') },
         { text: t('d13.kadri.lines.1.text') },
@@ -249,6 +254,26 @@ export const day13: DayContent = {
       wrongReason: t('d13.oskar.wrongReason'),
       onWrong: { listSize: -5 },
       reply: { kinnita: t('d13.oskar.reply.kinnita'), keeldu: t('d13.oskar.reply.keeldu') },
+    },
+    {
+      id: 'd13-eda',
+      name: 'Eda Jõgisoo',
+      look: { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#9c6b3e' },
+      wants: t('d13.eda.wants'),
+      remote: { text: t('d13.eda.remote') },
+      lines: [],
+      documents: [],
+      digilugu: [
+        { date: '2026-12-21', text: t('d13.eda.digilugu.0'), fact: 'dl.tsh' },
+        { date: '2026-12-21', text: t('d13.eda.digilugu.1'), fact: 'dl.ft4' },
+      ],
+      correct: ['ekonsult'],
+      referral: 'eriarst',
+      acute: false,
+      wrongReason: t('d13.eda.wrongReason'),
+      onCorrect: { flag: 'ekons_eda' },
+      onWrong: { listSize: -3 },
+      reply: { ekonsult: t('d13.eda.reply.ekonsult'), saatekiri: t('d13.eda.reply.saatekiri'), keeldu: t('d13.eda.reply.keeldu') },
     },
   ],
   calls: [

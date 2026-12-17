@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, referralRequest, sickNote } from '../helpers';
+import { idCard, photoOf, referralRequest, sickNote, rxRenewal } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D10 } from './day10';
 
@@ -8,6 +8,8 @@ export const RULES_D11 = [
   ...RULES_D10,
   t('d11.rules.1'),
   t('d11.rules.2'),
+  t('d11.rules.3'),
+  t('d11.rules.4'),
 ];
 
 const ALLAN: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e0218a' };
@@ -38,6 +40,8 @@ export const day11: DayContent = {
     t('d11.memo.0'),
     t('d11.memo.1'),
     t('d11.memo.2'),
+    t('d11.memo.3'),
+    t('d11.memo.4'),
   ],
   rules: RULES_D11,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
@@ -96,6 +100,7 @@ export const day11: DayContent = {
       name: 'Merike Lepp',
       look: MERIKE,
       wants: t('d11.merike.wants'),
+      remote: { text: t('d11.merike.remote') },
       lines: [
         { text: t('d11.merike.lines.0.text') },
         { text: t('d11.merike.lines.1.text') },
@@ -279,6 +284,25 @@ export const day11: DayContent = {
       wrongReason: t('d11.henri.wrongReason'),
       onWrong: { listSize: -10, burnout: 5 },
       reply: { saatekiri: t('d11.henri.reply.saatekiri'), kinnita: t('d11.henri.reply.kinnita') },
+    },
+    {
+      id: 'd11-aime',
+      name: 'Aime Sinijärv',
+      look: { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#7b6d8d', glasses: true },
+      wants: t('d11.aime.wants'),
+      remote: { text: t('d11.aime.remote') },
+      lines: [],
+      documents: [rxRenewal('Aime Sinijärv', t('d11.aime.drug'))],
+      digilugu: [
+        { date: '2024-03-11', text: t('d11.aime.digilugu.0'), fact: 'dl.amlodipiin' },
+        { date: '2026-07-06', text: t('d11.aime.digilugu.1') },
+        { date: '2026-11-23', text: t('d11.aime.digilugu.2') },
+      ],
+      correct: ['kinnita'],
+      diagnosis: 'dokument',
+      wrongReason: t('d11.aime.wrongReason'),
+      onWrong: { listSize: -3 },
+      reply: { kinnita: t('d11.aime.reply.kinnita'), keeldu: t('d11.aime.reply.keeldu') },
     },
   ],
   calls: [

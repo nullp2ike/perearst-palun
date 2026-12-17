@@ -42,7 +42,7 @@ export const day15: DayContent = {
     t('d15.memo.3'),
   ],
   rules: RULES_D15,
-  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
@@ -178,6 +178,7 @@ export const day15: DayContent = {
       name: 'Malle Tooming',
       look: MALLE,
       wants: t('d15.malle.wants'),
+      remote: { text: t('d15.malle.remote') },
       lines: [
         { text: t('d15.malle.lines.0.text') },
         { text: t('d15.malle.lines.1.text') },
@@ -231,6 +232,27 @@ export const day15: DayContent = {
       wrongReason: t('d15.egle.wrongReason'),
       onWrong: { listSize: -5 },
       reply: { kinnita: t('d15.egle.reply.kinnita'), keeldu: t('d15.egle.reply.keeldu') },
+    },
+    {
+      id: 'd15-eda',
+      name: 'Eda Jõgisoo',
+      look: { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#9c6b3e' },
+      wants: t('d15.eda.wants'),
+      ifFlag: 'ekons_eda',
+      remote: { text: t('d15.eda.remote'), channel: 'ekonsult' },
+      lines: [],
+      documents: [
+        {
+          kind: 'kliinik', title: t('d15.eda.doc.title'), fields: [
+            { label: t('d15.eda.doc.0.label'), value: t('d15.eda.doc.0.value') },
+            { label: t('d15.eda.doc.1.label'), value: t('d15.eda.doc.1.value'), fact: 'ekons.vastus' },
+          ],
+        },
+      ],
+      correct: ['kinnita'],
+      wrongReason: t('d15.eda.wrongReason'),
+      onWrong: { listSize: -3 },
+      reply: { kinnita: t('d15.eda.reply.kinnita'), keeldu: t('d15.eda.reply.keeldu'), saatekiri: t('d15.eda.reply.saatekiri') },
     },
   ],
   calls: [

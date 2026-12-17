@@ -38,7 +38,7 @@ export const day29: DayContent = {
     t('d29.memo.2'),
   ],
   rules: RULES_D29,
-  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
@@ -50,6 +50,7 @@ export const day29: DayContent = {
       name: 'Marge Koppel',
       look: MARGE,
       wants: t('d29.marge.wants'),
+      remote: { text: t('d29.marge.remote') },
       lines: [
         { text: t('d29.marge.lines.0.text') },
         { text: t('d29.marge.lines.1.text') },
@@ -77,6 +78,7 @@ export const day29: DayContent = {
       name: 'Kalle Saks',
       look: KALLE,
       wants: t('d29.kalle.wants'),
+      remote: { text: t('d29.kalle.remote') },
       lines: [
         { text: t('d29.kalle.lines.0.text') },
         { text: t('d29.kalle.lines.1.text') },
@@ -104,6 +106,7 @@ export const day29: DayContent = {
       name: 'Liis Raudsepp',
       look: LIIS,
       wants: t('d29.liis.wants'),
+      remote: { text: t('d29.liis.remote') },
       lines: [
         { text: t('d29.liis.lines.0.text') },
         { text: t('d29.liis.lines.1.text') },
@@ -136,6 +139,7 @@ export const day29: DayContent = {
       name: 'Peeter Mäesalu',
       look: PEETER,
       wants: t('d29.peeter.wants'),
+      remote: { text: t('d29.peeter.remote') },
       lines: [
         { text: t('d29.peeter.lines.0.text') },
         { text: t('d29.peeter.lines.1.text') },

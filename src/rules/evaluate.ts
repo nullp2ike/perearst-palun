@@ -1,5 +1,6 @@
 import type { Diagnosis, Effects, PatientCase, Stamp, Tool } from '../content/types';
 import { t } from '../i18n';
+import { EKONSULT_COST } from './inbox';
 
 export interface Decision {
   stamp: Stamp;
@@ -41,6 +42,12 @@ function diagnosisOk(c: PatientCase, d: Decision): boolean {
   return d.diagnosis === c.diagnosis;
 }
 
+/** Mitu eurot see otsus uuringufondist võtab. */
+export function fundCost(c: PatientCase, stamp: Stamp): number {
+  if (stamp === 'saatekiri' && referralKind(c) === 'uuring') return TEST_COST;
+  return stamp === 'ekonsult' && c.correct.includes('ekonsult') ? EKONSULT_COST : 0;
+}
+
 export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean): Verdict {
   const stampOk = c.correct.includes(d.stamp);
   // Diagnoosi kontrollime ainult siis, kui päev seda nõuab ja juhtumil on diagnoos
@@ -62,6 +69,8 @@ export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean
   const stampFx = c.onStamp?.[d.stamp];
   if (stampFx) effects.push(stampFx);
   if (d.stamp === 'saatekiri' && referralKind(c) === 'uuring') effects.push({ budget: -TEST_COST });
+  // Tagasi lükatud e-konsultatsiooni (polnud näidustust või analüüs puudus) eest Tervisekassa ei maksa.
+  if (d.stamp === 'ekonsult' && stampOk) effects.push({ budget: -EKONSULT_COST });
 
   let reason: string | undefined;
   if (!correct) {

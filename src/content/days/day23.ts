@@ -40,7 +40,8 @@ export const day23: DayContent = {
     t('d23.memo.2'),
   ],
   rules: RULES_D23,
-  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  visitsEnd: 480, // epideemia: vastuvõtt terve päev, kirjad ületunnina
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,

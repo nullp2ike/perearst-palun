@@ -160,4 +160,11 @@ export const d22 = {
   'd22.resistance.oksumeeter.desc': 'Vanad inimesed saavad ise mõõta ja helistada, kui number langeb. Kaks neist kaovad. Kaheksa päästavad kellegi päeva.',
   'd22.eveningNote': 'Õhtuuudistes öeldakse, et maakonna kiirabi tegi täna rekordarvu väljakutseid. Gripp ei vali, kelle juurde minna.',
   'd22.gert.ai': 'Taotlus: gripp, 5 päeva, alguskuupäev korras. Epideemia ajal tüüpiline viirusnakkus.',
+  'd22.arne.wants': 'köharohtu',
+  'd22.arne.remote': 'Tere. Viis päeva palavik ja köha, nüüd hingeldan juba toas käies. Tütar tõi sõrmeotsa aparaadi, näitab 89. Kas te saaksite köharohu retsepti saata? Arne',
+  'd22.arne.digilugu.0': 'KOK, suitsetanud 40 aastat. Inhalaator',
+  'd22.arne.wrongReason': 'Kodune saturatsioon 89%, hingeldus rahuolekus, palavik viis päeva — kopsupõletik koos hingamispuudulikkusega. Kohe 112, köharohust ei piisa.',
+  'd22.arne.reply.kiirabi': 'Kiirabi? Ma ju ainult köhin… Hea küll, tütar helistab.',
+  'd22.arne.reply.kinnita': 'Aitäh. Võtan rohtu ja heidan pikali.',
+  'd22.arne.reply.keeldu': 'Kas ma pean siis homme tulema? Ma ei tea, kas ma jaksan.',
 };

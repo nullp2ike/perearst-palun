@@ -43,7 +43,8 @@ export const day25: DayContent = {
     t('d25.memo.2'),
   ],
   rules: RULES_D25,
-  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  visitsEnd: 480, // epideemia: vastuvõtt terve päev, kirjad ületunnina
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
@@ -261,6 +262,7 @@ export const day25: DayContent = {
       name: 'Lembit Org',
       look: LEMBIT,
       wants: t('d25.lembit.wants'),
+      remote: { text: t('d25.lembit.remote') },
       lines: [
         { text: t('d25.lembit.lines.0.text') },
         { text: t('d25.lembit.lines.1.text') },

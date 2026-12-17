@@ -174,4 +174,6 @@ export const d28 = {
   'd28.eveningNote': 'Õhtul loed läbi MegaKliiniku kuulamise slaidid, mis keegi anonüümselt saatis. Slaidil 7 on sinu praksise foto. Pealkiri: „Minevik".',
   'd28.hilja.ai': 'Digiloos: varfariin pidevalt, INR 2,6. Ibuprofeen koos varfariiniga: suur verejooksu oht. (Äpp seda ei näinud: äpp digilugu ei loe.) Valuks sobib paratsetamool.',
   'd28.valter.ai': 'Digiloos: Zopiklon igal õhtul. Kodeiin koos unerohuga pärsib hingamist, eriti öösel.',
+  'd28.toivo.remote': 'Tere. Selg valutab lumelükkamisest. Võtan verevedeldajat, nii et ibuprofeeni ei tohi. Apteeker soovitas küsida paratsetamooli suurt pakki. Toivo Laht',
+  'd28.valter.remote': 'Tere. Gripist jäi köha, öösel ei saa magada. MegaÄpp soovitas kodeiiniga köhasiirupit, palun retsept. Unerohtu võtan küll, aga köha on tugevam. Valter Piir',
 };

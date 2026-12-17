@@ -41,7 +41,7 @@ export const day28: DayContent = {
     t('d28.memo.2'),
   ],
   rules: RULES_D28,
-  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
@@ -85,6 +85,7 @@ export const day28: DayContent = {
       name: 'Toivo Laht',
       look: TOIVO,
       wants: t('d28.toivo.wants'),
+      remote: { text: t('d28.toivo.remote') },
       lines: [
         { text: t('d28.toivo.lines.0.text') },
         { text: t('d28.toivo.lines.1.text') },
@@ -117,6 +118,7 @@ export const day28: DayContent = {
       name: 'Valter Piir',
       look: VALTER,
       wants: t('d28.valter.wants'),
+      remote: { text: t('d28.valter.remote') },
       lines: [
         { text: t('d28.valter.lines.0.text') },
         { text: t('d28.valter.lines.1.text') },

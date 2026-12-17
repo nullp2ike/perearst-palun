@@ -6,6 +6,8 @@ export const STAMP_LABEL: Record<Stamp, string> = {
   keeldu: t('ref.stamp.keeldu'),
   saatekiri: t('ref.stamp.saatekiri'),
   kiirabi: t('ref.stamp.kiirabi'),
+  ekonsult: t('ref.stamp.ekonsult'),
+  vastuvott: t('ref.stamp.vastuvott'),
 };
 
 export const STAMP_MARK: Record<Stamp, string> = {
@@ -13,6 +15,8 @@ export const STAMP_MARK: Record<Stamp, string> = {
   keeldu: t('ref.stampMark.keeldu'),
   saatekiri: t('ref.stampMark.saatekiri'),
   kiirabi: t('ref.stampMark.kiirabi'),
+  ekonsult: t('ref.stampMark.ekonsult'),
+  vastuvott: t('ref.stampMark.vastuvott'),
 };
 
 export const TOOL_LABEL: Record<Tool, { icon: string; name: string }> = {

@@ -15,6 +15,7 @@ export const d26 = {
   'd26.memo.0': 'Pärast epideemiat tulevad paljud kurnatuse ja meeleoluhäirega. Lase patsiendil täita EST-Q küsimustik.',
   'd26.memo.1': 'Depressiooni või kurnatuse skoor 12 või üle → leht ja diagnoos „Depressioon / kurnatus". Alla 12 → KEELDU.',
   'd26.memo.2': 'Kui küsimustikus on vastus „Enesetapumõtted: Jah" → KIIRABI. Kohe. Ka siis, kui patsient naeratab.',
+  'd26.memo.4': 'Epideemia on läbi: vastuvõtt on jälle 15:00-ni, pärast seda arvutitöö.',
   'd26.memo.3': 'Tervisekassa pikendas epideemia lisatasu jaanuari lõpuni: 25 € päevas.',
   'd26.kaire.wants': 'töövõimetusleht',
   'd26.kaire.lines.0.text': 'Tere. Ma olen õpetaja. Pool klassi oli gripiga, teine pool tuli kooli gripiga. Ma asendasin kolme kolleegi.',

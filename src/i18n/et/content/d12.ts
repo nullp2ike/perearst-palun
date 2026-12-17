@@ -190,4 +190,11 @@ export const d12 = {
   'd12.oie.reply.saatekiri': 'Röntgen? Mina? No kui doktor ütleb… Aga retsept ka, eks?',
   'd12.oie.reply.kinnita': 'Aitäh, kullake. Köha läheb ise üle.',
   'd12.oie.reply.keeldu': 'Ei saagi? No ma siis lähen. Vaikselt.',
+  'd12.kaupo.wants': 'vaba aega homseks',
+  'd12.kaupo.remote': 'Tere. Kas homseks on mõni vaba aeg? Hommikust saati on rinnus surumine, kiirgab vasakusse kätte ja lõuga. Higistan ja paha olla. Arvatavasti närv, tööl on kiire. Kaupo',
+  'd12.kaupo.digilugu.0': 'Kõrgenenud kolesterool, suitsetab. Soovitatud elustiili muutus',
+  'd12.kaupo.wrongReason': 'Rinnus surumine, kiirgub kätte ja lõuga, higistamine — see on infarkt, kuni pole tõestatud vastupidist. Kirja peale tuli öelda: helistage kohe 112.',
+  'd12.kaupo.reply.kiirabi': 'Kohe? …Hea küll. Ma helistan. Naine sõidab ka kohe koju.',
+  'd12.kaupo.reply.kinnita': 'Aitäh, tulen siis homme. Heidan praegu pikali.',
+  'd12.kaupo.reply.keeldu': 'Selge. Ootan siis, äkki läheb üle.',
 };

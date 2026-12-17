@@ -45,7 +45,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 - **Raha** (money) — falls below zero → debt collector → ending.
 - **Läbipõlemine** (burnout, 0–100) — overtime, ignoring family, tough cases raise it; a day off/family evening lowers it. Every free day between workdays (weekend, holidays) takes off `REST_PER_DAY_OFF` (8, in `src/rules/economy.ts`).
 - **Nimistu suurus** (list size) = patient trust. Good visits keep patients; mistakes and long waits push them toward MegaKliinik's „Premium" offer. Size sets capitation income.
-- **Uuringufond** (test fund) — monthly share for X-rays, MRI and lab work, scaled by list size; past it the practice pays part itself. Specialist referrals don't use it.
+- **Uuringufond** (test fund) — monthly share for X-rays, MRI, lab work and e-konsultatsioon, scaled by list size; past it the practice pays part itself. Specialist referrals don't use it.
 - **Auditirisk** (audit risk) — rule-bending and bribes build it up; an audit can find them.
 - **Liitlased** (allies) and **tõendid** (evidence) — the resistance arc currency.
 
@@ -60,6 +60,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 **Full campaign outline (~30 days, written after the slice):**
 - Days 6–10: Tervisekassa audit, bribe patients (smoked eel, Vana Tallinn, a „cousin" car mechanic), recurring patients come back with consequences of your past decisions.
 - Days 11–18: MegaKliinik opens a branch across the street, the Oligarch's newspaper runs a smear piece, poaching of list patients, a GP association meeting.
+- Day 11 onward: **computer work**. Visits end at 15:00, then the doctor answers PADI messages (renewals, photos, questions, an occasional emergency) or invites the patient in; from day 13 the **E-KONSULT** stamp asks a specialist without a waiting list. Overtime after 16:00 raises burnout (see CONTENT.md).
 - Day 15 onward: the Tervisekassa **TI-abi** pilot (AI assistant): useful to a doctor who checks it, harmful to MegaKliinik's unqualified „health assistant" who confirms it blindly (see CONTENT.md).
 - Days 19–25: Flu epidemic (volume), the whistleblower nurse arc, the Riigikogu committee hearing.
 - Days 26–30: **Riigikogu vote** on lifting the ownership restriction — the outcome depends on allies + evidence + media + list size.

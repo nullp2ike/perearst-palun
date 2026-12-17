@@ -13,6 +13,7 @@ import { AUDIT } from '../../src/rules/audit';
 import { simulateHearing } from '../../src/sim/simulate';
 import { bestPersuasion, prudentCall, rightTriage, simulate, STRATEGIES } from '../../src/sim/simulate';
 import { vaccineCase } from '../../src/rules/vaccine';
+import { LATE_BURNOUT, remoteView } from '../../src/rules/inbox';
 import { clearSave, load, newGame, save, type GameState } from '../../src/state/gameState';
 import { t } from '../../src/i18n';
 
@@ -146,6 +147,22 @@ function triageWalkIn(day: DayContent, choose: (c: PatientCase) => WalkInChoice)
   return true;
 }
 
+/** Päeva jooksul saabunud kiri: hoolikas arst avab selle patsientide vahel postkastist (nagu simulaator). */
+function openArrivedMessage(): boolean {
+  const next = $<HTMLButtonElement>('.btn-next');
+  const box = $<HTMLButtonElement>('.tb-inbox-item');
+  if (!next || next.disabled || next.textContent !== t('desk.next') || !box || box.hasAttribute('disabled')) return false;
+  box.click();
+  const rows = [...root.querySelectorAll('.wr-list li')];
+  const i = rows.findIndex((r) => r.querySelector('.badge-return'));
+  if (i < 0) {
+    root.querySelector<HTMLButtonElement>('.rules-modal .btn-close')!.click();
+    return false;
+  }
+  rows[i].querySelector<HTMLButtonElement>('[data-i]')!.click();
+  return true;
+}
+
 async function playDesk(
   s: GameState,
   day: DayContent,
@@ -155,15 +172,17 @@ async function playDesk(
 ): Promise<DayResult> {
   const done = runDesk(root, s, day, () => 1);
   const seen = new Set<PatientCase>();
-  for (let guard = 0; guard < 40; guard++) {
+  for (let guard = 0; guard < 60; guard++) {
     wait(50);
     if (answerPhone(day)) continue;
     const next = $<HTMLButtonElement>('.btn-next');
     if (!next) break; // laud on suletud
     if (next.disabled) continue;
-    next.click();
-    wait(50);
-    if (triageWalkIn(day, triage)) continue;
+    if (!openArrivedMessage()) {
+      next.click();
+      wait(50);
+      if (triageWalkIn(day, triage)) continue;
+    }
     if ($('.nameplate')?.textContent?.includes('ei ilmunud kohale') && $<HTMLButtonElement>('.btn-next')!.disabled) {
       onNoShow?.();
       wait(1250); // õde selgitab, siis saab järgmise kutsuda
@@ -175,12 +194,23 @@ async function playDesk(
     wait(1800);
     const c = seated(day, seen, s);
     seen.add(c);
+    const message = !!root.querySelector('.at-computer');
+    expect(message, `${c.id}: kiri või visiit`).toBe(!!c.remote && !$('.nameplate')!.textContent!.includes(t('reschedule.badge')));
     translate(c);
-    useTools(day, c);
+    if (!message) useTools(day, c);
     inspectAll(c);
     askBestFollowUp(c);
-    persuadeBest(c);
+    if (!message) persuadeBest(c);
     onPatient?.(c);
+    if (message) {
+      const view = remoteView(c);
+      if (view.correct[0] === 'vastuvott') {
+        $<HTMLButtonElement>('.btn-invite')!.click();
+        wait(1700);
+      } else stamp(day, view);
+      expect(root.querySelector('.at-computer'), `${c.id}: pärast vastust on arvuti kinni`).toBeNull();
+      continue;
+    }
     // Tühja vaktsiinikapi korral on õige otsus ootenimekiri.
     stamp(day, vaccineCase(c, s));
   }
@@ -422,6 +452,37 @@ describe('õhtustseen', () => {
     root.querySelector<HTMLButtonElement>('.night-box button')?.click();
     await done;
     expect(persisted).toHaveLength(1);
+  });
+});
+
+describe('arvutitöö', () => {
+  it('pärast kella nelja: kirja avamine väsitab, „mine koju" jätab ülejäänud homseks', async () => {
+    const base = DAYS[10];
+    const [aime, merike] = ['d11-aime', 'd11-merike'].map((id) => base.patients.find((p) => p.id === id)!);
+    const day: DayContent = { ...base, dayLength: 60, calls: [], patients: [aime, merike] };
+    const s = newGame();
+    s.day = day.day;
+    const done = runDesk(root, s, day, () => 1);
+    wait(100);
+    expect($('.btn-next')!.textContent).toBe(t('inbox.next', { n: 2 }));
+    expect($('.btn-home')!.classList.contains('hidden')).toBe(true);
+    wait(125_000); // arvutis liigub kell aeglasemalt: 60 mängu-minutit ≈ 120 s
+    expect($('.tb-clock')!.classList.contains('overtime')).toBe(true);
+    expect($('.btn-home')!.classList.contains('hidden')).toBe(false);
+    expect($('.btn-next')!.textContent).toBe(t('inbox.nextLate', { n: 2, b: LATE_BURNOUT }));
+    const burnout = s.burnout;
+    $('.btn-next')!.click();
+    wait(1500);
+    expect(s.burnout).toBe(burnout + LATE_BURNOUT);
+    expect(dialogText()).toContain(t('inbox.lateNote', { b: LATE_BURNOUT }));
+    expect($('.nameplate')!.textContent).toContain(aime.name);
+    stamp(day, remoteView(aime));
+    $('.btn-home')!.click();
+    const r = await done;
+    expect(r.answered).toBe(1);
+    expect(r.late).toBe(1);
+    expect(r.unanswered).toBe(1);
+    expect(s.rebooked.map((x) => x.caseId)).toEqual([merike.id]);
   });
 });
 

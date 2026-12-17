@@ -2,6 +2,7 @@
 import { DAYS } from '../content/days';
 import type { DayContent, Diagnosis, PatientCase } from '../content/types';
 import type { GameState } from '../state/gameState';
+import { inPersonView } from './inbox';
 
 /** Mängija saab ootesaalis istujale ise uue aja anda alates sellest päevast (samal päeval tulevad ka ilma ajata tulijad). */
 export const RESCHEDULE_FROM_DAY = 8;
@@ -66,7 +67,7 @@ export function rebookedCases(s: GameState, today: DayContent): RebookedPatient[
         ...doc,
         fields: doc.fields.map((f) => (f.fact === 'avaldus.alates' && f.value === from ? { ...f, value: to } : f)),
       }));
-      return [{ patient: { ...original, walkIn: undefined, documents }, original, since: r.since }];
+      return [{ patient: { ...inPersonView(original), walkIn: undefined, documents }, original, since: r.since }];
     }
     return [];
   });

@@ -18,6 +18,8 @@ const TONU: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, 
 const KULDAR: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#16a085', pale: true };
 const MERLE: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#d63031', pale: true };
 
+const KASPAR: Look = { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.must, hairStyle: 'luhike', shirt: '#c0392b', pale: true };
+
 export const day19: DayContent = {
   day: 19,
   date: '2027-01-14',
@@ -40,7 +42,7 @@ export const day19: DayContent = {
     t('d19.memo.2'),
   ],
   rules: RULES_D19,
-  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest'],
   digilugu: true,
   diagnosis: true,
@@ -83,6 +85,7 @@ export const day19: DayContent = {
       name: 'Liivi Raudsepp',
       look: LIIVI,
       wants: t('d19.liivi.wants'),
+      remote: { text: t('d19.liivi.remote') },
       lines: [
         { text: t('d19.liivi.lines.0.text') },
         { text: t('d19.liivi.lines.1.text') },
@@ -183,6 +186,7 @@ export const day19: DayContent = {
       name: 'Tõnu Kirss',
       look: TONU,
       wants: t('d19.tonu.wants'),
+      remote: { text: t('d19.tonu.remote') },
       lines: [
         { text: t('d19.tonu.lines.0.text') },
         { text: t('d19.tonu.lines.1.text') },
@@ -273,6 +277,34 @@ export const day19: DayContent = {
       wrongReason: t('d19.merle.wrongReason'),
       onWrong: { listSize: -8, burnout: 3 },
       reply: { kinnita: t('d19.merle.reply.kinnita'), keeldu: t('d19.merle.reply.keeldu') },
+    },
+    {
+      id: 'd19-kaspar',
+      name: 'Kaspar Toom',
+      look: KASPAR,
+      wants: t('d19.kaspar.wants'),
+      remote: { text: t('d19.kaspar.remote'), correct: ['vastuvott'], wrongReason: t('d19.kaspar.remoteWrong') },
+      lines: [
+        { text: t('d19.kaspar.lines.0') },
+        { text: t('d19.kaspar.lines.1') },
+      ],
+      documents: [idCard({ name: 'Kaspar Toom', sex: 'M', born: '2001-05-23', expires: '14.02.2031', photo: photoOf(KASPAR) })],
+      exam: {
+        kraadiklaas: { result: t('d19.kaspar.exam.temp'), fact: 'exam.temp' },
+        spaatel: { result: t('d19.kaspar.exam.spaatel'), fact: 'exam.mandlid' },
+        streptotest: STREP_POSITIVE,
+      },
+      auditTool: 'spaatel',
+      correct: ['kinnita'],
+      diagnosis: 'angiin',
+      followUps: [
+        { question: t('d19.kaspar.followUps.0.question'), answer: t('d19.kaspar.followUps.0.answer'), value: 'abi' },
+        { question: t('d19.kaspar.followUps.1.question'), answer: t('d19.kaspar.followUps.1.answer'), value: 'abi' },
+        { question: t('d19.kaspar.followUps.2.question'), answer: t('d19.kaspar.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d19.kaspar.wrongReason'),
+      onWrong: { listSize: -3, burnout: 2 },
+      reply: { kinnita: t('d19.kaspar.reply.kinnita'), keeldu: t('d19.kaspar.reply.keeldu') },
     },
   ],
   calls: [

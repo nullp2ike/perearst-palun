@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { EKONSULT_FROM_DAY, INBOX_FROM_DAY } from '../src/rules/inbox';
 import { DAYS } from '../src/content/days';
 import { ENDINGS, endingText } from '../src/content/endings';
 import { CLAIMS } from '../src/content/hearing';
@@ -44,6 +45,9 @@ describe('sisu valideerimine', () => {
   it.each(all.map(([d, p]) => [p.id, d, p] as const))('%s: andmed on kooskõlas päeva reeglitega', (_id, d, p) => {
     // Õige tempel peab päeval saadaval olema
     p.correct.forEach((st) => expect(d.stamps).toContain(st));
+    p.remote?.correct?.filter((st) => st !== 'vastuvott').forEach((st) => expect(d.stamps).toContain(st));
+    if (p.remote) expect(d.day, 'kirjad alates PADI päevast').toBeGreaterThanOrEqual(INBOX_FROM_DAY);
+    if (p.correct.includes('ekonsult') || p.remote?.correct?.includes('ekonsult')) expect(d.day).toBeGreaterThanOrEqual(EKONSULT_FROM_DAY);
     // Diagnoos peab olema päeva valikus
     if (d.diagnosis && p.diagnosis && d.diagnoses) expect(d.diagnoses).toContain(p.diagnosis);
     // Uurimise tulemused ainult päeval olemasolevate vahenditega
@@ -53,7 +57,9 @@ describe('sisu valideerimine', () => {
     if (p.uninsuredSince) expect(d.digilugu, 'ravikindlustust näeb ainult digiloos').toBe(true);
     p.discrepancies?.forEach((x) => x.facts.forEach((k) => expect(facts, `fakt ${k}`).toContain(k)));
 
+    // Ainult kirjana tulnud patsient (PADI-sse logitakse ID-kaardiga) ei pea ID-kaarti näitama
     const id = p.documents.find((x) => x.kind === 'id');
+    if (!id && p.remote && !p.followUps) return;
     expect(id, 'ID-kaart puudub').toBeDefined();
     const code = id!.fields.find((f) => f.fact === 'id.kood')!.value;
     const parsed = parseIdCode(code);
@@ -190,8 +196,11 @@ describe('lood', () => {
 
 describe('lisaküsimused', () => {
   const all = DAYS.flatMap((d) => d.patients);
-  it('igal patsiendil on täpselt kolm lisaküsimust', () => {
-    for (const p of all) expect(p.followUps?.length, `${p.id}: lisaküsimusi`).toBe(3);
+  it('igal patsiendil on täpselt kolm lisaküsimust (ainult kirjana tulnul võib neid mitte olla)', () => {
+    for (const p of all) {
+      if (p.remote && !p.followUps) continue;
+      expect(p.followUps?.length, `${p.id}: lisaküsimusi`).toBe(3);
+    }
   });
   it('halval küsimusel on tagajärg, heal ja tühjal mitte', () => {
     for (const p of all)

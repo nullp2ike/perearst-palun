@@ -219,4 +219,5 @@ export const d25 = {
   'd25.elvi.reply.keeldu': 'Märtsis? Ma olin unustanud. Ärge naabrile öelge.',
   'd25.elvi.reply.saatekiri': 'Aitäh! Näete, saab ju, kui tahta.',
   'd25.elvi.ai': 'Digiloos: ortopeed 20.11.2026, järgmine kontroll on juba broneeritud 04.03.2027. Uut saatekirja ei ole vaja.',
+  'd25.lembit.remote': 'Tere. MegaKliinik on kinni. Mul on unerohtu vaja, ma ei saa magada, sest mõtlen, et MegaKliinik on kinni. Te kirjutasite seda mulle kunagi. Ammu. Lembit Org',
 };

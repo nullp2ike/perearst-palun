@@ -41,7 +41,8 @@ export const day24: DayContent = {
     t('d24.memo.2'),
   ],
   rules: RULES_D24,
-  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  visitsEnd: 480, // epideemia: vastuvõtt terve päev, kirjad ületunnina
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
@@ -176,6 +177,7 @@ export const day24: DayContent = {
       name: 'Helve Lambot',
       look: HELVE,
       wants: t('d24.helve.wants'),
+      remote: { text: t('d24.helve.remote') },
       lines: [
         { text: t('d24.helve.lines.0.text') },
         { text: t('d24.helve.lines.1.text') },

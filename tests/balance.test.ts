@@ -29,6 +29,15 @@ describe('tasakaal', () => {
     expect(kept('follow')).toBeLessThan(plain * 0.7);
   });
 
+  it('arvutitöö: kirjadele vastamata jääb nimistu kaotsi, kell neli koju minnes mitte', () => {
+    expect(simulate(byName('perfect, never reads messages')).ending).not.toBe('jatkub');
+    const home = simulate(byName('perfect, goes home at four'));
+    expect(home.ending).toBe('jatkub');
+    expect(home.days.reduce((n, d) => n + d.late, 0)).toBe(0);
+    const careful = simulate(byName('perfect, careful'));
+    expect(careful.days.reduce((n, d) => n + d.answered + d.invited, 0)).toBeGreaterThan(20);
+  });
+
   it('kõike kinnitav mängija kaotab litsentsi', () => {
     expect(simulate(byName('approves everything')).ending).toBe('litsents');
   });

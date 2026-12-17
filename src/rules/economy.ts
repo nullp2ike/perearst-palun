@@ -151,8 +151,9 @@ export function applyRest(s: GameState, date: string, next: string | undefined):
 /**
  * Uuringufond: päriselt 39% nimistu pearahast aastas. Mängus on see kuu osa, mis sõltub nimistu suurusest:
  * `perList` patsiendi kohta `base` eurot (mängu mõõtkavas, et röntgenid oleksid valik).
+ * Jaanuarist kaetakse fondist ka e-konsultatsioonid, seepärast on uue kuu osa suurem kui detsembri 180 €.
  */
-export const FUND = { base: 180, perList: 1400 };
+export const FUND = { base: 240, perList: 1400 };
 
 /** Kuu uuringufond selle nimistu jaoks (ümardatud 10 euroni). */
 export function monthlyFund(listSize: number): number {

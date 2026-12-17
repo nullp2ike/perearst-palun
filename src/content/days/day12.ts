@@ -282,6 +282,21 @@ export const day12: DayContent = {
       onWrong: { listSize: -8, burnout: 4 },
       reply: { saatekiri: t('d12.oie.reply.saatekiri'), kinnita: t('d12.oie.reply.kinnita'), keeldu: t('d12.oie.reply.keeldu') },
     },
+    {
+      id: 'd12-kaupo',
+      name: 'Kaupo Merila',
+      look: { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'kiilas', shirt: '#4a6b8a', pale: true },
+      wants: t('d12.kaupo.wants'),
+      remote: { text: t('d12.kaupo.remote'), atMinute: 165 },
+      lines: [],
+      documents: [],
+      digilugu: [{ date: '2025-06-02', text: t('d12.kaupo.digilugu.0') }],
+      correct: ['kiirabi'],
+      diagnosis: 'infarkt',
+      wrongReason: t('d12.kaupo.wrongReason'),
+      onWrong: { listSize: -15, burnout: 8 },
+      reply: { kiirabi: t('d12.kaupo.reply.kiirabi'), kinnita: t('d12.kaupo.reply.kinnita'), keeldu: t('d12.kaupo.reply.keeldu') },
+    },
   ],
   calls: [
     {

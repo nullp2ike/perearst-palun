@@ -3,10 +3,11 @@ import { patientSvg } from '../art/patient';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { CounselTopic, DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
-import { type Citation, CLOCK_SPEED, COST, COUNSEL_FEE, DaySession, type DayResult } from '../rules/session';
+import { type Citation, COST, COUNSEL_FEE, DaySession, type DayResult } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
+import { LATE_BURNOUT } from '../rules/inbox';
 import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
@@ -14,7 +15,7 @@ import { t } from '../i18n';
 export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getScale: () => number): Promise<DayResult> {
   return new Promise((resolve) => {
     const ses = new DaySession(s, day);
-    const { queue } = ses;
+    const { queue, inbox } = ses;
     let paused = false;
     let current: PatientCase | null = null;
     let busy = false; // animatsioon käib
@@ -31,6 +32,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="tb-item">${esc(t('desk.list'))}: <b class="tb-list"></b></div>
           ${day.budget ? `<div class="tb-item"><span class="m-hide">${esc(t('desk.budgetLong'))}</span><span class="m-show">${esc(t('desk.budgetShort'))}</span>: <b class="tb-budget"></b></div>` : ''}
           ${day.day >= VACCINE_FROM_DAY ? `<div class="tb-item" title="${esc(t('vaccine.stock'))}">💉 <b class="tb-vaccines"></b></div>` : ''}
+          ${ses.hasInbox ? `<button class="btn tb-inbox-item" title="${esc(t('inbox.counter'))}">📨 <b class="tb-inbox"></b><span class="m-hide"> ${esc(t('inbox.title'))}</span></button>` : ''}
           <div class="tb-spacer"></div>
           <button class="btn btn-inspect" title="${esc(t('desk.inspectTitle'))}">🔍<span class="m-hide"> ${esc(t('desk.inspect'))} <kbd>${esc(t('desk.spaceKey'))}</kbd></span></button>
           ${day.day >= RESCHEDULE_FROM_DAY ? `<button class="btn btn-waiting" title="${esc(t('reschedule.title'))}">🪑<span class="m-hide"> ${esc(t('reschedule.title'))}</span></button>` : ''}
@@ -49,6 +51,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="vaccine-offer hidden"></div>
           <button class="btn btn-ai hidden">${esc(t('ai.button', { min: COST.ai }))}</button>
           <button class="btn btn-next">${esc(t('desk.next'))}</button>
+          <button class="btn btn-home hidden">${esc(t('inbox.goHome'))}</button>
         </section>
         <section class="desk">
           <div class="back-wall" aria-hidden="true">${backWallSvg()}</div>
@@ -61,6 +64,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="phone" title="${esc(t('desk.phone'))}">${deskPhoneSvg()}</div>
           ${day.digilugu ? `<button class="btn dl-toggle">${esc(t('desk.digilugu'))}</button>` : ''}
           ${day.digilugu ? `<div class="digilugu monitor"><div class="dl-head">${esc(t('desk.dlHead'))}</div><div class="dl-body"><div class="dl-empty">${esc(t('desk.dlWaiting'))}</div></div></div>` : ''}
+          <div class="remote-bar hidden"><span class="rb-note">${esc(t('inbox.noExam'))}</span><button class="btn btn-invite">${esc(t('inbox.invite'))}</button></div>
           <div class="tools">${day.tools.map((tl) => `<button class="tool" data-tool="${tl}" title="${esc(TOOL_LABEL[tl].name)}">${TOOL_LABEL[tl].icon}<span>${esc(TOOL_LABEL[tl].name)}</span></button>`).join('')}</div>
           <div class="stampbar">
             <div class="inkpad" aria-hidden="true"></div>
@@ -93,6 +97,53 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       spent();
     });
     const vaccinesEl = scene.querySelector('.tb-vaccines') as HTMLElement | null;
+    const inboxEl = scene.querySelector('.tb-inbox') as HTMLElement | null;
+    const homeBtn = $<HTMLButtonElement>('.btn-home');
+    const remoteBar = $('.remote-bar');
+    const toolsBar = $('.tools');
+    const inviteBtn = $<HTMLButtonElement>('.btn-invite');
+    /** Laual on kiri: läbivaatuse vahendid asenduvad vastuvõtule kutsumisega. */
+    function setRemote(on: boolean) {
+      scene.classList.toggle('at-computer', on);
+      remoteBar.classList.toggle('hidden', !on);
+      toolsBar.classList.toggle('hidden', on);
+    }
+    inviteBtn.addEventListener('click', () => {
+      if (!current || busy || !ses.isMessage) return;
+      decide('vastuvott');
+    });
+    // Postkast: kirjad saab avada ka patsientide vahel (kiire kiri ei oota kella kolmeni).
+    scene.querySelector('.tb-inbox-item')?.addEventListener('click', () => {
+      if (current || busy || !ses.canOpenMessage) return;
+      const wasPaused = paused;
+      paused = true;
+      const m = modal(
+        scene,
+        `<div class="waiting-room"><h2>${esc(t('inbox.title'))}</h2>
+          <p class="rb-sub">${esc(t('inbox.intro'))}</p>
+          <ol class="wr-list">${inbox
+            .map((p, i) => `<li><div class="wr-row"><span class="wr-who">${esc(t(`inbox.badge.${p.remote?.channel ?? 'padi'}`))} <b>${esc(p.name)}</b> · ${esc(p.wants)}${p.remote?.atMinute ? ` <span class="badge-return">${esc(fmtClock(p.remote.atMinute))}</span>` : ''}</span>
+              <button class="btn btn-small" data-i="${i}">${esc(t('inbox.open'))}</button></div></li>`)
+            .join('')}</ol>
+          <button class="btn btn-close">${esc(t('reschedule.close'))}</button></div>`,
+        'rules-modal',
+      );
+      m.box.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) =>
+        b.addEventListener('click', () => {
+          m.close();
+          paused = wasPaused;
+          openMessage(Number(b.dataset.i));
+        }),
+      );
+      m.box.querySelector('.btn-close')!.addEventListener('click', () => {
+        paused = wasPaused;
+        m.close();
+      });
+    });
+    homeBtn.addEventListener('click', () => {
+      if (current || busy) return;
+      finish();
+    });
     const nextBtn = $<HTMLButtonElement>('.btn-next');
     const surface = $('.desk-surface');
     const phone = $('.phone');
@@ -110,9 +161,15 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     // ---------- HUD ----------
     function hud() {
-      clockEl.textContent = fmtClock(Math.min(ses.minute, ses.dayLength));
-      clockEl.classList.toggle('late', ses.minute > ses.dayLength - 60);
-      queueEl.textContent = String(queue.length);
+      // Arvutis võib jääda hiljaks: siis näitab kell päris aega.
+      clockEl.textContent = fmtClock(ses.hasInbox ? ses.minute : Math.min(ses.minute, ses.dayLength));
+      clockEl.classList.toggle('late', ses.visitsClosed ? ses.minute > ses.dayLength - 30 : ses.minute > ses.visitsEnd - 60);
+      clockEl.classList.toggle('overtime', ses.closed && ses.hasInbox);
+      queueEl.textContent = String(ses.visitsClosed ? 0 : queue.length);
+      if (inboxEl) {
+        inboxEl.textContent = String(inbox.length);
+        inboxEl.parentElement!.toggleAttribute('disabled', !ses.canOpenMessage || !!current || busy);
+      }
       waitingBtn?.toggleAttribute('disabled', !ses.canReschedule);
       listEl.textContent = String(s.listSize);
       if (budgetEl) {
@@ -126,10 +183,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       crowd.innerHTML = Array.from({ length: Math.min(queue.length, 9) }, (_, i) => `<span class="sil" style="left:${-6 + i * 10}%;height:${54 + ((i * 7) % 3) * 7}%"></span>`).join('');
       if (!current && !busy) {
         if (ses.walkInWaiting) nextBtn.textContent = t('walkin.next');
-        else if (ses.closed || queue.length === 0) nextBtn.textContent = ses.closed ? t('desk.closedEnd') : t('desk.emptyEnd');
-        else nextBtn.textContent = t('desk.next');
+          else if (ses.canCallNext) nextBtn.textContent = t('desk.next');
+        else if (ses.canOpenMessage) nextBtn.textContent = ses.closed ? t('inbox.nextLate', { n: inbox.length, b: LATE_BURNOUT }) : t('inbox.next', { n: inbox.length });
+        else nextBtn.textContent = ses.closed || ses.visitsClosed ? t('desk.closedEnd') : t('desk.emptyEnd');
         nextBtn.disabled = false;
       } else nextBtn.disabled = true;
+      homeBtn.classList.toggle('hidden', !(ses.closed && inbox.length > 0 && !current && !busy));
     }
 
     /** Õde Maie läks MegaKliinikusse: agentuuri õde ei tunne patsiente ega räägi neist. */
@@ -177,17 +236,31 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       // Taustakaardil peatub requestAnimationFrame: tagasi tulles ei hüppa kell edasi.
       const dt = Math.min((now - last) / 1000, 0.25);
       last = now;
-      if (!paused) handle(ses.advance(dt * CLOCK_SPEED));
+      if (!paused) handle(ses.advance(dt * ses.clockSpeed));
       hud();
       if (!finished) raf = requestAnimationFrame(tick);
     };
     let finished = false;
     let raf = requestAnimationFrame(tick);
 
+    /** Uus kiri: postkasti loendur vilgub. */
+    function pingInbox() {
+      const box = inboxEl?.parentElement;
+      if (!box) return;
+      box.classList.remove('ping');
+      void box.offsetWidth;
+      box.classList.add('ping');
+    }
+
     // ---------- Telefon ----------
     function handle(events: ReturnType<DaySession['advance']>) {
       for (const ev of events) {
-        if (ev.kind === 'closed') say('maie', t('desk.closing'));
+        if (ev.kind === 'closed') say('maie', ses.hasInbox ? t(inbox.length ? 'inbox.closingLate' : 'inbox.closing', { n: inbox.length }) : t('desk.closing'));
+        else if (ev.kind === 'visitsClosed') say('maie', queue.length ? t('inbox.visitsClosedLeft', { n: inbox.length, left: queue.length }) : t('inbox.visitsClosed', { n: inbox.length }));
+        else if (ev.kind === 'message') {
+          pingInbox();
+          if (!ses.visitsClosed) say('maie', t('inbox.arrived', { name: ev.patient.name, wants: ev.patient.wants }));
+        }
         else if (ev.kind === 'ring') phone.classList.add('ringing');
         else if (ev.kind === 'walkin') say('maie', t(maieLeft ? 'walkin.arrivedAgency' : 'walkin.arrived', { name: ev.patient.name }));
         else {
@@ -229,6 +302,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     /** Arst läks ära: patsient lahkub vastu võtmata, laud tühjaks. */
     function leaveEarly() {
       setInspect(false);
+      setRemote(false);
       stampBtns.forEach((x) => (x.disabled = true));
       followBox.classList.add('hidden');
       aiBtn.classList.add('hidden');
@@ -380,14 +454,22 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     nextBtn.addEventListener('click', () => {
       if (current || busy) return;
       if (ses.walkInWaiting) return triage(ses.walkInWaiting);
-      if (ses.closed || queue.length === 0) {
+      if (!ses.canCallNext && ses.canOpenMessage) return openMessage();
+      if (!ses.canCallNext) {
         if (ses.ringing) return flash(scene, t('desk.phoneRinging'), 'neutral');
-        // Lõpetad varem? Päeva pooleli jäänud kõned ja ilma ajata tulijad tulevad ikkagi läbi.
+        // Lõpetad varem? Päeva pooleli jäänud kõned, ilma ajata tulijad ja kirjad tulevad ikkagi läbi.
         const pending = ses.nextPendingCall();
         const walkInAt = ses.nextWalkInAt;
-        if (walkInAt !== undefined && (!pending || walkInAt <= pending.atMinute)) {
+        const messageAt = ses.nextMessageAt;
+        if (walkInAt !== undefined && (!pending || walkInAt <= pending.atMinute) && (messageAt === undefined || walkInAt <= messageAt)) {
           say('maie', t('walkin.beforeLeave'));
           handle(ses.advance(Math.max(0, walkInAt - ses.minute)));
+          hud();
+          return;
+        }
+        if (messageAt !== undefined && (!pending || messageAt <= pending.atMinute)) {
+          say('maie', t('inbox.beforeLeave'));
+          handle(ses.advance(Math.max(0, messageAt - ses.minute)));
           hud();
           return;
         }
@@ -456,6 +538,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (missing) return noShow(missing);
       const arrival = ses.next()!;
       current = arrival.patient;
+      setRemote(false);
       followBox.classList.add('hidden');
       vacBox.classList.add('hidden');
       aiBtn.classList.add('hidden');
@@ -489,6 +572,43 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         stampBtns.forEach((b) => (b.disabled = false));
         hud();
       }, 500);
+    }
+
+    // ---------- Arvutitöö: kiri ----------
+    /** Kiri arvutis: ekraanil saatja ja tekst, manused laual, läbi vaadata ei saa. */
+    function openMessage(index = 0) {
+      const opened = ses.openMessage(index);
+      if (!opened) return;
+      const m = opened.patient;
+      current = m;
+      setRemote(true);
+      followBox.classList.add('hidden');
+      vacBox.classList.add('hidden');
+      aiBtn.classList.add('hidden');
+      chosenDx = '';
+      if (dxSel) dxSel.value = '';
+      busy = true;
+      const channel = m.remote?.channel ?? 'padi';
+      portrait.classList.remove('leave', 'enter');
+      portrait.innerHTML = `<div class="padi-screen padi-${channel}"><div class="padi-bar">${esc(t(`inbox.channel.${channel}`))}</div>
+        <div class="padi-body"><div class="padi-avatar">${channel === 'ekonsult' ? '🩺' : patientSvg(m.look, { mood: moodOf(m) })}</div>
+        <div class="padi-from"><b>${esc(m.name)}</b><br><span>${esc(m.wants)}</span></div></div></div>`;
+      nameplate.innerHTML = `<span class="badge-walkin">${esc(t(`inbox.badge.${channel}`))}</span> ${esc(t('desk.wants', { name: m.name, wants: m.wants }))}`;
+      dialog.innerHTML = '';
+      dialog.classList.remove('translated');
+      if (opened.late) say('maie', t('inbox.lateNote', { b: LATE_BURNOUT }));
+      say('patsient', m.remote!.text, undefined, undefined, m.name);
+      hud();
+      setTimeout(() => {
+        if (!current) return;
+        current.documents.forEach((d, i) => setTimeout(() => current && placeDoc(d, i), 100 + i * 180));
+        renderDigilugu();
+        renderFollowUps();
+        aiBtn.classList.toggle('hidden', !ses.canAskAi);
+        busy = false;
+        stampBtns.forEach((b) => (b.disabled = false));
+        hud();
+      }, 250);
     }
 
     // ---------- Lisaküsimused ----------
@@ -633,7 +753,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       b.addEventListener('click', () => {
         if (!current || busy) return;
         const stamp = b.dataset.stamp as Stamp;
-        if (day.diagnosis && current.diagnosis && stamp !== 'keeldu' && !chosenDx) {
+        if (day.diagnosis && current.diagnosis && stamp !== 'keeldu' && stamp !== 'ekonsult' && !chosenDx) {
           dxSel?.classList.add('shake');
           setTimeout(() => dxSel?.classList.remove('shake'), 500);
           flash(scene, t('desk.pickDx'), 'neutral');
@@ -648,7 +768,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       busy = true;
       setInspect(false);
       stampBtns.forEach((x) => (x.disabled = true));
-      const { overBudget, ownCost, vaccine, citation: cite } = ses.decide(stamp, chosenDx || undefined);
+      const wasMessage = ses.isMessage;
+      const { overBudget, ownCost, vaccine, citation: cite, invited } = ses.decide(stamp, chosenDx || undefined);
+      if (invited) flash(scene, t('inbox.invited'), 'neutral');
       if (overBudget) flash(scene, t('desk.overBudget', { n: ownCost }), 'neutral');
       if (vaccine === 'wasted') flash(scene, t('vaccine.wasted'), 'bad');
       if (vaccine === 'waiting') flash(scene, t('vaccine.waiting'), 'neutral');
@@ -662,12 +784,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       aiBtn.classList.add('hidden');
       // Pärast otsust pole enam midagi varjata: hüvastijätt tuleb alati koos tõlkega.
       dialog.querySelector('.btn-translate')?.remove();
-      const reply = c.reply?.[stamp];
+      const reply = invited ? t('inbox.invitedReply') : c.reply?.[stamp];
       if (reply) {
         say('patsient', reply, undefined, undefined, c.companion, c.replyTranslation?.[stamp]);
         dialog.lastElementChild?.classList.add('tr-show');
       }
-      portrait.innerHTML = patientSvg(c.look, { mood: reactionTo(stamp, c), animate: true });
+      if (!wasMessage) portrait.innerHTML = patientSvg(c.look, { mood: reactionTo(stamp, c), animate: true });
 
       setTimeout(() => {
         portrait.classList.remove('enter');
@@ -679,6 +801,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           nameplate.textContent = t('desk.free');
           current = null;
           busy = false;
+          setRemote(false);
           chosenDx = '';
           if (dxSel) dxSel.value = '';
           renderDigilugu();

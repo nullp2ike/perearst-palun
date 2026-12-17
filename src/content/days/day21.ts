@@ -43,9 +43,11 @@ export const day21: DayContent = {
     t('d21.memo.4'),
     t('d21.memo.2'),
     t('d21.memo.3'),
+    t('d21.memo.5'),
   ],
   rules: RULES_D21,
-  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  visitsEnd: 480, // epideemia: vastuvõtt terve päev, kirjad ületunnina
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'kiirtest'],
   digilugu: true,
   diagnosis: true,

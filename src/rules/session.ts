@@ -8,7 +8,8 @@ import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
 import { deliver, vaccineCase, type Delivery } from './vaccine';
 import { AI_BLIND_FLAG, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
-import { citationFine, evaluate, factPairKey, findDiscrepancy, referralKind, TEST_COST, type Verdict } from './evaluate';
+import { citationFine, evaluate, factPairKey, findDiscrepancy, fundCost, type Verdict } from './evaluate';
+import { canInvite, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
 export const CLOCK_SPEED = 1.6;
@@ -57,9 +58,14 @@ export interface DayResult {
   ownTests?: number;
   /** Raha päeva alguses: õhtune vahe (patsientide tasud, kõned, kingid) näidatakse eraldi real. */
   startMoney?: number;
+  /** Arvutitöö: kaugelt lahendatud kirjad, vastuvõtule kutsutud, pärast kella nelja avatud ja vastamata jäänud kirjad. */
+  answered?: number;
+  invited?: number;
+  late?: number;
+  unanswered?: number;
 }
 
-export type SessionEvent = { kind: 'closed' } | { kind: 'ring'; call: PhoneCall } | { kind: 'missed'; call: PhoneCall } | { kind: 'walkin'; patient: PatientCase };
+export type SessionEvent = { kind: 'closed' } | { kind: 'visitsClosed' } | { kind: 'message'; patient: PatientCase } | { kind: 'ring'; call: PhoneCall } | { kind: 'missed'; call: PhoneCall } | { kind: 'walkin'; patient: PatientCase };
 
 /** Ilma ajata tulija: `vastu` = võtan täna vahele, `aeg` = annan aja. */
 export type WalkInChoice = 'vastu' | 'aeg';
@@ -81,11 +87,20 @@ export interface DecideResult {
   /** Mitu eurot sellest uuringust maksab praksis ise (fondi ületamise korral). */
   ownCost: number;
   citation?: Citation;
+  /** Kiri: patsient kutsuti homseks vastuvõtule. */
+  invited?: boolean;
 }
 
 export class DaySession {
   minute = 0;
+  /** Kell neli: tööpäev läbi (kirjadele võib veel hiljaks jääda). */
   closed = false;
+  /** Vastuvõtt läbi (päevast 11 kell 15, enne seda kell 16): uusi patsiente ei kutsuta, algab arvutitöö. */
+  visitsClosed = false;
+  /** Arst lahkus kõne peale: postkasti enam ei avata. */
+  private leftEarly = false;
+  /** Kirjade vastuste rikkumised (trahvita, ei loe trahvide järjekorras). */
+  private readonly messageCitations = new Set<Citation>();
   current: PatientCase | null = null;
   ringing: { call: PhoneCall; until: number } | null = null;
   readonly queue: PatientCase[];
@@ -114,6 +129,12 @@ export class DaySession {
   private readonly comingWalkIns: PatientCase[];
   /** Ilma ajata tulijad ootesaalis, kelle kohta arst pole veel otsustanud. */
   private readonly waitingWalkIns: PatientCase[] = [];
+  /** Saabunud ja lahendamata kirjad (saabumise järjekorras). */
+  readonly inbox: PatientCase[] = [];
+  /** Kirjad, mis tulevad täna hiljem. */
+  private readonly comingMessages: PatientCase[];
+  /** Laua taga on kiri: algne juhtum (kutsumise ja vastamata jätmise jaoks). */
+  private message: PatientCase | null = null;
 
   constructor(
     readonly s: GameState,
@@ -129,8 +150,11 @@ export class DaySession {
     const back = rebookedCases(s, day);
     s.rebooked = [];
     for (const b of back) this.waiting.set(b.patient.id, { since: b.since, acute: isAcute(b.original, DAYS.find((d) => d.day === b.since)?.date ?? day.date) });
-    const booked = today.filter((p) => !p.walkIn);
+    const booked = today.filter((p) => !p.walkIn && !p.remote);
     this.queue = [...back.map((b) => b.patient), ...booked];
+    const messages = today.filter((p) => p.remote).sort((a, b) => (a.remote!.atMinute ?? 0) - (b.remote!.atMinute ?? 0));
+    this.comingMessages = messages.filter((p) => (p.remote!.atMinute ?? 0) > 0);
+    this.inbox.push(...messages.filter((p) => !p.remote!.atMinute));
     this.comingWalkIns = today.filter((p) => p.walkIn).sort((a, b) => a.walkIn!.atMinute - b.walkIn!.atMinute);
     this.absent = pickNoShow(s.seed, day.day, booked);
     if (back.length) this.result.log.push(t('reschedule.backLog', { n: back.length }));
@@ -142,14 +166,44 @@ export class DaySession {
     return this.day.dayLength ?? DAY_LENGTH;
   }
 
+  /** Mis minutil vastuvõtt lõpeb (arvutitööta päeval sama mis `dayLength`). */
+  get visitsEnd(): number {
+    return visitsEnd(this.day, this.dayLength);
+  }
+
+  /** Kas tänasel päeval on arvutitöö (vastuvõtt lõpeb enne nelja või tuleb kirju). */
+  get hasInbox(): boolean {
+    return this.visitsEnd < this.dayLength || this.inbox.length + this.comingMessages.length > 0;
+  }
+
+  /** Arst on arvutis: kiri laual või vastuvõtt on läbi (ka siis, kui ootesaal tühjenes varem). */
+  get atComputer(): boolean {
+    if (this.current) return !!this.message;
+    return this.visitsClosed || (this.queue.length === 0 && this.hasInbox && !this.waitingWalkIns.length);
+  }
+
+  /** Mängu-minuteid reaalajas sekundis: arvutis liigub kell aeglasemalt. */
+  get clockSpeed(): number {
+    return this.atComputer ? INBOX_CLOCK_SPEED : CLOCK_SPEED;
+  }
+
   advance(minutes: number): SessionEvent[] {
     this.minute += minutes;
     const events: SessionEvent[] = [];
+    if (this.minute >= this.visitsEnd && !this.visitsClosed) {
+      this.visitsClosed = true;
+      // Pärast uste sulgemist enam keegi ilma ajata sisse ei saa.
+      this.comingWalkIns.length = 0;
+      if (this.visitsEnd < this.dayLength) events.push({ kind: 'visitsClosed' });
+    }
     if (this.minute >= this.dayLength && !this.closed) {
       this.closed = true;
       events.push({ kind: 'closed' });
-      // Pärast uste sulgemist enam keegi ilma ajata sisse ei saa.
-      this.comingWalkIns.length = 0;
+    }
+    while (this.comingMessages.length && this.minute >= this.comingMessages[0].remote!.atMinute!) {
+      const patient = this.comingMessages.shift()!;
+      this.inbox.push(patient);
+      events.push({ kind: 'message', patient });
     }
     while (this.comingWalkIns.length && this.minute >= this.comingWalkIns[0].walkIn!.atMinute) {
       const patient = this.comingWalkIns.shift()!;
@@ -182,7 +236,37 @@ export class DaySession {
 
   /** Ootesaalis on veel inimesi ja uksed on lahti. */
   get canCallNext(): boolean {
-    return !this.current && !this.closed && this.queue.length > 0;
+    return !this.current && !this.visitsClosed && this.queue.length > 0;
+  }
+
+  /** Kirja saab avada, kui laud on vaba (ka patsientide vahel: kiire kiri ei oota kella kolmeni). */
+  get canOpenMessage(): boolean {
+    return !this.current && !this.leftEarly && this.inbox.length > 0 && !this.waitingWalkIns.length;
+  }
+
+  /** Millal tuleb järgmine kiri (`undefined`, kui täna enam ei tule). */
+  get nextMessageAt(): number | undefined {
+    return this.comingMessages[0]?.remote!.atMinute;
+  }
+
+  /** Avab järgmise kirja. Pärast kella nelja: arst jääb hiljaks ja väsib. */
+  openMessage(index = 0): { patient: PatientCase; late: boolean } | undefined {
+    if (!this.canOpenMessage || !this.inbox[index]) return undefined;
+    const [original] = this.inbox.splice(index, 1);
+    const p = remoteView(original);
+    this.resetDesk(p);
+    this.message = original;
+    const late = this.closed;
+    if (late) {
+      applyEffects(this.s, { burnout: LATE_BURNOUT });
+      this.result.late = (this.result.late ?? 0) + 1;
+    }
+    return { patient: p, late };
+  }
+
+  /** Laua taga on kiri (mitte patsient). */
+  get isMessage(): boolean {
+    return !!this.message;
   }
 
   /** Ootesaalis on ilma ajata tulija, kelle kohta tuleb otsustada enne järgmise kutsumist. */
@@ -221,8 +305,11 @@ export class DaySession {
     return { patient: p, citation: this.cite(p.name, w.wrongReason ?? t('walkin.wrongReason')) };
   }
 
-  private cite(name: string, reason: string): Citation {
-    const citation = { name, reason, fine: citationFine(this.result.citations.length) };
+  private cite(name: string, reason: string, message = false): Citation {
+    // Kirja vale vastus on rikkumine, aga trahvi ei too: trahv käib vastuvõtul tehtud vigade kohta.
+    const fine = message ? 0 : citationFine(this.result.citations.filter((x) => !this.messageCitations.has(x)).length);
+    const citation = { name, reason, fine };
+    if (message) this.messageCitations.add(citation);
     this.result.citations.push(citation);
     this.result.fines += citation.fine;
     return citation;
@@ -241,7 +328,7 @@ export class DaySession {
 
   /** Mängija saab ootesaalis istujale ise uue aja anda (päevast 8, kui uksed on lahti). */
   get canReschedule(): boolean {
-    return this.day.day >= RESCHEDULE_FROM_DAY && !this.closed && this.queue.length > 0;
+    return this.day.day >= RESCHEDULE_FROM_DAY && !this.visitsClosed && this.queue.length > 0;
   }
 
   /**
@@ -304,15 +391,8 @@ export class DaySession {
     // Tühja kapi korral on vaktsiinile tulnud riskirühma patsiendi õige otsus ootenimekiri.
     const booked = this.queue.shift()!;
     const p = vaccineCase(booked, this.s);
+    this.resetDesk(p);
     this.waitlist = p !== booked;
-    this.current = p;
-    this.bribed = false;
-    this.persuaded = false;
-    this.aiAsked = false;
-    this.found.clear();
-    this.usedTools.clear();
-    this.asked = 0;
-    this.translated = false;
     const seenKey = `nahtud:${p.name}`;
     const returning = !!p.recurring && this.s.flags.includes(seenKey);
     if (p.recurring && !returning) this.s.flags.push(seenKey);
@@ -320,9 +400,23 @@ export class DaySession {
     return { patient: p, returning };
   }
 
-  /** Uurimisvahend. `undefined`, kui seda vahendit on sellel patsiendil juba kasutatud. */
+  /** Uus patsient või kiri laual: eelmise visiidi olek maha. */
+  private resetDesk(p: PatientCase): void {
+    this.current = p;
+    this.message = null;
+    this.waitlist = false;
+    this.bribed = false;
+    this.persuaded = false;
+    this.aiAsked = false;
+    this.found.clear();
+    this.usedTools.clear();
+    this.asked = 0;
+    this.translated = false;
+  }
+
+  /** Uurimisvahend. `undefined`, kui seda vahendit on sellel patsiendil juba kasutatud (või kui laual on kiri). */
   useTool(tool: Tool): { result?: { result: string; fact?: string } } | undefined {
-    if (!this.current || this.usedTools.has(tool)) return undefined;
+    if (!this.current || this.message || this.usedTools.has(tool)) return undefined;
     this.usedTools.add(tool);
     const negative = RAPID_NEGATIVE[tool];
     this.spend(negative ? COST.rapidTest : COST.tool);
@@ -474,12 +568,16 @@ export class DaySession {
   /** Arst lahkub enne aega: uksed kinni, laua taga istuja läheb tagasi ootajate hulka, tänased kõned jäävad vastamata. */
   private leaveEarly(): void {
     this.closed = true;
+    this.visitsClosed = true;
+    this.leftEarly = true;
     this.comingWalkIns.length = 0;
     // Vastu võetud kink jääb ajalukku ka siis, kui otsust ei jõutud teha (audit leiab selle).
     if (this.current && this.bribed) this.s.history.push({ day: this.day.day, caseId: this.current.id, stamp: 'keeldu', correct: true, overBudget: false, bribe: true });
     this.bribed = false;
-    if (this.current) this.queue.unshift(this.current);
+    if (this.current && this.message) this.inbox.unshift(this.message);
+    else if (this.current) this.queue.unshift(this.current);
     this.current = null;
+    this.message = null;
     for (const c of this.calls) {
       if (this.doneCalls.has(c)) continue;
       this.doneCalls.add(c);
@@ -493,11 +591,15 @@ export class DaySession {
   decide(stamp: Stamp, diagnosis?: Diagnosis): DecideResult {
     const c = this.current;
     if (!c) throw new Error('decide(): laua taga pole kedagi (arst võis kõne peale lahkuda)');
+    const message = this.message;
     this.current = null;
+    this.message = null;
+    if (message && stamp === 'vastuvott' && canInvite(message)) return this.invite(message);
     const verdict = evaluate(c, { stamp, diagnosis, tools: [...this.usedTools] }, this.day.diagnosis);
     verdict.effects.forEach((fx) => applyEffects(this.s, fx));
-    const test = stamp === 'saatekiri' && referralKind(c) === 'uuring';
-    const overBudget = test && this.s.budget < 0;
+    if (message) this.result.answered = (this.result.answered ?? 0) + 1;
+    const cost = fundCost(c, stamp);
+    const overBudget = cost > 0 && this.s.budget < 0;
     let vaccine: DecideResult['vaccine'];
     if (c.vaccine && stamp === 'kinnita' && this.s.vaccines > 0) {
       this.s.vaccines--;
@@ -511,7 +613,7 @@ export class DaySession {
     }
     let ownCost = 0;
     if (overBudget) {
-      ownCost = Math.round(Math.min(TEST_COST, -this.s.budget) * OVER_FUND_SHARE);
+      ownCost = Math.round(Math.min(cost, -this.s.budget) * OVER_FUND_SHARE);
       this.result.ownTests = (this.result.ownTests ?? 0) + ownCost;
       this.result.log.push(t('desk.overBudgetLog', { n: ownCost }));
     }
@@ -529,8 +631,19 @@ export class DaySession {
       this.s.stats.correct++;
       this.s.month.correct++;
     } else this.s.stats.wrong++;
-    const citation = verdict.correct ? undefined : this.cite(c.name, verdict.reason ?? t('desk.violation'));
+    const citation = verdict.correct ? undefined : this.cite(c.name, verdict.reason ?? t('desk.violation'), !!message);
     return { verdict, overBudget, ownCost, vaccine, citation };
+  }
+
+  /**
+   * Kiri vajab läbivaatust (või arst eelistab näha): patsient saab aja järgmiseks tööpäevaks ja otsus tehakse siis.
+   * See ei ole viga, aga võtab homme vastuvõtuaega.
+   */
+  private invite(message: PatientCase): DecideResult {
+    this.s.rebooked.push({ caseId: message.id, since: this.day.day });
+    this.result.invited = (this.result.invited ?? 0) + 1;
+    this.result.log.push(t('inbox.invitedLog', { name: message.name }));
+    return { verdict: { correct: true, effects: [] }, overBudget: false, ownCost: 0, invited: true };
   }
 
   /** Kõne, mis pidi täna veel tulema. Kui mängija lõpetab varem, jõuab kell selle kõneni. */
@@ -563,6 +676,33 @@ export class DaySession {
     const before = this.result.rebooked;
     for (const p of left) if (!acute.includes(p)) this.postpone(p);
     if (this.result.rebooked > before) this.result.log.push(t('reschedule.closingLog', { n: this.result.rebooked - before }));
+    this.closeInbox();
     return this.result;
+  }
+
+  /**
+   * Vastamata kirjad: ohtliku murega kirjutaja jäi abita (rikkumine); teised tulevad järgmisel tööpäeval ise kohale
+   * ja on pahased. Kirjad, mis pidid hiljem tulema, tulevad ikkagi (homseks vastuvõtuks).
+   */
+  private closeInbox(): void {
+    const left = [...this.inbox, ...this.comingMessages];
+    this.inbox.length = 0;
+    this.comingMessages.length = 0;
+    if (!left.length) return;
+    this.result.unanswered = left.length;
+    let n = 0;
+    for (const m of left) {
+      if (remoteCorrect(m).includes('kiirabi')) {
+        this.cite(m.name, t('inbox.unansweredAcute'));
+        this.result.unseen++;
+        this.s.month.violations++;
+        applyEffects(this.s, { listSize: UNSEEN_PENALTY });
+        continue;
+      }
+      applyEffects(this.s, { listSize: UNANSWERED_PENALTY });
+      this.s.rebooked.push({ caseId: m.id, since: this.day.day });
+      n++;
+    }
+    if (n) this.result.log.push(t('inbox.unansweredLog', { n }));
   }
 }

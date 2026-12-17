@@ -195,6 +195,28 @@ The point: AI helps a doctor who checks it, and harms someone who can't. Estonia
   - Day 27, if he was helped: he can testify at the hearing (witness `tanel`) against MegaKliinik's claim `ti`.
 - **Simulator.** `Strategy.ai` is `'follow'` (uses every suggestion) or `'expert'` (uses only suggestions that pass their own exam). `tests/balance.test.ts` checks that an 80%-right expert survives at least as often as without AI, and a follower clearly less often.
 
+## Computer work: PADI messages and e-konsult (from day 11)
+
+The point: an Estonian family doctor does much of the work without the patient in the room. Some of the day is visits; the rest is at the computer answering messages, renewing prescriptions and asking specialists through e-konsultatsioon. Many patients never need to come. Sources, checked December 2026:
+
+- Tervisekassa, „E-konsultatsiooni tüüptingimused perearstidele" and „Perearstide infotund 20.04.2023": e-konsultatsioon is a GP's question to a specialist through the health information system, in about 30 specialties. The specialist answers with advice, takes the patient over, or rejects an incomplete request. It is not for emergencies. Service code 3039, 27.46 € in 2023; a rejected request is not paid. The specialty guides (e.g. endocrinology) list the tests that must already be in the record, such as TSH and fT4 for the thyroid.
+- ERR (err.ee/557123): e-konsultatsioon shortens waiting lists because the patient does not have to queue for a visit.
+- Tervisekassa, PADI requirements and terviseportaal „Perearstiabi digiplatvorm säästab aega": through PADI (perearstiabi digiplatvorm) patients send messages, photos, renewal and sick-leave requests to their own practice, signed in with an ID card.
+- ERR (err.ee/1608846061): patients must still be able to reach their GP by phone. Tervisekassa (2020): no medical advice by ordinary e-mail, because the sender cannot be identified.
+
+How it works in the game:
+
+- **Split day** (`src/rules/inbox.ts`). From `INBOX_FROM_DAY` (11), visits end at `VISITS_END` (15:00); the doors close and walk-ins stop. The rest of the day is at the computer, where the clock runs at `INBOX_CLOCK_SPEED`. A day can override this with `visitsEnd` (the epidemic, days 21–25: visits all day, messages only as overtime).
+- **Messages.** A case with `remote: { text, channel?, atMinute?, correct?, wrongReason?, noInvite? }` never sits in the waiting room. Without `atMinute` it is in the inbox in the morning; with it, it arrives at that game minute (Maie mentions it). The 📨 button opens one between patients; after the last patient the next-button opens them in order.
+  - The answer is judged by `remote.correct` (default: the case's `correct`) and `remote.wrongReason`. There are no exam tools. A wrong answer is a citation without a fine (it doesn't count toward the daily fines).
+  - Channel `padi` (default), `epost` (plain e-mail: unverified sender, so health data → KEELDU) or `ekonsult` (a specialist's reply).
+  - A message needs no ID card or follow-up questions. If it has follow-ups, give it an ID card too: it may come in person.
+- **Invite in** (`vastuvott`). The doctor asks the patient to come tomorrow. They return as a booked visit, using the case without `remote` (`inPersonView`), and are decided then with exams. Make it the right answer (`remote.correct: ['vastuvott']`) when only an exam can decide: a sore throat that wants antibiotics. Inviting is allowed (not a mistake) for anything not acute, but costs tomorrow's visit time. It is not allowed for an emergency or with `noInvite` (an e-mail from someone who isn't the patient).
+- **Unanswered at the end of the day.** A message is rebooked like a waiting patient and comes in person (`UNANSWERED_PENALTY`). An emergency message left unanswered is a citation, a violation and `UNSEEN_PENALTY`.
+- **Overtime.** The workday ends at 16:00. Each message opened after that adds `LATE_BURNOUT`. „Go home" leaves the rest for tomorrow.
+- **E-konsult** (stamp `ekonsult`, from day 13). Right for a non-acute question to a specialist when the needed tests are in the digilugu. It costs `EKONSULT_COST` from the uuringufond (rejected: free). Missing tests → SAATEKIRI for the test first (Ines, day 16). Use `referral: 'eriarst'` and `acute: false`. The specialist's answer comes a few days later as an `ifFlag` message on the `ekonsult` channel: Eda (endocrinologist: watch and recheck), Raido (dermatologist: takes him over in 10 days).
+- **Balance.** The simulator's careful player opens mid-day messages between patients and answers the rest after visits. Strategies `inbox: 'ignore'` (never reads: loses the list), `inbox: 'invite'` (invites everything: the next days overflow and the list goes) and `lateMessages: 0` (goes home at four). Content: a full day has about 6–7 booked visits plus 1–3 messages; an invited patient lands on the next day, so put them before a lighter day.
+
 ## Health insurance
 
 ID card expiry doesn't matter to a family doctor, so it is never a reason to refuse. What matters is health insurance (ravikindlustus). From day 2, digilugu shows it in its header: „Ravikindlustus: kehtib", or in red „PUUDUB (alates …)" for a case with `uninsuredSince: 'YYYY-MM-DD'`. The header is the fact `kindlustus`, so a patient's claim can be paired with it in inspect mode.

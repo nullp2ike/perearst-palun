@@ -19,6 +19,7 @@ const HUGO: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must
 const SIGNE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#00b894' };
 const PIRJO: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#6c5ce7', pale: true };
 
+
 export const day16: DayContent = {
   day: 16,
   date: '2027-01-11',
@@ -43,7 +44,7 @@ export const day16: DayContent = {
   ],
   rules: RULES_D16,
   vaccineDelivery: 4,
-  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
+  stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest'],
   digilugu: true,
   diagnosis: true,
@@ -259,6 +260,22 @@ export const day16: DayContent = {
       wrongReason: t('d16.pirjo.wrongReason'),
       onWrong: { listSize: -5 },
       reply: { kinnita: t('d16.pirjo.reply.kinnita'), keeldu: t('d16.pirjo.reply.keeldu') },
+    },
+    {
+      id: 'd16-ines',
+      name: 'Ines Kuslap',
+      look: { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'nutt', shirt: '#5b8c5a', glasses: true },
+      wants: t('d16.ines.wants'),
+      remote: { text: t('d16.ines.remote') },
+      lines: [],
+      documents: [],
+      digilugu: [{ date: '2027-01-05', text: t('d16.ines.digilugu.0'), fact: 'dl.tsh' }],
+      correct: ['saatekiri'],
+      referral: 'uuring',
+      acute: false,
+      wrongReason: t('d16.ines.wrongReason'),
+      onWrong: { listSize: -2 },
+      reply: { saatekiri: t('d16.ines.reply.saatekiri'), ekonsult: t('d16.ines.reply.ekonsult'), keeldu: t('d16.ines.reply.keeldu') },
     },
   ],
   calls: [
