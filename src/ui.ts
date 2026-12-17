@@ -42,6 +42,9 @@ export function makeDraggable(node: HTMLElement, bounds: HTMLElement, getScale: 
     const startY = ev.clientY;
     const ox = node.offsetLeft;
     const oy = node.offsetTop;
+    // Mobiilis on laud madal: paberi saab lugemiseks lükata üles patsiendi kohale (aga mitte ülemise riba alla).
+    const desk = bounds.offsetParent as HTMLElement | null;
+    const minTop = isMobile() && desk ? -Math.max(10, desk.offsetTop - 70) : -10;
     node.classList.add('dragging');
     node.style.zIndex = String(++zTop);
     node.setPointerCapture(ev.pointerId);
@@ -49,7 +52,7 @@ export function makeDraggable(node: HTMLElement, bounds: HTMLElement, getScale: 
       const nx = ox + (e.clientX - startX) / scale;
       const ny = oy + (e.clientY - startY) / scale;
       node.style.left = `${Math.max(-40, Math.min(bounds.clientWidth - 60, nx))}px`;
-      node.style.top = `${Math.max(-10, Math.min(bounds.clientHeight - 40, ny))}px`;
+      node.style.top = `${Math.max(minTop, Math.min(bounds.clientHeight - 40, ny))}px`;
     };
     const up = () => {
       node.classList.remove('dragging');

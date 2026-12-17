@@ -729,8 +729,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         ${d.evidence ? `<button class="btn btn-evidence">${esc(t('desk.copyEvidence'))}</button>` : ''}
       </div>`);
       if (isMobile()) {
-        node.style.left = `${6 + (i % 2) * 196 + Math.floor(i / 2) * 20}px`;
-        node.style.top = `${62 + Math.floor(i / 2) * 150 + (i % 2) * 14}px`;
+        // Kitsas laud: paberid virnas vasakul (paremal on digilugu ja telefon), tööriistad jäävad nende peale.
+        node.style.left = `${6 + i * 18}px`;
+        node.style.top = `${4 + i * 22}px`;
       } else {
         node.style.left = `${24 + (i % 2) * 290 + Math.floor(i / 2) * 40}px`;
         node.style.top = `${158 + Math.floor(i / 2) * 190 + (i % 2) * 18}px`;

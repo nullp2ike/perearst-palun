@@ -552,3 +552,5 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .fu { flex: 1 1 0; min-width: 0; font-size: 11px; padding: 4px 6px; line-height: 1.2; }
 /* Hoiatus tuleb ka avatud akna peale, muidu aegub see nähtamatult */
 .citation { z-index: 950; }
+/* Mobiil: tööriistad ja templid jäävad paberite peale, et neid saaks alati vajutada */
+.mobile .tools, .mobile .remote-bar, .mobile .stampbar { z-index: 2; }
