@@ -14,7 +14,7 @@ export const et = {
   'endel.d2.reply_keeldu': 'Muidugi. Noor arst, uued reeglid. Mina õpetasin teie õppejõude.',
   'endel.d2.reply_kinnita': 'Aitäh, kolleeg. Te mõistate.',
   'endel.d2.followUps.0.question': 'Kus teil selg täpselt valutab?',
-  'endel.d2.followUps.0.answer': 'Nimmes. Seitsmekümne kaheksandal tõstsime operatsioonilauale saja neljakümne kilose metsamehe. Sellest ajast.',
+  'endel.d2.followUps.0.answer': 'Nimmes. Seitsmekümne kaheksandal tõstsime operatsioonilauale sajaneljakümnekilose metsamehe. Sellest ajast.',
   'endel.d2.followUps.1.question': 'Kui mitu tabletti te päevas võtate?',
   'endel.d2.followUps.1.answer': 'Nii palju, kui selg nõuab. Kui pakk otsa saab, aitavad vanad kursusekaaslased Tartus ja Võrus. Me hoiame kokku, saate aru.',
   'endel.d2.followUps.2.question': 'Kas te olete mõelnud, et teil võib olla sõltuvus?',

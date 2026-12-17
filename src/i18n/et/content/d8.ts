@@ -149,7 +149,7 @@ export const d8 = {
   'd8.memo.3': 'Uus: inimesed tulevad ka ilma ajata. Õde räägib nendega ootesaalis ja ütleb teile, mis neil viga on.',
   'd8.memo.4': 'Äge haigestumine (äsja alanud palavik, äge valu, vigastus) või elu ohus → võtke vastu samal päeval. Muu mure (tõend, kauaaegne vaev, analüüsid) → andke aeg 5 tööpäeva jooksul.',
   'd8.rules.3': 'Ilma ajata tulija: äge haigestumine (äsja alanud palavik, äge valu, vigastus) või elu ohus → võta vastu samal päeval. Muu mure (tõend, kauaaegne vaev, analüüside arutamine) → anna aeg 5 tööpäeva jooksul.',
-  'd8.rules.4': 'Kes kella neljaks vastu võtmata jääb, saab õelt uue aja järgmiseks tööpäevaks. Ägeda murega patsient, kes jääb abita, on rikkumine. Üle 5 tööpäeva ei tohi keegi oodata.',
+  'd8.rules.4': 'Kes vastuvõtu lõpuks vastu võtmata jääb, saab õelt uue aja järgmiseks tööpäevaks. Ägeda murega patsient, kes jääb abita, on rikkumine. Üle 5 tööpäeva ei tohi keegi oodata.',
   'd8.memo.5': 'Uus: ootesaali nimekiri. Kui päev venib, võib õde anda ootajale uue aja järgmiseks tööpäevaks. Ägeda murega inimest koju saata ei tohi.',
   'd8.robin.companion': 'ema Kaisa',
   'd8.robin.wants': 'lapse hooldusleht',

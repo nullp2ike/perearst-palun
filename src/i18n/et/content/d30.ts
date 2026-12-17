@@ -7,7 +7,7 @@ export const d30 = {
   'd30.newspaper.headline': 'TÄNA TOOMPEAL: PEREARST VS. MEGAKLIINIK',
   'd30.newspaper.sub': 'Kell 13 algab sotsiaalkomisjoni kuulamine omandipiirangu kaotamise üle. Hääletus toimub kohe pärast seda. Otseülekanne kõikides kanalites, ka MegaÄpis.',
   'd30.newspaper.side.0': 'MegaKliiniku esikaanereklaam: „Tervis on lihtne." Väikses kirjas: „Tingimused kehtivad. Tingimused muutuvad."',
-  'd30.newspaper.side.1': 'Lõuna Kaja: „Jaanuar ühes praksises" — loe, mis juhtus, kui perearst ütles ei.',
+  'd30.newspaper.side.1': 'Lõuna Kaja: „Täna otsustatakse, kas sinu perearst jääb sinu perearstiks." Toimetus lubab kuulamisest otseblogi.',
   'd30.newspaper.side.2': 'Ministeerium: „Me oleme neutraalsed." Ministeeriumi nõunik on kuulamisel MegaKliiniku kõrval.',
   'd30.newspaper.side.3': 'Ilmateade: selge, külm ja tuuline. Toompeal on kõik kolm korraga.',
   'd30.memoTitle': 'Viimane hommik enne kuulamist',

@@ -51,6 +51,17 @@ export class HearingSession {
     this.claims = claimsFor(s);
     this.evidence = heldEvidence(s);
     this.witnesses = heldWitnesses(s);
+    // Pooleli kuulamine (leht laaditi uuesti): antud vastused jäävad kehtima.
+    try {
+      for (const a of s.hearingAnswers ?? []) this.present(a);
+    } catch {
+      // Salvestus ei sobi enam (nt sisu muutus) — alusta puhtalt.
+      this.used.clear();
+      this.outcomes.length = 0;
+      this.i = 0;
+      this.wrong = 0;
+      delete s.hearingAnswers;
+    }
   }
 
   get current(): Claim | undefined {

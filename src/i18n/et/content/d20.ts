@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day20.ts
 // Päev 20: üksikpatsiendid, memo, ajaleht, kõned.
 export const d20 = {
-  'd20.rules.1': 'Kell 16 läheb uks kinni. Iga ootesaali jäänud patsient läheb sel õhtul suurema tõenäosusega üle tee.',
+  'd20.rules.1': 'Vastuvõtu lõpus läheb uks kinni. Iga ägeda murega patsient, kes jääb abita, läheb sel õhtul suurema tõenäosusega üle tee.',
   'd20.weekday': 'Reede',
   'd20.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd20.newspaper.headline': 'Riigikogu kutsub: omandipiirangu kuulamine on 29. jaanuaril',
@@ -37,7 +37,7 @@ export const d20 = {
   'd20.memoTitle': 'Terviseamet · Nädala lõpp ja gripi hoiatus',
   'd20.memo.0': 'Järgmisel nädalal on oodata gripiepideemiat. Puhka nädalavahetusel.',
   'd20.memo.1': 'Täna kehtivad kõik varasemad reeglid: vaktsiinid, avaldused, antibiootikumid, hoolduslehed, relvaload, topeltretseptid.',
-  'd20.memo.2': 'Ootesaali jäänud patsiendid on MegaKliinikule kõige lihtsam saak. Võta võimalusel kõik vastu.',
+  'd20.memo.2': 'Abita jäänud ägeda murega patsiendid on MegaKliinikule kõige lihtsam saak. Võta võimalusel kõik vastu.',
   'd20.aino.wants': 'gripivaktsiin',
   'd20.aino.lines.0.text': 'Tere. Täitsin kaks nädalat tagasi kuuskümmend viis! Nüüd on vaktsiin tasuta, eks?',
   'd20.aino.lines.1.text': 'Merike, mu õde, ütles, et teil on hea käsi. Tema kirjutas teile oma sapikividest.',

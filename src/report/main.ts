@@ -8,7 +8,7 @@ import { DAYS } from '../content/days';
 import { ENDINGS } from '../content/endings';
 import { DIAGNOSIS_LABEL, STAMP_LABEL, TOOL_LABEL } from '../content/reference';
 import type { Effects, PatientCase, PhoneCall, Stamp } from '../content/types';
-import { BASE_FEE, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, FUND, QUALITY } from '../rules/economy';
+import { BASE_FEE, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, EVENING_HOURS_BURNOUT, FUND, NURSE, QUALITY } from '../rules/economy';
 import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
 import { CHECKED, CONDITIONS, HELPLINES } from '../content/mentalHealth';
 import { AI_BLIND_FLAG, AI_FROM_DAY, aiRight } from '../rules/ai';
@@ -303,8 +303,9 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     [`Vote (${VOTE.seats} seats, ${VOTE.majority} keeps the restriction)`, [
       ['Starting votes to keep', String(VOTE.baseAgainst)],
       ['Wrong evidence', `−${VOTE.perWrong} each`],
-      ['Allies', `+${VOTE.perAlly} each`],
-      ['Evidence sent to the press', `+${VOTE.media}`],
+      ['Allies', `+${VOTE.perAlly} each, at most +${VOTE.allyMax}`],
+      ['Evidence sent to the press', `+${VOTE.media}; Kertu's second article +${VOTE.media2}`],
+      ['Speech prepared', `+${VOTE.speech}`],
       ['List size', `±1 per ${VOTE.listStep} patients from ${VOTE.listBase}`],
       ['Audit risk', `−1 per ${VOTE.auditStep} points`],
       ['Hearing day', String(HEARING_DAY)],
@@ -322,7 +323,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     ['Waiting times', [
       ['Rule', 'Tervisekassa: an acute problem is seen the same day, anything else within 5 working days'],
       ['Acute', 'derived from the case: sick note, fever, emergency, an acute diagnosis, a date in the papers from the last 10 days (30-day and 48-hour rules); a case can override it'],
-      ['At 16:00', `non-acute patients still waiting get a new time and come first next working day, same case. Acute ones left unseen: citation, list ${UNSEEN_PENALTY}, a violation`],
+      ['When visits end', `(${fmtClock(VISITS_END)} from day ${INBOX_FROM_DAY}, 16:00 before that and on epidemic days) non-acute patients still waiting get a new time and come first next working day, same case. Acute ones left unseen: citation, list ${UNSEEN_PENALTY}, a violation`],
       ['Waiting room list', `from day ${RESCHEDULE_FROM_DAY}: send a waiting patient home with a new time (${COST.triage} game min). Acute: citation, list ${UNSEEN_PENALTY}, a violation`],
       ['Postponed again', `list ${POSTPONE_PENALTY} each time`],
       ['Waited too long', `over ${MAX_WAIT_DAYS} working days: leaves the list (${WAITED_TOO_LONG.listSize}), complains (audit risk +${WAITED_TOO_LONG.auditRisk}), a violation`],
@@ -397,7 +398,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Help lines', HELPLINES.map((h) => `${h.number} ${h.name} (${h.hours})`).join(' · ')],
       ...mhCases.map(({ day, c }) => [`D${day}`, `${c.name}: ${CONDITIONS[c.condition!].title}`] as [string, string]),
     ]],
-    ['Mistakes', [['Citations', `first 2 per day: warning; then ${citationFine(2)} € each (wrong answers to messages: warning only, not counted)`], ['Burnout', '+4 every day, more from hunger and a sick child']]],
+    ['Mistakes', [['Citations', `first 2 per day: warning; then ${citationFine(2)} € each (wrong answers to messages: warning only, not counted)`], ['Burnout', `+4 every day, +${NURSE.agencyBurnout} with an agency nurse, +${EVENING_HOURS_BURNOUT} with evening hours; more from hunger and a sick child`]]],
   ];
   $('mech').innerHTML = mech.map(([h, rows]) => `<div><h3>${esc(h)}</h3><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('');
 

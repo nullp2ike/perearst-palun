@@ -103,7 +103,7 @@ export const raivo: Arc = {
       ],
       digilugu: [
         { date: '2026-12-28', text: t('raivo.d13.digilugu.0.text'), fact: 'dl.haigla' },
-        { date: '2027-01-02', text: t('raivo.d13.digilugu.1.text') },
+        { date: '2027-01-04', text: t('raivo.d13.digilugu.1.text') },
       ],
       discrepancies: [
         { facts: ['avaldus.kood', 'id.kood'], question: t('raivo.d13.discrepancies.0.question'), answer: t('raivo.d13.discrepancies.0.answer') },
@@ -138,7 +138,7 @@ export const raivo: Arc = {
       ],
       digilugu: [
         { date: '2026-12-28', text: t('raivo.d30.digilugu.0.text') },
-        { date: '2027-01-02', text: t('raivo.d30.digilugu.1.text'), fact: 'dl.amlodipiin' },
+        { date: '2027-01-04', text: t('raivo.d30.digilugu.1.text'), fact: 'dl.amlodipiin' },
       ],
       exam: {
         vererohk: { result: t('raivo.d30.exam.vererohk.result'), fact: 'exam.rr' },

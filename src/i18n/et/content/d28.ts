@@ -197,7 +197,7 @@ export const d28 = {
   'd28.helmi.followUps.0.question': 'Proua Kütt, mis päev täna on?',
   'd28.helmi.followUps.0.answer': 'Täna on… pühapäev. Ei, laupäev. Ma ei vaata enam kalendrit, mul pole ju kuhugi minna.',
   'd28.helmi.followUps.1.question': 'Kui kaua see on kestnud?',
-  'd28.helmi.followUps.1.answer': 'Aasta? Alguses ainult nimed. Eile küsis ta, kas isa tuleb õhtusöögiks. Isa suri 2009.',
+  'd28.helmi.followUps.1.answer': 'Aasta? Alguses ainult nimed. Eile küsis ta, kas isa tuleb õhtusöögiks. Isa suri 2009. aastal.',
   'd28.helmi.followUps.2.question': 'Kas ta ise sööb ja peseb?',
   'd28.helmi.followUps.2.answer': 'Söögi toon mina. Pesemisega saab veel hakkama. Ma arvan.',
   'd28.helmi.wrongReason': 'Mälutest 1/5 ja analüüsid on ravitavad põhjused välistanud: mäluhäire vajab neuroloogi. Õige oli SAATEKIRI.',

@@ -58,7 +58,7 @@ export const et = {
   'urmas.d26.documents.1.fields.4.value': 'Ei',
   'urmas.d26.documents.1.title': 'EST-Q2 küsimustik (täidetud ootesaalis)',
   'urmas.d26.documents.2.reason': 'Meeleolu langus pärast infarkti',
-  'urmas.d26.digilugu.0.text': 'Äge müokardiinfarkt, stent. Statiin, aspiriin, beetablokaator',
+  'urmas.d26.digilugu.0.text': 'Äge müokardiinfarkt, stent. Statiin, aspiriin, klopidogreel, beetablokaator',
   'urmas.d26.digilugu.1.text': 'Kardioloog: taastumine hea',
   'urmas.d26.exam.vererohk.result': '128/78 mmHg',
   'urmas.d26.exam.kraadiklaas.result': '36,5 °C',
@@ -71,7 +71,7 @@ export const et = {
   'urmas.d26.followUps.2.question': 'Kas räägite sellest naisega?',
   'urmas.d26.followUps.2.answer': 'Tema rääkis minuga. Ma kuulasin. See oli esimene kord kolmekümne aasta jooksul.',
   'urmas.d26.wrongReason': 'EST-Q depressiooni skoor 16 on üle 12 — infarktijärgne depressioon vajab lehte ja ravi.',
-  'urmas.d26.reply.kinnita': 'Aitäh. Te päästsite mu südame ja nüüd… noh. Ülejäänud mu.',
+  'urmas.d26.reply.kinnita': 'Aitäh. Te päästsite mu südame ja nüüd… noh. Nüüd ülejäänud minu.',
   'urmas.d26.reply.keeldu': 'Selge. Süda on korras, järelikult olen mina ka. Nii see vist käib.',
   'urmas.fate3': 'Urmas Kivi elab ja kõnnib iga päev viis kilomeetrit. Kevadel hakkas ta käima ka psühholoogi juures. „Süda oli kergem parandada," ütleb ta. „Aga ka teine sai korda."',
 };

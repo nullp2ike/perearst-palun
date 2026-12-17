@@ -84,6 +84,6 @@ export const et = {
   'asta.d12.wrongReason': 'Asta on 74 — tasuta vaktsiin oli talle ette nähtud.',
   'asta.d12.bribe.item': 'Kümme muna',
   'asta.d12.bribe.text': 'Papist karbis, igaühel pliiatsiga kuupäev ja kana nimi.',
-  'asta.d12.reply.kinnita': 'Valus ei olnudki! Doktor Kuusk ütles alati, et valus on. Ta valetas, et ma rohkem kardaks.',
+  'asta.d12.reply.kinnita': 'Valus ei olnudki! Doktor Kuusk ütles alati, et valus on. Ta valetas, et ma rohkem kardaksin.',
   'asta.d12.reply.keeldu': 'Kuidas? Ma olen ju vana!',
 };

@@ -304,12 +304,15 @@ export class DaySession {
       return { patient: p };
     }
     applyEffects(this.s, w.onBooked);
-    this.result.log.push(t('walkin.bookLog', { name: p.name }));
     if (!w.sameDay) {
+      this.result.log.push(t('walkin.bookLog', { name: p.name }));
       // Aeg järgmiseks tööpäevaks: ta tuleb hommikul esimesena tagasi, sama murega.
       this.s.rebooked.push({ caseId: p.id, since: this.day.day });
       return { patient: p };
     }
+    // Ägeda murega inimene ei tule homme tagasi: ta jäi täna abita (läheb arvesse ka üleostmisel).
+    this.result.log.push(t('walkin.sentAwayLog', { name: p.name }));
+    this.result.unseen++;
     this.s.month.violations++;
     return { patient: p, citation: this.cite(p.name, w.wrongReason ?? t('walkin.wrongReason')) };
   }

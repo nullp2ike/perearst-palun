@@ -13,7 +13,7 @@ export const et = {
   'hilda.d2.followUps.0.question': 'Kas te ise ei saaks digiretsepti arvutist tellida?',
   'hilda.d2.followUps.0.answer': 'Kullake, mul on telefon, millel on suured nupud. Ma ütlen Heljule, et uus doktor saadab vanainimesed arvuti taha.',
   'hilda.d2.followUps.1.question': 'Kas te võtate seda rohtu iga päev?',
-  'hilda.d2.followUps.1.answer': 'Iga hommik, pudrukausi kõrvale. Pakk on köögilaual, et ma ei unustaks. Kaks tükki on veel alles.',
+  'hilda.d2.followUps.1.answer': 'Iga hommik, pudrukausi kõrvale. Pakk on köögilaual, et ma ei unustaks. Eile võtsin viimase.',
   'hilda.d2.followUps.2.question': 'Kas te mõõdate kodus vererõhku?',
   'hilda.d2.followUps.2.answer': 'Poeg tõi Soomest aparaadi. Aga see räägib soome keelt, nii et ma ei julge sellele vajutada.',
   'hilda.d4.wants': 'saatekiri kardioloogile',

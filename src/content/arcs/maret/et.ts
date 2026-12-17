@@ -45,7 +45,7 @@ export const et = {
   'maret.d23.reply.keeldu': 'Mitte midagi? Mul on astma… Kas see ei loe?',
   'maret.note_vaktsineeritud': 'Maret Kukk saatis sõnumi: „Lugesin infolehe kaks korda läbi. Kõik oli õige. Aitäh, et seletasite."',
   'maret.fate.vaktsineeritud': 'Maret Kukk ei jäänud talvel haigeks, kuigi trammis köhisid kõik. Ta hoiab eestikeelset infolehte käekotis ja näitab seda igaühele, kes vaktsiini kardab.',
-  'maret.fate.ravita': 'Maret põdes gripi ilma rohuta ja astma läks nii hulluks, et ta oli kaks nädalat haiglas. Nüüd kannab ta trammis maski ja ei usu enam kedagi.',
+  'maret.fate.ravita': 'Maret põdes gripi ilma rohuta ja astma läks nii hulluks, et ta oli kaks nädalat haiglas. Nüüd kannab ta trammis maski ega usu enam kedagi.',
   'maret.fate.solvunud': 'Maret ei tulnud enam vaktsiinijutuga sinu juurde. Ta ütles sõbrannadele, et arst ei viitsinud talle midagi seletada.',
   'maret.fate.haige': 'Maret põdes gripi rohuga läbi. Astma pidas vastu. Sügisel küsis ta ise vaktsiini: „Eestikeelse pakendiga, kui saab."',
 };

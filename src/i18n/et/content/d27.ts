@@ -179,7 +179,7 @@ export const d27 = {
   'd27.resistance.kone.desc': 'Esimene versioon on 40 minutit. Teine 25. Kolmas 15, aga ilma ühegi naljata. Neljas 15, ühe naljaga. Sa jätad neljanda.',
   'd27.eveningNote': 'Õhtul seisab su laual kaks kausta: patsientide kaardid ja tõendid Riigikogu jaoks. Mõlemad on paksud. Ühes on inimesed, teises nende kaitse.',
   // Vaimne tervis
-  'd27.aleks.companion': 'õde Brigitta',
+  'd27.aleks.companion': 'Aleksi õde Brigitta',
   'd27.aleks.wants': 'unerohtu',
   'd27.aleks.lines.0.text': 'Tere. Aleks ei ole kaks nädalat korralikult maganud. Ta ei käi enam ülikoolis. Ta istub pimedas, kardinad kinni.',
   'd27.aleks.lines.1.text': 'Mul on vaja ainult unerohtu. Ja et te telefoni ära paneksite. Nad kuulavad.',
@@ -252,6 +252,6 @@ export const d27 = {
   'd27.joosep.followUps.2.answer': 'Nagu ikka. Sellega olen harjunud.',
   'd27.joosep.wrongReason': 'EST-Q depressiooni skoor 14, enesetapumõtteid pole ja pensionär lehte ei vaja: õige oli SAATEKIRI vaimse tervise õele.',
   'd27.joosep.reply.saatekiri': 'Õde tahab minuga rääkida? …Ma panen siis jälle pintsaku selga. Aitäh, doktor.',
-  'd27.joosep.reply.kinnita': 'Leht? Mul pole ju tööd, kust ära olla. Aga aitäh.',
+  'd27.joosep.reply.kinnita': 'Unerohi? Hästi. Vähemalt öö läheb kiiremini.',
   'd27.joosep.reply.keeldu': 'Muidugi. Teil on tähtsamaid patsiente.',
 };

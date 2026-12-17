@@ -25,7 +25,7 @@ export const et = {
   'renate.call_d4.opt2_label': 'Ma… vaatan selle üle.',
   'renate.call_d4.opt2_reply': 'Palun vaadake. Meie raamatupidaja juba vaatas.',
   'renate.call_d4.ignore': 'Renate Sepa tööandja helistas. Vastamata — aga Tervisekassa sai nende kirja kätte.',
-  'renate.fate1': 'Renate tagantjärele haigusleht ja Tenerife pildid jõudsid Tervisekassasse. Tööandja nõudis haigushüvitise tagasi, Tervisekassa küsis sinult seletuskirja. Renate küsib nüüd, kas saaks ka jaanuari eest.',
+  'renate.fate1': 'Renatele tagantjärele antud haigusleht ja Tenerife pildid jõudsid Tervisekassasse. Tööandja nõudis haigushüvitise tagasi, Tervisekassa küsis sinult seletuskirja. Renate küsib nüüd, kas saaks ka jaanuari eest.',
   'renate.fate2': 'Renate võttis kolm päeva palgata puhkust ja tunnistas ülemusele Tenerife üles. Ülemus naeris ja andis järgmiseks reisiks soovituse: „Osta tühistamiskindlustus."',
   'renate.fate3': 'Renate vormistas eelmise nädala palgata puhkuseks. Päevitus kulus maha, ülemuse kahtlus mitte.',
 };

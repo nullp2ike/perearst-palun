@@ -47,47 +47,54 @@ const getScale = () => scale;
  * Iga vastus ja tulemus salvestatakse kohe; kui audit mängu lõpetab, kustutatakse salvestus kohe — lehe uuesti
  * laadimine ei too tegevusluba tagasi.
  */
-async function auditIfNeeded(s: GameState, store: (s: GameState) => void, forget: () => void): Promise<string | undefined> {
+async function auditIfNeeded(s: GameState, store: (s: GameState) => void): Promise<string | undefined> {
   if (!needsAudit(s)) return undefined;
-  await runAudit(stage, s, (st) => (checkEnding(st) ? forget() : store(st)));
+  await runAudit(stage, s, (st) => store(withEnding(st, checkEnding(st))));
   return checkEnding(s);
+}
+
+/** Mäng lõppes: salvestus jääb alles, kuni mängija on lõpu ära näinud (uuesti laadimine näitab sama lõppu). */
+function withEnding(s: GameState, end: string | undefined): GameState {
+  return end ? { ...s, shownEnding: end } : s;
 }
 
 /** `persist: false` (eelvaated) ei kirjuta ega kustuta salvestust. */
 async function play(s: GameState, persist = true) {
   const store = persist ? save : () => {};
   const forget = persist ? clearSave : () => {};
+  /** Lõpp ekraanile; salvestus kustutatakse alles siis, kui mängija on lõpust edasi läinud. */
+  const finish = async (end: string) => {
+    store(withEnding(s, end));
+    await runEnding(stage, end, s);
+    forget();
+  };
+  if (s.shownEnding) return finish(s.shownEnding);
   while (s.day <= DAYS.length) {
     const day = DAYS[s.day - 1];
     await runMorning(stage, day);
-    const audited = await auditIfNeeded(s, store, forget);
-    if (audited) {
-      forget();
-      await runEnding(stage, audited, s);
-      return;
-    }
+    const audited = await auditIfNeeded(s, store);
+    if (audited) return finish(audited);
     const result = await runDesk(stage, s, day, getScale);
-    // Õhtu tulemus salvestatakse kohe (järgmise päeva algusena) või, kui mäng lõppes, kustutatakse salvestus:
+    // Õhtu tulemus salvestatakse kohe (järgmise päeva algusena või lõpuna):
     // lehe uuesti laadimine ööekraanil ei lase päeva uuesti mängida.
-    await runEvening(stage, s, day, result, (st) => (checkEnding(st) ? forget() : store({ ...st, day: st.day + 1 })));
+    await runEvening(stage, s, day, result, (st) => {
+      const e = checkEnding(st);
+      store(e ? withEnding(st, e) : { ...st, day: st.day + 1 });
+    });
     const end = checkEnding(s);
-    if (end) {
-      forget();
-      await runEnding(stage, end, s);
-      return;
-    }
+    if (end) return finish(end);
     s.day++;
     store(s);
   }
   s.day = DAYS.length;
+  // Kuulamise ja viimase auditi ajal salvestatakse „kampaania läbi" seisuna (päev 31), et uuesti laadimine ei
+  // kordaks viimast tööpäeva; kuulamise vastused ja hääletuse tulemus jäävad salvestusse.
+  const storeAfter = (st: GameState) => store({ ...st, day: DAYS.length + 1 });
   // Kampaania lõpus (päev HEARING_DAY) otsustavad kuulamine ja hääletus lõpu. Kuulamine on viimase päeva
   // pärastlõunal, enne järgmise hommiku auditit: komisjon näeb auditiriski sellisena, nagu see päeva lõpus oli.
-  const end = DAYS.length >= HEARING_DAY ? await runHearing(stage, s) : 'jatkub';
-  // Pooleli viimane audit salvestatakse „kampaania läbi" seisuna (päev 31), et uuesti laadimine ei kordaks viimast
-  // tööpäeva. Pärast tulemust on mäng niikuinii läbi, nii et salvestus kustutatakse.
-  const audited = await auditIfNeeded(s, (st) => (st.auditAnswers ? store({ ...st, day: DAYS.length + 1 }) : forget()), forget);
-  forget();
-  await runEnding(stage, audited ?? end, s);
+  const end = s.hearingEnding ?? (DAYS.length >= HEARING_DAY ? await runHearing(stage, s, storeAfter) : 'jatkub');
+  const audited = await auditIfNeeded(s, storeAfter);
+  return finish(audited ?? end);
 }
 
 /** Peidetud eelvaade `?kuulamine`: simuleeritud aktivisti 5 päeva lõppseis → kuulamine → lõpp. Salvestust ei puututa. */
@@ -127,6 +134,8 @@ async function main() {
   for (;;) {
     const saved = load();
     const choice = await runTitle(stage, !!saved);
+    // Uus mäng asendab vana salvestuse kohe (muidu pakuks uuesti laadimine esimesel päeval vana mängu jätkamist).
+    if (choice !== 'continue') clearSave();
     await play(choice === 'continue' && saved ? saved : newGame(randomSeed()));
   }
 }

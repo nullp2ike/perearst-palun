@@ -1,3 +1,4 @@
+import type { Answer } from '../rules/hearing';
 import type { Diagnosis, Effects, Stamp } from '../content/types';
 import type { ConditionId } from '../content/mentalHealth';
 
@@ -43,6 +44,12 @@ export interface GameState {
   /** Selle kuu kvaliteedinäitajad: kuu viimasel tööpäeval maksab Tervisekassa nende järgi kvaliteeditasu. */
   month: MonthStats;
   pendingEnding?: string;
+  /** Kuulamisel antud vastused (lehe uuesti laadimine ei lase kuulamist uuesti teha). */
+  hearingAnswers?: Answer[];
+  /** Hääletuse tulemus (lõpu id), kui kuulamine on läbi. */
+  hearingEnding?: string;
+  /** Mäng on läbi ja see lõpp on ekraanil: uuesti laadimine näitab sama lõppu. */
+  shownEnding?: string;
   stats: { correct: number; wrong: number; seen: number };
   /** Kõik otsused (auditi jaoks). */
   history: DecisionRecord[];

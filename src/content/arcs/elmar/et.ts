@@ -45,6 +45,6 @@ export const et = {
   'elmar.note_vaktsineeritud': 'Elmar Vahtra helistas Maiele: „Öelge doktorile, et ma tegin selle süsti. Buss läks ära, aga järgmine tuli."',
   'elmar.fate.vaktsineeritud': 'Elmar Vahtra ei jäänud talvel haigeks. Ta jalutab koeraga iga päev kaks ringi ja saadab nüüd bussipeatuses teisi vaktsiinile: „Need doosid on teie jaoks."',
   'elmar.fate.ravita': 'Elmar läks koju ja kukkus kaks päeva hiljem köögis kokku. Naaber kutsus kiirabi. Ta jäi ellu, aga koer elab nüüd naabri juures.',
-  'elmar.fate.solvunud': 'Elmar ei tulnud enam sinu juurde. Ta ütles, et kui teda hirmutama hakatakse, käib ta parem üldse arstita.',
+  'elmar.fate.solvunud': 'Elmar ei tulnud enam sinu juurde. Ta ütles, et kui teda hirmutama hakatakse, käib ta pigem üldse arstita.',
   'elmar.fate.haiglas': 'Elmar oli kopsupõletikuga kaks nädalat haiglas ja naaber hoidis koera. Sügisel tuli Elmar esimesena vaktsiinile: „Ma ei taha enam kellegi voodit võtta."',
 };

@@ -7,7 +7,7 @@ import type { GameState } from '../state/gameState';
 import { el, esc } from '../ui';
 
 /** Riigikogu kuulamine ja hääletus. Tagastab lõpu id. */
-export function runHearing(root: HTMLElement, s: GameState): Promise<string> {
+export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState) => void = () => {}): Promise<string> {
   const ses = new HearingSession(s);
   return new Promise((resolve) => {
     const scene = el(`
@@ -79,6 +79,8 @@ export function runHearing(root: HTMLElement, s: GameState): Promise<string> {
       if (performance.now() < lockUntil) return;
       const c = ses.current!;
       const res = ses.present(a);
+      s.hearingAnswers = [...(s.hearingAnswers ?? []), a];
+      store(s);
       if (res.outcome === 'wrong') {
         if (a.kind === 'evidence') tried.add(a.id);
         lockUntil = performance.now() + 400;
@@ -94,16 +96,20 @@ export function runHearing(root: HTMLElement, s: GameState): Promise<string> {
       nextBtn.classList.remove('hidden');
     }
 
+    // Topeltklõpsu teine klõps („Alusta"/„Järgmine" järel) ei tohi tabada uut väidet: sama koha peale ilmub kaart või „Vaikin".
+    const doubled = (e: MouseEvent) => e.detail > 1;
     evBox.addEventListener('click', (e) => {
+      if (doubled(e)) return;
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-ev]');
       if (b && !b.disabled) answer({ kind: 'evidence', id: b.dataset.ev! });
     });
     witBox.addEventListener('click', (e) => {
+      if (doubled(e)) return;
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-w]');
       if (b && !b.disabled) answer({ kind: 'witness', id: b.dataset.w! });
     });
-    silentBtn.addEventListener('click', () => answer({ kind: 'silent' }));
-    nextBtn.addEventListener('click', () => (ses.done ? showVote() : renderClaim()));
+    silentBtn.addEventListener('click', (e) => !doubled(e) && answer({ kind: 'silent' }));
+    nextBtn.addEventListener('click', (e) => !doubled(e) && (ses.done ? showVote() : renderClaim()));
 
     function showVote() {
       const v = tallyVote(s, ses.result());
@@ -119,7 +125,9 @@ export function runHearing(root: HTMLElement, s: GameState): Promise<string> {
         </div>`;
       scene.querySelector('.vote-continue')!.addEventListener('click', () => {
         scene.remove();
-        resolve(voteEnding(s, v));
+        s.hearingEnding = voteEnding(s, v);
+        store(s);
+        resolve(s.hearingEnding);
       });
     }
 

@@ -187,3 +187,33 @@ describe('teise ülevaatuse parandused', () => {
     expect(endingText(ENDINGS.loobusid, ['hilda_suri'])).not.toContain('Hilda');
   });
 });
+
+describe('kolmanda ülevaatuse parandused', () => {
+  it('pooleli kuulamine jätkub salvestatud vastustest (uuesti laadimine ei lase kuulamist uuesti teha)', () => {
+    const s = withFlags();
+    const first = new HearingSession(s);
+    first.present({ kind: 'silent' });
+    first.present({ kind: 'silent' });
+    s.hearingAnswers = [{ kind: 'silent' }, { kind: 'silent' }];
+    const again = new HearingSession(s);
+    expect(again.result().outcomes.length).toBe(2);
+    expect(again.current).toBe(first.current);
+  });
+
+  it('sobimatu kuulamise salvestus ei murra kuulamist', () => {
+    const s = withFlags();
+    s.hearingAnswers = [{ kind: 'evidence', id: 'pole-olemas' }];
+    const ses = new HearingSession(s);
+    expect(ses.result().outcomes.length).toBe(0);
+    expect(s.hearingAnswers).toBeUndefined();
+  });
+
+  it('ära saadetud ägeda murega tulija on abita jäänud, mitte „sai aja"', () => {
+    const d12 = DAYS.find((d) => d.day === 12)!;
+    const ses = new DaySession(newGame(0), { ...d12, calls: [] });
+    ses.advance(45);
+    const r = ses.triage('aeg')!;
+    expect(r.citation).toBeDefined();
+    expect(ses.result.unseen).toBe(1);
+  });
+});

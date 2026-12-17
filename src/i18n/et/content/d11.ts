@@ -2,7 +2,7 @@
 // Päev 11: üksikpatsiendid, memo, ajaleht, kõned.
 export const d11 = {
   'd11.rules.1': 'Erakliiniku paberil olev tulemus kehtib ainult siis, kui see on ka digiloos.',
-  'd11.rules.3': 'Vastuvõtt kestab 15:00-ni. Pärast seda on arvutitöö: PADI kirjad. Vasta igaühele või kutsu vastuvõtule.',
+  'd11.rules.3': 'Vastuvõtt kestab 15:00-ni (epideemia ajal kauem, vaata päeva memo). Pärast seda on arvutitöö: PADI kirjad. Vasta igaühele või kutsu vastuvõtule.',
   'd11.rules.4': 'Kirja peal kehtivad samad reeglid nagu kabinetis. Rinnavalu, hingeldus, mittekaduv lööve → KIIRABI ka kirja peale. Vaatlust vajav mure → KUTSU VASTUVÕTULE.',
   'd11.rules.2': 'Patsient, kes on digiloo järgi teise nimistusse üle läinud, ei ole enam sinu patsient: lehte ega saatekirja ei anna. Kui elu on ohus → ikka KIIRABI.',
   'd11.weekday': 'Esmaspäev',
@@ -164,7 +164,7 @@ export const d11 = {
   'd11.calls.0.options.1.reply': 'Võib-olla. Aga probleeme on sul niikuinii. Nüüd on sul ka lugejad.',
   'd11.calls.0.ignore.note': 'Kertu jättis sõnumi: „Lugu ilmus! Esileht!" Ootesaalis loeb keegi seda ajalehte.',
   'd11.resistance.ohtune.label': 'Ava õhtune vastuvõtt (teisipäeviti ja neljapäeviti kuni 20)',
-  'd11.resistance.ohtune.desc': 'Töötavad inimesed ei pea enam üle tee minema. Sina töötad kauem — iga õhtu väsitab natuke rohkem.',
+  'd11.resistance.ohtune.desc': 'Töötavad inimesed ei pea enam üle tee minema. Sina töötad kauem ja see väsitab iga päev natuke.',
   'd11.resistance.maie.label': 'Maie helistab kroonilistele haigetele',
   'd11.resistance.maie.desc': '„Tere, siin õde Maie. Me oleme ikka siin." Kolmkümmend kõnet, igaühes küsimus lapselaste kohta.',
   'd11.eveningNote': 'Õde Maie vaatab aknast üle tee: „Neil on uksel turvamees. Meil on uksel mina." Ta ei tundu muretsevat. Peaaegu.',
