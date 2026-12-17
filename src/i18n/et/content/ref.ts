@@ -62,7 +62,7 @@ export const ref = {
   'ref.dxChart.11.signs': 'Hoogudena hirm, südamekloppimine, õhupuudus või pigistus rinnus, aga südamehaigus on välistatud (EMO, EKG digiloos) ja praegu valu ei ole.',
   'ref.dxChart.11.action': 'SAATEKIRI (vaimse tervise õde või psühholoog, tasuta)',
   'ref.dxChart.12.signs': 'Söömishäire, enesevigastamine, mäluhäire või psühhoos (hääled, jälitamise veendumus).',
-  'ref.dxChart.12.action': 'SAATEKIRI (vt reeglid); psühhoos või oht elule → KIIRABI',
+  'ref.dxChart.12.action': 'SAATEKIRI (vt reeglid); psühhoos → KIIRABI. Enesetapumõtted: vt „Depressioon / kurnatus"',
   'ref.idHelp.0': 'Isikukoodi 1. number näitab sünnisajandit: 3 ja 4 = 1900–1999, 5 ja 6 = 2000 ja hiljem.',
   'ref.idHelp.1': 'Numbrid 2–7: sünnikuupäev kujul AAKKPP.',
   'ref.idHelp.2': 'Näide: 38503150123 → sündinud 15.03.1985.',

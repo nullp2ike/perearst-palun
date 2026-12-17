@@ -14,7 +14,7 @@ const URMO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, h
 const MILVI: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#c0392b', glasses: true };
 const AHTO: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#2c3e50', pale: true, beard: true };
 const GRETE: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#ff9ff3' };
-const KAAREL: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#3d5a80', pale: true };
+const KAAREL: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#3d5a80', pale: true };
 const KARMO: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'luhike', shirt: '#2e8b7a' };
 
 export const day14: DayContent = {

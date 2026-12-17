@@ -24,6 +24,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     let inspect = false;
     let picked: { key: string; label: string; node: HTMLElement } | null = null;
     let chosenDx: Diagnosis | '' = '';
+    /** Kasvab iga patsiendi saabumisel ja lahkumisel: viivitusega read ja paberid kontrollivad, et sama visiit veel käib. */
+    let visitSeq = 0;
+    /** Mobiilis katavad hoiatus ja teatmiku nupp järgmise patsiendi nupud: uus patsient koristab need ära. */
+    const clearSlips = () => scene.querySelectorAll('.citation, .mh-slip').forEach((n) => n.remove());
 
     const scene = el(`
       <div class="scene desk-scene">
@@ -303,10 +307,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     /** Arst läks ära: patsient lahkub vastu võtmata, laud tühjaks. */
     function leaveEarly() {
+      visitSeq++;
       setInspect(false);
       setRemote(false);
       stampBtns.forEach((x) => (x.disabled = true));
       followBox.classList.add('hidden');
+      vacBox.classList.add('hidden');
+      dialog.querySelector('.btn-translate')?.remove();
       aiBtn.classList.add('hidden');
       surface.innerHTML = '';
       portrait.innerHTML = '';
@@ -381,7 +388,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     // ---------- Uurimisrežiim ----------
     function setInspect(on: boolean) {
-      inspect = on && !!current;
+      inspect = on && !!current && !busy;
       scene.classList.toggle('inspecting', inspect);
       inspectBar.classList.toggle('hidden', !inspect);
       if (picked) picked.node.classList.remove('picked');
@@ -389,6 +396,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     }
     $('.btn-inspect').addEventListener('click', () => setInspect(!inspect));
     const onKey = (e: KeyboardEvent) => {
+      // Avatud aknas (reeglid, kõne…) vajutab tühik nuppu, mitte ei lülita laua taga uurimisrežiimi.
+      if (scene.querySelector('.modal-backdrop') || e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement) return;
       if (e.code === 'Space' && !(e.target instanceof HTMLSelectElement)) {
         e.preventDefault();
         setInspect(!inspect);
@@ -556,16 +565,19 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       dialog.innerHTML = '';
       dialog.classList.remove('translated');
       hud();
+      if (isMobile()) clearSlips();
+      const visit = ++visitSeq;
+      const live = () => visit === visitSeq && !!current;
       setTimeout(() => {
-        if (!current) return;
+        if (!live() || !current) return;
         if (rebooked && !maieLeft) say('maie', t('reschedule.maieNote'));
         if (current.maieNote && !maieLeft) say('maie', current.maieNote);
         current.lines.forEach((l, i) =>
-          setTimeout(() => current && say('patsient', l.text, l.fact, l.factLabel, current.companion && !l.byPatient ? current.companion : undefined, l.translation), 350 * i),
+          setTimeout(() => live() && current && say('patsient', l.text, l.fact, l.factLabel, current.companion && !l.byPatient ? current.companion : undefined, l.translation), 350 * i),
         );
         offerTranslation();
-        current.documents.forEach((d, i) => setTimeout(() => current && placeDoc(d, i), 250 + i * 220));
-        if (current.bribe) setTimeout(() => current?.bribe && placeBribe(current), 900);
+        current.documents.forEach((d, i) => setTimeout(() => live() && placeDoc(d, i), 250 + i * 220));
+        if (current.bribe) setTimeout(() => live() && current?.bribe && placeBribe(current), 900);
         renderDigilugu();
         renderFollowUps();
         renderVaccineOffer();
@@ -601,9 +613,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (opened.late) say('maie', t('inbox.lateNote', { b: LATE_BURNOUT }));
       say('patsient', m.remote!.text, undefined, undefined, m.name);
       hud();
+      if (isMobile()) clearSlips();
+      const visit = ++visitSeq;
+      const live = () => visit === visitSeq && !!current;
       setTimeout(() => {
-        if (!current) return;
-        current.documents.forEach((d, i) => setTimeout(() => current && placeDoc(d, i), 100 + i * 180));
+        if (!live() || !current) return;
+        current.documents.forEach((d, i) => setTimeout(() => live() && placeDoc(d, i), 100 + i * 180));
         renderDigilugu();
         renderFollowUps();
         aiBtn.classList.toggle('hidden', !ses.canAskAi);
@@ -767,6 +782,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     function decide(stamp: Stamp) {
       const c = current!;
+      visitSeq++; // patsient lahkub: tema hilinenud read ja paberid ei tule enam
       busy = true;
       setInspect(false);
       stampBtns.forEach((x) => (x.disabled = true));
@@ -803,6 +819,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           nameplate.textContent = t('desk.free');
           current = null;
           busy = false;
+          setInspect(false);
           setRemote(false);
           chosenDx = '';
           if (dxSel) dxSel.value = '';

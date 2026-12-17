@@ -306,6 +306,25 @@ export const day19: DayContent = {
       onWrong: { listSize: -3, burnout: 2 },
       reply: { kinnita: t('d19.kaspar.reply.kinnita'), keeldu: t('d19.kaspar.reply.keeldu') },
     },
+    {
+      id: 'd19-irja',
+      name: 'Irja Vahter',
+      look: { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#a0522d' },
+      wants: t('d19.irja.wants'),
+      remote: { text: t('d19.irja.remote') },
+      lines: [],
+      documents: [rxRenewal('Irja Vahter', t('d19.irja.drug'))],
+      digilugu: [
+        { date: '2026-10-10', text: t('d19.irja.digilugu.0') },
+        { date: '2027-01-03', text: t('d19.irja.digilugu.1'), fact: 'dl.zopiklon' },
+      ],
+      correct: ['keeldu'],
+      diagnosis: 'dokument',
+      condition: 'soltuvus',
+      wrongReason: t('d19.irja.wrongReason'),
+      onWrong: { auditRisk: 8 },
+      reply: { keeldu: t('d19.irja.reply.keeldu'), kinnita: t('d19.irja.reply.kinnita') },
+    },
   ],
   calls: [
     {

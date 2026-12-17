@@ -124,7 +124,9 @@ export const day29: DayContent = {
         kraadiklaas: { result: t('d29.liis.exam.kraadiklaas.result') },
         pulsoks: { result: t('d29.liis.exam.pulsoks.result') },
       },
-      correct: ['keeldu'],
+      correct: ['keeldu', 'saatekiri'],
+      referral: 'vaimne',
+      diagnosis: 'arevus',
       followUps: [
         { question: t('d29.liis.followUps.0.question'), answer: t('d29.liis.followUps.0.answer'), value: 'abi' },
         { question: t('d29.liis.followUps.1.question'), answer: t('d29.liis.followUps.1.answer'), value: 'abi' },
@@ -134,7 +136,7 @@ export const day29: DayContent = {
       condition: 'arevus',
       wrongReason: t('d29.liis.wrongReason'),
       onWrong: { auditRisk: 4 },
-      reply: { keeldu: t('d29.liis.reply.keeldu') },
+      reply: { keeldu: t('d29.liis.reply.keeldu'), saatekiri: t('d29.liis.reply.saatekiri') },
     },
     {
       id: 'd29-peeter',

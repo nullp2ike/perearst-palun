@@ -146,7 +146,7 @@ export const d22 = {
   'd22.malle.followUps.1.question': 'Kas teil on hingeldust?',
   'd22.malle.followUps.1.answer': 'Ei. Ainult tütar.',
   'd22.malle.followUps.2.question': 'Kas teil on krooniline haigus?',
-  'd22.malle.followUps.2.answer': 'Ei. Ainult tütar.',
+  'd22.malle.followUps.2.answer': 'Ei. Kui tütart mitte arvestada.',
   'd22.malle.wrongReason': 'Malle on riskirühmas, aga haigus algas 4 päeva tagasi — üle 48 tunni ravim enam ei aita.',
   'd22.malle.reply.keeldu': 'Ma ütlesin tütrele, et ei anta. Nüüd ma saan öelda, et doktor ütles ka.',
   'd22.calls.0.caller': 'Kiirabi dispetšer',

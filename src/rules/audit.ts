@@ -4,6 +4,7 @@ import type { PatientCase, Tool } from '../content/types';
 import { t } from '../i18n';
 import type { AuditAnswer, DecisionRecord, GameState } from '../state/gameState';
 import { hash } from './hash';
+import { remoteView } from './inbox';
 
 /** Tervisekassa auditi numbrid (tasakaalustamiseks siin). */
 export const AUDIT = {
@@ -94,7 +95,11 @@ export function findingCount(risk: number): number {
 /** Audiitori leiud: kõige riskantsemad otsused pärast eelmist auditit. */
 export function findingsFor(s: GameState): Finding[] {
   return s.history
-    .map((record, i) => ({ record, i, kind: kindOf(record), case: findCase(record.caseId) }))
+    .map((record, i) => {
+      const found = findCase(record.caseId);
+      // Kirja peale tehtud otsuse põhjenduseks ei saa olla läbivaatus, mida arst ei teinud.
+      return { record, i, kind: kindOf(record), case: found && record.remote ? remoteView(found) : found };
+    })
     .filter((x): x is { record: DecisionRecord; i: number; kind: FindingKind; case: PatientCase } => !x.record.audited && !!x.kind && !!x.case)
     .sort((a, b) => PRIORITY[b.kind] - PRIORITY[a.kind] || b.i - a.i)
     .slice(0, findingCount(s.auditRisk))

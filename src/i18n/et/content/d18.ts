@@ -170,12 +170,4 @@ export const d18 = {
   'd18.halyna.reply.kinnita': 'Suur aitäh! Ema tänab ka. Ta tänab teega, palun võtke üks tass.',
   'd18.halyna.reply.keeldu': 'Aga ema on ju haige… Hästi. Ma küsin tööl palgata päevad.',
   'd18.kalev.ai': 'Digiloos: alkoholisõltuvuse võõrutusravi 2023 ja joobes kukkumine 2024. Sõltuvusravi järel ei anta relvaloa tõendit viie aasta jooksul.',
-  'd18.irja.wants': 'unerohu retsept',
-  'd18.irja.remote': 'Tere doktor. Unerohi on otsas, palun kirjutage uus retsept, Zopiklon nagu enne. Ilma selleta ma ei maga üldse. Irja',
-  'd18.irja.drug': 'Zopiklon 7,5 mg',
-  'd18.irja.digilugu.0': 'Unetus. Zopiklon 7,5 mg, 14 tabletti, lühiajaliselt',
-  'd18.irja.digilugu.1': 'E-retsept (MegaKliinik): Zopiklon 7,5 mg, 30 tabletti',
-  'd18.irja.wrongReason': 'Kümme päeva tagasi kirjutati MegaKliinikus 30 tabletti — kui need on otsas, võtab ta rohkem kui lubatud. Uinutit niisama ei pikendata.',
-  'd18.irja.reply.keeldu': 'Need… ma andsin õele paar. Hea küll. Ma tulen siis rääkima.',
-  'd18.irja.reply.kinnita': 'Aitäh, doktor. Nüüd saan rahulikult magada.',
 };

@@ -544,3 +544,11 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mh-modal { user-select: text; }
 .mh-journal li { margin: 4px 0; }
 .ending-help { margin-top: 14px; font-size: 14px; line-height: 1.5; color: #6b6b6b; }
+
+/* Mobiil: lisaküsimused kompaktselt, et paberitele jääks laual ruumi */
+.mobile .booth { max-height: 360px; overflow-y: auto; }
+.mobile .followups { flex-direction: row; flex-wrap: wrap; }
+.mobile .fu-head { flex-basis: 100%; font-size: 11px; }
+.mobile .fu { flex: 1 1 0; min-width: 0; font-size: 11px; padding: 4px 6px; line-height: 1.2; }
+/* Hoiatus tuleb ka avatud akna peale, muidu aegub see nähtamatult */
+.citation { z-index: 950; }

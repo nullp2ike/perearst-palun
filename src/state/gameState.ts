@@ -17,6 +17,8 @@ export interface DecisionRecord {
   correct: boolean;
   overBudget: boolean;
   bribe: boolean;
+  /** Otsus tehti kirja peale (arst ei näinud patsienti ega teinud läbivaatust). */
+  remote?: true;
   /** Audit on selle otsuse juba üle vaadanud. */
   audited?: boolean;
 }
@@ -37,7 +39,8 @@ export interface GameState {
   vaccineWaiting: { name: string; flag?: string }[];
   family: FamilyState;
   /** Uue aja saanud patsiendid: tulevad järgmisel tööpäeval esimesena (vt rules/reschedule.ts). */
-  rebooked: { caseId: string; since: number }[];
+  /** `started`: visiit algas juba (arst lahkus kõne peale), saabumise mõju ja kink ei kordu. */
+  rebooked: { caseId: string; since: number; started?: true }[];
   /** Selle kuu kvaliteedinäitajad: kuu viimasel tööpäeval maksab Tervisekassa nende järgi kvaliteeditasu. */
   month: MonthStats;
   pendingEnding?: string;

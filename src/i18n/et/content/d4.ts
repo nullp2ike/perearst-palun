@@ -15,7 +15,7 @@ export const d4 = {
   'd4.memo.4': 'Enne saatekirja vaadake digiloost ravikindlustust. Kindlustuseta patsient maksab eriarsti ise.',
   'd4.memoTitle': 'Tervisekassa · Saatekirjad ja uuringufond',
   'd4.memo.0': 'Avatud on SAATEKIRI-tempel ja vererõhumõõtja.',
-  'd4.memo.1': 'Röntgen, MRT ja analüüsid makstakse teie uuringufondist: 60 € uuring, detsembriks on alles 180 €. Eriarsti saatekirja maksab Tervisekassa, see fondi ei kuluta. Kui fond saab otsa, maksate veerandi uuringust ise.',
+  'd4.memo.1': 'Röntgen, MRT ja analüüsid makstakse teie uuringufondist: 60 € uuring, detsembriks on alles 180 €. Eriarsti saatekirja maksab Tervisekassa, see fondi ei kuluta. Kui fond saab otsa, maksate veerandi fondi ületavast osast ise.',
   'd4.memo.2': 'Diagnoosid lisandusid: Kopsupõletik (→ SAATEKIRI) ja Põhjus selgusetu (→ SAATEKIRI).',
   'd4.memo.3': 'Erakliinikute „soovitused" ei ole saatekirja alus.',
   'd4.rein.wants': 'töövõimetusleht',

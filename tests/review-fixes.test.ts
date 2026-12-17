@@ -6,6 +6,7 @@ import { applyFamily, checkEnding, dailyExpenses } from '../src/rules/economy';
 import { settleEvening } from '../src/rules/evening';
 import { claimsFor, HearingSession } from '../src/rules/hearing';
 import { DaySession } from '../src/rules/session';
+import { isAcute, rebookedCases } from '../src/rules/reschedule';
 import { newGame, type GameState } from '../src/state/gameState';
 
 const withFlags = (...flags: string[]): GameState => ({ ...newGame(), flags });
@@ -99,4 +100,58 @@ it('enne otsust võetud kink jääb ajalukku ka siis, kui arst lahkub kõne peal
   expect(call).toBeTruthy();
   ses.answer(call, call.options.findIndex((o) => o.endsDay));
   expect(s.history).toEqual([expect.objectContaining({ caseId: briber.id, bribe: true })]);
+});
+
+describe('vigade otsingu parandused', () => {
+  const all = DAYS.flatMap((day) => day.patients.map((p) => ({ day, p })));
+  const seatOnly = (s: GameState, id: string) => {
+    const { day, p } = all.find((x) => x.p.id === id)!;
+    s.day = day.day;
+    const ses = new DaySession(s, day);
+    ses.queue.splice(0, ses.queue.length, p);
+    return { ses, arrival: ses.next()! };
+  };
+
+  it('riskirühm saab doosi ka siis, kui diagnoos läks valesti', () => {
+    const s = newGame(0);
+    s.vaccines = 2;
+    const { ses } = seatOnly(s, 'd12-vaike');
+    const r = ses.decide('kinnita', 'dokument');
+    expect(r.verdict.correct).toBe(false);
+    expect(r.vaccine).toBe('given');
+    expect(s.month.prevention).toBe(1);
+  });
+
+  it('korduv tegelane on tuttav juba esimesel tagasitulekul', () => {
+    const back = all.find(({ p }) => p.recurring && all.some((x) => x.p.name === p.name && !x.p.recurring && x.day.day < all.find((y) => y.p === p)!.day.day))!;
+    const first = all.find((x) => x.p.name === back.p.name && !x.p.recurring)!;
+    const s = newGame(0);
+    seatOnly(s, first.p.id);
+    expect(seatOnly(s, back.p.id).arrival.returning).toBe(true);
+  });
+
+  it('kõne peale lahkudes ei korra laua taga olnud patsient homme saabumise mõju ega kinki', () => {
+    const day = DAYS.find((d) => d.calls?.some((c) => c.options.some((o) => o.endsDay)) && d.day >= 4)!;
+    const call = day.calls!.find((c) => c.options.some((o) => o.endsDay))!;
+    const s = newGame(0);
+    s.day = day.day;
+    const ses = new DaySession(s, day);
+    const p = ses.next()!.patient;
+    ses.answer(call, call.options.findIndex((o) => o.endsDay));
+    ses.finish();
+    const entry = s.rebooked.find((r) => r.caseId === p.id);
+    if (isAcute(p, day.date)) return expect(entry).toBeUndefined();
+    expect(entry?.started).toBe(true);
+    const next = DAYS[day.day];
+    const back = rebookedCases(s, next).find((r) => r.original.id === p.id)!;
+    expect(back.patient.onArrive).toBeUndefined();
+    expect(back.patient.bribe).toBeUndefined();
+  });
+
+  it('E-KONSULT ei nõua diagnoosi (laud ei küsi seda)', () => {
+    const c = all.find(({ p }) => p.correct.includes('ekonsult'))!;
+    const s = newGame(0);
+    const { ses } = seatOnly(s, c.p.id);
+    expect(ses.decide('ekonsult').verdict.correct).toBe(true);
+  });
 });

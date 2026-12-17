@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day01.ts
 export const d1 = {
   'd1.rules.0': 'Töövõimetusleht antakse ainult haiguse korral. „Väsimus", „esmaspäev" ja „ülemus on tobe" ei ole haigused.',
-  'd1.rules.1': 'Hooldusleht: töötaja, kes põetab kodus haiget pereliiget, saab lehe kuni 7 päevaks. Hooldaja ise ei pea haige olema.',
+  'd1.rules.1': 'Hooldusleht: töötaja, kes põetab kodus haiget pereliiget, saab lehe (alla 12-aastase lapse eest kuni 60 päeva, teise pereliikme eest kuni 7). Hooldaja ise ei pea haige olema.',
   'd1.rules.2': 'ID-kaardi foto peab vastama patsiendile.',
   'd1.rules.3': 'Taotlusel olev nimi peab vastama ID-kaardile. Teise inimese eest lehte ei taotleta.',
   'd1.weekday': 'Esmaspäev',

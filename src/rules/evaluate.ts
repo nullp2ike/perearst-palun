@@ -52,7 +52,7 @@ export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean
   const stampOk = c.correct.includes(d.stamp);
   // Diagnoosi kontrollime ainult siis, kui päev seda nõuab ja juhtumil on diagnoos
   // ning otsus pole keeldumine (simulandile keeldumine ei vaja diagnoosi).
-  const needDiag = diagnosisRequired && !!c.diagnosis && d.stamp !== 'keeldu';
+  const needDiag = diagnosisRequired && !!c.diagnosis && d.stamp !== 'keeldu' && d.stamp !== 'ekonsult';
   const diagOk = !needDiag || diagnosisOk(c, d);
   const correct = stampOk && diagOk;
 

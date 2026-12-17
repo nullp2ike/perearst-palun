@@ -67,7 +67,8 @@ export function rebookedCases(s: GameState, today: DayContent): RebookedPatient[
         ...doc,
         fields: doc.fields.map((f) => (f.fact === 'avaldus.alates' && f.value === from ? { ...f, value: to } : f)),
       }));
-      return [{ patient: { ...inPersonView(original), walkIn: undefined, documents }, original, since: r.since }];
+      const again = r.started ? { onArrive: undefined, bribe: undefined } : {};
+      return [{ patient: { ...inPersonView(original), walkIn: undefined, documents, ...again }, original, since: r.since }];
     }
     return [];
   });

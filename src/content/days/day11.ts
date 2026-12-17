@@ -14,7 +14,7 @@ export const RULES_D11 = [
 
 const ALLAN: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e0218a' };
 const MERIKE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#6a8d73' };
-const JYRI: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'salk', shirt: '#38598b', pale: true };
+const JYRI: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'salk', shirt: '#38598b', pale: true };
 const LEENA: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#8e44ad', pale: true };
 const MARGO: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#c0392b' };
 const ANNELI: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#2c3e50', pale: true };

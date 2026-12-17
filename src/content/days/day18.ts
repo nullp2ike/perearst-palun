@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, sickNote, rxRenewal } from '../helpers';
+import { idCard, photoOf, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D17 } from './day17';
 
@@ -262,25 +262,6 @@ export const day18: DayContent = {
       wrongReason: t('d18.marek.wrongReason'),
       onWrong: { listSize: -5, burnout: 3 },
       reply: { kinnita: t('d18.marek.reply.kinnita'), keeldu: t('d18.marek.reply.keeldu') },
-    },
-    {
-      id: 'd18-irja',
-      name: 'Irja Vahter',
-      look: { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#a0522d' },
-      wants: t('d18.irja.wants'),
-      remote: { text: t('d18.irja.remote') },
-      lines: [],
-      documents: [rxRenewal('Irja Vahter', t('d18.irja.drug'))],
-      digilugu: [
-        { date: '2026-10-10', text: t('d18.irja.digilugu.0') },
-        { date: '2027-01-03', text: t('d18.irja.digilugu.1'), fact: 'dl.zopiklon' },
-      ],
-      correct: ['keeldu'],
-      diagnosis: 'dokument',
-      condition: 'soltuvus',
-      wrongReason: t('d18.irja.wrongReason'),
-      onWrong: { auditRisk: 8 },
-      reply: { keeldu: t('d18.irja.reply.keeldu'), kinnita: t('d18.irja.reply.kinnita') },
     },
   ],
   calls: [

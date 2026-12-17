@@ -13,7 +13,7 @@ export const RULES_D23 = [
 
 const JAAN: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#fd79a8', pale: true };
 const PIIA: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#81ecec' };
-const HENDRIK: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'luhike', shirt: '#2c3e50', pale: true };
+const HENDRIK: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'luhike', shirt: '#2c3e50', pale: true };
 const SIIM: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#556b2f', pale: true, beard: true };
 const ERE: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#16a085', pale: true };
 const OLEV: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'kiilas', shirt: '#3d3d3d', pale: true };

@@ -190,7 +190,7 @@ export const day03: DayContent = {
       caller: t('d3.calls.0.caller'),
       text: t('d3.calls.0.text'),
       options: [
-        // Lahkud kohe: ülejäänud ootajad jäävad vastu võtmata (nimistu −10 iga ootaja kohta).
+        // Lahkud kohe: ägedad ootajad jäävad abita (rikkumine), ülejäänud saavad uue aja.
         { label: t('d3.calls.0.options.0.label'), reply: t('d3.calls.0.options.0.reply'), effects: { burnout: -5, flag: 'mia_toodud' }, endsDay: true },
         { label: t('d3.calls.0.options.1.label'), reply: t('d3.calls.0.options.1.reply'), effects: { burnout: 10, flag: 'mia_ema' } },
       ],

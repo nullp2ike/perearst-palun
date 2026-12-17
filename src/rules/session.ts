@@ -102,6 +102,8 @@ export class DaySession {
   visitsClosed = false;
   /** Arst lahkus kõne peale: postkasti enam ei avata. */
   private leftEarly = false;
+  /** Patsient, kelle visiit algas, kui arst kõne peale lahkus (homme ei korra tema saabumise mõju ega kinki). */
+  private startedVisit?: string;
   /** Kirjade vastuste rikkumised (trahvita, ei loe trahvide järjekorras). */
   private readonly messageCitations = new Set<Citation>();
   current: PatientCase | null = null;
@@ -369,7 +371,7 @@ export class DaySession {
     }
     // Esimene uus aeg on tavaline asi; iga järgmine ajab patsiendi närvi.
     if (w) applyEffects(this.s, { listSize: POSTPONE_PENALTY });
-    this.s.rebooked.push({ caseId: p.id, since });
+    this.s.rebooked.push({ caseId: p.id, since, ...(p.id === this.startedVisit ? { started: true as const } : {}) });
     this.result.rebooked++;
     return false;
   }
@@ -398,7 +400,8 @@ export class DaySession {
     this.waitlist = p !== booked;
     const seenKey = `nahtud:${p.name}`;
     const returning = !!p.recurring && this.s.flags.includes(seenKey);
-    if (p.recurring && !returning) this.s.flags.push(seenKey);
+    // Esimene visiit jätab jälje alati: korduvad visiidid (`recurring`) tunnevad patsiendi siis ära.
+    if (!this.s.flags.includes(seenKey)) this.s.flags.push(seenKey);
     applyEffects(this.s, p.onArrive);
     return { patient: p, returning };
   }
@@ -578,7 +581,10 @@ export class DaySession {
     if (this.current && this.bribed) this.s.history.push({ day: this.day.day, caseId: this.current.id, stamp: 'keeldu', correct: true, overBudget: false, bribe: true });
     this.bribed = false;
     if (this.current && this.message) this.inbox.unshift(this.message);
-    else if (this.current) this.queue.unshift(this.current);
+    else if (this.current) {
+      this.queue.unshift(this.current);
+      this.startedVisit = this.current.id;
+    }
     this.current = null;
     this.message = null;
     for (const c of this.calls) {
@@ -606,7 +612,8 @@ export class DaySession {
     let vaccine: DecideResult['vaccine'];
     if (c.vaccine && stamp === 'kinnita' && this.s.vaccines > 0) {
       this.s.vaccines--;
-      vaccine = verdict.correct ? 'given' : 'wasted';
+      // Riskirühm sai doosi ka siis, kui diagnoos läks valesti (selle eest tuleb oma hoiatus).
+      vaccine = c.correct.includes('kinnita') ? 'given' : 'wasted';
       if (vaccine === 'given') this.s.month.prevention++;
       if (vaccine === 'wasted') this.result.log.push(t('vaccine.wastedLog', { name: c.name }));
     } else if (c.vaccine && stamp === 'keeldu' && this.waitlist) {
@@ -625,7 +632,7 @@ export class DaySession {
       applyEffects(this.s, { flag: AI_BLIND_FLAG });
       this.result.log.push(t('ai.followedLog', { name: c.name }));
     }
-    this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, correct: verdict.correct, overBudget, bribe: this.bribed });
+    this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, correct: verdict.correct, overBudget, bribe: this.bribed, ...(message ? { remote: true as const } : {}) });
     this.bribed = false;
     this.result.seen++;
     this.s.stats.seen++;

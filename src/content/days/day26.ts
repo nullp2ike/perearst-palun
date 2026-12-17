@@ -82,7 +82,7 @@ export const day26: DayContent = {
       condition: 'depressioon',
       wrongReason: t('d26.kaire.wrongReason'),
       onWrong: { listSize: -8, burnout: 4 },
-      reply: { kinnita: t('d26.kaire.reply.kinnita'), keeldu: t('d26.kaire.reply.keeldu') },
+      reply: { saatekiri: t('d26.kaire.reply.saatekiri'), kinnita: t('d26.kaire.reply.kinnita'), keeldu: t('d26.kaire.reply.keeldu') },
     },
     {
       id: 'd26-rauno',
@@ -148,7 +148,7 @@ export const day26: DayContent = {
       wrongReason: t('d26.mihkel.wrongReason'),
       onCorrect: { flag: 'mihkel_abi' },
       onWrong: { listSize: -15, burnout: 12 },
-      reply: { kiirabi: t('d26.mihkel.reply.kiirabi'), kinnita: t('d26.mihkel.reply.kinnita'), keeldu: t('d26.mihkel.reply.keeldu') },
+      reply: { saatekiri: t('d26.mihkel.reply.saatekiri'), kiirabi: t('d26.mihkel.reply.kiirabi'), kinnita: t('d26.mihkel.reply.kinnita'), keeldu: t('d26.mihkel.reply.keeldu') },
     },
     {
       id: 'd26-ingrid',
@@ -209,7 +209,7 @@ export const day26: DayContent = {
       condition: 'labipolemine',
       wrongReason: t('d26.leelo.wrongReason'),
       onWrong: { listSize: -8, burnout: 4 },
-      reply: { kinnita: t('d26.leelo.reply.kinnita'), keeldu: t('d26.leelo.reply.keeldu') },
+      reply: { saatekiri: t('d26.leelo.reply.saatekiri'), kinnita: t('d26.leelo.reply.kinnita'), keeldu: t('d26.leelo.reply.keeldu') },
     },
     {
       id: 'd26-eerik',
@@ -242,7 +242,7 @@ export const day26: DayContent = {
       ],
       wrongReason: t('d26.eerik.wrongReason'),
       onWrong: { listSize: -4, burnout: 2 },
-      reply: { saatekiri: t('d26.eerik.reply.saatekiri'), kiirabi: t('d26.eerik.reply.kiirabi'), keeldu: t('d26.eerik.reply.keeldu') },
+      reply: { kinnita: t('d26.eerik.reply.kinnita'), saatekiri: t('d26.eerik.reply.saatekiri'), kiirabi: t('d26.eerik.reply.kiirabi'), keeldu: t('d26.eerik.reply.keeldu') },
     },
   ],
   calls: [

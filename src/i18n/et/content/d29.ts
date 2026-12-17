@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day29.ts
 // Päev 29: üksikpatsiendid, memo, ajaleht, kõned.
 export const d29 = {
-  'd29.rules.1': 'Psühhiaatri, günekoloogi, silmaarsti ja nahaarsti juurde saatekirja vaja ei ole — patsient pöördub otse → KEELDU. Asjatu saatekiri võtab eriarsti järjekorras koha, mida keegi teine vajab.',
+  'd29.rules.1': 'Psühhiaatri, günekoloogi, silmaarsti ja nahaarsti juurde saatekirja vaja ei ole — patsient pöördub otse → KEELDU. Asjatu saatekiri võtab eriarsti järjekorras koha, mida keegi teine vajab. (Saatekiri vaimse tervise õele, söömishäire, mäluhäire ja psühhoos: kehtivad päeva 26 reeglid.)',
   'd29.weekday': 'Neljapäev',
   'd29.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd29.newspaper.headline': 'Homme otsustab Toompea: kas perearst jääb perearstiks?',
@@ -74,7 +74,8 @@ export const d29 = {
   'd29.liis.followUps.1.answer': 'Ilma saatekirjata? …Miks keegi seda ei öelnud?',
   'd29.liis.followUps.2.question': 'Kas ma võin teile anda kliiniku numbri?',
   'd29.liis.followUps.2.answer': 'Jah, palun. Ma helistan täna. Või homme. Täna.',
-  'd29.liis.wrongReason': 'Psühhiaatri juurde ei ole saatekirja vaja — Liis saab pöörduda otse.',
+  'd29.liis.wrongReason': 'Psühhiaatri juurde ei ole saatekirja vaja — Liis saab pöörduda otse (KEELDU). Ärevuse korral sobib ka tasuta SAATEKIRI vaimse tervise õele.',
+  'd29.liis.reply.saatekiri': 'Vaimse tervise õde? Hästi, see on vähemalt algus. Ja psühhiaatrile helistan ise, kui öelda, et saab otse.',
   'd29.liis.reply.keeldu': 'Otse… Aitäh, et ütlesite. Ma arvasin, et keeldute mind aitamast. Te aitasite.',
   'd29.peeter.wants': 'valuvaigisti retsept',
   'd29.peeter.lines.0.text': 'Tere. Pea valutab. Äpp ütles: aspiriin, suur doos. Ma olen alati aspiriini võtnud.',
@@ -148,7 +149,7 @@ export const d29 = {
   'd29.janar.followUps.1.answer': 'Saab? Siis ma helistan täna. Sünnimärk ei oota.',
   'd29.janar.followUps.2.question': 'Kas MegaKliinik vaatas sünnimärki?',
   'd29.janar.followUps.2.answer': 'Äpp vaatas. Pildi pealt. Ütles „ilus".',
-  'd29.janar.wrongReason': 'Nahaarsti juurde ei ole saatekirja vaja — ja Janar on teise nimistu patsient.',
+  'd29.janar.wrongReason': 'Nahaarsti juurde ei ole saatekirja vaja ja Janar on teise nimistu patsient: e-konsultatsioon on tema enda perearsti töö. Muutunud sünnimärgiga helistagu nahaarstile kohe.',
   'd29.janar.reply.keeldu': 'Otse? Ma helistan kohe. Ja ma räägin sellest ka teistele. Keegi ei tea seda.',
   'd29.calls.0.caller': 'Perearstide Seltsi esimees',
   'd29.calls.0.text': 'Homme kell 13. Meil on 15 minutit. Sina räägid, sest sinu juures on kõik juhtunud. Mida sa vajad?',
