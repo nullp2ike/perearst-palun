@@ -14,7 +14,7 @@ import { simulateHearing } from '../../src/sim/simulate';
 import { bestPersuasion, prudentCall, rightTriage, simulate, STRATEGIES } from '../../src/sim/simulate';
 import { vaccineCase } from '../../src/rules/vaccine';
 import { LATE_BURNOUT, remoteView } from '../../src/rules/inbox';
-import { clearSave, load, newGame, save, type GameState } from '../../src/state/gameState';
+import { clearSave, load, newGame, save, SAVE_KEY, type GameState } from '../../src/state/gameState';
 import { t } from '../../src/i18n';
 
 let root: HTMLElement;
@@ -552,6 +552,17 @@ describe('salvestus', () => {
     expect(load()).toEqual(s);
     clearSave();
     expect(load()).toBeNull();
+  });
+
+  it('seemneta vana salvestus saab ühe seemne, mis jääb samaks ka järgmistel laadimistel', () => {
+    const { seed: _, ...old } = newGame();
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ ...old, day: 7 }));
+    const first = load()!;
+    expect(first.day).toBe(7);
+    expect(first.seed).toBeGreaterThan(0);
+    expect(load()!.seed).toBe(first.seed);
+    expect(load()!.seed).toBe(first.seed);
+    clearSave();
   });
 });
 

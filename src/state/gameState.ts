@@ -127,8 +127,13 @@ export function save(s: GameState): void {
 export function load(): GameState | null {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return null;
     // Vanemates salvestustes uusi välju pole: täida need uue mängu vaikeväärtustega.
-    return raw ? { ...newGame(randomSeed()), ...(JSON.parse(raw) as Partial<GameState>) } : null;
+    const saved = JSON.parse(raw) as Partial<GameState>;
+    const s = { ...newGame(randomSeed()), ...saved };
+    // Seemneta salvestus saab seemne kohe: muidu loosiks iga uus laadimine juhuslikud sündmused uuesti.
+    if (saved.seed === undefined) save(s);
+    return s;
   } catch {
     return null;
   }
