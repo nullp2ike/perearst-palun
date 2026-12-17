@@ -328,7 +328,7 @@ export const STRATEGIES: Strategy[] = [
   },
   { ...CAREFUL, name: 'perfect, sees every walk-in', walkIn: () => 'vastu' },
   { ...CAREFUL, name: 'perfect, books every walk-in', walkIn: () => 'aeg' },
-  { ...CAREFUL, name: 'perfect, never offers vaccines', persuade: undefined },
+  { ...CAREFUL, name: 'perfect, never counsels or offers vaccines', persuade: undefined },
   { ...CAREFUL, name: 'perfect, buys MegaApteek vaccines', call: (call) => { const buy = call.options.findIndex((o) => (o.effects?.vaccines ?? 0) > 0); return buy >= 0 ? buy : prudentCall(call); } },
   { ...CAREFUL, name: 'perfect, skips food and heating', evening: () => ({ kute: false, toit: false, rohud: false }) },
   { ...CAREFUL, name: 'approves everything (10 s)', thinkSec: 10, walkIn: () => 'vastu', stamp: () => 'kinnita', diagnosis: () => 'viirus', checks: false, followUp: () => undefined, persuade: undefined },

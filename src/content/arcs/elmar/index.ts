@@ -38,6 +38,7 @@ export const elmar: Arc = {
         { question: t('elmar.d19.followUps.2.question'), answer: t('elmar.d19.followUps.2.answer'), value: 'tühi' },
       ],
       hesitant: {
+        topic: 'vaktsiin',
         worry: t('elmar.d19.worry'),
         flag: F.vaktsineeritud,
         options: [

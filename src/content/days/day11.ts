@@ -77,6 +77,16 @@ export const day11: DayContent = {
         { question: t('d11.allan.followUps.1.question'), answer: t('d11.allan.followUps.1.answer'), value: 'abi' },
         { question: t('d11.allan.followUps.2.question'), answer: t('d11.allan.followUps.2.answer'), value: 'tühi' },
       ],
+      hesitant: {
+        topic: 'liikumine',
+        worry: t('d11.allan.counsel.worry'),
+        flag: 'noustatud_allan',
+        options: [
+          { text: t('d11.allan.counsel.0.text'), reply: t('d11.allan.counsel.0.reply'), result: 'neutraalne' },
+          { text: t('d11.allan.counsel.1.text'), reply: t('d11.allan.counsel.1.reply'), result: 'arritatud', effects: { listSize: -3 } },
+          { text: t('d11.allan.counsel.2.text'), reply: t('d11.allan.counsel.2.reply'), result: 'veendunud' },
+        ],
+      },
       wrongReason: t('d11.allan.wrongReason'),
       onWrong: { auditRisk: 8 },
       reply: { keeldu: t('d11.allan.reply.keeldu') },

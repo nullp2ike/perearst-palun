@@ -39,6 +39,7 @@ export const maret: Arc = {
         { question: t('maret.d17.followUps.2.question'), answer: t('maret.d17.followUps.2.answer'), value: 'tühi' },
       ],
       hesitant: {
+        topic: 'vaktsiin',
         worry: t('maret.d17.worry'),
         flag: F.vaktsineeritud,
         options: [

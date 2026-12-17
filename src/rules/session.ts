@@ -1,5 +1,5 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
-import type { DayContent, Diagnosis, Discrepancy, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, VaccineReply } from '../content/types';
+import type { DayContent, Diagnosis, Discrepancy, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply } from '../content/types';
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
@@ -12,7 +12,9 @@ export const CLOCK_SPEED = 1.6;
 /** Tööpäeva pikkus mängu-minutites (08:00–16:00). */
 export const DAY_LENGTH = 480;
 /** Tegevuste hind mängu-minutites. */
-export const COST = { question: 4, tool: 3, rapidTest: 8, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7, triage: 3, persuade: 5 };
+export const COST = { question: 4, tool: 3, rapidTest: 8, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7, triage: 3, persuade: 5, counsel: 8 };
+/** Tervisekassa tasu eluviisi lühinõustamise eest (päris tasu on suurem; teenus on perearstil 2022. aastast). */
+export const COUNSEL_FEE = 5;
 /** Kiirtestid: võtavad kauem aega ja on negatiivsed, kui juhtum ei ütle teisiti. */
 const RAPID_NEGATIVE: Partial<Record<Tool, { result: string; fact: string }>> = { kiirtest: FLU_NEGATIVE, streptotest: STREP_NEGATIVE };
 /** Mitu lisaküsimust võib ühele patsiendile esitada. */
@@ -59,7 +61,7 @@ export type InspectResult = { kind: 'found'; discrepancy: Discrepancy } | { kind
 
 /** Vaktsiini pakkumise tulemus: `now` = sai kohe, `waiting` = kapp tühi, läks ootenimekirja. */
 export interface PersuadeResult {
-  option: VaccineReply;
+  option: CounselReply;
   vaccinated?: 'now' | 'waiting';
 }
 
@@ -300,21 +302,31 @@ export class DaySession {
     return f;
   }
 
-  /** Vaktsiini kartvale patsiendile saab vaktsiini pakkuda üks kord. */
+  /** Vaktsiinist või eluviisist saab patsiendiga rääkida üks kord. */
   get canPersuade(): boolean {
     return !!this.current?.hesitant && !this.persuaded;
   }
 
-  /** Arst vastab patsiendi murele. Veendunud patsient saab doosi kapist või läheb ootenimekirja. */
+  /**
+   * Arst vastab patsiendi murele. Vaktsiin: veendunud patsient saab doosi kapist või läheb ootenimekirja.
+   * Eluviis: nõustamine võtab kauem, Tervisekassa maksab selle eest tasu (iga vastuse korral) ja veendunud patsient saab lipu.
+   */
   persuade(i: number): PersuadeResult | undefined {
     if (!this.canPersuade) return undefined;
     const h = this.current!.hesitant!;
     const option = h.options[i];
     if (!option) return undefined;
     this.persuaded = true;
-    this.spend(COST.persuade);
     applyEffects(this.s, option.effects);
     const name = this.current!.name;
+    if (h.topic !== 'vaktsiin') {
+      this.spend(COST.counsel);
+      this.result.visitFees += COUNSEL_FEE;
+      this.result.log.push(t(`counsel.log.${option.result}`, { name, topic: t(`counsel.topic.${h.topic}`) }));
+      if (option.result === 'veendunud') applyEffects(this.s, { flag: h.flag });
+      return { option };
+    }
+    this.spend(COST.persuade);
     if (option.result === 'arritatud') this.result.log.push(t('vaccine.irritatedLog', { name }));
     if (option.result !== 'veendunud') return { option };
     if (this.s.vaccines > 0) {

@@ -2,6 +2,7 @@ import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
+import { STREP_POSITIVE } from '../reference';
 import { RULES_D19 } from './day19';
 
 export const RULES_D20 = [
@@ -15,6 +16,8 @@ const PRIIDU: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun
 const RAUL: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'salk', shirt: '#3d3d3d', beard: true };
 const EVE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#b2bec3' };
 const KERTU: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#2f2f2f', glasses: true, pale: true };
+
+const MATTIAS: Look = { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#2d3436', pale: true };
 
 export const day20: DayContent = {
   day: 20,
@@ -228,6 +231,44 @@ export const day20: DayContent = {
       wrongReason: t('d20.kertu.wrongReason'),
       onWrong: { listSize: -5, burnout: 3 },
       reply: { kinnita: t('d20.kertu.reply.kinnita'), keeldu: t('d20.kertu.reply.keeldu') },
+    },
+    {
+      id: 'd20-mattias',
+      name: 'Mattias Raag',
+      look: MATTIAS,
+      wants: t('d20.mattias.wants'),
+      lines: [{ text: t('d20.mattias.lines.0.text') }, { text: t('d20.mattias.lines.1.text') }],
+      documents: [
+        idCard({ name: 'Mattias Raag', sex: 'M', born: '2010-09-03', expires: '03.09.2030', photo: photoOf(MATTIAS) }),
+        { kind: 'retsept', title: t('d20.mattias.documents.1.title'), fields: [{ label: t('doc.patient'), value: 'Mattias Raag', fact: 'avaldus.nimi' }, { label: t('doc.drug'), value: t('d20.mattias.documents.1.drug'), fact: 'retsept.ravim' }] },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d20.mattias.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d20.mattias.exam.stetoskoop.result') },
+        spaatel: { result: t('d20.mattias.exam.spaatel.result'), fact: 'exam.kurk' },
+        streptotest: STREP_POSITIVE,
+      },
+      correct: ['kinnita'],
+      auditTool: 'spaatel',
+      diagnosis: 'angiin',
+      followUps: [
+        { question: t('d20.mattias.followUps.0.question'), answer: t('d20.mattias.followUps.0.answer'), value: 'abi' },
+        { question: t('d20.mattias.followUps.1.question'), answer: t('d20.mattias.followUps.1.answer'), value: 'abi' },
+        { question: t('d20.mattias.followUps.2.question'), answer: t('d20.mattias.followUps.2.answer'), value: 'tühi' },
+      ],
+      hesitant: {
+        topic: 'suitsetamine',
+        worry: t('d20.mattias.counsel.worry'),
+        flag: 'noustatud_mattias',
+        options: [
+          { text: t('d20.mattias.counsel.0.text'), reply: t('d20.mattias.counsel.0.reply'), result: 'neutraalne' },
+          { text: t('d20.mattias.counsel.1.text'), reply: t('d20.mattias.counsel.1.reply'), result: 'arritatud', effects: { listSize: -3 } },
+          { text: t('d20.mattias.counsel.2.text'), reply: t('d20.mattias.counsel.2.reply'), result: 'veendunud' },
+        ],
+      },
+      wrongReason: t('d20.mattias.wrongReason'),
+      onWrong: { listSize: -5, burnout: 2 },
+      reply: { kinnita: t('d20.mattias.reply.kinnita'), keeldu: t('d20.mattias.reply.keeldu') },
     },
   ],
   calls: [

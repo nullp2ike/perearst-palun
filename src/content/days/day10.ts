@@ -9,6 +9,7 @@ export const RULES_D10 = [
   ...RULES_D9,
   t('d10.rules.1'),
   t('d10.rules.2'),
+  t('d10.rules.3'),
 ];
 
 const TONIS: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#1f3b4d' };
@@ -17,6 +18,8 @@ const HELGI: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, h
 const RIINA: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#9b2335' };
 const OTT: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#2a9d8f' };
 const EHA: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#6d597a', pale: true };
+
+const URVE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#8e7cc3', pale: true };
 
 export const day10: DayContent = {
   day: 10,
@@ -38,6 +41,7 @@ export const day10: DayContent = {
     t('d10.memo.0'),
     t('d10.memo.1'),
     t('d10.memo.2'),
+    t('d10.memo.3'),
   ],
   rules: RULES_D10,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
@@ -215,6 +219,43 @@ export const day10: DayContent = {
       wrongReason: t('d10.eha.wrongReason'),
       onWrong: { listSize: -5, burnout: 3 },
       reply: { kinnita: t('d10.eha.reply.kinnita'), keeldu: t('d10.eha.reply.keeldu') },
+    },
+    {
+      id: 'd10-urve',
+      name: 'Urve Mänd',
+      look: URVE,
+      wants: t('d10.urve.wants'),
+      lines: [{ text: t('d10.urve.lines.0.text') }, { text: t('d10.urve.lines.1.text') }],
+      documents: [
+        idCard({ name: 'Urve Mänd', sex: 'N', born: '1979-04-17', expires: '02.10.2030', photo: photoOf(URVE) }),
+        sickNote('Urve Mänd', t('d10.urve.documents.1.reason'), 5),
+      ],
+      digilugu: [{ date: '2024-11-05', text: t('d10.urve.digilugu.0.text') }],
+      exam: {
+        kraadiklaas: { result: t('d10.urve.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d10.urve.exam.stetoskoop.result') },
+        spaatel: { result: t('d10.urve.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'viirus',
+      followUps: [
+        { question: t('d10.urve.followUps.0.question'), answer: t('d10.urve.followUps.0.answer'), value: 'abi' },
+        { question: t('d10.urve.followUps.1.question'), answer: t('d10.urve.followUps.1.answer'), value: 'tühi' },
+        { question: t('d10.urve.followUps.2.question'), answer: t('d10.urve.followUps.2.answer'), value: 'tühi' },
+      ],
+      hesitant: {
+        topic: 'suitsetamine',
+        worry: t('d10.urve.counsel.worry'),
+        flag: 'noustatud_urve',
+        options: [
+          { text: t('d10.urve.counsel.0.text'), reply: t('d10.urve.counsel.0.reply'), result: 'arritatud', effects: { listSize: -3 } },
+          { text: t('d10.urve.counsel.1.text'), reply: t('d10.urve.counsel.1.reply'), result: 'veendunud' },
+          { text: t('d10.urve.counsel.2.text'), reply: t('d10.urve.counsel.2.reply'), result: 'neutraalne' },
+        ],
+      },
+      wrongReason: t('d10.urve.wrongReason'),
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t('d10.urve.reply.kinnita'), keeldu: t('d10.urve.reply.keeldu') },
     },
   ],
   calls: [

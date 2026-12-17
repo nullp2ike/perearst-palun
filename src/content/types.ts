@@ -126,27 +126,34 @@ export interface WalkIn {
   onBooked?: Effects;
 }
 
-/** Mida arst vastab vaktsiini kartvale patsiendile ja kuidas see mõjub. */
-export interface VaccineReply {
+/** Millest arst patsiendiga räägib: gripivaktsiin või eluviis (lühinõustamine). */
+export type CounselTopic = 'vaktsiin' | 'suitsetamine' | 'alkohol' | 'toitumine' | 'liikumine';
+
+/** Mida arst vastab patsiendi murele ja kuidas see mõjub. */
+export interface CounselReply {
   /** Arsti vastus. */
   text: string;
   /** Patsiendi vastus sellele. */
   reply: string;
-  /** `veendunud`: laseb end vaktsineerida · `neutraalne`: ei muuda midagi · `arritatud`: solvub. */
+  /** `veendunud`: laseb end vaktsineerida / tahab muutust proovida · `neutraalne`: ei muuda midagi · `arritatud`: solvub. */
   result: 'veendunud' | 'neutraalne' | 'arritatud';
   /** Mõju (nt ärritunud patsient räägib sõpradele). */
   effects?: Effects;
 }
 
 /**
- * Riskirühma patsient, kes tuli muu asjaga ega taha vaktsiini. Arst võib vaktsiini pakkuda;
- * patsient ütleb oma mure ja arst valib kolmest vastusest ühe.
+ * Patsient tuli muu asjaga, aga arst võib rääkida vaktsiinist või eluviisist (suitsetamine, alkohol, toitumine, liikumine).
+ * Patsient ütleb oma vastuväite ja arst valib kolmest vastusest ühe. Vt rules/session.ts `persuade`.
  */
 export interface Hesitancy {
-  /** Patsiendi mure, kui arst vaktsiini pakub. */
+  topic: CounselTopic;
+  /** Patsiendi vastuväide, kui arst teema üles võtab. */
   worry: string;
-  options: VaccineReply[];
-  /** Lipp, mis seatakse, kui patsient saab vaktsiini (kohe või ootenimekirjast järgmise tarnega). */
+  options: CounselReply[];
+  /**
+   * Lipp, mis seatakse veendunud patsiendile. Vaktsiini puhul siis, kui ta vaktsiini saab (kohe või ootenimekirjast);
+   * eluviisi puhul kohe (õhtul tuleb märge, vt rules/evening.ts FLAG_NOTES).
+   */
   flag: string;
 }
 
@@ -212,7 +219,7 @@ export interface PatientCase {
    * riskirühma patsient läheb ootenimekirja ja saab vaktsiini järgmise tarnega (vt rules/vaccine.ts).
    */
   vaccine?: true;
-  /** Riskirühma patsient, kes vaktsiini ei taha: arst võib teda veenda (või ärritada). */
+  /** Patsient, kellega arst võib rääkida vaktsiinist või eluviisist: veenda, ärritada või mitte midagi muuta. */
   hesitant?: Hesitancy;
 }
 

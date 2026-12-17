@@ -220,7 +220,7 @@ describe('vaktsiinid', () => {
     expect(new Set(hesitant.map(({ p }) => p.hesitant!.options.findIndex((o) => o.result === 'veendunud'))).size).toBeGreaterThan(1);
   });
   it('vaktsiinijuhtumid on vaktsiinipäevadel ja tarned tulevad pärast esimest', () => {
-    for (const { d, p } of all) if (p.vaccine || p.hesitant) expect(d.day, p.id).toBeGreaterThanOrEqual(12);
+    for (const { d, p } of all) if (p.vaccine || p.hesitant?.topic === 'vaktsiin') expect(d.day, p.id).toBeGreaterThanOrEqual(12);
     expect(DAYS[11].vaccineDelivery, 'päeva 12 esimene tarne').toBeGreaterThan(0);
     for (const d of DAYS) if (d.vaccineDelivery) expect(d.day).toBeGreaterThanOrEqual(12);
   });

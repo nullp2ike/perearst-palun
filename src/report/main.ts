@@ -11,7 +11,7 @@ import type { Effects, PatientCase, PhoneCall, Stamp } from '../content/types';
 import { CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, FUND } from '../rules/economy';
 import { citationFine, referralKind, TEST_COST, VISIT_FEE } from '../rules/evaluate';
 import { FLAG_NOTES } from '../rules/evening';
-import { CLOCK_SPEED, COST, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
+import { CLOCK_SPEED, COST, COUNSEL_FEE, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
 import { newGame } from '../state/gameState';
 import { CLAIMS, speaker } from '../content/hearing';
 import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
@@ -21,6 +21,9 @@ import { AUDIT } from '../rules/audit';
 import { canMiss, NO_SHOW, REASONS } from '../rules/noShow';
 import { moodOf } from '../content/moods';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
+import type { CounselTopic } from '../content/types';
+
+const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetamine: 'smoking', alkohol: 'alcohol', toitumine: 'eating', liikumine: 'exercise' };
 
 {
   const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -34,7 +37,8 @@ import { VACCINE_FROM_DAY } from '../rules/vaccine';
   ARCS.forEach((a) => a.visits.forEach((v) => arcOf.set(v.id, a)));
   const cases: { day: number; slot: number; c: PatientCase }[] = DAYS.flatMap((d) => d.patients.map((c, i) => ({ day: d.day, slot: i + 1, c })));
   const walkIns = cases.filter((x) => x.c.walkIn);
-  const hesitant = cases.filter((x) => x.c.hesitant);
+  const hesitant = cases.filter((x) => x.c.hesitant?.topic === 'vaktsiin');
+  const counselled = cases.filter((x) => x.c.hesitant && x.c.hesitant.topic !== 'vaktsiin');
   const vaccineAsks = cases.filter((x) => x.c.vaccine);
   const calls: { day: number; call: PhoneCall; arc?: Arc }[] = DAYS.flatMap((d) =>
     d.calls.map((call) => ({ day: d.day, call, arc: ARCS.find((a) => a.calls?.includes(call as never)) })),
@@ -52,8 +56,8 @@ import { VACCINE_FROM_DAY } from '../rules/vaccine';
     set(c.bribe?.accept, day, c.name, 'bribe accepted', arc);
     Object.entries(c.onStamp ?? {}).forEach(([st, e]) => set(e, day, c.name, `stamp ${STAMP_LABEL[st as Stamp]}`, arc));
     c.discrepancies?.forEach((x) => set(x.onFound, day, c.name, 'lie found', arc));
-    if (c.hesitant) set({ flag: c.hesitant.flag }, day, c.name, 'convinced to get the flu vaccine (now, or from the waiting list at the next delivery)', arc);
-    c.hesitant?.options.forEach((o) => set(o.effects, day, c.name, `vaccine reply: „${o.text}"`, arc));
+    if (c.hesitant) set({ flag: c.hesitant.flag }, day, c.name, c.hesitant.topic === 'vaktsiin' ? 'convinced to get the flu vaccine (now, or from the waiting list at the next delivery)' : `counselled about ${TOPIC[c.hesitant.topic]}: wants to try`, arc);
+    c.hesitant?.options.forEach((o) => set(o.effects, day, c.name, `${c.hesitant!.topic === 'vaktsiin' ? 'vaccine' : 'counselling'} reply: „${o.text}"`, arc));
     if (c.ifFlag) reads.push({ flag: c.ifFlag, day, who: c.name, how: 'visit appears if set', arc });
     if (c.ifNotFlag) reads.push({ flag: c.ifNotFlag, day, who: c.name, how: 'visit appears unless set', arc });
   }
@@ -217,7 +221,7 @@ import { VACCINE_FROM_DAY } from '../rules/vaccine';
       ? `<span class="muted">free flu vaccine: ${c.correct.includes('kinnita') ? 'uses a dose; if the cabinet is empty, refuse and waitlist' : 'not eligible, a dose given here is wasted'}</span>`
       : '';
     const persuade = c.hesitant
-      ? `<span class="warn">refuses the vaccine:</span> „${esc(c.hesitant.worry)}"<ul>${c.hesitant.options.map((o) => `<li><b>${{ veendunud: 'convinces', arritatud: 'irritates', neutraalne: 'no change' }[o.result]}</b>: „${esc(o.text)}"</li>`).join('')}</ul>`
+      ? `<span class="warn">${c.hesitant.topic === 'vaktsiin' ? 'refuses the vaccine' : `counselling: ${TOPIC[c.hesitant.topic]}`}:</span> „${esc(c.hesitant.worry)}"<ul>${c.hesitant.options.map((o) => `<li><b>${{ veendunud: 'convinces', arritatud: 'irritates', neutraalne: 'no change' }[o.result]}</b>: „${esc(o.text)}"</li>`).join('')}</ul>`
       : '';
     const note = [cond, walkIn, vaccine, persuade].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
     const checks = [
@@ -326,6 +330,13 @@ import { VACCINE_FROM_DAY } from '../rules/vaccine';
       ['Requests', `${vaccineAsks.length} vaccine requests (${vaccineAsks.filter((x) => x.c.correct.includes('kinnita')).length} eligible)`],
       ['Hesitant patients', `${hesitant.length} risk-group patients come for something else. Offering the vaccine takes ${COST.persuade} game min; they say what they fear and you pick one of three replies: one convinces, one irritates (list −3), one changes nothing. Unconvinced, they come back with flu during the epidemic`],
       ['MegaApteek', 'day 14 call: buy 5 doses for 100 € (a hearing attack), refuse, or ask where the doses came from (hearing evidence)'],
+    ]],
+    ['Lifestyle counselling', [
+      ['What', 'some patients who came for something else can be counselled about smoking, alcohol, eating or exercise (rule and memo on day 10). Tervisekassa really pays family doctors for brief tobacco and alcohol counselling'],
+      ['Cost', `${COST.counsel} game min; Tervisekassa pays ${COUNSEL_FEE} € whatever the outcome`],
+      ['Replies', 'the patient states an objection; one reply follows motivational interviewing (asks, listens, agrees a small step) and convinces, one lectures, scares or threatens and irritates (list −3), one is an empty phrase and changes nothing'],
+      ['Convinced', 'sets a flag; that evening a note shows how they are doing'],
+      ...counselled.map(({ day, c }) => [`D${day}`, `${c.name}: ${TOPIC[c.hesitant!.topic]}`] as [string, string]),
     ]],
     ['Mistakes', [['Citations', `first 2 per day: warning; then ${citationFine(2)} € each`], ['Burnout', '+4 every day, more from hunger and a sick child']]],
   ];

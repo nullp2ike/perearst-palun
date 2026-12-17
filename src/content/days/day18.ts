@@ -115,6 +115,16 @@ export const day18: DayContent = {
       wrongReason: t('d18.kalev.wrongReason'),
       onCorrect: { money: 15 },
       onWrong: { auditRisk: 9 },
+      hesitant: {
+        topic: 'alkohol',
+        worry: t('d18.kalev.counsel.worry'),
+        flag: 'noustatud_kalev',
+        options: [
+          { text: t('d18.kalev.counsel.0.text'), reply: t('d18.kalev.counsel.0.reply'), result: 'veendunud' },
+          { text: t('d18.kalev.counsel.1.text'), reply: t('d18.kalev.counsel.1.reply'), result: 'neutraalne' },
+          { text: t('d18.kalev.counsel.2.text'), reply: t('d18.kalev.counsel.2.reply'), result: 'arritatud', effects: { listSize: -3 } },
+        ],
+      },
       reply: { keeldu: t('d18.kalev.reply.keeldu') },
     },
     {

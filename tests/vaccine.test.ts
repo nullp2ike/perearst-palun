@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import type { PatientCase } from '../src/content/types';
-import { COST, DaySession } from '../src/rules/session';
+import { COST, COUNSEL_FEE, DaySession } from '../src/rules/session';
 import { deliver, vaccineCase } from '../src/rules/vaccine';
 import { newGame, type GameState } from '../src/state/gameState';
 
@@ -79,7 +79,7 @@ describe('vaktsiinikapp', () => {
 });
 
 describe('vaktsiini pakkumine', () => {
-  const hesitant = DAYS.flatMap((d) => d.patients).filter((p): p is PatientCase & Required<Pick<PatientCase, 'hesitant'>> => !!p.hesitant);
+  const hesitant = DAYS.flatMap((d) => d.patients).filter((p): p is PatientCase & Required<Pick<PatientCase, 'hesitant'>> => p.hesitant?.topic === 'vaktsiin');
   const index = (p: PatientCase, result: string) => p.hesitant!.options.findIndex((o) => o.result === result);
 
   it('veenev vastus: patsient saab doosi ja ei tule hiljem gripiga', () => {
@@ -128,5 +128,30 @@ describe('vaktsiini pakkumine', () => {
     const { ses } = seat('d12-vaike', 3);
     expect(ses.canPersuade).toBe(false);
     expect(ses.persuade(0)).toBeUndefined();
+  });
+});
+
+describe('eluviisi nõustamine', () => {
+  const counselled = DAYS.flatMap((d) => d.patients).filter((p) => p.hesitant && p.hesitant.topic !== 'vaktsiin');
+  const index = (p: PatientCase, result: string) => p.hesitant!.options.findIndex((o) => o.result === result);
+
+  it('on mitmel teemal ja reegel tuleb enne esimest juhtumit', () => {
+    expect(new Set(counselled.map((p) => p.hesitant!.topic)).size).toBeGreaterThanOrEqual(4);
+    const first = Math.min(...counselled.map((p) => find(p.id).day.day));
+    expect(DAYS[first - 1].memo.some((m) => m.includes('💬'))).toBe(true);
+  });
+
+  it('võtab aega ja Tervisekassa maksab iga vastuse korral; veendunu saab lipu, ärritunu solvub; doose ei kulu', () => {
+    for (const p of counselled)
+      for (const result of ['veendunud', 'neutraalne', 'arritatud']) {
+        const { s, ses } = seat(p.id, 2);
+        const [minute, fees, list] = [ses.minute, ses.result.visitFees, s.listSize];
+        expect(ses.persuade(index(p, result))!.vaccinated).toBeUndefined();
+        expect(ses.minute - minute).toBe(COST.counsel);
+        expect(ses.result.visitFees - fees).toBe(COUNSEL_FEE);
+        expect(s.flags.includes(p.hesitant!.flag), `${p.id} ${result}`).toBe(result === 'veendunud');
+        expect(s.listSize < list, `${p.id} ${result}`).toBe(result === 'arritatud');
+        expect(s.vaccines).toBe(2);
+      }
   });
 });

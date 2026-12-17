@@ -2,8 +2,8 @@ import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg
 import { patientSvg } from '../art/patient';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
-import type { DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
-import { type Citation, CLOCK_SPEED, COST, DaySession, type DayResult } from '../rules/session';
+import type { CounselTopic, DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
+import { type Citation, CLOCK_SPEED, COST, COUNSEL_FEE, DaySession, type DayResult } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import type { GameState } from '../state/gameState';
@@ -454,15 +454,18 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     }
 
     // ---------- Vaktsiini pakkumine ----------
-    /** Riskirühma patsient, kes vaktsiini ei taha: arst pakub, kuulab mure ära ja valib vastuse. */
+    /** Vaktsiin või eluviis: arst võtab teema üles, kuulab vastuväite ära ja valib vastuse. */
     function renderVaccineOffer() {
       const h = current?.hesitant;
       vacBox.classList.toggle('hidden', !h || !ses.canPersuade);
       if (!h) return (vacBox.innerHTML = '');
-      vacBox.innerHTML = `<button class="btn btn-offer">${esc(t('vaccine.offer', { min: COST.persuade }))}</button>`;
+      const vaccine = h.topic === 'vaktsiin';
+      const topic = h.topic as Exclude<CounselTopic, 'vaktsiin'>;
+      const offer = vaccine ? t('vaccine.offer', { min: COST.persuade }) : t(`counsel.offer.${topic}`, { min: COST.counsel });
+      vacBox.innerHTML = `<button class="btn btn-offer">${esc(offer)}</button>`;
       vacBox.querySelector('.btn-offer')!.addEventListener('click', () => {
         if (!current || busy) return;
-        say('arst', t('vaccine.offerLine'));
+        say('arst', vaccine ? t('vaccine.offerLine') : t(`counsel.line.${topic}`));
         say('patsient', h.worry, undefined, undefined, current.companion);
         vacBox.innerHTML = `<div class="fu-head">${esc(t('vaccine.head'))}</div>${h.options.map((o, i) => `<button class="btn fu vo" data-i="${i}">${esc(o.text)}</button>`).join('')}`;
         vacBox.querySelectorAll<HTMLButtonElement>('.vo').forEach((b) =>
@@ -476,7 +479,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
             const res = r.option.result;
             portrait.innerHTML = patientSvg(c.look, { mood: res === 'veendunud' ? 'roomus' : res === 'arritatud' ? 'vihane' : moodOf(c) });
             if (r.vaccinated && !maieLeft) say('maie', t(r.vaccinated === 'now' ? 'vaccine.givenNow' : 'vaccine.givenWaiting'));
-            flash(scene, t(res === 'veendunud' ? 'vaccine.convinced' : res === 'arritatud' ? 'vaccine.irritated' : 'vaccine.neutral'), res === 'veendunud' ? 'good' : res === 'arritatud' ? 'bad' : 'neutral');
+            flash(scene, vaccine ? t(res === 'veendunud' ? 'vaccine.convinced' : res === 'arritatud' ? 'vaccine.irritated' : 'vaccine.neutral') : t(`counsel.flash.${res}`, { fee: COUNSEL_FEE }), res === 'veendunud' ? 'good' : res === 'arritatud' ? 'bad' : 'neutral');
             vacBox.classList.add('hidden');
             spent();
           }),

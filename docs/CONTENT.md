@@ -148,6 +148,16 @@ From day 12 (`VACCINE_FROM_DAY` in `src/rules/vaccine.ts`) the free flu vaccine 
 - Day 14: MegaApteek offers 5 doses for 100 € from MegaKliinik's warehouse. Buying sets `vaktsiin_megalt` (a hearing attack); asking where they came from gives the evidence `vaktsiiniladu`, which refutes MegaKliinik's claim that it saved the vaccinations.
 - `npm run sim` has players who never offer the vaccine and who buy MegaApteek's doses. `tests/vaccine.test.ts` checks the rules; `tests/content.test.ts` checks the replies.
 
+## Lifestyle counselling
+
+From day 10 (rule 3 and memo 3) a patient who came for something else can be counselled about smoking, alcohol, eating or exercise. It is a real family doctor service: since July 2022 Tervisekassa pays for tobacco cessation counselling, and the brief alcohol intervention (AUDIT test plus 15-minute counselling) is in the 2023 primary care guide (Tervisekassa, TAI; checked December 2026).
+
+- It uses the same `hesitant` field as the vaccine, with `topic: 'suitsetamine' | 'alkohol' | 'toitumine' | 'liikumine'`. The desk shows a 💬 button; the doctor opens politely (`counsel.line.*`), the patient states an objection (`worry`), and the player picks one of three replies.
+- The convincing reply follows motivational interviewing: it asks permission, asks the patient's own reasons, normalises failed attempts and agrees one small step the patient chooses. The irritating one lectures, scares, orders or threatens to tell a parent (list −3). The neutral one is an empty phrase („Suitsetamine on kahjulik, te teate ise").
+- Counselling takes `COST.counsel` and earns `COUNSEL_FEE` (5 €, less than the real fee to keep balance) whatever the outcome. A convinced patient sets `flag`, and an evening note (`FLAG_NOTES`, `flagNote.*`) shows how they are doing.
+- The counselling is never what the stamp depends on: decide the case by the usual rules.
+- Cases: Urve (smoking, day 10), Allan (exercise, day 11), Kalev (alcohol, day 18), Mattias, 16 (vaping, day 20), Tiia (eating; she wants Ozempic on a subsidised prescription without diabetes, day 28).
+
 ## Health insurance
 
 ID card expiry doesn't matter to a family doctor, so it is never a reason to refuse. What matters is health insurance (ravikindlustus). From day 2, digilugu shows it in its header: „Ravikindlustus: kehtib", or in red „PUUDUB (alates …)" for a case with `uninsuredSince: 'YYYY-MM-DD'`. The header is the fact `kindlustus`, so a patient's claim can be paired with it in inspect mode.

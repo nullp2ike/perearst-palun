@@ -42,6 +42,7 @@ export const leo: Arc = {
         { question: t('leo.d13.followUps.2.question'), answer: t('leo.d13.followUps.2.answer'), value: 'abi' },
       ],
       hesitant: {
+        topic: 'vaktsiin',
         worry: t('leo.d13.worry'),
         flag: F.vaktsineeritud,
         options: [

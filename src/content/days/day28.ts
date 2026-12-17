@@ -8,6 +8,7 @@ export const RULES_D28 = [
   ...RULES_D27,
   t('d28.rules.1'),
   t('d28.rules.2'),
+  t('d28.rules.3'),
 ];
 
 const HILJA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#a29bfe', glasses: true };
@@ -15,6 +16,8 @@ const TOIVO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, 
 const VALTER: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#556b2f', pale: true };
 const KERSTI: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#00cec9' };
 const MART: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#0984e3' };
+
+const TIIA: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#e17055' };
 
 export const day28: DayContent = {
   day: 28,
@@ -195,6 +198,44 @@ export const day28: DayContent = {
       wrongReason: t('d28.mart.wrongReason'),
       onWrong: { auditRisk: 8 },
       reply: { keeldu: t('d28.mart.reply.keeldu') },
+    },
+    {
+      id: 'd28-tiia',
+      name: 'Tiia Pärtel',
+      look: TIIA,
+      wants: t('d28.tiia.wants'),
+      lines: [{ text: t('d28.tiia.lines.0.text') }, { text: t('d28.tiia.lines.1.text') }],
+      documents: [
+        idCard({ name: 'Tiia Pärtel', sex: 'N', born: '1972-05-30', expires: '11.06.2029', photo: photoOf(TIIA) }),
+        { kind: 'retsept', title: t('d28.tiia.documents.1.title'), fields: [{ label: t('doc.patient'), value: 'Tiia Pärtel', fact: 'avaldus.nimi' }, { label: t('doc.drug'), value: t('d28.tiia.documents.1.drug'), fact: 'retsept.ravim' }, { label: t('d28.tiia.documents.1.reasonLabel'), value: t('d28.tiia.documents.1.reason') }] },
+      ],
+      digilugu: [
+        { date: '2026-09-14', text: t('d28.tiia.digilugu.0.text'), fact: 'dl.glukoos' },
+        { date: '2026-09-14', text: t('d28.tiia.digilugu.1.text') },
+      ],
+      exam: {
+        vererohk: { result: t('d28.tiia.exam.vererohk.result') },
+        kraadiklaas: { result: t('d28.tiia.exam.kraadiklaas.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d28.tiia.followUps.0.question'), answer: t('d28.tiia.followUps.0.answer'), value: 'abi' },
+        { question: t('d28.tiia.followUps.1.question'), answer: t('d28.tiia.followUps.1.answer'), value: 'tühi' },
+        { question: t('d28.tiia.followUps.2.question'), answer: t('d28.tiia.followUps.2.answer'), value: 'tühi' },
+      ],
+      hesitant: {
+        topic: 'toitumine',
+        worry: t('d28.tiia.counsel.worry'),
+        flag: 'noustatud_tiia',
+        options: [
+          { text: t('d28.tiia.counsel.0.text'), reply: t('d28.tiia.counsel.0.reply'), result: 'veendunud' },
+          { text: t('d28.tiia.counsel.1.text'), reply: t('d28.tiia.counsel.1.reply'), result: 'arritatud', effects: { listSize: -3 } },
+          { text: t('d28.tiia.counsel.2.text'), reply: t('d28.tiia.counsel.2.reply'), result: 'neutraalne' },
+        ],
+      },
+      wrongReason: t('d28.tiia.wrongReason'),
+      onWrong: { auditRisk: 4 },
+      reply: { keeldu: t('d28.tiia.reply.keeldu'), kinnita: t('d28.tiia.reply.kinnita') },
     },
   ],
   calls: [
