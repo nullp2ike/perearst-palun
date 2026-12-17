@@ -4,14 +4,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DAYS } from '../../src/content/days';
 import type { DayContent, PatientCase } from '../../src/content/types';
 import { checkEnding } from '../../src/rules/economy';
-import type { DayResult } from '../../src/rules/session';
+import type { DayResult, WalkInChoice } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
 import { runEvening } from '../../src/scenes/evening';
 import { runHearing } from '../../src/scenes/hearing';
 import { runAudit } from '../../src/scenes/audit';
 import { AUDIT } from '../../src/rules/audit';
 import { simulateHearing } from '../../src/sim/simulate';
-import { prudentCall, simulate, STRATEGIES } from '../../src/sim/simulate';
+import { prudentCall, rightTriage, simulate, STRATEGIES } from '../../src/sim/simulate';
 import { clearSave, load, newGame, save, type GameState } from '../../src/state/gameState';
 
 let root: HTMLElement;
@@ -112,7 +112,31 @@ function stamp(day: DayContent, c: PatientCase, choice = c.correct[0]) {
 }
 
 /** Mängib päeva veatult läbi päris lauaga. */
-async function playDesk(s: GameState, day: DayContent, onPatient?: (c: PatientCase) => void, onNoShow?: () => void): Promise<DayResult> {
+/** Ilma ajata tulija: õe aken avaneb järgmise kutsumise asemel. Vastab `choose` järgi. */
+function triageWalkIn(day: DayContent, choose: (c: PatientCase) => WalkInChoice): boolean {
+  const box = $('.walkin-modal');
+  if (!box) return false;
+  const head = box.querySelector('.call-head')!.textContent ?? '';
+  const c = day.patients.find((p) => p.walkIn && head.includes(p.name));
+  expect(c, `tundmatu ilma ajata tulija: ${head}`).toBeTruthy();
+  expect(box.textContent).toContain(c!.walkIn!.triage);
+  const choice = choose(c!);
+  box.querySelector<HTMLButtonElement>(`[data-c="${choice}"]`)!.click();
+  if (choice === 'aeg') {
+    expect(box.textContent).toContain(c!.walkIn!.bookedReply);
+    box.querySelector<HTMLButtonElement>('.btn-walkin-close')!.click();
+  }
+  expect($('.walkin-modal')).toBeNull();
+  return true;
+}
+
+async function playDesk(
+  s: GameState,
+  day: DayContent,
+  onPatient?: (c: PatientCase) => void,
+  onNoShow?: () => void,
+  triage: (c: PatientCase) => WalkInChoice = () => 'vastu',
+): Promise<DayResult> {
   const done = runDesk(root, s, day, () => 1);
   const seen = new Set<PatientCase>();
   for (let guard = 0; guard < 40; guard++) {
@@ -123,6 +147,7 @@ async function playDesk(s: GameState, day: DayContent, onPatient?: (c: PatientCa
     if (next.disabled) continue;
     next.click();
     wait(50);
+    if (triageWalkIn(day, triage)) continue;
     if ($('.nameplate')?.textContent?.includes('ei ilmunud kohale') && $<HTMLButtonElement>('.btn-next')!.disabled) {
       onNoShow?.();
       wait(1250); // õde selgitab, siis saab järgmise kutsuda
@@ -388,7 +413,7 @@ describe('terve mäng', () => {
     let missing = 0;
     for (let i = 0; i < DAYS.length; i++) {
       s.day = i + 1;
-      const r = await playDesk(s, DAYS[i], undefined, () => missing++);
+      const r = await playDesk(s, DAYS[i], undefined, () => missing++, rightTriage);
       await playEvening(s, DAYS[i], r);
       expect(checkEnding(s)).toBeUndefined();
     }
@@ -408,5 +433,27 @@ describe('salvestus', () => {
     expect(load()).toEqual(s);
     clearSave();
     expect(load()).toBeNull();
+  });
+});
+
+describe('ilma ajata tulija', () => {
+  it('ägeda haigestumisega tulijale aja andmine annab trahvikviitungi; vahele võetu kannab märki', async () => {
+    const day = DAYS.find((d) => d.patients.some((p) => p.walkIn?.sameDay))!;
+    const acute = day.patients.find((p) => p.walkIn?.sameDay)!;
+    const s = newGame();
+    s.day = day.day;
+    const r = await playDesk(s, day, undefined, undefined, (c) => (c === acute ? 'aeg' : 'vastu'));
+    expect(r.citations.map((c) => c.name)).toEqual([acute.name]);
+    expect(r.citations[0].reason).toBe(acute.walkIn!.wrongReason);
+
+    document.body.innerHTML = '<div id="stage"></div>';
+    root = document.getElementById('stage')!;
+    const s2 = newGame();
+    s2.day = day.day;
+    let badge = false;
+    await playDesk(s2, day, (c) => {
+      if (c === acute) badge = !!$('.nameplate .badge-walkin');
+    });
+    expect(badge).toBe(true);
   });
 });

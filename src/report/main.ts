@@ -1,4 +1,5 @@
 // Story map: an overview of the game's content, generated from the same data the game uses.
+import { fmtClock } from '../ui';
 import './report.css';
 import { patientSvg } from '../art/patient';
 import { ARCS } from '../content/arcs';
@@ -10,7 +11,7 @@ import type { Effects, PatientCase, PhoneCall, Stamp } from '../content/types';
 import { CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES } from '../rules/economy';
 import { citationFine, REFERRAL_COST, VISIT_FEE } from '../rules/evaluate';
 import { FLAG_NOTES } from '../rules/evening';
-import { CLOCK_SPEED, COST, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_BUDGET_AUDIT, UNSEEN_PENALTY } from '../rules/session';
+import { CLOCK_SPEED, COST, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_BUDGET_AUDIT, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
 import { newGame } from '../state/gameState';
 import { CLAIMS, speaker } from '../content/hearing';
 import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
@@ -31,6 +32,7 @@ import { moodOf } from '../content/moods';
   const arcOf = new Map<string, Arc>();
   ARCS.forEach((a) => a.visits.forEach((v) => arcOf.set(v.id, a)));
   const cases: { day: number; slot: number; c: PatientCase }[] = DAYS.flatMap((d) => d.patients.map((c, i) => ({ day: d.day, slot: i + 1, c })));
+  const walkIns = cases.filter((x) => x.c.walkIn);
   const calls: { day: number; call: PhoneCall; arc?: Arc }[] = DAYS.flatMap((d) =>
     d.calls.map((call) => ({ day: d.day, call, arc: ARCS.find((a) => a.calls?.includes(call as never)) })),
   );
@@ -204,7 +206,8 @@ import { moodOf } from '../content/moods';
   const caseRow = ({ day, slot, c }: (typeof cases)[number]) => {
     const arc = arcOf.get(c.id);
     const cond = [c.ifFlag ? `if ${flagChip(c.ifFlag, 'read')}` : '', c.ifNotFlag ? `unless ${flagChip(c.ifNotFlag, 'read')}` : ''].filter(Boolean).join('<br>');
-    const note = cond || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
+    const walkIn = c.walkIn ? `<span class="${c.walkIn.sameDay ? 'warn' : 'muted'}">walk-in at ${fmtClock(c.walkIn.atMinute)}: ${c.walkIn.sameDay ? 'acute, must be seen today' : 'not acute, book a time'}</span>` : '';
+    const note = [cond, walkIn].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
     const checks = [
       c.discrepancies?.length ? `${c.discrepancies.length} lie${c.discrepancies.length > 1 ? 's' : ''}` : '',
       c.exam ? Object.keys(c.exam).map((t) => TOOL_LABEL[t as keyof typeof TOOL_LABEL].icon).join('') : '',
@@ -294,6 +297,14 @@ import { moodOf } from '../content/moods';
       ['Fixed per game', 'picked from the save\'s seed, so a reload changes nothing'],
       ...REASONS.filter((x) => x.effects).map((x) => [Object.entries(x.effects!).map(([k, v]) => `${k === 'listSize' ? 'List' : 'Burnout'} ${Number(v) < 0 ? '−' : '+'}${Math.abs(Number(v))}`).join(', '), `„${x.text}"`] as [string, string]),
       ['No effect', `${REASONS.filter((x) => !x.effects).length} other reasons`],
+    ]],
+    ['Walk-ins', [
+      ['When', `from day ${WALK_IN_FROM_DAY}; they reach the waiting room at a set time (${walkIns.length} in the month)`],
+      ['Decision', `before the next patient is called, the nurse tells what they came with; deciding takes ${COST.triage} game min`],
+      ['See today', 'they are called next, ahead of the booked patients, and play as a normal case'],
+      ['Book a time', 'right for anything not acute; for an acute illness or an emergency it is a citation plus the case\'s own effects'],
+      ['Left waiting', `anyone still undecided when the day ends counts as unseen (list ${UNSEEN_PENALTY})`],
+      ...walkIns.map(({ day, c }) => [`D${day} ${fmtClock(c.walkIn!.atMinute)}`, `${c.name}: ${c.walkIn!.sameDay ? 'acute' : 'not acute'}${c.walkIn!.onBooked ? ` (booked: ${Object.entries(c.walkIn!.onBooked).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}`] as [string, string]),
     ]],
     ['Mistakes', [['Citations', `first 2 per day: warning; then ${citationFine(2)} € each`], ['Burnout', '+4 every day, more from hunger and a sick child']]],
   ];

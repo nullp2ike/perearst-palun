@@ -105,6 +105,25 @@ export interface Bribe {
   small?: boolean;
 }
 
+/**
+ * Patsient tuli ilma ajata. Õde räägib temaga ootesaalis ja arst otsustab: võtab täna vahele või annab aja.
+ * Äge haigestumine (ja elu ohus) tuleb vastu võtta samal päeval, muu mure 5 tööpäeva jooksul.
+ */
+export interface WalkIn {
+  /** Mängu-minut, mil patsient ootesaali jõuab (0 = 08:00). */
+  atMinute: number;
+  /** Mida õde ootesaalis kuulis ja mõõtis. Mängija otsustab ainult selle põhjal. */
+  triage: string;
+  /** Äge haigestumine või elu ohus: aja andmine on viga. */
+  sameDay: boolean;
+  /** Miks aja andmine oli vale (trahvikviitungil). Ainult `sameDay` korral. */
+  wrongReason?: string;
+  /** Mida patsient ütleb, kui talle antakse aeg. */
+  bookedReply: string;
+  /** Mõju, kui talle antakse aeg (ägeda puhul lisaks trahvile). */
+  onBooked?: Effects;
+}
+
 export interface PatientCase {
   id: string;
   name: string;
@@ -155,6 +174,8 @@ export interface PatientCase {
   /** Patsient ilmub ainult siis, kui lipp on (pole) seatud. */
   ifFlag?: string;
   ifNotFlag?: string;
+  /** Tuli ilma ajata: pole hommikuses järjekorras, vaid jõuab ootesaali päeva jooksul. */
+  walkIn?: WalkIn;
 }
 
 export interface PhoneOption {

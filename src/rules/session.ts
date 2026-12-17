@@ -11,7 +11,7 @@ export const CLOCK_SPEED = 1.6;
 /** Tööpäeva pikkus mängu-minutites (08:00–16:00). */
 export const DAY_LENGTH = 480;
 /** Tegevuste hind mängu-minutites. */
-export const COST = { question: 4, tool: 3, rapidTest: 8, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7 };
+export const COST = { question: 4, tool: 3, rapidTest: 8, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7, triage: 3 };
 /** Kiirtestid: võtavad kauem aega ja on negatiivsed, kui juhtum ei ütle teisiti. */
 const RAPID_NEGATIVE: Partial<Record<Tool, { result: string; fact: string }>> = { kiirtest: FLU_NEGATIVE, streptotest: STREP_NEGATIVE };
 /** Mitu lisaküsimust võib ühele patsiendile esitada. */
@@ -20,6 +20,8 @@ export const FOLLOWUP_LIMIT = 1;
 export const RING_MINUTES = 40;
 /** Iga patsient, kes jäi päeva lõpuks vastu võtmata. */
 export const UNSEEN_PENALTY = -10;
+/** Ilma ajata tulijad hakkavad tulema sellest päevast (reegel ja memo on päeval 8). */
+export const WALK_IN_FROM_DAY = 8;
 /** Saatekiri üle Tervisekassa eelarve. */
 export const OVER_BUDGET_AUDIT = 10;
 
@@ -45,7 +47,10 @@ export interface DayResult {
   startMoney?: number;
 }
 
-export type SessionEvent = { kind: 'closed' } | { kind: 'ring'; call: PhoneCall } | { kind: 'missed'; call: PhoneCall };
+export type SessionEvent = { kind: 'closed' } | { kind: 'ring'; call: PhoneCall } | { kind: 'missed'; call: PhoneCall } | { kind: 'walkin'; patient: PatientCase };
+
+/** Ilma ajata tulija: `vastu` = võtan täna vahele, `aeg` = annan aja. */
+export type WalkInChoice = 'vastu' | 'aeg';
 
 export type InspectResult = { kind: 'found'; discrepancy: Discrepancy } | { kind: 'already' } | { kind: 'none' };
 
@@ -72,6 +77,10 @@ export class DaySession {
   private bribed = false;
   /** Kes täna kohale ei ilmu (harva). */
   private readonly absent?: NoShow;
+  /** Ilma ajata tulijad, kes pole veel ootesaali jõudnud (saabumise järjekorras). */
+  private readonly comingWalkIns: PatientCase[];
+  /** Ilma ajata tulijad ootesaalis, kelle kohta arst pole veel otsustanud. */
+  private readonly waitingWalkIns: PatientCase[] = [];
 
   constructor(
     readonly s: GameState,
@@ -79,7 +88,9 @@ export class DaySession {
   ) {
     this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)));
     this.result.startMoney = s.money;
-    this.queue = day.patients.filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
+    const today = day.patients.filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
+    this.queue = today.filter((p) => !p.walkIn);
+    this.comingWalkIns = today.filter((p) => p.walkIn).sort((a, b) => a.walkIn!.atMinute - b.walkIn!.atMinute);
     this.absent = pickNoShow(s.seed, day.day, this.queue);
   }
 
@@ -95,6 +106,13 @@ export class DaySession {
     if (this.minute >= this.dayLength && !this.closed) {
       this.closed = true;
       events.push({ kind: 'closed' });
+      // Pärast uste sulgemist enam keegi ilma ajata sisse ei saa.
+      this.comingWalkIns.length = 0;
+    }
+    while (this.comingWalkIns.length && this.minute >= this.comingWalkIns[0].walkIn!.atMinute) {
+      const patient = this.comingWalkIns.shift()!;
+      this.waitingWalkIns.push(patient);
+      events.push({ kind: 'walkin', patient });
     }
     if (this.ringing) {
       if (this.minute > this.ringing.until) {
@@ -123,6 +141,40 @@ export class DaySession {
   /** Ootesaalis on veel inimesi ja uksed on lahti. */
   get canCallNext(): boolean {
     return !this.current && !this.closed && this.queue.length > 0;
+  }
+
+  /** Ootesaalis on ilma ajata tulija, kelle kohta tuleb otsustada enne järgmise kutsumist. */
+  get walkInWaiting(): PatientCase | undefined {
+    return this.current ? undefined : this.waitingWalkIns[0];
+  }
+
+  /** Millal jõuab ootesaali järgmine ilma ajata tulija (`undefined`, kui täna enam kedagi ei tule). */
+  get nextWalkInAt(): number | undefined {
+    return this.closed ? undefined : this.comingWalkIns[0]?.walkIn!.atMinute;
+  }
+
+  /**
+   * Otsus ilma ajata tulija kohta. `vastu`: ta läheb järjekorras esimeseks (ajaga patsiendid ootavad).
+   * `aeg`: ta saab aja hilisemaks; ägeda haigestumise korral on see rikkumine.
+   */
+  triage(choice: WalkInChoice): { patient: PatientCase; citation?: Citation } | undefined {
+    const p = this.walkInWaiting;
+    if (!p) return undefined;
+    const w = p.walkIn!;
+    this.waitingWalkIns.shift();
+    this.spend(COST.triage);
+    if (choice === 'vastu') {
+      this.queue.unshift(p);
+      this.result.log.push(t('walkin.acceptLog', { name: p.name }));
+      return { patient: p };
+    }
+    applyEffects(this.s, w.onBooked);
+    this.result.log.push(t('walkin.bookLog', { name: p.name }));
+    if (!w.sameDay) return { patient: p };
+    const citation = { name: p.name, reason: w.wrongReason ?? t('walkin.wrongReason'), fine: citationFine(this.result.citations.length) };
+    this.result.citations.push(citation);
+    this.result.fines += citation.fine;
+    return { patient: p, citation };
   }
 
   /**
@@ -255,6 +307,7 @@ export class DaySession {
   /** Arst lahkub enne aega: uksed kinni, laua taga istuja läheb tagasi ootajate hulka, tänased kõned jäävad vastamata. */
   private leaveEarly(): void {
     this.closed = true;
+    this.comingWalkIns.length = 0;
     // Vastu võetud kink jääb ajalukku ka siis, kui otsust ei jõutud teha (audit leiab selle).
     if (this.current && this.bribed) this.s.history.push({ day: this.day.day, caseId: this.current.id, stamp: 'keeldu', correct: true, overBudget: false, bribe: true });
     this.bribed = false;
@@ -310,10 +363,12 @@ export class DaySession {
       this.result.log.push(this.ringing.call.ignore.note);
       this.ringing = null;
     }
-    this.result.unseen = this.queue.length;
-    if (this.queue.length) {
-      applyEffects(this.s, { listSize: UNSEEN_PENALTY * this.queue.length });
-      this.result.log.push(t('desk.unseenLog', { n: this.queue.length }));
+    // Ootesaalis jäid ka need ilma ajata tulijad, kelle kohta arst ei jõudnud otsustada.
+    const unseen = this.queue.length + this.waitingWalkIns.length;
+    this.result.unseen = unseen;
+    if (unseen) {
+      applyEffects(this.s, { listSize: UNSEEN_PENALTY * unseen });
+      this.result.log.push(t('desk.unseenLog', { n: unseen }));
     }
     return this.result;
   }

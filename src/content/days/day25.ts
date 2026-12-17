@@ -1,7 +1,7 @@
 import { t } from '../../i18n';
 import { FLU_NEGATIVE, FLU_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, rxRenewal, sickNote } from '../helpers';
+import { idCard, photoOf, rxRenewal, sickNote, referralRequest } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D24 } from './day24';
 
@@ -18,6 +18,7 @@ const MAARJA: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond,
 const KRISTJAN: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#34495e', pale: true };
 const ELMAR: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#7f8c8d', pale: true, beard: true };
 const LEMBIT: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e0218a' };
+const ELVI: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#4f7a5a', glasses: true };
 
 export const day25: DayContent = {
   day: 25,
@@ -281,6 +282,38 @@ export const day25: DayContent = {
       wrongReason: t('d25.lembit.wrongReason'),
       onWrong: { auditRisk: 8 },
       reply: { keeldu: t('d25.lembit.reply.keeldu') },
+    },
+    {
+      id: 'd25-elvi',
+      name: 'Elvi Saarsoo',
+      look: ELVI,
+      wants: t('d25.elvi.wants'),
+      walkIn: { atMinute: 150, triage: t('d25.elvi.walkIn.triage'), sameDay: false, bookedReply: t('d25.elvi.walkIn.bookedReply') },
+      lines: [
+        { text: t('d25.elvi.lines.0.text') },
+        { text: t('d25.elvi.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Elvi Saarsoo', sex: 'N', born: '1957-04-12', expires: '12.04.2029', photo: photoOf(ELVI) }),
+        referralRequest('Elvi Saarsoo', t('d25.elvi.documents.1.to'), t('d25.elvi.documents.1.reason')),
+      ],
+      digilugu: [
+        { date: '2026-11-20', text: t('d25.elvi.digilugu.0.text'), fact: 'dl.ortopeed' },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d25.elvi.exam.kraadiklaas.result') },
+        vererohk: { result: t('d25.elvi.exam.vererohk.result') },
+      },
+      correct: ['keeldu'],
+      diagnosis: 'pohjus_tundmatu',
+      followUps: [
+        { question: t('d25.elvi.followUps.0.question'), answer: t('d25.elvi.followUps.0.answer'), value: 'abi' },
+        { question: t('d25.elvi.followUps.1.question'), answer: t('d25.elvi.followUps.1.answer'), value: 'tühi' },
+        { question: t('d25.elvi.followUps.2.question'), answer: t('d25.elvi.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d25.elvi.wrongReason'),
+      onWrong: { auditRisk: 3 },
+      reply: { keeldu: t('d25.elvi.reply.keeldu'), saatekiri: t('d25.elvi.reply.saatekiri') },
     },
   ],
   calls: [

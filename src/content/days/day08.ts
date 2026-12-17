@@ -9,6 +9,8 @@ export const RULES_D8 = [
   ...RULES_D7,
   t('d8.rules.1'),
   t('d8.rules.2'),
+  t('d8.rules.3'),
+  t('d8.rules.4'),
 ];
 
 const DANIEL: Look = { sex: 'M', age: 'noor', skin: SKIN.tume, hair: HAIR.must, hairStyle: 'luhike', shirt: '#3f7f5f', glasses: true, pale: true };
@@ -18,6 +20,7 @@ const MARGIT: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, 
 const GERDA: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'pikk', shirt: '#b5651d' };
 const KRISTO: Look = { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#4169a1', pale: true };
 const PILLE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#c71585' };
+const ROBIN: Look = { sex: 'M', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#3d7fc4', pale: true };
 
 export const day08: DayContent = {
   day: 8,
@@ -39,6 +42,8 @@ export const day08: DayContent = {
     t('d8.memo.0'),
     t('d8.memo.1'),
     t('d8.memo.2'),
+    t('d8.memo.3'),
+    t('d8.memo.4'),
   ],
   rules: RULES_D8,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
@@ -251,6 +256,38 @@ export const day08: DayContent = {
       wrongReason: t('d8.pille.wrongReason'),
       onWrong: { auditRisk: 8 },
       reply: { keeldu: t('d8.pille.reply.keeldu') },
+    },
+    {
+      id: 'd8-robin',
+      name: 'Robin Ernits',
+      look: ROBIN,
+      companion: t('d8.robin.companion'),
+      wants: t('d8.robin.wants'),
+      walkIn: { atMinute: 55, triage: t('d8.robin.walkIn.triage'), sameDay: true, wrongReason: t('d8.robin.walkIn.wrongReason'), bookedReply: t('d8.robin.walkIn.bookedReply'), onBooked: { listSize: -3, burnout: 3 } },
+      lines: [
+        { text: t('d8.robin.lines.0.text') },
+        { text: t('d8.robin.lines.1.text') },
+        { text: t('d8.robin.lines.2.text'), byPatient: true },
+      ],
+      documents: [
+        idCard({ name: 'Robin Ernits', sex: 'M', born: '2022-05-10', expires: '10.05.2031', photo: photoOf(ROBIN) }),
+        { kind: 'avaldus', title: t('d8.robin.documents.1.title'), fields: [{ label: t('d8.robin.documents.1.fields.0.label'), value: 'Robin Ernits', fact: 'avaldus.nimi' }, { label: t('d8.robin.documents.1.fields.1.label'), value: t('d8.robin.documents.1.fields.1.value'), fact: 'avaldus.taotleja' }, { label: t('d8.robin.documents.1.fields.2.label'), value: '5' }] },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d8.robin.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d8.robin.exam.stetoskoop.result') },
+        spaatel: { result: t('d8.robin.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'viirus',
+      followUps: [
+        { question: t('d8.robin.followUps.0.question'), answer: t('d8.robin.followUps.0.answer'), value: 'abi' },
+        { question: t('d8.robin.followUps.1.question'), answer: t('d8.robin.followUps.1.answer'), value: 'abi' },
+        { question: t('d8.robin.followUps.2.question'), answer: t('d8.robin.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d8.robin.wrongReason'),
+      onWrong: { listSize: -5, burnout: 2 },
+      reply: { kinnita: t('d8.robin.reply.kinnita'), keeldu: t('d8.robin.reply.keeldu') },
     },
   ],
   calls: [

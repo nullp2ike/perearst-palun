@@ -14,6 +14,7 @@ const SALME: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, h
 const ANDRES: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#5d737e', pale: true };
 const MEELIS: Look = { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.must, hairStyle: 'salk', shirt: '#2e4057', beard: true };
 const VALVE: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#556b8d', pale: true };
+const HEIKI: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#7a6a4f', glasses: true };
 
 export const day09: DayContent = {
   day: 9,
@@ -168,6 +169,39 @@ export const day09: DayContent = {
       wrongReason: t('d9.valve.wrongReason'),
       onWrong: { listSize: -15, burnout: 8 },
       reply: { kiirabi: t('d9.valve.reply.kiirabi'), keeldu: t('d9.valve.reply.keeldu') },
+    },
+    {
+      id: 'd9-heiki',
+      name: 'Heiki Raadik',
+      look: HEIKI,
+      wants: t('d9.heiki.wants'),
+      walkIn: { atMinute: 100, triage: t('d9.heiki.walkIn.triage'), sameDay: false, bookedReply: t('d9.heiki.walkIn.bookedReply') },
+      lines: [
+        { text: t('d9.heiki.lines.0.text') },
+        { text: t('d9.heiki.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Heiki Raadik', sex: 'M', born: '1975-09-02', expires: '14.03.2030', photo: photoOf(HEIKI) }),
+        { kind: 'avaldus', title: t('d9.heiki.documents.1.title'), fields: [{ label: t('d9.heiki.documents.1.fields.0.label'), value: 'Heiki Raadik', fact: 'avaldus.nimi' }, { label: t('d9.heiki.documents.1.fields.1.label'), value: 'B', fact: 'toend.kategooria' }] },
+      ],
+      digilugu: [
+        { date: '2024-04-11', text: t('d9.heiki.digilugu.0.text') },
+      ],
+      exam: {
+        nagemine: { result: t('d9.heiki.exam.nagemine.result'), fact: 'exam.nagemine' },
+        vererohk: { result: t('d9.heiki.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d9.heiki.exam.stetoskoop.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'dokument',
+      followUps: [
+        { question: t('d9.heiki.followUps.0.question'), answer: t('d9.heiki.followUps.0.answer'), value: 'tühi' },
+        { question: t('d9.heiki.followUps.1.question'), answer: t('d9.heiki.followUps.1.answer'), value: 'tühi' },
+        { question: t('d9.heiki.followUps.2.question'), answer: t('d9.heiki.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d9.heiki.wrongReason'),
+      onWrong: { listSize: -3 },
+      reply: { kinnita: t('d9.heiki.reply.kinnita'), keeldu: t('d9.heiki.reply.keeldu') },
     },
   ],
   calls: [

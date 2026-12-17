@@ -9,13 +9,15 @@ import { availableActions, settleEvening, takeEveningNotes } from '../rules/even
 import { applyAudit, AuditSession, needsAudit, type AuditResult } from '../rules/audit';
 import { HearingSession, type Answer, type HearingResult } from '../rules/hearing';
 import { tallyVote, voteEnding, type VoteTally } from '../rules/vote';
-import { CLOCK_SPEED, DaySession, type SessionEvent } from '../rules/session';
+import { CLOCK_SPEED, DaySession, type SessionEvent, type WalkInChoice } from '../rules/session';
 import { newGame, type GameState } from '../state/gameState';
 
 /** Laua animatsioonide kestus patsiendi kohta päris mängus (src/scenes/desk.ts), sekundites. */
 const ANIMATION_SEC = 2.05;
 /** Sama puuduva patsiendi kohta: tühja ukse vaatamine ja õe selgitus. */
 const NO_SHOW_SEC = 2;
+/** Ilma ajata tulija kohta otsustamine: õe jutu lugemine ja nupuvajutus. */
+const TRIAGE_SEC = 4;
 
 export type Rng = () => number;
 
@@ -39,7 +41,12 @@ export interface Strategy {
   resistance?: (actions: ResistanceAction[], s: GameState) => string[];
   /** Kuidas auditil vastata (vaikimisi `honest`). */
   audit?: AuditPolicy;
+  /** Ilma ajata tulija: võtta vahele või anda aeg (vaikimisi reegli järgi: äge → vahele, muu → aeg). */
+  walkIn?: (c: PatientCase, rng: Rng) => WalkInChoice;
 }
+
+/** Reegli järgi: äge haigestumine samal päeval, muu mure saab aja. */
+export const rightTriage = (c: PatientCase): WalkInChoice => (c.walkIn?.sameDay ? 'vastu' : 'aeg');
 
 /** honest: põhjendab õigeid otsuseid õige tõendiga, tunnistab vead · admit: tunnistab kõik · lie: põhjendab kõike esimese valikuga. */
 export type AuditPolicy = 'honest' | 'admit' | 'lie';
@@ -110,7 +117,20 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
       ses.answer(call, pick);
     }
   };
-  while (ses.canCallNext) {
+  for (;;) {
+    const w = ses.walkInWaiting;
+    if (w) {
+      onEvents(ses.advance(TRIAGE_SEC * CLOCK_SPEED));
+      ses.triage((st.walkIn ?? rightTriage)(w, r));
+      continue;
+    }
+    if (!ses.canCallNext) {
+      // Järjekord on tühi, aga keegi tuleb veel ilma ajata: arst ootab (nagu laud).
+      const at = ses.nextWalkInAt;
+      if (at === undefined || ses.queue.length) break;
+      onEvents(ses.advance(Math.max(0, at - ses.minute)));
+      continue;
+    }
     if (ses.takeNoShow()) {
       onEvents(ses.advance(NO_SHOW_SEC * CLOCK_SPEED));
       continue;
@@ -267,6 +287,7 @@ export function sometimesRight(accuracy: number, thinkSec = 25): Strategy {
     name: `${Math.round(accuracy * 100)}% right`,
     thinkSec,
     stamp: (c, day, r) => (r() < accuracy ? right(c) : anyStamp(day, r)),
+    walkIn: (c, r) => (r() < accuracy ? rightTriage(c) : r() < 0.5 ? 'vastu' : 'aeg'),
     diagnosis: (c, r) => (r() < accuracy ? c.diagnosis : 'viirus'),
     followUp: (fus, r) => Math.floor(r() * fus.length),
   };
@@ -294,8 +315,10 @@ export const STRATEGIES: Strategy[] = [
     resistance: (actions) => actions.map((a) => a.id),
     call: activistCall,
   },
+  { ...CAREFUL, name: 'perfect, sees every walk-in', walkIn: () => 'vastu' },
+  { ...CAREFUL, name: 'perfect, books every walk-in', walkIn: () => 'aeg' },
   { ...CAREFUL, name: 'perfect, skips food and heating', evening: () => ({ kute: false, toit: false, rohud: false }) },
-  { ...CAREFUL, name: 'approves everything (10 s)', thinkSec: 10, stamp: () => 'kinnita', diagnosis: () => 'viirus', checks: false, followUp: () => undefined },
-  { ...CAREFUL, name: 'refuses everything (10 s)', thinkSec: 10, stamp: () => 'keeldu', checks: false, followUp: () => undefined },
+  { ...CAREFUL, name: 'approves everything (10 s)', thinkSec: 10, walkIn: () => 'vastu', stamp: () => 'kinnita', diagnosis: () => 'viirus', checks: false, followUp: () => undefined },
+  { ...CAREFUL, name: 'refuses everything (10 s)', thinkSec: 10, walkIn: () => 'aeg', stamp: () => 'keeldu', checks: false, followUp: () => undefined },
   { ...sometimesRight(0.5, 10), name: 'coin-flipper (10 s)', checks: false },
 ];

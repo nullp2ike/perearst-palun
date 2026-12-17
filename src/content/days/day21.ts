@@ -19,6 +19,7 @@ const ENN: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, ha
 const SIRJE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#00b894', pale: true };
 const TOOMAS: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#2d3436', pale: true };
 const KIRKE: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'pikk', shirt: '#fdcb6e' };
+const AAVO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#5a6b7c', pale: true, beard: true };
 
 export const day21: DayContent = {
   day: 21,
@@ -272,6 +273,39 @@ export const day21: DayContent = {
       wrongReason: t('d21.kirke.wrongReason'),
       onWrong: { auditRisk: 8 },
       reply: { keeldu: t('d21.kirke.reply.keeldu') },
+    },
+    {
+      id: 'd21-aavo',
+      name: 'Aavo Rohtla',
+      look: AAVO,
+      wants: t('d21.aavo.wants'),
+      walkIn: { atMinute: 25, triage: t('d21.aavo.walkIn.triage'), sameDay: true, wrongReason: t('d21.aavo.walkIn.wrongReason'), bookedReply: t('d21.aavo.walkIn.bookedReply'), onBooked: { listSize: -12, burnout: 8 } },
+      lines: [
+        { text: t('d21.aavo.lines.0.text') },
+        { text: t('d21.aavo.lines.1.text'), fact: 'valu.kasi', factLabel: t('d21.aavo.lines.1.factLabel') },
+      ],
+      documents: [
+        idCard({ name: 'Aavo Rohtla', sex: 'M', born: '1965-08-30', expires: '30.08.2028', photo: photoOf(AAVO) }),
+      ],
+      digilugu: [
+        { date: '2025-05-06', text: t('d21.aavo.digilugu.0.text') },
+      ],
+      exam: {
+        vererohk: { result: t('d21.aavo.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d21.aavo.exam.stetoskoop.result'), fact: 'exam.syda' },
+        kraadiklaas: { result: t('d21.aavo.exam.kraadiklaas.result') },
+      },
+      correct: ['kiirabi'],
+      auditTool: 'stetoskoop',
+      diagnosis: 'infarkt',
+      followUps: [
+        { question: t('d21.aavo.followUps.0.question'), answer: t('d21.aavo.followUps.0.answer'), value: 'abi' },
+        { question: t('d21.aavo.followUps.1.question'), answer: t('d21.aavo.followUps.1.answer'), value: 'abi' },
+        { question: t('d21.aavo.followUps.2.question'), answer: t('d21.aavo.followUps.2.answer'), value: 'halb', effects: { burnout: 2 } },
+      ],
+      wrongReason: t('d21.aavo.wrongReason'),
+      onWrong: { listSize: -15, burnout: 8 },
+      reply: { kiirabi: t('d21.aavo.reply.kiirabi'), kinnita: t('d21.aavo.reply.kinnita'), keeldu: t('d21.aavo.reply.keeldu') },
     },
   ],
   calls: [

@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, megaNote, photoOf, sickNote } from '../helpers';
+import { idCard, megaNote, photoOf, sickNote, rxRenewal } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D11 } from './day11';
 
@@ -16,6 +16,7 @@ const KAJA: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must
 const SIIM: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#27ae60' };
 const KATRE: Look = { sex: 'N', age: 'noor', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#d35400', pale: true };
 const TARMO: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#f39c12' };
+const OIE: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#8a5a8c', pale: true };
 
 export const day12: DayContent = {
   day: 12,
@@ -236,6 +237,40 @@ export const day12: DayContent = {
       wrongReason: t('d12.tarmo.wrongReason'),
       onWrong: { auditRisk: 6 },
       reply: { keeldu: t('d12.tarmo.reply.keeldu') },
+    },
+    {
+      id: 'd12-oie',
+      name: 'Õie Kaljurand',
+      look: OIE,
+      wants: t('d12.oie.wants'),
+      walkIn: { atMinute: 40, triage: t('d12.oie.walkIn.triage'), sameDay: true, wrongReason: t('d12.oie.walkIn.wrongReason'), bookedReply: t('d12.oie.walkIn.bookedReply'), onBooked: { listSize: -5, burnout: 4 } },
+      lines: [
+        { text: t('d12.oie.lines.0.text') },
+        { text: t('d12.oie.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Õie Kaljurand', sex: 'N', born: '1952-06-19', expires: '03.11.2029', photo: photoOf(OIE) }),
+        rxRenewal('Õie Kaljurand', t('d12.oie.documents.1.drug')),
+      ],
+      digilugu: [
+        { date: '2026-07-15', text: t('d12.oie.digilugu.0.text') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d12.oie.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d12.oie.exam.stetoskoop.result'), fact: 'exam.kopsud' },
+        vererohk: { result: t('d12.oie.exam.vererohk.result') },
+        spaatel: { result: t('d12.oie.exam.spaatel.result') },
+      },
+      correct: ['saatekiri'],
+      diagnosis: 'kopsupoletik',
+      followUps: [
+        { question: t('d12.oie.followUps.0.question'), answer: t('d12.oie.followUps.0.answer'), value: 'abi' },
+        { question: t('d12.oie.followUps.1.question'), answer: t('d12.oie.followUps.1.answer'), value: 'abi' },
+        { question: t('d12.oie.followUps.2.question'), answer: t('d12.oie.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d12.oie.wrongReason'),
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { saatekiri: t('d12.oie.reply.saatekiri'), kinnita: t('d12.oie.reply.kinnita'), keeldu: t('d12.oie.reply.keeldu') },
     },
   ],
   calls: [

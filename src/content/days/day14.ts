@@ -15,6 +15,7 @@ const MILVI: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, 
 const AHTO: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#2c3e50', pale: true, beard: true };
 const GRETE: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#ff9ff3' };
 const KAAREL: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#3d5a80', pale: true };
+const KARMO: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'luhike', shirt: '#2e8b7a' };
 
 export const day14: DayContent = {
   day: 14,
@@ -227,6 +228,38 @@ export const day14: DayContent = {
       wrongReason: t('d14.kaarel.wrongReason'),
       onWrong: { listSize: -5, burnout: 3 },
       reply: { kinnita: t('d14.kaarel.reply.kinnita'), keeldu: t('d14.kaarel.reply.keeldu') },
+    },
+    {
+      id: 'd14-karmo',
+      name: 'Karmo Vellet',
+      look: KARMO,
+      wants: t('d14.karmo.wants'),
+      walkIn: { atMinute: 130, triage: t('d14.karmo.walkIn.triage'), sameDay: false, bookedReply: t('d14.karmo.walkIn.bookedReply') },
+      lines: [
+        { text: t('d14.karmo.lines.0.text') },
+        { text: t('d14.karmo.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Karmo Vellet', sex: 'M', born: '1997-03-28', expires: '28.03.2031', photo: photoOf(KARMO) }),
+        { kind: 'kliinik', title: t('d14.karmo.documents.1.title'), fields: [{ label: t('d14.karmo.documents.1.fields.0.label'), value: 'Karmo Vellet', fact: 'avaldus.nimi' }, { label: t('d14.karmo.documents.1.fields.1.label'), value: t('d14.karmo.documents.1.fields.1.value'), fact: 'kliinik.tulemus' }, { label: t('d14.karmo.documents.1.fields.2.label'), value: t('d14.karmo.documents.1.fields.2.value') }] },
+      ],
+      digilugu: [
+        { date: '2025-09-14', text: t('d14.karmo.digilugu.0.text') },
+      ],
+      exam: {
+        vererohk: { result: t('d14.karmo.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d14.karmo.exam.stetoskoop.result') },
+      },
+      correct: ['keeldu'],
+      diagnosis: 'terve',
+      followUps: [
+        { question: t('d14.karmo.followUps.0.question'), answer: t('d14.karmo.followUps.0.answer'), value: 'tühi' },
+        { question: t('d14.karmo.followUps.1.question'), answer: t('d14.karmo.followUps.1.answer'), value: 'abi' },
+        { question: t('d14.karmo.followUps.2.question'), answer: t('d14.karmo.followUps.2.answer'), value: 'halb', effects: { burnout: 2 } },
+      ],
+      wrongReason: t('d14.karmo.wrongReason'),
+      onWrong: { auditRisk: 4 },
+      reply: { keeldu: t('d14.karmo.reply.keeldu'), kinnita: t('d14.karmo.reply.kinnita') },
     },
   ],
   calls: [

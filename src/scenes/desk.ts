@@ -102,7 +102,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       }
       crowd.innerHTML = Array.from({ length: Math.min(queue.length, 9) }, (_, i) => `<span class="sil" style="left:${-6 + i * 10}%;height:${54 + ((i * 7) % 3) * 7}%"></span>`).join('');
       if (!current && !busy) {
-        if (ses.closed || queue.length === 0) nextBtn.textContent = ses.closed ? t('desk.closedEnd') : t('desk.emptyEnd');
+        if (ses.walkInWaiting) nextBtn.textContent = t('walkin.next');
+        else if (ses.closed || queue.length === 0) nextBtn.textContent = ses.closed ? t('desk.closedEnd') : t('desk.emptyEnd');
         else nextBtn.textContent = t('desk.next');
         nextBtn.disabled = false;
       } else nextBtn.disabled = true;
@@ -165,6 +166,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       for (const ev of events) {
         if (ev.kind === 'closed') say('maie', t('desk.closing'));
         else if (ev.kind === 'ring') phone.classList.add('ringing');
+        else if (ev.kind === 'walkin') say('maie', t(maieLeft ? 'walkin.arrivedAgency' : 'walkin.arrived', { name: ev.patient.name }));
         else {
           phone.classList.remove('ringing');
           say('süsteem', t('desk.missedCall', { caller: ev.call.caller }));
@@ -312,10 +314,18 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     // ---------- Patsiendi tsükkel ----------
     nextBtn.addEventListener('click', () => {
       if (current || busy) return;
+      if (ses.walkInWaiting) return triage(ses.walkInWaiting);
       if (ses.closed || queue.length === 0) {
         if (ses.ringing) return flash(scene, t('desk.phoneRinging'), 'neutral');
-        // Lõpetad varem? Päeva pooleli jäänud kõned tulevad ikkagi läbi.
+        // Lõpetad varem? Päeva pooleli jäänud kõned ja ilma ajata tulijad tulevad ikkagi läbi.
         const pending = ses.nextPendingCall();
+        const walkInAt = ses.nextWalkInAt;
+        if (walkInAt !== undefined && (!pending || walkInAt <= pending.atMinute)) {
+          say('maie', t('walkin.beforeLeave'));
+          handle(ses.advance(Math.max(0, walkInAt - ses.minute)));
+          hud();
+          return;
+        }
         if (pending) {
           handle(ses.advance(Math.max(0, pending.atMinute - ses.minute)));
           hud();
@@ -326,6 +336,41 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       }
       callNext();
     });
+
+    /** Ilma ajata tulija: õde räägib, mida ta ootesaalis kuulis; arst võtab vahele või annab aja. Kell seisab. */
+    function triage(p: PatientCase) {
+      const w = p.walkIn!;
+      paused = true;
+      const nurse = maieLeft ? t('desk.agencyNurse') : t('desk.nurse');
+      const m = modal(
+        scene,
+        `<div class="walkin"><div class="call-head">🚪 ${esc(t('walkin.head', { name: p.name }))}</div>
+         <div class="walkin-body"><div class="walkin-face">${patientSvg(p.look, { mood: moodOf(p) })}</div>
+         <div><div class="walkin-who">${esc(t('walkin.nurseSays', { nurse }))}</div><p class="call-text">${esc(w.triage)}</p></div></div>
+         <p class="walkin-status">${esc(t('walkin.status', { clock: fmtClock(ses.minute), n: queue.length }))}</p>
+         <div class="call-opts"><button class="btn" data-c="vastu">${esc(t('walkin.accept', { min: COST.triage }))}</button><button class="btn" data-c="aeg">${esc(t('walkin.book'))}</button></div></div>`,
+        'phone-modal walkin-modal',
+      );
+      m.box.querySelectorAll<HTMLButtonElement>('[data-c]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const choice = b.dataset.c as 'vastu' | 'aeg';
+          const r = ses.triage(choice)!;
+          const done = () => {
+            m.close();
+            paused = false;
+            if (r.citation) citation(r.citation);
+            hud();
+          };
+          if (choice === 'vastu') {
+            say('maie', t('walkin.accepted'));
+            return done();
+          }
+          const box = m.box.querySelector('.call-opts')!;
+          box.innerHTML = `<p class="call-reply">${esc(p.name.split(' ')[0])}: ${esc(w.bookedReply)}</p><button class="btn btn-walkin-close">${esc(t('walkin.close'))}</button>`;
+          box.querySelector('.btn-walkin-close')!.addEventListener('click', done);
+        }),
+      );
+    }
 
     /** Kutsutud, aga kedagi ei tule: õde selgitab ja järjekord liigub edasi. */
     function noShow({ patient, reason }: NoShow) {
@@ -354,7 +399,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       portrait.classList.remove('leave');
       portrait.classList.add('enter');
       const { returning } = arrival;
-      nameplate.innerHTML = `${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(current.companion ? t('desk.withCompanion', { name: current.name, companion: current.companion, wants: current.wants }) : t('desk.wants', { name: current.name, wants: current.wants }))}${current.language ? ` <span class="badge-lang">${esc(t(`desk.lang.${current.language}`))}</span>` : ''}`;
+      nameplate.innerHTML = `${current.walkIn ? `<span class="badge-walkin">${esc(t('walkin.badge'))}</span> ` : ''}${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(current.companion ? t('desk.withCompanion', { name: current.name, companion: current.companion, wants: current.wants }) : t('desk.wants', { name: current.name, wants: current.wants }))}${current.language ? ` <span class="badge-lang">${esc(t(`desk.lang.${current.language}`))}</span>` : ''}`;
       dialog.innerHTML = '';
       dialog.classList.remove('translated');
       hud();

@@ -16,6 +16,7 @@ const MIRTEL: Look = { sex: 'N', age: 'laps', skin: SKIN.roosa, hair: HAIR.pruun
 const SADE: Look = { sex: 'N', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#fab1a0' };
 const KRISTIINA: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#a29bfe', pale: true };
 const YLLE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#81ecec', pale: true };
+const MERILIN: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#d98c3a', pale: true };
 
 export const day17: DayContent = {
   day: 17,
@@ -201,6 +202,36 @@ export const day17: DayContent = {
       wrongReason: t('d17.ylle.wrongReason'),
       onWrong: { listSize: -5, burnout: 3 },
       reply: { kinnita: t('d17.ylle.reply.kinnita'), keeldu: t('d17.ylle.reply.keeldu') },
+    },
+    {
+      id: 'd17-merilin',
+      name: 'Merilin Tuisk',
+      look: MERILIN,
+      wants: t('d17.merilin.wants'),
+      walkIn: { atMinute: 70, triage: t('d17.merilin.walkIn.triage'), sameDay: true, wrongReason: t('d17.merilin.walkIn.wrongReason'), bookedReply: t('d17.merilin.walkIn.bookedReply'), onBooked: { listSize: -3, burnout: 2 } },
+      lines: [
+        { text: t('d17.merilin.lines.0.text') },
+        { text: t('d17.merilin.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Merilin Tuisk', sex: 'N', born: '1999-11-04', expires: '04.11.2030', photo: photoOf(MERILIN) }),
+        sickNote('Merilin Tuisk', t('d17.merilin.documents.1.reason'), 4),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d17.merilin.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d17.merilin.exam.stetoskoop.result') },
+        spaatel: { result: t('d17.merilin.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'viirus',
+      followUps: [
+        { question: t('d17.merilin.followUps.0.question'), answer: t('d17.merilin.followUps.0.answer'), value: 'abi' },
+        { question: t('d17.merilin.followUps.1.question'), answer: t('d17.merilin.followUps.1.answer'), value: 'tühi' },
+        { question: t('d17.merilin.followUps.2.question'), answer: t('d17.merilin.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d17.merilin.wrongReason'),
+      onWrong: { listSize: -5, burnout: 2 },
+      reply: { kinnita: t('d17.merilin.reply.kinnita'), keeldu: t('d17.merilin.reply.keeldu') },
     },
   ],
   calls: [

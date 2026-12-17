@@ -115,6 +115,18 @@ story ending well, careless players lose, and more mistakes mean fewer survivors
 balance problems are marked `it.fails`. When a change fixes one, the test starts
 passing, which counts as a failure, so remove the `.fails`.
 
+## Walk-ins (ilma ajata tulijad)
+
+From day 8 (`WALK_IN_FROM_DAY` in `src/rules/session.ts`; the rule and memo are in day 8), some patients come without an appointment. The rule is Estonia's real one (terviseportaal.ee, „Arstiabi ooteajad"; checked December 2026): an acute problem gets a GP visit the same day, anything else within five working days.
+
+- A walk-in is a normal case with `walkIn: { atMinute, triage, sameDay, wrongReason, bookedReply, onBooked }`. It isn't in the morning queue: it reaches the waiting room at `atMinute`, and the nurse says so.
+- Before the next patient is called, the nurse tells what they came with (`triage`): what the patient says and what she measured. The player decides from that alone, so it must hold the facts (when it started, temperature, pain), and may contain the patient's own wrong view („võib ka järgmisel nädalal tulla", „väga kiire").
+- **See today:** they are called next, ahead of the booked patients, and play as a normal case. That time is taken from the booked patients: anyone not seen by 16:00 counts as unseen.
+- **Book a time:** right for anything not acute (`sameDay: false`). For an acute illness or an emergency (`sameDay: true`) it is a citation with `wrongReason`, plus `onBooked`.
+- Seeing a non-acute walk-in is allowed: it only costs time. An acute walk-in's `correct` must not be KEELDU.
+- Walk-ins never no-show, and anyone still undecided at the end of the day counts as unseen.
+- `npm run sim` has players who see every walk-in and who book every walk-in. `tests/walk-in.test.ts` checks the rules and the content.
+
 ## Health insurance
 
 ID card expiry doesn't matter to a family doctor, so it is never a reason to refuse. What matters is health insurance (ravikindlustus). From day 2, digilugu shows it in its header: „Ravikindlustus: kehtib", or in red „PUUDUB (alates …)" for a case with `uninsuredSince: 'YYYY-MM-DD'`. The header is the fact `kindlustus`, so a patient's claim can be paired with it in inspect mode.
