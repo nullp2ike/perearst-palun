@@ -47,6 +47,7 @@ export const day15: DayContent = {
   patients: [
     {
       id: 'd15-ilse',
+      vaccine: true,
       name: 'Ilse Varik',
       look: ILSE,
       wants: t('d15.ilse.wants'),

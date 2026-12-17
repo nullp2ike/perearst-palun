@@ -11,7 +11,8 @@ import { runHearing } from '../../src/scenes/hearing';
 import { runAudit } from '../../src/scenes/audit';
 import { AUDIT } from '../../src/rules/audit';
 import { simulateHearing } from '../../src/sim/simulate';
-import { prudentCall, rightTriage, simulate, STRATEGIES } from '../../src/sim/simulate';
+import { bestPersuasion, prudentCall, rightTriage, simulate, STRATEGIES } from '../../src/sim/simulate';
+import { vaccineCase } from '../../src/rules/vaccine';
 import { clearSave, load, newGame, save, type GameState } from '../../src/state/gameState';
 
 let root: HTMLElement;
@@ -111,6 +112,19 @@ function stamp(day: DayContent, c: PatientCase, choice = c.correct[0]) {
   wait(1700);
 }
 
+/** Vaktsiini kartvale patsiendile: pakub vaktsiini ja vastab murele veenvalt (nagu simulaatori veatu mängija). */
+function persuadeBest(c: PatientCase) {
+  const offer = $<HTMLButtonElement>('.vaccine-offer .btn-offer');
+  expect(!!offer, `${c.id}: vaktsiini pakkumise nupp`).toBe(!!c.hesitant);
+  if (!c.hesitant) return;
+  offer!.click();
+  expect(dialogText()).toContain(c.hesitant.worry);
+  const i = bestPersuasion(c.hesitant);
+  root.querySelectorAll<HTMLButtonElement>('.vaccine-offer .vo')[i].click();
+  expect(dialogText()).toContain(c.hesitant.options[i].reply);
+  expect($('.vaccine-offer')!.classList.contains('hidden')).toBe(true);
+}
+
 /** Mängib päeva veatult läbi päris lauaga. */
 /** Ilma ajata tulija: õe aken avaneb järgmise kutsumise asemel. Vastab `choose` järgi. */
 function triageWalkIn(day: DayContent, choose: (c: PatientCase) => WalkInChoice): boolean {
@@ -163,8 +177,10 @@ async function playDesk(
     useTools(day, c);
     inspectAll(c);
     askBestFollowUp(c);
+    persuadeBest(c);
     onPatient?.(c);
-    stamp(day, c);
+    // Tühja vaktsiinikapi korral on õige otsus ootenimekiri.
+    stamp(day, vaccineCase(c, s));
   }
   return done;
 }
@@ -419,7 +435,7 @@ describe('terve mäng', () => {
     }
     expect(missing).toBeGreaterThan(0);
     const sim = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, fast'))!).state;
-    const pick = (g: GameState) => ({ money: g.money, burnout: g.burnout, list: g.listSize, audit: g.auditRisk, budget: g.budget, evidence: g.evidence, allies: g.allies, stats: g.stats, flags: [...g.flags].sort() });
+    const pick = (g: GameState) => ({ money: g.money, burnout: g.burnout, list: g.listSize, audit: g.auditRisk, budget: g.budget, evidence: g.evidence, allies: g.allies, stats: g.stats, flags: [...g.flags].sort(), vaccines: g.vaccines, waiting: g.vaccineWaiting });
     expect(pick(s)).toEqual(pick(sim));
   }, 30_000); // 30 päeva läbimäng: CI masinas üle vaikimisi 5 s
 });

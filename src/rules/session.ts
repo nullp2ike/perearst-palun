@@ -1,9 +1,10 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
-import type { DayContent, Diagnosis, Discrepancy, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool } from '../content/types';
+import type { DayContent, Diagnosis, Discrepancy, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, VaccineReply } from '../content/types';
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
 import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
+import { deliver, vaccineCase, type Delivery } from './vaccine';
 import { citationFine, evaluate, factPairKey, findDiscrepancy, referralKind, TEST_COST, type Verdict } from './evaluate';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
@@ -11,7 +12,7 @@ export const CLOCK_SPEED = 1.6;
 /** Tööpäeva pikkus mängu-minutites (08:00–16:00). */
 export const DAY_LENGTH = 480;
 /** Tegevuste hind mängu-minutites. */
-export const COST = { question: 4, tool: 3, rapidTest: 8, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7, triage: 3 };
+export const COST = { question: 4, tool: 3, rapidTest: 8, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7, triage: 3, persuade: 5 };
 /** Kiirtestid: võtavad kauem aega ja on negatiivsed, kui juhtum ei ütle teisiti. */
 const RAPID_NEGATIVE: Partial<Record<Tool, { result: string; fact: string }>> = { kiirtest: FLU_NEGATIVE, streptotest: STREP_NEGATIVE };
 /** Mitu lisaküsimust võib ühele patsiendile esitada. */
@@ -56,10 +57,18 @@ export type WalkInChoice = 'vastu' | 'aeg';
 
 export type InspectResult = { kind: 'found'; discrepancy: Discrepancy } | { kind: 'already' } | { kind: 'none' };
 
+/** Vaktsiini pakkumise tulemus: `now` = sai kohe, `waiting` = kapp tühi, läks ootenimekirja. */
+export interface PersuadeResult {
+  option: VaccineReply;
+  vaccinated?: 'now' | 'waiting';
+}
+
 export interface DecideResult {
   verdict: Verdict;
   /** Uuring läks üle uuringufondi. */
   overBudget: boolean;
+  /** Vaktsiinidoos: `given` = kapist, `wasted` = anti mitte-riskirühmale, `waiting` = ootenimekirja. */
+  vaccine?: 'given' | 'wasted' | 'waiting';
   /** Mitu eurot sellest uuringust maksab praksis ise (fondi ületamise korral). */
   ownCost: number;
   citation?: Citation;
@@ -78,6 +87,12 @@ export class DaySession {
   private readonly usedTools = new Set<Tool>();
   private asked = 0;
   private translated = false;
+  /** Vaktsiini on sellele patsiendile juba pakutud. */
+  private persuaded = false;
+  /** Laua taga istuja tuli vaktsiinile, aga kapp oli tühi: KEELDU paneb ta ootenimekirja. */
+  private waitlist = false;
+  /** Hommikune vaktsiinitarne (kui täna tuli). */
+  readonly delivery?: Delivery;
   /** Laua taga istuja kinki võeti vastu (auditi ajaloo jaoks). */
   private bribed = false;
   /** Kes täna kohale ei ilmu (harva). */
@@ -93,6 +108,9 @@ export class DaySession {
   ) {
     this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)));
     this.result.startMoney = s.money;
+    // Tarne enne järjekorda: ootenimekirjast vaktsineeritud ei tule enam gripiga tagasi.
+    this.delivery = deliver(s, day);
+    if (this.delivery) this.result.log.push(t('vaccine.deliveryLog', { n: this.delivery.doses, served: this.delivery.served.length }));
     const today = day.patients.filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
     this.queue = today.filter((p) => !p.walkIn);
     this.comingWalkIns = today.filter((p) => p.walkIn).sort((a, b) => a.walkIn!.atMinute - b.walkIn!.atMinute);
@@ -199,9 +217,13 @@ export class DaySession {
   /** Kutsub järgmise patsiendi. `returning`: korduv tegelane, keda mängija on varem näinud. */
   next(): { patient: PatientCase; returning: boolean } | undefined {
     if (!this.canCallNext) return undefined;
-    const p = this.queue.shift()!;
+    // Tühja kapi korral on vaktsiinile tulnud riskirühma patsiendi õige otsus ootenimekiri.
+    const booked = this.queue.shift()!;
+    const p = vaccineCase(booked, this.s);
+    this.waitlist = p !== booked;
     this.current = p;
     this.bribed = false;
+    this.persuaded = false;
     this.found.clear();
     this.usedTools.clear();
     this.asked = 0;
@@ -278,6 +300,34 @@ export class DaySession {
     return f;
   }
 
+  /** Vaktsiini kartvale patsiendile saab vaktsiini pakkuda üks kord. */
+  get canPersuade(): boolean {
+    return !!this.current?.hesitant && !this.persuaded;
+  }
+
+  /** Arst vastab patsiendi murele. Veendunud patsient saab doosi kapist või läheb ootenimekirja. */
+  persuade(i: number): PersuadeResult | undefined {
+    if (!this.canPersuade) return undefined;
+    const h = this.current!.hesitant!;
+    const option = h.options[i];
+    if (!option) return undefined;
+    this.persuaded = true;
+    this.spend(COST.persuade);
+    applyEffects(this.s, option.effects);
+    const name = this.current!.name;
+    if (option.result === 'arritatud') this.result.log.push(t('vaccine.irritatedLog', { name }));
+    if (option.result !== 'veendunud') return { option };
+    if (this.s.vaccines > 0) {
+      this.s.vaccines--;
+      applyEffects(this.s, { flag: h.flag });
+      this.result.log.push(t('vaccine.givenLog', { name }));
+      return { option, vaccinated: 'now' };
+    }
+    this.s.vaccineWaiting.push({ name, flag: h.flag });
+    this.result.log.push(t('vaccine.waitLog', { name }));
+    return { option, vaccinated: 'waiting' };
+  }
+
   takeBribe(): void {
     const b = this.current?.bribe;
     if (!b) return;
@@ -336,6 +386,16 @@ export class DaySession {
     verdict.effects.forEach((fx) => applyEffects(this.s, fx));
     const test = stamp === 'saatekiri' && referralKind(c) === 'uuring';
     const overBudget = test && this.s.budget < 0;
+    let vaccine: DecideResult['vaccine'];
+    if (c.vaccine && stamp === 'kinnita' && this.s.vaccines > 0) {
+      this.s.vaccines--;
+      vaccine = verdict.correct ? 'given' : 'wasted';
+      if (vaccine === 'wasted') this.result.log.push(t('vaccine.wastedLog', { name: c.name }));
+    } else if (c.vaccine && stamp === 'keeldu' && this.waitlist) {
+      this.s.vaccineWaiting.push({ name: c.name });
+      this.result.log.push(t('vaccine.waitLog', { name: c.name }));
+      vaccine = 'waiting';
+    }
     let ownCost = 0;
     if (overBudget) {
       ownCost = Math.round(Math.min(TEST_COST, -this.s.budget) * OVER_FUND_SHARE);
@@ -356,7 +416,7 @@ export class DaySession {
       this.result.citations.push(citation);
       this.result.fines += citation.fine;
     }
-    return { verdict, overBudget, ownCost, citation };
+    return { verdict, overBudget, ownCost, vaccine, citation };
   }
 
   /** Kõne, mis pidi täna veel tulema. Kui mängija lõpetab varem, jõuab kell selle kõneni. */

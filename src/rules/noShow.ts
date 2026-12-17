@@ -38,7 +38,7 @@ const leavesTrace = (e: Effects | undefined) => !!e && (!!e.flag || !!e.evidence
 
 /** Puududa võib ainult kõrvaltegelane, kellel on aeg: ilma ajata tulijad, loo tegelased, kingid, tõendid ja hädaolukorrad jõuavad alati kohale. */
 export function canMiss(p: PatientCase): boolean {
-  if (p.walkIn || p.recurring || p.ifFlag || p.ifNotFlag || p.onArrive || p.bribe || p.correct.includes('kiirabi')) return false;
+  if (p.walkIn || p.hesitant || p.recurring || p.ifFlag || p.ifNotFlag || p.onArrive || p.bribe || p.correct.includes('kiirabi')) return false;
   if (p.documents.some((d) => d.evidence)) return false;
   const effects = [p.onCorrect, p.onWrong, ...Object.values(p.onStamp ?? {}), ...(p.followUps ?? []).map((f) => f.effects), ...(p.discrepancies ?? []).map((d) => d.onFound)];
   return !effects.some(leavesTrace);

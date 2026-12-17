@@ -264,6 +264,19 @@ export const day14: DayContent = {
   ],
   calls: [
     {
+      // Vaktsiinipuudus: MegaApteek pakub MegaKliiniku laost doose juurdehindlusega.
+      atMinute: 60,
+      caller: t('d14.calls.vaktsiin.caller'),
+      text: t('d14.calls.vaktsiin.text'),
+      options: [
+        { label: t('d14.calls.vaktsiin.options.0.label'), reply: t('d14.calls.vaktsiin.options.0.reply') },
+        { label: t('d14.calls.vaktsiin.options.1.label'), reply: t('d14.calls.vaktsiin.options.1.reply'), effects: { money: -100, vaccines: 5, flag: 'vaktsiin_megalt' } },
+        { label: t('d14.calls.vaktsiin.options.2.label'), reply: t('d14.calls.vaktsiin.options.2.reply'), effects: { evidence: 1, flag: 'toend:vaktsiiniladu' } },
+      ],
+      ignore: { note: t('d14.calls.vaktsiin.ignore.note') },
+      cost: 6,
+    },
+    {
       ifFlag: 'keeldus_loobumast',
       atMinute: 160,
       caller: t('d14.calls.0.caller'),

@@ -9,6 +9,9 @@ import { et as oliver } from './oliver/et';
 import { et as lisete } from './lisete/et';
 import { et as raivo } from './raivo/et';
 import { et as triin } from './triin/et';
+import { et as leo } from './leo/et';
+import { et as maret } from './maret/et';
+import { et as elmar } from './elmar/et';
 
 /** Lugude eestikeelsed tekstid (liidetakse src/i18n/et sõnastikku). */
-export const arcsEt = { ...hilda, ...endel, ...jaanus, ...katlin, ...asta, ...urmas, ...renate, ...oliver, ...lisete, ...raivo, ...triin };
+export const arcsEt = { ...hilda, ...endel, ...jaanus, ...katlin, ...asta, ...urmas, ...renate, ...oliver, ...lisete, ...raivo, ...triin, ...leo, ...maret, ...elmar };

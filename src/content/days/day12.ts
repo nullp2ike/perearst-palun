@@ -8,6 +8,8 @@ export const RULES_D12 = [
   ...RULES_D11,
   t('d12.rules.1'),
   t('d12.rules.2'),
+  t('d12.rules.3'),
+  t('d12.rules.4'),
 ];
 
 const VAIKE: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#a0522d', glasses: true };
@@ -38,8 +40,11 @@ export const day12: DayContent = {
     t('d12.memo.0'),
     t('d12.memo.1'),
     t('d12.memo.2'),
+    t('d12.memo.3'),
+    t('d12.memo.4'),
   ],
   rules: RULES_D12,
+  vaccineDelivery: 3,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
@@ -49,6 +54,7 @@ export const day12: DayContent = {
   patients: [
     {
       id: 'd12-vaike',
+      vaccine: true,
       name: 'Vaike Pärna',
       look: VAIKE,
       wants: t('d12.vaike.wants'),
@@ -80,6 +86,7 @@ export const day12: DayContent = {
     },
     {
       id: 'd12-rein',
+      vaccine: true,
       name: 'Rein Saarmets',
       look: REIN,
       wants: t('d12.rein.wants'),
@@ -113,6 +120,7 @@ export const day12: DayContent = {
     },
     {
       id: 'd12-kaja',
+      vaccine: true,
       name: 'Kaja Org',
       look: KAJA,
       wants: t('d12.kaja.wants'),
@@ -145,6 +153,7 @@ export const day12: DayContent = {
     },
     {
       id: 'd12-siim',
+      vaccine: true,
       name: 'Siim Tali',
       look: SIIM,
       wants: t('d12.siim.wants'),
@@ -209,6 +218,7 @@ export const day12: DayContent = {
     },
     {
       id: 'd12-tarmo',
+      vaccine: true,
       name: 'Tarmo Kask',
       look: TARMO,
       wants: t('d12.tarmo.wants'),

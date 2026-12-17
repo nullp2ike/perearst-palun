@@ -33,6 +33,7 @@ export const EVIDENCE: EvidenceItem[] = [
   { id: 'kpi', title: t('hearing.ev.kpi.title'), desc: t('hearing.ev.kpi.desc'), from: 'toend:kpi' },
   { id: 'ylekoormus', title: t('hearing.ev.ylekoormus.title'), desc: t('hearing.ev.ylekoormus.desc'), from: 'toend:ylekoormus' },
   { id: 'gripiplaan', title: t('hearing.ev.gripiplaan.title'), desc: t('hearing.ev.gripiplaan.desc'), from: 'toend:gripiplaan' },
+  { id: 'vaktsiiniladu', title: t('hearing.ev.vaktsiiniladu.title'), desc: t('hearing.ev.vaktsiiniladu.desc'), from: 'toend:vaktsiiniladu' },
   { id: 'auditiakt', title: t('hearing.ev.auditiakt.title'), desc: t('hearing.ev.auditiakt.desc'), from: 'audit_puhas' },
 ];
 

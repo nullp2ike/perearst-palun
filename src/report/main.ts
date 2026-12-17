@@ -20,6 +20,7 @@ import { VOTE } from '../rules/vote';
 import { AUDIT } from '../rules/audit';
 import { canMiss, NO_SHOW, REASONS } from '../rules/noShow';
 import { moodOf } from '../content/moods';
+import { VACCINE_FROM_DAY } from '../rules/vaccine';
 
 {
   const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -33,6 +34,8 @@ import { moodOf } from '../content/moods';
   ARCS.forEach((a) => a.visits.forEach((v) => arcOf.set(v.id, a)));
   const cases: { day: number; slot: number; c: PatientCase }[] = DAYS.flatMap((d) => d.patients.map((c, i) => ({ day: d.day, slot: i + 1, c })));
   const walkIns = cases.filter((x) => x.c.walkIn);
+  const hesitant = cases.filter((x) => x.c.hesitant);
+  const vaccineAsks = cases.filter((x) => x.c.vaccine);
   const calls: { day: number; call: PhoneCall; arc?: Arc }[] = DAYS.flatMap((d) =>
     d.calls.map((call) => ({ day: d.day, call, arc: ARCS.find((a) => a.calls?.includes(call as never)) })),
   );
@@ -49,6 +52,8 @@ import { moodOf } from '../content/moods';
     set(c.bribe?.accept, day, c.name, 'bribe accepted', arc);
     Object.entries(c.onStamp ?? {}).forEach(([st, e]) => set(e, day, c.name, `stamp ${STAMP_LABEL[st as Stamp]}`, arc));
     c.discrepancies?.forEach((x) => set(x.onFound, day, c.name, 'lie found', arc));
+    if (c.hesitant) set({ flag: c.hesitant.flag }, day, c.name, 'convinced to get the flu vaccine (now, or from the waiting list at the next delivery)', arc);
+    c.hesitant?.options.forEach((o) => set(o.effects, day, c.name, `vaccine reply: „${o.text}"`, arc));
     if (c.ifFlag) reads.push({ flag: c.ifFlag, day, who: c.name, how: 'visit appears if set', arc });
     if (c.ifNotFlag) reads.push({ flag: c.ifNotFlag, day, who: c.name, how: 'visit appears unless set', arc });
   }
@@ -195,6 +200,7 @@ import { moodOf } from '../content/moods';
       <h4>Queue</h4>
       <div class="bar"><span class="b1" style="width:${((dayCases.length - arcN) / dayCases.length) * 100}%"></span><span class="b2" style="width:${(arcN / dayCases.length) * 100}%"></span></div>
       <p class="muted">${dayCases.length - arcN} one-off · ${arcN} arc visits (incl. variants) · ${d.rules.length} rules in force</p>
+      ${d.vaccineDelivery ? `<p>💉 Vaccine delivery: ${d.vaccineDelivery} doses (waiting list first)</p>` : ''}
       <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)}${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}${c.options.some((o) => o.endsDay) ? ' <span class="warn">can close the practice early</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
       ${d.resistance?.length ? `<h4>Evening actions</h4><ul>${d.resistance.map((r) => `<li>${esc(r.label)}${r.cost ? ` (${r.cost} €)` : ''}</li>`).join('')}</ul>` : ''}
     </article>`;
@@ -207,7 +213,13 @@ import { moodOf } from '../content/moods';
     const arc = arcOf.get(c.id);
     const cond = [c.ifFlag ? `if ${flagChip(c.ifFlag, 'read')}` : '', c.ifNotFlag ? `unless ${flagChip(c.ifNotFlag, 'read')}` : ''].filter(Boolean).join('<br>');
     const walkIn = c.walkIn ? `<span class="${c.walkIn.sameDay ? 'warn' : 'muted'}">walk-in at ${fmtClock(c.walkIn.atMinute)}: ${c.walkIn.sameDay ? 'acute, must be seen today' : 'not acute, book a time'}</span>` : '';
-    const note = [cond, walkIn].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
+    const vaccine = c.vaccine
+      ? `<span class="muted">free flu vaccine: ${c.correct.includes('kinnita') ? 'uses a dose; if the cabinet is empty, refuse and waitlist' : 'not eligible, a dose given here is wasted'}</span>`
+      : '';
+    const persuade = c.hesitant
+      ? `<span class="warn">refuses the vaccine:</span> „${esc(c.hesitant.worry)}"<ul>${c.hesitant.options.map((o) => `<li><b>${{ veendunud: 'convinces', arritatud: 'irritates', neutraalne: 'no change' }[o.result]}</b>: „${esc(o.text)}"</li>`).join('')}</ul>`
+      : '';
+    const note = [cond, walkIn, vaccine, persuade].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
     const checks = [
       c.discrepancies?.length ? `${c.discrepancies.length} lie${c.discrepancies.length > 1 ? 's' : ''}` : '',
       c.exam ? Object.keys(c.exam).map((t) => TOOL_LABEL[t as keyof typeof TOOL_LABEL].icon).join('') : '',
@@ -278,7 +290,7 @@ import { moodOf } from '../content/moods';
   const s0 = newGame();
   const expenses = dailyExpenses(s0);
   const mech: [string, [string, string][]][] = [
-    ['Starting state', [['Money', `${s0.money} €`], ['Burnout', `${s0.burnout} / 100`], ['List size', `${s0.listSize} patients`], ['Audit risk', `${s0.auditRisk} / 100`], ['Referral budget', `${s0.budget} €`]]],
+    ['Starting state', [['Money', `${s0.money} €`], ['Burnout', `${s0.burnout} / 100`], ['List size', `${s0.listSize} patients`], ['Audit risk', `${s0.auditRisk} / 100`], ['Referral budget', `${s0.budget} €`], ['Flu vaccine doses', `${s0.vaccines} (first delivery on day ${VACCINE_FROM_DAY})`]]],
     ['Daily income', [['Capitation', `${CAPITATION_PER_PATIENT} € × list (${Math.round(s0.listSize * CAPITATION_PER_PATIENT)} € at start)`], ['Visit fee', `${VISIT_FEE} € per correct decision`], ['Test referral', `${TEST_COST} € from the uuringufond (X-ray, MRI, lab work); past the fund the practice pays ${OVER_FUND_SHARE * 100}% itself, no audit risk`], ['Specialist referral', 'free to the practice: Tervisekassa pays the specialist'], ['Uuringufond', `${FUND.base} € a month at ${FUND.perList} patients, scaled by list size at each new month`]]],
     ['Daily expenses', expenses.map((l) => [l.label, `${Math.abs(l.amount)} €${l.optional ? ' (optional)' : ''}`] as [string, string])],
     ['Clock', [['Workday', `08:00–${String(8 + DAY_LENGTH / 60).padStart(2, '0')}:00 (${DAY_LENGTH} game min)`], ['Speed', `${CLOCK_SPEED} game min per real second ≈ ${Math.round(DAY_LENGTH / CLOCK_SPEED / 60)} real min`], ['Question / tool / evidence / call', `${COST.question} / ${COST.tool} / ${COST.evidence} / ${COST.phone} game min`], ['Follow-up question', `${COST.followUp} game min, ${FOLLOWUP_LIMIT} of 3 per patient`], ['Translation help', `${COST.translate} game min (Maie: Russian, her grandchild: English), ${COST.translatePhone} by phone line if Maie left`], ['Rapid tests', `${COST.rapidTest} game min. Strep (from day 16): "Angiin" needs a positive test. Flu (from day 21): "Gripp" needs a positive test, a sick note does not`], ['Unseen patient', `list ${UNSEEN_PENALTY} each`]]],
@@ -305,6 +317,15 @@ import { moodOf } from '../content/moods';
       ['Book a time', 'right for anything not acute; for an acute illness or an emergency it is a citation plus the case\'s own effects'],
       ['Left waiting', `anyone still undecided when the day ends counts as unseen (list ${UNSEEN_PENALTY})`],
       ...walkIns.map(({ day, c }) => [`D${day} ${fmtClock(c.walkIn!.atMinute)}`, `${c.name}: ${c.walkIn!.sameDay ? 'acute' : 'not acute'}${c.walkIn!.onBooked ? ` (booked: ${Object.entries(c.walkIn!.onBooked).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}`] as [string, string]),
+    ]],
+    ['Flu vaccine shortage', [
+      ['Who gets it free', `65 or older, or a chronic illness in the health record (rule from day ${VACCINE_FROM_DAY})`],
+      ['Stock', `shown in the top bar; deliveries ${DAYS.filter((d) => d.vaccineDelivery).map((d) => `day ${d.day}: ${d.vaccineDelivery}`).join(', ')} doses. In the real 2026/27 season the delivery was late and came in batches, with a special delivery in foreign-language packaging; the game moves the dates`],
+      ['Approve', 'uses a dose. Given to someone not eligible, it is wrong and the dose is wasted'],
+      ['Empty cabinet', 'refusing is right for an eligible patient: they go on the waiting list and get a dose first at the next delivery. Approving is a citation'],
+      ['Requests', `${vaccineAsks.length} vaccine requests (${vaccineAsks.filter((x) => x.c.correct.includes('kinnita')).length} eligible)`],
+      ['Hesitant patients', `${hesitant.length} risk-group patients come for something else. Offering the vaccine takes ${COST.persuade} game min; they say what they fear and you pick one of three replies: one convinces, one irritates (list −3), one changes nothing. Unconvinced, they come back with flu during the epidemic`],
+      ['MegaApteek', 'day 14 call: buy 5 doses for 100 € (a hearing attack), refuse, or ask where the doses came from (hearing evidence)'],
     ]],
     ['Mistakes', [['Citations', `first 2 per day: warning; then ${citationFine(2)} € each`], ['Burnout', '+4 every day, more from hunger and a sick child']]],
   ];

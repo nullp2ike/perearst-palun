@@ -32,6 +32,8 @@ export interface Effects {
   evidence?: number;
   allies?: number;
   budget?: number;
+  /** Tasuta gripivaktsiini doosid kapis. */
+  vaccines?: number;
   flag?: string;
 }
 
@@ -124,6 +126,30 @@ export interface WalkIn {
   onBooked?: Effects;
 }
 
+/** Mida arst vastab vaktsiini kartvale patsiendile ja kuidas see mõjub. */
+export interface VaccineReply {
+  /** Arsti vastus. */
+  text: string;
+  /** Patsiendi vastus sellele. */
+  reply: string;
+  /** `veendunud`: laseb end vaktsineerida · `neutraalne`: ei muuda midagi · `arritatud`: solvub. */
+  result: 'veendunud' | 'neutraalne' | 'arritatud';
+  /** Mõju (nt ärritunud patsient räägib sõpradele). */
+  effects?: Effects;
+}
+
+/**
+ * Riskirühma patsient, kes tuli muu asjaga ega taha vaktsiini. Arst võib vaktsiini pakkuda;
+ * patsient ütleb oma mure ja arst valib kolmest vastusest ühe.
+ */
+export interface Hesitancy {
+  /** Patsiendi mure, kui arst vaktsiini pakub. */
+  worry: string;
+  options: VaccineReply[];
+  /** Lipp, mis seatakse, kui patsient saab vaktsiini (kohe või ootenimekirjast järgmise tarnega). */
+  flag: string;
+}
+
 export interface PatientCase {
   id: string;
   name: string;
@@ -181,6 +207,13 @@ export interface PatientCase {
   referral?: 'uuring' | 'eriarst';
   /** Tuli ilma ajata: pole hommikuses järjekorras, vaid jõuab ootesaali päeva jooksul. */
   walkIn?: WalkIn;
+  /**
+   * Patsient küsib tasuta gripivaktsiini. KINNITA kulutab kapist doosi. Kui kapp on tühi, on õige KEELDU:
+   * riskirühma patsient läheb ootenimekirja ja saab vaktsiini järgmise tarnega (vt rules/vaccine.ts).
+   */
+  vaccine?: true;
+  /** Riskirühma patsient, kes vaktsiini ei taha: arst võib teda veenda (või ärritada). */
+  hesitant?: Hesitancy;
 }
 
 export interface PhoneOption {
@@ -240,6 +273,8 @@ export interface DayContent {
   dayLength?: number;
   /** Õhtul vastupanulaual saadaolevad tegevused. */
   resistance?: ResistanceAction[];
+  /** Hommikul saabub nii mitu tasuta gripivaktsiini doosi (ootenimekiri saab need esimesena). */
+  vaccineDelivery?: number;
 }
 
 export interface ResistanceAction {

@@ -99,7 +99,7 @@ The rules of a workday live in `src/rules/session.ts` (`DaySession`): who comes 
 the clock and phone, checks, follow-ups, stamps, fines, the budget and patients not seen.
 The evening settlement lives in `src/rules/evening.ts`. The desk and evening scenes only draw
 them, so the game and the simulator always use the same rules. Balance numbers
-(`COST`, `FOLLOWUP_LIMIT`, `DAY_LENGTH`, `CLOCK_SPEED`, `UNSEEN_PENALTY`, `OVER_BUDGET_AUDIT`) are there too.
+(`COST`, `FOLLOWUP_LIMIT`, `DAY_LENGTH`, `CLOCK_SPEED`, `UNSEEN_PENALTY`, `OVER_FUND_SHARE`) are there too.
 
 `npm run sim` plays the whole game with scripted players (`src/sim/simulate.ts`):
 perfect, slow, approves everything, refuses everything, skips food, takes bribes,
@@ -135,6 +135,18 @@ From day 8 (`WALK_IN_FROM_DAY` in `src/rules/session.ts`; the rule and memo are 
 - Seeing a non-acute walk-in is allowed: it only costs time. An acute walk-in's `correct` must not be KEELDU.
 - Walk-ins never no-show, and anyone still undecided at the end of the day counts as unseen.
 - `npm run sim` has players who see every walk-in and who book every walk-in. `tests/walk-in.test.ts` checks the rules and the content.
+
+## Flu vaccine shortage
+
+From day 12 (`VACCINE_FROM_DAY` in `src/rules/vaccine.ts`) the free flu vaccine for risk groups (65 or older, or a chronic illness in digilugu) comes in short, late batches. It follows the real 2026/27 season (ERR, Postimees, Ravimiamet via mu.ee; checked December 2026): the delivery was late and came in parts (October, mid-November, January, about 40% of it in January); in December risk-group stock ran out in many centres; on 10 December a special delivery of about 18,000 doses arrived in foreign-language packaging. The game moves these dates, and MegaApteek buying up the pharmacies' stock is invented.
+
+- The top bar shows the doses in the cabinet (`GameState.vaccines`). A day delivers `vaccineDelivery` doses in the morning (days 12, 16 and 22). The waiting list (`vaccineWaiting`) is served first, and Maie says so.
+- A case asking for the free vaccine has `vaccine: true`. KINNITA uses a dose. Given to someone not eligible it is wrong and the dose is wasted.
+- **Empty cabinet:** `vaccineCase` makes KEELDU the right stamp for an eligible patient: they go on the waiting list. KINNITA is a citation. The desk and the simulator both get the patient through `DaySession.next()`, so they always agree.
+- **Hesitant patients** (`hesitant: { worry, options, flag }`): a risk-group patient who came for something else. The player may offer the vaccine (`COST.persuade`); the patient says what they fear and the player picks one of three replies. Exactly one is `veendunud` (it answers the real worry), one `arritatud` (it dismisses them; it must have effects, usually list −3 and a `<arc>_solvunud` flag) and one `neutraalne` (no effects). Put the convincing reply in different places. A convinced patient gets a dose now, or from the waiting list at the next delivery; either way `flag` is set.
+- Leo, Maret and Elmar are the hesitant patients. If they aren't vaccinated they come back during the epidemic (days 21, 23, 24) with flu or pneumonia, and their fates follow.
+- Day 14: MegaApteek offers 5 doses for 100 € from MegaKliinik's warehouse. Buying sets `vaktsiin_megalt` (a hearing attack); asking where they came from gives the evidence `vaktsiiniladu`, which refutes MegaKliinik's claim that it saved the vaccinations.
+- `npm run sim` has players who never offer the vaccine and who buy MegaApteek's doses. `tests/vaccine.test.ts` checks the rules; `tests/content.test.ts` checks the replies.
 
 ## Health insurance
 

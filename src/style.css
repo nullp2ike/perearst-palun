@@ -139,6 +139,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .fu-head { font-size: 12px; font-weight: 700; color: var(--green-d); }
 .fu { text-align: left; font-size: 13px; padding: 6px 10px; background: var(--paper); border: 1px solid var(--green-l); font-weight: 500; }
 .fu:hover { background: #fff; }
+.vaccine-offer { display: flex; flex-direction: column; gap: 4px; }
+.btn-offer { align-self: flex-start; font-size: 13px; padding: 6px 10px; }
 
 /* Parem pool: kirjutuslaud külgvaates — sein taga, lauaplaat perspektiivis */
 .desk { position: relative; min-height: 0;
@@ -349,7 +351,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .sil { filter: blur(1px); }
 .mobile .dialog { grid-column: 2; grid-row: 1; font-size: 13px; padding: 6px 8px; }
 .mobile .nameplate { grid-column: 1 / 3; font-size: 12px; padding: 4px 8px; }
-.mobile .followups { grid-column: 1 / 3; }
+.mobile .followups, .mobile .vaccine-offer { grid-column: 1 / 3; }
 .mobile .fu { padding: 5px 8px; font-size: 12px; }
 .mobile .btn-next { grid-column: 1 / 3; padding: 10px; font-size: 15px; }
 .mobile .desk-surface { right: 0; bottom: 150px; }

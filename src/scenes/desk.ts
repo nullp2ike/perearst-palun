@@ -5,6 +5,7 @@ import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK
 import type { DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
 import { type Citation, CLOCK_SPEED, COST, DaySession, type DayResult } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
+import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
@@ -28,6 +29,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="tb-item">${esc(t('desk.queue'))}: <b class="tb-queue"></b></div>
           <div class="tb-item">${esc(t('desk.list'))}: <b class="tb-list"></b></div>
           ${day.budget ? `<div class="tb-item"><span class="m-hide">${esc(t('desk.budgetLong'))}</span><span class="m-show">${esc(t('desk.budgetShort'))}</span>: <b class="tb-budget"></b></div>` : ''}
+          ${day.day >= VACCINE_FROM_DAY ? `<div class="tb-item" title="${esc(t('vaccine.stock'))}">💉 <b class="tb-vaccines"></b></div>` : ''}
           <div class="tb-spacer"></div>
           <button class="btn btn-inspect" title="${esc(t('desk.inspectTitle'))}">🔍<span class="m-hide"> ${esc(t('desk.inspect'))} <kbd>${esc(t('desk.spaceKey'))}</kbd></span></button>
           <button class="btn btn-rules" title="${esc(t('desk.rules'))}">📖<span class="m-hide"> ${esc(t('desk.rules'))}</span></button>
@@ -42,6 +44,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="nameplate">${esc(t('desk.free'))}</div>
           <div class="dialog"></div>
           <div class="followups hidden"></div>
+          <div class="vaccine-offer hidden"></div>
           <button class="btn btn-next">${esc(t('desk.next'))}</button>
         </section>
         <section class="desk">
@@ -76,6 +79,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const nameplate = $('.nameplate');
     const dialog = $('.dialog');
     const followBox = $('.followups');
+    const vacBox = $('.vaccine-offer');
+    const vaccinesEl = scene.querySelector('.tb-vaccines') as HTMLElement | null;
     const nextBtn = $<HTMLButtonElement>('.btn-next');
     const surface = $('.desk-surface');
     const phone = $('.phone');
@@ -99,6 +104,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (budgetEl) {
         budgetEl.textContent = `${s.budget} €`;
         budgetEl.classList.toggle('neg', s.budget < 0);
+      }
+      if (vaccinesEl) {
+        vaccinesEl.textContent = String(s.vaccines);
+        vaccinesEl.classList.toggle('neg', s.vaccines === 0);
       }
       crowd.innerHTML = Array.from({ length: Math.min(queue.length, 9) }, (_, i) => `<span class="sil" style="left:${-6 + i * 10}%;height:${54 + ((i * 7) % 3) * 7}%"></span>`).join('');
       if (!current && !busy) {
@@ -392,6 +401,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const arrival = ses.next()!;
       current = arrival.patient;
       followBox.classList.add('hidden');
+      vacBox.classList.add('hidden');
       chosenDx = '';
       if (dxSel) dxSel.value = '';
       busy = true;
@@ -414,6 +424,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         if (current.bribe) setTimeout(() => current?.bribe && placeBribe(current), 900);
         renderDigilugu();
         renderFollowUps();
+        renderVaccineOffer();
         busy = false;
         stampBtns.forEach((b) => (b.disabled = false));
         hud();
@@ -440,6 +451,37 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           renderFollowUps();
         }),
       );
+    }
+
+    // ---------- Vaktsiini pakkumine ----------
+    /** Riskirühma patsient, kes vaktsiini ei taha: arst pakub, kuulab mure ära ja valib vastuse. */
+    function renderVaccineOffer() {
+      const h = current?.hesitant;
+      vacBox.classList.toggle('hidden', !h || !ses.canPersuade);
+      if (!h) return (vacBox.innerHTML = '');
+      vacBox.innerHTML = `<button class="btn btn-offer">${esc(t('vaccine.offer', { min: COST.persuade }))}</button>`;
+      vacBox.querySelector('.btn-offer')!.addEventListener('click', () => {
+        if (!current || busy) return;
+        say('arst', t('vaccine.offerLine'));
+        say('patsient', h.worry, undefined, undefined, current.companion);
+        vacBox.innerHTML = `<div class="fu-head">${esc(t('vaccine.head'))}</div>${h.options.map((o, i) => `<button class="btn fu vo" data-i="${i}">${esc(o.text)}</button>`).join('')}`;
+        vacBox.querySelectorAll<HTMLButtonElement>('.vo').forEach((b) =>
+          b.addEventListener('click', () => {
+            if (!current || busy) return;
+            const r = ses.persuade(Number(b.dataset.i));
+            if (!r) return;
+            const c = current;
+            say('arst', r.option.text);
+            say('patsient', r.option.reply, undefined, undefined, c.companion);
+            const res = r.option.result;
+            portrait.innerHTML = patientSvg(c.look, { mood: res === 'veendunud' ? 'roomus' : res === 'arritatud' ? 'vihane' : moodOf(c) });
+            if (r.vaccinated && !maieLeft) say('maie', t(r.vaccinated === 'now' ? 'vaccine.givenNow' : 'vaccine.givenWaiting'));
+            flash(scene, t(res === 'veendunud' ? 'vaccine.convinced' : res === 'arritatud' ? 'vaccine.irritated' : 'vaccine.neutral'), res === 'veendunud' ? 'good' : res === 'arritatud' ? 'bad' : 'neutral');
+            vacBox.classList.add('hidden');
+            spent();
+          }),
+        );
+      });
     }
 
     function renderDigilugu() {
@@ -543,14 +585,17 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       busy = true;
       setInspect(false);
       stampBtns.forEach((x) => (x.disabled = true));
-      const { overBudget, ownCost, citation: cite } = ses.decide(stamp, chosenDx || undefined);
+      const { overBudget, ownCost, vaccine, citation: cite } = ses.decide(stamp, chosenDx || undefined);
       if (overBudget) flash(scene, t('desk.overBudget', { n: ownCost }), 'neutral');
+      if (vaccine === 'wasted') flash(scene, t('vaccine.wasted'), 'bad');
+      if (vaccine === 'waiting') flash(scene, t('vaccine.waiting'), 'neutral');
 
       // Tempel dokumendile
       const target = surface.querySelector('.doc-avaldus, .doc-retsept, .doc-saatekiri_soov, .doc-kliinik, .doc-muu') as HTMLElement | null;
       const mark = el(`<div class="stamp-mark mark-${stamp}">${esc(STAMP_MARK[stamp])}</div>`);
       (target ?? surface).appendChild(mark);
       followBox.classList.add('hidden');
+      vacBox.classList.add('hidden');
       // Pärast otsust pole enam midagi varjata: hüvastijätt tuleb alati koos tõlkega.
       dialog.querySelector('.btn-translate')?.remove();
       const reply = c.reply?.[stamp];
@@ -600,6 +645,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     hud();
     say('maie', day.day === 1 ? t('desk.welcome') : t('desk.morning'));
+    const dv = ses.delivery;
+    if (dv) say('maie', t('vaccine.morning', { n: dv.doses, served: dv.served.length ? t('vaccine.morningServed', { n: dv.served.length }) : t('vaccine.morningNone') }));
   });
 }
 

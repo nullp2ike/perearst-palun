@@ -3,7 +3,7 @@
 import { FLU_NEGATIVE } from '../content/reference';
 import { DAYS } from '../content/days';
 import { resolveFates } from '../content/fates';
-import type { Diagnosis, FollowUp, PatientCase, PhoneCall, ResistanceAction, Stamp } from '../content/types';
+import type { Diagnosis, FollowUp, Hesitancy, PatientCase, PhoneCall, ResistanceAction, Stamp } from '../content/types';
 import { checkEnding, type EveningChoice } from '../rules/economy';
 import { availableActions, settleEvening, takeEveningNotes } from '../rules/evening';
 import { applyAudit, AuditSession, needsAudit, type AuditResult } from '../rules/audit';
@@ -43,7 +43,12 @@ export interface Strategy {
   audit?: AuditPolicy;
   /** Ilma ajata tulija: võtta vahele või anda aeg (vaikimisi reegli järgi: äge → vahele, muu → aeg). */
   walkIn?: (c: PatientCase, rng: Rng) => WalkInChoice;
+  /** Mida vastata vaktsiini kartvale patsiendile; `undefined` = ei paku vaktsiini. */
+  persuade?: (h: Hesitancy, rng: Rng) => number | undefined;
 }
+
+/** Vastus, mis veenab: see tegeleb patsiendi päris murega. */
+export const bestPersuasion = (h: Hesitancy) => h.options.findIndex((o) => o.result === 'veendunud');
 
 /** Reegli järgi: äge haigestumine samal päeval, muu mure saab aja. */
 export const rightTriage = (c: PatientCase): WalkInChoice => (c.walkIn?.sameDay ? 'vastu' : 'aeg');
@@ -144,6 +149,8 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     }
     const fu = c.followUps?.length ? st.followUp(c.followUps, r) : undefined;
     if (fu !== undefined) ses.askFollowUp(fu);
+    const vo = c.hesitant ? st.persuade?.(c.hesitant, r) : undefined;
+    if (vo !== undefined) ses.persuade(vo);
     if (st.bribes && c.bribe) ses.takeBribe();
     if (st.evidence) for (const d of c.documents) if (d.evidence) ses.collectEvidence(d.title, d.evidenceId);
     onEvents(ses.advance(0));
@@ -260,7 +267,9 @@ export const prudentCall = (call: PhoneCall) => {
 /** Nagu `prudentCall`, aga ei jäta MegaKliiniku pakkumist õhku (aktivist teab, et seda kasutatakse tema vastu). */
 const activistCall = (call: PhoneCall) => {
   const firm = call.options.findIndex((o) => !o.ending && !o.endsDay && o.effects?.flag === 'keeldus_loobumast');
-  return firm >= 0 ? firm : prudentCall(call);
+  if (firm >= 0) return firm;
+  const evidence = call.options.findIndex((o) => !o.ending && !o.endsDay && o.effects?.flag?.startsWith('toend:'));
+  return evidence >= 0 ? evidence : prudentCall(call);
 };
 const payAll = (): EveningChoice => ({ kute: true, toit: true, rohud: true });
 const bestFollowUp = (fus: FollowUp[]) => {
@@ -278,6 +287,7 @@ const CAREFUL: Strategy = {
   bribes: false,
   call: prudentCall,
   evening: payAll,
+  persuade: bestPersuasion,
 };
 
 /** Mängija, kes teeb õige otsuse tõenäosusega `accuracy`, muidu valib juhusliku templi. */
@@ -290,6 +300,7 @@ export function sometimesRight(accuracy: number, thinkSec = 25): Strategy {
     walkIn: (c, r) => (r() < accuracy ? rightTriage(c) : r() < 0.5 ? 'vastu' : 'aeg'),
     diagnosis: (c, r) => (r() < accuracy ? c.diagnosis : 'viirus'),
     followUp: (fus, r) => Math.floor(r() * fus.length),
+    persuade: (h, r) => (r() < accuracy ? bestPersuasion(h) : Math.floor(r() * h.options.length)),
   };
 }
 
@@ -317,8 +328,10 @@ export const STRATEGIES: Strategy[] = [
   },
   { ...CAREFUL, name: 'perfect, sees every walk-in', walkIn: () => 'vastu' },
   { ...CAREFUL, name: 'perfect, books every walk-in', walkIn: () => 'aeg' },
+  { ...CAREFUL, name: 'perfect, never offers vaccines', persuade: undefined },
+  { ...CAREFUL, name: 'perfect, buys MegaApteek vaccines', call: (call) => { const buy = call.options.findIndex((o) => (o.effects?.vaccines ?? 0) > 0); return buy >= 0 ? buy : prudentCall(call); } },
   { ...CAREFUL, name: 'perfect, skips food and heating', evening: () => ({ kute: false, toit: false, rohud: false }) },
-  { ...CAREFUL, name: 'approves everything (10 s)', thinkSec: 10, walkIn: () => 'vastu', stamp: () => 'kinnita', diagnosis: () => 'viirus', checks: false, followUp: () => undefined },
-  { ...CAREFUL, name: 'refuses everything (10 s)', thinkSec: 10, walkIn: () => 'aeg', stamp: () => 'keeldu', checks: false, followUp: () => undefined },
+  { ...CAREFUL, name: 'approves everything (10 s)', thinkSec: 10, walkIn: () => 'vastu', stamp: () => 'kinnita', diagnosis: () => 'viirus', checks: false, followUp: () => undefined, persuade: undefined },
+  { ...CAREFUL, name: 'refuses everything (10 s)', thinkSec: 10, walkIn: () => 'aeg', stamp: () => 'keeldu', checks: false, followUp: () => undefined, persuade: undefined },
   { ...sometimesRight(0.5, 10), name: 'coin-flipper (10 s)', checks: false },
 ];

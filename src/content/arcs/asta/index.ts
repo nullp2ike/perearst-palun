@@ -129,6 +129,7 @@ export const asta: Arc = {
     {
       day: 12, slot: 1,
       id: 'd12-asta',
+      vaccine: true,
       name: 'Asta Kägu',
       look: ASTA_TERVE,
       ifFlag: F.ravitud,

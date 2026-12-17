@@ -52,6 +52,7 @@ export const day25: DayContent = {
   patients: [
     {
       id: 'd25-vello',
+      vaccine: true,
       name: 'Vello Rätsep',
       look: VELLO,
       wants: t('d25.vello.wants'),
@@ -85,6 +86,7 @@ export const day25: DayContent = {
     },
     {
       id: 'd25-tiiu',
+      vaccine: true,
       name: 'Tiiu Paju',
       look: TIIU,
       wants: t('d25.tiiu.wants'),

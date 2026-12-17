@@ -13,6 +13,7 @@ export const d22 = {
   'd22.memoTitle': 'Terviseamet · Pulssoksümeeter',
   'd22.memo.0': 'Gripi kõige ohtlikum tüsistus on kopsupõletik. Mõnikord ei kuule seda stetoskoobiga — aga hapnik veres langeb.',
   'd22.memo.1': 'Pane oksümeeter sõrme otsa. Normaalne on 95–100%. Alla 92% → KIIRABI.',
+  'd22.memo.3': 'Vaktsiinid: hilinenud jaanuari partii jõudis lõpuks kohale, meile 3 doosi. Ootenimekiri saab esimesena.',
   'd22.memo.2': 'Patsient võib öelda, et tal on kõik hästi. Number ei valeta.',
   'd22.valdo.wants': 'töövõimetusleht',
   'd22.valdo.lines.0.text': 'Tere… *köhib* Gripp. Neli päeva. Ma tahtsin ainult lehte pikendada.',

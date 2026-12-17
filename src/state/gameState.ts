@@ -30,6 +30,10 @@ export interface GameState {
   allies: number;
   budget: number; // uuringufondi kuu osa (€): röntgen, MRT, analüüsid. Eriarsti saatekiri seda ei kuluta.
   flags: string[];
+  /** Tasuta gripivaktsiini doosid kapis (riskirühmale). */
+  vaccines: number;
+  /** Riskirühma patsiendid, kes ootavad järgmist vaktsiinitarnet. `flag` seatakse, kui nad vaktsiini saavad. */
+  vaccineWaiting: { name: string; flag?: string }[];
   family: FamilyState;
   pendingEnding?: string;
   stats: { correct: number; wrong: number; seen: number };
@@ -62,6 +66,8 @@ export function newGame(seed = 0): GameState {
     allies: 0,
     budget: 180,
     flags: [],
+    vaccines: 0,
+    vaccineWaiting: [],
     family: { hungry: 0, cold: 0, childSick: false, childMedsGiven: false },
     stats: { correct: 0, wrong: 0, seen: 0 },
     history: [],
@@ -81,6 +87,7 @@ export function applyEffects(s: GameState, e: Effects | undefined): void {
   if (e.evidence) s.evidence += e.evidence;
   if (e.allies) s.allies += e.allies;
   if (e.budget) s.budget += e.budget;
+  if (e.vaccines) s.vaccines = Math.max(0, s.vaccines + e.vaccines);
   if (e.flag && !s.flags.includes(e.flag)) s.flags.push(e.flag);
 }
 

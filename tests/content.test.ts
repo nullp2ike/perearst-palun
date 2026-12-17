@@ -94,6 +94,11 @@ function settableFlags(): Map<string, string[]> {
       add(p.bribe?.accept, p.id);
       Object.entries(p.onStamp ?? {}).forEach(([st, e]) => add(e, `${p.id}:${st}`));
       p.discrepancies?.forEach((x) => add(x.onFound, p.id));
+      // Vaktsiini pakkumine: veendunud patsient saab lipu (kohe või ootenimekirjast), ärritunu oma mõju.
+      if (p.hesitant) {
+        add({ flag: p.hesitant.flag }, p.id);
+        p.hesitant.options.forEach((o) => add(o.effects, p.id));
+      }
     }
     d.calls.forEach((c) => {
       c.options.forEach((o) => add(o.effects, 'call'));
@@ -201,6 +206,29 @@ describe('lisaküsimused', () => {
   });
 });
 
+describe('vaktsiinid', () => {
+  const all = DAYS.flatMap((d) => d.patients.map((p) => ({ d, p })));
+  it('vaktsiini kartval patsiendil on üks veenev, üks ärritav ja üks neutraalne vastus', () => {
+    const hesitant = all.filter(({ p }) => p.hesitant);
+    expect(hesitant.length).toBeGreaterThanOrEqual(3);
+    for (const { p } of hesitant) {
+      const results = p.hesitant!.options.map((o) => o.result).sort();
+      expect(results, p.id).toEqual(['arritatud', 'neutraalne', 'veendunud']);
+      for (const o of p.hesitant!.options) expect(!!o.effects, `${p.id}: „${o.text}"`).toBe(o.result === 'arritatud');
+    }
+    // Veenev vastus ei ole alati samal kohal.
+    expect(new Set(hesitant.map(({ p }) => p.hesitant!.options.findIndex((o) => o.result === 'veendunud'))).size).toBeGreaterThan(1);
+  });
+  it('vaktsiinijuhtumid on vaktsiinipäevadel ja tarned tulevad pärast esimest', () => {
+    for (const { d, p } of all) if (p.vaccine || p.hesitant) expect(d.day, p.id).toBeGreaterThanOrEqual(12);
+    expect(DAYS[11].vaccineDelivery, 'päeva 12 esimene tarne').toBeGreaterThan(0);
+    for (const d of DAYS) if (d.vaccineDelivery) expect(d.day).toBeGreaterThanOrEqual(12);
+  });
+  it('iga tasuta vaktsiini soov on märgitud (diagnoos „Ennetus")', () => {
+    for (const { p } of all) if (p.diagnosis === 'ennetus' && p.correct.includes('kinnita')) expect(p.vaccine, p.id).toBe(true);
+  });
+});
+
 describe('lõputekst', () => {
   it('kaalumisele jäänud MegaKliiniku pakkumine muudab „jätkub" teksti', () => {
     expect(endingText(ENDINGS.jatkub, [])).toMatch(/sa ei loobu/);
@@ -252,7 +280,7 @@ describe('lipud', () => {
     const addFx = (where: string, e?: { flag?: string }) => e?.flag && set.set(e.flag, where);
     for (const d of DAYS) {
       for (const p of d.patients) {
-        [p.onCorrect, p.onWrong, p.onArrive, p.bribe?.accept, ...Object.values(p.onStamp ?? {}), ...(p.followUps ?? []).map((f) => f.effects), ...(p.discrepancies ?? []).map((x) => x.onFound)].forEach((e) => addFx(p.id, e));
+        [p.onCorrect, p.onWrong, p.onArrive, p.bribe?.accept, ...Object.values(p.onStamp ?? {}), ...(p.followUps ?? []).map((f) => f.effects), ...(p.discrepancies ?? []).map((x) => x.onFound), ...(p.hesitant?.options ?? []).map((o) => o.effects), p.hesitant && { flag: p.hesitant.flag }].forEach((e) => addFx(p.id, e || undefined));
         p.documents.forEach((doc) => doc.evidenceId && set.set(`toend:${doc.evidenceId}`, p.id));
       }
       for (const c of d.calls) [...c.options.map((o) => o.effects), c.ignore.effects].forEach((e) => addFx(`päev ${d.day} kõne ${c.caller}`, e));
