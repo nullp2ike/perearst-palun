@@ -5,7 +5,6 @@ export interface FamilyState {
   hungry: number; // päevi järjest söömata
   cold: number;
   childSick: boolean;
-  childMedsGiven: boolean;
 }
 
 /** Üks otsus, mida Tervisekassa audit saab hiljem üle vaadata. */
@@ -91,7 +90,7 @@ export function newGame(seed = 0): GameState {
     vaccines: 0,
     vaccineWaiting: [],
     seenConditions: [],
-    family: { hungry: 0, cold: 0, childSick: false, childMedsGiven: false },
+    family: { hungry: 0, cold: 0, childSick: false },
     rebooked: [],
     month: emptyMonth(),
     stats: { correct: 0, wrong: 0, seen: 0 },
