@@ -35,6 +35,10 @@ export interface GameState {
   /** Riskirühma patsiendid, kes ootavad järgmist vaktsiinitarnet. `flag` seatakse, kui nad vaktsiini saavad. */
   vaccineWaiting: { name: string; flag?: string }[];
   family: FamilyState;
+  /** Uue aja saanud patsiendid: tulevad järgmisel tööpäeval esimesena (vt rules/reschedule.ts). */
+  rebooked: { caseId: string; since: number }[];
+  /** Selle kuu kvaliteedinäitajad: kuu viimasel tööpäeval maksab Tervisekassa nende järgi kvaliteeditasu. */
+  month: MonthStats;
   pendingEnding?: string;
   stats: { correct: number; wrong: number; seen: number };
   /** Kõik otsused (auditi jaoks). */
@@ -46,6 +50,18 @@ export interface GameState {
   /** Pooleli auditi senised vastused (salvestatakse kohe, et lehe uuesti laadimine ei laseks vastust muuta). */
   auditAnswers?: AuditAnswer[];
 }
+
+/** Kvaliteeditasu alus (vt rules/economy.ts `qualityBonus`). */
+export interface MonthStats {
+  seen: number;
+  correct: number;
+  /** Ennetus: vaktsineeritud ja eluviisi muutma veendunud patsiendid. */
+  prevention: number;
+  /** Ooteaja rikkumised: äge patsient jäi abita või keegi ootas üle 5 tööpäeva. */
+  violations: number;
+}
+
+export const emptyMonth = (): MonthStats => ({ seen: 0, correct: 0, prevention: 0, violations: 0 });
 
 /** Auditi vastus: põhjenduse indeks või ülestunnistus. */
 export type AuditAnswer = number | 'admit';
@@ -69,6 +85,8 @@ export function newGame(seed = 0): GameState {
     vaccines: 0,
     vaccineWaiting: [],
     family: { hungry: 0, cold: 0, childSick: false, childMedsGiven: false },
+    rebooked: [],
+    month: emptyMonth(),
     stats: { correct: 0, wrong: 0, seen: 0 },
     history: [],
     audits: 0,

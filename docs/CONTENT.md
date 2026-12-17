@@ -96,7 +96,7 @@ have effects, and that some cases have three helpful questions and some none.
 ## Simulator and balance
 
 The rules of a workday live in `src/rules/session.ts` (`DaySession`): who comes in,
-the clock and phone, checks, follow-ups, stamps, fines, the budget and patients not seen.
+the clock and phone, checks, follow-ups, stamps, fines, the budget, new times and patients not seen.
 The evening settlement lives in `src/rules/evening.ts`. The desk and evening scenes only draw
 them, so the game and the simulator always use the same rules. Balance numbers
 (`COST`, `FOLLOWUP_LIMIT`, `DAY_LENGTH`, `CLOCK_SPEED`, `UNSEEN_PENALTY`, `OVER_FUND_SHARE`) are there too.
@@ -130,11 +130,31 @@ From day 8 (`WALK_IN_FROM_DAY` in `src/rules/session.ts`; the rule and memo are 
 
 - A walk-in is a normal case with `walkIn: { atMinute, triage, sameDay, wrongReason, bookedReply, onBooked }`. It isn't in the morning queue: it reaches the waiting room at `atMinute`, and the nurse says so.
 - Before the next patient is called, the nurse tells what they came with (`triage`): what the patient says and what she measured. The player decides from that alone, so it must hold the facts (when it started, temperature, pain), and may contain the patient's own wrong view („võib ka järgmisel nädalal tulla", „väga kiire").
-- **See today:** they are called next, ahead of the booked patients, and play as a normal case. That time is taken from the booked patients: anyone not seen by 16:00 counts as unseen.
-- **Book a time:** right for anything not acute (`sameDay: false`). For an acute illness or an emergency (`sameDay: true`) it is a citation with `wrongReason`, plus `onBooked`.
+- **See today:** they are called next, ahead of the booked patients, and play as a normal case. That time is taken from the booked patients (see Waiting times).
+- **Book a time:** right for anything not acute (`sameDay: false`): they come back first thing the next working day as a booked patient, with `walkIn` removed, so the whole case must work as a normal visit too. For an acute illness or an emergency (`sameDay: true`) it is a citation with `wrongReason`, plus `onBooked`, and a waiting-time violation.
 - Seeing a non-acute walk-in is allowed: it only costs time. An acute walk-in's `correct` must not be KEELDU.
-- Walk-ins never no-show, and anyone still undecided at the end of the day counts as unseen.
+- Walk-ins never no-show. Anyone still undecided at the end of the day is handled like any other waiting patient.
 - `npm run sim` has players who see every walk-in and who book every walk-in. `tests/walk-in.test.ts` checks the rules and the content.
+
+## Money: no visit fees
+
+An Estonian family doctor isn't paid per visit, and patients don't pay for a visit to their own doctor (a home visit is at most 5 €). Tervisekassa pays every month: capitation for each patient on the list (age-weighted in reality), a base fee, the uuringufond, a distance allowance for remote practices, a quality-system bonus, and fees for a few separately billed services such as brief tobacco and alcohol counselling (Tervisekassa's family doctor funding guide 2026, Riigikontroll 2026, terviseportaal „Teenustasud ja omaosalus"; checked December 2026). In the game, in `src/rules/economy.ts`:
+
+- **Every evening:** capitation (`CAPITATION_PER_PATIENT` × list) and the base fee (`BASE_FEE`). Seeing more patients pays nothing extra; keeping the list does.
+- **Separately billed services:** lifestyle counselling (`COUNSEL_FEE`). Health certificates use `onCorrect: { money }`.
+- **Quality bonus:** on the last working day of each month (days 10 and 30) the evening ledger has `qualityBonus(s.month)`: up to `QUALITY.max` by the share of right decisions that month (nothing below `QUALITY.minShare`), plus `perPrevention` for every vaccination and convinced counselling, minus `perViolation` for every waiting-time violation. `s.month` resets at the new month. The real bonus is yearly; the game makes it monthly so it matters.
+- **Epidemic pay:** `DayContent.epidemicPay` is a flat Tervisekassa payment on that day's ledger (days 21–25: 40 €, 26–30: 25 €). This is invented.
+
+## Waiting times and new times
+
+Tervisekassa's rule (terviseportaal „Arstiabi ooteajad", Tervisekassa's waiting-list review; checked December 2026): an acute problem is seen the same day, anything else within five working days. Tervisekassa's trusted doctors check it. The rules are in `src/rules/reschedule.ts`.
+
+- **Acute or not:** `isAcute` decides from the case: a sick note, a measured fever (`exam.kraadiklaas` with a fact), an emergency (`kiirabi`), an acute diagnosis (virus, flu, pneumonia, infarction, crisis, tonsillitis, exhaustion), or a date in the papers or digilugu from the last 10 days (the 30-day opioid rule, the 48-hour flu rule: the right answer would change tomorrow). A walk-in's `sameDay` decides for walk-ins. Set `acute: true | false` on a case when the guess is wrong (worried patients who want an ambulance, a child with a fever who wants antibiotics). `tests/reschedule.test.ts` checks the rules.
+- **At 16:00:** non-acute patients still waiting get a new time from Maie and come first thing the next working day, with the same case. A sick note's start date moves to the new day. Acute patients left unseen: a citation, `UNSEEN_PENALTY` on the list and a violation.
+- **Waiting room list (from day 8):** the 🪑 button lists who is waiting. Maie can give anyone a new time (`COST.triage`). For an acute patient that is a citation, `UNSEEN_PENALTY` and a violation.
+- **Patience:** the first new time is free; each further one costs `POSTPONE_PENALTY`. Past `MAX_WAIT_DAYS` working days the patient leaves the list and complains (`WAITED_TOO_LONG`), a violation.
+- A case that can wait may come a day later than written. Don't make its story depend on the exact day, and keep dates in its papers more than 10 days back (or mark it `acute`).
+- `npm run sim` has a careful player who reschedules when behind: used to save acute patients it helps (more money, a bigger list); used too eagerly, the backlog that comes back every morning sinks the player.
 
 ## Flu vaccine shortage
 
@@ -215,10 +235,10 @@ If you add a flag that code reads directly (like `toendid_ajakirjanikule` in the
 
 ## MegaKliinik's branch: poaching
 
-From day 11 the branch across the street takes patients from your list every evening. A day sets `poaching` (base loss); `poachingLoss` in `src/rules/economy.ts` adds `POACH_PER_UNSEEN` per patient left in the waiting room and subtracts the evening-hours flag `ohtune_vastuvott` (`EVENING_HOURS_SAVE`, but it costs `EVENING_HOURS_BURNOUT` every evening) and allies (up to `ALLY_SAVE_MAX`). The night screen shows how many left. The monthly Tervisekassa budget (`MONTHLY_BUDGET`) refills when the next workday is in a new month.
+From day 11 the branch across the street takes patients from your list every evening. A day sets `poaching` (base loss); `poachingLoss` in `src/rules/economy.ts` adds `POACH_PER_UNSEEN` per acute patient left without care, or one who left after waiting too long, and subtracts the evening-hours flag `ohtune_vastuvott` (`EVENING_HOURS_SAVE`, but it costs `EVENING_HOURS_BURNOUT` every evening) and allies (up to `ALLY_SAVE_MAX`). The night screen shows how many left. The uuringufond (`FUND`) refills when the next workday is in a new month.
 
 ## No-shows
-On about one day in five (never days 1–2), one patient is called but doesn't turn up. It costs 5 minutes and the visit fee, and nurse Maie says why. The numbers and reasons are in `src/rules/noShow.ts`.
+On about one day in five (never days 1–2), one patient is called but doesn't turn up. It costs 5 minutes, and nurse Maie says why. The numbers and reasons are in `src/rules/noShow.ts`.
 - Only side characters can miss: no recurring patients, flags, gifts, evidence, allies or KIIRABI cases (`canMiss`). A one-off patient whose visit matters to the story needs one of these.
 - The pick depends on the game's `seed`, so reloading doesn't change it. Seed 0 (the default in tests) turns no-shows off.
 
@@ -241,7 +261,7 @@ Paid services: a health certificate (the gun-licence certificate from day 18) ea
 
 ## Flu epidemic (days 21–25)
 - **New tool:** the oximeter (`pulsoks`) gives blood oxygen. Below 92% means KIIRABI.
-- **Epidemic fee:** `DayContent.visitBonus` adds a fee for every correct visit that day. It shows on the evening ledger as "Tervisekassa epideemiatasu". Days 21–25 use 6 €.
+- **Epidemic pay:** `DayContent.epidemicPay` is a flat Tervisekassa payment that day. It shows on the evening ledger as "Tervisekassa epideemia lisatasu". Days 21–25 use 40 €, days 26–30 25 €.
 - **Epidemic money for the uuringufond:** on day 23 Tervisekassa adds 180 € to the fund, which also arrives by letter if the call is missed. It covers the January X-rays. This is invented: the real fund has no such top-up.
 - **Hearing:** new evidence `ylekoormus` (Triin's anonymised schedule, day 23) and `gripiplaan` (MegaKliinik's epidemic memo, day 24). The witness `triin` comes from `triin_tunnistab`, set in Triin's day 25 call. Taking MegaKliinik's cash envelope on day 24 (`kart_ymbrik`) becomes a hearing attack.
 

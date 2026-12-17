@@ -84,7 +84,8 @@ describe('ilma ajata tulijad: reeglid', () => {
     expect(ses.triage('aeg')!.citation).toBeUndefined();
     expect(ses.queue).not.toContain(p);
     expect(s.listSize).toBe(list);
-    expect(ses.finish().unseen).toBe(ses.queue.length);
+    // Aeg järgmiseks tööpäevaks: ta tuleb hommikul esimesena tagasi.
+    expect(s.rebooked).toContainEqual({ caseId: p.id, since: day.day });
   });
 
   it('ägeda haigestumisega tulijale aja andmine on rikkumine', () => {

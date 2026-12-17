@@ -267,9 +267,9 @@ export const day16: DayContent = {
       caller: t('d16.calls.0.caller'),
       text: t('d16.calls.0.text'),
       options: [
-        { label: t('d16.calls.0.options.0.label'), reply: t('d16.calls.0.options.0.reply'), effects: { money: 60 } },
+        { label: t('d16.calls.0.options.0.label'), reply: t('d16.calls.0.options.0.reply'), effects: { burnout: -2 } },
       ],
-      ignore: { note: t('d16.calls.0.ignore.note'), effects: { money: 60 } },
+      ignore: { note: t('d16.calls.0.ignore.note') },
       cost: 3,
     },
     {

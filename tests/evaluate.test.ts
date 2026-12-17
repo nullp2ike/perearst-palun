@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PatientCase } from '../src/content/types';
 import { applyFamily, checkEnding } from '../src/rules/economy';
-import { citationFine, evaluate, findDiscrepancy, TEST_COST, VISIT_FEE } from '../src/rules/evaluate';
+import { citationFine, evaluate, findDiscrepancy, TEST_COST } from '../src/rules/evaluate';
 import { applyEffects, newGame } from '../src/state/gameState';
 
 const base: PatientCase = {
@@ -18,10 +18,10 @@ const base: PatientCase = {
 };
 
 describe('evaluate', () => {
-  it('õige tempel ja diagnoos annab visiiditasu', () => {
+  it('õige tempel ja diagnoos on õige otsus', () => {
     const v = evaluate(base, { stamp: 'kinnita', diagnosis: 'viirus' }, true);
     expect(v.correct).toBe(true);
-    expect(v.fee).toBe(VISIT_FEE);
+    expect(v.reason).toBeUndefined();
   });
 
   it('vale diagnoos on viga, kui päev nõuab diagnoosi', () => {
@@ -30,11 +30,10 @@ describe('evaluate', () => {
     expect(v.reason).toMatch(/Vale diagnoos/);
   });
 
-  it('õige tempel, vale diagnoos: lugu läheb edasi nagu õige otsuse puhul, aga ilma tasu ja boonuseta', () => {
+  it('õige tempel, vale diagnoos: lugu läheb edasi nagu õige otsuse puhul, aga ilma boonuseta', () => {
     const c = { ...base, correct: ['kiirabi' as const], onCorrect: { flag: 'paastetud', listSize: 10 }, onWrong: { flag: 'suri', listSize: -20 } };
     const v = evaluate(c, { stamp: 'kiirabi', diagnosis: 'terve' }, true);
     expect(v.correct).toBe(false);
-    expect(v.fee).toBe(0);
     expect(v.effects).toEqual([{ flag: 'paastetud' }]);
   });
 

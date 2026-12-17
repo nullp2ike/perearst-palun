@@ -112,6 +112,7 @@ export const day28: DayContent = {
     },
     {
       id: 'd28-valter',
+      acute: true,
       name: 'Valter Piir',
       look: VALTER,
       wants: t('d28.valter.wants'),
@@ -262,6 +263,6 @@ export const day28: DayContent = {
     },
   ],
   poaching: 15,
-  visitBonus: 4,
+  epidemicPay: 25,
   eveningNote: t('d28.eveningNote'),
 };

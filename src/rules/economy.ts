@@ -1,8 +1,14 @@
-import type { GameState } from '../state/gameState';
+import { emptyMonth, type GameState, type MonthStats } from '../state/gameState';
 import { t } from '../i18n';
 
-/** Pearaha päeva kohta ühe nimistupatsiendi eest (lihtsustatud, satiiriline). */
+/**
+ * Perearsti raha tuleb Tervisekassast kuu kaupa, mitte visiidi eest (patsient visiidi eest ei maksa).
+ * Mängus on kuu tasu jagatud tööpäevadele: pearaha iga nimistupatsiendi eest ja baasraha praksise ülalpidamiseks.
+ * Lisaks kuu lõpus kvaliteeditasu ja mõne teenuse (eluviisi nõustamine) eest eraldi tasu.
+ */
 export const CAPITATION_PER_PATIENT = 0.06;
+/** Baasraha päeva kohta (ei sõltu nimistust ega patsientide arvust). */
+export const BASE_FEE = 34;
 
 export interface LedgerLine {
   id: string;
@@ -11,14 +17,54 @@ export interface LedgerLine {
   optional?: boolean;
 }
 
-export function dailyIncome(s: GameState, visitFees: number, fines: number, bonusFees = 0): LedgerLine[] {
+export interface Income {
+  /** Eraldi makstavate teenuste (eluviisi nõustamine) tasud. */
+  serviceFees: number;
+  fines: number;
+  /** Tervisekassa päeva lisatasu (epideemia). */
+  extraPay?: number;
+  /** Kuu kvaliteeditasu (ainult kuu viimasel tööpäeval). */
+  quality?: { date: string; month: MonthStats };
+}
+
+export function dailyIncome(s: GameState, i: Income): LedgerLine[] {
   const lines: LedgerLine[] = [
     { id: 'pearaha', label: t('ledger.capitation', { n: s.listSize }), amount: Math.round(s.listSize * CAPITATION_PER_PATIENT) },
-    { id: 'visiidid', label: t('ledger.visits'), amount: visitFees },
+    { id: 'baasraha', label: t('ledger.baseFee'), amount: BASE_FEE },
   ];
-  if (bonusFees > 0) lines.push({ id: 'lisatasu', label: t('ledger.visitBonus'), amount: bonusFees });
-  if (fines > 0) lines.push({ id: 'trahvid', label: t('ledger.fines'), amount: -fines });
+  if (i.serviceFees > 0) lines.push({ id: 'teenused', label: t('ledger.services'), amount: i.serviceFees });
+  if (i.extraPay) lines.push({ id: 'lisatasu', label: t('ledger.epidemicPay'), amount: i.extraPay });
+  if (i.quality) {
+    const m = i.quality.month;
+    const month = new Date(i.quality.date).toLocaleString('et-EE', { month: 'long' });
+    const share = m.seen ? Math.round((100 * m.correct) / m.seen) : 0;
+    lines.push({ id: 'kvaliteet', label: t('ledger.quality', { month, share, prevention: m.prevention, violations: m.violations }), amount: qualityBonus(m) });
+  }
+  if (i.fines > 0) lines.push({ id: 'trahvid', label: t('ledger.fines'), amount: -i.fines });
   return lines;
+}
+
+/**
+ * Kvaliteeditasu (päriselt kvaliteedisüsteemi lisatasu): õigete otsuste osakaal annab aluse,
+ * ennetus (vaktsineeritud, eluviisi muutma veendunud) lisab, ooteaja rikkumised võtavad maha.
+ */
+export const QUALITY = {
+  /** Alla selle õigete otsuste osakaalu tasu ei maksta; 100% korral `max` eurot, vahepeal lineaarselt. */
+  minShare: 0.7,
+  max: 120,
+  perPrevention: 8,
+  perViolation: -10,
+};
+
+export function qualityBonus(m: MonthStats): number {
+  const share = m.seen ? m.correct / m.seen : 0;
+  const base = Math.max(0, (share - QUALITY.minShare) / (1 - QUALITY.minShare)) * QUALITY.max;
+  return Math.max(0, Math.round(base + m.prevention * QUALITY.perPrevention + m.violations * QUALITY.perViolation));
+}
+
+/** Kas see tööpäev on kuu viimane (järgmine on teises kuus või mängu viimane päev). */
+export function isMonthEnd(date: string, next: string | undefined): boolean {
+  return !next || next.slice(0, 7) !== date.slice(0, 7);
 }
 
 /** Õe palk: Maie tavapalk, tõstetud palk (kui jäi) või agentuuri õde (kui lahkus). */
@@ -113,10 +159,11 @@ export function monthlyFund(listSize: number): number {
   return Math.round((FUND.base * listSize) / FUND.perList / 10) * 10;
 }
 
-/** Uus kuu järgmisel tööpäeval → uus uuringufondi osa nimistu järgi. Tagastab öise teate või undefined. */
+/** Uus kuu järgmisel tööpäeval → uus uuringufondi osa nimistu järgi, kvaliteedinäitajad algavad nullist. Tagastab öise teate või undefined. */
 export function applyNewMonth(s: GameState, date: string, next: string | undefined): string | undefined {
   if (!next || next.slice(0, 7) === date.slice(0, 7)) return undefined;
   s.budget = monthlyFund(s.listSize);
+  s.month = emptyMonth();
   return t('family.newMonth', { n: s.budget, list: s.listSize });
 }
 

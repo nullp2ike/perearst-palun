@@ -63,7 +63,7 @@ describe('teine ülevaatus', () => {
     const s = newGame();
     s.burnout = 99;
     const friday = DAYS.find((d) => d.day === 5)!;
-    const r = { visitFees: 0, fines: 0, citations: [], unseen: 0, seen: 0, log: [] };
+    const r = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 0, log: [] };
     settleEvening(s, friday, r, { kute: true, toit: true, rohud: true }, new Set());
     expect(checkEnding(s)).toBe('labipolemine');
   });

@@ -47,6 +47,7 @@ export const day09: DayContent = {
   patients: [
     {
       id: 'd9-salme',
+      acute: true,
       name: 'Salme Pihl',
       look: SALME,
       wants: t('d9.salme.wants'),

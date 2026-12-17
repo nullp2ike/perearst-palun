@@ -9,6 +9,7 @@ import { availableActions, settleEvening, takeEveningNotes } from '../rules/even
 import { applyAudit, AuditSession, needsAudit, type AuditResult } from '../rules/audit';
 import { HearingSession, type Answer, type HearingResult } from '../rules/hearing';
 import { tallyVote, voteEnding, type VoteTally } from '../rules/vote';
+import { MAX_WAIT_DAYS } from '../rules/reschedule';
 import { CLOCK_SPEED, DaySession, type SessionEvent, type WalkInChoice } from '../rules/session';
 import { newGame, type GameState } from '../state/gameState';
 
@@ -45,7 +46,25 @@ export interface Strategy {
   walkIn?: (c: PatientCase, rng: Rng) => WalkInChoice;
   /** Mida vastata vaktsiini kartvale patsiendile; `undefined` = ei paku vaktsiini. */
   persuade?: (h: Hesitancy, rng: Rng) => number | undefined;
+  /** Enne järgmise kutsumist: kelle ootesaalis istujatest saata uue ajaga koju (järjekorra indeks); `undefined` = mitte kedagi. */
+  reschedule?: (ses: DaySession) => number | undefined;
 }
+
+/**
+ * Kui päev ei jõua kõiki vastu võtta (`minutes` = mängija aeg patsiendi kohta mängu-minutites):
+ * saadab uue ajaga koju esimese mitteägeda, kes pole veel oodanud, et ägedad jõuaksid täna vastuvõtule.
+ * (Järjekorra lõpus olijad saaksid kell neli niikuinii uue aja.)
+ */
+export const rescheduleWhenBehind = (minutes: number) => (ses: DaySession): number | undefined => {
+  if (!ses.canReschedule || ses.queue.length * minutes <= ses.dayLength - ses.minute) return undefined;
+  const reachable = Math.floor((ses.dayLength - ses.minute) / minutes);
+  // Kas mõni äge jääks muidu täna abita?
+  if (!ses.queue.slice(reachable).some((p) => ses.isAcute(p))) return undefined;
+  // Esimene uus aeg on tasuta; kes juba ootab, sellele uus aeg maksab natuke nimistut, aga vähem kui abita jäänud äge.
+  const calm = (waited: (n: number) => boolean) => ses.queue.findIndex((p, i) => i < reachable && !ses.isAcute(p) && waited(ses.waitedDays(p)));
+  const i = [calm((n) => n === 0), calm((n) => n > 0 && n < MAX_WAIT_DAYS)].find((x) => x >= 0);
+  return i;
+};
 
 /** Vastus, mis veenab: see tegeleb patsiendi päris murega. */
 export const bestPersuasion = (h: Hesitancy) => h.options.findIndex((o) => o.result === 'veendunud');
@@ -75,6 +94,9 @@ export interface DayStats {
   seen: number;
   correct: number;
   unseen: number;
+  /** Uue aja saanud (päeva lõpus või mängija otsusel) ja üle 5 tööpäeva oodanud lahkujad. */
+  rebooked: number;
+  left: number;
   fines: number;
   /** Mängu-minut, mil viimane patsient lahkus (480 = 16:00). */
   endMinute: number;
@@ -136,6 +158,12 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
       onEvents(ses.advance(Math.max(0, at - ses.minute)));
       continue;
     }
+    const later = st.reschedule?.(ses);
+    if (later !== undefined) {
+      ses.reschedule(later);
+      onEvents(ses.advance(TRIAGE_SEC * CLOCK_SPEED));
+      continue;
+    }
     if (ses.takeNoShow()) {
       onEvents(ses.advance(NO_SHOW_SEC * CLOCK_SPEED));
       continue;
@@ -172,6 +200,8 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     seen: result.seen,
     correct,
     unseen: result.unseen,
+    rebooked: result.rebooked,
+    left: result.left,
     fines: result.fines,
     endMinute,
     money: s.money,
@@ -328,6 +358,7 @@ export const STRATEGIES: Strategy[] = [
   },
   { ...CAREFUL, name: 'perfect, sees every walk-in', walkIn: () => 'vastu' },
   { ...CAREFUL, name: 'perfect, books every walk-in', walkIn: () => 'aeg' },
+  { ...CAREFUL, name: 'perfect, careful, reschedules when behind', reschedule: rescheduleWhenBehind(55) },
   { ...CAREFUL, name: 'perfect, never counsels or offers vaccines', persuade: undefined },
   { ...CAREFUL, name: 'perfect, buys MegaApteek vaccines', call: (call) => { const buy = call.options.findIndex((o) => (o.effects?.vaccines ?? 0) > 0); return buy >= 0 ? buy : prudentCall(call); } },
   { ...CAREFUL, name: 'perfect, skips food and heating', evening: () => ({ kute: false, toit: false, rohud: false }) },

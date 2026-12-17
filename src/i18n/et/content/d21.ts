@@ -17,7 +17,7 @@ export const d21 = {
   'd21.memo.4': 'Uus vahend: gripi kiirtest. Kraadiklaas ei erista grippi teistest viirustest, test eristab. Aga test võtab 8 minutit: kasuta seda siis, kui tulemus muudab ravi, mitte iga nohu puhul.',
   'd21.memo.1': 'Viirusevastane ravim ei ole kõigile: ainult riskirühmale (65+, rasedad, kroonilised südame- ja kopsuhaiged) ja ainult esimese 48 tunni jooksul.',
   'd21.memo.2': 'Ülejäänutele: leht, puhkus, vedelik. Küsi, millal haigus algas.',
-  'd21.memo.3': 'Epideemia ajal maksab Tervisekassa iga õigesti lahendatud visiidi eest 6 € lisatasu.',
+  'd21.memo.3': 'Epideemia ajal maksab Tervisekassa ülekoormatud praksistele 40 € päevas lisatasu.',
   'd21.ilse.wants': 'viirusevastane ravim',
   'd21.ilse.lines.0.text': 'Tere, doktor. Eile õhtul hakkas. Palavik, kõik luud valutavad. Täna hommikul ei saanud voodist välja.',
   'd21.ilse.lines.1.text': 'Mu tütar ütles, et vanadele on mingi rohi. Ma olen vana. Seitsekümmend kaks.',

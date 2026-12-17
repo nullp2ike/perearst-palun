@@ -32,6 +32,7 @@ export const day01: DayContent = {
     t('d1.memo.2'),
     t('d1.memo.3'),
     t('d1.memo.4'),
+    t('d1.memo.5'),
   ],
   rules: RULES_D1,
   stamps: ['kinnita', 'keeldu'],

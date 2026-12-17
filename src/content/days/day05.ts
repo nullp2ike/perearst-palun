@@ -253,6 +253,7 @@ export const day05: DayContent = {
     },
     {
       id: 'd5-siiri',
+      acute: true,
       name: 'Siiri Kuldkepp',
       look: SIIRI,
       wants: t('d5.siiri.wants'),

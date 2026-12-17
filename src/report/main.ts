@@ -8,8 +8,9 @@ import { DAYS } from '../content/days';
 import { ENDINGS } from '../content/endings';
 import { DIAGNOSIS_LABEL, STAMP_LABEL, TOOL_LABEL } from '../content/reference';
 import type { Effects, PatientCase, PhoneCall, Stamp } from '../content/types';
-import { CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, FUND } from '../rules/economy';
-import { citationFine, referralKind, TEST_COST, VISIT_FEE } from '../rules/evaluate';
+import { BASE_FEE, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, FUND, QUALITY } from '../rules/economy';
+import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
+import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, RESCHEDULE_FROM_DAY, WAITED_TOO_LONG } from '../rules/reschedule';
 import { FLAG_NOTES } from '../rules/evening';
 import { CLOCK_SPEED, COST, COUNSEL_FEE, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
 import { newGame } from '../state/gameState';
@@ -223,7 +224,9 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     const persuade = c.hesitant
       ? `<span class="warn">${c.hesitant.topic === 'vaktsiin' ? 'refuses the vaccine' : `counselling: ${TOPIC[c.hesitant.topic]}`}:</span> „${esc(c.hesitant.worry)}"<ul>${c.hesitant.options.map((o) => `<li><b>${{ veendunud: 'convinces', arritatud: 'irritates', neutraalne: 'no change' }[o.result]}</b>: „${esc(o.text)}"</li>`).join('')}</ul>`
       : '';
-    const note = [cond, walkIn, vaccine, persuade].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
+    const dayDate = DAYS.find((d) => d.day === day)!.date;
+    const canWait = !c.walkIn && !isAcute(c, dayDate) ? '<span class="muted">can wait: gets a new time if not seen</span>' : '';
+    const note = [cond, walkIn, canWait, vaccine, persuade].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
     const checks = [
       c.discrepancies?.length ? `${c.discrepancies.length} lie${c.discrepancies.length > 1 ? 's' : ''}` : '',
       c.exam ? Object.keys(c.exam).map((t) => TOOL_LABEL[t as keyof typeof TOOL_LABEL].icon).join('') : '',
@@ -295,9 +298,18 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
   const expenses = dailyExpenses(s0);
   const mech: [string, [string, string][]][] = [
     ['Starting state', [['Money', `${s0.money} €`], ['Burnout', `${s0.burnout} / 100`], ['List size', `${s0.listSize} patients`], ['Audit risk', `${s0.auditRisk} / 100`], ['Referral budget', `${s0.budget} €`], ['Flu vaccine doses', `${s0.vaccines} (first delivery on day ${VACCINE_FROM_DAY})`]]],
-    ['Daily income', [['Capitation', `${CAPITATION_PER_PATIENT} € × list (${Math.round(s0.listSize * CAPITATION_PER_PATIENT)} € at start)`], ['Visit fee', `${VISIT_FEE} € per correct decision`], ['Test referral', `${TEST_COST} € from the uuringufond (X-ray, MRI, lab work); past the fund the practice pays ${OVER_FUND_SHARE * 100}% itself, no audit risk`], ['Specialist referral', 'free to the practice: Tervisekassa pays the specialist'], ['Uuringufond', `${FUND.base} € a month at ${FUND.perList} patients, scaled by list size at each new month`]]],
+    ['Daily income', [['Capitation', `${CAPITATION_PER_PATIENT} € × list (${Math.round(s0.listSize * CAPITATION_PER_PATIENT)} € at start)`], ['Base fee', `${BASE_FEE} € a day`], ['Visits', 'no fee: patients don\'t pay and Tervisekassa pays per list, not per visit'], ['Epidemic pay', DAYS.filter((d) => d.epidemicPay).map((d) => `day ${d.day}: ${d.epidemicPay} €`).join(', ')], ['Quality bonus', `on the last working day of each month (days ${DAYS.filter((d, i) => !DAYS[i + 1] || DAYS[i + 1].date.slice(0, 7) !== d.date.slice(0, 7)).map((d) => d.day).join(' and ')}): up to ${QUALITY.max} € by share of right decisions (nothing below ${QUALITY.minShare * 100}%), +${QUALITY.perPrevention} € per vaccination or convinced counselling, ${QUALITY.perViolation} € per waiting-time violation`], ['Test referral', `${TEST_COST} € from the uuringufond (X-ray, MRI, lab work); past the fund the practice pays ${OVER_FUND_SHARE * 100}% itself, no audit risk`], ['Specialist referral', 'free to the practice: Tervisekassa pays the specialist'], ['Uuringufond', `${FUND.base} € a month at ${FUND.perList} patients, scaled by list size at each new month`]]],
     ['Daily expenses', expenses.map((l) => [l.label, `${Math.abs(l.amount)} €${l.optional ? ' (optional)' : ''}`] as [string, string])],
-    ['Clock', [['Workday', `08:00–${String(8 + DAY_LENGTH / 60).padStart(2, '0')}:00 (${DAY_LENGTH} game min)`], ['Speed', `${CLOCK_SPEED} game min per real second ≈ ${Math.round(DAY_LENGTH / CLOCK_SPEED / 60)} real min`], ['Question / tool / evidence / call', `${COST.question} / ${COST.tool} / ${COST.evidence} / ${COST.phone} game min`], ['Follow-up question', `${COST.followUp} game min, ${FOLLOWUP_LIMIT} of 3 per patient`], ['Translation help', `${COST.translate} game min (Maie: Russian, her grandchild: English), ${COST.translatePhone} by phone line if Maie left`], ['Rapid tests', `${COST.rapidTest} game min. Strep (from day 16): "Angiin" needs a positive test. Flu (from day 21): "Gripp" needs a positive test, a sick note does not`], ['Unseen patient', `list ${UNSEEN_PENALTY} each`]]],
+    ['Clock', [['Workday', `08:00–${String(8 + DAY_LENGTH / 60).padStart(2, '0')}:00 (${DAY_LENGTH} game min)`], ['Speed', `${CLOCK_SPEED} game min per real second ≈ ${Math.round(DAY_LENGTH / CLOCK_SPEED / 60)} real min`], ['Question / tool / evidence / call', `${COST.question} / ${COST.tool} / ${COST.evidence} / ${COST.phone} game min`], ['Follow-up question', `${COST.followUp} game min, ${FOLLOWUP_LIMIT} of 3 per patient`], ['Translation help', `${COST.translate} game min (Maie: Russian, her grandchild: English), ${COST.translatePhone} by phone line if Maie left`], ['Rapid tests', `${COST.rapidTest} game min. Strep (from day 16): "Angiin" needs a positive test. Flu (from day 21): "Gripp" needs a positive test, a sick note does not`], ['Unseen patient', 'see Waiting times']]],
+    ['Waiting times', [
+      ['Rule', 'Tervisekassa: an acute problem is seen the same day, anything else within 5 working days'],
+      ['Acute', 'derived from the case: sick note, fever, emergency, an acute diagnosis, a date in the papers from the last 10 days (30-day and 48-hour rules); a case can override it'],
+      ['At 16:00', `non-acute patients still waiting get a new time and come first next working day, same case. Acute ones left unseen: citation, list ${UNSEEN_PENALTY}, a violation`],
+      ['Waiting room list', `from day ${RESCHEDULE_FROM_DAY}: send a waiting patient home with a new time (${COST.triage} game min). Acute: citation, list ${UNSEEN_PENALTY}, a violation`],
+      ['Postponed again', `list ${POSTPONE_PENALTY} each time`],
+      ['Waited too long', `over ${MAX_WAIT_DAYS} working days: leaves the list (${WAITED_TOO_LONG.listSize}), complains (audit risk +${WAITED_TOO_LONG.auditRisk}), a violation`],
+      ['Cases that can wait', `${cases.filter((x) => !x.c.walkIn && !isAcute(x.c, DAYS.find((d) => d.day === x.day)!.date)).length} of ${cases.filter((x) => !x.c.walkIn).length} booked cases`],
+    ]],
     ['Tervisekassa audit', [
       ['When', `next morning after the evening audit risk reaches ${AUDIT.threshold}`],
       ['Depth', AUDIT.depth.map(([min, n]) => `${n} findings at risk ≥ ${min}`).join(', ')],
@@ -308,7 +320,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     ]],
     ['No-shows', [
       ['When', `from day ${NO_SHOW.fromDay}, ${NO_SHOW.chance}% of days, at most one patient a day`],
-      ['Cost', `${NO_SHOW.wait} game min of waiting and no visit fee`],
+      ['Cost', `${NO_SHOW.wait} game min of waiting`],
       ['Who', `${cases.filter((x) => mayMiss(x.day, x.c)).length} of ${cases.length} cases; never story characters, emergencies, or anyone with evidence or a bribe`],
       ['Fixed per game', 'picked from the save\'s seed, so a reload changes nothing'],
       ...REASONS.filter((x) => x.effects).map((x) => [Object.entries(x.effects!).map(([k, v]) => `${k === 'listSize' ? 'List' : 'Burnout'} ${Number(v) < 0 ? '−' : '+'}${Math.abs(Number(v))}`).join(', '), `„${x.text}"`] as [string, string]),
@@ -318,8 +330,8 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['When', `from day ${WALK_IN_FROM_DAY}; they reach the waiting room at a set time (${walkIns.length} in the month)`],
       ['Decision', `before the next patient is called, the nurse tells what they came with; deciding takes ${COST.triage} game min`],
       ['See today', 'they are called next, ahead of the booked patients, and play as a normal case'],
-      ['Book a time', 'right for anything not acute; for an acute illness or an emergency it is a citation plus the case\'s own effects'],
-      ['Left waiting', `anyone still undecided when the day ends counts as unseen (list ${UNSEEN_PENALTY})`],
+      ['Book a time', 'right for anything not acute: they come back first thing next working day as a booked patient. For an acute illness or an emergency it is a citation and a violation, plus the case\'s own effects'],
+      ['Left waiting', 'anyone still undecided when the day ends is handled like any other waiting patient (see Waiting times)'],
       ...walkIns.map(({ day, c }) => [`D${day} ${fmtClock(c.walkIn!.atMinute)}`, `${c.name}: ${c.walkIn!.sameDay ? 'acute' : 'not acute'}${c.walkIn!.onBooked ? ` (booked: ${Object.entries(c.walkIn!.onBooked).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}`] as [string, string]),
     ]],
     ['Flu vaccine shortage', [
@@ -333,7 +345,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     ]],
     ['Lifestyle counselling', [
       ['What', 'some patients who came for something else can be counselled about smoking, alcohol, eating or exercise (rule and memo on day 10). Tervisekassa really pays family doctors for brief tobacco and alcohol counselling'],
-      ['Cost', `${COST.counsel} game min; Tervisekassa pays ${COUNSEL_FEE} € whatever the outcome`],
+      ['Cost', `${COST.counsel} game min; Tervisekassa pays ${COUNSEL_FEE} € whatever the outcome (a separately billed service). A convinced patient counts toward the quality bonus`],
       ['Replies', 'the patient states an objection; one reply follows motivational interviewing (asks, listens, agrees a small step) and convinces, one lectures, scares or threatens and irritates (list −3), one is an empty phrase and changes nothing'],
       ['Convinced', 'sets a flag; that evening a note shows how they are doing'],
       ...counselled.map(({ day, c }) => [`D${day}`, `${c.name}: ${TOPIC[c.hesitant!.topic]}`] as [string, string]),

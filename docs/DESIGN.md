@@ -31,11 +31,11 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 3. Tools (unlocked by day): **digilugu terminal**, **examination tools** (thermometer, stethoscope, blood-pressure cuff, spatula, lamp), **rulebook** (the memos).
 4. **Inspect mode** (the Papers Please core): click two conflicting facts → a question is asked → the patient answers/admits. Examples: „I can't bend down" from a patient who just picked up a phone; digilugu already has 3 sick notes this month; patient says „no fever", thermometer shows 39.
 5. **Decision stamp**: APPROVE / DENY / DIAGNOSIS X / REFERRAL / AMBULANCE.
-6. The game clock moves ~15 min per patient; overrunning grows the waiting-room crowd and lowers reputation.
+6. The game clock moves ~15 min per patient. Whoever isn't seen by 16:00 gets a new time and comes back first next day, so a slow day makes tomorrow longer. Acute patients can't wait: leaving one unseen is a violation.
 7. **The phone rings** mid-appointment: MegaKliinik recruiter, partner, Tervisekassa auditor, a panicked patient. Answer (costs time) or ignore (has consequences).
 
 **Evening (Papers Please–style ledger):**
-- Income: **capitation fee** × list size + per-service fees + (optional) bribes.
+- Income: **capitation fee** × list size + a base fee + separately billed services + the monthly quality bonus + (optional) bribes. No fee per visit, as in Estonia.
 - Expenses: loan payment, rent, nurse's salary, heating, food, child's needs.
 - Family status: partner, child (illness, attention), **burnout** meter.
 - **Resistance board** (meta-game, see below).

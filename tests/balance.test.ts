@@ -90,3 +90,14 @@ describe('Riigikogu hääletus', () => {
   });
 });
 
+
+describe('ooteajad', () => {
+  it('kui päev ei jõua kõiki vastu võtta, aitab mõistlik uus aeg: vähem abita ägedaid ja suurem nimistu', () => {
+    const plain = simulate(byName('perfect, careful (30'));
+    const resched = simulate(byName('perfect, careful, reschedules'));
+    const unseen = (r: typeof plain) => r.days.reduce((n, d) => n + d.unseen, 0);
+    expect(resched.ending).toBe('jatkub');
+    expect(unseen(resched)).toBeLessThan(unseen(plain));
+    expect(resched.state.listSize).toBeGreaterThan(plain.state.listSize);
+  });
+});

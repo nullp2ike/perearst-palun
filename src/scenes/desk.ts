@@ -6,6 +6,7 @@ import type { CounselTopic, DayContent, Diagnosis, Document, PatientCase, Stamp,
 import { type Citation, CLOCK_SPEED, COST, COUNSEL_FEE, DaySession, type DayResult } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
+import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
 import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
@@ -32,6 +33,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           ${day.day >= VACCINE_FROM_DAY ? `<div class="tb-item" title="${esc(t('vaccine.stock'))}">💉 <b class="tb-vaccines"></b></div>` : ''}
           <div class="tb-spacer"></div>
           <button class="btn btn-inspect" title="${esc(t('desk.inspectTitle'))}">🔍<span class="m-hide"> ${esc(t('desk.inspect'))} <kbd>${esc(t('desk.spaceKey'))}</kbd></span></button>
+          ${day.day >= RESCHEDULE_FROM_DAY ? `<button class="btn btn-waiting" title="${esc(t('reschedule.title'))}">🪑<span class="m-hide"> ${esc(t('reschedule.title'))}</span></button>` : ''}
           <button class="btn btn-rules" title="${esc(t('desk.rules'))}">📖<span class="m-hide"> ${esc(t('desk.rules'))}</span></button>
         </header>
         <section class="booth">
@@ -93,6 +95,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       dlPanel?.classList.toggle('open');
       dlToggle.classList.toggle('on', !!dlPanel?.classList.contains('open'));
     });
+    const waitingBtn = scene.querySelector('.btn-waiting') as HTMLButtonElement | null;
     const stampBtns = [...scene.querySelectorAll<HTMLButtonElement>('.stamp')];
 
     // ---------- HUD ----------
@@ -100,6 +103,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       clockEl.textContent = fmtClock(Math.min(ses.minute, ses.dayLength));
       clockEl.classList.toggle('late', ses.minute > ses.dayLength - 60);
       queueEl.textContent = String(queue.length);
+      waitingBtn?.toggleAttribute('disabled', !ses.canReschedule);
       listEl.textContent = String(s.listSize);
       if (budgetEl) {
         budgetEl.textContent = `${s.budget} €`;
@@ -244,6 +248,47 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       m.box.querySelector('.btn-close')!.addEventListener('click', () => {
         paused = wasPaused;
         m.close();
+      });
+    });
+
+    // ---------- Ootesaal: uus aeg ----------
+    waitingBtn?.addEventListener('click', () => {
+      if (!ses.canReschedule) return;
+      const wasPaused = paused;
+      paused = true;
+      const m = modal(
+        scene,
+        `<div class="waiting-room"><h2>${esc(t('reschedule.title'))}</h2>
+          <p class="rb-sub">${esc(t('reschedule.intro', { min: COST.triage }))}</p>
+          <ol class="wr-list"></ol>
+          <button class="btn btn-close">${esc(t('reschedule.close'))}</button></div>`,
+        'rules-modal',
+      );
+      const list = m.box.querySelector('.wr-list') as HTMLElement;
+      const render = () => {
+        list.innerHTML = queue
+          .map((p, i) => {
+            const waited = ses.waitedDays(p);
+            return `<li><div class="wr-row"><span class="wr-who"><b>${esc(p.name)}</b> · ${esc(p.wants)}${waited ? ` <span class="badge-return">${esc(t('reschedule.waited', { n: waited }))}</span>` : ''}</span>
+              <button class="btn btn-small" data-i="${i}" ${ses.canReschedule ? '' : 'disabled'}>${esc(t('reschedule.button'))}</button></div></li>`;
+          })
+          .join('');
+        list.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) =>
+          b.addEventListener('click', () => {
+            const r = ses.reschedule(Number(b.dataset.i));
+            if (!r) return;
+            if (r.citation) citation(r.citation);
+            else say(maieLeft ? 'süsteem' : 'maie', t(r.left ? 'reschedule.leftDone' : 'reschedule.done', { name: r.patient.name }));
+            render();
+            hud();
+          }),
+        );
+      };
+      render();
+      m.box.querySelector('.btn-close')!.addEventListener('click', () => {
+        paused = wasPaused;
+        m.close();
+        spent();
       });
     });
 
@@ -409,12 +454,14 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       portrait.classList.remove('leave');
       portrait.classList.add('enter');
       const { returning } = arrival;
-      nameplate.innerHTML = `${current.walkIn ? `<span class="badge-walkin">${esc(t('walkin.badge'))}</span> ` : ''}${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(current.companion ? t('desk.withCompanion', { name: current.name, companion: current.companion, wants: current.wants }) : t('desk.wants', { name: current.name, wants: current.wants }))}${current.language ? ` <span class="badge-lang">${esc(t(`desk.lang.${current.language}`))}</span>` : ''}`;
+      const rebooked = ses.waitedDays(current) > 0;
+      nameplate.innerHTML = `${current.walkIn ? `<span class="badge-walkin">${esc(t('walkin.badge'))}</span> ` : ''}${rebooked ? `<span class="badge-walkin">${esc(t('reschedule.badge'))}</span> ` : ''}${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(current.companion ? t('desk.withCompanion', { name: current.name, companion: current.companion, wants: current.wants }) : t('desk.wants', { name: current.name, wants: current.wants }))}${current.language ? ` <span class="badge-lang">${esc(t(`desk.lang.${current.language}`))}</span>` : ''}`;
       dialog.innerHTML = '';
       dialog.classList.remove('translated');
       hud();
       setTimeout(() => {
         if (!current) return;
+        if (rebooked && !maieLeft) say('maie', t('reschedule.maieNote'));
         if (current.maieNote && !maieLeft) say('maie', current.maieNote);
         current.lines.forEach((l, i) =>
           setTimeout(() => current && say('patsient', l.text, l.fact, l.factLabel, current.companion && !l.byPatient ? current.companion : undefined, l.translation), 350 * i),
@@ -648,6 +695,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     hud();
     say('maie', day.day === 1 ? t('desk.welcome') : t('desk.morning'));
+    const back = queue.filter((p) => ses.waitedDays(p) > 0).length;
+    if (back) say('maie', t('reschedule.backLog', { n: back }));
     const dv = ses.delivery;
     if (dv) say('maie', t('vaccine.morning', { n: dv.doses, served: dv.served.length ? t('vaccine.morningServed', { n: dv.served.length }) : t('vaccine.morningNone') }));
   });

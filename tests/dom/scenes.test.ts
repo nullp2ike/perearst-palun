@@ -14,6 +14,7 @@ import { simulateHearing } from '../../src/sim/simulate';
 import { bestPersuasion, prudentCall, rightTriage, simulate, STRATEGIES } from '../../src/sim/simulate';
 import { vaccineCase } from '../../src/rules/vaccine';
 import { clearSave, load, newGame, save, type GameState } from '../../src/state/gameState';
+import { t } from '../../src/i18n';
 
 let root: HTMLElement;
 beforeEach(() => {
@@ -49,9 +50,10 @@ function answerPhone(day: DayContent): boolean {
 /** Leiab, kes praegu laua taga istub (nimesildi järgi). */
 function seated(day: DayContent, seen: Set<PatientCase>, s: GameState): PatientCase {
   const plate = $('.nameplate')!.textContent ?? '';
-  const c = day.patients.find(
-    (p) => !seen.has(p) && plate.includes(p.name) && (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)),
-  );
+  // Eile uue aja saanud patsient tuleb teiselt päevalt.
+  const c =
+    day.patients.find((p) => !seen.has(p) && plate.includes(p.name) && (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag))) ??
+    DAYS.flatMap((d) => d.patients).find((p) => !seen.has(p) && plate.includes(p.name) && plate.includes(t('reschedule.badge')));
   expect(c, `nimesilt „${plate}" ei vasta ühelegi patsiendile`).toBeTruthy();
   return c!;
 }
@@ -392,7 +394,7 @@ describe('õhtustseen', () => {
   it('arveldus: valikud muudavad lõppsaldot ja magama minek salvestab selle', async () => {
     const s = newGame();
     const day = DAYS[0];
-    const r: DayResult = { visitFees: 30, fines: 20, citations: [], unseen: 0, seen: 5, log: [] };
+    const r: DayResult = { serviceFees: 0, fines: 20, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [] };
     const done = runEvening(root, s, day, r);
     const total = () => Number(($('.ledger-total')!.textContent ?? '').replace(/[^\d−-]/g, '').replace('−', '-'));
     const before = total();
@@ -410,7 +412,7 @@ describe('õhtustseen', () => {
   it('õhtu tulemus salvestatakse magama minnes, enne ööekraani sulgemist', async () => {
     const s = newGame();
     const day = DAYS[0];
-    const r: DayResult = { visitFees: 30, fines: 20, citations: [], unseen: 0, seen: 5, log: [] };
+    const r: DayResult = { serviceFees: 0, fines: 20, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [] };
     const persisted: number[] = [];
     const done = runEvening(root, s, day, r, (st) => persisted.push(st.money));
     const money = s.money;

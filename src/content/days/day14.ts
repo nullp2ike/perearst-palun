@@ -47,6 +47,7 @@ export const day14: DayContent = {
   patients: [
     {
       id: 'd14-liis',
+      acute: true,
       name: 'Liis Kuusemaa',
       look: LIIS,
       wants: t('d14.liis.wants'),
@@ -107,6 +108,7 @@ export const day14: DayContent = {
     },
     {
       id: 'd14-milvi',
+      acute: true,
       name: 'Milvi Saarepuu',
       look: MILVI,
       wants: t('d14.milvi.wants'),

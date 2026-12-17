@@ -267,6 +267,6 @@ export const day27: DayContent = {
     },
   ],
   poaching: 15,
-  visitBonus: 4,
+  epidemicPay: 25,
   eveningNote: t('d27.eveningNote'),
 };

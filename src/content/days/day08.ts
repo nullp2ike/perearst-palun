@@ -44,6 +44,7 @@ export const day08: DayContent = {
     t('d8.memo.2'),
     t('d8.memo.3'),
     t('d8.memo.4'),
+    t('d8.memo.5'),
   ],
   rules: RULES_D8,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],

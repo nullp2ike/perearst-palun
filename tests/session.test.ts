@@ -90,7 +90,7 @@ describe('tööpäev (DaySession)', () => {
     const own = Math.round(30 * OVER_FUND_SHARE) + Math.round(60 * OVER_FUND_SHARE);
     expect(ses.result.ownTests).toBe(own);
     const { ledger } = await import('../src/rules/evening');
-    expect(ledger(s, ses.result).expenses).toContainEqual(expect.objectContaining({ id: 'uuringud', amount: -own }));
+    expect(ledger(s, ses.result, day()).expenses).toContainEqual(expect.objectContaining({ id: 'uuringud', amount: -own }));
   });
 
   it('telefon: heliseb, jääb vastamata või vastatakse', () => {
@@ -111,7 +111,7 @@ describe('tööpäev (DaySession)', () => {
     const s = newGame();
     const leave = call({ atMinute: 10, options: [{ label: 'Lähen', reply: 'Aitäh', endsDay: true, effects: { flag: 'laksin' } }] });
     const later = call({ atMinute: 300, ignore: { effects: { burnout: 2 }, note: 'hiljem vastamata' } });
-    const ses = new DaySession(s, day({ patients: [patient({ id: '1' }), patient({ id: '2' }), patient({ id: '3' })], calls: [leave, later] }));
+    const ses = new DaySession(s, day({ patients: [patient({ id: '1', acute: true }), patient({ id: '2', acute: true }), patient({ id: '3', acute: true })], calls: [leave, later] }));
     ses.next();
     ses.decide('kinnita');
     ses.next(); // patsient 2 istub laua taga, kui telefon heliseb
@@ -130,13 +130,17 @@ describe('tööpäev (DaySession)', () => {
     expect(s.flags).toContain('laksin');
   });
 
-  it('päeva lõpp: uksed sulguvad ja ootajad lahkuvad nimistust', () => {
+  it('päeva lõpp: uksed sulguvad, äge ootaja jääb abita (rikkumine), muu ootaja saab uue aja', () => {
     const s = newGame();
-    const ses = new DaySession(s, day({ patients: [patient(), patient()] }));
+    const ses = new DaySession(s, day({ patients: [patient({ id: 'a', acute: true }), patient({ id: 'b', acute: false })] }));
     expect(ses.advance(DAY_LENGTH).map((e) => e.kind)).toEqual(['closed']);
     expect(ses.canCallNext).toBe(false);
-    expect(ses.finish().unseen).toBe(2);
-    expect(s.listSize).toBe(1400 + 2 * UNSEEN_PENALTY);
+    const r = ses.finish();
+    expect(r).toMatchObject({ unseen: 1, rebooked: 1, left: 0 });
+    expect(r.citations.map((c) => c.name)).toEqual(['Mari Maasikas']);
+    expect(s.listSize).toBe(1400 + UNSEEN_PENALTY);
+    expect(s.rebooked).toEqual([{ caseId: 'b', since: 1 }]);
+    expect(s.month.violations).toBe(1);
   });
 });
 

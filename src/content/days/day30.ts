@@ -143,7 +143,7 @@ export const day30: DayContent = {
     },
   ],
   poaching: 5,
-  visitBonus: 4,
+  epidemicPay: 25,
   dayLength: 240,
   eveningNote: t('d30.eveningNote'),
 };

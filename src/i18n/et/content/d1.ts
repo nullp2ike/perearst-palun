@@ -17,6 +17,7 @@ export const d1 = {
   'd1.memo.1': 'Kontrollige ID-kaardil fotot ja nime.',
   'd1.memo.2': 'Vastuolude leidmiseks vajutage „Uuri" (tühik) ja klõpsake kahel vastuolulisel faktil.',
   'd1.memo.3': 'Vead toovad hoiatuse, kolmandast veast alates trahvi.',
+  'd1.memo.5': 'Raha: Tervisekassa maksab pearaha nimistu järgi ja baasraha. Visiidi eest tasu ei ole. Kuu lõpus tuleb kvaliteeditasu: mida vähem vigu, seda suurem.',
   'd1.memo.4': 'Soovi korral võite patsiendile esitada ühe lisaküsimuse. See võtab aega ja iga küsimus ei ole hea küsimus.',
   'd1.malle.wants': 'töövõimetusleht',
   'd1.malle.lines.0.text': 'Tere, doktor! Köha ja nohu on juba kolm päeva. Töö juures aevastavad kõik.',

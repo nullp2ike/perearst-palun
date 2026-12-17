@@ -258,6 +258,12 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .rulebook li { margin-bottom: 6px; line-height: 1.4; }
 .rulebook table { border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
 .rulebook th, .rulebook td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; vertical-align: top; }
+.waiting-room h2 { margin: 0; color: var(--green-d); }
+.wr-list { padding-left: 22px; min-width: 420px; }
+.wr-list li { margin-bottom: 6px; }
+.wr-row { display: flex; align-items: center; gap: 12px; }
+.wr-who { flex: 1; line-height: 1.35; }
+.btn-small { font-size: 13px; padding: 3px 10px; flex: none; }
 .phone-modal { width: 520px; }
 .call-head { font-weight: 800; font-size: 18px; margin-bottom: 8px; }
 .call-text { line-height: 1.5; background: #fff; padding: 12px; border-radius: 8px; border-left: 4px solid var(--blue); }
@@ -389,6 +395,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .modal { max-width: 94%; max-height: 92%; padding: 16px; }
 .mobile .phone-modal { width: 94%; }
 .mobile .rulebook table { font-size: 12px; }
+.mobile .wr-list { min-width: 0; }
 
 /* Õhtu */
 .mobile .evening { flex-direction: column; padding: 10px; gap: 10px; overflow-y: auto; }
@@ -404,7 +411,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .fate-face { width: 48px; height: 58px; }
 
 .mobile .m-hide { display: none; }
-.mobile .topbar .btn-inspect, .mobile .topbar .btn-rules { font-size: 17px; padding: 4px 10px; }
+.mobile .topbar .btn-inspect, .mobile .topbar .btn-rules, .mobile .topbar .btn-waiting { font-size: 17px; padding: 4px 10px; }
 
 /* ---------- Riigikogu kuulamine ---------- */
 .hearing { background: linear-gradient(#34495e, #22303d); color: var(--ink); display: flex; flex-direction: column; gap: 10px; padding: 18px 28px; overflow-y: auto; }

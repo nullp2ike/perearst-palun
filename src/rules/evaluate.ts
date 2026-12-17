@@ -10,7 +10,6 @@ export interface Decision {
 
 export interface Verdict {
   correct: boolean;
-  fee: number;
   reason?: string;
   effects: Effects[];
 }
@@ -22,7 +21,6 @@ export const TEST_COST = 60;
 export function referralKind(c: PatientCase): 'uuring' | 'eriarst' {
   return c.referral ?? (c.documents.some((d) => d.kind === 'saatekiri_soov') ? 'eriarst' : 'uuring');
 }
-export const VISIT_FEE = 6;
 
 /** Diagnoosid, mida tohib panna alles pärast positiivset kiirtesti. */
 const CONFIRMED_BY: Partial<Record<Diagnosis, { tool: Tool; positive: string }>> = {
@@ -56,7 +54,7 @@ export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean
     if (c.onCorrect) effects.push(c.onCorrect);
   } else if (stampOk) {
     // Õige tempel, vale diagnoos: patsient sai õiget abi (lugu läheb edasi nagu õige otsuse puhul),
-    // aga paberid on valesti — hoiatus/trahv, tasu ja boonused jäävad saamata.
+    // aga paberid on valesti — hoiatus/trahv ja boonused jäävad saamata.
     if (c.onCorrect?.flag) effects.push({ flag: c.onCorrect.flag });
   } else if (c.onWrong) {
     effects.push(c.onWrong);
@@ -71,7 +69,7 @@ export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean
       ? c.wrongReason
       : t(!untested(c, d) ? 'eval.wrongDx' : d.diagnosis === 'gripp' ? 'eval.untestedFlu' : 'eval.untestedStrep', { reason: c.wrongReason });
   }
-  return { correct, fee: correct ? VISIT_FEE : 0, reason, effects };
+  return { correct, reason, effects };
 }
 
 /** Papers Please stiilis: esimesed kaks viga päevas on hoiatused, edasi trahv. */

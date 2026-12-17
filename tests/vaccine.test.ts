@@ -145,10 +145,10 @@ describe('eluviisi nõustamine', () => {
     for (const p of counselled)
       for (const result of ['veendunud', 'neutraalne', 'arritatud']) {
         const { s, ses } = seat(p.id, 2);
-        const [minute, fees, list] = [ses.minute, ses.result.visitFees, s.listSize];
+        const [minute, fees, list] = [ses.minute, ses.result.serviceFees, s.listSize];
         expect(ses.persuade(index(p, result))!.vaccinated).toBeUndefined();
         expect(ses.minute - minute).toBe(COST.counsel);
-        expect(ses.result.visitFees - fees).toBe(COUNSEL_FEE);
+        expect(ses.result.serviceFees - fees).toBe(COUNSEL_FEE);
         expect(s.flags.includes(p.hesitant!.flag), `${p.id} ${result}`).toBe(result === 'veendunud');
         expect(s.listSize < list, `${p.id} ${result}`).toBe(result === 'arritatud');
         expect(s.vaccines).toBe(2);

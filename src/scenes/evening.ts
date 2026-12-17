@@ -13,7 +13,7 @@ import { t } from '../i18n';
 export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: DayResult, persist: (s: GameState) => void = () => {}): Promise<void> {
   return new Promise((resolve) => {
     r.log.unshift(...takeEveningNotes(s).reverse());
-    const books = ledger(s, r);
+    const books = ledger(s, r, day);
     const { income, expenses } = books;
     const choice: EveningChoice = { kute: true, toit: true, rohud: true };
     const chosenActions = new Set<string>();
@@ -23,7 +23,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       <div class="scene evening">
         <div class="ledger">
           <h2>${esc(t('evening.title', { day: day.day }))}</h2>
-          <div class="ledger-sub">${esc(t('evening.sub', { seen: r.seen, wrong: r.citations.length, unseen: r.unseen }))}</div>
+          <div class="ledger-sub">${esc(t('evening.sub', { seen: r.seen, wrong: r.citations.length, rebooked: r.rebooked, unseen: r.unseen + r.left }))}</div>
           <div class="ledger-lines"></div>
           <div class="ledger-total"></div>
           ${r.citations.length ? `<div class="ledger-cites"><h3>${esc(t('evening.citesTitle'))}</h3>${r.citations.map((c) => `<div class="lc">• ${esc(c.name)}: ${esc(c.reason)} ${c.fine ? `<b>(${c.fine} €)</b>` : `<i>(${esc(t('evening.warning'))})</i>`}</div>`).join('')}</div>` : ''}

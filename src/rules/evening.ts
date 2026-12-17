@@ -4,7 +4,7 @@ import { DAYS } from '../content/days';
 import type { DayContent, ResistanceAction } from '../content/types';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
-import { applyFamily, applyNewMonth, applyPoaching, applyRest, checkEnding, dailyExpenses, dailyIncome, type EveningChoice, type LedgerLine } from './economy';
+import { applyFamily, applyNewMonth, isMonthEnd, applyPoaching, applyRest, checkEnding, dailyExpenses, dailyIncome, type EveningChoice, type LedgerLine } from './economy';
 import type { DayResult } from './session';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
@@ -30,11 +30,15 @@ export interface Ledger {
   expenses: LedgerLine[];
 }
 
-export function ledger(s: GameState, r: DayResult): Ledger {
+export function ledger(s: GameState, r: DayResult, day: DayContent): Ledger {
   const expenses = dailyExpenses(s);
   if (r.ownTests) expenses.splice(3, 0, { id: 'uuringud', label: t('ledger.ownTests'), amount: -r.ownTests });
-  return { income: dailyIncome(s, r.visitFees, r.fines, r.bonusFees), expenses };
+  const quality = isMonthEnd(day.date, nextDate(day)) ? { date: day.date, month: s.month } : undefined;
+  return { income: dailyIncome(s, { serviceFees: r.serviceFees, fines: r.fines, extraPay: day.epidemicPay, quality }), expenses };
 }
+
+/** Järgmise tööpäeva kuupäev (`undefined` mängu viimasel päeval). */
+const nextDate = (day: DayContent) => DAYS.find((d) => d.day === day.day + 1)?.date;
 
 export function isPaid(l: LedgerLine, choice: EveningChoice): boolean {
   return !l.optional || (choice as unknown as Record<string, boolean>)[l.id] !== false;
@@ -57,10 +61,10 @@ export function closingBalance(s: GameState, l: Ledger, choice: EveningChoice, a
 /** „Mine magama": raha, vastupanu tegevused ja pere. Tagastab öised teated. */
 export function settleEvening(s: GameState, day: DayContent, r: DayResult, choice: EveningChoice, chosen: ReadonlySet<string>): string[] {
   const actions = availableActions(day, s);
-  s.money = closingBalance(s, ledger(s, r), choice, actionsCost(actions, chosen));
+  s.money = closingBalance(s, ledger(s, r, day), choice, actionsCost(actions, chosen));
   for (const a of actions) if (chosen.has(a.id)) applyEffects(s, a.effects);
   const notes = applyFamily(s, choice);
-  const poached = applyPoaching(s, day.poaching, r.unseen);
+  const poached = applyPoaching(s, day.poaching, r.unseen + r.left);
   if (poached) notes.push(poached);
   // Lõpud kontrollitakse tänase õhtu seisu järgi, enne kui nädalavahetus või pühad läbipõlemist vähendavad.
   const ending = checkEnding(s);
@@ -68,7 +72,7 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
     s.pendingEnding = ending;
     return notes;
   }
-  const next = DAYS.find((d) => d.day === day.day + 1)?.date;
+  const next = nextDate(day);
   for (const note of [applyRest(s, day.date, next), applyNewMonth(s, day.date, next)]) if (note) notes.push(note);
   return notes;
 }

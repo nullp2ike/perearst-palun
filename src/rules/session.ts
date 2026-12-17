@@ -3,8 +3,10 @@ import type { DayContent, Diagnosis, Discrepancy, FollowUp, PatientCase, PhoneCa
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
+import { DAYS } from '../content/days';
 import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
 import { deliver, vaccineCase, type Delivery } from './vaccine';
+import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
 import { citationFine, evaluate, factPairKey, findDiscrepancy, referralKind, TEST_COST, type Verdict } from './evaluate';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
@@ -21,7 +23,7 @@ const RAPID_NEGATIVE: Partial<Record<Tool, { result: string; fact: string }>> = 
 export const FOLLOWUP_LIMIT = 1;
 /** Kui kaua telefon heliseb, enne kui kõne jääb vastamata (mängu-minutites). */
 export const RING_MINUTES = 40;
-/** Iga patsient, kes jäi päeva lõpuks vastu võtmata. */
+/** Äge patsient, kes jäi päeva lõpuks abita (või kellele anti ägeda murega uus aeg): läheb mujale. */
 export const UNSEEN_PENALTY = -10;
 /** Ilma ajata tulijad hakkavad tulema sellest päevast (reegel ja memo on päeval 8). */
 export const WALK_IN_FROM_DAY = 8;
@@ -38,12 +40,16 @@ export interface Citation {
 }
 
 export interface DayResult {
-  visitFees: number;
-  /** Päeva lisatasu õigete visiitide eest (`DayContent.visitBonus`). */
-  bonusFees?: number;
+  /** Eraldi makstavate teenuste tasud (eluviisi nõustamine). Visiidi eest perearst tasu ei saa. */
+  serviceFees: number;
   fines: number;
   citations: Citation[];
+  /** Ägedad patsiendid, kes jäid abita (ootesaalis päeva lõpus või ägeda murega uue ajaga ära saadetud). */
   unseen: number;
+  /** Patsiendid, kes said uue aja järgmiseks tööpäevaks. */
+  rebooked: number;
+  /** Patsiendid, kes ootasid üle 5 tööpäeva ja lahkusid nimistust. */
+  left: number;
   seen: number;
   log: string[]; // olulised sündmused õhtuks
   /** Uuringufondi ületanud uuringute osa, mille praksis maksab ise (€). */
@@ -83,7 +89,9 @@ export class DaySession {
   ringing: { call: PhoneCall; until: number } | null = null;
   readonly queue: PatientCase[];
   readonly calls: PhoneCall[];
-  readonly result: DayResult = { visitFees: 0, fines: 0, citations: [], unseen: 0, seen: 0, log: [] };
+  readonly result: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 0, log: [] };
+  /** Uue ajaga tagasi tulnud patsiendid: juhtumi id → esimene ootepäev ja kas mure oli äge tema esimesel päeval. */
+  private readonly waiting = new Map<string, { since: number; acute: boolean }>();
   private readonly doneCalls = new Set<PhoneCall>();
   private readonly found = new Set<string>();
   private readonly usedTools = new Set<Tool>();
@@ -114,9 +122,15 @@ export class DaySession {
     this.delivery = deliver(s, day);
     if (this.delivery) this.result.log.push(t('vaccine.deliveryLog', { n: this.delivery.doses, served: this.delivery.served.length }));
     const today = day.patients.filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
-    this.queue = today.filter((p) => !p.walkIn);
+    // Eile uue aja saanud tulevad hommikul esimesena.
+    const back = rebookedCases(s, day);
+    s.rebooked = [];
+    for (const b of back) this.waiting.set(b.patient.id, { since: b.since, acute: isAcute(b.original, DAYS.find((d) => d.day === b.since)?.date ?? day.date) });
+    const booked = today.filter((p) => !p.walkIn);
+    this.queue = [...back.map((b) => b.patient), ...booked];
     this.comingWalkIns = today.filter((p) => p.walkIn).sort((a, b) => a.walkIn!.atMinute - b.walkIn!.atMinute);
-    this.absent = pickNoShow(s.seed, day.day, this.queue);
+    this.absent = pickNoShow(s.seed, day.day, booked);
+    if (back.length) this.result.log.push(t('reschedule.backLog', { n: back.length }));
   }
 
   /** Kell liigub edasi (reaalajas või simulaatoris). Tagastab sündmused: uksed kinni, telefon heliseb, kõne jäi vastamata. */
@@ -195,11 +209,76 @@ export class DaySession {
     }
     applyEffects(this.s, w.onBooked);
     this.result.log.push(t('walkin.bookLog', { name: p.name }));
-    if (!w.sameDay) return { patient: p };
-    const citation = { name: p.name, reason: w.wrongReason ?? t('walkin.wrongReason'), fine: citationFine(this.result.citations.length) };
+    if (!w.sameDay) {
+      // Aeg järgmiseks tööpäevaks: ta tuleb hommikul esimesena tagasi, sama murega.
+      this.s.rebooked.push({ caseId: p.id, since: this.day.day });
+      return { patient: p };
+    }
+    this.s.month.violations++;
+    return { patient: p, citation: this.cite(p.name, w.wrongReason ?? t('walkin.wrongReason')) };
+  }
+
+  private cite(name: string, reason: string): Citation {
+    const citation = { name, reason, fine: citationFine(this.result.citations.length) };
     this.result.citations.push(citation);
     this.result.fines += citation.fine;
-    return { patient: p, citation };
+    return citation;
+  }
+
+  /** Kas patsiendi mure on äge (uue ajaga tagasi tulnul loeb tema esimese päeva mure). */
+  isAcute(p: PatientCase): boolean {
+    return this.waiting.get(p.id)?.acute ?? isAcute(p, this.day.date);
+  }
+
+  /** Mitu tööpäeva on ootesaalis istuja juba oodanud (0 = tal oli aeg täna). */
+  waitedDays(p: PatientCase): number {
+    const w = this.waiting.get(p.id);
+    return w ? this.day.day - w.since : 0;
+  }
+
+  /** Mängija saab ootesaalis istujale ise uue aja anda (päevast 8, kui uksed on lahti). */
+  get canReschedule(): boolean {
+    return this.day.day >= RESCHEDULE_FROM_DAY && !this.closed && this.queue.length > 0;
+  }
+
+  /**
+   * Maie annab ootesaalis istujale uue aja järgmiseks tööpäevaks. Ägeda murega patsiendi ära saatmine on rikkumine:
+   * trahv ja ta läheb mujale.
+   */
+  reschedule(index: number): { patient: PatientCase; citation?: Citation; left?: boolean } | undefined {
+    if (!this.canReschedule) return undefined;
+    const p = this.queue[index];
+    if (!p) return undefined;
+    this.queue.splice(index, 1);
+    this.spend(COST.triage);
+    if (this.isAcute(p)) {
+      this.result.unseen++;
+      this.s.month.violations++;
+      applyEffects(this.s, { listSize: UNSEEN_PENALTY });
+      this.result.log.push(t('reschedule.acuteLog', { name: p.name }));
+      return { patient: p, citation: this.cite(p.name, t('reschedule.acuteReason')) };
+    }
+    const left = this.postpone(p);
+    if (!left) this.result.log.push(t('reschedule.log', { name: p.name }));
+    return { patient: p, left };
+  }
+
+  /** Uus aeg järgmiseks tööpäevaks. Kes on juba üle 5 tööpäeva oodanud, lahkub nimistust (tagastab `true`). */
+  private postpone(p: PatientCase): boolean {
+    const w = this.waiting.get(p.id);
+    const since = w?.since ?? this.day.day;
+    if (waitedDays(since, this.day.day) > MAX_WAIT_DAYS) {
+      applyEffects(this.s, WAITED_TOO_LONG);
+      this.s.month.violations++;
+      this.result.left++;
+      this.result.log.push(t('reschedule.leftLog', { name: p.name }));
+      return true;
+    }
+    // Esimene uus aeg on tavaline asi; iga järgmine ajab patsiendi närvi.
+    if (w) applyEffects(this.s, { listSize: POSTPONE_PENALTY });
+    this.s.rebooked.push({ caseId: p.id, since });
+    this.result.rebooked++;
+    return false;
   }
 
   /**
@@ -321,9 +400,12 @@ export class DaySession {
     const name = this.current!.name;
     if (h.topic !== 'vaktsiin') {
       this.spend(COST.counsel);
-      this.result.visitFees += COUNSEL_FEE;
+      this.result.serviceFees += COUNSEL_FEE;
       this.result.log.push(t(`counsel.log.${option.result}`, { name, topic: t(`counsel.topic.${h.topic}`) }));
-      if (option.result === 'veendunud') applyEffects(this.s, { flag: h.flag });
+      if (option.result === 'veendunud') {
+        applyEffects(this.s, { flag: h.flag });
+        this.s.month.prevention++;
+      }
       return { option };
     }
     this.spend(COST.persuade);
@@ -332,6 +414,7 @@ export class DaySession {
     if (this.s.vaccines > 0) {
       this.s.vaccines--;
       applyEffects(this.s, { flag: h.flag });
+      this.s.month.prevention++;
       this.result.log.push(t('vaccine.givenLog', { name }));
       return { option, vaccinated: 'now' };
     }
@@ -402,6 +485,7 @@ export class DaySession {
     if (c.vaccine && stamp === 'kinnita' && this.s.vaccines > 0) {
       this.s.vaccines--;
       vaccine = verdict.correct ? 'given' : 'wasted';
+      if (vaccine === 'given') this.s.month.prevention++;
       if (vaccine === 'wasted') this.result.log.push(t('vaccine.wastedLog', { name: c.name }));
     } else if (c.vaccine && stamp === 'keeldu' && this.waitlist) {
       this.s.vaccineWaiting.push({ name: c.name });
@@ -416,18 +500,14 @@ export class DaySession {
     }
     this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, correct: verdict.correct, overBudget, bribe: this.bribed });
     this.bribed = false;
-    this.result.visitFees += verdict.fee;
-    if (verdict.correct && this.day.visitBonus) this.result.bonusFees = (this.result.bonusFees ?? 0) + this.day.visitBonus;
     this.result.seen++;
     this.s.stats.seen++;
-    if (verdict.correct) this.s.stats.correct++;
-    else this.s.stats.wrong++;
-    let citation: Citation | undefined;
-    if (!verdict.correct) {
-      citation = { name: c.name, reason: verdict.reason ?? t('desk.violation'), fine: citationFine(this.result.citations.length) };
-      this.result.citations.push(citation);
-      this.result.fines += citation.fine;
-    }
+    this.s.month.seen++;
+    if (verdict.correct) {
+      this.s.stats.correct++;
+      this.s.month.correct++;
+    } else this.s.stats.wrong++;
+    const citation = verdict.correct ? undefined : this.cite(c.name, verdict.reason ?? t('desk.violation'));
     return { verdict, overBudget, ownCost, vaccine, citation };
   }
 
@@ -436,7 +516,10 @@ export class DaySession {
     return this.calls.filter((c) => !this.doneCalls.has(c)).sort((a, b) => a.atMinute - b.atMinute)[0];
   }
 
-  /** Päeva lõpp: helisev kõne jääb vastamata, ootajad lahkuvad. */
+  /**
+   * Päeva lõpp: helisev kõne jääb vastamata. Ootesaali jäänud saavad Maielt uue aja järgmiseks tööpäevaks;
+   * ägedad patsiendid jäid aga abita: see on rikkumine.
+   */
   finish(): DayResult {
     if (this.ringing) {
       applyEffects(this.s, this.ringing.call.ignore.effects);
@@ -444,12 +527,20 @@ export class DaySession {
       this.ringing = null;
     }
     // Ootesaalis jäid ka need ilma ajata tulijad, kelle kohta arst ei jõudnud otsustada.
-    const unseen = this.queue.length + this.waitingWalkIns.length;
-    this.result.unseen = unseen;
-    if (unseen) {
-      applyEffects(this.s, { listSize: UNSEEN_PENALTY * unseen });
-      this.result.log.push(t('desk.unseenLog', { n: unseen }));
+    const left = [...this.queue, ...this.waitingWalkIns];
+    this.queue.length = 0;
+    this.waitingWalkIns.length = 0;
+    const acute = left.filter((p) => this.isAcute(p));
+    for (const p of acute) this.cite(p.name, t('desk.unseenReason'));
+    this.result.unseen += acute.length;
+    this.s.month.violations += acute.length;
+    if (acute.length) {
+      applyEffects(this.s, { listSize: UNSEEN_PENALTY * acute.length });
+      this.result.log.push(t('desk.unseenLog', { n: acute.length }));
     }
+    const before = this.result.rebooked;
+    for (const p of left) if (!acute.includes(p)) this.postpone(p);
+    if (this.result.rebooked > before) this.result.log.push(t('reschedule.closingLog', { n: this.result.rebooked - before }));
     return this.result;
   }
 }

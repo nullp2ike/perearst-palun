@@ -215,6 +215,11 @@ export interface PatientCase {
   /** Tuli ilma ajata: pole hommikuses järjekorras, vaid jõuab ootesaali päeva jooksul. */
   walkIn?: WalkIn;
   /**
+   * Kas patsient peab saama abi samal päeval (Tervisekassa ooteaja nõue). Vaikimisi tuletatakse juhtumist
+   * (vt rules/reschedule.ts `isAcute`); siin saab seda üle kirjutada.
+   */
+  acute?: boolean;
+  /**
    * Patsient küsib tasuta gripivaktsiini. KINNITA kulutab kapist doosi. Kui kapp on tühi, on õige KEELDU:
    * riskirühma patsient läheb ootenimekirja ja saab vaktsiini järgmise tarnega (vt rules/vaccine.ts).
    */
@@ -274,8 +279,8 @@ export interface DayContent {
   eveningNote?: string;
   /** MegaKliiniku filiaal meelitab sel õhtul üle nii mitu nimistupatsienti (enne kaitseid). */
   poaching?: number;
-  /** Tervisekassa lisatasu iga õigesti lahendatud visiidi eest (nt epideemia ajal). */
-  visitBonus?: number;
+  /** Tervisekassa päeva lisatasu (nt epideemia ajal, kui ootesaal on täis). */
+  epidemicPay?: number;
   /** Tööpäeva pikkus mängu-minutites, kui see erineb tavalisest (08:00–16:00). */
   dayLength?: number;
   /** Õhtul vastupanulaual saadaolevad tegevused. */
