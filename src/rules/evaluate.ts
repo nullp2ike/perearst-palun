@@ -15,8 +15,13 @@ export interface Verdict {
   effects: Effects[];
 }
 
-/** Iga saatekiri maksab Tervisekassa eelarvest. */
-export const REFERRAL_COST = 60;
+/** Uuringu (röntgen, MRT, analüüs) hind perearsti uuringufondist. Eriarsti saatekiri fondi ei kuluta. */
+export const TEST_COST = 60;
+
+/** Kas SAATEKIRI on uuring (maksab uuringufondist) või eriarsti saatekiri (maksab Tervisekassa). */
+export function referralKind(c: PatientCase): 'uuring' | 'eriarst' {
+  return c.referral ?? (c.documents.some((d) => d.kind === 'saatekiri_soov') ? 'eriarst' : 'uuring');
+}
 export const VISIT_FEE = 6;
 
 /** Diagnoosid, mida tohib panna alles pärast positiivset kiirtesti. */
@@ -58,7 +63,7 @@ export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean
   }
   const stampFx = c.onStamp?.[d.stamp];
   if (stampFx) effects.push(stampFx);
-  if (d.stamp === 'saatekiri') effects.push({ budget: -REFERRAL_COST });
+  if (d.stamp === 'saatekiri' && referralKind(c) === 'uuring') effects.push({ budget: -TEST_COST });
 
   let reason: string | undefined;
   if (!correct) {

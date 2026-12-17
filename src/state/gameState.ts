@@ -28,7 +28,7 @@ export interface GameState {
   auditRisk: number; // 0..100
   evidence: number;
   allies: number;
-  budget: number; // Tervisekassa kuu-eelarve uuringuteks/saatekirjadeks (€)
+  budget: number; // uuringufondi kuu osa (€): röntgen, MRT, analüüsid. Eriarsti saatekiri seda ei kuluta.
   flags: string[];
   family: FamilyState;
   pendingEnding?: string;

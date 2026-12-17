@@ -68,7 +68,7 @@ export const d5 = {
   'd5.oskar.exam.stetoskoop.result': 'räginad vasakul kopsus',
   'd5.oskar.exam.vererohk.result': '140/88 mmHg',
   'd5.oskar.exam.spaatel.result': 'kurk punane',
-  'd5.oskar.wrongReason': 'Palavik + räginad kopsus = kopsupõletiku kahtlus → saatekiri. Ka siis, kui eelarve on tühi.',
+  'd5.oskar.wrongReason': 'Palavik + räginad kopsus = kopsupõletiku kahtlus → saatekiri. Ka siis, kui uuringufond on tühi.',
   'd5.oskar.reply.saatekiri': 'Röntgen? Ega see palju ei maksa? …Tasuta? Doktor, te olete hea inimene.',
   'd5.siiri.wants': 'antibiootikum lapsele',
   'd5.siiri.lines.0.text': 'Tere. Mu pojal on nohu ja kerge palavik. Ta on autos, ei tahtnud tulla.',

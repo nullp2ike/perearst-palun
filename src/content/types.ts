@@ -174,6 +174,11 @@ export interface PatientCase {
   /** Patsient ilmub ainult siis, kui lipp on (pole) seatud. */
   ifFlag?: string;
   ifNotFlag?: string;
+  /**
+   * Mida SAATEKIRI tähendab: `uuring` (röntgen, MRT, analüüs) maksab perearsti uuringufondist,
+   * `eriarst` maksab Tervisekassa otse. Vaikimisi eriarst, kui patsient tõi saatekirja soovi, muidu uuring.
+   */
+  referral?: 'uuring' | 'eriarst';
   /** Tuli ilma ajata: pole hommikuses järjekorras, vaid jõuab ootesaali päeva jooksul. */
   walkIn?: WalkIn;
 }

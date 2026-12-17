@@ -4,7 +4,7 @@ import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
 import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
-import { citationFine, evaluate, factPairKey, findDiscrepancy, type Verdict } from './evaluate';
+import { citationFine, evaluate, factPairKey, findDiscrepancy, referralKind, TEST_COST, type Verdict } from './evaluate';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
 export const CLOCK_SPEED = 1.6;
@@ -22,8 +22,8 @@ export const RING_MINUTES = 40;
 export const UNSEEN_PENALTY = -10;
 /** Ilma ajata tulijad hakkavad tulema sellest päevast (reegel ja memo on päeval 8). */
 export const WALK_IN_FROM_DAY = 8;
-/** Saatekiri üle Tervisekassa eelarve. */
-export const OVER_BUDGET_AUDIT = 10;
+/** Uuring üle uuringufondi: Tervisekassa maksab väiksema koefitsiendiga, ülejäänu (see osa) maksab praksis ise. Päris koefitsienti allikad ei nimeta; veerand hoiab tasakaalu nagu enne. */
+export const OVER_FUND_SHARE = 0.25;
 
 /** Kes tõlgib: Maie oskab vene keelt, inglise keelt oskab ta lapselaps, asendusõe ajal aitab tõlketelefon. */
 export type Translator = 'maie' | 'lapselaps' | 'telefon';
@@ -43,6 +43,8 @@ export interface DayResult {
   unseen: number;
   seen: number;
   log: string[]; // olulised sündmused õhtuks
+  /** Uuringufondi ületanud uuringute osa, mille praksis maksab ise (€). */
+  ownTests?: number;
   /** Raha päeva alguses: õhtune vahe (patsientide tasud, kõned, kingid) näidatakse eraldi real. */
   startMoney?: number;
 }
@@ -56,7 +58,10 @@ export type InspectResult = { kind: 'found'; discrepancy: Discrepancy } | { kind
 
 export interface DecideResult {
   verdict: Verdict;
+  /** Uuring läks üle uuringufondi. */
   overBudget: boolean;
+  /** Mitu eurot sellest uuringust maksab praksis ise (fondi ületamise korral). */
+  ownCost: number;
   citation?: Citation;
 }
 
@@ -322,17 +327,20 @@ export class DaySession {
     this.result.log.push(t('desk.leftEarlyLog'));
   }
 
-  /** Templi löömine: hinnang, mõjud, tasu, eelarve ja trahv. */
+  /** Templi löömine: hinnang, mõjud, tasu, uuringufond ja trahv. */
   decide(stamp: Stamp, diagnosis?: Diagnosis): DecideResult {
     const c = this.current;
     if (!c) throw new Error('decide(): laua taga pole kedagi (arst võis kõne peale lahkuda)');
     this.current = null;
     const verdict = evaluate(c, { stamp, diagnosis, tools: [...this.usedTools] }, this.day.diagnosis);
     verdict.effects.forEach((fx) => applyEffects(this.s, fx));
-    const overBudget = stamp === 'saatekiri' && this.s.budget < 0;
+    const test = stamp === 'saatekiri' && referralKind(c) === 'uuring';
+    const overBudget = test && this.s.budget < 0;
+    let ownCost = 0;
     if (overBudget) {
-      applyEffects(this.s, { auditRisk: OVER_BUDGET_AUDIT });
-      this.result.log.push(t('desk.overBudgetLog'));
+      ownCost = Math.round(Math.min(TEST_COST, -this.s.budget) * OVER_FUND_SHARE);
+      this.result.ownTests = (this.result.ownTests ?? 0) + ownCost;
+      this.result.log.push(t('desk.overBudgetLog', { n: ownCost }));
     }
     this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, correct: verdict.correct, overBudget, bribe: this.bribed });
     this.bribed = false;
@@ -348,7 +356,7 @@ export class DaySession {
       this.result.citations.push(citation);
       this.result.fines += citation.fine;
     }
-    return { verdict, overBudget, citation };
+    return { verdict, overBudget, ownCost, citation };
   }
 
   /** Kõne, mis pidi täna veel tulema. Kui mängija lõpetab varem, jõuab kell selle kõneni. */

@@ -83,6 +83,7 @@ export const day04: DayContent = {
     {
       id: 'd4-kristel',
       name: 'Kristel Mõttus',
+      referral: 'uuring', // MRT on uuring, mitte eriarsti visiit
       look: KRISTEL,
       wants: t('d4.kristel.wants'),
       lines: [
@@ -217,8 +218,8 @@ export const day04: DayContent = {
       text: t('d4.calls.1.text'),
       options: [
         { label: t('d4.calls.1.options.0.label'), reply: t('d4.calls.1.options.0.reply') },
-        // Lisaeelarve: tähelepanelik mängija saab vajalikud saatekirjad välja kirjutada ilma auditita, aga jääb kontrolli alla.
-        { label: t('d4.calls.1.options.1.label'), reply: t('d4.calls.1.options.1.reply'), effects: { budget: 120, auditRisk: 5 } },
+        // Päris süsteemis lisaraha küsida ei saa: fondi ületamisel maksab praksis osa ise.
+        { label: t('d4.calls.1.options.1.label'), reply: t('d4.calls.1.options.1.reply') },
       ],
       ignore: { note: t('d4.calls.1.ignore.note'), effects: { auditRisk: 5 } },
       cost: 4,

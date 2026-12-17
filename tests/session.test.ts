@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { DayContent, PatientCase, PhoneCall } from '../src/content/types';
-import { COST, DAY_LENGTH, DaySession, FOLLOWUP_LIMIT, OVER_BUDGET_AUDIT, RING_MINUTES, UNSEEN_PENALTY } from '../src/rules/session';
+import { COST, DAY_LENGTH, DaySession, FOLLOWUP_LIMIT, OVER_FUND_SHARE, RING_MINUTES, UNSEEN_PENALTY } from '../src/rules/session';
 import { newGame } from '../src/state/gameState';
 
 const LOOK = { sex: 'N', age: 'kesk', skin: '#fff', hair: '#000', hairStyle: 'nutt', shirt: '#000' } as const;
@@ -74,13 +74,23 @@ describe('tööpäev (DaySession)', () => {
     expect(s.stats.wrong).toBe(3);
   });
 
-  it('saatekiri üle eelarve tõstab auditiriski', () => {
+  it('uuring üle uuringufondi: praksis maksab ületatud osast poole ise, auditiriski ei tule', async () => {
     const s = newGame();
     s.budget = 30;
-    const ses = new DaySession(s, day({ patients: [patient({ correct: ['saatekiri'] })] }));
+    const ses = new DaySession(s, day({ patients: [patient({ correct: ['saatekiri'] }), patient({ correct: ['saatekiri'] }), patient({ correct: ['saatekiri'], referral: 'eriarst' })] }));
     ses.next();
-    expect(ses.decide('saatekiri').overBudget).toBe(true);
-    expect(s.auditRisk).toBe(OVER_BUDGET_AUDIT);
+    const first = ses.decide('saatekiri');
+    expect(first.overBudget).toBe(true);
+    expect(first.ownCost).toBe(Math.round(30 * OVER_FUND_SHARE)); // fondis oli 30 €, puudu jäi 30 €
+    ses.next();
+    expect(ses.decide('saatekiri').ownCost).toBe(Math.round(60 * OVER_FUND_SHARE));
+    ses.next();
+    expect(ses.decide('saatekiri')).toMatchObject({ overBudget: false, ownCost: 0 });
+    expect(s.auditRisk).toBe(0);
+    const own = Math.round(30 * OVER_FUND_SHARE) + Math.round(60 * OVER_FUND_SHARE);
+    expect(ses.result.ownTests).toBe(own);
+    const { ledger } = await import('../src/rules/evening');
+    expect(ledger(s, ses.result).expenses).toContainEqual(expect.objectContaining({ id: 'uuringud', amount: -own }));
   });
 
   it('telefon: heliseb, jääb vastamata või vastatakse', () => {
@@ -165,13 +175,15 @@ describe('MegaKliiniku filiaal ja uus kuu', () => {
     expect(s.burnout).toBe(before.burnout + EVENING_HOURS_BURNOUT);
   });
 
-  it('uue kuu esimesel tööpäeval on eelarve jälle täis', async () => {
-    const { applyNewMonth, MONTHLY_BUDGET } = await import('../src/rules/economy');
+  it('uue kuu esimesel tööpäeval tuleb uus uuringufond, nimistu suuruse järgi', async () => {
+    const { applyNewMonth, FUND, monthlyFund } = await import('../src/rules/economy');
+    expect(monthlyFund(FUND.perList)).toBe(FUND.base);
+    expect(monthlyFund(1000)).toBeLessThan(FUND.base);
     const s = newGame();
     s.budget = 0;
     expect(applyNewMonth(s, '2026-12-28', '2026-12-29')).toBeUndefined();
     expect(s.budget).toBe(0);
     expect(applyNewMonth(s, '2026-12-29', '2027-01-04')).toBeTruthy();
-    expect(s.budget).toBe(MONTHLY_BUDGET);
+    expect(s.budget).toBe(monthlyFund(s.listSize));
   });
 });

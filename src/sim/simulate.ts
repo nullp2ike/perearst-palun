@@ -252,7 +252,7 @@ const anyStamp = (day: number, r: Rng): Stamp => {
 };
 /** Vastab kõnele esimese valikuga, mis ei lõpeta mängu ega vastuvõtupäeva. */
 const safeCall = (call: PhoneCall) => Math.max(0, call.options.findIndex((o) => !o.ending && !o.endsDay));
-/** Nagu `safeCall`, aga küsib võimalusel lisaeelarvet (veatu mängija teab, et seda läheb vaja). */
+/** Nagu `safeCall`, aga võtab võimalusel uuringufondi lisaraha (veatu mängija teab, et seda läheb vaja). */
 export const prudentCall = (call: PhoneCall) => {
   const extra = call.options.findIndex((o) => !o.ending && (o.effects?.budget ?? 0) > 0);
   return extra >= 0 ? extra : safeCall(call);

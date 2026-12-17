@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day29.ts
 // Päev 29: üksikpatsiendid, memo, ajaleht, kõned.
 export const d29 = {
-  'd29.rules.1': 'Psühhiaatri, günekoloogi, silmaarsti ja nahaarsti juurde saatekirja vaja ei ole — patsient pöördub otse → KEELDU (ära kuluta Tervisekassa eelarvet).',
+  'd29.rules.1': 'Psühhiaatri, günekoloogi, silmaarsti ja nahaarsti juurde saatekirja vaja ei ole — patsient pöördub otse → KEELDU. Asjatu saatekiri võtab eriarsti järjekorras koha, mida keegi teine vajab.',
   'd29.weekday': 'Neljapäev',
   'd29.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd29.newspaper.headline': 'Homme otsustab Toompea: kas perearst jääb perearstiks?',
@@ -12,7 +12,7 @@ export const d29 = {
   'd29.newspaper.side.3': 'Ilmateade: homme selge ja külm. Toompeal on tuuline. Toompeal on alati tuuline.',
   'd29.memoTitle': 'Tervisekassa · Otsepöördumine eriarsti juurde',
   'd29.memo.0': 'Psühhiaater, günekoloog, silmaarst ja nahaarst võtavad patsiente vastu ilma saatekirjata.',
-  'd29.memo.1': 'Sellise saatekirja soovi korral → KEELDU ja ütle patsiendile, et ta võib otse pöörduda. Eelarve jääb kopsupõletike jaoks.',
+  'd29.memo.1': 'Sellise saatekirja soovi korral → KEELDU ja ütle patsiendile, et ta võib otse pöörduda. Eriarsti järjekord jääb neile, kes saatekirja päriselt vajavad.',
   'd29.memo.2': 'Homme on vastuvõtt ainult hommikupoolikul. Kell 13 algab Riigikogu kuulamine.',
   'd29.marge.wants': 'saatekiri günekoloogi juurde',
   'd29.marge.lines.0.text': 'Tere. Mul on vaja saatekirja günekoloogi juurde. Iga-aastane kontroll.',
@@ -32,7 +32,7 @@ export const d29 = {
   'd29.marge.followUps.1.answer': 'Mis mõttes otse? Ilma paberita? See kõlab liiga lihtsalt.',
   'd29.marge.followUps.2.question': 'Kes teile ütles, et saatekiri maksab?',
   'd29.marge.followUps.2.answer': 'MegaKliiniku administraator. Ta ütles, et „see on meie protsess".',
-  'd29.marge.wrongReason': 'Günekoloogi juurde ei ole saatekirja vaja — Tervisekassa eelarve kulus asjata.',
+  'd29.marge.wrongReason': 'Günekoloogi juurde ei ole saatekirja vaja — asjatu saatekiri.',
   'd29.marge.reply.keeldu': 'Otse? Lihtsalt helistan? …Okei. MegaKliinik tahtis 25 eurot paberi eest, mida pole vaja.',
   'd29.kalle.wants': 'saatekiri silmaarsti juurde',
   'd29.kalle.lines.0.text': 'Tere. Prillid on nõrgaks jäänud. Lehte ei näe enam. Mul on vaja saatekirja silmaarstile.',
@@ -52,7 +52,7 @@ export const d29 = {
   'd29.kalle.followUps.1.answer': 'Ei. Ainult udu, kui ma uudiseid loen.',
   'd29.kalle.followUps.2.question': 'Kas teate, et silmaarsti juurde saab otse?',
   'd29.kalle.followUps.2.answer': 'Tõesti? Ma olen viiskümmend aastat arvanud, et ei saa.',
-  'd29.kalle.wrongReason': 'Silmaarsti juurde ei ole saatekirja vaja — Tervisekassa eelarve kulus asjata.',
+  'd29.kalle.wrongReason': 'Silmaarsti juurde ei ole saatekirja vaja — asjatu saatekiri.',
   'd29.kalle.reply.keeldu': 'Otse! Ma helistan kohe. Kui ma numbrit näen.',
   'd29.liis.wants': 'saatekiri psühhiaatri juurde',
   'd29.liis.lines.0.text': 'Tere. Mul on ärevus. Juba ammu. Ma tahan psühhiaatri juurde minna. Mulle öeldi, et on vaja saatekirja.',

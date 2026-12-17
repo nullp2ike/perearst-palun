@@ -61,15 +61,11 @@ describe('tasakaal', () => {
     expect(endingSpread(sometimesRight(0.5), 200).jatkub ?? 0).toBeLessThan(200);
   });
 
-  // 4. päeval kulub kogu 180 € eelarve; Tervisekassa kõnes lisaeelarvet küsides saab 5. päeva vajalikud saatekirjad ilma auditita.
-  it('veatu mängija, kes küsib lisaeelarvet, ei ületa Tervisekassa eelarvet', () => {
+  // Detsembri röntgenid täidavad uuringufondi täpselt; iga asjatu uuring läheb juba praksise enda kulul.
+  it('veatu mängija mahub uuringufondi ja ei satu auditisse', () => {
     const r = simulate(byName('perfect, careful'));
     expect(r.days.every((d) => d.budget >= 0)).toBe(true);
-  });
-
-  it('lisaeelarvet küsimata jääb eelarvest puudu', () => {
-    const r = simulate({ ...byName('perfect, careful'), call: (call) => Math.max(0, call.options.findIndex((o) => !o.ending && !o.endsDay && !o.effects?.budget)) });
-    expect(r.days.some((d) => d.budget < 0)).toBe(true);
+    expect(r.audits).toEqual([]);
   });
 });
 

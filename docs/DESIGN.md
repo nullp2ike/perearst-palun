@@ -12,7 +12,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 |---|---|
 | Role | Perearst behind the desk |
 | Verbs | Approve or deny requests, spot lies, diagnose, triage |
-| Pressures | Appointment clock, Tervisekassa budget and audits, personal life and money, reputation and list size |
+| Pressures | Appointment clock, the uuringufond (test fund) and audits, personal life and money, reputation and list size |
 | Tone | Dark satire with heart; medicine is absurd and simplified |
 | Protagonist | Fresh resident who took a bank loan to buy a small list |
 | Antagonist | **MegaKliinik AS** (clinic, pharmacy and lab chain) + **„Oligarh"** (owner of the empire and a newspaper) — generic, no real names |
@@ -45,7 +45,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 - **Raha** (money) — falls below zero → debt collector → ending.
 - **Läbipõlemine** (burnout, 0–100) — overtime, ignoring family, tough cases raise it; a day off/family evening lowers it. Every free day between workdays (weekend, holidays) takes off `REST_PER_DAY_OFF` (8, in `src/rules/economy.ts`).
 - **Nimistu suurus** (list size) = patient trust. Good visits keep patients; mistakes and long waits push them toward MegaKliinik's „Premium" offer. Size sets capitation income.
-- **Tervisekassa eelarve** (budget) — monthly limit on referrals/tests; overspend → audit.
+- **Uuringufond** (test fund) — monthly share for X-rays, MRI and lab work, scaled by list size; past it the practice pays part itself. Specialist referrals don't use it.
 - **Auditirisk** (audit risk) — rule-bending and bribes build it up; an audit can find them.
 - **Liitlased** (allies) and **tõendid** (evidence) — the resistance arc currency.
 
@@ -54,7 +54,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 1. **Sick notes only.** Check the ID card (photo, name, validity date). Rule: a sick note only for an illness (not for „I'm tired"). Tutorial patients + one sympathetic rule-bender (a builder who gets fired without a note).
 2. **Digilugu terminal + e-prescription renewals.** Cross-checking against history; a drug-seeker who already got a prescription from another doctor last week. **History-taking:** what the patient says has to match how they behave and what the record shows. (An ID-code gender check was dropped: real doctors don't do that.)
 3. **Examination tools + diagnosis.** Drag a tool onto the patient → clue. A simplified diagnosis chart from the memo (absurd but logical). The first patient with a **MegaKliinik note** (upsold MRI for a cold) → the first piece of **evidence**.
-4. **Referrals + Tervisekassa monthly budget.** Specialist queue 3–6 months; budget counter on screen. Dilemma: a grandmother needs a cardiologist, the budget is running out.
+4. **Referrals + the uuringufond.** Specialist queue 3–6 months, paid by Tervisekassa; tests come from the practice's fund, shown on screen. Dilemma: pneumonias keep coming and the fund is running out.
 5. **Triage + emergency.** One patient in genuine danger amid a stream of malingerers → ambulance decision. **First phone call from MegaKliinik**: lists can't be sold, so they pay you (a „consulting fee" + buying your equipment, enough to erase the loan) to file a waiver (loobumisavaldus). The vacated list then needs a temporary substitute provider — MegaKliinik. Evening: the first resistance-board unlock.
 
 **Full campaign outline (~30 days, written after the slice):**

@@ -3,7 +3,7 @@ import { patientSvg } from '../art/patient';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
-import { type Citation, CLOCK_SPEED, COST, DaySession, type DayResult, OVER_BUDGET_AUDIT } from '../rules/session';
+import { type Citation, CLOCK_SPEED, COST, DaySession, type DayResult } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
 import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
@@ -543,8 +543,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       busy = true;
       setInspect(false);
       stampBtns.forEach((x) => (x.disabled = true));
-      const { overBudget, citation: cite } = ses.decide(stamp, chosenDx || undefined);
-      if (overBudget) flash(scene, t('desk.overBudget', { n: OVER_BUDGET_AUDIT }), 'neutral');
+      const { overBudget, ownCost, citation: cite } = ses.decide(stamp, chosenDx || undefined);
+      if (overBudget) flash(scene, t('desk.overBudget', { n: ownCost }), 'neutral');
 
       // Tempel dokumendile
       const target = surface.querySelector('.doc-avaldus, .doc-retsept, .doc-saatekiri_soov, .doc-kliinik, .doc-muu') as HTMLElement | null;

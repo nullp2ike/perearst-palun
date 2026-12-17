@@ -115,6 +115,15 @@ story ending well, careless players lose, and more mistakes mean fewer survivors
 balance problems are marked `it.fails`. When a change fixes one, the test starts
 passing, which counts as a failure, so remove the `.fails`.
 
+## Uuringufond (the test fund)
+
+From day 4 the top bar shows the uuringufond. In Estonia a family doctor's tests (lab work, X-rays, MRI) are paid from a fund of 39% of the list's capitation a year (45% with the quality bonus), while a specialist on a referral is paid by Tervisekassa directly. Past the fund Tervisekassa pays at a lower rate and the practice covers the rest; unused money stays with Tervisekassa (Tervisekassa's family doctor handbook and its funding clarification, LUUP 2024; checked December 2026, exact rate not found).
+
+- One SAATEKIRI stamp covers both. `referralKind` in `src/rules/evaluate.ts` decides who pays: a case with a referral request (`saatekiri_soov`) is a specialist referral and costs the practice nothing; anything else (the pneumonia X-rays) is a test and costs `TEST_COST` (60 €) from the fund. Set `referral: 'uuring' | 'eriarst'` on a case when the default is wrong (Kristel's MRI is a test).
+- Past the fund the practice pays `OVER_FUND_SHARE` (a quarter) of the overspent part itself. It shows on the evening ledger. It is not a violation: no audit risk, and the auditor doesn't ask about it. An unnecessary test or referral is still a citation and an audit finding.
+- The fund is monthly in the game (`FUND` in `src/rules/economy.ts`): 180 € at 1400 patients, scaled by list size at each new month. The real fund is yearly and far larger; at real scale the X-rays would never be a choice.
+- A perfect player fits December's X-rays exactly; each extra test goes over.
+
 ## Walk-ins (ilma ajata tulijad)
 
 From day 8 (`WALK_IN_FROM_DAY` in `src/rules/session.ts`; the rule and memo are in day 8), some patients come without an appointment. The rule is Estonia's real one (terviseportaal.ee, „Arstiabi ooteajad"; checked December 2026): an acute problem gets a GP visit the same day, anything else within five working days.
@@ -157,7 +166,6 @@ When the evening audit risk is `AUDIT.threshold` (50) or more, the next morning 
 
 - **What's reviewed:** every decision goes into `GameState.history`. The inspector looks only at spending:
   - accepted bribes (always first)
-  - over-budget referrals
   - ambulance calls
   - wrong sick notes or referrals
 
@@ -212,7 +220,7 @@ Paid services: a health certificate (the gun-licence certificate from day 18) ea
 ## Flu epidemic (days 21–25)
 - **New tool:** the oximeter (`pulsoks`) gives blood oxygen. Below 92% means KIIRABI.
 - **Epidemic fee:** `DayContent.visitBonus` adds a fee for every correct visit that day. It shows on the evening ledger as "Tervisekassa epideemiatasu". Days 21–25 use 6 €.
-- **Reserve budget:** on day 23 Tervisekassa offers an epidemic reserve budget of 180 €, which also arrives by letter if the call is missed. It covers the X-ray referrals, which would otherwise go over January's budget.
+- **Epidemic money for the uuringufond:** on day 23 Tervisekassa adds 180 € to the fund, which also arrives by letter if the call is missed. It covers the January X-rays. This is invented: the real fund has no such top-up.
 - **Hearing:** new evidence `ylekoormus` (Triin's anonymised schedule, day 23) and `gripiplaan` (MegaKliinik's epidemic memo, day 24). The witness `triin` comes from `triin_tunnistab`, set in Triin's day 25 call. Taking MegaKliinik's cash envelope on day 24 (`kart_ymbrik`) becomes a hearing attack.
 
 ## The last week (days 26–30)

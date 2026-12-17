@@ -28,7 +28,7 @@ export const AUDIT = {
   revokeAtRepeat: 3,
 };
 
-export type FindingKind = 'altkaemaks' | 'eelarve' | 'kiirabi' | 'vale_otsus';
+export type FindingKind = 'altkaemaks' | 'kiirabi' | 'vale_otsus';
 
 /** Leid: üks otsus, mida audiitor küsib. `options` on põhjendused; ainult üks neist kuulub sellele patsiendile. */
 export interface Finding {
@@ -56,11 +56,10 @@ export function needsAudit(s: GameState): boolean {
   return s.auditRisk >= AUDIT.threshold;
 }
 
-const PRIORITY: Record<FindingKind, number> = { altkaemaks: 4, eelarve: 3, kiirabi: 2, vale_otsus: 1 };
+const PRIORITY: Record<FindingKind, number> = { altkaemaks: 3, kiirabi: 2, vale_otsus: 1 };
 
 function kindOf(r: DecisionRecord): FindingKind | undefined {
   if (r.bribe) return 'altkaemaks';
-  if (r.overBudget) return 'eelarve';
   if (r.stamp === 'kiirabi') return 'kiirabi';
   // Vale keeldumine on patsiendi kaebus, mitte Tervisekassa raha: audit vaatab ainult kulutusi.
   if (!r.correct && r.stamp !== 'keeldu') return 'vale_otsus';

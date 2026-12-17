@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PatientCase } from '../src/content/types';
 import { applyFamily, checkEnding } from '../src/rules/economy';
-import { citationFine, evaluate, findDiscrepancy, REFERRAL_COST, VISIT_FEE } from '../src/rules/evaluate';
+import { citationFine, evaluate, findDiscrepancy, TEST_COST, VISIT_FEE } from '../src/rules/evaluate';
 import { applyEffects, newGame } from '../src/state/gameState';
 
 const base: PatientCase = {
@@ -42,9 +42,13 @@ describe('evaluate', () => {
     expect(evaluate(base, { stamp: 'kinnita' }, false).correct).toBe(true);
   });
 
-  it('saatekiri võtab eelarvest raha', () => {
+  it('uuringu saatekiri võtab uuringufondist raha, eriarsti saatekiri mitte', () => {
     const v = evaluate({ ...base, correct: ['saatekiri'] }, { stamp: 'saatekiri', diagnosis: 'viirus' }, true);
-    expect(v.effects).toContainEqual({ budget: -REFERRAL_COST });
+    expect(v.effects).toContainEqual({ budget: -TEST_COST });
+    const eriarst = evaluate({ ...base, correct: ['saatekiri'], referral: 'eriarst' }, { stamp: 'saatekiri', diagnosis: 'viirus' }, true);
+    expect(eriarst.effects.some((e) => e.budget)).toBe(false);
+    const soov = { kind: 'saatekiri_soov' as const, title: 'Saatekiri', fields: [] };
+    expect(evaluate({ ...base, documents: [soov] }, { stamp: 'saatekiri' }, false).effects.some((e) => e.budget)).toBe(false);
   });
 
   it('onStamp mõjub sõltumata õigsusest', () => {

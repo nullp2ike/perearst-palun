@@ -8,10 +8,10 @@ import { DAYS } from '../content/days';
 import { ENDINGS } from '../content/endings';
 import { DIAGNOSIS_LABEL, STAMP_LABEL, TOOL_LABEL } from '../content/reference';
 import type { Effects, PatientCase, PhoneCall, Stamp } from '../content/types';
-import { CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES } from '../rules/economy';
-import { citationFine, REFERRAL_COST, VISIT_FEE } from '../rules/evaluate';
+import { CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, FUND } from '../rules/economy';
+import { citationFine, referralKind, TEST_COST, VISIT_FEE } from '../rules/evaluate';
 import { FLAG_NOTES } from '../rules/evening';
-import { CLOCK_SPEED, COST, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_BUDGET_AUDIT, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
+import { CLOCK_SPEED, COST, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
 import { newGame } from '../state/gameState';
 import { CLAIMS, speaker } from '../content/hearing';
 import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
@@ -185,7 +185,7 @@ import { moodOf } from '../content/moods';
       ...newTools.map((t) => `${esc(TOOL_LABEL[t].name)}`),
       d.digilugu && !prev?.digilugu ? 'Digilugu' : '',
       d.diagnosis && !prev?.diagnosis ? 'Diagnosis' : '',
-      d.budget && !prev?.budget ? 'Tervisekassa budget' : '',
+      d.budget && !prev?.budget ? 'Uuringufond' : '',
     ].filter(Boolean);
     return `<article class="day">
       <h3>Day ${d.day} <small>${esc(d.weekday)} ${esc(d.date.split('-').reverse().join('.'))}</small></h3>
@@ -213,7 +213,7 @@ import { moodOf } from '../content/moods';
       c.exam ? Object.keys(c.exam).map((t) => TOOL_LABEL[t as keyof typeof TOOL_LABEL].icon).join('') : '',
       c.bribe ? 'bribe' : '',
     ].filter(Boolean).join(' · ');
-    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}${c.language ? `, speaks ${c.language === 'vene' ? 'Russian' : 'English'}` : ''}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</td><td>${checks}</td><td>${fuList(c)}</td><td>${note}</td><td>${outcomes(c)}</td></tr>`;
+    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}${c.language ? `, speaks ${c.language === 'vene' ? 'Russian' : 'English'}` : ''}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.correct.includes('saatekiri') ? `<small>${referralKind(c) === 'uuring' ? 'test, from the fund' : 'specialist, free'}</small>` : ''}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</td><td>${checks}</td><td>${fuList(c)}</td><td>${note}</td><td>${outcomes(c)}</td></tr>`;
   };
   const renderCases = () => {
     const day = ($('fDay') as HTMLSelectElement).value;
@@ -279,13 +279,13 @@ import { moodOf } from '../content/moods';
   const expenses = dailyExpenses(s0);
   const mech: [string, [string, string][]][] = [
     ['Starting state', [['Money', `${s0.money} €`], ['Burnout', `${s0.burnout} / 100`], ['List size', `${s0.listSize} patients`], ['Audit risk', `${s0.auditRisk} / 100`], ['Referral budget', `${s0.budget} €`]]],
-    ['Daily income', [['Capitation', `${CAPITATION_PER_PATIENT} € × list (${Math.round(s0.listSize * CAPITATION_PER_PATIENT)} € at start)`], ['Visit fee', `${VISIT_FEE} € per correct decision`], ['Referral cost', `${REFERRAL_COST} € from budget; over budget → audit +${OVER_BUDGET_AUDIT}`]]],
+    ['Daily income', [['Capitation', `${CAPITATION_PER_PATIENT} € × list (${Math.round(s0.listSize * CAPITATION_PER_PATIENT)} € at start)`], ['Visit fee', `${VISIT_FEE} € per correct decision`], ['Test referral', `${TEST_COST} € from the uuringufond (X-ray, MRI, lab work); past the fund the practice pays ${OVER_FUND_SHARE * 100}% itself, no audit risk`], ['Specialist referral', 'free to the practice: Tervisekassa pays the specialist'], ['Uuringufond', `${FUND.base} € a month at ${FUND.perList} patients, scaled by list size at each new month`]]],
     ['Daily expenses', expenses.map((l) => [l.label, `${Math.abs(l.amount)} €${l.optional ? ' (optional)' : ''}`] as [string, string])],
     ['Clock', [['Workday', `08:00–${String(8 + DAY_LENGTH / 60).padStart(2, '0')}:00 (${DAY_LENGTH} game min)`], ['Speed', `${CLOCK_SPEED} game min per real second ≈ ${Math.round(DAY_LENGTH / CLOCK_SPEED / 60)} real min`], ['Question / tool / evidence / call', `${COST.question} / ${COST.tool} / ${COST.evidence} / ${COST.phone} game min`], ['Follow-up question', `${COST.followUp} game min, ${FOLLOWUP_LIMIT} of 3 per patient`], ['Translation help', `${COST.translate} game min (Maie: Russian, her grandchild: English), ${COST.translatePhone} by phone line if Maie left`], ['Rapid tests', `${COST.rapidTest} game min. Strep (from day 16): "Angiin" needs a positive test. Flu (from day 21): "Gripp" needs a positive test, a sick note does not`], ['Unseen patient', `list ${UNSEEN_PENALTY} each`]]],
     ['Tervisekassa audit', [
       ['When', `next morning after the evening audit risk reaches ${AUDIT.threshold}`],
       ['Depth', AUDIT.depth.map(([min, n]) => `${n} findings at risk ≥ ${min}`).join(', ')],
-      ['Looks at', 'bribes, over-budget referrals, ambulance calls, wrong sick notes or referrals (not wrong refusals)'],
+      ['Looks at', 'bribes, ambulance calls, wrong sick notes or referrals (not wrong refusals; overspending the uuringufond is not a violation)'],
       ['Answers', `justify with the right exam/record → dropped; admit → ${AUDIT.fineAdmit} € (bribe ${AUDIT.fineBribe} €); false justification → ${AUDIT.fineFalse} €`],
       ['Points', `admit ${AUDIT.points.admitted}, bribe ${AUDIT.points.bribe}, false ${AUDIT.points.false}; licence revoked at ${AUDIT.revokeAt} (${AUDIT.revokeAtRepeat} on a repeat audit)`],
       ['After', `audit risk drops to ${AUDIT.resetTo}; flags auditeeritud + audit_puhas / audit_leiti`],

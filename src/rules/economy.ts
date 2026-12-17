@@ -102,14 +102,22 @@ export function applyRest(s: GameState, date: string, next: string | undefined):
   return t(off > 2 ? 'family.restLong' : 'family.rest', { n: off });
 }
 
-/** Tervisekassa kuu-eelarve saatekirjadele; uue kuu esimesel tööpäeval algab uuesti. */
-export const MONTHLY_BUDGET = 180;
+/**
+ * Uuringufond: päriselt 39% nimistu pearahast aastas. Mängus on see kuu osa, mis sõltub nimistu suurusest:
+ * `perList` patsiendi kohta `base` eurot (mängu mõõtkavas, et röntgenid oleksid valik).
+ */
+export const FUND = { base: 180, perList: 1400 };
 
-/** Uus kuu järgmisel tööpäeval → eelarve täis. Tagastab öise teate või undefined. */
+/** Kuu uuringufond selle nimistu jaoks (ümardatud 10 euroni). */
+export function monthlyFund(listSize: number): number {
+  return Math.round((FUND.base * listSize) / FUND.perList / 10) * 10;
+}
+
+/** Uus kuu järgmisel tööpäeval → uus uuringufondi osa nimistu järgi. Tagastab öise teate või undefined. */
 export function applyNewMonth(s: GameState, date: string, next: string | undefined): string | undefined {
   if (!next || next.slice(0, 7) === date.slice(0, 7)) return undefined;
-  s.budget = MONTHLY_BUDGET;
-  return t('family.newMonth', { n: MONTHLY_BUDGET });
+  s.budget = monthlyFund(s.listSize);
+  return t('family.newMonth', { n: s.budget, list: s.listSize });
 }
 
 /** Ülemeelitamine: iga vastuvõtmata patsient läheb üle tee. */

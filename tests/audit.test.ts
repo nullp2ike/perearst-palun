@@ -39,7 +39,7 @@ describe('Tervisekassa audit', () => {
 
   it('õige otsus õige tõendiga kaob; vale põhjendus on tõsine; tunnistamine on trahv', () => {
     const tiit = find((p) => p.id === 'd3-tiit');
-    const ses = new AuditSession(stateWith([{ stamp: 'kiirabi', correct: true }, { correct: true, overBudget: true, stamp: 'saatekiri' }], 95));
+    const ses = new AuditSession(stateWith([{ stamp: 'kiirabi', correct: true }, { correct: false, stamp: 'saatekiri' }], 95));
     const [a, b] = ses.findings;
     expect(a.options[a.real]).toBe(supportOf(tiit.p));
     expect(ses.answer(a.real)).toBe('dropped');
@@ -114,7 +114,7 @@ describe('Tervisekassa audit', () => {
 
   it('valikud: kolm erinevat, üks neist on selle patsiendi oma', () => {
     for (const { day, p } of allCases.filter(({ p }) => p.correct.some((c) => c !== 'keeldu'))) {
-      const [f] = findingsFor(stateWith([{ day, caseId: p.id, stamp: p.correct.find((c) => c !== 'keeldu')!, correct: true, overBudget: true }]));
+      const [f] = findingsFor(stateWith([{ day, caseId: p.id, stamp: p.correct.find((c) => c !== 'keeldu')!, correct: false }]));
       expect(new Set(f.options).size, p.id).toBe(f.options.length);
       expect(f.options.length, p.id).toBeGreaterThanOrEqual(2);
       expect(f.options[f.real], p.id).toBe(supportOf(p));
@@ -138,9 +138,8 @@ describe('auditi tasakaal', () => {
   });
 
   // Mida pikem mäng, seda rohkem auditeid (ja korduvaudit on rangem): piir kasvab koos mänguga.
-  // Teadaolev probleem: 1500 mängu peal kaotab 80% mängija loa ~5,6% juhtudest (nii enne kui pärast ilma ajata
-  // tulijaid); 300 seemnega jäi test varem piirile kogemata alla.
-  it.fails('80% täpsusega aus mängija kaotab tegevusloa harva (alla 5% mängudest)', () => {
+  // 1500 mängu peal ~0,3% (enne uuringufondi muutust ~5,6%: fondi ületamine oli auditi leid).
+  it('80% täpsusega aus mängija kaotab tegevusloa harva (alla 5% mängudest)', () => {
     let lost = 0;
     for (let seed = 1; seed <= 300; seed++) if (simulate(sometimesRight(0.8), seed).ending === 'litsents') lost++;
     expect(lost).toBeLessThanOrEqual(15);

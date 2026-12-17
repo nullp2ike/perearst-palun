@@ -31,7 +31,9 @@ export interface Ledger {
 }
 
 export function ledger(s: GameState, r: DayResult): Ledger {
-  return { income: dailyIncome(s, r.visitFees, r.fines, r.bonusFees), expenses: dailyExpenses(s) };
+  const expenses = dailyExpenses(s);
+  if (r.ownTests) expenses.splice(3, 0, { id: 'uuringud', label: t('ledger.ownTests'), amount: -r.ownTests });
+  return { income: dailyIncome(s, r.visitFees, r.fines, r.bonusFees), expenses };
 }
 
 export function isPaid(l: LedgerLine, choice: EveningChoice): boolean {

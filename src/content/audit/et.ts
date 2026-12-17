@@ -11,7 +11,6 @@ export const et = {
   'audit.progress': 'Leid {n}/{total}',
   'audit.record': 'Päev {day} · {name} · {stamp}',
   'audit.ask.altkaemaks': 'Teile kingiti {item}. Me teame. Kas soovite midagi lisada?',
-  'audit.ask.eelarve': 'See saatekiri läks üle saatekirjade eelarve. Mis selle vajalikuks tegi?',
   'audit.ask.kiirabi': 'Kiirabi väljakutse maksab meile palju. Mille põhjal te selle tegite?',
   'audit.ask.vale_otsus': 'Siin on teie otsus kahtlane. Millele te tuginesite?',
   'audit.justify': 'Põhjendan:',

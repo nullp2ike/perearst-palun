@@ -279,7 +279,7 @@ describe('lauastseen', () => {
     const s = newGame();
     s.auditRisk = 80;
     s.history = [
-      { day: 3, caseId: 'd3-tiit', stamp: 'kinnita', correct: true, overBudget: true, bribe: false },
+      { day: 9, caseId: 'd9-valve', stamp: 'kiirabi', correct: true, overBudget: false, bribe: false },
       { day: 3, caseId: 'd3-anu', stamp: 'kinnita', correct: false, overBudget: false, bribe: false },
     ];
     const money = s.money;
@@ -287,8 +287,8 @@ describe('lauastseen', () => {
     const done = runAudit(root, s, (st) => saved.push({ answers: st.auditAnswers && [...st.auditAnswers], audits: st.audits }));
     $<HTMLButtonElement>('.au-start')!.click();
     expect($('.hr-progress')!.textContent).toContain('1/2');
-    expect($('.hr-speech')!.textContent).toContain('Tiit');
-    const real = [...root.querySelectorAll<HTMLButtonElement>('.au-opt')].find((b) => b.textContent!.includes('38,9'))!;
+    expect($('.hr-speech')!.textContent).toContain('Valve');
+    const real = [...root.querySelectorAll<HTMLButtonElement>('.au-opt')].find((b) => b.textContent!.includes('süda kiire, ebaregulaarne'))!;
     real.click();
     expect($('.hr-reply')!.classList.contains('ok')).toBe(true);
     $<HTMLButtonElement>('.hr-next')!.click();
