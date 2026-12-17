@@ -9,6 +9,8 @@ export const RULES_D26 = [
   ...RULES_D25,
   t('d26.rules.1'),
   t('d26.rules.2'),
+  t('d26.rules.3'),
+  t('d26.rules.4'),
 ];
 
 const KAIRE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#6c5ce7', pale: true };
@@ -16,6 +18,7 @@ const RAUNO: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, 
 const MIHKEL: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#636e72', pale: true };
 const INGRID: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#00b894', pale: true };
 const LEELO: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'nutt', shirt: '#81ecec', pale: true };
+const EERIK: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#0984e3', pale: true };
 
 export const day26: DayContent = {
   day: 26,
@@ -39,13 +42,15 @@ export const day26: DayContent = {
     t('d26.memo.1'),
     t('d26.memo.2'),
     t('d26.memo.3'),
+    t('d26.memo.5'),
+    t('d26.memo.6'),
   ],
   rules: RULES_D26,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus', 'arevus', 'psyyhika'],
   budget: true,
   patients: [
     {
@@ -74,6 +79,7 @@ export const day26: DayContent = {
         { question: t('d26.kaire.followUps.1.question'), answer: t('d26.kaire.followUps.1.answer'), value: 'abi' },
         { question: t('d26.kaire.followUps.2.question'), answer: t('d26.kaire.followUps.2.answer'), value: 'tühi' },
       ],
+      condition: 'depressioon',
       wrongReason: t('d26.kaire.wrongReason'),
       onWrong: { listSize: -8, burnout: 4 },
       reply: { kinnita: t('d26.kaire.reply.kinnita'), keeldu: t('d26.kaire.reply.keeldu') },
@@ -138,6 +144,7 @@ export const day26: DayContent = {
         { question: t('d26.mihkel.followUps.2.question'), answer: t('d26.mihkel.followUps.2.answer'), value: 'abi' },
       ],
       ai: { text: t('d26.mihkel.ai'), stamp: 'kinnita', diagnosis: 'kurnatus' },
+      condition: 'suitsiid',
       wrongReason: t('d26.mihkel.wrongReason'),
       onCorrect: { flag: 'mihkel_abi' },
       onWrong: { listSize: -15, burnout: 12 },
@@ -199,9 +206,43 @@ export const day26: DayContent = {
         { question: t('d26.leelo.followUps.1.question'), answer: t('d26.leelo.followUps.1.answer'), value: 'abi' },
         { question: t('d26.leelo.followUps.2.question'), answer: t('d26.leelo.followUps.2.answer'), value: 'abi' },
       ],
+      condition: 'labipolemine',
       wrongReason: t('d26.leelo.wrongReason'),
       onWrong: { listSize: -8, burnout: 4 },
       reply: { kinnita: t('d26.leelo.reply.kinnita'), keeldu: t('d26.leelo.reply.keeldu') },
+    },
+    {
+      id: 'd26-eerik',
+      name: 'Eerik Leppik',
+      look: EERIK,
+      wants: t('d26.eerik.wants'),
+      lines: [
+        { text: t('d26.eerik.lines.0.text') },
+        { text: t('d26.eerik.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Eerik Leppik', sex: 'M', born: '1999-04-11', expires: '09.07.2030', photo: photoOf(EERIK) }),
+      ],
+      digilugu: [
+        { date: '2027-01-19', text: t('d26.eerik.digilugu.0.text'), fact: 'dl.emo' },
+      ],
+      exam: {
+        vererohk: { result: t('d26.eerik.exam.vererohk.result') },
+        stetoskoop: { result: t('d26.eerik.exam.stetoskoop.result') },
+        pulsoks: { result: t('d26.eerik.exam.pulsoks.result') },
+      },
+      correct: ['saatekiri'],
+      referral: 'vaimne',
+      diagnosis: 'arevus',
+      condition: 'arevus',
+      followUps: [
+        { question: t('d26.eerik.followUps.0.question'), answer: t('d26.eerik.followUps.0.answer'), value: 'abi' },
+        { question: t('d26.eerik.followUps.1.question'), answer: t('d26.eerik.followUps.1.answer'), value: 'abi' },
+        { question: t('d26.eerik.followUps.2.question'), answer: t('d26.eerik.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d26.eerik.wrongReason'),
+      onWrong: { listSize: -4, burnout: 2 },
+      reply: { saatekiri: t('d26.eerik.reply.saatekiri'), kiirabi: t('d26.eerik.reply.kiirabi'), keeldu: t('d26.eerik.reply.keeldu') },
     },
   ],
   calls: [

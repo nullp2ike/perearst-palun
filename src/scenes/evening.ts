@@ -3,8 +3,10 @@ import type { EveningChoice } from '../rules/economy';
 import { actionsCost, closingBalance, isPaid, ledger, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult } from '../rules/session';
 import type { GameState } from '../state/gameState';
-import { el, esc, fmtMoney } from '../ui';
+import { el, esc, fmtMoney, modal } from '../ui';
 import { t } from '../i18n';
+import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
+import { openConditionCard } from './infoCard';
 
 /**
  * Õhtune arveldus. `persist` kutsutakse kohe pärast õhtu tulemuse rakendamist (enne ööekraani), et lehe uuesti
@@ -39,6 +41,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
             ${actions.length ? `<div class="res-actions">${actions.map((a) => `<label class="ra"><input type="checkbox" data-a="${a.id}"> <b>${esc(a.label)}</b>${a.cost ? ` (${a.cost} €)` : ''}<br><small>${esc(a.desc)}</small></label>`).join('')}</div>` : `<p class="muted">${esc(t('evening.noActions'))}</p>`}
           </div>
           ${r.log.length || day.eveningNote ? `<div class="card log"><h3>${esc(t('evening.events'))}</h3>${day.eveningNote ? `<p>${esc(day.eveningNote)}</p>` : ''}${r.log.map((l) => `<p>• ${esc(l)}</p>`).join('')}</div>` : ''}
+          ${s.seenConditions.length ? `<button class="btn btn-journal">${esc(t('mh.journalButton', { n: s.seenConditions.length }))}</button>` : ''}
           <button class="btn btn-big btn-sleep">${esc(t('evening.sleep'))}</button>
         </div>
       </div>`);
@@ -89,6 +92,8 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       }),
     );
 
+    scene.querySelector('.btn-journal')?.addEventListener('click', () => openJournal(scene, s));
+
     scene.querySelector('.btn-sleep')!.addEventListener('click', () => {
       const notes = settleEvening(s, day, r, choice, chosenActions);
       persist(s);
@@ -103,4 +108,22 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       } else resolve();
     });
   });
+}
+
+/** Teatmik: vastuvõtul kohatud vaimse tervise teemad. */
+function openJournal(root: HTMLElement, s: GameState) {
+  const m = modal(
+    root,
+    `<div class="mh-card"><h2>${esc(t('mh.journalTitle'))}</h2><p>${esc(t(s.seenConditions.length ? 'mh.journalIntro' : 'mh.journalEmpty'))}</p>
+      <ul class="mh-journal">${s.seenConditions.map((id) => `<li><button class="btn btn-small" data-c="${id}">${esc(CONDITIONS[id].title)}</button></li>`).join('')}</ul>
+      <button class="btn btn-mh-close">${esc(t('mh.close'))}</button></div>`,
+    'rules-modal mh-modal',
+  );
+  m.box.querySelectorAll<HTMLButtonElement>('[data-c]').forEach((b) =>
+    b.addEventListener('click', () => {
+      m.close();
+      openConditionCard(root, b.dataset.c as ConditionId, () => openJournal(root, s));
+    }),
+  );
+  m.box.querySelector('.btn-mh-close')!.addEventListener('click', () => m.close());
 }

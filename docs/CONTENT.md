@@ -311,3 +311,21 @@ Paid services: a health certificate (the gun-licence certificate from day 18) ea
 - **Epidemic fee:** stays at 4 € a correct visit until the end of January.
 - **Maie:** if she left on day 17, she can come back on day 27 (`maie_tagasi`: the raised salary, no agency burnout). If her salary was raised, she offers to testify (`maie_tunnistab` gives the `maie` witness against the new `personal` claim).
 - **Arc finales:** Urmas (day 26, post-infarct depression), Oliver (day 27, a bakery job), Endel (day 28, Tramadol on top of his buprenorphine treatment) and Raivo (day 30, on his way to Toompea). Each sets a flag that picks the arc's first fate.
+
+## Mental health (days 26–30, 📘 Teatmik)
+
+Players learn about real conditions and where to get help. The data is in `src/content/mentalHealth.ts`, the text in `src/i18n/et/content/mh.ts`.
+
+- A case with `condition` shows a 📘 button after the decision, never before, because it would give the answer away. The card says what the condition is, what signs to notice and where to get help, with links to real sources and the help lines. Every condition met goes into the evening Teatmik. The ending screen shows 116 123, 116 111, 112 and peaasi.ee.
+- `referral: 'vaimne'`: SAATEKIRI to a mental health nurse or psychologist. It is free (no uuringufond). Use it for anxiety and panic attacks, self-harm without suicidal thoughts, and depression when no sick leave is needed (pensioner, parent at home, pupil).
+- Suicidal thoughts or psychosis → KIIRABI. Memory disorder → neurologist. Eating disorder signs → eating-disorder treatment, and no fitness certificate.
+- Safe messaging: no method details, no blame, and every card points to help. Never invent a phone number or link.
+- Every link must be https and on a host in `tests/mentalHealth.test.ts`. Every condition must be used by at least one case.
+
+Sources, checked 17.12.2026 (update `CHECKED` when you recheck):
+
+- Terviseportaal, „Spetsialistid ja abivõimalused" (https://www.terviseportaal.ee/arstiabi/vaimne-tervis/spetsialistid-ja-abivimalused). The family doctor assesses and refers to a mental health nurse, psychologist-counsellor, clinical psychologist or psychiatrist. A mental health nurse can be seen without a referral. 1220 is 24/7, in Estonian and Russian. 112 is for emergencies.
+- Palun abi (https://www.palunabi.ee/): 116 123 counsellors 10–24 and chaplains 16–02 daily; 116 006 victim support 24/7 (Estonian, Russian, English).
+- Peaasi.ee „Suitsiid": Eluliin 655 8088 (Estonian) and 655 5688 (Russian), daily 19–07. Topic pages for depression, anxiety, postpartum depression, eating disorders, self-harm, psychosis, addiction, burnout, loneliness and the crisis plan. Free counselling for ages 12–26 (https://peaasi.ee/noustamisteenused/).
+- Lasteabi (https://www.lasteabi.ee/): 116 111, 24/7, free.
+- MTÜ Elu Dementsusega (https://eludementsusega.ee/): support for people with dementia and their families.

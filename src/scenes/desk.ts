@@ -11,6 +11,8 @@ import { LATE_BURNOUT } from '../rules/inbox';
 import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
+import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
+import { openConditionCard } from './infoCard';
 
 export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getScale: () => number): Promise<DayResult> {
   return new Promise((resolve) => {
@@ -769,7 +771,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       setInspect(false);
       stampBtns.forEach((x) => (x.disabled = true));
       const wasMessage = ses.isMessage;
-      const { overBudget, ownCost, vaccine, citation: cite, invited } = ses.decide(stamp, chosenDx || undefined);
+      const { overBudget, ownCost, vaccine, citation: cite, invited, condition } = ses.decide(stamp, chosenDx || undefined);
       if (invited) flash(scene, t('inbox.invited'), 'neutral');
       if (overBudget) flash(scene, t('desk.overBudget', { n: ownCost }), 'neutral');
       if (vaccine === 'wasted') flash(scene, t('vaccine.wasted'), 'bad');
@@ -806,6 +808,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           if (dxSel) dxSel.value = '';
           renderDigilugu();
           if (cite) citation(cite);
+          if (condition) infoSlip(condition);
           hud();
         }, 450);
       }, 1100);
@@ -819,6 +822,25 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const kill = () => slip.remove();
       slip.addEventListener('click', kill);
       setTimeout(kill, 7000);
+    }
+
+    /** Vaimse tervise teema: pärast otsust saab lugeda, mis haigus see oli ja kust päriselt abi saab. */
+    function infoSlip(id: ConditionId) {
+      scene.querySelector('.mh-slip')?.remove();
+      const slip = el(`<div class="mh-slip"><button class="btn btn-mh">${esc(t('mh.button', { title: CONDITIONS[id].title }))}</button><button class="btn btn-small btn-mh-x" aria-label="×">×</button></div>`);
+      scene.appendChild(slip);
+      const timer = setTimeout(() => slip.remove(), 15000);
+      slip.querySelector('.btn-mh-x')!.addEventListener('click', () => {
+        clearTimeout(timer);
+        slip.remove();
+      });
+      slip.querySelector('.btn-mh')!.addEventListener('click', () => {
+        clearTimeout(timer);
+        slip.remove();
+        const wasPaused = paused;
+        paused = true;
+        openConditionCard(scene, id, () => (paused = wasPaused));
+      });
     }
 
     function finish() {

@@ -1,4 +1,5 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
+import type { ConditionId } from '../content/mentalHealth';
 import type { DayContent, Diagnosis, Discrepancy, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply } from '../content/types';
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
 import { t } from '../i18n';
@@ -89,6 +90,8 @@ export interface DecideResult {
   citation?: Citation;
   /** Kiri: patsient kutsuti homseks vastuvõtule. */
   invited?: boolean;
+  /** Vaimse tervise teema: desk näitab „Loe lähemalt" kaarti. */
+  condition?: ConditionId;
 }
 
 export class DaySession {
@@ -632,7 +635,10 @@ export class DaySession {
       this.s.month.correct++;
     } else this.s.stats.wrong++;
     const citation = verdict.correct ? undefined : this.cite(c.name, verdict.reason ?? t('desk.violation'), !!message);
-    return { verdict, overBudget, ownCost, vaccine, citation };
+    // Vaimse tervise teatmik: pärast otsust (mitte enne, see reedaks vastuse) saab haiguse kohta lugeda.
+    const condition = c.condition;
+    if (condition && !this.s.seenConditions.includes(condition)) this.s.seenConditions.push(condition);
+    return { verdict, overBudget, ownCost, vaccine, citation, condition };
   }
 
   /**

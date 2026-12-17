@@ -18,6 +18,8 @@ const KERSTI: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.punane
 const MART: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#0984e3' };
 
 const TIIA: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#e17055' };
+const HELMI: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#74b9ff', glasses: true };
+const HANNA: Look = { sex: 'N', age: 'teismeline', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#dfe6e9', pale: true };
 
 export const day28: DayContent = {
   day: 28,
@@ -45,7 +47,7 @@ export const day28: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus', 'arevus', 'psyyhika'],
   budget: true,
   patients: [
     {
@@ -241,6 +243,76 @@ export const day28: DayContent = {
       wrongReason: t('d28.tiia.wrongReason'),
       onWrong: { auditRisk: 4 },
       reply: { keeldu: t('d28.tiia.reply.keeldu'), kinnita: t('d28.tiia.reply.kinnita') },
+    },
+    {
+      id: 'd28-helmi',
+      name: 'Helmi Kütt',
+      look: HELMI,
+      companion: t('d28.helmi.companion'),
+      wants: t('d28.helmi.wants'),
+      lines: [
+        { text: t('d28.helmi.lines.0.text') },
+        { text: t('d28.helmi.lines.1.text'), byPatient: true },
+      ],
+      documents: [
+        idCard({ name: 'Helmi Kütt', sex: 'N', born: '1940-11-03', expires: '05.06.2029', photo: photoOf(HELMI) }),
+        { kind: 'muu', title: t('d28.helmi.documents.1.title'), fields: [{ label: t('d28.helmi.documents.1.fields.0.label'), value: t('d28.helmi.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d28.helmi.documents.1.fields.1.label'), value: t('d28.helmi.documents.1.fields.1.value'), fact: 'malu.sonad' }, { label: t('d28.helmi.documents.1.fields.2.label'), value: t('d28.helmi.documents.1.fields.2.value'), fact: 'malu.kell' }, { label: t('d28.helmi.documents.1.fields.3.label'), value: t('d28.helmi.documents.1.fields.3.value') }] },
+      ],
+      digilugu: [
+        { date: '2026-11-20', text: t('d28.helmi.digilugu.0.text'), fact: 'dl.analuus' },
+      ],
+      exam: {
+        vererohk: { result: t('d28.helmi.exam.vererohk.result') },
+        kraadiklaas: { result: t('d28.helmi.exam.kraadiklaas.result') },
+        pulsoks: { result: t('d28.helmi.exam.pulsoks.result') },
+      },
+      correct: ['saatekiri'],
+      referral: 'eriarst',
+      diagnosis: 'psyyhika',
+      condition: 'dementsus',
+      followUps: [
+        { question: t('d28.helmi.followUps.0.question'), answer: t('d28.helmi.followUps.0.answer'), value: 'abi', byPatient: true },
+        { question: t('d28.helmi.followUps.1.question'), answer: t('d28.helmi.followUps.1.answer'), value: 'abi' },
+        { question: t('d28.helmi.followUps.2.question'), answer: t('d28.helmi.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d28.helmi.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { saatekiri: t('d28.helmi.reply.saatekiri'), kinnita: t('d28.helmi.reply.kinnita'), keeldu: t('d28.helmi.reply.keeldu') },
+    },
+    {
+      id: 'd28-hanna',
+      name: 'Hanna Toomik',
+      look: HANNA,
+      companion: t('d28.hanna.companion'),
+      wants: t('d28.hanna.wants'),
+      lines: [
+        { text: t('d28.hanna.lines.0.text'), byPatient: true },
+        { text: t('d28.hanna.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Hanna Toomik', sex: 'N', born: '2010-09-14', expires: '14.09.2030', photo: photoOf(HANNA) }),
+        { kind: 'muu', title: t('d28.hanna.documents.1.title'), fields: [{ label: t('d28.hanna.documents.1.fields.0.label'), value: t('d28.hanna.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d28.hanna.documents.1.fields.1.label'), value: t('d28.hanna.documents.1.fields.1.value') }, { label: t('d28.hanna.documents.1.fields.2.label'), value: t('d28.hanna.documents.1.fields.2.value') }, { label: t('d28.hanna.documents.1.fields.3.label'), value: t('d28.hanna.documents.1.fields.3.value'), fact: 'kaal.nyyd' }] },
+      ],
+      digilugu: [
+        { date: '2026-05-12', text: t('d28.hanna.digilugu.0.text'), fact: 'kaal.enne' },
+      ],
+      exam: {
+        vererohk: { result: t('d28.hanna.exam.vererohk.result'), fact: 'exam.pulss' },
+        kraadiklaas: { result: t('d28.hanna.exam.kraadiklaas.result') },
+        stetoskoop: { result: t('d28.hanna.exam.stetoskoop.result') },
+      },
+      correct: ['saatekiri'],
+      referral: 'eriarst',
+      diagnosis: 'psyyhika',
+      condition: 'soomishaire',
+      followUps: [
+        { question: t('d28.hanna.followUps.0.question'), answer: t('d28.hanna.followUps.0.answer'), value: 'abi', byPatient: true },
+        { question: t('d28.hanna.followUps.1.question'), answer: t('d28.hanna.followUps.1.answer'), value: 'abi', byPatient: true },
+        { question: t('d28.hanna.followUps.2.question'), answer: t('d28.hanna.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d28.hanna.wrongReason'),
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { saatekiri: t('d28.hanna.reply.saatekiri'), kinnita: t('d28.hanna.reply.kinnita'), keeldu: t('d28.hanna.reply.keeldu') },
     },
   ],
   calls: [

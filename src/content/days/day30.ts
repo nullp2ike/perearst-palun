@@ -39,7 +39,7 @@ export const day30: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus', 'arevus', 'psyyhika'],
   budget: true,
   patients: [
     {
@@ -68,6 +68,7 @@ export const day30: DayContent = {
         { question: t('d30.aili.followUps.1.question'), answer: t('d30.aili.followUps.1.answer'), value: 'abi' },
         { question: t('d30.aili.followUps.2.question'), answer: t('d30.aili.followUps.2.answer'), value: 'tühi' },
       ],
+      condition: 'labipolemine',
       wrongReason: t('d30.aili.wrongReason'),
       onWrong: { listSize: -8, burnout: 4 },
       reply: { kinnita: t('d30.aili.reply.kinnita'), keeldu: t('d30.aili.reply.keeldu') },

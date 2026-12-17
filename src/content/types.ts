@@ -1,4 +1,5 @@
 import type { Sex } from '../rules/idCode';
+import type { ConditionId } from './mentalHealth';
 
 /**
  * Otsus. `ekonsult`: perearst küsib eriarstilt e-konsultatsiooni (päevast 13).
@@ -6,7 +7,7 @@ import type { Sex } from '../rules/idCode';
  */
 export type Stamp = 'kinnita' | 'keeldu' | 'saatekiri' | 'kiirabi' | 'ekonsult' | 'vastuvott';
 export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel' | 'nagemine' | 'pulsoks' | 'kiirtest' | 'streptotest';
-export type Diagnosis = 'terve' | 'viirus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument' | 'ennetus' | 'angiin' | 'kurnatus';
+export type Diagnosis = 'terve' | 'viirus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument' | 'ennetus' | 'angiin' | 'kurnatus' | 'arevus' | 'psyyhika';
 
 export interface Look {
   sex: Sex;
@@ -242,9 +243,14 @@ export interface PatientCase {
   ifNotFlag?: string;
   /**
    * Mida SAATEKIRI tähendab: `uuring` (röntgen, MRT, analüüs) maksab perearsti uuringufondist,
-   * `eriarst` maksab Tervisekassa otse. Vaikimisi eriarst, kui patsient tõi saatekirja soovi, muidu uuring.
+   * `eriarst` maksab Tervisekassa otse, `vaimne` (vaimse tervise õde, psühholoog) samuti. Vaikimisi eriarst, kui patsient tõi saatekirja soovi, muidu uuring.
    */
-  referral?: 'uuring' | 'eriarst';
+  referral?: 'uuring' | 'eriarst' | 'vaimne';
+  /**
+   * Vaimse tervise teema (vt content/mentalHealth.ts): pärast otsust saab mängija lugeda, mis haigus see on ja kust
+   * päriselt abi saab. Kaart läheb teatmikku.
+   */
+  condition?: ConditionId;
   /** Tuli ilma ajata: pole hommikuses järjekorras, vaid jõuab ootesaali päeva jooksul. */
   walkIn?: WalkIn;
   /**

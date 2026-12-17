@@ -1,4 +1,5 @@
 import type { Diagnosis, Effects, Stamp } from '../content/types';
+import type { ConditionId } from '../content/mentalHealth';
 
 export interface FamilyState {
   hungry: number; // päevi järjest söömata
@@ -47,6 +48,8 @@ export interface GameState {
   audits: number;
   /** Mängu seeme juhuslikele sündmustele (src/rules/noShow.ts). 0: juhuslikke sündmusi pole. */
   seed: number;
+  /** Vaimse tervise teatmik: haigused, mida mängija on vastuvõtul kohanud (vt content/mentalHealth.ts). */
+  seenConditions: ConditionId[];
   /** Pooleli auditi senised vastused (salvestatakse kohe, et lehe uuesti laadimine ei laseks vastust muuta). */
   auditAnswers?: AuditAnswer[];
 }
@@ -84,6 +87,7 @@ export function newGame(seed = 0): GameState {
     flags: [],
     vaccines: 0,
     vaccineWaiting: [],
+    seenConditions: [],
     family: { hungry: 0, cold: 0, childSick: false, childMedsGiven: false },
     rebooked: [],
     month: emptyMonth(),

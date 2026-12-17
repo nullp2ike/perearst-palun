@@ -19,7 +19,7 @@ export interface Verdict {
 export const TEST_COST = 60;
 
 /** Kas SAATEKIRI on uuring (maksab uuringufondist) või eriarsti saatekiri (maksab Tervisekassa). */
-export function referralKind(c: PatientCase): 'uuring' | 'eriarst' {
+export function referralKind(c: PatientCase): 'uuring' | 'eriarst' | 'vaimne' {
   return c.referral ?? (c.documents.some((d) => d.kind === 'saatekiri_soov') ? 'eriarst' : 'uuring');
 }
 

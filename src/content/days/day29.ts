@@ -15,6 +15,7 @@ const LIIS: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, h
 const PEETER: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#7f8c8d', beard: true };
 const RUTT: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'nutt', shirt: '#e17055' };
 const JANAR: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#e0218a' };
+const MIKK: Look = { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#2d3436' };
 
 export const day29: DayContent = {
   day: 29,
@@ -42,7 +43,7 @@ export const day29: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus', 'arevus', 'psyyhika'],
   budget: true,
   patients: [
     {
@@ -130,6 +131,7 @@ export const day29: DayContent = {
         { question: t('d29.liis.followUps.2.question'), answer: t('d29.liis.followUps.2.answer'), value: 'abi' },
       ],
       ai: { text: t('d29.liis.ai'), stamp: 'saatekiri' },
+      condition: 'arevus',
       wrongReason: t('d29.liis.wrongReason'),
       onWrong: { auditRisk: 4 },
       reply: { keeldu: t('d29.liis.reply.keeldu') },
@@ -225,6 +227,37 @@ export const day29: DayContent = {
       wrongReason: t('d29.janar.wrongReason'),
       onWrong: { auditRisk: 4 },
       reply: { keeldu: t('d29.janar.reply.keeldu') },
+    },
+    {
+      id: 'd29-mikk',
+      name: 'Mikk Hunt',
+      look: MIKK,
+      wants: t('d29.mikk.wants'),
+      lines: [
+        { text: t('d29.mikk.lines.0.text') },
+        { text: t('d29.mikk.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Mikk Hunt', sex: 'M', born: '2010-03-27', expires: '27.03.2030', photo: photoOf(MIKK) }),
+        { kind: 'muu', title: t('d29.mikk.documents.1.title'), fields: [{ label: t('d29.mikk.documents.1.fields.0.label'), value: t('d29.mikk.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d29.mikk.documents.1.fields.1.label'), value: t('d29.mikk.documents.1.fields.1.value') }, { label: t('d29.mikk.documents.1.fields.2.label'), value: t('d29.mikk.documents.1.fields.2.value') }] },
+      ],
+      exam: {
+        vererohk: { result: t('d29.mikk.exam.vererohk.result'), fact: 'exam.armid' },
+        kraadiklaas: { result: t('d29.mikk.exam.kraadiklaas.result') },
+        stetoskoop: { result: t('d29.mikk.exam.stetoskoop.result') },
+      },
+      correct: ['saatekiri'],
+      referral: 'vaimne',
+      diagnosis: 'psyyhika',
+      condition: 'enesevigastamine',
+      followUps: [
+        { question: t('d29.mikk.followUps.0.question'), answer: t('d29.mikk.followUps.0.answer'), value: 'abi' },
+        { question: t('d29.mikk.followUps.1.question'), answer: t('d29.mikk.followUps.1.answer'), value: 'abi' },
+        { question: t('d29.mikk.followUps.2.question'), answer: t('d29.mikk.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d29.mikk.wrongReason'),
+      onWrong: { listSize: -6, burnout: 4 },
+      reply: { saatekiri: t('d29.mikk.reply.saatekiri'), kinnita: t('d29.mikk.reply.kinnita'), keeldu: t('d29.mikk.reply.keeldu'), kiirabi: t('d29.mikk.reply.kiirabi') },
     },
   ],
   calls: [

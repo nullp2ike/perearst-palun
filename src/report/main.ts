@@ -10,6 +10,7 @@ import { DIAGNOSIS_LABEL, STAMP_LABEL, TOOL_LABEL } from '../content/reference';
 import type { Effects, PatientCase, PhoneCall, Stamp } from '../content/types';
 import { BASE_FEE, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, FUND, QUALITY } from '../rules/economy';
 import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
+import { CHECKED, CONDITIONS, HELPLINES } from '../content/mentalHealth';
 import { AI_BLIND_FLAG, AI_FROM_DAY, aiRight } from '../rules/ai';
 import { canInvite, EKONSULT_COST, EKONSULT_FROM_DAY, INBOX_CLOCK_SPEED, INBOX_FROM_DAY, LATE_BURNOUT, remoteCorrect, UNANSWERED_PENALTY, VISITS_END, visitsEnd } from '../rules/inbox';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, RESCHEDULE_FROM_DAY, WAITED_TOO_LONG } from '../rules/reschedule';
@@ -44,6 +45,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
   const counselled = cases.filter((x) => x.c.hesitant && x.c.hesitant.topic !== 'vaktsiin');
   const aiCases = cases.filter((x) => x.c.ai);
   const messages = cases.filter((x) => x.c.remote);
+  const mhCases = cases.filter((x) => x.c.condition);
   const aiWrong = aiCases.filter((x) => !aiRight(x.c));
   const vaccineAsks = cases.filter((x) => x.c.vaccine);
   const calls: { day: number; call: PhoneCall; arc?: Arc }[] = DAYS.flatMap((d) =>
@@ -241,13 +243,14 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     const ekons = c.correct.includes('ekonsult') || r?.correct?.includes('ekonsult') ? `<span class="muted">e-konsult: ${EKONSULT_COST} € from the uuringufond</span>` : '';
     const dayDate = DAYS.find((d) => d.day === day)!.date;
     const canWait = !c.walkIn && !isAcute(c, dayDate) ? '<span class="muted">can wait: gets a new time if not seen</span>' : '';
-    const note = [cond, msg, ekons, walkIn, r ? '' : canWait, vaccine, persuade, ai].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
+    const mh = c.condition ? `<span class="muted">📘 info card: ${esc(CONDITIONS[c.condition].title)}</span>` : '';
+    const note = [cond, msg, ekons, mh, walkIn, r ? '' : canWait, vaccine, persuade, ai].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
     const checks = [
       c.discrepancies?.length ? `${c.discrepancies.length} lie${c.discrepancies.length > 1 ? 's' : ''}` : '',
       c.exam ? Object.keys(c.exam).map((t) => TOOL_LABEL[t as keyof typeof TOOL_LABEL].icon).join('') : '',
       c.bribe ? 'bribe' : '',
     ].filter(Boolean).join(' · ');
-    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}${c.language ? `, speaks ${c.language === 'vene' ? 'Russian' : 'English'}` : ''}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.correct.includes('saatekiri') ? `<small>${referralKind(c) === 'uuring' ? 'test, from the fund' : 'specialist, free'}</small>` : ''}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</td><td>${checks}</td><td>${fuList(c)}</td><td>${note}</td><td>${outcomes(c)}</td></tr>`;
+    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}${c.language ? `, speaks ${c.language === 'vene' ? 'Russian' : 'English'}` : ''}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.correct.includes('saatekiri') ? `<small>${{ uuring: 'test, from the fund', eriarst: 'specialist, free', vaimne: 'mental health nurse / psychologist, free' }[referralKind(c)]}</small>` : ''}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</td><td>${checks}</td><td>${fuList(c)}</td><td>${note}</td><td>${outcomes(c)}</td></tr>`;
   };
   const renderCases = () => {
     const day = ($('fDay') as HTMLSelectElement).value;
@@ -385,6 +388,14 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Simulator', 'an 80%-right player who checks the AI (uses only suggestions that pass their own exam) survives more often than without it; one who follows it blindly much less often'],
       ['MegaKliinik', 'MegaDoc TI with an unqualified "health assistant" (Tanel Lindmäe, 2-week course) who confirms its decisions without a doctor: his arc, two hearing documents and a witness'],
       ...aiWrong.map(({ day, c }) => [`D${day} wrong`, `${c.name}: suggests ${STAMP_LABEL[c.ai!.stamp]}, right is ${c.correct.map((x) => STAMP_LABEL[x]).join(' / ')}`] as [string, string]),
+    ]],
+    ['Mental health (📘 Teatmik)', [
+      ['When', 'from day 26 (memo and rules): EST-Q, sick leave for depression or burnout, emergency for suicidal thoughts or psychosis, and a free referral to a mental health nurse or psychologist when no sick leave is needed'],
+      ['Info card', 'after the decision (never before: it would give the answer away), a 📘 button opens a card on the condition: what it is, signs, where to get help, links to real sources and the help lines. The clock stops while it is open'],
+      ['Teatmik', 'every condition met goes into the evening 📘 Teatmik, which can be reread. The ending screen shows 116 123, 116 111, 112 and peaasi.ee'],
+      ['Sources', `Peaasi.ee topic pages, Terviseportaal (mental health specialists), Palun abi, Lasteabi, MTÜ Elu Dementsusega; numbers checked ${CHECKED}`],
+      ['Help lines', HELPLINES.map((h) => `${h.number} ${h.name} (${h.hours})`).join(' · ')],
+      ...mhCases.map(({ day, c }) => [`D${day}`, `${c.name}: ${CONDITIONS[c.condition!].title}`] as [string, string]),
     ]],
     ['Mistakes', [['Citations', `first 2 per day: warning; then ${citationFine(2)} € each (wrong answers to messages: warning only, not counted)`], ['Burnout', '+4 every day, more from hunger and a sick child']]],
   ];

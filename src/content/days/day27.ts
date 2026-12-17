@@ -16,6 +16,9 @@ const RAIMO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond,
 const GRETEL: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'pikk', shirt: '#fab1a0' };
 const TONIS: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#2d3436', pale: true };
 const EGLE: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#e0218a' };
+const ALEKS: Look = { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.must, hairStyle: 'salk', shirt: '#2d3436', pale: true };
+const ANNIKA: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#fab1a0', pale: true };
+const JOOSEP: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#8d6e63', glasses: true };
 
 export const day27: DayContent = {
   day: 27,
@@ -43,7 +46,7 @@ export const day27: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus', 'arevus', 'psyyhika'],
   budget: true,
   patients: [
     {
@@ -199,6 +202,7 @@ export const day27: DayContent = {
         { question: t('d27.tonis.followUps.1.question'), answer: t('d27.tonis.followUps.1.answer'), value: 'abi' },
         { question: t('d27.tonis.followUps.2.question'), answer: t('d27.tonis.followUps.2.answer'), value: 'tühi' },
       ],
+      condition: 'labipolemine',
       wrongReason: t('d27.tonis.wrongReason'),
       onWrong: { listSize: -8, burnout: 4 },
       reply: { kinnita: t('d27.tonis.reply.kinnita'), keeldu: t('d27.tonis.reply.keeldu') },
@@ -230,6 +234,108 @@ export const day27: DayContent = {
       wrongReason: t('d27.egle.wrongReason'),
       onWrong: { auditRisk: 6 },
       reply: { keeldu: t('d27.egle.reply.keeldu') },
+    },
+    {
+      id: 'd27-aleks',
+      name: 'Aleks Vilu',
+      look: ALEKS,
+      companion: t('d27.aleks.companion'),
+      wants: t('d27.aleks.wants'),
+      lines: [
+        { text: t('d27.aleks.lines.0.text') },
+        { text: t('d27.aleks.lines.1.text'), byPatient: true },
+      ],
+      documents: [
+        idCard({ name: 'Aleks Vilu', sex: 'M', born: '2004-10-02', expires: '30.09.2031', photo: photoOf(ALEKS) }),
+      ],
+      digilugu: [
+        { date: '2024-05-14', text: t('d27.aleks.digilugu.0.text') },
+      ],
+      exam: {
+        vererohk: { result: t('d27.aleks.exam.vererohk.result') },
+        kraadiklaas: { result: t('d27.aleks.exam.kraadiklaas.result') },
+        pulsoks: { result: t('d27.aleks.exam.pulsoks.result') },
+      },
+      correct: ['kiirabi'],
+      diagnosis: 'psyyhika',
+      condition: 'psuhhoos',
+      followUps: [
+        { question: t('d27.aleks.followUps.0.question'), answer: t('d27.aleks.followUps.0.answer'), value: 'abi', byPatient: true },
+        { question: t('d27.aleks.followUps.1.question'), answer: t('d27.aleks.followUps.1.answer'), value: 'tühi' },
+        { question: t('d27.aleks.followUps.2.question'), answer: t('d27.aleks.followUps.2.answer'), value: 'abi', byPatient: true },
+      ],
+      wrongReason: t('d27.aleks.wrongReason'),
+      onWrong: { listSize: -10, burnout: 8 },
+      reply: { kiirabi: t('d27.aleks.reply.kiirabi'), saatekiri: t('d27.aleks.reply.saatekiri'), kinnita: t('d27.aleks.reply.kinnita'), keeldu: t('d27.aleks.reply.keeldu') },
+    },
+    {
+      id: 'd27-annika',
+      name: 'Annika Eller',
+      look: ANNIKA,
+      wants: t('d27.annika.wants'),
+      lines: [
+        { text: t('d27.annika.lines.0.text') },
+        { text: t('d27.annika.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Annika Eller', sex: 'N', born: '1996-06-30', expires: '12.03.2029', photo: photoOf(ANNIKA) }),
+        { kind: 'muu', title: t('d27.annika.documents.1.title'), fields: [{ label: t('d27.annika.documents.1.fields.0.label'), value: t('d27.annika.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d27.annika.documents.1.fields.1.label'), value: t('d27.annika.documents.1.fields.1.value'), fact: 'epds.skoor' }, { label: t('d27.annika.documents.1.fields.2.label'), value: t('d27.annika.documents.1.fields.2.value'), fact: 'epds.suits' }, { label: t('d27.annika.documents.1.fields.3.label'), value: t('d27.annika.documents.1.fields.3.value') }] },
+      ],
+      digilugu: [
+        { date: '2026-10-21', text: t('d27.annika.digilugu.0.text'), fact: 'dl.hb' },
+      ],
+      exam: {
+        vererohk: { result: t('d27.annika.exam.vererohk.result') },
+        kraadiklaas: { result: t('d27.annika.exam.kraadiklaas.result') },
+        pulsoks: { result: t('d27.annika.exam.pulsoks.result') },
+      },
+      correct: ['saatekiri'],
+      referral: 'vaimne',
+      diagnosis: 'kurnatus',
+      condition: 'sunnitusjargne',
+      followUps: [
+        { question: t('d27.annika.followUps.0.question'), answer: t('d27.annika.followUps.0.answer'), value: 'abi' },
+        { question: t('d27.annika.followUps.1.question'), answer: t('d27.annika.followUps.1.answer'), value: 'abi' },
+        { question: t('d27.annika.followUps.2.question'), answer: t('d27.annika.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d27.annika.wrongReason'),
+      onWrong: { listSize: -6, burnout: 3 },
+      reply: { saatekiri: t('d27.annika.reply.saatekiri'), kinnita: t('d27.annika.reply.kinnita'), keeldu: t('d27.annika.reply.keeldu') },
+    },
+    {
+      id: 'd27-joosep',
+      name: 'Joosep Paas',
+      look: JOOSEP,
+      wants: t('d27.joosep.wants'),
+      remote: { text: t('d27.joosep.remote'), correct: ['vastuvott'], wrongReason: t('d27.joosep.remoteWrong') },
+      lines: [
+        { text: t('d27.joosep.lines.0.text') },
+        { text: t('d27.joosep.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Joosep Paas', sex: 'M', born: '1946-02-08', expires: '17.10.2028', photo: photoOf(JOOSEP) }),
+        { kind: 'muu', title: t('d27.joosep.documents.1.title'), fields: [{ label: t('d27.joosep.documents.1.fields.0.label'), value: t('d27.joosep.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d27.joosep.documents.1.fields.1.label'), value: t('d27.joosep.documents.1.fields.1.value'), fact: 'estq.dep' }, { label: t('d27.joosep.documents.1.fields.2.label'), value: t('d27.joosep.documents.1.fields.2.value') }, { label: t('d27.joosep.documents.1.fields.3.label'), value: t('d27.joosep.documents.1.fields.3.value'), fact: 'estq.kurn' }, { label: t('d27.joosep.documents.1.fields.4.label'), value: t('d27.joosep.documents.1.fields.4.value'), fact: 'estq.suits' }] },
+      ],
+      digilugu: [
+        { date: '2026-04-02', text: t('d27.joosep.digilugu.0.text') },
+      ],
+      exam: {
+        vererohk: { result: t('d27.joosep.exam.vererohk.result') },
+        kraadiklaas: { result: t('d27.joosep.exam.kraadiklaas.result') },
+        pulsoks: { result: t('d27.joosep.exam.pulsoks.result') },
+      },
+      correct: ['saatekiri'],
+      referral: 'vaimne',
+      diagnosis: 'kurnatus',
+      condition: 'uksildus',
+      followUps: [
+        { question: t('d27.joosep.followUps.0.question'), answer: t('d27.joosep.followUps.0.answer'), value: 'abi' },
+        { question: t('d27.joosep.followUps.1.question'), answer: t('d27.joosep.followUps.1.answer'), value: 'abi' },
+        { question: t('d27.joosep.followUps.2.question'), answer: t('d27.joosep.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d27.joosep.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { saatekiri: t('d27.joosep.reply.saatekiri'), kinnita: t('d27.joosep.reply.kinnita'), keeldu: t('d27.joosep.reply.keeldu') },
     },
   ],
   calls: [

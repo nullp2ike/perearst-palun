@@ -526,3 +526,21 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .au-opt { width: 100%; }
 .mobile .au-face { width: 64px; }
 .mobile .au-face svg { width: 56px; height: 56px; }
+
+/* Vaimse tervise teatmik */
+.mh-slip { position: absolute; right: 24px; bottom: 100px; z-index: 710; display: flex; gap: 6px; animation: print .5s ease-out; }
+.mh-slip .btn-mh { background: var(--blue); color: #fff; box-shadow: 0 6px 16px #0004; }
+.mobile .mh-slip { right: 8px; left: 8px; bottom: 285px; }
+.mobile .mh-slip .btn-mh { flex: 1; }
+.mh-card h2 { margin-top: 0; }
+.mh-card h3 { margin: 14px 0 4px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--green-d); }
+.mh-card p { margin: 0; line-height: 1.45; }
+.mh-links, .mh-lines { margin: 0; padding-left: 18px; line-height: 1.6; }
+.mh-links a { color: var(--blue); }
+.mh-lines { list-style: none; padding-left: 0; }
+.mh-num { display: inline-block; min-width: 82px; font-weight: 700; color: var(--red); text-decoration: none; font-variant-numeric: tabular-nums; }
+.mh-note { margin-top: 14px !important; font-size: 13px; color: #6b6b6b; }
+.mh-card .btn-mh-close { margin-top: 14px; }
+.mh-modal { user-select: text; }
+.mh-journal li { margin: 4px 0; }
+.ending-help { margin-top: 14px; font-size: 14px; line-height: 1.5; color: #6b6b6b; }

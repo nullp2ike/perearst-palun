@@ -58,11 +58,12 @@ export function runEnding(root: HTMLElement, id: string, s: GameState): Promise<
               ({ fate, outcome }) => `<div class="fate fate-${outcome.tone}"><div class="fate-face">${patientSvg(fate.look)}</div><div><b>${esc(fate.who)}</b><p>${esc(outcome.text)}</p></div></div>`,
             )
             .join('')}</div>` : ''}
-          <button class="btn btn-big">${esc(t('ending.again'))}</button>
+          <button class="btn btn-big btn-again">${esc(t('ending.again'))}</button>
+          <p class="ending-help">${esc(t('mh.endingHelp'))} <a href="https://peaasi.ee/" target="_blank" rel="noopener noreferrer">peaasi.ee</a></p>
         </div>
       </div>`);
     root.appendChild(scene);
-    scene.querySelector('button')!.addEventListener('click', () => {
+    scene.querySelector('.btn-again')!.addEventListener('click', () => {
       scene.remove();
       resolve();
     });

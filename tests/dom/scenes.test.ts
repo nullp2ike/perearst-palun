@@ -486,6 +486,46 @@ describe('arvutitöö', () => {
   });
 });
 
+describe('vaimse tervise teatmik', () => {
+  it('pärast otsust saab haiguse kohta lugeda; teatmik jääb õhtuks alles', async () => {
+    const base = DAYS[26];
+    const annika = base.patients.find((p) => p.id === 'd27-annika')!;
+    const day: DayContent = { ...base, calls: [], patients: [annika] };
+    const s = newGame();
+    s.day = day.day;
+    const done = runDesk(root, s, day, () => 1);
+    wait(100);
+    $('.btn-next')!.click();
+    wait(1500);
+    expect($('.mh-slip'), 'enne otsust ei reedeta').toBeNull();
+    stamp(day, annika);
+    expect(s.seenConditions).toEqual(['sunnitusjargne']);
+    $('.btn-mh')!.click();
+    const card = $('.mh-modal')!;
+    expect(card.textContent).toContain(t('mh.sunnitusjargne.title'));
+    expect(card.textContent).toContain('116 123');
+    const links = [...card.querySelectorAll<HTMLAnchorElement>('.mh-links a')];
+    expect(links.map((a) => a.href)).toContain('https://peaasi.ee/sunnitusjargne-depressioon/');
+    for (const a of links) {
+      expect(a.target).toBe('_blank');
+      expect(a.rel).toContain('noopener');
+    }
+    card.querySelector<HTMLButtonElement>('.btn-mh-close')!.click();
+    expect($('.mh-modal')).toBeNull();
+    $('.btn-home')?.click();
+    const r = await done;
+    const eve = runEvening(root, s, day, r);
+    $('.btn-journal')!.click();
+    $('.mh-journal [data-c="sunnitusjargne"]')!.click();
+    expect($('.mh-modal')!.textContent).toContain(t('mh.sunnitusjargne.what'));
+    $('.btn-mh-close')!.click();
+    $('.btn-mh-close')!.click();
+    $('.btn-sleep')!.click();
+    root.querySelector<HTMLButtonElement>('.night-box button')?.click();
+    await eve;
+  });
+});
+
 describe('terve mäng', () => {
   it('päris stseenidega veatu läbimäng annab sama tulemuse kui simulaatori kiire veatu mängija', async () => {
     const s = newGame(1); // sama seeme mis simulaatoril: samad patsiendid jäävad tulemata
