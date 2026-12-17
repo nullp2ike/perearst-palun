@@ -565,7 +565,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       dialog.innerHTML = '';
       dialog.classList.remove('translated');
       hud();
-      if (isMobile()) clearSlips();
+      clearSlips();
       const visit = ++visitSeq;
       const live = () => visit === visitSeq && !!current;
       setTimeout(() => {
@@ -613,7 +613,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (opened.late) say('maie', t('inbox.lateNote', { b: LATE_BURNOUT }));
       say('patsient', m.remote!.text, undefined, undefined, m.name);
       hud();
-      if (isMobile()) clearSlips();
+      clearSlips();
       const visit = ++visitSeq;
       const live = () => visit === visitSeq && !!current;
       setTimeout(() => {
@@ -664,6 +664,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         if (!current || busy) return;
         say('arst', vaccine ? t('vaccine.offerLine') : t(`counsel.line.${topic}`));
         say('patsient', h.worry, undefined, undefined, current.companion);
+        // Vastusevariantide ajaks lisaküsimused peitu: muidu surutakse dialoog (ja patsiendi mure) üherealiseks.
+        followBox.classList.add('hidden');
         vacBox.innerHTML = `<div class="fu-head">${esc(t('vaccine.head'))}</div>${h.options.map((o, i) => `<button class="btn fu vo" data-i="${i}">${esc(o.text)}</button>`).join('')}`;
         vacBox.querySelectorAll<HTMLButtonElement>('.vo').forEach((b) =>
           b.addEventListener('click', () => {
@@ -678,6 +680,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
             if (r.vaccinated && !maieLeft) say('maie', t(r.vaccinated === 'now' ? 'vaccine.givenNow' : 'vaccine.givenWaiting'));
             flash(scene, vaccine ? t(res === 'veendunud' ? 'vaccine.convinced' : res === 'arritatud' ? 'vaccine.irritated' : 'vaccine.neutral') : t(`counsel.flash.${res}`, { fee: COUNSEL_FEE }), res === 'veendunud' ? 'good' : res === 'arritatud' ? 'bad' : 'neutral');
             vacBox.classList.add('hidden');
+            followBox.classList.toggle('hidden', !ses.canAskFollowUp || !c.followUps?.length);
             spent();
           }),
         );
@@ -742,6 +745,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       node.addEventListener('pointerdown', () => bringToFront(node));
       const evBtn = node.querySelector('.btn-evidence') as HTMLButtonElement | null;
       evBtn?.addEventListener('click', () => {
+        // Lahkumise animatsiooni ajal (otsus tehtud) või järgmise patsiendi ajal ei saa enam kopeerida.
+        if (busy || !current || !current.documents.includes(d)) return;
         ses.collectEvidence(d.title, d.evidenceId);
         evBtn.disabled = true;
         evBtn.textContent = t('desk.copied');

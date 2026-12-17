@@ -137,10 +137,11 @@ export const tanel: Arc = {
   fates: [
     { when: [F.tunnistab], tone: 'good', text: t('tanel.fate.tunnistab') },
     { when: [F.siret_ravita], tone: 'bad', text: t('tanel.fate.siret_ravita') },
-    { when: [F.hoiatatud], tone: 'good', text: t('tanel.fate.hoiatatud') },
-    { when: [F.usub], tone: 'bad', text: t('tanel.fate.usub') },
+    // Hilisemad sündmused (kuulamine, 26. päeva visiit) kaaluvad üles 16. päeva valiku.
     { when: [F.jurist], tone: 'neutral', text: t('tanel.fate.jurist') },
     { when: [F.aidatud], tone: 'neutral', text: t('tanel.fate.aidatud') },
+    { when: [F.hoiatatud], tone: 'good', text: t('tanel.fate.hoiatatud') },
+    { when: [F.usub], tone: 'bad', text: t('tanel.fate.usub') },
     { when: [F.siret_paastetud], tone: 'neutral', text: t('tanel.fate.siret_paastetud') },
   ],
 };

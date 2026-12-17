@@ -52,8 +52,8 @@ describe('gripi kiirtest', () => {
     expect(visit('d23-siim', true, 'kinnita', 'gripp').verdict.correct).toBe(false);
   });
 
-  it('Elmar: test on negatiivne, aga abikaasa gripp on kinnitatud', () => {
-    const v = visit('d25-elmar', true, 'kinnita', 'gripp');
+  it('Kalju: test on negatiivne, aga abikaasa gripp on kinnitatud', () => {
+    const v = visit('d25-kalju', true, 'kinnita', 'gripp');
     expect(v.result).toMatch(/negatiivne/);
     expect(v.verdict.correct).toBe(true);
   });

@@ -90,7 +90,7 @@ export const d9 = {
   'd9.valve.reply.kiirabi': 'Kiirabi? Mul on ju ainult rõhk… Hea küll. Öelge naabrile, et ahi on veel sees.',
   'd9.valve.reply.keeldu': 'Hea küll. Lähen koju pikali.',
   'd9.calls.0.caller': 'MegaKliinik AS · juhatuse esimees',
-  'd9.calls.0.text': 'Tere, doktor. Pakkumine kehtis pühadeni. Anname teile viimase võimaluse. 85 000 eurot, nõustamisleping, kõik paberid valmis. Teie vastus?',
+  'd9.calls.0.text': 'Tere, doktor. Pakkumine kehtis esmaspäevani. Anname teile viimase võimaluse. 85 000 eurot, nõustamisleping, kõik paberid valmis. Teie vastus?',
   'd9.calls.0.options.0.label': 'Nõustun.',
   'd9.calls.0.options.0.reply': 'Suurepärane. Tere tulemast MegaKliiniku perre.',
   'd9.calls.0.options.1.label': 'Ei. Ma olen otsustanud.',

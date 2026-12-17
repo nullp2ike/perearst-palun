@@ -178,13 +178,16 @@ export class DaySession {
 
   /** Kas tänasel päeval on arvutitöö (vastuvõtt lõpeb enne nelja või tuleb kirju). */
   get hasInbox(): boolean {
-    return this.visitsEnd < this.dayLength || this.inbox.length + this.comingMessages.length > 0;
+    // Kui päeval oli arvutitööd, jääb see nii ka pärast viimast kirja (kell ei hüppa ületunnist tagasi).
+    if (!this.hadInbox) this.hadInbox = this.visitsEnd < this.dayLength || this.inbox.length + this.comingMessages.length > 0;
+    return this.hadInbox;
   }
+  private hadInbox = false;
 
   /** Arst on arvutis: kiri laual või vastuvõtt on läbi (ka siis, kui ootesaal tühjenes varem). */
   get atComputer(): boolean {
     if (this.current) return !!this.message;
-    return this.visitsClosed || (this.queue.length === 0 && this.hasInbox && !this.waitingWalkIns.length);
+    return this.visitsClosed || (this.queue.length === 0 && this.hasInbox && !this.walkInWaiting);
   }
 
   /** Mängu-minuteid reaalajas sekundis: arvutis liigub kell aeglasemalt. */
@@ -246,7 +249,7 @@ export class DaySession {
 
   /** Kirja saab avada, kui laud on vaba (ka patsientide vahel: kiire kiri ei oota kella kolmeni). */
   get canOpenMessage(): boolean {
-    return !this.current && !this.leftEarly && this.inbox.length > 0 && !this.waitingWalkIns.length;
+    return !this.current && !this.leftEarly && this.inbox.length > 0 && !this.walkInWaiting;
   }
 
   /** Millal tuleb järgmine kiri (`undefined`, kui täna enam ei tule). */
@@ -276,7 +279,8 @@ export class DaySession {
 
   /** Ootesaalis on ilma ajata tulija, kelle kohta tuleb otsustada enne järgmise kutsumist. */
   get walkInWaiting(): PatientCase | undefined {
-    return this.current ? undefined : this.waitingWalkIns[0];
+    // Pärast uste sulgemist jäävad ootajad ootesaali nagu järjekordki (päeva lõpp otsustab nende üle).
+    return this.current || this.visitsClosed ? undefined : this.waitingWalkIns[0];
   }
 
   /** Millal jõuab ootesaali järgmine ilma ajata tulija (`undefined`, kui täna enam kedagi ei tule). */

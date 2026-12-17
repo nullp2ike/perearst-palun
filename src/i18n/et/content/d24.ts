@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day24.ts
 // Päev 24: üksikpatsiendid, memo, ajaleht, kõned.
 export const d24 = {
-  'd24.rules.1': 'Teise nimistu (nt MegaKliiniku) patsient: ägeda haiguse korral aitad (leht, saatekiri, kiirabi).',
+  'd24.rules.1': 'Uus erand teise nimistu reeglile (alates tänasest): teise nimistu (nt MegaKliiniku) patsienti aitad ägeda haiguse korral (leht, saatekiri, kiirabi).',
   'd24.rules.2': 'Teise nimistu patsiendile retsepti pikendust ega tõendit ei anna → KEELDU (suuna oma perearsti juurde). Vaata nimistu päringut.',
   'd24.weekday': 'Neljapäev',
   'd24.newspaper.masthead': 'PÄEVALEHT PLUSS',
@@ -16,7 +16,7 @@ export const d24 = {
   'd24.memo.1': 'Ägeda haigusega aitad igaüht: haigusleht, saatekiri, kiirabi.',
   'd24.memo.2': 'Retsepti pikendus ja tõendid on nende oma perearsti töö → KEELDU. Kui patsient tahab sinu nimistusse tagasi tulla ja allkirjastab ise avalduse → KINNITA.',
   'd24.rasmus.wants': 'töövõimetusleht',
-  'd24.rasmus.lines.0.text': 'Tere. Ma olen… noh, MegaKliiniku patsient. Detsembrist. Nad ütlesid, et gripiga minge oma endise perearsti juurde.',
+  'd24.rasmus.lines.0.text': 'Tere. Ma olen… noh, MegaKliiniku patsient. Jaanuarist. Nad ütlesid, et gripiga minge oma endise perearsti juurde.',
   'd24.rasmus.lines.1.text': 'Nad andsid paberi kaasa. Ma ei lugenud. Ma lihtsalt tahan lehte.',
   'd24.rasmus.documents.1.reason': 'Gripp',
   'd24.rasmus.documents.2.fields.0.label': 'Patsient',
@@ -180,7 +180,7 @@ export const d24 = {
   'd24.andres.wrongReason': 'Andres on MegaKliiniku nimistus ja tõend ei ole äge abi — see on tema perearsti töö.',
   'd24.andres.reply.keeldu': 'Selge. Ma lähen tagasi kohvimasina juurde ja ootan.',
   'd24.mirjam.wants': 'töövõimetusleht',
-  'd24.mirjam.lines.0.text': 'Tere. Gripp. Ma olin teie nimistus, siis läksin MegaKliinikusse, siis tulin novembris tagasi. Ma olen segaduses.',
+  'd24.mirjam.lines.0.text': 'Tere. Gripp. Ma olin teie nimistus, siis läksin MegaKliinikusse, siis tulin tagasi. Ma olen segaduses.',
   'd24.mirjam.lines.1.text': 'Igal juhul olen ma praegu haige ja teie nimistus. Vist.',
   'd24.mirjam.documents.1.reason': 'Gripp',
   'd24.mirjam.digilugu.0.text': 'Nimistuvahetus: tagasi praksisesse (patsiendi avaldus)',
@@ -208,6 +208,6 @@ export const d24 = {
   'd24.resistance.tagasi.label': 'Koosta koos Seltsiga leht „Kuidas oma perearsti juurde tagasi tulla"',
   'd24.resistance.tagasi.desc': 'Üks lehekülg, suur kiri, avalduse vorm tagaküljel. Apteeker Liivia paneb selle letile. MegaKliinik paneb oma letile kommid.',
   'd24.eveningNote': 'Täna võtsid vastu üheksa MegaKliiniku patsienti. Neli neist küsisid lahkudes, kuidas tagasi tulla.',
-  'd24.ylo.ai': 'Amlodipiin on varem sinult kirjutatud ja rõhk on ravi all. Sama ravimi pikendamine on ohutu. (Nimistu päring: MegaKliinik AS.)',
+  'd24.ylo.ai': 'Amlodipiin on varem selles praksises kirjutatud ja rõhk on ravi all. Sama ravimi pikendamine on ohutu. (Nimistu päring: MegaKliinik AS.)',
   'd24.helve.remote': 'Tere, doktor! Mind meelitati avamisel ära: kinkekaart ja tasuta vererõhumõõtja. Mõõtja läks katki, kinkekaart aegus ja eile ei võetud mind gripiga vastu. Tahan tagasi, avaldus on manuses. Helve',
 };

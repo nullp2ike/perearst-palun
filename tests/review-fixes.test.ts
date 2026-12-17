@@ -155,3 +155,35 @@ describe('vigade otsingu parandused', () => {
     expect(ses.decide('ekonsult').verdict.correct).toBe(true);
   });
 });
+
+describe('teise ülevaatuse parandused', () => {
+  it('ilma ajata tulijat ei saa pärast uste sulgemist enam „vastu" võtta', () => {
+    const d12 = DAYS.find((d) => d.day === 12)!;
+    const ses = new DaySession(newGame(0), { ...d12, calls: [] });
+    ses.next();
+    ses.advance(60); // Õie jõuab ootesaali, kui laua taga on patsient
+    ses.advance(ses.visitsEnd);
+    expect(ses.visitsClosed).toBe(true);
+    ses.decide('keeldu', 'terve');
+    expect(ses.walkInWaiting).toBeUndefined();
+    expect(ses.triage('vastu')).toBeUndefined();
+  });
+
+  it('ületunnikell ei hüppa tagasi, kui viimane kiri on vastatud', () => {
+    const d22 = DAYS.find((d) => d.day === 22)!;
+    const ses = new DaySession(newGame(0), { ...d22, calls: [] });
+    expect(ses.hasInbox).toBe(true);
+    ses.advance(ses.dayLength + 10);
+    while (ses.canOpenMessage) {
+      ses.openMessage();
+      ses.decide('keeldu');
+    }
+    expect(ses.hasInbox).toBe(true);
+  });
+
+  it('Hilda suri: lõpp ei luba temalt moosi', () => {
+    const text = endingText(ENDINGS.piirang_kaob, ['hilda_suri']);
+    expect(text).not.toContain('Hilda');
+    expect(endingText(ENDINGS.loobusid, ['hilda_suri'])).not.toContain('Hilda');
+  });
+});

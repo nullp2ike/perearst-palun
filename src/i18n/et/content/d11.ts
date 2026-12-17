@@ -48,7 +48,7 @@ export const d11 = {
   'd11.allan.followUps.1.answer': 'Nad ütlesid, et Premium-tulemused on konfidentsiaalsed. Isegi minu eest, tundub.',
   'd11.allan.followUps.2.question': 'Mida te avamisel veel tegite?',
   'd11.allan.followUps.2.answer': 'Jõin tasuta kohvi ja kirjutasin alla mingile loosimisele.',
-  'd11.allan.wrongReason': 'Paberil olev tulemus ei olnud digiloos ja näidud olid normis — uuring kulutas uuringufondi põhjuseta.',
+  'd11.allan.wrongReason': 'Paberil olev tulemus ei olnud digiloos ja näidud olid normis — kardioloogi saatekirja polnud vaja.',
   'd11.allan.reply.keeldu': 'Nii et ma ei sure? …Siis ma lähen ja ütlen neiule, et ta masin valetab. Naeratuse kohta ei ütle midagi.',
   'd11.merike.wants': 'saatekiri kirurgile',
   'd11.merike.lines.0.text': 'Tere. Paremal ribide all valutab, juba kolm kuud. Eriti pärast rasvast toitu.',

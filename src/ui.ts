@@ -28,6 +28,8 @@ export function fmtDate(iso: string): string {
 export function modal(root: HTMLElement, inner: string, cls = ''): { box: HTMLElement; close: () => void } {
   const wrap = el(`<div class="modal-backdrop"><div class="modal ${cls}">${inner}</div></div>`);
   root.appendChild(wrap);
+  // Fookus ei tohi jääda avanud nupule: muidu klahv Tühik/Enter vajutab seda uuesti akna taga.
+  (document.activeElement as HTMLElement | null)?.blur?.();
   return { box: wrap.querySelector('.modal') as HTMLElement, close: () => wrap.remove() };
 }
 

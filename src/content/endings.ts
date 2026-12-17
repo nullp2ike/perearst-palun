@@ -57,6 +57,8 @@ export const ENDINGS: Record<string, Ending> = {
       // Hilisem „ei" kaalub üles varasema „pean mõtlema".
       { flag: 'keeldus_loobumast', text: t('endings.piirang_kaob.text_keeldus') },
       { flag: 'loobumine_kaalumisel', text: t('endings.piirang_kaob.text_muudud') },
+      // Hilda ei saa moosi tuua, kui ta suri 5. päeval.
+      { flag: 'hilda_suri', text: t('endings.piirang_kaob.text_hilda_suri') },
     ],
   },
   jatkub: {

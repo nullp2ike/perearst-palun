@@ -89,7 +89,8 @@ export const elmar: Arc = {
   fates: [
     { when: [F.vaktsineeritud], tone: 'good', text: t('elmar.fate.vaktsineeritud') },
     { when: [F.ravita], tone: 'bad', text: t('elmar.fate.ravita') },
-    { when: [F.solvunud], tone: 'neutral', text: t('elmar.fate.solvunud') },
+    // Solvunud Elmar tuleb 24. päeval ikkagi: haiglasse saatmine on hilisem ja kaalub üles.
     { when: [F.haiglas], tone: 'neutral', text: t('elmar.fate.haiglas') },
+    { when: [F.solvunud], tone: 'neutral', text: t('elmar.fate.solvunud') },
   ],
 };

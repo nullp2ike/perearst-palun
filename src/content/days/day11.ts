@@ -91,6 +91,7 @@ export const day11: DayContent = {
           { text: t('d11.allan.counsel.2.text'), reply: t('d11.allan.counsel.2.reply'), result: 'veendunud' },
         ],
       },
+      referral: 'eriarst',
       wrongReason: t('d11.allan.wrongReason'),
       onWrong: { auditRisk: 8 },
       reply: { keeldu: t('d11.allan.reply.keeldu') },

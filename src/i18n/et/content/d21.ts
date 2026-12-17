@@ -98,7 +98,7 @@ export const d21 = {
   'd21.enn.documents.1.fields.2.value': 'Gripp, KOK',
   'd21.enn.documents.1.title': 'Viirusevastase ravimi soov',
   'd21.enn.digilugu.0.text': 'Krooniline obstruktiivne kopsuhaigus (KOK)',
-  'd21.enn.digilugu.1.text': 'E-konsultatsioon: palavik, köha — „puhka"',
+  'd21.enn.digilugu.1.text': 'Telefonikonsultatsioon: palavik, köha — „puhka"',
   'd21.enn.exam.kraadiklaas.result': '37,6 °C',
   'd21.enn.exam.stetoskoop.result': 'kopsud puhtad, kerge vilin',
   'd21.enn.exam.vererohk.result': '134/86 mmHg',
@@ -197,6 +197,6 @@ export const d21 = {
   'd21.aavo.reply.kiirabi': 'Kiirabi? Kõrvetiste pärast? …No olgu. Öelge naisele, et ma ei olnud süüdi.',
   'd21.aavo.reply.kinnita': 'Aitäh. Ma lähen siis koju pikali.',
   'd21.aavo.reply.keeldu': 'Selge. Ma lähen siis koju pikali.',
-  'd21.enn.ai': 'Digiloos: e-konsultatsioon palaviku ja köhaga 13.01.2027. Haigus kestab viis päeva, üle 48 tunni: viirusevastane ravim enam ei aita.',
+  'd21.enn.ai': 'Digiloos: telefonikonsultatsioon palaviku ja köhaga 13.01.2027. Haigus kestab viis päeva, üle 48 tunni: viirusevastane ravim enam ei aita.',
   'd21.aavo.ai': 'Patsient soovib kõrvetiste ravimit. Paberites ohumärke ei ole. Digiloos kõrge kolesterool, aga kaebus on seedimisega seotud.',
 };
