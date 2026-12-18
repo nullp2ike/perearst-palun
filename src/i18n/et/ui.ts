@@ -101,6 +101,8 @@ export const ui = {
   'outcall.cancel': 'Ei helista',
   'outcall.back': '← Tagasi',
   'outcall.maieReply': 'Maie: „Ootesaalis on {n}. PADI-s ootab {mail} kirja. Kohv on köögis, kui jõuad."',
+  'outcall.maieReplyNoMail': 'Maie: „Ootesaalis on {n}. Kohv on köögis, kui jõuad."',
+  'outcall.agencyReplyNoMail': 'Asendusõde: „Ootel on {n}. Ma ei tea, kus siin kohv on."',
   'outcall.agencyReply': 'Asendusõde: „Ootel on {n} ja kirju {mail}. Ma ei tea, kus siin kohv on."',
   'outcall.kaiOk': 'Kai: „Kõik on hästi. Mia joonistas sulle hobuse, kuigi see näeb välja nagu kass. Ära jää täna hiljaks."',
   'outcall.kaiHungry': 'Kai: „Külmkapis on sinep ja pool sidrunit. Mia küsis, miks me õhtust ei söö. Ma ei osanud vastata."',

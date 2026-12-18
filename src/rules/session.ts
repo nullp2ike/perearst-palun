@@ -618,7 +618,11 @@ export class DaySession {
     let label: string;
     if (to === 'maie') {
       const n = this.queue.length + this.waitingWalkIns.length;
-      reply = t(this.maieLeft ? 'outcall.agencyReply' : 'outcall.maieReply', { n, mail: this.inbox.length });
+      // PADI kirju mainitakse alles siis, kui postkast on mängus.
+      const key = this.maieLeft
+        ? this.hasInbox ? 'outcall.agencyReply' : 'outcall.agencyReplyNoMail'
+        : this.hasInbox ? 'outcall.maieReply' : 'outcall.maieReplyNoMail';
+      reply = t(key, { n, mail: this.inbox.length });
       label = t(this.maieLeft ? 'desk.agencyNurse' : 'desk.nurse');
       this.spend(OUT_CALL.nurseCost);
     } else if (to === 'kai') {

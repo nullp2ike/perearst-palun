@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import { DaySession, OUT_CALL } from '../src/rules/session';
 import { newGame } from '../src/state/gameState';
+import { INBOX_FROM_DAY } from '../src/rules/inbox';
 
 const fresh = () => {
   const s = newGame(0);
@@ -16,6 +17,12 @@ describe('arsti enda kõned', () => {
     const before = ses.minute;
     expect(ses.callOut('maie')).toContain(`Ootesaalis on ${ses.queue.length}`);
     expect(ses.minute - before).toBe(OUT_CALL.nurseCost);
+  });
+
+  it('enne PADI-t ei räägi Maie kirjadest, hiljem räägib', () => {
+    expect(fresh().ses.callOut('maie')).not.toContain('PADI');
+    const late = DAYS.find((d) => d.day >= INBOX_FROM_DAY)!;
+    expect(new DaySession(newGame(0), { ...late, calls: [] }).callOut('maie')).toContain('PADI');
   });
 
   it('igaühele saab helistada üks kord päevas', () => {
