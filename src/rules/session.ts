@@ -130,7 +130,7 @@ export class DaySession {
   private readonly doneCalls = new Set<PhoneCall>();
   /** Kellele arst täna ise helistas (igaühele üks kord päevas; patsiendile üks kõne päevas). */
   private readonly calledOut = new Set<OutCallTo>();
-  /** Täna laua taga käinud patsiendid (mitte kirjad), kellele saab tagasi helistada. */
+  /** Täna laua taga aidatud patsiendid (mitte kirjad), kellele saab tagasi helistada. */
   readonly seenToday: PatientCase[] = [];
   /** Faktid, mille arst sai sellel visiidil uuringu või lisaküsimusega (paberid ja jutt on nähtavad niikuinii). */
   private readonly learned = new Set<string>();
@@ -723,7 +723,8 @@ export class DaySession {
     }
     this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, correct: verdict.correct, overBudget, bribe: this.bribed, ...(message ? { remote: true as const } : {}), ...(verdict.untested ? { untested: true as const } : {}) });
     this.bribed = false;
-    if (!message) this.seenToday.push(c);
+    // Tagasi helistada saab ainult neile, keda aidati: keeldutud, kiirabiga saadetud või valesti otsustatud patsient ei täna.
+    if (!message && verdict.correct && stamp !== 'keeldu' && stamp !== 'kiirabi') this.seenToday.push(c);
     this.result.seen++;
     this.s.stats.seen++;
     this.s.month.seen++;

@@ -33,6 +33,12 @@ describe('käsiraamatu filtrid', () => {
     expect(root.querySelector('.rb-real')).not.toBeNull();
   });
 
+  it('diagnoositabel on ka „Täna uus" vaates', () => {
+    open(12);
+    chip('tana').click();
+    expect(root.querySelector('.rb-body table')).not.toBeNull();
+  });
+
   it('teemafilter ja otsing', () => {
     open(12);
     chip('rx').click();

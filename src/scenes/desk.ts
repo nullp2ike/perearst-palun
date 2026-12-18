@@ -318,6 +318,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     /** Telefon ei helise: arst helistab ise (õele, koju või täna käinud patsiendile). Kell seisab valiku ajal. */
     function dialOut() {
+      const wasPaused = paused;
       paused = true;
       const contacts: { to: OutCallTo; label: string; min: number }[] = [
         { to: 'maie', label: t(maieLeft ? 'desk.agencyNurse' : 'desk.nurse'), min: OUT_CALL.nurseCost },
@@ -334,7 +335,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const body = m.box.querySelector<HTMLElement>('.out-body')!;
       const close = () => {
         m.close();
-        paused = false;
+        paused = wasPaused;
       };
       const talk = (to: OutCallTo, p?: PatientCase) => {
         const reply = ses.callOut(to, p);
@@ -412,8 +413,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         const f = q ? 'koik' : filter;
         chips.forEach((c) => c.classList.toggle('on', !q && c.dataset.f === filter));
         const shownRules = rules.filter((r) => (f === 'koik' || (f === 'tana' ? r.fresh : r.topics.includes(f as RuleTopic))) && f !== 'real' && hit(r.text));
-        const idHelp = day.digilugu && (f === 'koik' || f === 'dok') ? ID_CODE_HELP.filter((r) => hit(r)) : [];
-        const dx = f === 'koik' || f === 'dx' ? dxRows.filter((r) => hit(DIAGNOSIS_LABEL[r.dx], r.signs, r.action)) : [];
+        const idHelp = day.digilugu && (f === 'koik' || f === 'tana' || f === 'dok') ? ID_CODE_HELP.filter((r) => hit(r)) : [];
+        const dx = f === 'koik' || f === 'tana' || f === 'dx' ? dxRows.filter((r) => hit(DIAGNOSIS_LABEL[r.dx], r.signs, r.action)) : [];
         const real = f === 'koik' || f === 'real' ? links.filter((l) => hit(l.label)) : [];
         const html = [
           shownRules.length ? `<ol class="rb-rules">${shownRules.map((r) => `<li value="${r.n}">${r.fresh && f !== 'tana' ? `<span class="rb-new">${esc(t('rb.new'))}</span> ` : ''}${esc(r.text)}</li>`).join('')}</ol>` : '',

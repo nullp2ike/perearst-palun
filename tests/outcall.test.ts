@@ -47,6 +47,15 @@ describe('arsti enda kõned', () => {
     expect(ses.callable('patsient')).toBe(false);
   });
 
+  it('keeldutud või valesti otsustatud patsiendile tagasi helistada ei saa', () => {
+    const { ses } = fresh();
+    const c = ses.next()!.patient;
+    const wrong = (['kinnita', 'keeldu'] as const).find((x) => !c.correct.includes(x))!;
+    ses.decide(wrong, c.diagnosis);
+    expect(ses.seenToday).not.toContain(c);
+    expect(ses.callable('patsient')).toBe(false);
+  });
+
   it('heliseva telefoniga ega pärast tööpäeva ei saa ise helistada', () => {
     const { ses } = fresh();
     ses.minute = ses.dayLength;
