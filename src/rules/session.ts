@@ -7,7 +7,7 @@ import { applyEffects, type GameState } from '../state/gameState';
 import { DAYS } from '../content/days';
 import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
 import { deliver, vaccineCase, type Delivery } from './vaccine';
-import { AI_BLIND_FLAG, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
+import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
 import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
 import { canInvite, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
@@ -57,6 +57,8 @@ export interface DayResult {
   log: string[]; // olulised sündmused õhtuks
   /** Uuringufondi ületanud uuringute osa, mille praksis maksab ise (€). */
   ownTests?: number;
+  /** TI-abi päringute tasu (praksis maksab). */
+  aiFees?: number;
   /** Raha päeva alguses: õhtune vahe (patsientide tasud, kõned, kingid) näidatakse eraldi real. */
   startMoney?: number;
   /** Täna hommikul makstud auditi trahv (juba `startMoney` sees). */
@@ -517,6 +519,7 @@ export class DaySession {
   askAi(): string | undefined {
     if (!this.canAskAi) return undefined;
     this.aiAsked = true;
+    this.result.aiFees = (this.result.aiFees ?? 0) + AI_FEE;
     this.spend(COST.ai);
     return aiAnswer(this.current!);
   }

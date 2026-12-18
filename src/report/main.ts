@@ -11,7 +11,7 @@ import type { Effects, PatientCase, PhoneCall, Stamp } from '../content/types';
 import { BASE_FEE, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, EVENING_HOURS_BURNOUT, FUND, NURSE, QUALITY } from '../rules/economy';
 import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
 import { CHECKED, CONDITIONS, HELPLINES } from '../content/mentalHealth';
-import { AI_BLIND_FLAG, AI_FROM_DAY, aiRight } from '../rules/ai';
+import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiRight } from '../rules/ai';
 import { canInvite, EKONSULT_COST, EKONSULT_FROM_DAY, INBOX_CLOCK_SPEED, INBOX_FROM_DAY, LATE_BURNOUT, remoteCorrect, UNANSWERED_PENALTY, VISITS_END, visitsEnd } from '../rules/inbox';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, RESCHEDULE_FROM_DAY, WAITED_TOO_LONG } from '../rules/reschedule';
 import { FLAG_NOTES } from '../rules/evening';
@@ -382,7 +382,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ...messages.map(({ day, c }) => [`D${day}${c.remote!.atMinute ? ` ${fmtClock(c.remote!.atMinute)}` : ''}`, `${c.name}: ${remoteCorrect(c).map((x) => (x === 'vastuvott' ? 'invite in' : STAMP_LABEL[x])).join(' / ')}`] as [string, string]),
     ]],
     ['TI-abi (AI assistant)', [
-      ['What', `from day ${AI_FROM_DAY}: a Tervisekassa pilot. A button at the desk asks TI-abi; it reads the papers and the digilugu only. It cannot see, hear or measure the patient. Estonia really plans AI in primary care; responsibility stays with the doctor`],
+      ['What', `from day ${AI_FROM_DAY}: a Tervisekassa pilot. A button at the desk asks TI-abi; it reads the papers and the digilugu only. Each query costs the practice ${AI_FEE} € (an expense line in the evening). It cannot see, hear or measure the patient. Estonia really plans AI in primary care; responsibility stays with the doctor`],
       ['Cost', `${COST.ai} game min, once per patient`],
       ['Answer', `a suggestion on ${aiCases.length} cases: right on ${aiCases.length - aiWrong.length}, confidently wrong on ${aiWrong.length} (the papers miss what only an exam shows). Other cases: a summary of the papers and digilugu, no suggestion`],
       ['Following a wrong suggestion', `the stamp is judged as usual, and the pilot log gets the flag ${AI_BLIND_FLAG}: an evening note and a hearing attack`],

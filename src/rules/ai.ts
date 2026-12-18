@@ -6,6 +6,8 @@ import { DIAGNOSIS_LABEL, STAMP_LABEL } from '../content/reference';
 import { t } from '../i18n';
 
 export const AI_FROM_DAY = 15;
+/** Iga TI-abi päring maksab praksisele (litsents päringu kohta); läheb õhtul kuludesse. */
+export const AI_FEE = 1;
 /** Lipp: arst kinnitas TI-abi vale soovituse (Tervisekassa piloodi logis; kuulamisel rünnak). */
 export const AI_BLIND_FLAG = 'ti_pimesi';
 

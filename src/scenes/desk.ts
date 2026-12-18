@@ -8,7 +8,7 @@ import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
 import { LATE_BURNOUT } from '../rules/inbox';
-import { AI_FROM_DAY } from '../rules/ai';
+import { AI_FEE, AI_FROM_DAY } from '../rules/ai';
 import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
@@ -38,7 +38,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           ${day.day >= VACCINE_FROM_DAY ? `<div class="tb-item" title="${esc(t('vaccine.stock'))}">💉 <b class="tb-vaccines"></b></div>` : ''}
           ${ses.hasInbox ? `<button class="btn tb-inbox-item" title="${esc(t('inbox.counter'))}">📨 <b class="tb-inbox"></b><span class="m-hide"> ${esc(t('inbox.title'))}</span></button>` : ''}
           <div class="tb-spacer"></div>
-          ${day.day >= AI_FROM_DAY ? `<button class="btn btn-ai" disabled title="${esc(t('ai.title', { min: COST.ai }))}" aria-label="${esc(t('ai.title', { min: COST.ai }))}">🤖<span class="m-hide"> ${esc(t('ai.short'))}</span></button>` : ''}
+          ${day.day >= AI_FROM_DAY ? `<button class="btn btn-ai" disabled title="${esc(t('ai.title', { min: COST.ai, fee: AI_FEE }))}" aria-label="${esc(t('ai.title', { min: COST.ai, fee: AI_FEE }))}">🤖<span class="m-hide"> ${esc(t('ai.short'))}</span></button>` : ''}
           ${day.day >= RESCHEDULE_FROM_DAY ? `<button class="btn btn-waiting" title="${esc(t('reschedule.title'))}">🪑<span class="m-hide"> ${esc(t('reschedule.title'))}</span></button>` : ''}
           <button class="btn btn-rules" title="${esc(t('desk.rules'))}">📖<span class="m-hide"> ${esc(t('desk.rules'))}</span></button>
         </header>

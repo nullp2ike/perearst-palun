@@ -1,7 +1,8 @@
 // Tervisekassa TI-abi pilootprojekt: hea tööriist eksperdi käes, ohtlik pimesi uskujale.
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
-import { AI_BLIND_FLAG, AI_FROM_DAY, aiAnswer, aiRight } from '../src/rules/ai';
+import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiAnswer, aiRight } from '../src/rules/ai';
+import { ledger } from '../src/rules/evening';
 import { COST, DaySession } from '../src/rules/session';
 import { newGame } from '../src/state/gameState';
 
@@ -49,6 +50,14 @@ describe('TI-abi vastuvõtul', () => {
     const ses = new DaySession(s, { ...d, calls: [] });
     ses.next();
     expect(ses.canAskAi).toBe(false);
+  });
+
+  it('iga päring maksab praksisele ja läheb õhtul kuludesse', () => {
+    const { s, ses } = sessionWith('d15-aivar');
+    ses.askAi();
+    expect(ses.result.aiFees).toBe(AI_FEE);
+    const line = ledger(s, ses.result, day(15)).expenses.find((l) => l.id === 'ti');
+    expect(line?.amount).toBe(-AI_FEE);
   });
 
   it('küsida saab üks kord patsiendi kohta ja see võtab aega', () => {

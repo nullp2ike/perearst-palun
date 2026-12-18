@@ -33,6 +33,7 @@ export interface Ledger {
 export function ledger(s: GameState, r: DayResult, day: DayContent): Ledger {
   const expenses = dailyExpenses(s);
   if (r.ownTests) expenses.splice(3, 0, { id: 'uuringud', label: t('ledger.ownTests'), amount: -r.ownTests });
+  if (r.aiFees) expenses.splice(3, 0, { id: 'ti', label: t('ledger.aiFees'), amount: -r.aiFees });
   const quality = isMonthEnd(day.date, nextDate(day)) ? { date: day.date, month: s.month } : undefined;
   return { income: dailyIncome(s, { serviceFees: r.serviceFees, fines: r.fines, extraPay: day.epidemicPay, quality }), expenses };
 }

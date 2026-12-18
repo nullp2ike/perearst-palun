@@ -177,7 +177,8 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     if (!ses.current) return undefined; // arst lahkus kõne peale
     let stamp: Stamp = message && st.inbox === 'invite' ? 'vastuvott' : st.stamp(c, day.day, r);
     let dx = day.diagnosis && stamp !== 'keeldu' && stamp !== 'vastuvott' ? st.diagnosis(c, r) : undefined;
-    if (st.ai && ses.canAskAi) {
+    // Ekspert küsib TI-abilt ainult pika digiloo puhul (iga päring maksab); pimesi uskuja küsib alati.
+    if (st.ai && ses.canAskAi && (st.ai === 'follow' || (c.digilugu?.length ?? 0) >= 2)) {
       ses.askAi();
       onEvents(ses.advance(0));
       if (c.ai && (st.ai === 'follow' || aiRight(c))) {
