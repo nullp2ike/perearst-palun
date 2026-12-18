@@ -231,6 +231,8 @@ How it works in the game:
 
 ## Health insurance
 
+Someone using another person's ID card has that person's name on it too. Never make the photo the only thing that doesn't match: the card's name (`id.nimi`) differs from the application or the patient as well, as with Kadri on day 1.
+
 ID card expiry doesn't matter to a family doctor, so it is never a reason to refuse. What matters is health insurance (ravikindlustus). From day 2, digilugu shows it in its header: „Ravikindlustus: kehtib", or in red „PUUDUB (alates …)" for a case with `uninsuredSince: 'YYYY-MM-DD'`. The header is the fact `kindlustus`, so a patient's claim can contradict it (`discrepancies`).
 
 Working people are insured, so uninsured cases are people outside work (a closed sawmill, a builder back from Finland). From day 4 an uninsured patient gets no Tervisekassa referral (KEELDU: they can pay the specialist themselves). From day 5 an emergency still gets KIIRABI: emergency care is for everyone. `tests/content.test.ts` checks that uninsured cases only appear on days with digilugu.

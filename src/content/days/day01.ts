@@ -114,11 +114,12 @@ export const day01: DayContent = {
       wants: t('d1.kadri.wants'),
       lines: [{ text: t('d1.kadri.lines.0.text') }],
       documents: [
-        idCard({ name: 'Kadri Lepp', sex: 'N', born: '1998-12-01', expires: '05.05.2031', photo: { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'nutt', shirt: '#4f8fc0', glasses: true } }),
+        idCard({ name: 'Triinu Lepp', sex: 'N', born: '1996-07-14', expires: '05.05.2031', photo: { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'nutt', shirt: '#4f8fc0', glasses: true } }),
         sickNote('Kadri Lepp', t('d1.kadri.documents.1.reason'), 3),
       ],
       discrepancies: [
-        { facts: ['patient.look', 'id.foto'], question: t('d1.kadri.discrepancies.0.question'), answer: t('d1.kadri.discrepancies.0.answer') },
+        { facts: ['id.nimi', 'avaldus.nimi'], question: t('d1.kadri.discrepancies.0.question'), answer: t('d1.kadri.discrepancies.0.answer') },
+        { facts: ['patient.look', 'id.foto'], question: t('d1.kadri.discrepancies.1.question'), answer: t('d1.kadri.discrepancies.1.answer') },
       ],
       correct: ['keeldu'],
       followUps: [
