@@ -110,6 +110,8 @@ Add a player to `STRATEGIES` to test a new idea.
 
 To play from a given day, open the game with `?paev=N` (e.g. `?paev=8`): it starts from the simulated "perfect, activist" state after days 1…N−1 and never writes or clears the save.
 
+For more control, open **🛠 Testija valikud** under "Uus mäng" on the title screen (`src/debug/`, loaded only when opened). It starts from any day, from the hearing, or from any ending. You can pick which simulator strategy and seed play the earlier days, force a morning audit, override money, burnout, audit risk, list size, fund, evidence, allies and vaccines, and add or remove flags (suggestions list every flag the content uses). Test games are not saved unless "Salvesta mäng" is ticked. The last choices are remembered in the browser.
+
 `tests/balance.test.ts` sets limits that must hold: a perfect player survives with every
 story ending well, careless players lose, and more mistakes mean fewer survivors. Known
 balance problems are marked `it.fails`. When a change fixes one, the test starts

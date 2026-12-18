@@ -11,6 +11,7 @@ import { needsAudit } from './rules/audit';
 import { HEARING_DAY } from './rules/hearing';
 import { clearSave, load, newGame, randomSeed, save, type GameState } from './state/gameState';
 import { getLocale, t } from './i18n';
+import type { DebugStart } from './debug/types';
 
 const DESKTOP = { w: 1280, h: 760 };
 const MOBILE_W = 420;
@@ -129,6 +130,17 @@ async function previewDay(n: number) {
   await play(s, false);
 }
 
+/** Testija valikud uue mängu ekraanilt: simuleeritud ajalugu, siis valitud päev, kuulamine või lõpp. */
+async function playDebug(o: DebugStart) {
+  const { buildDebugState } = await import('./debug/build');
+  const { state: s, ended } = buildDebugState(o);
+  if (ended) console.info(`[testija] mängustiil „${o.strategy}" jõudis päeval ${ended.day} lõpuni „${ended.ending}"; seis jätkub sellest hoolimata.`);
+  if (o.save && o.mode !== 'ending') clearSave();
+  if (o.mode === 'ending') return runEnding(stage, o.ending ?? 'jatkub', s);
+  if (o.mode === 'hearing') s.day = DAYS.length + 1;
+  await play(s, o.save);
+}
+
 async function main() {
   const params = new URLSearchParams(location.search);
   if (params.has('kuulamine')) await previewHearing();
@@ -138,6 +150,10 @@ async function main() {
   for (;;) {
     const saved = load();
     const choice = await runTitle(stage, !!saved);
+    if (typeof choice === 'object') {
+      await playDebug(choice);
+      continue;
+    }
     // Uus mäng asendab vana salvestuse kohe (muidu pakuks uuesti laadimine esimesel päeval vana mängu jätkamist).
     if (choice !== 'continue') clearSave();
     await play(choice === 'continue' && saved ? saved : newGame(randomSeed()));

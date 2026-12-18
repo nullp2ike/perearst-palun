@@ -1,0 +1,88 @@
+import { ENDINGS } from '../content/endings';
+import { DAYS } from '../content/days';
+import { t } from '../i18n';
+import { esc } from '../ui';
+import { DEFAULT_STRATEGY, knownFlags, strategyNames } from './build';
+import { DEBUG_STATS, type DebugMode, type DebugStart, type DebugStat } from './types';
+
+const LAST_KEY = 'perearst-palun-debug';
+
+/** Testija vorm uue mängu ekraanil. Viimased valikud jäävad brauserisse meelde. */
+export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => void): void {
+  const last = (() => {
+    try {
+      return JSON.parse(localStorage.getItem(LAST_KEY) ?? '{}') as Partial<DebugStart>;
+    } catch {
+      return {};
+    }
+  })();
+  const mode = last.mode ?? 'day';
+  const strategy = last.strategy ?? DEFAULT_STRATEGY;
+  const flags = knownFlags();
+  const statLabel = (k: DebugStat) => t(`debug.stat.${k}` as Parameters<typeof t>[0]);
+  body.innerHTML = `
+    <p class="muted small">${esc(t('debug.hint'))}</p>
+    <div class="dbg-grid">
+      <label>${esc(t('debug.mode'))}
+        <select data-k="mode">
+          ${(['day', 'hearing', 'ending'] as DebugMode[]).map((m) => `<option value="${m}" ${m === mode ? 'selected' : ''}>${esc(t(`debug.mode.${m}` as Parameters<typeof t>[0]))}</option>`).join('')}
+        </select>
+      </label>
+      <label data-for="day ending">${esc(t('debug.day'))}
+        <select data-k="day">${DAYS.map((d) => `<option value="${d.day}" ${d.day === (last.day ?? 1) ? 'selected' : ''}>${d.day} · ${esc(d.weekday)} ${d.date.slice(8, 10)}.${d.date.slice(5, 7)}.</option>`).join('')}</select>
+      </label>
+      <label data-for="ending">${esc(t('debug.ending'))}
+        <select data-k="ending">${Object.entries(ENDINGS).map(([id, e]) => `<option value="${id}" ${id === last.ending ? 'selected' : ''}>${esc(e.title)} (${id})</option>`).join('')}</select>
+      </label>
+      <label class="dbg-wide">${esc(t('debug.strategy'))}
+        <select data-k="strategy">${strategyNames().map((n) => `<option ${n === strategy ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+      </label>
+      <label>${esc(t('debug.seed'))}<input type="number" data-k="seed" min="1" value="${last.seed ?? 1}"></label>
+      <label data-for="day" class="dbg-check"><input type="checkbox" data-k="audit" ${last.audit ? 'checked' : ''}> ${esc(t('debug.audit'))}</label>
+    </div>
+    <fieldset class="dbg-stats"><legend>${esc(t('debug.stats'))}</legend>
+      ${DEBUG_STATS.map((k) => `<label>${esc(statLabel(k))}<input type="number" data-stat="${k}" placeholder="—" value="${last.set?.[k] ?? ''}"></label>`).join('')}
+    </fieldset>
+    <label class="dbg-wide">${esc(t('debug.addFlags'))}<input type="text" data-k="addFlags" list="dbg-flags" value="${esc((last.addFlags ?? []).join(', '))}" placeholder="maie_lahkus, keeldus_loobumast"></label>
+    <label class="dbg-wide">${esc(t('debug.removeFlags'))}<input type="text" data-k="removeFlags" list="dbg-flags" value="${esc((last.removeFlags ?? []).join(', '))}"></label>
+    <datalist id="dbg-flags">${flags.map((f) => `<option value="${esc(f)}">`).join('')}</datalist>
+    <p class="muted small">${esc(t('debug.flagCount', { n: flags.length }))}</p>
+    <label class="dbg-check"><input type="checkbox" data-k="save" ${last.save ? 'checked' : ''}> ${esc(t('debug.save'))}</label>
+    <div class="title-btns"><button class="btn btn-big btn-debug-start">${esc(t('debug.start'))}</button></div>`;
+
+  const q = <T extends HTMLElement>(k: string) => body.querySelector<T>(`[data-k="${k}"]`)!;
+  const list = (k: string) =>
+    q<HTMLInputElement>(k)
+      .value.split(/[\s,]+/)
+      .map((x) => x.trim())
+      .filter(Boolean);
+  // Näita ainult valitud režiimi välju.
+  const sync = () => {
+    const m = q<HTMLSelectElement>('mode').value;
+    body.querySelectorAll<HTMLElement>('[data-for]').forEach((n) => n.classList.toggle('hidden', !n.dataset.for!.split(' ').includes(m)));
+  };
+  q('mode').addEventListener('change', sync);
+  sync();
+
+  body.querySelector('.btn-debug-start')!.addEventListener('click', () => {
+    const set: DebugStart['set'] = {};
+    body.querySelectorAll<HTMLInputElement>('[data-stat]').forEach((i) => {
+      if (i.value.trim() !== '') set[i.dataset.stat as DebugStat] = Number(i.value);
+    });
+    const o: DebugStart = {
+      kind: 'debug',
+      mode: q<HTMLSelectElement>('mode').value as DebugMode,
+      day: Number(q<HTMLSelectElement>('day').value),
+      ending: q<HTMLSelectElement>('ending').value,
+      strategy: q<HTMLSelectElement>('strategy').value,
+      seed: Number(q<HTMLInputElement>('seed').value) || 1,
+      audit: q<HTMLInputElement>('audit').checked,
+      save: q<HTMLInputElement>('save').checked,
+      set,
+      addFlags: list('addFlags'),
+      removeFlags: list('removeFlags'),
+    };
+    localStorage.setItem(LAST_KEY, JSON.stringify(o));
+    start(o);
+  });
+}

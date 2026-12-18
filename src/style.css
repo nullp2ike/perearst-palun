@@ -555,3 +555,22 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .citation { z-index: 950; }
 /* Mobiil: tööriistad ja templid jäävad paberite peale, et neid saaks alati vajutada */
 .mobile .tools, .mobile .remote-bar, .mobile .stampbar { z-index: 2; }
+
+/* Testija valikud uue mängu ekraanil */
+.debug-panel { margin-top: 10px; text-align: left; font-size: 14px; }
+.debug-panel summary { cursor: pointer; color: var(--muted, #777); text-align: center; list-style: none; }
+.debug-panel summary::-webkit-details-marker { display: none; }
+/* Avatud paneel on oma kerimisega leht lava peal (lava on fikseeritud suurusega). */
+.debug-panel[open] { position: absolute; inset: 16px; z-index: 30; background: var(--paper); border-radius: 16px; padding: 18px 24px; overflow-y: auto; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+.debug-panel[open] summary::after { content: ' ✕'; }
+.debug-body { margin: 8px auto 0; max-width: 620px; }
+.debug-body .dbg-stats, .debug-body .dbg-stats label, .debug-body .dbg-grid > * { min-width: 0; }
+.debug-body input:not([type=checkbox]), .debug-body select { width: 100%; box-sizing: border-box; }
+.debug-body label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.debug-body input, .debug-body select { font: inherit; padding: 4px 6px; min-width: 0; }
+.debug-body .dbg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.debug-body .dbg-wide { grid-column: 1 / -1; margin-top: 6px; }
+.debug-body .dbg-check { flex-direction: row; align-items: center; gap: 6px; margin-top: 6px; }
+.debug-body .dbg-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 4px; border: 1px solid rgba(0,0,0,.15); border-radius: 8px; }
+.debug-body .hidden { display: none; }
+.mobile .debug-body .dbg-stats { grid-template-columns: 1fr 1fr; }

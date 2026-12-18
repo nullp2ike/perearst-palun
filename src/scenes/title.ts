@@ -4,8 +4,9 @@ import { resolveFates } from '../content/fates';
 import type { GameState } from '../state/gameState';
 import { el, esc, fmtMoney, modal } from '../ui';
 import { t } from '../i18n';
+import type { DebugStart } from '../debug/types';
 
-export function runTitle(root: HTMLElement, hasSave: boolean): Promise<'new' | 'continue'> {
+export function runTitle(root: HTMLElement, hasSave: boolean): Promise<'new' | 'continue' | DebugStart> {
   return new Promise((resolve) => {
     const scene = el(`
       <div class="scene title">
@@ -23,6 +24,7 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<'new' | '
             <button class="btn btn-big btn-new">${esc(t('title.new'))}</button>
           </div>
           <p class="muted small">${esc(t('title.disclaimer'))}</p>
+          <details class="debug-panel"><summary>${esc(t('debug.title'))}</summary><div class="debug-body muted small">${esc(t('debug.loading'))}</div></details>
         </div>
       </div>`);
     root.appendChild(scene);
@@ -38,6 +40,23 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<'new' | '
       const m = modal(scene, `<p>${esc(t('title.confirmNew'))}</p><div class="title-btns"><button class="btn btn-big btn-confirm-new">${esc(t('title.confirmNewYes'))}</button><button class="btn btn-big btn-cancel-new">${esc(t('title.confirmNewNo'))}</button></div>`);
       m.box.querySelector('.btn-confirm-new')!.addEventListener('click', start);
       m.box.querySelector('.btn-cancel-new')!.addEventListener('click', m.close);
+    });
+    // Testija valikud: simulaator ja lipuloend laaditakse alles paneeli avamisel (mängija jaoks ei lae midagi lisaks).
+    const dbg = scene.querySelector<HTMLDetailsElement>('.debug-panel')!;
+    dbg.addEventListener('toggle', async () => {
+      if (!dbg.open || dbg.dataset.ready) return;
+      dbg.dataset.ready = '1';
+      const { renderDebugPanel } = await import('../debug/panel');
+      renderDebugPanel(dbg.querySelector('.debug-body')!, (o) => {
+        const go = () => {
+          scene.remove();
+          resolve(o);
+        };
+        if (!o.save || !hasSave) return go();
+        const m = modal(scene, `<p>${esc(t('title.confirmNew'))}</p><div class="title-btns"><button class="btn btn-big btn-confirm-new">${esc(t('title.confirmNewYes'))}</button><button class="btn btn-big btn-cancel-new">${esc(t('title.confirmNewNo'))}</button></div>`);
+        m.box.querySelector('.btn-confirm-new')!.addEventListener('click', go);
+        m.box.querySelector('.btn-cancel-new')!.addEventListener('click', m.close);
+      });
     });
     scene.querySelector('.btn-cont')?.addEventListener('click', (e) => {
       if ((e as MouseEvent).detail > 1) return;
