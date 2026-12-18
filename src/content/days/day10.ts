@@ -262,6 +262,7 @@ export const day10: DayContent = {
     {
       atMinute: 200,
       caller: t('d10.calls.0.caller'),
+      topic: t('d10.calls.0.topic'),
       text: t('d10.calls.0.text'),
       options: [
         { label: t('d10.calls.0.options.0.label'), reply: t('d10.calls.0.options.0.reply'), effects: { burnout: -2 } },

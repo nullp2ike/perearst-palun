@@ -158,6 +158,7 @@ export const d10 = {
   'd10.eha.reply.kinnita': 'Aitäh. Head uut aastat, doktor. Teie olete selle ära teeninud.',
   'd10.eha.reply.keeldu': 'Hea küll. Lähen siis haigena tööle. Head uut aastat kõigile.',
   'd10.calls.0.caller': 'Kärt Roos, MegaKliiniku filiaali juhataja',
+  'd10.calls.0.topic': 'Kärt Roos teatas, et MegaKliinik avab sinu vastas filiaali, ja pakkus, et saadad oma patsiendid sinna.',
   'd10.calls.0.text': 'Tere, naaber! Kärt siin, avame esmaspäeval teie vastas filiaali. Mõtlesin, et helistan ja tutvun. Meil on kohvimasin ja ooteaeg null minutit. Kui teil kunagi patsiente liiga palju on, saatke julgelt meile!',
   'd10.calls.0.options.0.label': 'Mul on patsiente täpselt paras jagu.',
   'd10.calls.0.options.0.reply': 'Muidugi! Praegu. Head uut aastat!',

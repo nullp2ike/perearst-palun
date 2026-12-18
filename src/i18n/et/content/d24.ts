@@ -197,6 +197,7 @@ export const d24 = {
   'd24.mirjam.reply.kinnita': 'Aitäh. Ma jään siia. Lõplikult. Vist.',
   'd24.mirjam.reply.keeldu': 'Mis? Ma olen ju teie nimistus! Vist!',
   'd24.calls.0.caller': 'Kärt Roos, MegaKliiniku filiaali juhataja',
+  'd24.calls.0.topic': 'Kärt Roos pakkus 10 eurot sularahas iga MegaKliiniku gripihaige eest, kelle sa vastu võtad.',
   'd24.calls.0.text': 'Naaber! Kuulsin, et teil on ootesaal täis. Meil on… erakorraline koormus. Võib-olla te saaksite meie gripihaigeid veel nädal aega vastu võtta? Me maksame teile 10 eurot patsiendi kohta. Sularahas. Ilma paberita.',
   'd24.calls.0.options.0.label': 'Ma võtan ägedad haiged vastu nagunii. Raha ma ei võta.',
   'd24.calls.0.options.0.reply': 'Muidugi. Te olete nii… põhimõttekindel. Meie tegevjuht ütleb, et see on teie suurim nõrkus.',

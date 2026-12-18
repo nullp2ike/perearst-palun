@@ -341,6 +341,7 @@ export const day27: DayContent = {
       ifFlag: 'maie_palk',
       atMinute: 260,
       caller: t('d27.calls.0.caller'),
+      topic: t('d27.calls.0.topic'),
       text: t('d27.calls.0.text'),
       options: [
         { label: t('d27.calls.0.options.0.label'), reply: t('d27.calls.0.options.0.reply'), effects: { flag: 'maie_tunnistab', burnout: -3 } },
@@ -353,6 +354,7 @@ export const day27: DayContent = {
       ifFlag: 'maie_lahkus',
       atMinute: 260,
       caller: t('d27.calls.1.caller'),
+      topic: t('d27.calls.1.topic'),
       text: t('d27.calls.1.text'),
       options: [
         { label: t('d27.calls.1.options.0.label'), reply: t('d27.calls.1.options.0.reply'), effects: { flag: 'maie_tagasi', burnout: -6 } },

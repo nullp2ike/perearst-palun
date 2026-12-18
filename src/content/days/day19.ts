@@ -328,6 +328,7 @@ export const day19: DayContent = {
       ifFlag: 'triin_andis',
       atMinute: 260,
       caller: t('d19.calls.0.caller'),
+      topic: t('d19.calls.0.topic'),
       text: t('d19.calls.0.text'),
       options: [
         { label: t('d19.calls.0.options.0.label'), reply: t('d19.calls.0.options.0.reply'), effects: { flag: 'triin_kaitse', allies: 1, burnout: 3 } },

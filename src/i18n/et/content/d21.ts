@@ -167,6 +167,7 @@ export const d21 = {
   'd21.kirke.wrongReason': 'Kirke on terve — hirm epideemia ees ei ole haigus. Leht on haigele.',
   'd21.kirke.reply.keeldu': 'Okei. Ma pesen käsi. Ja ma olen vaktsineeritud. See on midagi, eks?',
   'd21.calls.0.caller': 'Triin Laur',
+  'd21.calls.0.topic': 'Triin Laur kõrvaldati MegaKliinikus töölt ja ta pakkus epideemia ajaks oma abi.',
   'd21.calls.0.text': 'Mind kõrvaldati töölt. „Uurimise ajaks." Nad ei öelnud, mida nad uurivad. Ma tean. Ja nüüd on epideemia ja ma istun kodus. Kas… kas teil on abi vaja?',
   'd21.calls.0.options.0.label': 'Jah. Tule gripinädalaks appi: telefon, triaaž, kraadiklaasid. Bensiiniraha (15 €) maksan mina.',
   'd21.calls.0.options.0.reply': 'Ma olen homme kell kaheksa seal. Ma toon oma termose. Ma ei tea, kas teil on vaba riiul.',

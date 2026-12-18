@@ -114,6 +114,7 @@ export const d8 = {
   'd8.pille.wrongReason': 'Kõik näidud normis, „igaks juhuks" ei ole haigus.',
   'd8.pille.reply.keeldu': 'Hea küll. Ma võtan siis puhkusepäeva. Ämm ütleb, et ma olen laisk. Ämmal on alati õigus.',
   'd8.calls.0.caller': 'Kai (kodu)',
+  'd8.calls.0.topic': 'Kai helistas: Mia jõulupidu algab poole tunni pärast ja Mia ootab sind.',
   'd8.calls.0.text': 'Mia jõulupidu algab poole tunni pärast. Ta on päkapikk, tal on kolm sõna. Ta harjutas neid terve nädala. Kas sa jõuad?',
   'd8.calls.0.options.0.label': 'Jõuan. Maie, paneme kinni!',
   'd8.calls.0.options.0.reply': 'Ta läheb nii õnnelikuks! Ma hoian sulle koha esireas.',

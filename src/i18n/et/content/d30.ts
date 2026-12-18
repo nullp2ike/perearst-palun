@@ -85,6 +85,7 @@ export const d30 = {
   'd30.vaike.wrongReason': 'Täiskasvanud patsienti ei ole nähtud — haiguslehte teise inimese eest ei anta.',
   'd30.vaike.reply.keeldu': 'Ma saan aru. Ma ütlen talle, et helistaks ise. Ja et vaataks täna ülekannet. Te olete seal, eks?',
   'd30.calls.0.caller': 'Kai',
+  'd30.calls.0.topic': 'Kai ütles, et Mia viib lasteaeda pildi sinust Toompeal ja nad vaatavad ülekannet.',
   'd30.calls.0.text': 'Ma tahtsin ainult öelda: Mia läheb täna lasteaeda pildiga, kus sa seisad Toompeal ja käes on termos. Ta ütles, et see on kilp. Me vaatame ülekannet. Ära unusta süüa.',
   'd30.calls.0.options.0.label': 'Ütle Miale, et kilp on mul kaasas.',
   'd30.calls.0.options.0.reply': '„Ütlen." Kai naerab. „Ja tule koju. Ükskõik, kuidas läheb."',

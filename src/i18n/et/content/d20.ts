@@ -174,6 +174,7 @@ export const d20 = {
   'd20.kertu.reply.kinnita': 'Aitäh. Näeme kuulamisel. Võta kõik oma paberid kaasa. Kõik.',
   'd20.kertu.reply.keeldu': 'Hea küll. Ma kirjutan ka haigena. Ma olen sellega harjunud.',
   'd20.calls.0.caller': 'Riigikogu sotsiaalkomisjoni sekretariaat',
+  'd20.calls.0.topic': 'Riigikogu sotsiaalkomisjon kutsus sind 29. jaanuaril omandipiirangu kuulamisele.',
   'd20.calls.0.text': 'Tere. Sotsiaalkomisjon korraldab 29. jaanuaril omandipiirangu kuulamise. Teie nimi on perearstide esindajate nimekirjas. Kas te osalete?',
   'd20.calls.0.options.0.label': 'Jah, ma tulen.',
   'd20.calls.0.options.0.reply': 'Väga hea. Palun võtke kaasa kõik dokumendid, mida soovite esitada. Komisjon on… elav.',

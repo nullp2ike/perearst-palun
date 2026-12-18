@@ -152,7 +152,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     </article>`;
   };
   const callCard = (call: PhoneCall) => `<article class="visit call iff">
-      <div class="vh"><span class="face ph">☎</span><div><b>${esc(call.caller)}</b></div></div>
+      <div class="vh"><span class="face ph">☎</span><div><b>${esc(call.caller)}</b><br><small class="muted">${esc(call.topic)}</small></div></div>
       ${call.ifFlag ? `<div class="cond">if ${flagChip(call.ifFlag, 'read')}</div>` : ''}
       <ul class="out">${call.options.map((o) => `<li><span class="how">„${esc(o.label)}"</span> ${o.effects?.flag ? flagChip(o.effects.flag, 'set') : ''} ${fx(o.effects)}${o.endsDay ? ' <span class="warn">closes the practice for the day</span>' : ''}</li>`).join('')}<li><span class="how">ignored</span> ${fx(call.ignore.effects)}</li></ul>
     </article>`;
@@ -216,7 +216,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       <p class="muted">${dayCases.length - arcN} one-off · ${arcN} arc visits (incl. variants) · ${d.rules.length} rules in force</p>
       ${d.day >= INBOX_FROM_DAY ? `<p>📨 Visits until ${fmtClock(visitsEnd(d, d.dayLength ?? DAY_LENGTH))}${visitsEnd(d, d.dayLength ?? DAY_LENGTH) < (d.dayLength ?? DAY_LENGTH) ? ', then computer work' : d.visitsEnd ? ' (epidemic: messages only as overtime)' : ' (short day: messages after visits)'} · ${dayCases.filter((x) => x.c.remote).length} messages</p>` : ''}
       ${d.vaccineDelivery ? `<p>💉 Vaccine delivery: ${d.vaccineDelivery} doses (waiting list first)</p>` : ''}
-      <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)}${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}${c.options.some((o) => o.endsDay) ? ' <span class="warn">can close the practice early</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
+      <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)} <span class="muted">· ${esc(c.topic)}</span>${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}${c.options.some((o) => o.endsDay) ? ' <span class="warn">can close the practice early</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
       ${d.resistance?.length ? `<h4>Evening actions</h4><ul>${d.resistance.map((r) => `<li>${esc(r.label)} (${r.hours} h${r.cost ? `, ${r.cost} €` : ''})</li>`).join('')}</ul>` : ''}
     </article>`;
   }).join('');

@@ -101,6 +101,7 @@ export const d1 = {
   'd1.helju.followUps.2.question': 'Kas te elate üksi?',
   'd1.helju.followUps.2.answer': 'Kassiga. Miks te küsite? Kas see on mingi MegaKliiniku küsimustik?',
   'd1.calls.0.caller': 'Kai (kodu)',
+  'd1.calls.0.topic': 'Kai palus sul Mia lasteaiast ära tuua, sest tal endal on koosolek kella kuueni.',
   'd1.calls.0.text': 'Hei kallis! Kuidas esimene päev läheb? Kuule, kas sa jõuad täna Mia lasteaiast ära tuua? Mul on koosolek kella kuueni.',
   'd1.calls.0.options.0.label': 'Jah, kindlasti jõuan.',
   'd1.calls.0.options.0.reply': 'Super! Mia joonistas sulle pildi stetoskoobist. See näeb välja nagu madu.',

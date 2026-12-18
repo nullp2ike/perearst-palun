@@ -339,6 +339,7 @@ export const day12: DayContent = {
       ifFlag: 'leida_liitlane',
       atMinute: 240,
       caller: t('d12.calls.0.caller'),
+      topic: t('d12.calls.0.topic'),
       text: t('d12.calls.0.text'),
       options: [
         { label: t('d12.calls.0.options.0.label'), reply: t('d12.calls.0.options.0.reply'), effects: { allies: 1, burnout: -2 } },

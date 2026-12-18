@@ -135,7 +135,7 @@ describe('arvutitöö (PADI postkast)', () => {
 
   it('kõne peale lahkudes jääb postkast kinni ja avatud kiri tagasi postkasti', () => {
     const s = newGame();
-    const leave = { atMinute: 10, caller: 'Kai', text: '…', options: [{ label: 'Lähen', reply: 'Hea', endsDay: true }], ignore: { note: 'vastamata' } };
+    const leave = { atMinute: 10, caller: 'Kai', topic: 'Kai helistas.', text: '…', options: [{ label: 'Lähen', reply: 'Hea', endsDay: true }], ignore: { note: 'vastamata' } };
     const ses = new DaySession(s, day({ patients: [message('a')], calls: [leave] }));
     ses.openMessage();
     ses.advance(20);

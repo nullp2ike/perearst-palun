@@ -310,6 +310,7 @@ export const day11: DayContent = {
       ifFlag: 'toendid_ajakirjanikule',
       atMinute: 120,
       caller: t('d11.calls.0.caller'),
+      topic: t('d11.calls.0.topic'),
       text: t('d11.calls.0.text'),
       options: [
         { label: t('d11.calls.0.options.0.label'), reply: t('d11.calls.0.options.0.reply'), effects: { flag: 'artikkel_ilmus', allies: 1, listSize: 20 } },

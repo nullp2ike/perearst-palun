@@ -1,6 +1,7 @@
 // Eesti keel · Tanel Lindmäe (MegaKliiniku terviseassistent) ja Siret Ojamaa
 export const et = {
   'tanel.call_d16.caller': 'Tanel Lindmäe, MegaKliinik',
+  'tanel.call_d16.topic': 'Tanel MegaKliinikust küsis, kas ta võib kinnitada TI pakutud antibiootikumi lapsele, keda ükski arst pole näinud.',
   'tanel.call_d16.text': 'Tere, vabandust, et segan… Ma olen Tanel, MegaKliiniku terviseassistent. Mul on siin ema kolmeaastase poisiga: palavik, köha, nutab kõrva pärast. MegaDoc TI ütleb „äge keskkõrvapõletik, kindlus 91%, amoksitsilliin". Arsti täna majas ei ole, süsteem ootab ainult minu kinnitust. Ma tegin kursuse, kaks nädalat. Kas ma võin kinnitada?',
   'tanel.call_d16.opt0_label': '„Sa ei ole arst ja masin ei näe last. Saada nad täna arsti juurde."',
   'tanel.call_d16.opt0_reply': '…Aga süsteem on ju 91% kindel. …Hea küll. Ma helistan valvearstile. Keegi pole mulle seda varem öelnud. Aitäh.',
@@ -69,6 +70,7 @@ export const et = {
   'tanel.d26.reply.kinnita': 'Kaks nädalat… Ma ei tea, kas ma sinna tagasi lähen. Aitäh, et te mind päriselt kuulasite.',
   'tanel.d26.reply.keeldu': 'Selge. Masin ütles ka, et ma olen terve.',
   'tanel.call_d27.caller': 'Tanel Lindmäe',
+  'tanel.call_d27.topic': 'Tanel küsis, kas ta võiks kuulamisel rääkida, kuidas MegaDoc päriselt töötab.',
   'tanel.call_d27.text': 'Tere, Tanel siin. Ma olen kodus, lugesin tööjuhendi uuesti läbi ja kirjutasin üles, kuidas MegaDoc päriselt töötab. Reedel on Toompeal kuulamine. Kas ma võiksin seal rääkida? Või on see rumal mõte?',
   'tanel.call_d27.opt0_label': '„Räägi. Sina tead, kuidas see seal käib."',
   'tanel.call_d27.opt0_reply': 'Hea küll. Ma võtan tööjuhendi kaasa. Ja oma kinnitatud otsuste nimekirja. Mul on hirm, aga see on õige hirm.',

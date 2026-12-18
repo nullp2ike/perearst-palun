@@ -282,6 +282,7 @@ export const day16: DayContent = {
     {
       atMinute: 30,
       caller: t('d16.calls.0.caller'),
+      topic: t('d16.calls.0.topic'),
       text: t('d16.calls.0.text'),
       options: [
         { label: t('d16.calls.0.options.0.label'), reply: t('d16.calls.0.options.0.reply'), effects: { burnout: -2 } },
@@ -293,6 +294,7 @@ export const day16: DayContent = {
       ifFlag: 'artikkel_ilmus',
       atMinute: 200,
       caller: t('d16.calls.1.caller'),
+      topic: t('d16.calls.1.topic'),
       text: t('d16.calls.1.text'),
       options: [
         { label: t('d16.calls.1.options.0.label'), reply: t('d16.calls.1.options.0.reply'), effects: { flag: 'kertu_toetatud', allies: 1, auditRisk: 5 } },

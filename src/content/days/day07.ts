@@ -280,6 +280,7 @@ export const day07: DayContent = {
       ifFlag: 'leida_liitlane',
       atMinute: 240,
       caller: t('d7.calls.0.caller'),
+      topic: t('d7.calls.0.topic'),
       text: t('d7.calls.0.text'),
       options: [
         { label: t('d7.calls.0.options.0.label'), reply: t('d7.calls.0.options.0.reply'), effects: { burnout: 4, listSize: 5 } },

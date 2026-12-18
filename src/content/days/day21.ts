@@ -353,6 +353,7 @@ export const day21: DayContent = {
       ifFlag: 'triin_kaitse',
       atMinute: 180,
       caller: t('d21.calls.0.caller'),
+      topic: t('d21.calls.0.topic'),
       text: t('d21.calls.0.text'),
       options: [
         { label: t('d21.calls.0.options.0.label'), reply: t('d21.calls.0.options.0.reply'), effects: { flag: 'triin_appi', burnout: -4, money: -15 } },

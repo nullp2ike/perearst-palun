@@ -265,6 +265,7 @@ export const day29: DayContent = {
     {
       atMinute: 180,
       caller: t('d29.calls.0.caller'),
+      topic: t('d29.calls.0.topic'),
       text: t('d29.calls.0.text'),
       options: [
         { label: t('d29.calls.0.options.0.label'), reply: t('d29.calls.0.options.0.reply'), effects: { allies: 1, burnout: 2 } },
@@ -276,6 +277,7 @@ export const day29: DayContent = {
     {
       atMinute: 330,
       caller: t('d29.calls.1.caller'),
+      topic: t('d29.calls.1.topic'),
       text: t('d29.calls.1.text'),
       options: [
         { label: t('d29.calls.1.options.0.label'), reply: t('d29.calls.1.options.0.reply'), effects: { flag: 'kart_head_onne' } },

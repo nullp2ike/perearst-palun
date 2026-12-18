@@ -250,6 +250,7 @@ export const day26: DayContent = {
       ifFlag: 'keeldus_loobumast',
       atMinute: 200,
       caller: t('d26.calls.0.caller'),
+      topic: t('d26.calls.0.topic'),
       text: t('d26.calls.0.text'),
       options: [
         { label: t('d26.calls.0.options.0.label'), reply: t('d26.calls.0.options.0.reply'), ending: 'loobusid' },
@@ -263,6 +264,7 @@ export const day26: DayContent = {
       ifNotFlag: 'keeldus_loobumast',
       atMinute: 200,
       caller: t('d26.calls.1.caller'),
+      topic: t('d26.calls.1.topic'),
       text: t('d26.calls.1.text'),
       options: [
         { label: t('d26.calls.1.options.0.label'), reply: t('d26.calls.1.options.0.reply'), ending: 'loobusid' },

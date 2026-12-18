@@ -160,6 +160,7 @@ export const d7 = {
   'd7.asko.wrongReason': 'Vererõhk 188/112 — 180/110 või üle tõendit ei anta.',
   'd7.asko.reply.keeldu': 'Absurd! Ma lähen MegaKliinikusse. Seal tehakse selfie ja kõik.',
   'd7.calls.0.caller': 'Dr. Leida Tamm (naaberküla)',
+  'd7.calls.0.topic': 'Dr. Leida Tamm palus, et võtaksid pühade ajal vastu tema kiire murega patsiendid.',
   'd7.calls.0.text': 'Tere, kolleeg! Pühade ajal olen kolm päeva kinni ja asendajat pole. Kui mõni mu patsient helistab, kas võiksid ta vastu võtta? Ainult kiired asjad.',
   'd7.calls.0.options.0.label': 'Muidugi. Saada nad minu juurde.',
   'd7.calls.0.options.0.reply': 'Aitäh! Ma tean, et sul on niigi palju. Jaanuaris võtan sinu omad, kui vaja.',

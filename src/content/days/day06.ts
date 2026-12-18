@@ -283,6 +283,7 @@ export const day06: DayContent = {
       ifFlag: 'renate_tagantjarele',
       atMinute: 110,
       caller: t('d6.calls.0.caller'),
+      topic: t('d6.calls.0.topic'),
       text: t('d6.calls.0.text'),
       options: [
         { label: t('d6.calls.0.options.0.label'), reply: t('d6.calls.0.options.0.reply'), effects: { auditRisk: -5, burnout: 3 } },
@@ -294,6 +295,7 @@ export const day06: DayContent = {
     {
       atMinute: 300,
       caller: t('d6.calls.1.caller'),
+      topic: t('d6.calls.1.topic'),
       text: t('d6.calls.1.text'),
       options: [
         { label: t('d6.calls.1.options.0.label'), reply: t('d6.calls.1.options.0.reply'), effects: { auditRisk: 15, flag: 'mega_kinkekaart' } },

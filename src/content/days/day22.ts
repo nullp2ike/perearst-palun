@@ -286,6 +286,7 @@ export const day22: DayContent = {
     {
       atMinute: 240,
       caller: t('d22.calls.0.caller'),
+      topic: t('d22.calls.0.topic'),
       text: t('d22.calls.0.text'),
       options: [
         { label: t('d22.calls.0.options.0.label'), reply: t('d22.calls.0.options.0.reply'), effects: { flag: 'kiirabi_tanab', burnout: 3, listSize: 5 } },

@@ -136,6 +136,7 @@ export const d18 = {
   'd18.marek.reply.kinnita': 'Aitäh. Lähen koju, kus kõik on haiged. See on nagu perepuhkus.',
   'd18.marek.reply.keeldu': 'Siis lähen tööle ja toon gripi sinna ka.',
   'd18.calls.0.caller': 'Kärt Roos, MegaKliiniku filiaali juhataja',
+  'd18.calls.0.topic': 'Kärt Roos teatas, et Maie alustas täna MegaKliinikus.',
   'd18.calls.0.text': 'Tere, naaber! Tahtsin lihtsalt öelda: Maie alustas meil täna. Ta on suurepärane. Ta küsis, kas teie asendusõde leidis filtrid üles.',
   'd18.calls.0.options.0.label': 'Ütle Maiele, et filtrid leiti.',
   'd18.calls.0.options.0.reply': 'Ütlen! Ta naeratas täna esimest korda. Head päeva, naaber.',

@@ -143,6 +143,7 @@ export const d15 = {
   'd15.egle.reply.kinnita': 'Aitäh. Ma ütlen lastele, et doktor käskis puhata. Nad ei usu.',
   'd15.egle.reply.keeldu': 'Siis ma lähen tagasi lasteaeda ja sosistan.',
   'd15.calls.0.caller': 'Dr. Leida (naabervalla perearst)',
+  'd15.calls.0.topic': 'Dr. Leida rääkis, et MegaKliinik pakub talle nimistu eest 60 000 eurot, ja küsis sinu arvamust.',
   'd15.calls.0.text': 'Ma pean sulle midagi ütlema. MegaKliinik pakkus mulle 60 000 nimistu eest. Mul läks nädalaga 140 patsienti. Ma olen 61. Mis sa arvad?',
   'd15.calls.0.options.0.label': 'Ära müü. Teeme koos õhtuseid vastuvõtte, ma aitan.',
   'd15.calls.0.options.0.reply': 'Hästi. Üks kuu veel. Kui sina ei anna alla, siis mina ka mitte. Praegu.',

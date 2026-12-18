@@ -150,6 +150,7 @@ export const d13 = {
   'd13.oskar.reply.kinnita': 'Aitäh. Lähen viin paki ära ja siis magama.',
   'd13.oskar.reply.keeldu': 'Okei, sõidan edasi. Köhin kõigile pakkidele peale.',
   'd13.calls.0.caller': 'Kai (kodu)',
+  'd13.calls.0.topic': 'Kai küsis, mida öelda Miale, kes tahab üle tee roosasse MegaKliinikusse minna.',
   'd13.calls.0.text': 'Mia tahab teada, miks üle tee on roosa maja ja kas me ka sinna läheme. Seal antakse õhupalle.',
   'd13.calls.0.options.0.label': 'Ütle talle, et meie juures on Maie. Maie on parem kui õhupall.',
   'd13.calls.0.options.0.reply': 'Ta mõtles ja ütles, et Maie ei lenda. Aga et Maie on okei.',

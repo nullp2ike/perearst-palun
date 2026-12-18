@@ -209,6 +209,7 @@ export const day09: DayContent = {
       ifFlag: 'loobumine_kaalumisel',
       atMinute: 150,
       caller: t('d9.calls.0.caller'),
+      topic: t('d9.calls.0.topic'),
       text: t('d9.calls.0.text'),
       options: [
         { label: t('d9.calls.0.options.0.label'), reply: t('d9.calls.0.options.0.reply'), ending: 'loobusid' },

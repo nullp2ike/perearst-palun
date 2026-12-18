@@ -8,7 +8,7 @@ function patient(over: Partial<PatientCase> = {}): PatientCase {
   return { id: 'x', name: 'Mari Maasikas', look: LOOK, lines: [], wants: 'leht', documents: [], correct: ['kinnita'], wrongReason: 'vale', ...over };
 }
 function call(over: Partial<PhoneCall> = {}): PhoneCall {
-  return { atMinute: 60, caller: 'Kai', text: '…', options: [{ label: 'Jah', reply: 'Hea', effects: { allies: 1 } }], ignore: { effects: { burnout: 5 }, note: 'vastamata' }, ...over };
+  return { atMinute: 60, caller: 'Kai', topic: 'Kai helistas.', text: '…', options: [{ label: 'Jah', reply: 'Hea', effects: { allies: 1 } }], ignore: { effects: { burnout: 5 }, note: 'vastamata' }, ...over };
 }
 function day(over: Partial<DayContent> = {}): DayContent {
   return {

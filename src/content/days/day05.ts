@@ -310,6 +310,7 @@ export const day05: DayContent = {
     {
       atMinute: 260,
       caller: t('d5.calls.0.caller'),
+      topic: t('d5.calls.0.topic'),
       text: t('d5.calls.0.text'),
       options: [
         { label: t('d5.calls.0.options.0.label'), reply: t('d5.calls.0.options.0.reply'), ending: 'loobusid' },
@@ -322,6 +323,7 @@ export const day05: DayContent = {
     {
       atMinute: 380,
       caller: t('d5.calls.1.caller'),
+      topic: t('d5.calls.1.topic'),
       text: t('d5.calls.1.text'),
       options: [
         { label: t('d5.calls.1.options.0.label'), reply: t('d5.calls.1.options.0.reply'), effects: { allies: 1, flag: 'leida_liitlane' } },

@@ -57,6 +57,7 @@ export const renate: Arc = {
       atMinute: 200,
       ifFlag: F.tagantjarele,
       caller: t('renate.call_d4.caller'),
+      topic: t('renate.call_d4.topic'),
       text: t('renate.call_d4.text'),
       options: [
         { label: t('renate.call_d4.opt1_label'), reply: t('renate.call_d4.opt1_reply'), effects: { auditRisk: 15 } },

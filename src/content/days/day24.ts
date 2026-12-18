@@ -269,6 +269,7 @@ export const day24: DayContent = {
     {
       atMinute: 210,
       caller: t('d24.calls.0.caller'),
+      topic: t('d24.calls.0.topic'),
       text: t('d24.calls.0.text'),
       options: [
         { label: t('d24.calls.0.options.0.label'), reply: t('d24.calls.0.options.0.reply'), effects: { flag: 'kart_keeldutud', burnout: 2 } },

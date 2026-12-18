@@ -19,6 +19,7 @@ export const et = {
   'renate.d2.reply_keeldu': 'Super. Siis kirjutan palgata puhkuse. Ülemus saab nüüd teada, et ma ei olnud haige. Ta oleks muidu ka teada saanud.',
   'renate.d2.reply_kinnita': 'Aitäh, doktor! Ülemus ei saa kunagi teada.',
   'renate.call_d4.caller': 'Logistikafirma personalijuht',
+  'renate.call_d4.topic': 'Logistikafirma personalijuht teatas, et Renate Sepp oli töövõimetuslehe ajal Tenerifel.',
   'renate.call_d4.text': 'Tere. Teie väljastasite meie töötajale Renate Sepale töövõimetuslehe 7.–9. detsembriks. Tema Instagramis on samadest päevadest pildid Tenerife rannast. Pealkiri: „Haige olla on ilus 🌴". Me oleme teavitanud Tervisekassat.',
   'renate.call_d4.opt1_label': 'Patsiendi andmeid ma teiega ei aruta.',
   'renate.call_d4.opt1_reply': 'Mõistan. Tervisekassa arutab. Head päeva.',

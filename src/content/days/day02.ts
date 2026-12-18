@@ -158,6 +158,7 @@ export const day02: DayContent = {
     {
       atMinute: 140,
       caller: t('d2.calls.0.caller'),
+      topic: t('d2.calls.0.topic'),
       text: t('d2.calls.0.text'),
       options: [
         { label: t('d2.calls.0.options.0.label'), reply: t('d2.calls.0.options.0.reply') },
@@ -169,6 +170,7 @@ export const day02: DayContent = {
     {
       atMinute: 320,
       caller: t('d2.calls.1.caller'),
+      topic: t('d2.calls.1.topic'),
       text: t('d2.calls.1.text'),
       options: [{ label: t('d2.calls.1.options.0.label'), reply: t('d2.calls.1.options.0.reply') }],
       ignore: { note: t('d2.calls.1.ignore.note'), effects: { auditRisk: 5 } },

@@ -326,6 +326,7 @@ export const day25: DayContent = {
       ifFlag: 'triin_kaitse',
       atMinute: 240,
       caller: t('d25.calls.0.caller'),
+      topic: t('d25.calls.0.topic'),
       text: t('d25.calls.0.text'),
       options: [
         { label: t('d25.calls.0.options.0.label'), reply: t('d25.calls.0.options.0.reply'), effects: { flag: 'triin_tunnistab', burnout: 3, allies: 1 } },

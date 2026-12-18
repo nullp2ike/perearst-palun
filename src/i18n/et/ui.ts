@@ -376,6 +376,7 @@ export const ui = {
   'evening.auditHelp': 'Mida kõrgem, seda tõenäolisemalt tuleb Tervisekassa kontroll ja vaatab sinu otsused üle.',
   'evening.noActions': 'Täna õhtul pole midagi erilist ette võtta. Puhkad.',
   'evening.events': 'Päeva sündmused',
+  'call.log': '📞 {topic} Sinu vastus: „{answer}"',
   'pager.next': 'Edasi →',
   'evening.you': 'Sina',
   'pager.page': 'Leht {n}/{total}',

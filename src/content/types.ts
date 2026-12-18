@@ -291,6 +291,8 @@ export interface PhoneOption {
 export interface PhoneCall {
   atMinute: number; // päeva minut (0 = 08:00)
   caller: string;
+  /** Üks lause õhtusesse logisse: millest kõne oli (vastus lisatakse juurde). */
+  topic: string;
   text: string;
   options: PhoneOption[];
   ignore: { effects?: Effects; note: string };

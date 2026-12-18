@@ -150,6 +150,7 @@ export const d22 = {
   'd22.malle.wrongReason': 'Malle on riskirühmas, aga haigus algas 4 päeva tagasi — üle 48 tunni ravim enam ei aita.',
   'd22.malle.reply.keeldu': 'Ma ütlesin tütrele, et ei anta. Nüüd ma saan öelda, et doktor ütles ka.',
   'd22.calls.0.caller': 'Kiirabi dispetšer',
+  'd22.calls.0.topic': 'Kiirabi palus sul oma nimistu gripihaigetele helistada ja selgitada välja, kes vajab kiirabi.',
   'd22.calls.0.text': 'Tere, siin kiirabi. Meil on täna neli tundi järjekord. Kas te saaksite oma nimistu gripihaigetele helistada ja kontrollida, kes vajab kiirabi ja kes mitte? Teeme seda koos.',
   'd22.calls.0.options.0.label': 'Jah, ma helistan riskirühmale õhtul läbi.',
   'd22.calls.0.options.0.reply': 'Aitäh. Kiirabi on teile võlgu. Kiirabi ei unusta.',

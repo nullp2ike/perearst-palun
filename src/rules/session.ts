@@ -694,7 +694,8 @@ export class DaySession {
     applyEffects(this.s, o.effects);
     if (o.ending) this.s.pendingEnding = o.ending;
     this.spend(call.cost ?? COST.phone);
-    this.result.log.push(`${call.caller}: ${o.label}`);
+    // Õhtul peab aru saama, millele vastati: kõne sisu ja sinu vastus (ilma vastuse enda jutumärkideta).
+    this.result.log.push(t('call.log', { topic: call.topic, answer: o.label.replace(/^„|"$/g, '') }));
     if (o.endsDay) this.leaveEarly();
     return o;
   }

@@ -25,6 +25,7 @@ export const tanel: Arc = {
       day: 16,
       atMinute: 150,
       caller: t('tanel.call_d16.caller'),
+      topic: t('tanel.call_d16.topic'),
       text: t('tanel.call_d16.text'),
       options: [
         { label: t('tanel.call_d16.opt0_label'), reply: t('tanel.call_d16.opt0_reply'), effects: { flag: F.hoiatatud } },
@@ -39,6 +40,7 @@ export const tanel: Arc = {
       atMinute: 120,
       ifFlag: F.aidatud,
       caller: t('tanel.call_d27.caller'),
+      topic: t('tanel.call_d27.topic'),
       text: t('tanel.call_d27.text'),
       options: [
         { label: t('tanel.call_d27.opt0_label'), reply: t('tanel.call_d27.opt0_reply'), effects: { flag: F.tunnistab, allies: 1 } },

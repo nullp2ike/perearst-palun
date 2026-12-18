@@ -215,6 +215,7 @@ export const day04: DayContent = {
     {
       atMinute: 90,
       caller: t('d4.calls.1.caller'),
+      topic: t('d4.calls.1.topic'),
       text: t('d4.calls.1.text'),
       options: [
         { label: t('d4.calls.1.options.0.label'), reply: t('d4.calls.1.options.0.reply') },
@@ -227,6 +228,7 @@ export const day04: DayContent = {
     {
       atMinute: 300,
       caller: t('d4.calls.2.caller'),
+      topic: t('d4.calls.2.topic'),
       text: t('d4.calls.2.text'),
       options: [
         { label: t('d4.calls.2.options.0.label'), reply: t('d4.calls.2.options.0.reply') },

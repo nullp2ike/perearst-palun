@@ -267,6 +267,7 @@ export const day18: DayContent = {
       ifFlag: 'maie_lahkus',
       atMinute: 120,
       caller: t('d18.calls.0.caller'),
+      topic: t('d18.calls.0.topic'),
       text: t('d18.calls.0.text'),
       options: [
         { label: t('d18.calls.0.options.0.label'), reply: t('d18.calls.0.options.0.reply'), effects: { burnout: 2 } },

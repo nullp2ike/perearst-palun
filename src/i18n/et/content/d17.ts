@@ -130,6 +130,7 @@ export const d17 = {
   'd17.ylle.reply.kinnita': 'Aitäh. Ütlen tütrele, et ma ei küsinud.',
   'd17.ylle.reply.keeldu': 'Siis ma lähen kassasse tagasi ja köhin ka sularahas.',
   'd17.calls.0.caller': 'Õde Maie (koputab uksele)',
+  'd17.calls.0.topic': 'Õde Maie rääkis, et MegaKliinik pakkus talle topeltpalka.',
   'd17.calls.0.text': 'Doktor, mul on vaja rääkida. MegaKliinik pakkus mulle tööd. Topeltpalk, ainult päevased vahetused, ja keegi ei kutsu mind kell seitse õhtul termosega. Ma olen siin olnud kolmkümmend aastat. Ma ei taha minna. Aga mul on ka laen.',
   'd17.calls.0.options.0.label': 'Ma tõstan su palka. Mitte topelt, aga nii palju, kui saan.',
   'd17.calls.0.options.0.reply': 'Maie vaatab sind kaua. „Doktor Kuusk ei tõstnud kunagi. Ta tõi ainult kooki." Ta naeratab. „Ma jään."',

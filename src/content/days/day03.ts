@@ -188,6 +188,7 @@ export const day03: DayContent = {
     {
       atMinute: 220,
       caller: t('d3.calls.0.caller'),
+      topic: t('d3.calls.0.topic'),
       text: t('d3.calls.0.text'),
       options: [
         // Lahkud kohe: ägedad ootajad jäävad abita (rikkumine), ülejäänud saavad uue aja.
@@ -200,6 +201,7 @@ export const day03: DayContent = {
     {
       atMinute: 400,
       caller: t('d3.calls.1.caller'),
+      topic: t('d3.calls.1.topic'),
       text: t('d3.calls.1.text'),
       options: [
         { label: t('d3.calls.1.options.0.label'), reply: t('d3.calls.1.options.0.reply') },

@@ -294,6 +294,7 @@ export const day08: DayContent = {
     {
       atMinute: 390,
       caller: t('d8.calls.0.caller'),
+      topic: t('d8.calls.0.topic'),
       text: t('d8.calls.0.text'),
       options: [
         { label: t('d8.calls.0.options.0.label'), reply: t('d8.calls.0.options.0.reply'), effects: { flag: 'mia_pidu_kaisid', burnout: -6 }, endsDay: true },

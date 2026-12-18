@@ -163,6 +163,7 @@ export const d28 = {
   'd28.mart.wrongReason': 'EST-Q skoorid on kõik alla 12 — lehte „ennetuseks" ei anta. Puhkus on puhkus.',
   'd28.mart.reply.keeldu': 'Selge. Ma küsin puhkust. Kas te kirjutate mulle, et ma küsisin? Ei? Okei.',
   'd28.calls.0.caller': 'Kertu (ajakirjanik)',
+  'd28.calls.0.topic': 'Ajakirjanik Kertu küsis, kas ta tohib uues loos sinu tõendeid tsiteerida.',
   'd28.calls.0.text': 'Ma kirjutan reedeks teist lugu: kõik, mis jaanuaris juhtus. Võltsitud avaldused, äpi retseptid, gripiplaan. Kas ma tohin tsiteerida sinu tõendeid, ilma sinu nimeta?',
   'd28.calls.0.options.0.label': 'Tsiteeri, aga ilma minu nimeta.',
   'd28.calls.0.options.0.reply': 'Aitäh. See ilmub reede hommikul. Riigikogu liikmed loevad hommikul lehte. Vähemalt pealkirju.',

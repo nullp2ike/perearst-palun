@@ -243,6 +243,7 @@ export const day23: DayContent = {
     {
       atMinute: 5,
       caller: t('d23.calls.0.caller'),
+      topic: t('d23.calls.0.topic'),
       text: t('d23.calls.0.text'),
       options: [
         { label: t('d23.calls.0.options.0.label'), reply: t('d23.calls.0.options.0.reply'), effects: { budget: 180 } },
@@ -255,6 +256,7 @@ export const day23: DayContent = {
       ifFlag: 'oksumeetrid_laenatud',
       atMinute: 150,
       caller: t('d23.calls.1.caller'),
+      topic: t('d23.calls.1.topic'),
       text: t('d23.calls.1.text'),
       options: [
         { label: t('d23.calls.1.options.0.label'), reply: t('d23.calls.1.options.0.reply'), effects: { flag: 'oie_paastetud', burnout: 3, listSize: 5 } },

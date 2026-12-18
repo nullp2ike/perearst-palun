@@ -157,6 +157,7 @@ export const d11 = {
   'd11.henri.reply.saatekiri': 'Röntgen? Hea küll. Vähemalt näen oma kopse. Ma pole neid kunagi näinud.',
   'd11.henri.reply.kinnita': 'Aitäh. Lähen koju ja köhin edasi.',
   'd11.calls.0.caller': 'Kertu (ajakirjanik)',
+  'd11.calls.0.topic': 'Ajakirjanik Kertu teatas, et tema lugu MegaKliiniku pakettidest ilmus esilehel.',
   'd11.calls.0.text': 'Lugu ilmus! Esileht! „MegaKliiniku paketid: kes maksab?" Toimetaja pidi kaks korda advokaadiga rääkima. Su nime pole seal, sa oled „allikas".',
   'd11.calls.0.options.0.label': 'Aitäh, Kertu. See on suur asi.',
   'd11.calls.0.options.0.reply': 'See on alles algus. Inimesed helistavad toimetusse ja räägivad oma lugusid. Sinu ootesaal peaks täna rahulikum olema.',

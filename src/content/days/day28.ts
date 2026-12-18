@@ -318,6 +318,7 @@ export const day28: DayContent = {
       ifFlag: 'artikkel_ilmus',
       atMinute: 220,
       caller: t('d28.calls.0.caller'),
+      topic: t('d28.calls.0.topic'),
       text: t('d28.calls.0.text'),
       options: [
         { label: t('d28.calls.0.options.0.label'), reply: t('d28.calls.0.options.0.reply'), effects: { flag: 'artikkel_teine', burnout: 2 } },

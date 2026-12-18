@@ -159,6 +159,7 @@ export const d12 = {
   'd12.tarmo.wrongReason': 'Tarmo on 56 ja kroonilist haigust pole — tasuta vaktsiini ei ole ette nähtud, isegi kui ta ähvardab lahkuda.',
   'd12.tarmo.reply.keeldu': 'Hea küll. Ma ostan apteegist. Ma ei lähe üle tee — Maie vaatas mind nii.',
   'd12.calls.0.caller': 'Dr. Leida (naabervalla perearst)',
+  'd12.calls.0.topic': 'Dr. Leida kurtis, et MegaKliinik meelitas tema patsiente üle, ja küsis, kuidas sul läheb.',
   'd12.calls.0.text': 'Esimese päevaga läks mul üle tee 30 patsienti. Neile helistati koju ja öeldi, et minu praksis suletakse. Ei suleta! Kuidas sul on?',
   'd12.calls.0.options.0.label': 'Hoiame kokku. Saadame patsientidele ühise kirja.',
   'd12.calls.0.options.0.reply': 'Jah. Kaks kiusakat perearsti on rohkem kui üks.',
