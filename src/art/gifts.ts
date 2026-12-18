@@ -1,4 +1,4 @@
-// Kingid laual. Enamik on emoji; moosi jaoks emojit pole (🍯 on lahtine meepott), see on joonistatud.
+// Kingid laual. Enamik on emoji; moosi ja angerja jaoks sobivat emojit pole (🍯 on lahtine meepott, 🐟 on lai kala), need on joonistatud.
 
 /** Kinnine moosipurk: kaas, ruuduline riie nööriga ja punane moos. viewBox 0 0 40 48. */
 function jamJarSvg(): string {
@@ -21,7 +21,33 @@ function jamJarSvg(): string {
   </svg>`;
 }
 
-/** Kingi pilt laual ja õhtul: joonistatud (`moos`) või emoji. */
+/** Suitsuangerjas pakkepaberil: pikk ussjas pronksjas keha S-kujus, peenike saba ja väike pea. viewBox 0 0 48 48. */
+function smokedEelSvg(): string {
+  const body = 'M7 37 C 13 27, 19 41, 26 31 S 36 14, 42 13';
+  return `<svg class="gift-svg" viewBox="0 0 48 48" aria-hidden="true">
+    <defs>
+      <linearGradient id="eel-skin" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#5a3412"/><stop offset=".5" stop-color="#8a5320"/><stop offset="1" stop-color="#6b3d15"/>
+      </linearGradient>
+    </defs>
+    <path d="M4 12 L40 6 L45 38 L9 44 Z" fill="#efe3c4" stroke="#c9b48a" stroke-width=".8"/>
+    <path d="M40 6 L45 38 L41 33 Z" fill="#dccb9f"/>
+    <path d="${body}" fill="none" stroke="#3d220b" stroke-width="7" stroke-linecap="round"/>
+    <path d="${body}" fill="none" stroke="url(#eel-skin)" stroke-width="5.4" stroke-linecap="round"/>
+    <path d="M7 37 C 13 27, 19 41, 26 31 S 36 14, 41 13" fill="none" stroke="#d9a04a" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".8" transform="translate(-.6 -1.2)"/>
+    <path d="M7.5 36 L3 41.5 L5.5 42 L9.5 38 Z" fill="#4a2a0e"/>
+    <path d="M38.5 10.4 Q44.5 9.6 47.6 13.4 Q44.8 16.8 39 16.2 Z" fill="#6b3d15"/>
+    <path d="M38.5 10.4 Q44.5 9.6 47.6 13.4 Q44.8 16.8 39 16.2" fill="none" stroke="#3d220b" stroke-width=".8" stroke-linejoin="round"/>
+    <path d="M40 12 Q44 11.2 46.4 13.2" fill="none" stroke="#d9a04a" stroke-width=".8" stroke-opacity=".7"/>
+    <path d="M38.5 16.4 q1.5 3.2 -1.6 4 q-.4 -2.4 1.6 -4 z" fill="#4a2a0e"/>
+    <circle cx="44.3" cy="12.7" r=".9" fill="#1a0f05"/>
+    <path d="M47.4 13.6 l-2.6 .9" stroke="#2a1708" stroke-width=".6" stroke-linecap="round"/>
+  </svg>`;
+}
+
+const DRAWN: Record<string, () => string> = { moos: jamJarSvg, angerjas: smokedEelSvg };
+
+/** Kingi pilt laual ja õhtul: joonistatud (`moos`, `angerjas`) või emoji. */
 export function giftArt(icon: string): string {
-  return icon === 'moos' ? jamJarSvg() : icon;
+  return DRAWN[icon]?.() ?? icon;
 }
