@@ -1,5 +1,6 @@
-import type { DayContent, Look, Mood } from '../content/types';
-import { HAIR, patientSvg, SKIN } from '../art/patient';
+import type { DayContent, Mood } from '../content/types';
+import { patientSvg } from '../art/patient';
+import { doctorLook } from '../content/doctor';
 import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
 import { actionsCost, closingBalance, isPaid, ledger, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult } from '../rules/session';
@@ -8,9 +9,6 @@ import { el, esc, fmtMoney, isMobile, modal } from '../ui';
 import { t } from '../i18n';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
-
-/** Arst ise, õhtul kodus pusaga (sugu mängus ei öelda; nägu ainult kodulehel). */
-const DOCTOR: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#4f7a8c', outfit: 'kodu' };
 
 /** Arsti nägu läbipõlemise järgi: puhanud → rõõmus, siis rahulik, kurb, ärev ja lõpuks kurnatud. */
 export function burnoutMood(burnout: number): Mood {
@@ -94,7 +92,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
         }),
       );
       const f = s.family;
-      faceEl.innerHTML = patientSvg(DOCTOR, { mood: burnoutMood(s.burnout) });
+      faceEl.innerHTML = patientSvg(doctorLook(s.doctor), { mood: burnoutMood(s.burnout) });
       faceEl.setAttribute('role', 'img');
       faceEl.setAttribute('aria-label', t('evening.you'));
       famEl.innerHTML = [

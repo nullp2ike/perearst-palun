@@ -150,13 +150,13 @@ async function main() {
   for (;;) {
     const saved = load();
     const choice = await runTitle(stage, !!saved);
-    if (typeof choice === 'object') {
+    if (typeof choice === 'object' && choice.kind === 'debug') {
       await playDebug(choice);
       continue;
     }
     // Uus mäng asendab vana salvestuse kohe (muidu pakuks uuesti laadimine esimesel päeval vana mängu jätkamist).
     if (choice !== 'continue') clearSave();
-    await play(choice === 'continue' && saved ? saved : newGame(randomSeed()));
+    await play(choice === 'continue' && saved ? saved : { ...newGame(randomSeed()), doctor: choice === 'continue' ? undefined : choice.doctor });
   }
 }
 

@@ -5,8 +5,15 @@ import type { GameState } from '../state/gameState';
 import { el, esc, fmtMoney, modal } from '../ui';
 import { t } from '../i18n';
 import type { DebugStart } from '../debug/types';
+import { DOCTOR_LOOKS } from '../content/doctor';
 
-export function runTitle(root: HTMLElement, hasSave: boolean): Promise<'new' | 'continue' | DebugStart> {
+/** Uus mäng valitud välimusega (`DOCTOR_LOOKS` indeks). */
+export interface NewGame {
+  kind: 'new';
+  doctor: number;
+}
+
+export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame | 'continue' | DebugStart> {
   return new Promise((resolve) => {
     const scene = el(`
       <div class="scene title">
@@ -28,9 +35,22 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<'new' | '
         </div>
       </div>`);
     root.appendChild(scene);
+    /** Uue mängu alguses valib mängija, milline arst välja näeb (pilt õhtul kodus). „Tagasi" jääb tiitlisse. */
     const start = () => {
-      scene.remove();
-      resolve('new');
+      const m = modal(
+        scene,
+        `<h2 class="look-head">${esc(t('title.lookTitle'))}</h2><p class="muted small">${esc(t('title.lookHint'))}</p>
+         <div class="look-grid">${DOCTOR_LOOKS.map((l, i) => `<button class="btn look-pick" data-look="${i}" aria-label="${esc(t('title.lookOption', { n: i + 1 }))}">${patientSvg(l)}</button>`).join('')}</div>
+         <button class="btn btn-small look-back">${esc(t('title.lookBack'))}</button>`,
+        'look-modal',
+      );
+      m.box.querySelectorAll<HTMLButtonElement>('.look-pick').forEach((b) =>
+        b.addEventListener('click', () => {
+          scene.remove();
+          resolve({ kind: 'new', doctor: Number(b.dataset.look) });
+        }),
+      );
+      m.box.querySelector('.look-back')!.addEventListener('click', m.close);
     };
     // Topeltklõpsu teine klõps (nt lõpuekraani „Mängi uuesti" järelt) ei tohi vajutada „Uus mäng".
     scene.querySelector('.btn-new')!.addEventListener('click', (e) => {
@@ -38,7 +58,10 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<'new' | '
       if (!hasSave) return start();
       // Uus mäng kustutab salvestuse: kogemata vajutus ei tohi viia päeva 22 mängu minema.
       const m = modal(scene, `<p>${esc(t('title.confirmNew'))}</p><div class="title-btns"><button class="btn btn-big btn-confirm-new">${esc(t('title.confirmNewYes'))}</button><button class="btn btn-big btn-cancel-new">${esc(t('title.confirmNewNo'))}</button></div>`);
-      m.box.querySelector('.btn-confirm-new')!.addEventListener('click', start);
+      m.box.querySelector('.btn-confirm-new')!.addEventListener('click', () => {
+        m.close();
+        start();
+      });
       m.box.querySelector('.btn-cancel-new')!.addEventListener('click', m.close);
     });
     // Testija valikud: simulaator ja lipuloend laaditakse alles paneeli avamisel (mängija jaoks ei lae midagi lisaks).

@@ -56,6 +56,8 @@ export interface GameState {
   hearingEnding?: string;
   /** Mäng on läbi ja see lõpp on ekraanil: uuesti laadimine näitab sama lõppu. */
   shownEnding?: string;
+  /** Arsti välimus (`DOCTOR_LOOKS` indeks), valitud uue mängu alguses. */
+  doctor?: number;
   stats: { correct: number; wrong: number; seen: number };
   /** Kõik otsused (auditi jaoks). */
   history: DecisionRecord[];

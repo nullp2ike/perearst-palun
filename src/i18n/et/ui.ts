@@ -40,6 +40,10 @@ export const ui = {
   'debug.flagCount': 'Sisus on {n} lippu; kirjuta lipu algus, et soovitusi näha.',
   'debug.save': 'Salvesta mäng (asendab praeguse salvestuse)',
   'debug.start': 'Alusta testimängu',
+  'title.lookTitle': 'Milline sa välja näed?',
+  'title.lookHint': 'Pilt on ainult õhtul kodus. Mängu käiku see ei muuda.',
+  'title.lookOption': 'Välimus {n}',
+  'title.lookBack': '← Tagasi',
   'title.disclaimer': 'Kõik tegelased ja ettevõtted on väljamõeldud. Meditsiin on lihtsustatud ja absurdne — ära ravi selle järgi kedagi.',
 
   'ending.kicker': 'LÕPP',

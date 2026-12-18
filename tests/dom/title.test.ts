@@ -1,0 +1,36 @@
+// @vitest-environment happy-dom
+import { describe, expect, it } from 'vitest';
+import { runTitle } from '../../src/scenes/title';
+import { DOCTOR_LOOKS, doctorLook } from '../../src/content/doctor';
+
+const click = (root: HTMLElement, sel: string) => root.querySelector<HTMLButtonElement>(sel)!.dispatchEvent(new MouseEvent('click', { detail: 1 }));
+
+describe('uus mäng: arsti välimus', () => {
+  it('„Uus mäng" küsib välimust; valik tuleb mängu kaasa', async () => {
+    document.body.innerHTML = '<div id="stage"></div>';
+    const root = document.getElementById('stage')!;
+    const done = runTitle(root, false);
+    click(root, '.btn-new');
+    expect(root.querySelectorAll('.look-pick')).toHaveLength(DOCTOR_LOOKS.length);
+    click(root, '.look-pick[data-look="3"]');
+    expect(await done).toEqual({ kind: 'new', doctor: 3 });
+  });
+
+  it('„Tagasi" jätab tiitlisse; salvestuse korral küsitakse enne kinnitust', () => {
+    document.body.innerHTML = '<div id="stage"></div>';
+    const root = document.getElementById('stage')!;
+    void runTitle(root, true);
+    click(root, '.btn-new');
+    expect(root.querySelector('.look-pick')).toBeNull();
+    click(root, '.btn-confirm-new');
+    expect(root.querySelector('.btn-confirm-new')).toBeNull();
+    click(root, '.look-back');
+    expect(root.querySelector('.look-modal')).toBeNull();
+    expect(root.querySelector('.btn-new')).not.toBeNull();
+  });
+
+  it('vana salvestus ilma valikuta saab esimese välimuse', () => {
+    expect(doctorLook(undefined)).toBe(DOCTOR_LOOKS[0]);
+    expect(doctorLook(99)).toBe(DOCTOR_LOOKS[0]);
+  });
+});
