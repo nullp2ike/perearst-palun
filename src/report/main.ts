@@ -13,6 +13,7 @@ import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
 import { CHECKED, CONDITIONS, HELPLINES } from '../content/mentalHealth';
 import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiRight } from '../rules/ai';
 import { canInvite, EKONSULT_COST, EKONSULT_FROM_DAY, INBOX_CLOCK_SPEED, INBOX_FROM_DAY, LATE_BURNOUT, remoteCorrect, UNANSWERED_PENALTY, VISITS_END, visitsEnd } from '../rules/inbox';
+import { giftArt } from '../art/gifts';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, RESCHEDULE_FROM_DAY, WAITED_TOO_LONG } from '../rules/reschedule';
 import { FLAG_NOTES } from '../rules/evening';
 import { CLOCK_SPEED, COST, COUNSEL_FEE, OUT_CALL, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
@@ -130,7 +131,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     line('wrong', c.onWrong);
     line('arrives', c.onArrive);
     c.discrepancies?.forEach((d) => line('confesses', d.onFound));
-    if (c.bribe) line(`bribe: ${c.bribe.icon ?? '🎁'} ${esc(c.bribe.item)}${c.bribe.remark ? ` <span class="muted">· next patient: „${esc(c.bribe.remark)}"</span>` : ''}`, c.bribe.accept);
+    if (c.bribe) line(`bribe: <span class="gift-ic">${giftArt(c.bribe.icon ?? '🎁')}</span> ${esc(c.bribe.item)}${c.bribe.remark ? ` <span class="muted">· next patient: „${esc(c.bribe.remark)}"</span>` : ''}`, c.bribe.accept);
     return rows.length ? `<ul class="out">${rows.join('')}</ul>` : '';
   };
   const fuDots = (c: PatientCase) =>

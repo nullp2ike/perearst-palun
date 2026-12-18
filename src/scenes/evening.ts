@@ -4,6 +4,7 @@ import { doctorLook } from '../content/doctor';
 import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
 import { actionsCost, closingBalance, isPaid, ledger, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult, Gift } from '../rules/session';
+import { giftArt } from '../art/gifts';
 import type { GameState } from '../state/gameState';
 import { el, esc, fmtMoney, isMobile, modal, pager } from '../ui';
 import { t } from '../i18n';
@@ -37,7 +38,7 @@ function giftRow(g: Gift): string {
     fx.money ? t('gift.money', { n: fx.money }) : '',
     g.seenBy ? t('gift.seenBy', { name: g.seenBy }) : '',
   ].filter(Boolean);
-  return `<div class="gift-row${g.small ? '' : ' gift-bribe'}"><span class="gift-icon" aria-hidden="true">${g.icon}</span><div><b>${esc(g.item)}</b> <span class="muted">· ${esc(t('gift.from', { name: g.from }))}</span><br><small><span class="gift-kind">${esc(t(g.small ? 'gift.small' : 'gift.bribe'))}</span> ${notes.map(esc).join(' ')}</small></div></div>`;
+  return `<div class="gift-row${g.small ? '' : ' gift-bribe'}"><span class="gift-icon" aria-hidden="true">${giftArt(g.icon)}</span><div><b>${esc(g.item)}</b> <span class="muted">· ${esc(t('gift.from', { name: g.from }))}</span><br><small><span class="gift-kind">${esc(t(g.small ? 'gift.small' : 'gift.bribe'))}</span> ${notes.map(esc).join(' ')}</small></div></div>`;
 }
 
 export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: DayResult, persist: (s: GameState) => void = () => {}): Promise<void> {

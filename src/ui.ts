@@ -47,7 +47,8 @@ export function modal(root: HTMLElement, inner: string, cls = ''): { box: HTMLEl
 }
 
 /** Lohistamine viewporti skaleerimist arvestades. */
-export function makeDraggable(node: HTMLElement, bounds: HTMLElement, getScale: () => number): void {
+/** `inside`: ese jääb tervenisti piiridesse (kingid laual); paberi võib lükata osaliselt üle serva ja telefonis üles lugemiseks. */
+export function makeDraggable(node: HTMLElement, bounds: HTMLElement, getScale: () => number, inside = false): void {
   node.addEventListener('pointerdown', (ev) => {
     const target = ev.target as HTMLElement;
     if (target.closest('button, .fact, select')) return;
@@ -66,6 +67,11 @@ export function makeDraggable(node: HTMLElement, bounds: HTMLElement, getScale: 
     const move = (e: PointerEvent) => {
       const nx = ox + (e.clientX - startX) / scale;
       const ny = oy + (e.clientY - startY) / scale;
+      if (inside) {
+        node.style.left = `${Math.max(0, Math.min(bounds.clientWidth - node.offsetWidth, nx))}px`;
+        node.style.top = `${Math.max(0, Math.min(bounds.clientHeight - node.offsetHeight, ny))}px`;
+        return;
+      }
       node.style.left = `${Math.max(-40, Math.min(bounds.clientWidth - 60, nx))}px`;
       node.style.top = `${Math.max(minTop, Math.min(bounds.clientHeight - 40, ny))}px`;
     };

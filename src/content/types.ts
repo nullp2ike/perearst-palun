@@ -112,7 +112,7 @@ export interface Bribe {
   accept: Effects;
   /** Väike tänuavaldus (alla 30 €): lubatud, ei lähe auditisse altkäemaksuna. */
   small?: boolean;
-  /** Mis laual paistab, kui kink on vastu võetud (emoji). */
+  /** Mis laual paistab, kui kink on vastu võetud: emoji või joonistatud pilt (`moos`, vt art/gifts.ts). */
   icon?: string;
   /** Mida mõni järgmine patsient ütleb, kui näeb kinki laual. */
   remark?: string;

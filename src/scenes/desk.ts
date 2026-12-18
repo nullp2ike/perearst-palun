@@ -1,9 +1,10 @@
 import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, deskTopSvg, diplomaSvg } from '../art/cabinet';
 import { patientSvg } from '../art/patient';
+import { giftArt } from '../art/gifts';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { CounselTopic, DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
-import { type Citation, COST, COUNSEL_FEE, DaySession, type DayResult, OUT_CALL, type OutCallTo } from '../rules/session';
+import { type Citation, COST, COUNSEL_FEE, DaySession, type DayResult, type Gift, OUT_CALL, type OutCallTo } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
@@ -853,6 +854,20 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       });
     }
 
+    /** Kink laual: oma kihis paberite peal, päeva lõpuni. Telefonis telefoni all, arvutis laua vasakus nurgas; lohistatav. */
+    function placeGift(gift: Gift) {
+      const layer = scene.querySelector<HTMLElement>('.desk-gifts')!;
+      const n = layer.children.length;
+      const node = el(`<div class="gift" role="listitem" title="${esc(gift.item)}" aria-label="${esc(gift.item)}">${giftArt(gift.icon)}</div>`);
+      const size = isMobile() ? 48 : 76;
+      const left = isMobile() ? layer.clientWidth - size - 4 - Math.floor(n / 3) * (size + 4) : 24 + n * (size + 8);
+      const top = isMobile() ? 54 + (n % 3) * (size + 2) : layer.clientHeight - size - 8;
+      node.style.left = `${Math.max(0, left)}px`;
+      node.style.top = `${Math.max(0, top)}px`;
+      layer.appendChild(node);
+      makeDraggable(node, layer, getScale, true);
+    }
+
     function placeBribe(c: PatientCase) {
       const b = c.bribe!;
       const node = el(`<div class="doc doc-bribe"><div class="doc-title">🎁 ${esc(b.item)}</div><p>${esc(b.text)}</p><button class="btn btn-take">${esc(t('desk.takeBribe'))}</button></div>`);
@@ -867,7 +882,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         if (ses.current !== c) return; // otsus on tehtud, patsient lahkub — kinki enam ei võeta
         const gift = ses.takeBribe();
         // Vastu võetud kink jääb päeva lõpuni lauale: järgmised patsiendid näevad seda.
-        if (gift) scene.querySelector('.desk-gifts')!.appendChild(el(`<span class="gift" role="listitem" title="${esc(gift.item)}" aria-label="${esc(gift.item)}">${gift.icon}</span>`));
+        if (gift) placeGift(gift);
         (e.target as HTMLButtonElement).replaceWith(el(`<em>${esc(t(maieLeft ? 'desk.bribeTakenAgency' : 'desk.bribeTaken'))}</em>`));
       });
     }

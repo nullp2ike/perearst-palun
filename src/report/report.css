@@ -153,3 +153,4 @@ i.fu-bad { background: var(--red); }
 li.fu-ok::marker { color: var(--green); }
 li.fu-bad::marker { color: var(--red); }
 #caseTable { min-width: 1250px; }
+.gift-ic { display: inline-flex; width: 18px; height: 18px; vertical-align: -3px; }
