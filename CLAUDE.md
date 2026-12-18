@@ -2,6 +2,15 @@
 
 Content rules are in `docs/CONTENT.md`, translations in `docs/I18N.md`, design in `docs/DESIGN.md`.
 
+## Deploy changes yourself
+
+Pushing to `main` deploys the live game to GitHub Pages. Once a change is finished, push it to `main` without asking, but only after:
+
+- the tests pass;
+- you have checked the change in the browser if it changes what players see.
+
+Push by fast-forward only: `git fetch origin main && git merge-base --is-ancestor origin/main HEAD && git push origin HEAD:main`. Then wait for the deploy workflow to finish and tell the user whether it succeeded. If the deploy fails, fix it and push again.
+
 ## Keep the story map up to date
 
 The story map is a private artifact titled "Story map", built from the game's content by `src/report/`. Update it yourself, without asking, as the last step of any task that changes what it shows. Do this once the change is pushed to `main`, so the map matches the live game.
