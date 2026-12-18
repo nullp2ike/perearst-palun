@@ -4,6 +4,8 @@ import { idCard, megaNote, photoOf, sickNote, rxRenewal } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D11 } from './day11';
 
+const KAUR: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#3d6b8f', pale: true, beard: true };
+
 export const RULES_D12 = [
   ...RULES_D11,
   t('d12.rules.1'),
@@ -117,6 +119,40 @@ export const day12: DayContent = {
       wrongReason: t('d12.rein.wrongReason'),
       onWrong: { auditRisk: 6 },
       reply: { keeldu: t('d12.rein.reply.keeldu') },
+    },
+    {
+      // Sugulane: Kai vend. Päriselt haige: oma pere ei tohi saada soodustust, aga ka mitte karmimat kohtlemist.
+      id: 'd12-kaur',
+      name: 'Kaur Lillemets',
+      look: KAUR,
+      wants: t('d12.kaur.wants'),
+      lines: [
+        { text: t('d12.kaur.lines.0.text') },
+        { text: t('d12.kaur.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Kaur Lillemets', sex: 'M', born: '1993-10-08', expires: '12.04.2031', photo: photoOf(KAUR) }),
+        sickNote('Kaur Lillemets', t('d12.kaur.documents.1.reason'), 5),
+      ],
+      digilugu: [
+        { date: '2024-02-19', text: t('d12.kaur.digilugu.0.text') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d12.kaur.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d12.kaur.exam.stetoskoop.result') },
+        vererohk: { result: t('d12.kaur.exam.vererohk.result') },
+        spaatel: { result: t('d12.kaur.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'viirus',
+      followUps: [
+        { question: t('d12.kaur.followUps.0.question'), answer: t('d12.kaur.followUps.0.answer'), value: 'abi' },
+        { question: t('d12.kaur.followUps.1.question'), answer: t('d12.kaur.followUps.1.answer'), value: 'abi' },
+        { question: t('d12.kaur.followUps.2.question'), answer: t('d12.kaur.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d12.kaur.wrongReason'),
+      onWrong: { burnout: 3 },
+      reply: { kinnita: t('d12.kaur.reply.kinnita'), keeldu: t('d12.kaur.reply.keeldu') },
     },
     {
       id: 'd12-kaja',

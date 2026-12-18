@@ -17,6 +17,7 @@ const ULO: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, ha
 const MARJU: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#c0504d', pale: true };
 const TIIU: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#e0218a' };
 const KALLE: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#4a5a6a', pale: true, beard: true };
+const ELVE: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#7a3b69', glasses: true };
 const SIRJE: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#5b8c5a' };
 
 export const day06: DayContent = {
@@ -114,6 +115,40 @@ export const day06: DayContent = {
       onWrong: { listSize: -5, burnout: 3 },
       bribe: { item: t('d6.marju.bribe.item'), text: t('d6.marju.bribe.text'), accept: { burnout: -2 }, small: true },
       reply: { kinnita: t('d6.marju.reply.kinnita'), keeldu: t('d6.marju.reply.keeldu') },
+    },
+    {
+      // Sugulane: Kai ema. Perearsti nimistus on ka oma pere; reeglid on samad, aga keeldumine maksab kodus.
+      id: 'd6-elve',
+      name: 'Elve Lillemets',
+      look: ELVE,
+      wants: t('d6.elve.wants'),
+      lines: [
+        { text: t('d6.elve.lines.0.text') },
+        { text: t('d6.elve.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Elve Lillemets', sex: 'N', born: '1952-05-17', expires: '30.09.2028', photo: photoOf(ELVE) }),
+        rxRenewal('Elve Lillemets', t('d6.elve.documents.1.drug')),
+      ],
+      digilugu: [
+        { date: '2026-03-12', text: t('d6.elve.digilugu.0.text') },
+        { date: '2026-09-02', text: t('d6.elve.digilugu.1.text') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d6.elve.exam.kraadiklaas.result') },
+        stetoskoop: { result: t('d6.elve.exam.stetoskoop.result') },
+        vererohk: { result: t('d6.elve.exam.vererohk.result') },
+        spaatel: { result: t('d6.elve.exam.spaatel.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d6.elve.followUps.0.question'), answer: t('d6.elve.followUps.0.answer'), value: 'abi' },
+        { question: t('d6.elve.followUps.1.question'), answer: t('d6.elve.followUps.1.answer'), value: 'tühi' },
+        { question: t('d6.elve.followUps.2.question'), answer: t('d6.elve.followUps.2.answer'), value: 'halb', effects: { burnout: 3 } },
+      ],
+      wrongReason: t('d6.elve.wrongReason'),
+      onWrong: { auditRisk: 8 },
+      reply: { kinnita: t('d6.elve.reply.kinnita'), keeldu: t('d6.elve.reply.keeldu') },
     },
     {
       id: 'd6-tiiu',

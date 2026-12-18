@@ -19,6 +19,7 @@ function factsOf(c: PatientCase): Set<string> {
   c.digilugu?.forEach((e) => e.fact && f.add(e.fact));
   if (c.digilugu) f.add('kindlustus'); // digiloo päis näitab alati ravikindlustust
   Object.values(c.exam ?? {}).forEach((e) => e?.fact && f.add(e.fact));
+  c.followUps?.forEach((q) => q.fact && f.add(q.fact));
   return f;
 }
 

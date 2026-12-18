@@ -16,6 +16,7 @@ const ILSE: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, h
 const MARGUS: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#0984e3', pale: true };
 const KADRI: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#fab1a0', pale: true };
 const ENN: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#636e72', pale: true, beard: true };
+const LIISI: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#2e8b7a' };
 const SIRJE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#00b894', pale: true };
 const TOOMAS: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#2d3436', pale: true };
 const KIRKE: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'pikk', shirt: '#fdcb6e' };
@@ -148,6 +149,41 @@ export const day21: DayContent = {
       wrongReason: t('d21.kadri.wrongReason'),
       onWrong: { listSize: -10, burnout: 5 },
       reply: { kinnita: t('d21.kadri.reply.kinnita'), keeldu: t('d21.kadri.reply.keeldu') },
+    },
+    {
+      // Sugulane: arsti enda nõbu. Tahab lehte suusareisi jaoks; jutt reeturdab ta.
+      id: 'd21-liisi',
+      name: 'Liisi Sooväli',
+      look: LIISI,
+      wants: t('d21.liisi.wants'),
+      lines: [
+        { text: t('d21.liisi.lines.0.text') },
+        { text: t('d21.liisi.lines.1.text'), fact: 'jutt.selg', factLabel: t('d21.liisi.lines.1.factLabel') },
+      ],
+      documents: [
+        idCard({ name: 'Liisi Sooväli', sex: 'N', born: '1997-02-23', expires: '08.11.2030', photo: photoOf(LIISI) }),
+        sickNote('Liisi Sooväli', t('d21.liisi.documents.1.reason'), 7),
+      ],
+      digilugu: [
+        { date: '2025-08-14', text: t('d21.liisi.digilugu.0.text') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d21.liisi.exam.kraadiklaas.result') },
+        vererohk: { result: t('d21.liisi.exam.vererohk.result') },
+        stetoskoop: { result: t('d21.liisi.exam.stetoskoop.result') },
+      },
+      correct: ['keeldu'],
+      discrepancies: [
+        { facts: ['jutt.selg', 'jutt.suusk'], question: t('d21.liisi.discrepancies.0.question'), answer: t('d21.liisi.discrepancies.0.answer') },
+      ],
+      followUps: [
+        { question: t('d21.liisi.followUps.0.question'), answer: t('d21.liisi.followUps.0.answer'), value: 'abi', fact: 'jutt.suusk' },
+        { question: t('d21.liisi.followUps.1.question'), answer: t('d21.liisi.followUps.1.answer'), value: 'tühi' },
+        { question: t('d21.liisi.followUps.2.question'), answer: t('d21.liisi.followUps.2.answer'), value: 'halb', effects: { burnout: 2 } },
+      ],
+      wrongReason: t('d21.liisi.wrongReason'),
+      onWrong: { auditRisk: 8 },
+      reply: { kinnita: t('d21.liisi.reply.kinnita'), keeldu: t('d21.liisi.reply.keeldu') },
     },
     {
       id: 'd21-enn',
