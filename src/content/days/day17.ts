@@ -240,7 +240,7 @@ export const day17: DayContent = {
       wants: t('d17.raido.wants'),
       ifFlag: 'ekons_raido',
       remote: { text: t('d17.raido.remote'), channel: 'ekonsult' },
-      lines: [],
+      lines: [{ text: t('d17.raido.lines.0.text') }, { text: t('d17.raido.lines.1.text') }],
       documents: [
         {
           kind: 'kliinik', title: t('d17.raido.doc.title'), fields: [
@@ -260,7 +260,7 @@ export const day17: DayContent = {
       look: { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#8e7c5a', beard: true },
       wants: t('d17.sulev.wants'),
       remote: { text: t('d17.sulev.remote') },
-      lines: [],
+      lines: [{ text: t('d17.sulev.lines.0.text') }, { text: t('d17.sulev.lines.1.text') }],
       documents: [],
       digilugu: [{ date: '2026-09-14', text: t('d17.sulev.digilugu.0') }],
       correct: ['keeldu'],

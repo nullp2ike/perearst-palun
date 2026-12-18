@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EKONSULT_FROM_DAY, INBOX_FROM_DAY } from '../src/rules/inbox';
+import { EKONSULT_FROM_DAY, INBOX_FROM_DAY, remoteCorrect } from '../src/rules/inbox';
 import { DAYS } from '../src/content/days';
 import { ENDINGS, endingText } from '../src/content/endings';
 import { CLAIMS } from '../src/content/hearing';
@@ -35,6 +35,13 @@ describe('sisu valideerimine', () => {
       expect(d.day).toBe(i + 1);
       if (i > 0) expect(d.rules.length).toBeGreaterThan(DAYS[i - 1].rules.length);
     });
+  });
+
+  it('kiri, millest võib saada visiit (kutsutud või vastamata), on visiidil oma jutuga, mitte kirja tekstiga', () => {
+    // Vastamata kiri (v.a kiirabi juhtum) ja kutsutud patsient tulevad järgmisel päeval vastuvõtule. Ilma ridadeta
+    // loeks patsient ette oma kirja või eriarsti e-konsultatsiooni vastuse.
+    const silent = all.filter(([, p]) => p.remote && !remoteCorrect(p).includes('kiirabi') && !p.lines.length).map(([, p]) => p.id);
+    expect(silent).toEqual([]);
   });
 
   it('patsiendi ID-d on unikaalsed', () => {

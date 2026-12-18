@@ -160,6 +160,8 @@ export const d15 = {
   'd15.memo.3': 'TI-abi ei näe patsienti, ei kuule, mida ta räägib, ega mõõda midagi. Soovitus ei ole otsus: vastutus on arstil. Kui arst kinnitab vale soovituse, jääb see piloodi logisse.',
   'd15.rules.2': 'TI-abi soovitus ei ole otsus. Kontrolli seda läbivaatuse, patsiendi jutu ja reeglitega. Vastutus on arstil.',
   'd15.malle.remote': 'Tere, doktor. Mees on pärast operatsiooni haiglas ja palus oma südamerohu retsepti pikendada. Volitus on meil olemas, tegime eelmisel aastal. Malle Tooming',
+  'd15.eda.lines.0.text': 'Tere! Saatsite mu analüüsid endokrinoloogile. Kas ta vastas?',
+  'd15.eda.lines.1.text': 'Ma olen ikka väsinud. Kas pean ravi alustama või neli kuud järjekorras ootama?',
   'd15.eda.wants': 'endokrinoloogi vastus',
   'd15.eda.remote': 'E-konsultatsiooni vastus (endokrinoloog): Eda Jõgisoo, TSH 8,9, fT4 normis. Subkliiniline hüpotüreoos. Ravi praegu ei vaja. Korrata TSH ja fT4 8 nädala pärast perearsti juures; TSH üle 10 — alustada levotüroksiiniga. Minu vastuvõtule ei ole vaja tulla.',
   'd15.eda.doc.title': 'E-konsultatsiooni vastus',

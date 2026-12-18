@@ -238,7 +238,7 @@ export const day15: DayContent = {
       wants: t('d15.eda.wants'),
       ifFlag: 'ekons_eda',
       remote: { text: t('d15.eda.remote'), channel: 'ekonsult' },
-      lines: [],
+      lines: [{ text: t('d15.eda.lines.0.text') }, { text: t('d15.eda.lines.1.text') }],
       documents: [
         {
           kind: 'kliinik', title: t('d15.eda.doc.title'), fields: [

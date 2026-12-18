@@ -180,6 +180,8 @@ export const d19 = {
   'd19.kaspar.wrongReason': 'Palavik, katudega mandlid, köha pole, streptotest positiivne — see on angiin ja antibiootikum on õigustatud.',
   'd19.kaspar.reply.kinnita': 'Aitäh. Kas sõbranna tegi siis ikka õigesti? …Pole oluline. Lähen apteeki.',
   'd19.kaspar.reply.keeldu': 'Mul on ju valus! Miks ma siis tulin?',
+  'd19.irja.lines.0.text': 'Tere, doktor. Unerohi on otsas. Zopiklon, nagu enne.',
+  'd19.irja.lines.1.text': 'Ilma selleta ma ei maga üldse. Palun kirjutage uus retsept.',
   'd19.irja.wants': 'unerohu retsept',
   'd19.irja.remote': 'Tere doktor. Unerohi on otsas, palun kirjutage uus retsept, Zopiklon nagu enne. Ilma selleta ma ei maga üldse. Irja',
   'd19.irja.drug': 'Zopiklon 7,5 mg',

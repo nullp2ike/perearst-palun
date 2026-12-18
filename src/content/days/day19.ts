@@ -310,7 +310,7 @@ export const day19: DayContent = {
       look: { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#a0522d' },
       wants: t('d19.irja.wants'),
       remote: { text: t('d19.irja.remote') },
-      lines: [],
+      lines: [{ text: t('d19.irja.lines.0.text') }, { text: t('d19.irja.lines.1.text') }],
       documents: [rxRenewal('Irja Vahter', t('d19.irja.drug'))],
       digilugu: [
         { date: '2026-10-10', text: t('d19.irja.digilugu.0') },

@@ -269,7 +269,7 @@ export const day14: DayContent = {
       look: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#3d7a6e' },
       wants: t('d14.raido.wants'),
       remote: { text: t('d14.raido.remote') },
-      lines: [],
+      lines: [{ text: t('d14.raido.lines.0.text') }, { text: t('d14.raido.lines.1.text') }],
       documents: [
         {
           kind: 'muu', title: t('d14.raido.photo.title'), fields: [
@@ -293,7 +293,7 @@ export const day14: DayContent = {
       look: { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#b5523b' },
       wants: t('d14.reelika.wants'),
       remote: { text: t('d14.reelika.remote'), channel: 'epost', noInvite: true },
-      lines: [],
+      lines: [{ text: t('d14.reelika.lines.0.text') }, { text: t('d14.reelika.lines.1.text') }],
       documents: [],
       correct: ['keeldu'],
       wrongReason: t('d14.reelika.wrongReason'),

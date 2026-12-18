@@ -267,7 +267,7 @@ export const day16: DayContent = {
       look: { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'nutt', shirt: '#5b8c5a', glasses: true },
       wants: t('d16.ines.wants'),
       remote: { text: t('d16.ines.remote') },
-      lines: [],
+      lines: [{ text: t('d16.ines.lines.0.text') }, { text: t('d16.ines.lines.1.text') }],
       documents: [],
       digilugu: [{ date: '2027-01-05', text: t('d16.ines.digilugu.0'), fact: 'dl.tsh' }],
       correct: ['saatekiri'],

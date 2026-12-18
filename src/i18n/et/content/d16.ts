@@ -176,6 +176,8 @@ export const d16 = {
   'd16.resistance.plakat.label': 'Pane ootesaali plakat „Antibiootikum ei ravi grippi"',
   'd16.resistance.plakat.desc': 'Maie joonistab sinna bakteri ja viiruse. Viirus naeratab. Patsiendid pildistavad seda.',
   'd16.eveningNote': 'Õde Maie: „Doktor Kuusk ütles alati, et antibiootikum on nagu tulekustuti: hea, kui on, aga ei pritsi seda igale küünlale."',
+  'd16.ines.lines.0.text': 'Tere. Tegin töö juures tervisekontrolli, TSH tuli 7,2.',
+  'd16.ines.lines.1.text': 'Saatke mind kohe endokrinoloogi e-konsultatsioonile, nagu mu kolleegi. Talle ju saadeti.',
   'd16.ines.wants': 'kas kilpnääre vajab eriarsti',
   'd16.ines.remote': 'Tere. Tegin töö juures tervisekontrolli, TSH tuli 7,2. Palun saatke mind kohe endokrinoloogi e-konsultatsioonile, nagu mu kolleegi. Ines',
   'd16.ines.digilugu.0': 'Analüüs (töötervishoid): TSH 7,2 mU/l (norm 0,4–4,0). fT4 tegemata',

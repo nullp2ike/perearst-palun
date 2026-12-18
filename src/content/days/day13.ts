@@ -260,7 +260,7 @@ export const day13: DayContent = {
       look: { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#9c6b3e' },
       wants: t('d13.eda.wants'),
       remote: { text: t('d13.eda.remote') },
-      lines: [],
+      lines: [{ text: t('d13.eda.lines.0.text') }, { text: t('d13.eda.lines.1.text') }],
       documents: [],
       digilugu: [
         { date: '2026-12-21', text: t('d13.eda.digilugu.0'), fact: 'dl.tsh' },
