@@ -139,6 +139,11 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .btn-translate { display: block; width: 100%; text-align: left; font-size: 13px; padding: 6px 10px; margin: 2px 0 6px; background: var(--paper); border: 1px solid var(--green-l); font-weight: 600; }
 @keyframes fadein { from { opacity: 0; transform: translateY(4px); } }
 .btn-next { font-size: 16px; padding: 12px; background: var(--yellow); }
+/* Järgmine ja templid ei ole kunagi korraga kasutatavad: Järgmine on templiriba kohal, kuni keegi istub laua taga. */
+.stampbar .btn-next { flex: 0 1 420px; font-size: 18px; padding: 14px; }
+.stampbar .btn-home { flex: 0 1 200px; }
+.stampbar:has(.stamp:not(:disabled)) .btn-next, .stampbar:has(.stamp:not(:disabled)) .btn-home,
+.stampbar:not(:has(.stamp:not(:disabled))) .stamp, .stampbar:not(:has(.stamp:not(:disabled))) .inkpad { display: none; }
 .followups { display: flex; flex-direction: column; gap: 4px; }
 .fu-head { font-size: 12px; font-weight: 700; color: var(--green-d); }
 .fu { text-align: left; font-size: 13px; padding: 6px 10px; background: var(--paper); border: 1px solid var(--green-l); font-weight: 500; }
@@ -399,7 +404,6 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .nameplate { grid-column: 1 / 3; font-size: 12px; padding: 4px 8px; }
 .mobile .followups, .mobile .vaccine-offer { grid-column: 1 / 3; }
 .mobile .fu { padding: 5px 8px; font-size: 12px; }
-.mobile .btn-next { grid-column: 1 / 3; padding: 10px; font-size: 15px; }
 .mobile .desk-surface { right: 0; bottom: 150px; }
 .mobile .desk { background: linear-gradient(transparent 24px, #0000001f 38px, transparent 38px), linear-gradient(#d9e3da, #e1e9e2 38px); }
 .mobile .back-wall { display: none; }
@@ -421,7 +425,6 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .stampbar:has(.stamp:nth-of-type(5)) .stamp { font-size: 12px; padding: 8px 1px 6px; letter-spacing: 0; }
 .mobile .remote-bar { left: 6px; right: 6px; bottom: 96px; padding: 5px 8px; justify-content: space-between; }
 .mobile .rb-note { font-size: 11px; }
-.mobile .btn-home { grid-column: 1 / 3; }
 .mobile .padi-screen { width: 132px; bottom: 4px; border-width: 6px; border-bottom-width: 9px; }
 .mobile .padi-bar { font-size: 9px; padding: 3px 4px; }
 .mobile .padi-body { flex-direction: column; gap: 2px; padding: 4px; }

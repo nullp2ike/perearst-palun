@@ -53,8 +53,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="dialog"></div>
           <div class="followups hidden"></div>
           <div class="vaccine-offer hidden"></div>
-          <button class="btn btn-next">${esc(t('desk.next'))}</button>
-          <button class="btn btn-home hidden">${esc(t('inbox.goHome'))}</button>
         </section>
         <section class="desk">
           <div class="back-wall" aria-hidden="true">${backWallSvg()}</div>
@@ -72,6 +70,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="stampbar">
             <div class="inkpad" aria-hidden="true"></div>
             ${day.stamps.map((st) => `<button class="stamp stamp-${st}" data-stamp="${st}" disabled>${esc(STAMP_LABEL[st])}</button>`).join('')}
+            <button class="btn btn-next">${esc(t('desk.next'))}</button>
+            <button class="btn btn-home hidden">${esc(t('inbox.goHome'))}</button>
           </div>
         </section>
       </div>`);
