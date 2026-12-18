@@ -5,7 +5,7 @@ import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
 import { actionsCost, closingBalance, isPaid, ledger, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult } from '../rules/session';
 import type { GameState } from '../state/gameState';
-import { el, esc, fmtMoney, isMobile, modal } from '../ui';
+import { el, esc, fmtMoney, isMobile, modal, pager } from '../ui';
 import { t } from '../i18n';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
@@ -63,7 +63,11 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const famEl = scene.querySelector('.fam-status')!;
     const faceEl = scene.querySelector('.fam-face')!;
     const resEl = scene.querySelector('.res-stats')!;
-    if (isMobile()) paginate(scene);
+    // Telefonis kaardid ükshaaval; vaimse tervise teatmik on õhtu sündmuste juures (viimane leht).
+    if (isMobile()) {
+      const cards = [...scene.querySelectorAll<HTMLElement>('.ledger, .family, .resist, .log')];
+      pager(scene, cards, scene.querySelector<HTMLButtonElement>('.btn-sleep')!, scene.querySelector<HTMLElement>('.btn-journal'));
+    }
 
     function render() {
       const actionCost = actionsCost(actions, chosenActions);
@@ -149,46 +153,3 @@ function openJournal(root: HTMLElement, s: GameState) {
   m.box.querySelector('.btn-mh-close')!.addEventListener('click', () => m.close());
 }
 
-/**
- * Telefonis: õhtu kaardid ükshaaval, libistades vasakule-paremale (CSS scroll-snap). All on täpid ja nupp
- * „Edasi", mis viimasel lehel on „Mine magama". Laual mahub kõik korraga ja jääb kahte veergu.
- */
-function paginate(scene: HTMLElement) {
-  const cards = [...scene.querySelectorAll<HTMLElement>('.ledger, .family, .resist, .log')];
-  const journal = scene.querySelector<HTMLElement>('.btn-journal');
-  const sleep = scene.querySelector<HTMLButtonElement>('.btn-sleep')!;
-  const track = el(`<div class="ev-track"></div>`);
-  cards.forEach((c) => {
-    const page = el(`<div class="ev-page"></div>`);
-    page.appendChild(c);
-    track.appendChild(page);
-  });
-  // Vaimse tervise teatmik on õhtu sündmuste juures (viimane leht).
-  if (journal) track.lastElementChild!.appendChild(journal);
-  const foot = el(`<div class="ev-foot">
-      <div class="ev-dots">${cards.map((_, i) => `<button class="ev-dot" aria-label="${esc(t('evening.page', { n: i + 1, total: cards.length }))}"></button>`).join('')}</div>
-      <button class="btn btn-big btn-ev-next">${esc(t('evening.next'))}</button>
-    </div>`);
-  foot.appendChild(sleep);
-  scene.innerHTML = '';
-  scene.classList.add('ev-paged');
-  scene.append(track, foot);
-  const dots = [...foot.querySelectorAll<HTMLButtonElement>('.ev-dot')];
-  const next = foot.querySelector<HTMLButtonElement>('.btn-ev-next')!;
-  let page = 0;
-  const show = (i: number) => {
-    page = i;
-    dots.forEach((d, j) => d.classList.toggle('on', j === i));
-    const last = i === cards.length - 1;
-    next.classList.toggle('hidden', last);
-    sleep.classList.toggle('hidden', !last);
-  };
-  const go = (i: number) => track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
-  track.addEventListener('scroll', () => {
-    const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-    if (i !== page) show(Math.max(0, Math.min(cards.length - 1, i)));
-  });
-  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-  next.addEventListener('click', () => go(page + 1));
-  show(0);
-}

@@ -1,5 +1,5 @@
 import type { DayContent } from '../content/types';
-import { el, esc, fmtDate } from '../ui';
+import { el, esc, fmtDate, isMobile, pager } from '../ui';
 import { DAYS } from '../content/days';
 import { t } from '../i18n';
 
@@ -23,6 +23,11 @@ export function runMorning(root: HTMLElement, day: DayContent): Promise<void> {
         </div>
       </div>`);
     root.appendChild(scene);
+    // Telefonis leht ja Tervisekassa teade ükshaaval, nagu õhtul.
+    if (isMobile()) {
+      const cards = [...scene.querySelectorAll<HTMLElement>('.paper, .memo')];
+      pager(scene, cards, scene.querySelector<HTMLButtonElement>('.btn-open')!);
+    }
     scene.querySelector('.btn-open')!.addEventListener('click', () => {
       scene.remove();
       resolve();

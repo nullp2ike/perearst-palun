@@ -1,3 +1,5 @@
+import { t } from './i18n';
+
 export function esc(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 }
@@ -85,4 +87,45 @@ export function bringToFront(node: HTMLElement): void {
 /** Kas mäng on püstise telefoni paigutuses. */
 export function isMobile(): boolean {
   return !!document.getElementById('stage')?.classList.contains('mobile');
+}
+
+/**
+ * Telefonis: stseeni kaardid ükshaaval, libistades vasakule-paremale (CSS scroll-snap). All on täpid ja nupp
+ * „Edasi", mis viimasel lehel asendub `finish` nupuga (nt „Mine magama", „Ava vastuvõtt"). `lastExtra` (nt lisanupp)
+ * läheb viimasele lehele. Laual mahub kõik korraga ja seda ei kasutata.
+ */
+export function pager(scene: HTMLElement, cards: HTMLElement[], finish: HTMLButtonElement, lastExtra?: HTMLElement | null): void {
+  const track = el(`<div class="pg-track"></div>`);
+  for (const c of cards) {
+    const page = el(`<div class="pg-page"></div>`);
+    page.appendChild(c);
+    track.appendChild(page);
+  }
+  if (lastExtra) track.lastElementChild!.appendChild(lastExtra);
+  const foot = el(`<div class="pg-foot">
+      <div class="pg-dots">${cards.map((_, i) => `<button class="pg-dot" aria-label="${esc(t('pager.page', { n: i + 1, total: cards.length }))}"></button>`).join('')}</div>
+      <button class="btn btn-big btn-pg-next">${esc(t('pager.next'))}</button>
+    </div>`);
+  foot.appendChild(finish);
+  scene.innerHTML = '';
+  scene.classList.add('paged');
+  scene.append(track, foot);
+  const dots = [...foot.querySelectorAll<HTMLButtonElement>('.pg-dot')];
+  const next = foot.querySelector<HTMLButtonElement>('.btn-pg-next')!;
+  let page = 0;
+  const show = (i: number) => {
+    page = i;
+    dots.forEach((d, j) => d.classList.toggle('on', j === i));
+    const last = i === cards.length - 1;
+    next.classList.toggle('hidden', last);
+    finish.classList.toggle('hidden', !last);
+  };
+  const go = (i: number) => track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+  track.addEventListener('scroll', () => {
+    const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    if (i !== page) show(Math.max(0, Math.min(cards.length - 1, i)));
+  });
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  next.addEventListener('click', () => go(page + 1));
+  show(0);
 }
