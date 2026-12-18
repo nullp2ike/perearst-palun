@@ -8,6 +8,7 @@ import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
 import { LATE_BURNOUT } from '../rules/inbox';
+import { AI_FROM_DAY } from '../rules/ai';
 import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
@@ -37,6 +38,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           ${day.day >= VACCINE_FROM_DAY ? `<div class="tb-item" title="${esc(t('vaccine.stock'))}">💉 <b class="tb-vaccines"></b></div>` : ''}
           ${ses.hasInbox ? `<button class="btn tb-inbox-item" title="${esc(t('inbox.counter'))}">📨 <b class="tb-inbox"></b><span class="m-hide"> ${esc(t('inbox.title'))}</span></button>` : ''}
           <div class="tb-spacer"></div>
+          ${day.day >= AI_FROM_DAY ? `<button class="btn btn-ai" disabled title="${esc(t('ai.title', { min: COST.ai }))}" aria-label="${esc(t('ai.title', { min: COST.ai }))}">🤖<span class="m-hide"> ${esc(t('ai.short'))}</span></button>` : ''}
           ${day.day >= RESCHEDULE_FROM_DAY ? `<button class="btn btn-waiting" title="${esc(t('reschedule.title'))}">🪑<span class="m-hide"> ${esc(t('reschedule.title'))}</span></button>` : ''}
           <button class="btn btn-rules" title="${esc(t('desk.rules'))}">📖<span class="m-hide"> ${esc(t('desk.rules'))}</span></button>
         </header>
@@ -51,7 +53,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="dialog"></div>
           <div class="followups hidden"></div>
           <div class="vaccine-offer hidden"></div>
-          <button class="btn btn-ai hidden">${esc(t('ai.button', { min: COST.ai }))}</button>
           <button class="btn btn-next">${esc(t('desk.next'))}</button>
           <button class="btn btn-home hidden">${esc(t('inbox.goHome'))}</button>
         </section>
@@ -87,13 +88,15 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const dialog = $('.dialog');
     const followBox = $('.followups');
     const vacBox = $('.vaccine-offer');
-    const aiBtn = $<HTMLButtonElement>('.btn-ai');
+    const aiBtn = scene.querySelector<HTMLButtonElement>('.btn-ai');
+    /** TI-abi nupp on ülaribal alati samas kohas; hall, kui selle patsiendi kohta ei saa (enam) küsida. */
+    const aiReady = (on: boolean) => aiBtn && (aiBtn.disabled = !on);
     // TI-abi loeb paberid; vastus tuleb vestlusse nagu kellegi teise jutt.
-    aiBtn.addEventListener('click', () => {
+    aiBtn?.addEventListener('click', () => {
       const text = ses.askAi();
       if (!text) return;
       say('süsteem', text, undefined, undefined, t('ai.speaker'));
-      aiBtn.classList.add('hidden');
+      aiReady(false);
       spent();
     });
     const vaccinesEl = scene.querySelector('.tb-vaccines') as HTMLElement | null;
@@ -312,7 +315,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       followBox.classList.add('hidden');
       vacBox.classList.add('hidden');
       dialog.querySelector('.btn-translate')?.remove();
-      aiBtn.classList.add('hidden');
+      aiReady(false);
       surface.innerHTML = '';
       portrait.innerHTML = '';
       nameplate.textContent = t('desk.free');
@@ -495,7 +498,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       setRemote(false);
       followBox.classList.add('hidden');
       vacBox.classList.add('hidden');
-      aiBtn.classList.add('hidden');
+      aiReady(false);
       busy = true;
       portrait.innerHTML = patientSvg(current.look, { mood: moodOf(current), animate: true });
       portrait.classList.remove('leave');
@@ -522,7 +525,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         renderDigilugu();
         renderFollowUps();
         renderVaccineOffer();
-        aiBtn.classList.toggle('hidden', !ses.canAskAi);
+        aiReady(ses.canAskAi);
         busy = false;
         stampBtns.forEach((b) => (b.disabled = false));
         hud();
@@ -539,7 +542,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       setRemote(true);
       followBox.classList.add('hidden');
       vacBox.classList.add('hidden');
-      aiBtn.classList.add('hidden');
+      aiReady(false);
       busy = true;
       const channel = m.remote?.channel ?? 'padi';
       portrait.classList.remove('leave', 'enter');
@@ -560,7 +563,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         current.documents.forEach((d, i) => setTimeout(() => live() && placeDoc(d, i), 100 + i * 180));
         renderDigilugu();
         renderFollowUps();
-        aiBtn.classList.toggle('hidden', !ses.canAskAi);
+        aiReady(ses.canAskAi);
         busy = false;
         stampBtns.forEach((b) => (b.disabled = false));
         hud();
@@ -786,7 +789,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       (target ?? surface).appendChild(mark);
       followBox.classList.add('hidden');
       vacBox.classList.add('hidden');
-      aiBtn.classList.add('hidden');
+      aiReady(false);
       // Pärast otsust pole enam midagi varjata: hüvastijätt tuleb alati koos tõlkega.
       dialog.querySelector('.btn-translate')?.remove();
       // Õige otsuse järel ütleb arst välja, mis ei klappinud, ja patsient tunnistab.

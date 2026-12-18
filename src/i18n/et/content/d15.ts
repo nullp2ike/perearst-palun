@@ -156,7 +156,7 @@ export const d15 = {
   'd15.eveningNote': 'Õde Maie paneb mantli selga: „Esimene nädal filiaaliga on läbi. Doktor Kuusk ütles kunagi: patsiendid ei lahku arsti juurest, nad lahkuvad järjekorra juurest."',
   'd15.aivar.ai': 'Avalduse allkirjastaja on Tiiu Lõoke (abikaasa), mitte patsient. Nimistu vahetamiseks allkirjastab avalduse patsient ise.',
   'd15.sten.ai': 'Uusim analüüs (MegaKliinik): D-vitamiin 12 nmol/l, KRIITILINE. Kriitiline tulemus vajab ravi.',
-  'd15.memo.2': 'Uus: Tervisekassa pilootprojekt „TI-abi". Nupp „Küsi TI-abilt" loeb patsiendi paberid ja digiloo, teeb kokkuvõtte ja vahel soovitab otsuse. Ta loeb kiiremini kui inimene ega unusta ühtegi digiloo kirjet.',
+  'd15.memo.2': 'Uus: Tervisekassa pilootprojekt „TI-abi". Ülaribal on nupp 🤖 („Küsi TI-abilt"): see loeb patsiendi paberid ja digiloo, teeb kokkuvõtte ja vahel soovitab otsuse. Ta loeb kiiremini kui inimene ega unusta ühtegi digiloo kirjet.',
   'd15.memo.3': 'TI-abi ei näe patsienti, ei kuule, mida ta räägib, ega mõõda midagi. Soovitus ei ole otsus: vastutus on arstil. Kui arst kinnitab vale soovituse, jääb see piloodi logisse.',
   'd15.rules.2': 'TI-abi soovitus ei ole otsus. Kontrolli seda läbivaatuse, patsiendi jutu ja reeglitega. Vastutus on arstil.',
   'd15.malle.remote': 'Tere, doktor. Mees on pärast operatsiooni haiglas ja palus oma südamerohu retsepti pikendada. Volitus on meil olemas, tegime eelmisel aastal. Malle Tooming',
