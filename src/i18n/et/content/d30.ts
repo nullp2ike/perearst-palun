@@ -68,7 +68,7 @@ export const d30 = {
   'd30.vaike.lines.0.text': 'Tere. Mu poeg on haige ja ei saa tulla. Kirjutage talle leht, ma viin selle.',
   'd30.vaike.lines.1.text': 'Ta on viiekümnene, aga emale on ta ikka laps.',
   'd30.vaike.documents.1.fields.0.label': 'Patsient',
-  'd30.vaike.documents.1.fields.0.value': 'Tarmo Kask (poeg)',
+  'd30.vaike.documents.1.fields.0.value': 'Indrek Kask (poeg)',
   'd30.vaike.documents.1.fields.1.label': 'Taotleja',
   'd30.vaike.documents.1.fields.1.value': 'Vaike Kask (ema)',
   'd30.vaike.documents.1.fields.2.label': 'Põhjus',
@@ -91,5 +91,5 @@ export const d30 = {
   'd30.calls.0.ignore.note': 'Kai helistas. Sõnum: „Mia joonistas sulle kilbi. Me vaatame ülekannet. Tule koju."',
   'd30.eveningNote': 'Kell 12.00 lukustad ukse. Ootesaali seinal on Mia joonistus. Kell 13.00 on Toompea.',
   'd30.edgar.ai': 'Digiloos: Zopiklon. Tramadool (opioid) koos unerohuga pärsib hingamist.',
-  'd30.vaike.ai': 'Taotlus täidetud: patsient Tarmo Kask, põhjus gripp, alguskuupäev täna. Epideemia ajal tüüpiline.',
+  'd30.vaike.ai': 'Taotlus täidetud: patsient Indrek Kask, põhjus gripp, alguskuupäev täna. Epideemia ajal tüüpiline.',
 };

@@ -67,7 +67,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="desk-sign" aria-hidden="true"><span>${esc(t('desk.deskSign'))}</span></div>
           ${day.digilugu ? '' : '<div class="monitor monitor-off" aria-hidden="true"></div>'}
           <div class="desk-surface"></div>
-          <div class="phone" title="${esc(t('desk.phone'))}">${deskPhoneSvg()}</div>
+          <div class="phone" role="button" tabindex="0" aria-label="${esc(t('desk.phone'))}" title="${esc(t('desk.phone'))}">${deskPhoneSvg()}</div>
           ${day.digilugu ? `<button class="btn dl-toggle">${esc(t('desk.digilugu'))}</button>` : ''}
           ${day.digilugu ? `<div class="digilugu monitor"><div class="dl-head">${esc(t('desk.dlHead'))}</div><div class="dl-body"><div class="dl-empty">${esc(t('desk.dlWaiting'))}</div></div></div>` : ''}
           <div class="remote-bar hidden"><span class="rb-note">${esc(t('inbox.noExam'))}</span><button class="btn btn-invite">${esc(t('inbox.invite'))}</button></div>
@@ -276,6 +276,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       }
     }
 
+    phone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        phone.click();
+      }
+    });
     phone.addEventListener('click', () => {
       const call = ses.pickUp();
       if (!call) return;
@@ -513,7 +520,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       m.box.querySelectorAll<HTMLButtonElement>('[data-c]').forEach((b) =>
         b.addEventListener('click', () => {
           const choice = b.dataset.c as 'vastu' | 'aeg';
-          const r = ses.triage(choice)!;
+          const r = ses.triage(choice);
+          if (!r) return m.close();
           const done = () => {
             m.close();
             paused = false;
@@ -667,7 +675,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         say('patsient', h.worry, undefined, undefined, current.companion);
         // Vastusevariantide ajaks lisaküsimused peitu: muidu surutakse dialoog (ja patsiendi mure) üherealiseks.
         followBox.classList.add('hidden');
-        vacBox.innerHTML = `<div class="fu-head">${esc(t('vaccine.head'))}</div>${h.options.map((o, i) => `<button class="btn fu vo" data-i="${i}">${esc(o.text)}</button>`).join('')}`;
+        vacBox.innerHTML = `<div class="fu-head">${esc(t('vaccine.head'))}</div>${h.options.map((o, i) => `<button class="btn fu vo" data-i="${i}">${esc(o.text)}</button>`).join('')}<button class="btn fu vo-back">${esc(t('vaccine.back'))}</button>`;
+        // Tagasi: vastust ei valitud (aega ei kulunud), lisaküsimused tulevad tagasi.
+        vacBox.querySelector('.vo-back')!.addEventListener('click', () => {
+          if (!current || busy) return;
+          renderVaccineOffer();
+          followBox.classList.toggle('hidden', !ses.canAskFollowUp || !current.followUps?.length);
+        });
         vacBox.querySelectorAll<HTMLButtonElement>('.vo').forEach((b) =>
           b.addEventListener('click', () => {
             if (!current || busy) return;

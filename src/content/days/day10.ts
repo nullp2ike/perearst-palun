@@ -65,7 +65,7 @@ export const day10: DayContent = {
         idCard({ name: 'Tõnis Kangur', sex: 'M', born: '1970-02-18', expires: '22.08.2030', photo: photoOf(TONIS) }),
         { kind: 'avaldus', title: t('d10.tonis.documents.1.title'), fields: [{ label: t('d10.tonis.documents.1.fields.0.label'), value: t('d10.tonis.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d10.tonis.documents.1.fields.1.label'), value: t('d10.tonis.documents.1.fields.1.value'), fact: 'paring.kelle' }, { label: t('d10.tonis.documents.1.fields.2.label'), value: t('d10.tonis.documents.1.fields.2.value') }] },
       ],
-      dlSubject: { name: 'Jaanus Põder', code: makeIdCode('M', '1986-07-23', 311) },
+      dlSubject: { name: 'Jaanus Põder', code: makeIdCode('M', '1986-07-23', 271) },
       digilugu: [
         { date: '2026-12-14', text: t('d10.tonis.digilugu.0.text') },
         { date: '2026-12-17', text: t('d10.tonis.digilugu.1.text') },
@@ -83,6 +83,7 @@ export const day10: DayContent = {
     {
       id: 'd10-villem',
       name: 'Villem Kask',
+      recurring: true,
       look: VILLEM,
       maieNote: t('d10.villem.maie'),
       wants: t('d10.villem.wants'),

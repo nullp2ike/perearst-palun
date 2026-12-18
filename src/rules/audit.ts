@@ -150,7 +150,7 @@ export class AuditSession {
     else {
       if (f.kind === 'altkaemaks' || choice < 0 || choice >= f.options.length) throw new Error('answer(): sellele leiule põhjendust pole');
       // Audit vaatab kulutust: õige tempel õige tõendiga on põhjendatud ka siis, kui diagnoos läks valesti.
-      const stampOk = f.record.correct || f.case.correct.includes(f.record.stamp);
+      const stampOk = f.record.correct || (f.case.correct.includes(f.record.stamp) && !f.record.untested);
       outcome = stampOk && !f.record.interrupted && choice === f.real ? 'dropped' : 'false';
     }
     this.outcomes.push({ finding: f, outcome });

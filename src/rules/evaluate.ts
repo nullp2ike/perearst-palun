@@ -13,6 +13,8 @@ export interface Verdict {
   correct: boolean;
   reason?: string;
   effects: Effects[];
+  /** Õige tempel ja diagnoos, aga kinnitav test jäi tegemata. */
+  untested?: true;
 }
 
 /** Uuringu (röntgen, MRT, analüüs) hind perearsti uuringufondist. Eriarsti saatekiri fondi ei kuluta. */
@@ -78,7 +80,7 @@ export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean
       ? c.wrongReason
       : t(!untested(c, d) ? 'eval.wrongDx' : d.diagnosis === 'gripp' ? 'eval.untestedFlu' : 'eval.untestedStrep', { reason: c.wrongReason });
   }
-  return { correct, reason, effects };
+  return { correct, reason, effects, ...(!correct && stampOk && needDiag && untested(c, d) ? { untested: true as const } : {}) };
 }
 
 /** Papers Please stiilis: esimesed kaks viga päevas on hoiatused, edasi trahv. */

@@ -166,3 +166,11 @@ describe('auditi parandused (4. ülevaatus)', () => {
     expect(s.auditFine).toBe(ses.result().fines);
   });
 });
+
+describe('testimata otsus auditis', () => {
+  it('vahele jäetud kiirtesti ei saa hiljem põhjenduseks tuua', () => {
+    const s = stateWith([{ day: 21, caseId: 'd21-ilse', stamp: 'kinnita', diagnosis: 'gripp', correct: false, untested: true }]);
+    const ses = new AuditSession(s);
+    expect(ses.answer(ses.current!.real)).toBe('false');
+  });
+});

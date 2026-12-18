@@ -94,3 +94,16 @@ describe('tallyVote', () => {
     expect(voteEnding(newGame(), tallyVote(newGame(), none))).toBe('piirang_kaob');
   });
 });
+
+describe('pooleli kuulamine', () => {
+  it('jätab meelde, milline tõend praeguse väite juures juba eksis', () => {
+    const s = loaded();
+    const c = new HearingSession(s).current!;
+    const wrong = EVIDENCE.find((e) => !c.refutedBy.includes(e.id))!;
+    s.hearingAnswers = [{ kind: 'evidence', id: wrong.id }];
+    const again = new HearingSession(s);
+    expect([...again.triedNow]).toEqual([wrong.id]);
+    again.present({ kind: 'silent' });
+    expect(again.triedNow.size).toBe(0);
+  });
+});

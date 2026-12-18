@@ -23,6 +23,8 @@ export interface DecisionRecord {
   audited?: boolean;
   /** Visiit katkes (arst lahkus kõne peale) enne otsust; kirje on ainult vastu võetud kingi pärast. */
   interrupted?: true;
+  /** Kinnitav test jäi tegemata (auditis ei saa seda testi põhjenduseks tuua). */
+  untested?: true;
 }
 
 export interface GameState {

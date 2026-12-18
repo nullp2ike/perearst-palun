@@ -1,5 +1,5 @@
 import type { DayContent } from '../content/types';
-import type { EveningChoice } from '../rules/economy';
+import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
 import { actionsCost, closingBalance, isPaid, ledger, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult } from '../rules/session';
 import type { GameState } from '../state/gameState';
@@ -67,11 +67,15 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           .join('') +
         (actionCost ? `<div class="ll"><span>${esc(t('evening.resistanceCost'))}</span><span class="neg">${fmtMoney(-actionCost)}</span></div>` : '');
       const total = closingBalance(s, books, choice, actionCost);
-      totalEl.innerHTML = `<span>${esc(t('evening.closing'))}</span><span class="${total < 0 ? 'neg' : 'pos'}">${fmtMoney(total)}</span>`;
+      totalEl.innerHTML = `<span>${esc(t('evening.closing'))}</span><span class="${total < 0 ? 'neg' : 'pos'}">${fmtMoney(total)}</span>${
+        total < BANKRUPT_BELOW ? `<div class="ll-warn">${esc(t('evening.bankruptWarn', { limit: fmtMoney(BANKRUPT_BELOW) }))}</div>` : ''
+      }`;
       linesEl.querySelectorAll<HTMLInputElement>('[data-opt]').forEach((cb) =>
         cb.addEventListener('change', () => {
           (choice as unknown as Record<string, boolean>)[cb.dataset.opt!] = cb.checked;
           render();
+          // Rida joonistatakse uuesti: klaviatuuri fookus jääb samale märkeruudule.
+          linesEl.querySelector<HTMLInputElement>(`[data-opt="${cb.dataset.opt}"]`)?.focus();
         }),
       );
       const f = s.family;

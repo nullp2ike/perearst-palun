@@ -175,7 +175,7 @@ export const day17: DayContent = {
     },
     {
       id: 'd17-ylle',
-      name: 'Ülle Raud',
+      name: 'Ülle Raidma',
       look: YLLE,
       wants: t('d17.ylle.wants'),
       lines: [
@@ -183,8 +183,8 @@ export const day17: DayContent = {
         { text: t('d17.ylle.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Ülle Raud', sex: 'N', born: '1969-09-02', expires: '18.06.2029', photo: photoOf(YLLE) }),
-        sickNote('Ülle Raud', t('d17.ylle.documents.1.reason'), 5),
+        idCard({ name: 'Ülle Raidma', sex: 'N', born: '1969-09-02', expires: '18.06.2029', photo: photoOf(YLLE) }),
+        sickNote('Ülle Raidma', t('d17.ylle.documents.1.reason'), 5),
       ],
       exam: {
         kraadiklaas: { result: t('d17.ylle.exam.kraadiklaas.result'), fact: 'exam.temp' },

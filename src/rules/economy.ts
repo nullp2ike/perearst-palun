@@ -192,10 +192,13 @@ export function applyPoaching(s: GameState, base: number | undefined, unseen: nu
   return loss ? t('family.poached', { n: loss }) : t('family.poachedNone');
 }
 
+/** Raha alla selle → pankrot (õhtul). */
+export const BANKRUPT_BELOW = -60;
+
 /** Lõpud, mis käivituvad näitajate piirväärtustest (kontrollitakse igal õhtul selles järjekorras). */
 export const ENDING_RULES: { ending: string; stat: string; test: string; hit: (s: GameState) => boolean }[] = [
   { ending: 'labipolemine', stat: 'Läbipõlemine', test: '≥ 100', hit: (s) => s.burnout >= 100 },
-  { ending: 'pankrot', stat: 'Raha', test: '< −60 €', hit: (s) => s.money < -60 },
+  { ending: 'pankrot', stat: 'Raha', test: '< −60 €', hit: (s) => s.money < BANKRUPT_BELOW },
   { ending: 'pere_lahkus', stat: 'Pere nälgib', test: '≥ 3 päeva järjest', hit: (s) => s.family.hungry >= 3 },
   { ending: 'nimistu_kadunud', stat: 'Nimistu', test: '< 900 patsienti', hit: (s) => s.listSize < 900 },
 ];

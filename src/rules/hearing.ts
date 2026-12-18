@@ -46,6 +46,8 @@ export class HearingSession {
   private readonly outcomes: ClaimOutcome[] = [];
   private i = 0;
   wrong = 0;
+  /** Praeguse väite juures juba valeks osutunud tõendid (ka pärast lehe uuesti laadimist). */
+  readonly triedNow = new Set<string>();
 
   constructor(s: GameState) {
     this.claims = claimsFor(s);
@@ -57,6 +59,7 @@ export class HearingSession {
     } catch {
       // Salvestus ei sobi enam (nt sisu muutus) — alusta puhtalt.
       this.used.clear();
+      this.triedNow.clear();
       this.outcomes.length = 0;
       this.i = 0;
       this.wrong = 0;
@@ -92,8 +95,11 @@ export class HearingSession {
       outcome = claim.witnesses.includes(answer.id) ? 'refuted' : 'wrong';
     }
     const res = { claim, answer, outcome };
-    if (outcome === 'wrong') this.wrong++;
-    else {
+    if (outcome === 'wrong') {
+      this.wrong++;
+      if (answer.kind === 'evidence') this.triedNow.add(answer.id);
+    } else {
+      this.triedNow.clear();
       this.outcomes.push(res);
       this.i++;
     }

@@ -2,7 +2,7 @@ import { patientSvg } from '../art/patient';
 import { ENDINGS, endingText } from '../content/endings';
 import { resolveFates } from '../content/fates';
 import type { GameState } from '../state/gameState';
-import { el, esc, fmtMoney } from '../ui';
+import { el, esc, fmtMoney, modal } from '../ui';
 import { t } from '../i18n';
 
 export function runTitle(root: HTMLElement, hasSave: boolean): Promise<'new' | 'continue'> {
@@ -26,11 +26,21 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<'new' | '
         </div>
       </div>`);
     root.appendChild(scene);
-    scene.querySelector('.btn-new')!.addEventListener('click', () => {
+    const start = () => {
       scene.remove();
       resolve('new');
+    };
+    // Topeltklõpsu teine klõps (nt lõpuekraani „Mängi uuesti" järelt) ei tohi vajutada „Uus mäng".
+    scene.querySelector('.btn-new')!.addEventListener('click', (e) => {
+      if ((e as MouseEvent).detail > 1) return;
+      if (!hasSave) return start();
+      // Uus mäng kustutab salvestuse: kogemata vajutus ei tohi viia päeva 22 mängu minema.
+      const m = modal(scene, `<p>${esc(t('title.confirmNew'))}</p><div class="title-btns"><button class="btn btn-big btn-confirm-new">${esc(t('title.confirmNewYes'))}</button><button class="btn btn-big btn-cancel-new">${esc(t('title.confirmNewNo'))}</button></div>`);
+      m.box.querySelector('.btn-confirm-new')!.addEventListener('click', start);
+      m.box.querySelector('.btn-cancel-new')!.addEventListener('click', m.close);
     });
-    scene.querySelector('.btn-cont')?.addEventListener('click', () => {
+    scene.querySelector('.btn-cont')?.addEventListener('click', (e) => {
+      if ((e as MouseEvent).detail > 1) return;
       scene.remove();
       resolve('continue');
     });

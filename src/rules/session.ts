@@ -644,7 +644,7 @@ export class DaySession {
       applyEffects(this.s, { flag: AI_BLIND_FLAG });
       this.result.log.push(t('ai.followedLog', { name: c.name }));
     }
-    this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, correct: verdict.correct, overBudget, bribe: this.bribed, ...(message ? { remote: true as const } : {}) });
+    this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, correct: verdict.correct, overBudget, bribe: this.bribed, ...(message ? { remote: true as const } : {}), ...(verdict.untested ? { untested: true as const } : {}) });
     this.bribed = false;
     this.result.seen++;
     this.s.stats.seen++;

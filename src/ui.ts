@@ -27,10 +27,21 @@ export function fmtDate(iso: string): string {
 /** Lihtne modaalaken. Tagastab sulgemisfunktsiooni. */
 export function modal(root: HTMLElement, inner: string, cls = ''): { box: HTMLElement; close: () => void } {
   const wrap = el(`<div class="modal-backdrop"><div class="modal ${cls}">${inner}</div></div>`);
+  // Akna taga olev on klaviatuurile ja hiirele kättesaamatu, kuni aken on lahti (Tab ei vii lauale, Enter ei kutsu järgmist).
+  const behind = [...root.children].filter((n): n is HTMLElement => n instanceof HTMLElement && !n.inert);
+  behind.forEach((n) => (n.inert = true));
   root.appendChild(wrap);
   // Fookus ei tohi jääda avanud nupule: muidu klahv Tühik/Enter vajutab seda uuesti akna taga.
   (document.activeElement as HTMLElement | null)?.blur?.();
-  return { box: wrap.querySelector('.modal') as HTMLElement, close: () => wrap.remove() };
+  const box = wrap.querySelector('.modal') as HTMLElement;
+  box.querySelector<HTMLElement>('button, select, input, a[href]')?.focus({ preventScroll: true });
+  return {
+    box,
+    close: () => {
+      wrap.remove();
+      behind.forEach((n) => (n.inert = false));
+    },
+  };
 }
 
 /** Lohistamine viewporti skaleerimist arvestades. */

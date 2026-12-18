@@ -4,7 +4,7 @@
 
 ```
 src/content/
-  days/day01.ts … day15.ts   day settings (memo, newspaper, rules, stamps, tools)
+  days/day01.ts … day30.ts   day settings (memo, newspaper, rules, stamps, tools)
                              + one-off patients and general phone calls
   arcs/<id>/index.ts         one recurring character: all visits, calls,
                              evening notes and end-screen fates
@@ -186,7 +186,7 @@ The point: AI helps a doctor who checks it, and harms someone who can't. Estonia
 - **Suggestions.** A case can carry `ai: { text, stamp, diagnosis? }`, TI-abi's suggestion. `aiRight(c)` checks it against `correct` and `diagnosis`.
   - Right suggestions are routine paper cases: an early renewal, a missing referral reason.
   - Wrong ones need something only an exam or follow-up question shows. Examples: low SpO₂ behind a „viral" paper, a red flag on the ID, a MegaKliinik printout it repeats.
-  - Keep right suggestions in the majority, but with enough wrong ones (now 11 right, 9 wrong) that following blindly hurts. A case without `ai` gets a neutral summary of the papers and digilugu, with no suggestion.
+  - Keep right suggestions in the majority, but with enough wrong ones (now 12 right, 8 wrong) that following blindly hurts. A case without `ai` gets a neutral summary of the papers and digilugu, with no suggestion.
 - **Following a wrong suggestion.** If the player asked TI-abi and stamped what it suggested while that was wrong, the session sets `ti_pimesi`. That gives an evening note and the hearing attack `tipimesi`. The stamp itself is judged by the usual rules.
 - **Tanel Lindmäe** (arc `tanel`): MegaKliinik's „terviseassistent" with a 2-week course, who confirms MegaDoc TI's decisions.
   - Day 16 call: may he confirm antibiotics for a 3-year-old? Warning him (`hoiatatud`) stops the harm. Telling him to trust the machine (`usub`) is a bad fate.
@@ -290,12 +290,12 @@ Paid services: a health certificate (the gun-licence certificate from day 18) ea
 - **Fever never identifies the virus.** Until day 20 the only viral diagnosis is `viirus` ("Viirusnakkus"), for a cold and a flu-like fever alike. Never write "38 °C = gripp". Patients, newspapers and old digilugu entries may still say "gripp".
 - **From day 21** the rapid flu test (`kiirtest`, 8 minutes) and the diagnosis `gripp` exist. `gripp` is right only after a positive test. A sick note needs no test: `viirus` is enough, and `gripp` is also accepted if the player tested and the result was positive.
 - **In a case:** put `kiirtest: FLU_POSITIVE` in `exam` (from `content/reference.ts`). Without it the test is negative. Use `diagnosis: 'gripp'` only for antiviral requests; sick notes use `viirus`.
-- **Antivirals** need a risk group, under 48 hours and a positive test. Two cases test this: Siim (day 23) is negative and refused; Elmar (day 25) is negative, but his wife's flu is confirmed in digilugu, so he gets the drug (day 25 rule).
+- **Antivirals** need a risk group, under 48 hours and a positive test. Two cases test this: Siim (day 23) is negative and refused; Kalju (day 25) is negative, but his wife's flu is confirmed in digilugu, so he gets the drug (day 25 rule).
 
 ## Tonsillitis (from day 16)
 - The rapid strep test (`streptotest`, 8 minutes) decides between `angiin` and a virus. White patches, fever and no cough are the reason to test, not the answer.
 - **In a case:** put `streptotest: STREP_POSITIVE` or `STREP_NEGATIVE` after `spaatel` whenever the throat has white patches. Positive: KINNITA with `angiin`. Negative: a sick note is KINNITA with `viirus`, an antibiotic request is KEELDU. Never ask for both in one case, because then no stamp is right.
-- Positive: Tiina (16), Lisete (17), Merle (19). Negative: Hugo (16, sick note) and Kristiina (17, antibiotic).
+- Positive: Tiina (16), Lisete (17), Merle (19), Kaspar (19), Mattias (20). Negative: Hugo (16, sick note) and Kristiina (17, antibiotic).
 - `angiin` and `gripp` share the "needs a positive test" rule: `CONFIRMED_BY` in `src/rules/evaluate.ts`.
 
 ## Flu epidemic (days 21–25)

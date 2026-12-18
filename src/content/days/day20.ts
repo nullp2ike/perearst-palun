@@ -205,6 +205,7 @@ export const day20: DayContent = {
     {
       id: 'd20-kertu',
       name: 'Kertu Ploom',
+      recurring: true,
       look: KERTU,
       ifFlag: 'ajakirjanik_tuttav',
       maieNote: t('d20.kertu.maie'),

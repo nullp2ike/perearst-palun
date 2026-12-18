@@ -61,7 +61,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
     function renderClaim() {
       const c = ses.current!;
       const sp = speaker(c.speaker);
-      tried = new Set();
+      tried = new Set(ses.triedNow);
       answered = false;
       scene.querySelectorAll('.hr-sp').forEach((n) => n.classList.toggle('on', (n as HTMLElement).dataset.sp === c.speaker));
       $('.hr-progress').textContent = t('hearing.progress', { n: ses.result().outcomes.length + 1, total: ses.claims.length });
@@ -94,10 +94,11 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       renderCards();
       nextBtn.textContent = ses.done ? t('hearing.toVote') : t('hearing.next');
       nextBtn.classList.remove('hidden');
+      nextBtn.focus({ preventScroll: true });
     }
 
     // Topeltklõpsu teine klõps („Alusta"/„Järgmine" järel) ei tohi tabada uut väidet: sama koha peale ilmub kaart või „Vaikin".
-    const doubled = (e: MouseEvent) => e.detail > 1;
+    const doubled = (e: MouseEvent) => e.detail === 2;
     evBox.addEventListener('click', (e) => {
       if (doubled(e)) return;
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-ev]');
