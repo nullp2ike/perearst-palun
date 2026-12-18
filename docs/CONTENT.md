@@ -301,6 +301,7 @@ On day 17 MegaKliinik offers Maie a job. Matching the offer sets `maie_palk`: he
 Paid services: a health certificate (the gun-licence certificate from day 18) earns 15 € through `onCorrect: { money: 15 }` when the decision is right.
 
 ## Viral infections and flu
+- **`terve` (healthy, a simulant) is always KEELDU.** The diagnosis picker opens only after an approving stamp, and it doesn't offer `terve`: approving a healthy person is wrong whatever the diagnosis.
 - **Fever never identifies the virus.** Until day 20 the only viral diagnosis is `viirus` ("Viirusnakkus"), for a cold and a flu-like fever alike. Never write "38 °C = gripp". Patients, newspapers and old digilugu entries may still say "gripp".
 - **From day 21** the rapid flu test (`kiirtest`, 8 minutes) and the diagnosis `gripp` exist. `gripp` is right only after a positive test. A sick note needs no test: `viirus` is enough, and `gripp` is also accepted if the player tested and the result was positive.
 - **In a case:** put `kiirtest: FLU_POSITIVE` in `exam` (from `content/reference.ts`). Without it the test is negative. Use `diagnosis: 'gripp'` only for antiviral requests; sick notes use `viirus`.

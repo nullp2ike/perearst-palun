@@ -98,6 +98,7 @@ function pickDx(day: DayContent, c: PatientCase, choice: string) {
   const picker = $('.dx-modal');
   const needed = !!(day.diagnosis && c.diagnosis && choice !== 'keeldu' && choice !== 'ekonsult');
   expect(!!picker, `${c.id}: diagnoosi valik pärast templit ${choice}`).toBe(needed);
+  expect($('.dx-pick[data-dx="terve"]'), 'tervet ei saa kinnitava otsuse juurde valida').toBeNull();
   if (picker) $<HTMLButtonElement>(`.dx-pick[data-dx="${c.diagnosis}"]`)!.click();
 }
 

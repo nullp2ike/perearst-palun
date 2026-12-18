@@ -869,7 +869,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     function pickDx(stamp: Stamp) {
       const wasPaused = paused;
       paused = true;
-      const list = day.diagnoses ?? (Object.keys(DIAGNOSIS_LABEL) as Diagnosis[]);
+      // „Terve (simulant)" ei sobi kinnitava otsuse juurde: terve inimese õige otsus on KEELDU, mis diagnoosi ei küsi.
+      const list = (day.diagnoses ?? (Object.keys(DIAGNOSIS_LABEL) as Diagnosis[])).filter((d) => d !== 'terve');
       const m = modal(
         scene,
         `<div class="dx-head">${esc(t('desk.dxHead', { stamp: STAMP_LABEL[stamp] }))}</div>

@@ -45,6 +45,10 @@ describe('sisu valideerimine', () => {
     expect(silent).toEqual([]);
   });
 
+  it('terve (simulant) on alati KEELDU: diagnoosivalikus pärast kinnitavat templit tervet pole', () => {
+    for (const d of DAYS) for (const c of d.patients) if (c.diagnosis === 'terve') expect(c.correct, c.id).toEqual(['keeldu']);
+  });
+
   it('patsiendi ID-d on unikaalsed', () => {
     const ids = all.map(([, p]) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
