@@ -1,4 +1,5 @@
-import type { DayContent } from '../content/types';
+import type { DayContent, Look, Mood } from '../content/types';
+import { HAIR, patientSvg, SKIN } from '../art/patient';
 import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
 import { actionsCost, closingBalance, isPaid, ledger, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult } from '../rules/session';
@@ -7,6 +8,18 @@ import { el, esc, fmtMoney, isMobile, modal } from '../ui';
 import { t } from '../i18n';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
+
+/** Arst ise, õhtul kodus pusaga (sugu mängus ei öelda; nägu ainult kodulehel). */
+const DOCTOR: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#4f7a8c', outfit: 'kodu' };
+
+/** Arsti nägu läbipõlemise järgi: puhanud → rõõmus, siis rahulik, kurb, ärev ja lõpuks kurnatud. */
+export function burnoutMood(burnout: number): Mood {
+  if (burnout < 25) return 'roomus';
+  if (burnout < 50) return 'rahulik';
+  if (burnout < 70) return 'kurb';
+  if (burnout < 85) return 'arev';
+  return 'haige';
+}
 
 /**
  * Õhtune arveldus. `persist` kutsutakse kohe pärast õhtu tulemuse rakendamist (enne ööekraani), et lehe uuesti
@@ -33,7 +46,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
         <div class="side">
           <div class="family card">
             <h3>${esc(t('evening.home'))}</h3>
-            <div class="fam-status"></div>
+            <div class="fam-row"><div class="fam-face"></div><div class="fam-status"></div></div>
           </div>
           <div class="resist card">
             <h3>${esc(t('evening.resistance'))}</h3>
@@ -50,6 +63,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const linesEl = scene.querySelector('.ledger-lines')!;
     const totalEl = scene.querySelector('.ledger-total')!;
     const famEl = scene.querySelector('.fam-status')!;
+    const faceEl = scene.querySelector('.fam-face')!;
     const resEl = scene.querySelector('.res-stats')!;
     if (isMobile()) paginate(scene);
 
@@ -80,6 +94,9 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
         }),
       );
       const f = s.family;
+      faceEl.innerHTML = patientSvg(DOCTOR, { mood: burnoutMood(s.burnout) });
+      faceEl.setAttribute('role', 'img');
+      faceEl.setAttribute('aria-label', t('evening.you'));
       famEl.innerHTML = [
         `<div>${esc(t('evening.partner', { state: f.hungry ? t('evening.hungry') : t('evening.ok') }))}</div>`,
         `<div>${esc(t('evening.child', { state: f.childSick ? t('evening.sick') : f.cold ? t('evening.cold') : t('evening.ok') }))}</div>`,

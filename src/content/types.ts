@@ -20,6 +20,8 @@ export interface Look {
   beard?: boolean;
   hat?: string; // müts (värv)
   pale?: boolean; // kahvatu / higine
+  /** Riided: vaikimisi tööriided (krae, nööbid, ehted); `kodu` = kapuutsiga kodune pusa (arst õhtul kodus). */
+  outfit?: 'kodu';
 }
 
 /** Patsiendi meeleolu portreel. Vaikimisi `haige`, kui nägu on kahvatu, muidu `rahulik` (vt content/moods.ts). */

@@ -217,3 +217,10 @@ describe('kolmanda ülevaatuse parandused', () => {
     expect(ses.result.unseen).toBe(1);
   });
 });
+
+describe('õhtu: arsti nägu', () => {
+  it('nägu läheb läbipõlemisega kurvemaks', async () => {
+    const { burnoutMood } = await import('../src/scenes/evening');
+    expect([0, 30, 60, 80, 95].map(burnoutMood)).toEqual(['roomus', 'rahulik', 'kurb', 'arev', 'haige']);
+  });
+});

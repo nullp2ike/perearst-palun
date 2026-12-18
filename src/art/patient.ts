@@ -80,7 +80,15 @@ export function patientSvg(l: Look, opts: { mood?: Mood; animate?: boolean } = {
   const cream = '#f6efe4';
   const gold = '#d8b46a';
   let trim: string;
-  if (!grown) {
+  if (l.outfit === 'kodu') {
+    // Kodune pusa: kapuuts kaela taga, nöörid ja eesmine tasku.
+    const hood = mix(clothLo, '#000000', 0.12);
+    trim = `<path d="M70 186 Q74 168 88 170 Q100 186 112 170 Q126 168 130 186 Q116 178 100 196 Q84 178 70 186 Z" fill="${hood}"/>
+      <path d="M78 182 Q100 206 122 182" fill="none" stroke="${clothLo}" stroke-width="3"/>
+      <path d="M93 196 V222 M107 196 V222" stroke="${cream}" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="93" cy="223" r="2.4" fill="${cream}"/><circle cx="107" cy="223" r="2.4" fill="${cream}"/>
+      <path d="M72 246 Q74 232 88 232 H112 Q126 232 128 246" fill="none" stroke="${clothLo}" stroke-width="2.4"/>`;
+  } else if (!grown) {
     trim = `<clipPath id="${id}bc"><path d="${bodyD}"/></clipPath>
       <g clip-path="${url('bc')}" fill="#ffffff" opacity="${child ? 0.5 : 0.22}"><rect x="20" y="206" width="160" height="7"/><rect x="20" y="224" width="160" height="7"/></g>
       <path d="M82 180 Q100 197 118 180 Q100 190 82 180 Z" fill="${mix(clothLo, '#000000', 0.15)}"/>`;
