@@ -166,6 +166,13 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .desk-surface { position: absolute; left: 0; top: 0; right: 240px; bottom: calc(96px + var(--drawers)); z-index: 1; }
 .desk-props { position: absolute; right: 14px; top: 462px; width: 112px; pointer-events: none; }
 .desk-props svg { display: block; width: 100%; }
+/* Vastu võetud kingid: väike kuhi laual päeva lõpuni. */
+.desk-gifts { position: absolute; left: 34px; bottom: calc(178px + var(--drawers)); z-index: 1; display: flex; flex-wrap: wrap-reverse; gap: 2px; max-width: 200px; pointer-events: none; }
+.desk-gifts .gift { font-size: 38px; line-height: 1; filter: drop-shadow(0 3px 2px #0006); animation: gift-in .45s ease-out; }
+@keyframes gift-in { from { transform: translateY(-40px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+/* Telefonis katavad paberid kogu laua: kingid on telefoni all, paberite peal. */
+.mobile .desk-gifts { left: auto; right: 6px; top: 56px; bottom: auto; z-index: 50; max-width: 56px; flex-wrap: wrap; justify-content: flex-end; }
+.mobile .desk-gifts .gift { font-size: 24px; }
 .desk-sign { position: absolute; right: 56px; top: 530px; pointer-events: none; padding: 6px 14px 8px; border-radius: 3px;
   background: linear-gradient(#7a5233, #5e3d24); box-shadow: 0 4px 0 #3d2616, 0 6px 10px #0005; }
 .desk-sign span { display: block; padding: 3px 10px; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #3b2a12;
@@ -273,6 +280,10 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .doc-kliinik { border-top: 8px solid var(--mega); }
 .doc-kliinik .doc-title { color: var(--mega); }
 .doc-bribe { background: #fff3d6; border: 2px dashed var(--yellow); }
+/* Telefonis võib lehe alumine osa jääda tööriistade alla: nupp on kohe pealkirja all. */
+.mobile .doc-bribe { display: flex; flex-direction: column; align-items: flex-start; }
+.mobile .doc-bribe .btn-take, .mobile .doc-bribe > em { order: -1; margin: 2px 0 4px; }
+.mobile .doc-bribe .doc-title { order: -2; }
 .df { margin-bottom: 3px; }
 .df-l { color: #777; font-size: 10px; display: block; text-transform: uppercase; }
 .df-v { font-weight: 600; }
@@ -638,3 +649,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .debug-body .dbg-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 4px; border: 1px solid rgba(0,0,0,.15); border-radius: 8px; }
 .debug-body .hidden { display: none; }
 .mobile .debug-body .dbg-stats { grid-template-columns: 1fr 1fr; }
+/* Õhtu: täna vastu võetud kingid ja mida need tegid. */
+.gifts .gift-row { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; }
+.gifts .gift-icon { font-size: 28px; line-height: 1; }
+.gifts .gift-bribe .gift-kind { color: var(--red); font-weight: 600; }

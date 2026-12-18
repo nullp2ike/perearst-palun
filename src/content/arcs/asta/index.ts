@@ -122,7 +122,7 @@ export const asta: Arc = {
       ],
       wrongReason: t('asta.d8.wrongReason'),
       onWrong: { listSize: -5 },
-      bribe: { item: t('asta.d8.bribe.item'), text: t('asta.d8.bribe.text'), accept: { burnout: -3 }, small: true },
+      bribe: { item: t('asta.d8.bribe.item'), icon: '🥛', remark: t('asta.d8.bribe.remark'), text: t('asta.d8.bribe.text'), accept: { burnout: -3 }, small: true },
       reply: { kinnita: t('asta.d8.reply.kinnita'), keeldu: t('asta.d8.reply.keeldu') },
     },
     {
@@ -160,7 +160,7 @@ export const asta: Arc = {
       ],
       wrongReason: t('asta.d12.wrongReason'),
       onWrong: { listSize: -5 },
-      bribe: { item: t('asta.d12.bribe.item'), text: t('asta.d12.bribe.text'), accept: { burnout: -2 }, small: true },
+      bribe: { item: t('asta.d12.bribe.item'), icon: '🥚', remark: t('asta.d12.bribe.remark'), text: t('asta.d12.bribe.text'), accept: { burnout: -2 }, small: true },
       reply: { kinnita: t('asta.d12.reply.kinnita'), keeldu: t('asta.d12.reply.keeldu') },
     },
   ],

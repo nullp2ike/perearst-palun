@@ -111,6 +111,7 @@ export const d13 = {
   'd13.kart.followUps.2.answer': 'See on konfidentsiaalne. Viisteist eurot. Ma ei öelnud seda.',
   'd13.kart.wrongReason': 'Avaldusi ei allkirjastata hulgi: iga patsient peab ise tahtma lahkuda.',
   'd13.kart.bribe.item': 'Kohvimasin praksisele',
+  'd13.kart.bribe.remark': 'Uus kohvimasin! MegaKliiniku kleebisega. Kas te olete nüüd ka nende oma?',
   'd13.kart.bribe.text': 'Kärt asetab lauale suure roosa kasti: „Itaalia oma. Teie ootesaal väärib paremat."',
   'd13.kart.reply.keeldu': 'Väga põhimõtteline. Ma imetlen seda. Päriselt. Meil on sellist inimest vaja — üle tee.',
   'd13.kart.reply.kinnita': 'Suurepärane! Me oleme nüüd peaaegu partnerid.',

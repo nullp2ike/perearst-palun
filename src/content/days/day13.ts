@@ -147,7 +147,7 @@ export const day13: DayContent = {
       ],
       wrongReason: t('d13.kart.wrongReason'),
       onWrong: { listSize: -30, auditRisk: 10 },
-      bribe: { item: t('d13.kart.bribe.item'), text: t('d13.kart.bribe.text'), accept: { auditRisk: 15, burnout: -3, flag: 'mega_kohvimasin' } },
+      bribe: { item: t('d13.kart.bribe.item'), icon: '☕', remark: t('d13.kart.bribe.remark'), text: t('d13.kart.bribe.text'), accept: { auditRisk: 15, burnout: -3, flag: 'mega_kohvimasin' } },
       reply: { keeldu: t('d13.kart.reply.keeldu'), kinnita: t('d13.kart.reply.kinnita') },
     },
     {

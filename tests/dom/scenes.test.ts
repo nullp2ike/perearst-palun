@@ -418,6 +418,18 @@ describe('lauastseen', () => {
 });
 
 describe('õhtustseen', () => {
+  it('vastu võetud kink on õhtul oma kaardil koos mõjuga', () => {
+    const s = newGame();
+    const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 1, log: [],
+      gifts: [{ item: 'Vana Tallinna kinkekarp', icon: '🍾', from: 'Ülo Saar', small: false, effects: { auditRisk: 12, burnout: -3 }, seenBy: 'Tiiu Kask' }] };
+    runEvening(root, s, DAYS[5], r);
+    const card = $('.card.gifts')!.textContent!;
+    expect(card).toContain('Vana Tallinna kinkekarp');
+    expect(card).toContain('Auditirisk +12');
+    expect(card).toContain('läbipõlemine −3');
+    expect(card).toContain('Tiiu Kask nägi');
+  });
+
   it('vea all on päriselu juhise link ja päeva uued juhised on eraldi kaardil', () => {
     const s = newGame();
     const day = DAYS[0];

@@ -45,6 +45,7 @@ New rules appear under „Täna uus" on their day by themselves. If the rule has
    doctor saw both facts (an exam fact needs that tool, a follow-up fact needs
    that question), so `onFound` rewards checking and deciding well.
    Set `recurring: true` so returning visits get the „🔁 Tuttav" badge.
+   A `bribe` also needs `icon` (an emoji: the gift stays on the desk for the rest of the day once accepted) and `remark` (what the next ordinary patient says on seeing it; written by someone who doesn't know who brought it). `tests/gifts.test.ts` checks both.
 4. Optional: `calls` (with `day` and usually `ifFlag`), `notes` (an evening
    message shown once when a flag is set).
 5. `fates`: ordered outcomes for the end screen; the first whose `when` flags are

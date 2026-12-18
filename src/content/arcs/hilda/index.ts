@@ -84,7 +84,7 @@ export const hilda: Arc = {
       wrongReason: t('hilda.d4.wrong'),
       onWrong: { listSize: -20, flag: F.suunamata },
       onStamp: { saatekiri: { flag: F.suunatud } },
-      bribe: { item: t('hilda.d4.bribe_item'), text: t('hilda.d4.bribe_text'), accept: { burnout: -3 }, small: true },
+      bribe: { item: t('hilda.d4.bribe_item'), icon: '🍯', remark: t('hilda.d4.bribe_remark'), text: t('hilda.d4.bribe_text'), accept: { burnout: -3 }, small: true },
       reply: {
         saatekiri: t('hilda.d4.reply_saatekiri'),
         keeldu: t('hilda.d4.reply_keeldu'),
@@ -211,7 +211,7 @@ export const hilda: Arc = {
       ],
       wrongReason: t('hilda.d10.wrongReason'),
       onWrong: { listSize: -15, burnout: 5 },
-      bribe: { item: t('hilda.d10.bribe.item'), text: t('hilda.d10.bribe.text'), accept: { burnout: -3 }, small: true },
+      bribe: { item: t('hilda.d10.bribe.item'), icon: '🍯', remark: t('hilda.d10.bribe.remark'), text: t('hilda.d10.bribe.text'), accept: { burnout: -3 }, small: true },
       reply: { kinnita: t('hilda.d10.reply.kinnita'), keeldu: t('hilda.d10.reply.keeldu') },
     },
   ],

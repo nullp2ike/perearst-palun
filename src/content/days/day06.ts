@@ -82,7 +82,7 @@ export const day06: DayContent = {
       ],
       wrongReason: t('d6.ulo.wrongReason'),
       onWrong: { listSize: -5 },
-      bribe: { item: t('d6.ulo.bribe.item'), text: t('d6.ulo.bribe.text'), accept: { auditRisk: 12, burnout: -3 } },
+      bribe: { item: t('d6.ulo.bribe.item'), icon: '🍾', remark: t('d6.ulo.bribe.remark'), text: t('d6.ulo.bribe.text'), accept: { auditRisk: 12, burnout: -3 } },
       reply: { kinnita: t('d6.ulo.reply.kinnita'), keeldu: t('d6.ulo.reply.keeldu') },
     },
     {
@@ -113,7 +113,7 @@ export const day06: DayContent = {
       ],
       wrongReason: t('d6.marju.wrongReason'),
       onWrong: { listSize: -5, burnout: 3 },
-      bribe: { item: t('d6.marju.bribe.item'), text: t('d6.marju.bribe.text'), accept: { burnout: -2 }, small: true },
+      bribe: { item: t('d6.marju.bribe.item'), icon: '🍬', remark: t('d6.marju.bribe.remark'), text: t('d6.marju.bribe.text'), accept: { burnout: -2 }, small: true },
       reply: { kinnita: t('d6.marju.reply.kinnita'), keeldu: t('d6.marju.reply.keeldu') },
     },
     {
@@ -274,7 +274,7 @@ export const day06: DayContent = {
       ],
       wrongReason: t('d6.sirje.wrongReason'),
       onWrong: { listSize: -5 },
-      bribe: { item: t('d6.sirje.bribe.item'), text: t('d6.sirje.bribe.text'), accept: { burnout: -3 }, small: true },
+      bribe: { item: t('d6.sirje.bribe.item'), icon: '🧦', remark: t('d6.sirje.bribe.remark'), text: t('d6.sirje.bribe.text'), accept: { burnout: -3 }, small: true },
       reply: { kinnita: t('d6.sirje.reply.kinnita'), keeldu: t('d6.sirje.reply.keeldu') },
     },
   ],

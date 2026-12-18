@@ -66,6 +66,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="blotter" aria-hidden="true">${blotterSvg()}</div>
           <div class="desk-props" aria-hidden="true">${deskPropsSvg()}</div>
           <div class="desk-sign" aria-hidden="true"><span>${esc(t('desk.deskSign'))}</span></div>
+          <div class="desk-gifts" role="list" aria-label="${esc(t('gift.deskLabel'))}"></div>
           ${day.digilugu ? '' : '<div class="monitor monitor-off" aria-hidden="true"></div>'}
           <div class="desk-surface"></div>
           <div class="phone" role="button" tabindex="0" aria-label="${esc(t('desk.phone'))}" title="${esc(t('desk.phone'))}">${deskPhoneSvg()}</div>
@@ -200,6 +201,17 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     /** Õde Maie läks MegaKliinikusse: agentuuri õde ei tunne patsiente ega räägi neist. */
     const maieLeft = ses.maieLeft;
+    /** Praeguse jutuvooru esimene rida (uus patsient, arsti küsimus, vastus templile): see jääb nähtavale ülaserva. */
+    let turnTop: HTMLElement | null = null;
+    const newTurn = () => (turnTop = null);
+    /** Elemendi ülaserv vestlusakna keritava sisu suhtes. */
+    const topIn = (x: HTMLElement) => x.getBoundingClientRect().top - dialog.getBoundingClientRect().top + dialog.scrollTop;
+    /** Keri nii, et uus rida paistab, aga vooru algus ei kao üles: pikk jutt jääb algusest loetavaks. */
+    function reveal(line: HTMLElement) {
+      const bottom = topIn(line) + line.offsetHeight - dialog.clientHeight + 6;
+      const cap = turnTop && dialog.contains(turnTop) ? topIn(turnTop) - 6 : bottom;
+      dialog.scrollTop = Math.max(dialog.scrollTop, Math.min(bottom, cap));
+    }
     function say(who: 'arst' | 'patsient' | 'süsteem' | 'maie', text: string, fact?: string, factLabel?: string, speaker?: string, translation?: string) {
       const label = speaker && speaker[0].toUpperCase() + speaker.slice(1);
       const name = label ?? { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: maieLeft ? t('desk.agencyNurse') : t('desk.nurse') }[who];
@@ -208,10 +220,11 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const foreign = translation ? ` lang="${current?.language === 'vene' ? 'ru' : 'en'}"` : '';
       const line = el(`<div class="line line-${who}">${name ? `<b>${esc(name)}:</b> ` : ''}${translation ? `<span${foreign}>${inner}</span><div class="tr">${esc(translation)}</div>` : inner}</div>`);
       dialog.appendChild(line);
+      if (who === 'arst' || !turnTop || !dialog.contains(turnTop)) turnTop = line;
       // Tõlkenupp püsib vestluse lõpus, kuni seda on vaja.
       const ask = dialog.querySelector('.btn-translate');
       if (ask) dialog.appendChild(ask);
-      dialog.scrollTop = dialog.scrollHeight;
+      reveal(line);
     }
 
     /** Tõlkeabi: seni näeb mängija võõrkeelset juttu ainult originaalis. */
@@ -231,7 +244,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         spent();
       });
       dialog.appendChild(b);
-      dialog.scrollTop = dialog.scrollHeight;
+      reveal(b);
     }
 
     /** Pärast sessiooni tegevust (mis võttis aega): uuenda kella jm. */
@@ -629,6 +642,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           setTimeout(() => live() && current && say('patsient', l.text, l.fact, l.factLabel, current.companion && !l.byPatient ? current.companion : undefined, l.translation), 350 * i),
         );
         offerTranslation();
+        // Kui laual on kink, mainib patsient seda oma jutu lõpus.
+        const remark = ses.giftRemark();
+        if (remark) setTimeout(() => live() && current && say('patsient', remark), 350 * current.lines.length);
         current.documents.forEach((d, i) => setTimeout(() => live() && placeDoc(d, i), 250 + i * 220));
         if (current.bribe) setTimeout(() => live() && current?.bribe && placeBribe(current), 900);
         renderDigilugu();
@@ -849,7 +865,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       makeDraggable(node, surface, getScale);
       node.querySelector('.btn-take')!.addEventListener('click', (e) => {
         if (ses.current !== c) return; // otsus on tehtud, patsient lahkub — kinki enam ei võeta
-        ses.takeBribe();
+        const gift = ses.takeBribe();
+        // Vastu võetud kink jääb päeva lõpuni lauale: järgmised patsiendid näevad seda.
+        if (gift) scene.querySelector('.desk-gifts')!.appendChild(el(`<span class="gift" role="listitem" title="${esc(gift.item)}" aria-label="${esc(gift.item)}">${gift.icon}</span>`));
         (e.target as HTMLButtonElement).replaceWith(el(`<em>${esc(t(maieLeft ? 'desk.bribeTakenAgency' : 'desk.bribeTaken'))}</em>`));
       });
     }
@@ -912,6 +930,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       aiReady(false);
       // Pärast otsust pole enam midagi varjata: hüvastijätt tuleb alati koos tõlkega.
       dialog.querySelector('.btn-translate')?.remove();
+      newTurn();
       // Õige otsuse järel ütleb arst välja, mis ei klappinud, ja patsient tunnistab.
       for (const d of confessions) {
         say('arst', d.question);

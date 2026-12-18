@@ -3,7 +3,7 @@ import { patientSvg } from '../art/patient';
 import { doctorLook } from '../content/doctor';
 import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
 import { actionsCost, closingBalance, isPaid, ledger, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
-import type { DayResult } from '../rules/session';
+import type { DayResult, Gift } from '../rules/session';
 import type { GameState } from '../state/gameState';
 import { el, esc, fmtMoney, isMobile, modal, pager } from '../ui';
 import { t } from '../i18n';
@@ -28,6 +28,18 @@ export function burnoutMood(burnout: number): Mood {
  * Õhtune arveldus. `persist` kutsutakse kohe pärast õhtu tulemuse rakendamist (enne ööekraani), et lehe uuesti
  * laadimine ööekraanil ei kordaks sama päeva.
  */
+/** Kink õhtul: mis see oli, kes tõi ja mida see arstiga tegi. Lugu edasi viivaid lippe ei näidata. */
+function giftRow(g: Gift): string {
+  const fx = g.effects;
+  const notes = [
+    fx.burnout ? t('gift.burnout', { n: fx.burnout > 0 ? `+${fx.burnout}` : `−${-fx.burnout}` }) : '',
+    fx.auditRisk ? t('gift.auditRisk', { n: fx.auditRisk }) : '',
+    fx.money ? t('gift.money', { n: fx.money }) : '',
+    g.seenBy ? t('gift.seenBy', { name: g.seenBy }) : '',
+  ].filter(Boolean);
+  return `<div class="gift-row${g.small ? '' : ' gift-bribe'}"><span class="gift-icon" aria-hidden="true">${g.icon}</span><div><b>${esc(g.item)}</b> <span class="muted">· ${esc(t('gift.from', { name: g.from }))}</span><br><small><span class="gift-kind">${esc(t(g.small ? 'gift.small' : 'gift.bribe'))}</span> ${notes.map(esc).join(' ')}</small></div></div>`;
+}
+
 export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: DayResult, persist: (s: GameState) => void = () => {}): Promise<void> {
   return new Promise((resolve) => {
     // Täna käsiraamatusse lisandunud päris juhised.
@@ -53,6 +65,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
             <h3>${esc(t('evening.home'))}</h3>
             <div class="fam-row"><div class="fam-face"></div><div class="fam-status"></div></div>
           </div>
+          ${r.gifts?.length ? `<div class="card gifts"><h3>${esc(t('gift.title'))}</h3>${r.gifts.map(giftRow).join('')}</div>` : ''}
           <div class="resist card">
             <h3>${esc(t('evening.resistance'))}</h3>
             <div class="res-stats"></div>
@@ -73,7 +86,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const resEl = scene.querySelector('.res-stats')!;
     // Telefonis kaardid ükshaaval; vaimse tervise teatmik on õhtu sündmuste juures (viimane leht).
     if (isMobile()) {
-      const cards = [...scene.querySelectorAll<HTMLElement>('.ledger, .family, .resist, .log, .real')];
+      const cards = [...scene.querySelectorAll<HTMLElement>('.ledger, .family, .gifts, .resist, .log, .real')];
       pager(scene, cards, scene.querySelector<HTMLButtonElement>('.btn-sleep')!, scene.querySelector<HTMLElement>('.btn-journal'));
     }
 

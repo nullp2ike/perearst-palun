@@ -44,7 +44,7 @@ export const raivo: Arc = {
       ],
       wrongReason: t('raivo.d6.wrongReason'),
       onWrong: { auditRisk: 8, flag: F.leht },
-      bribe: { item: t('raivo.d6.bribe.item'), text: t('raivo.d6.bribe.text'), accept: { auditRisk: 12, money: 80, flag: F.rehvid } },
+      bribe: { item: t('raivo.d6.bribe.item'), icon: '🛞', remark: t('raivo.d6.bribe.remark'), text: t('raivo.d6.bribe.text'), accept: { auditRisk: 12, money: 80, flag: F.rehvid } },
       reply: { keeldu: t('raivo.d6.reply.keeldu'), kinnita: t('raivo.d6.reply.kinnita') },
     },
     {

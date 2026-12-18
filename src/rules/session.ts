@@ -1,6 +1,6 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
 import type { ConditionId } from '../content/mentalHealth';
-import type { DayContent, Diagnosis, Discrepancy, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply } from '../content/types';
+import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply } from '../content/types';
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
@@ -45,6 +45,18 @@ export interface Citation {
   topics?: RuleTopic[];
 }
 
+/** Täna vastu võetud kink: see jääb lauale ja õhtul on näha, mida see tegi. */
+export interface Gift {
+  item: string;
+  icon: string;
+  from: string;
+  small: boolean;
+  effects: Effects;
+  remark?: string;
+  /** Patsient, kes kinki laual märkas. */
+  seenBy?: string;
+}
+
 export interface DayResult {
   /** Eraldi makstavate teenuste tasud (eluviisi nõustamine). Visiidi eest perearst tasu ei saa. */
   serviceFees: number;
@@ -58,6 +70,8 @@ export interface DayResult {
   left: number;
   seen: number;
   log: string[]; // olulised sündmused õhtuks
+  /** Täna vastu võetud kingid. */
+  gifts?: Gift[];
   /** Uuringufondi ületanud uuringute osa, mille praksis maksab ise (€). */
   ownTests?: number;
   /** TI-abi päringute tasu (praksis maksab). */
@@ -147,6 +161,8 @@ export class DaySession {
   readonly delivery?: Delivery;
   /** Laua taga istuja kinki võeti vastu (auditi ajaloo jaoks). */
   private bribed = false;
+  /** Kingid, millest mõni patsient on juba rääkinud. */
+  private readonly remarked = new Set<Gift>();
   /** Kes täna kohale ei ilmu (harva). */
   private readonly absent?: NoShow;
   /** Ilma ajata tulijad, kes pole veel ootesaali jõudnud (saabumise järjekorras). */
@@ -579,12 +595,29 @@ export class DaySession {
     return { option, vaccinated: 'waiting' };
   }
 
-  takeBribe(): void {
-    const b = this.current?.bribe;
-    if (!b) return;
+  takeBribe(): Gift | undefined {
+    const c = this.current;
+    const b = c?.bribe;
+    if (!c || !b || this.result.gifts?.some((g) => g.from === c.name && g.item === b.item)) return undefined;
     applyEffects(this.s, b.accept);
     if (!b.small) this.bribed = true;
-    this.result.log.push(t('desk.bribeLog', { item: b.item }));
+    const gift: Gift = { item: b.item, icon: b.icon ?? '🎁', from: c.name, small: !!b.small, effects: b.accept, remark: b.remark };
+    (this.result.gifts ??= []).push(gift);
+    return gift;
+  }
+
+  /**
+   * Laual olev kink jääb järgmistele patsientidele silma: igast kingist räägib üks patsient (mitte see, kes ise kingi
+   * tõi, mitte kiirabi- ega kriisipatsient, mitte kiri). Tagastab, mida ta ütleb.
+   */
+  giftRemark(): string | undefined {
+    const c = this.current;
+    if (!c || this.isMessage || c.bribe || c.correct.includes('kiirabi') || c.condition) return undefined;
+    const g = this.result.gifts?.find((x) => x.remark && x.from !== c.name && !this.remarked.has(x));
+    if (!g) return undefined;
+    this.remarked.add(g);
+    g.seenBy = c.name;
+    return g.remark;
   }
 
   collectEvidence(title: string, evidenceId?: string): void {
