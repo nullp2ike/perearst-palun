@@ -274,6 +274,7 @@ export const day10: DayContent = {
   resistance: [
     {
       id: 'd10-kaardid',
+      hours: 2,
       label: t('d10.resistance.kaardid.label'),
       desc: t('d10.resistance.kaardid.desc'),
       cost: 20,
@@ -281,6 +282,7 @@ export const day10: DayContent = {
     },
     {
       id: 'd10-selts',
+      hours: 1,
       label: t('d10.resistance.selts.label'),
       desc: t('d10.resistance.selts.desc'),
       effects: { allies: 1, flag: 'andmeparing_teatatud' },

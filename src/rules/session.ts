@@ -85,6 +85,8 @@ export interface DayResult {
   invited?: number;
   late?: number;
   unanswered?: number;
+  /** Mis mänguminutil arst töölt lahkus (0 = 08:00). Õhtune vaba aeg sõltub sellest. */
+  leftAt?: number;
 }
 
 export type SessionEvent = { kind: 'closed' } | { kind: 'visitsClosed' } | { kind: 'message'; patient: PatientCase } | { kind: 'ring'; call: PhoneCall } | { kind: 'missed'; call: PhoneCall } | { kind: 'walkin'; patient: PatientCase };
@@ -821,6 +823,7 @@ export class DaySession {
     for (const p of left) if (!acute.includes(p)) this.postpone(p);
     if (this.result.rebooked > before) this.result.log.push(t('reschedule.closingLog', { n: this.result.rebooked - before }));
     this.closeInbox();
+    this.result.leftAt = this.minute;
     return this.result;
   }
 

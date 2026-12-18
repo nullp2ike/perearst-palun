@@ -305,6 +305,7 @@ export const day16: DayContent = {
   resistance: [
     {
       id: 'd16-selts',
+      hours: 1,
       label: t('d16.resistance.selts.label'),
       desc: t('d16.resistance.selts.desc'),
       effects: { allies: 1, flag: 'kiirretsept_teatatud' },
@@ -312,6 +313,7 @@ export const day16: DayContent = {
     },
     {
       id: 'd16-plakat',
+      hours: 1,
       label: t('d16.resistance.plakat.label'),
       desc: t('d16.resistance.plakat.desc'),
       cost: 5,

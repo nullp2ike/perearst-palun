@@ -287,6 +287,7 @@ export const day29: DayContent = {
   resistance: [
     {
       id: 'd29-kaart',
+      hours: 1,
       label: t('d29.resistance.kaart.label'),
       desc: t('d29.resistance.kaart.desc'),
       cost: 6,
@@ -294,6 +295,7 @@ export const day29: DayContent = {
     },
     {
       id: 'd29-uni',
+      hours: 2,
       label: t('d29.resistance.uni.label'),
       desc: t('d29.resistance.uni.desc'),
       effects: { burnout: -5 },

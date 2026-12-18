@@ -331,6 +331,7 @@ export const day14: DayContent = {
   resistance: [
     {
       id: 'd14-apiblogi',
+      hours: 1,
       label: t('d14.resistance.apiblogi.label'),
       desc: t('d14.resistance.apiblogi.desc'),
       effects: { allies: 1, listSize: 15, auditRisk: 3, flag: 'apiblogi' },
@@ -338,6 +339,7 @@ export const day14: DayContent = {
     },
     {
       id: 'd14-mia',
+      hours: 1,
       label: t('d14.resistance.mia.label'),
       desc: t('d14.resistance.mia.desc'),
       effects: { burnout: -5, listSize: 5 },

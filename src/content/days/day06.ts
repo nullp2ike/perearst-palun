@@ -306,6 +306,7 @@ export const day06: DayContent = {
   resistance: [
     {
       id: 'd6-maie',
+      hours: 0,
       label: t('d6.resistance.maie.label'),
       desc: t('d6.resistance.maie.desc'),
       cost: 30,
@@ -313,6 +314,7 @@ export const day06: DayContent = {
     },
     {
       id: 'd6-selts',
+      hours: 2,
       label: t('d6.resistance.selts.label'),
       desc: t('d6.resistance.selts.desc'),
       effects: { allies: 1, burnout: 4 },

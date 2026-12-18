@@ -322,12 +322,14 @@ export const day11: DayContent = {
   resistance: [
     {
       id: 'd11-ohtune',
+      hours: 1,
       label: t('d11.resistance.ohtune.label'),
       desc: t('d11.resistance.ohtune.desc'),
       effects: { flag: 'ohtune_vastuvott' },
     },
     {
       id: 'd11-maie',
+      hours: 1,
       label: t('d11.resistance.maie.label'),
       desc: t('d11.resistance.maie.desc'),
       effects: { listSize: 10, burnout: 3 },

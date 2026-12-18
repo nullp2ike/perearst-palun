@@ -270,12 +270,14 @@ export const day15: DayContent = {
   resistance: [
     {
       id: 'd15-laupaev',
+      hours: 3,
       label: t('d15.resistance.laupaev.label'),
       desc: t('d15.resistance.laupaev.desc'),
       effects: { listSize: 20, burnout: 8 },
     },
     {
       id: 'd15-kino',
+      hours: 3,
       label: t('d15.resistance.kino.label'),
       desc: t('d15.resistance.kino.desc'),
       cost: 25,

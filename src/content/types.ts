@@ -347,6 +347,8 @@ export interface ResistanceAction {
   label: string;
   desc: string;
   cost?: number; // eurodes
+  /** Mitu tundi õhtusest vabast ajast see võtab (0 = ainult raha, nt ümbrik või tellimus). */
+  hours: number;
   effects: Effects;
   /** Tegevus on pakkumisel ainult siis, kui lipp on seatud. */
   ifFlag?: string;

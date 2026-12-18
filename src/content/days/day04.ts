@@ -239,12 +239,14 @@ export const day04: DayContent = {
   resistance: [
     {
       id: 'd4-kuusk',
+      hours: 1,
       label: t('d4.resistance.kuusk.label'),
       desc: t('d4.resistance.kuusk.desc'),
       effects: { evidence: 1, burnout: 4, flag: 'kuusk_raakis' },
     },
     {
       id: 'd4-selts',
+      hours: 1,
       label: t('d4.resistance.selts.label'),
       desc: t('d4.resistance.selts.desc'),
       cost: 15,

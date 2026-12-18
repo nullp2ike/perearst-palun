@@ -253,8 +253,9 @@ The campaign ends with a Riigikogu committee hearing on lifting the ownership re
   - Presenting a wrong item keeps the claim open and costs credibility.
 - **Vote** (`src/rules/vote.ts`): the weights live in `VOTE`. `tallyVote` returns the lines the vote board shows, and `voteEnding` picks `piirang_jaab`, `piirang_jaab_labipolenud` or `piirang_kaob`.
 - **Evening actions** can require a flag (`ifFlag`) or a number of pieces of evidence (`minEvidence`). For example, sending evidence to Kertu needs her number and at least one piece of evidence.
+- Every evening action has `hours` (0–3) from the evening's free time (4 h, less after overtime). Family outings and Saturday shifts take 2–3, a post, letter or call 1, money-only gestures 0. A day's actions together should take more than 4 hours when the choice matters, so the player has to pick.
 
-`tests/content.test.ts` checks that every evidence item, witness and attack condition has a source in the content, and that every normal claim can be answered. `npm run sim` prints the vote for each simulated player. Today only the activist (who collects evidence and takes the evening actions) wins. Two flags from the last week also add votes: `artikkel_teine` (Kertu's second article, `VOTE.media2`) and `kone_valmis` (the prepared speech, `VOTE.speech`).
+`tests/content.test.ts` checks that every evidence item, witness and attack condition has a source in the content, and that every normal claim can be answered. `npm run sim` prints the vote for each simulated player. Today only the activist (who collects evidence and spends evening hours on story actions first) wins. Two flags from the last week also add votes: `artikkel_teine` (Kertu's second article, `VOTE.media2`) and `kone_valmis` (the prepared speech, `VOTE.speech`).
 
 ## Tervisekassa audit
 

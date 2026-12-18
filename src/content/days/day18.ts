@@ -279,6 +279,7 @@ export const day18: DayContent = {
   resistance: [
     {
       id: 'd18-jahiselts',
+      hours: 2,
       label: t('d18.resistance.jahiselts.label'),
       desc: t('d18.resistance.jahiselts.desc'),
       effects: { listSize: 12, burnout: 4 },

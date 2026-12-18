@@ -5,7 +5,7 @@ import { DAYS } from '../content/days';
 import { resolveFates } from '../content/fates';
 import type { Diagnosis, FollowUp, Hesitancy, PatientCase, PhoneCall, ResistanceAction, Stamp } from '../content/types';
 import { checkEnding, type EveningChoice } from '../rules/economy';
-import { availableActions, settleEvening, takeEveningNotes } from '../rules/evening';
+import { availableActions, eveningHours, settleEvening, takeEveningNotes } from '../rules/evening';
 import { applyAudit, AuditSession, needsAudit, type AuditResult } from '../rules/audit';
 import { HearingSession, type Answer, type HearingResult } from '../rules/hearing';
 import { tallyVote, voteEnding, type VoteTally } from '../rules/vote';
@@ -41,7 +41,7 @@ export interface Strategy {
   /** Kopeerib MegaKliiniku dokumendid tõendite kausta. */
   evidence?: boolean;
   /** Millised õhtused vastupanu tegevused valida (pakkumisel olevatest). */
-  resistance?: (actions: ResistanceAction[], s: GameState) => string[];
+  resistance?: (actions: ResistanceAction[], s: GameState, hours: number) => string[];
   /** Kuidas auditil vastata (vaikimisi `honest`). */
   audit?: AuditPolicy;
   /** Ilma ajata tulija: võtta vahele või anda aeg (vaikimisi reegli järgi: äge → vahele, muu → aeg). */
@@ -247,7 +247,7 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
   for (let call = ses.nextPendingCall(); call; call = ses.nextPendingCall()) onEvents(ses.advance(Math.max(0, call.atMinute - ses.minute)));
   const result = ses.finish();
   takeEveningNotes(s);
-  settleEvening(s, day, result, st.evening(s), new Set(st.resistance?.(availableActions(day, s), s) ?? []));
+  settleEvening(s, day, result, st.evening(s), new Set(st.resistance?.(availableActions(day, s), s, eveningHours(day, s, result).total) ?? []));
   return {
     day: day.day,
     seen: result.seen,
@@ -364,6 +364,20 @@ const bestFollowUp = (fus: FollowUp[]) => {
   return i < 0 ? undefined : i;
 };
 
+/** Aktivist: kõigepealt lugu edasi viivad tegevused (liitlased, tõendid, lipud), siis ülejäänud, kuni vaba aega jätkub. */
+const activistEvening = (actions: ResistanceAction[], s: GameState, hours: number): string[] => {
+  const story = (a: ResistanceAction) => (a.effects.allies || a.effects.evidence || a.effects.flag ? 0 : 1);
+  const out: string[] = [];
+  for (const a of [...actions].sort((x, y) => story(x) - story(y))) {
+    if (a.hours > hours) continue;
+    // Väsinuna jätab muu kui loo edasiviimise vahele ja puhkab.
+    if (story(a) && s.burnout >= 60 && (a.effects.burnout ?? 0) > 0) continue;
+    out.push(a.id);
+    hours -= a.hours;
+  }
+  return out;
+};
+
 const CAREFUL: Strategy = {
   name: 'careful',
   thinkSec: 30,
@@ -410,7 +424,7 @@ export const STRATEGIES: Strategy[] = [
     ...CAREFUL,
     name: 'perfect, activist (evidence + evening actions)',
     evidence: true,
-    resistance: (actions) => actions.map((a) => a.id),
+    resistance: activistEvening,
     call: activistCall,
   },
   { ...CAREFUL, name: 'perfect, sees every walk-in', walkIn: () => 'vastu' },

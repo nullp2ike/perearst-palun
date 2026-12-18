@@ -266,6 +266,7 @@ export const day23: DayContent = {
   resistance: [
     {
       id: 'd23-kool',
+      hours: 1,
       label: t('d23.resistance.kool.label'),
       desc: t('d23.resistance.kool.desc'),
       effects: { listSize: 8, burnout: 1 },

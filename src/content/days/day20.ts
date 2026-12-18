@@ -302,12 +302,14 @@ export const day20: DayContent = {
   resistance: [
     {
       id: 'd20-gripp',
+      hours: 2,
       label: t('d20.resistance.gripp.label'),
       desc: t('d20.resistance.gripp.desc'),
       effects: { listSize: 10, burnout: 4 },
     },
     {
       id: 'd20-pere',
+      hours: 3,
       label: t('d20.resistance.pere.label'),
       desc: t('d20.resistance.pere.desc'),
       cost: 20,

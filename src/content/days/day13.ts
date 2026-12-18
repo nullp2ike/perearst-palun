@@ -291,6 +291,7 @@ export const day13: DayContent = {
   resistance: [
     {
       id: 'd13-terviseamet',
+      hours: 1,
       label: t('d13.resistance.terviseamet.label'),
       desc: t('d13.resistance.terviseamet.desc'),
       effects: { allies: 1, listSize: 15, flag: 'avaldused_teatatud' },
@@ -298,6 +299,7 @@ export const day13: DayContent = {
     },
     {
       id: 'd13-kirjad',
+      hours: 1,
       label: t('d13.resistance.kirjad.label'),
       desc: t('d13.resistance.kirjad.desc'),
       cost: 15,

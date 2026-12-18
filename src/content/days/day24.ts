@@ -282,6 +282,7 @@ export const day24: DayContent = {
   resistance: [
     {
       id: 'd24-tagasi',
+      hours: 2,
       label: t('d24.resistance.tagasi.label'),
       desc: t('d24.resistance.tagasi.desc'),
       effects: { listSize: 15, burnout: 2 },

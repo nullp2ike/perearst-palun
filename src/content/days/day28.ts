@@ -330,6 +330,7 @@ export const day28: DayContent = {
   resistance: [
     {
       id: 'd28-apteekrid',
+      hours: 1,
       label: t('d28.resistance.apteekrid.label'),
       desc: t('d28.resistance.apteekrid.desc'),
       cost: 8,

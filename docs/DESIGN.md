@@ -74,6 +74,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 - **Recurring patients (5–8 in the slice)**: the grandmother with a heart problem, the builder needing sick notes, a former doctor turned drug-seeker, the village gossip (spreads your reputation), the journalist (media arc), an Oligarch's spy patient.
 
 ## Meta-game: GP resistance (evening board)
+The evening card is called **Pärast tööd**. Leaving at 16:00 gives 4 free hours; every started hour of overtime takes one away (minimum 1), and the evening clinic takes 2 on Tuesdays and Thursdays. Each action costs 0–3 hours, so you cannot do everything: choose between the fight, the family and rest. Unused hours lower burnout.
 - **Allies network**: call other independent GPs; each one needs a favor (cover a shift → burnout).
 - **Evidence file**: patient documents from chain clinics (upsold tests, prescriptions steered to the chain's pharmacy). They are kept in a folder.
 - **Protecting the list**: a trust indicator for each patient segment.

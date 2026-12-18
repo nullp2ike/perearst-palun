@@ -351,6 +351,7 @@ export const day12: DayContent = {
   resistance: [
     {
       id: 'd12-vaktsiin',
+      hours: 3,
       label: t('d12.resistance.vaktsiin.label'),
       desc: t('d12.resistance.vaktsiin.desc'),
       effects: { listSize: 15, burnout: 6 },

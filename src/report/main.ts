@@ -15,7 +15,7 @@ import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiRight } from '../rules/ai';
 import { canInvite, EKONSULT_COST, EKONSULT_FROM_DAY, INBOX_CLOCK_SPEED, INBOX_FROM_DAY, LATE_BURNOUT, remoteCorrect, UNANSWERED_PENALTY, VISITS_END, visitsEnd } from '../rules/inbox';
 import { giftArt } from '../art/gifts';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, RESCHEDULE_FROM_DAY, WAITED_TOO_LONG } from '../rules/reschedule';
-import { FLAG_NOTES } from '../rules/evening';
+import { EVENING, FLAG_NOTES } from '../rules/evening';
 import { CLOCK_SPEED, COST, COUNSEL_FEE, OUT_CALL, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
 import { newGame } from '../state/gameState';
 import { CLAIMS, speaker } from '../content/hearing';
@@ -217,7 +217,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ${d.day >= INBOX_FROM_DAY ? `<p>📨 Visits until ${fmtClock(visitsEnd(d, d.dayLength ?? DAY_LENGTH))}${visitsEnd(d, d.dayLength ?? DAY_LENGTH) < (d.dayLength ?? DAY_LENGTH) ? ', then computer work' : d.visitsEnd ? ' (epidemic: messages only as overtime)' : ' (short day: messages after visits)'} · ${dayCases.filter((x) => x.c.remote).length} messages</p>` : ''}
       ${d.vaccineDelivery ? `<p>💉 Vaccine delivery: ${d.vaccineDelivery} doses (waiting list first)</p>` : ''}
       <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)}${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}${c.options.some((o) => o.endsDay) ? ' <span class="warn">can close the practice early</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
-      ${d.resistance?.length ? `<h4>Evening actions</h4><ul>${d.resistance.map((r) => `<li>${esc(r.label)}${r.cost ? ` (${r.cost} €)` : ''}</li>`).join('')}</ul>` : ''}
+      ${d.resistance?.length ? `<h4>Evening actions</h4><ul>${d.resistance.map((r) => `<li>${esc(r.label)} (${r.hours} h${r.cost ? `, ${r.cost} €` : ''})</li>`).join('')}</ul>` : ''}
     </article>`;
   }).join('');
 
@@ -321,6 +321,13 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     ['Daily income', [['Capitation', `${CAPITATION_PER_PATIENT} € × list (${Math.round(s0.listSize * CAPITATION_PER_PATIENT)} € at start)`], ['Base fee', `${BASE_FEE} € a day`], ['Visits', 'no fee: patients don\'t pay and Tervisekassa pays per list, not per visit'], ['Epidemic pay', DAYS.filter((d) => d.epidemicPay).map((d) => `day ${d.day}: ${d.epidemicPay} €`).join(', ')], ['Quality bonus', `on the last working day of each month (days ${DAYS.filter((d, i) => !DAYS[i + 1] || DAYS[i + 1].date.slice(0, 7) !== d.date.slice(0, 7)).map((d) => d.day).join(' and ')}): up to ${QUALITY.max} € by share of right decisions (nothing below ${QUALITY.minShare * 100}%), +${QUALITY.perPrevention} € per vaccination or convinced counselling, ${QUALITY.perViolation} € per waiting-time violation`], ['Test referral', `${TEST_COST} € from the uuringufond (X-ray, MRI, lab work); past the fund the practice pays ${OVER_FUND_SHARE * 100}% itself, no audit risk`], ['Specialist referral', 'free to the practice: Tervisekassa pays the specialist'], ['E-konsult', `${EKONSULT_COST} € from the uuringufond (from day ${EKONSULT_FROM_DAY}); a rejected one costs nothing`], ['Uuringufond', `${s0.budget} € in December; from January ${FUND.base} € a month at ${FUND.perList} patients, scaled by list size at each new month`]]],
     ['Daily expenses', expenses.map((l) => [l.label, `${Math.abs(l.amount)} €${l.optional ? ' (optional)' : ''}`] as [string, string])],
     ['Clock', [['Workday', `08:00–${String(8 + DAY_LENGTH / 60).padStart(2, '0')}:00 (${DAY_LENGTH} game min)`], ['Speed', `${CLOCK_SPEED} game min per real second ≈ ${Math.round(DAY_LENGTH / CLOCK_SPEED / 60)} real min`], ['Question / tool / evidence / call', `${COST.question} / ${COST.tool} / ${COST.evidence} / ${COST.phone} game min`], ['Follow-up question', `${COST.followUp} game min, ${FOLLOWUP_LIMIT} of 3 per patient`], ['Translation help', `${COST.translate} game min (Maie: Russian, her grandchild: English), ${COST.translatePhone} by phone line if Maie left`], ['Rapid tests', `${COST.rapidTest} game min. Strep (from day 16): "Angiin" needs a positive test. Flu (from day 21): "Gripp" needs a positive test, a sick note does not`], ['Unseen patient', 'see Waiting times'], ['Doctor\'s own calls', `tap the phone when it isn\'t ringing; each contact once a day. Nurse: who is waiting, and from day 11 how many PADI messages (${OUT_CALL.nurseCost} game min). Partner Kai or child Mia: burnout ${OUT_CALL.homeRelief} each (${OUT_CALL.homeCost} game min), but +${OUT_CALL.homeWorry} if the family is hungry, cold or Mia is sick. A patient helped today (correct call, not refused or sent by ambulance): list +${OUT_CALL.patientList} (${OUT_CALL.patientCost} game min). The simulator never calls`]]],
+    ['After work (evening actions)', [
+      ['Free time', `${EVENING.hours} h if you leave by 16:00; each started hour past 16:00 takes one away, at least ${EVENING.minHours} h is left`],
+      ['Evening clinic', `with evening hours open (day 11 action), Tuesday and Thursday evenings have ${EVENING.clinicHours} h less`],
+      ['Actions', 'each takes 0–3 h (0 = money only); actions that no longer fit are disabled. Tags show time, cost and effects on allies, evidence, list, burnout and audit risk; story flags stay hidden'],
+      ['Rest', `unused hours are rest: burnout −1 per ${EVENING.restHoursPerPoint} h, applied after the ending check`],
+      ['Card', '"Pärast tööd": when you got home, free hours, a meter, and one-line explanations of Tõendid, Liitlased, Nimistu and Auditirisk'],
+    ]],
     ['Gifts', [
       ['On the desk', 'an accepted gift stays on the desk among the papers for the rest of the day (its icon); it can be dragged, and tapping a gift or a paper brings it to the front'],
       ['Seen', 'the next in-person patient remarks on each gift once; not the giver, anyone bringing a gift themselves, a foreign-language patient, a child with a companion, an emergency or a crisis patient. Text only, no effect'],

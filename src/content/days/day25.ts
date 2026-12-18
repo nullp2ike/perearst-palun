@@ -338,12 +338,14 @@ export const day25: DayContent = {
   resistance: [
     {
       id: 'd25-kaust',
+      hours: 2,
       label: t('d25.resistance.kaust.label'),
       desc: t('d25.resistance.kaust.desc'),
       effects: { burnout: 2, flag: 'kaust_korras' },
     },
     {
       id: 'd25-saun',
+      hours: 2,
       label: t('d25.resistance.saun.label'),
       desc: t('d25.resistance.saun.desc'),
       cost: 15,

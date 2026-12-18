@@ -5,7 +5,7 @@ import type { DayContent, ResistanceAction } from '../content/types';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
 import { applyFamily, applyNewMonth, isMonthEnd, applyPoaching, applyRest, checkEnding, dailyExpenses, dailyIncome, type EveningChoice, type LedgerLine } from './economy';
-import type { DayResult } from './session';
+import { DAY_LENGTH, type DayResult } from './session';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
 export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis', 'artikkel_ilmus', 'ohtune_vastuvott', 'avaldused_teatatud', 'apiblogi', 'keeldus_teist_korda', 'leida_jaab', 'leida_myys', 'kertu_toetatud', 'kiirretsept_teatatud', 'maie_palk', 'maie_lahkus', 'triin_kaitse', 'triin_appi', 'kiirabi_tanab', 'oie_paastetud', 'kart_keeldutud', 'kaust_korras', 'mihkel_abi', 'keeldus_kolmandat_korda', 'tugigrupp', 'maie_tagasi', 'maie_tunnistab', 'kone_valmis', 'artikkel_teine', 'kart_head_onne', 'noustatud_urve', 'noustatud_allan', 'noustatud_kalev', 'noustatud_mattias', 'noustatud_tiia', 'ti_pimesi'] as const;
@@ -50,6 +50,61 @@ export function availableActions(day: DayContent, s: GameState): ResistanceActio
   return (day.resistance ?? []).filter((a) => (!a.ifFlag || s.flags.includes(a.ifFlag)) && s.evidence >= (a.minEvidence ?? 0));
 }
 
+/** Õhtune vaba aeg: kell neli lahkudes 4 tundi, iga hilinetud (alustatud) tund võtab ühe ära. */
+export const EVENING = {
+  /** Vaba aeg, kui lahkud kell 16 või varem. */
+  hours: 4,
+  /** Vähemalt nii palju jääb alati. */
+  minHours: 1,
+  /** Õhtune vastuvõtt (teisipäeval ja neljapäeval kuni 20) võtab nii mitu tundi. */
+  clinicHours: 2,
+  /** Kasutamata vaba aeg on puhkus: iga kahe tunni eest väheneb läbipõlemine ühe võrra. */
+  restHoursPerPoint: 2,
+};
+
+export interface EveningHours {
+  /** Kell mitu (mänguminutites, 0 = 08:00) arst töölt lahkus. */
+  leftAt: number;
+  /** Mitu tundi võttis hilinemine. */
+  late: number;
+  /** Mitu tundi võttis õhtune vastuvõtt. */
+  clinic: number;
+  total: number;
+}
+
+/** Kas täna on õhtune vastuvõtt (teisipäev või neljapäev, kui see on avatud). */
+function clinicEvening(day: DayContent, s: GameState): boolean {
+  const wd = new Date(`${day.date}T12:00:00`).getDay();
+  return s.flags.includes('ohtune_vastuvott') && (wd === 2 || wd === 4);
+}
+
+/** Mitu tundi on täna õhtul vaba aega. */
+export function eveningHours(day: DayContent, s: GameState, r: DayResult): EveningHours {
+  const leftAt = r.leftAt ?? DAY_LENGTH;
+  const late = Math.ceil(Math.max(0, leftAt - DAY_LENGTH) / 60);
+  const clinic = clinicEvening(day, s) ? EVENING.clinicHours : 0;
+  return { leftAt, late, clinic, total: Math.max(EVENING.minHours, EVENING.hours - late - clinic) };
+}
+
+/** Läbipõlemise vähenemine kasutamata tundidest. */
+export const restFrom = (freeHours: number) => Math.floor(freeHours / EVENING.restHoursPerPoint);
+
+export function actionsHours(actions: ResistanceAction[], chosen: ReadonlySet<string>): number {
+  return actions.filter((a) => chosen.has(a.id)).reduce((sum, a) => sum + a.hours, 0);
+}
+
+/** Valitud tegevused, mis mahuvad vabasse aega (järjekorras; üle jääjad jäävad tegemata). */
+export function fitActions(actions: ResistanceAction[], chosen: ReadonlySet<string>, hours: number): ResistanceAction[] {
+  const out: ResistanceAction[] = [];
+  let left = hours;
+  for (const a of actions) {
+    if (!chosen.has(a.id) || a.hours > left) continue;
+    out.push(a);
+    left -= a.hours;
+  }
+  return out;
+}
+
 export function actionsCost(actions: ResistanceAction[], chosen: ReadonlySet<string>): number {
   return actions.filter((a) => chosen.has(a.id)).reduce((sum, a) => sum + (a.cost ?? 0), 0);
 }
@@ -61,9 +116,11 @@ export function closingBalance(s: GameState, l: Ledger, choice: EveningChoice, a
 
 /** „Mine magama": raha, vastupanu tegevused ja pere. Tagastab öised teated. */
 export function settleEvening(s: GameState, day: DayContent, r: DayResult, choice: EveningChoice, chosen: ReadonlySet<string>): string[] {
-  const actions = availableActions(day, s);
-  s.money = closingBalance(s, ledger(s, r, day), choice, actionsCost(actions, chosen));
-  for (const a of actions) if (chosen.has(a.id)) applyEffects(s, a.effects);
+  const hours = eveningHours(day, s, r).total;
+  const done = fitActions(availableActions(day, s), chosen, hours);
+  const ids = new Set(done.map((a) => a.id));
+  s.money = closingBalance(s, ledger(s, r, day), choice, actionsCost(done, ids));
+  for (const a of done) applyEffects(s, a.effects);
   const notes = applyFamily(s, choice);
   const poached = applyPoaching(s, day.poaching, r.unseen + r.left);
   if (poached) notes.push(poached);
@@ -73,6 +130,8 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
     s.pendingEnding = ending;
     return notes;
   }
+  // Kasutamata vaba aeg on puhkus (nagu nädalavahetus: alles pärast lõppude kontrolli).
+  s.burnout = Math.max(0, s.burnout - restFrom(hours - actionsHours(done, ids)));
   const next = nextDate(day);
   for (const note of [applyRest(s, day.date, next), applyNewMonth(s, day.date, next)]) if (note) notes.push(note);
   return notes;

@@ -334,6 +334,7 @@ export const day05: DayContent = {
   resistance: [
     {
       id: 'd5-ajakirjanik',
+      hours: 1,
       label: t('d5.resistance.ajakirjanik.label'),
       desc: t('d5.resistance.ajakirjanik.desc'),
       effects: { allies: 1, auditRisk: 5, flag: 'toendid_ajakirjanikule' },
@@ -342,6 +343,7 @@ export const day05: DayContent = {
     },
     {
       id: 'd5-leida',
+      hours: 3,
       label: t('d5.resistance.leida.label'),
       desc: t('d5.resistance.leida.desc'),
       effects: { allies: 1, burnout: 12 },

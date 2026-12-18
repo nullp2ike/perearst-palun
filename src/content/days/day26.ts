@@ -275,6 +275,7 @@ export const day26: DayContent = {
   resistance: [
     {
       id: 'd26-tugigrupp',
+      hours: 2,
       label: t('d26.resistance.tugigrupp.label'),
       desc: t('d26.resistance.tugigrupp.desc'),
       effects: { allies: 1, burnout: -2, flag: 'tugigrupp' },

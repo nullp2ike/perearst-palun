@@ -292,6 +292,7 @@ export const day07: DayContent = {
   resistance: [
     {
       id: 'd7-blogi',
+      hours: 1,
       label: t('d7.resistance.blogi.label'),
       desc: t('d7.resistance.blogi.desc'),
       effects: { allies: 1, burnout: 3 },

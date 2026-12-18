@@ -298,6 +298,7 @@ export const day22: DayContent = {
   resistance: [
     {
       id: 'd22-oksumeeter',
+      hours: 1,
       label: t('d22.resistance.oksumeeter.label'),
       desc: t('d22.resistance.oksumeeter.desc'),
       cost: 15,

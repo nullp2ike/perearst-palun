@@ -306,6 +306,7 @@ export const day08: DayContent = {
   resistance: [
     {
       id: 'd8-joulud',
+      hours: 3,
       label: t('d8.resistance.joulud.label'),
       desc: t('d8.resistance.joulud.desc'),
       cost: 40,

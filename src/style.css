@@ -376,8 +376,27 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .fam-face { flex: none; width: 84px; height: 105px; }
 .fam-face svg { width: 100%; height: 100%; }
 .mobile .fam-face { width: 120px; height: 150px; }
-.res-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 8px; }
-.ra { display: block; padding: 6px; border-radius: 6px; background: var(--beige); margin-bottom: 6px; cursor: pointer; }
+.aw-intro { font-weight: 600; }
+.aw-why { font-weight: 400; color: var(--red); }
+.aw-hint { color: #6b6b6b; font-size: 13px; }
+.aw-meter { display: flex; align-items: center; gap: 8px; font-weight: 700; margin: 6px 0 8px; }
+.aw-dots { display: inline-flex; gap: 4px; }
+.aw-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--green-d); }
+.aw-dots i.free { background: var(--green); }
+.aw-rest { font-size: 13px; color: #6b6b6b; margin: 2px 0 10px; }
+.aw-rest.good { color: var(--green-d); font-weight: 600; }
+.res-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding-top: 8px; border-top: 1px solid #e2d8c2; }
+.res-stats .rs small { display: block; color: #6b6b6b; font-size: 11.5px; line-height: 1.3; }
+.ra { display: block; width: 100%; text-align: left; font: inherit; color: inherit; padding: 8px 10px; border-radius: 8px; background: var(--beige); border: 2px solid transparent; margin-bottom: 6px; cursor: pointer; }
+.ra small { display: block; margin: 2px 0 4px; }
+.ra.on { border-color: var(--green-d); background: #e1ecdf; }
+.ra.on b::before { content: '✓ '; color: var(--green-d); }
+.ra.nofit { opacity: .45; cursor: not-allowed; }
+.ra-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.ra-tag { font-size: 11.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #fff; white-space: nowrap; }
+.ra-tag.ra-time { background: var(--green-d); color: #fff; }
+.ra-tag.good { color: var(--green-d); }
+.ra-tag.bad, .ra-tag.ra-cost { color: var(--red); }
 .night { display: grid; place-items: center; background: #141c22; }
 .night-box { background: #22303a; color: #e7eef2; padding: 30px 40px; border-radius: 12px; font-size: 18px; text-align: center; max-width: 560px; }
 

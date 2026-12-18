@@ -285,12 +285,14 @@ export const day17: DayContent = {
   resistance: [
     {
       id: 'd17-lasteaed',
+      hours: 2,
       label: t('d17.resistance.lasteaed.label'),
       desc: t('d17.resistance.lasteaed.desc'),
       effects: { listSize: 10, burnout: 3 },
     },
     {
       id: 'd17-tort',
+      hours: 0,
       label: t('d17.resistance.tort.label'),
       desc: t('d17.resistance.tort.desc'),
       cost: 12,

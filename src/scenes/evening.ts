@@ -1,12 +1,12 @@
-import type { DayContent, Mood } from '../content/types';
+import type { DayContent, Mood, ResistanceAction } from '../content/types';
 import { patientSvg } from '../art/patient';
 import { doctorLook } from '../content/doctor';
 import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
-import { actionsCost, closingBalance, isPaid, ledger, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
+import { actionsCost, actionsHours, closingBalance, eveningHours, isPaid, ledger, restFrom, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult, Gift } from '../rules/session';
 import { giftArt } from '../art/gifts';
 import type { GameState } from '../state/gameState';
-import { el, esc, fmtMoney, isMobile, modal, pager } from '../ui';
+import { el, esc, fmtClock, fmtMoney, isMobile, modal, pager } from '../ui';
 import { t } from '../i18n';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
@@ -30,6 +30,21 @@ export function burnoutMood(burnout: number): Mood {
  * laadimine ööekraanil ei kordaks sama päeva.
  */
 const signed = (n: number) => (n > 0 ? `+${n}` : `−${-n}`);
+
+/** Mida tegevus näitajatele teeb (lugu edasi viivad lipud jäävad varjatuks). */
+const FX = { allies: 'evening.fx.allies', evidence: 'evening.fx.evidence', listSize: 'evening.fx.listSize', burnout: 'evening.fx.burnout', auditRisk: 'evening.fx.auditRisk' } as const;
+function actionTags(a: ResistanceAction): string {
+  const tags = [`<span class="ra-tag ra-time">${esc(a.hours ? t('evening.hoursTag', { n: a.hours }) : t('evening.moneyOnly'))}</span>`];
+  if (a.cost) tags.push(`<span class="ra-tag ra-cost">${esc(fmtMoney(-a.cost))}</span>`);
+  for (const k of Object.keys(FX) as (keyof typeof FX)[]) {
+    const n = a.effects[k];
+    if (!n) continue;
+    // Läbipõlemise ja auditiriski tõus on halb, teiste näitajate tõus hea.
+    const good = k === 'burnout' || k === 'auditRisk' ? n < 0 : n > 0;
+    tags.push(`<span class="ra-tag ${good ? 'good' : 'bad'}">${esc(t(FX[k], { n: signed(n) }))}</span>`);
+  }
+  return `<span class="ra-tags">${tags.join('')}</span>`;
+}
 
 /** Kink õhtul kodu all: mis see oli, kes tõi ja kuidas see arsti stressi (läbipõlemist) mõjutas. Lugu edasi viivaid lippe ei näidata. */
 function giftRow(g: Gift): string {
@@ -57,6 +72,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const choice: EveningChoice = { kute: true, toit: true, rohud: true };
     const chosenActions = new Set<string>();
     const actions = availableActions(day, s);
+    const hours = eveningHours(day, s, r);
 
     const scene = el(`
       <div class="scene evening">
@@ -74,9 +90,11 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
             ${r.gifts?.length ? giftsAtHome(r.gifts) : ''}
           </div>
           <div class="resist card">
-            <h3>${esc(t('evening.resistance'))}</h3>
+            <h3>${esc(t('evening.afterWork'))}</h3>
+            <p class="aw-intro">${esc(t('evening.homeAt', { time: fmtClock(hours.leftAt), n: hours.total }))}${hours.late ? ` <span class="aw-why">${esc(t('evening.lateHours', { n: hours.late }))}</span>` : ''}${hours.clinic ? ` <span class="aw-why">${esc(t('evening.clinicHours', { n: hours.clinic }))}</span>` : ''}</p>
+            ${actions.length ? `<p class="aw-hint">${esc(t('evening.chooseHint'))}</p><div class="aw-meter"></div><div class="res-actions">${actions.map((a) => `<button type="button" class="ra" data-a="${a.id}" aria-pressed="false"><b>${esc(a.label)}</b><small>${esc(a.desc)}</small>${actionTags(a)}</button>`).join('')}</div>` : `<p class="muted">${esc(t('evening.noActions'))}</p>`}
+            <div class="aw-rest"></div>
             <div class="res-stats"></div>
-            ${actions.length ? `<div class="res-actions">${actions.map((a) => `<label class="ra"><input type="checkbox" data-a="${a.id}"> <b>${esc(a.label)}</b>${a.cost ? ` (${a.cost} €)` : ''}<br><small>${esc(a.desc)}</small></label>`).join('')}</div>` : `<p class="muted">${esc(t('evening.noActions'))}</p>`}
           </div>
           ${r.log.length || day.eveningNote ? `<div class="card log"><h3>${esc(t('evening.events'))}</h3>${day.eveningNote ? `<p>${esc(day.eveningNote)}</p>` : ''}${r.log.map((l) => `<p>• ${esc(l)}</p>`).join('')}</div>` : ''}
           ${fresh.length ? `<div class="card real"><h3>${esc(t('evening.realTitle'))}</h3><p class="muted small">${esc(t('evening.realNote'))}</p><ul>${fresh.map((l) => `<li>${link(l)}</li>`).join('')}</ul></div>` : ''}
@@ -91,6 +109,8 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const famEl = scene.querySelector('.fam-status')!;
     const faceEl = scene.querySelector('.fam-face')!;
     const resEl = scene.querySelector('.res-stats')!;
+    const meterEl = scene.querySelector('.aw-meter');
+    const restEl = scene.querySelector('.aw-rest')!;
     // Telefonis kaardid ükshaaval; vaimse tervise teatmik on õhtu sündmuste juures (viimane leht).
     if (isMobile()) {
       const cards = [...scene.querySelectorAll<HTMLElement>('.ledger, .family, .resist, .log, .real')];
@@ -132,15 +152,37 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
         `<div>${esc(t('evening.child', { state: f.childSick ? t('evening.sick') : f.cold ? t('evening.cold') : t('evening.ok') }))}</div>`,
         `<div>${esc(t('evening.burnout'))} <meter min="0" max="100" low="50" high="80" optimum="0" value="${s.burnout}"></meter> ${s.burnout}%</div>`,
       ].join('');
-      resEl.innerHTML = `<div>${t('evening.evidence', { n: s.evidence })}</div><div>${t('evening.allies', { n: s.allies })}</div><div>${t('evening.list', { n: s.listSize })}</div><div>${t('evening.audit', { n: s.auditRisk })}</div>`;
+      const stat = (label: string, help: Parameters<typeof t>[0]) => `<div class="rs"><div>${label}</div><small>${esc(t(help))}</small></div>`;
+      resEl.innerHTML =
+        stat(t('evening.evidence', { n: s.evidence }), 'evening.evidenceHelp') +
+        stat(t('evening.allies', { n: s.allies }), 'evening.alliesHelp') +
+        stat(t('evening.list', { n: s.listSize }), 'evening.listHelp') +
+        stat(t('evening.audit', { n: s.auditRisk }), 'evening.auditHelp');
+      // Vaba aeg: kui palju jääb, mis enam ei mahu ja kui palju sellest saab puhkus.
+      const left = hours.total - actionsHours(actions, chosenActions);
+      if (meterEl) meterEl.innerHTML = `<span class="aw-dots" aria-hidden="true">${Array.from({ length: hours.total }, (_, i) => `<i class="${i < left ? 'free' : 'used'}"></i>`).join('')}</span> ${esc(t('evening.hoursLeft', { left, total: hours.total }))}`;
+      scene.querySelectorAll<HTMLButtonElement>('.ra').forEach((b) => {
+        const a = actions.find((x) => x.id === b.dataset.a)!;
+        const on = chosenActions.has(a.id);
+        const fits = on || a.hours <= left;
+        b.setAttribute('aria-pressed', String(on));
+        b.classList.toggle('on', on);
+        b.classList.toggle('nofit', !fits);
+        b.disabled = !fits;
+        b.title = fits ? '' : t('evening.noTime');
+      });
+      const rest = restFrom(left);
+      restEl.textContent = rest ? t('evening.restNote', { n: rest }) : t('evening.noRest');
+      restEl.classList.toggle('good', rest > 0);
       return total;
     }
     render();
 
-    scene.querySelectorAll<HTMLInputElement>('[data-a]').forEach((cb) =>
-      cb.addEventListener('change', () => {
-        if (cb.checked) chosenActions.add(cb.dataset.a!);
-        else chosenActions.delete(cb.dataset.a!);
+    scene.querySelectorAll<HTMLButtonElement>('.ra').forEach((b) =>
+      b.addEventListener('click', () => {
+        const id = b.dataset.a!;
+        if (chosenActions.has(id)) chosenActions.delete(id);
+        else chosenActions.add(id);
         render();
       }),
     );

@@ -365,6 +365,7 @@ export const day27: DayContent = {
   resistance: [
     {
       id: 'd27-kone',
+      hours: 2,
       label: t('d27.resistance.kone.label'),
       desc: t('d27.resistance.kone.desc'),
       effects: { burnout: 3, flag: 'kone_valmis' },

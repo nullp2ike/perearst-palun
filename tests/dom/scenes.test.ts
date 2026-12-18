@@ -418,6 +418,27 @@ describe('lauastseen', () => {
 });
 
 describe('õhtustseen', () => {
+  it('pärast tööd: tunnid näha, valik võtab aega ja mis ei mahu, on keelatud', () => {
+    const s = newGame();
+    const day = DAYS.find((d) => d.day === 15)!;
+    const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [], leftAt: 480 + 45 };
+    runEvening(root, s, day, r);
+    expect($('.resist h3')!.textContent).toBe('Pärast tööd');
+    expect($('.aw-intro')!.textContent).toContain('16:45');
+    expect($('.aw-intro')!.textContent).toContain('3 h');
+    expect($('.res-stats')!.textContent).toContain('Kolleegid');
+    const sat = $<HTMLButtonElement>('[data-a="d15-laupaev"]')!;
+    const cinema = $<HTMLButtonElement>('[data-a="d15-kino"]')!;
+    expect(sat.textContent).toContain('⏱ 3 h');
+    sat.click();
+    expect(sat.getAttribute('aria-pressed')).toBe('true');
+    expect(cinema.disabled).toBe(true);
+    expect($('.aw-meter')!.textContent).toContain('0 h / 3 h');
+    sat.click();
+    expect(cinema.disabled).toBe(false);
+    expect($('.aw-rest')!.textContent).toContain('−1');
+  });
+
   it('vastu võetud kink on õhtul oma kaardil koos mõjuga', () => {
     const s = newGame();
     const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 1, log: [],

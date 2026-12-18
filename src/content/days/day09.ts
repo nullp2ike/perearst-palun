@@ -221,6 +221,7 @@ export const day09: DayContent = {
   resistance: [
     {
       id: 'd9-kertu',
+      hours: 1,
       label: t('d9.resistance.kertu.label'),
       desc: t('d9.resistance.kertu.desc'),
       effects: { allies: 1, auditRisk: 5, flag: 'toendid_ajakirjanikule' },
@@ -229,6 +230,7 @@ export const day09: DayContent = {
     },
     {
       id: 'd9-lumi',
+      hours: 0,
       label: t('d9.resistance.lumi.label'),
       desc: t('d9.resistance.lumi.desc'),
       cost: 15,
