@@ -301,9 +301,19 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .rb-chip { padding: 5px 10px; font-size: 13px; background: #ece6d6; box-shadow: 0 2px 0 rgba(0,0,0,.18); }
 .rb-chip.on { background: var(--green-d); color: #fff; }
 .rb-search { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 7px 10px; border: 1px solid #c9c2b0; border-radius: 8px; background: #fff; margin-bottom: 8px; user-select: text; }
+.rb-chips-wrap { position: relative; }
+.rb-more { display: none; }
 .mobile .rb-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 8px -4px 6px; padding: 0 4px 4px; }
 .mobile .rb-chips::-webkit-scrollbar { display: none; }
-.mobile .rb-chip { flex: none; }
+.mobile .rb-chip { flex: none; padding: 5px 9px; font-size: 12.5px; }
+/* Kui ritta ei mahu kõik: serv tuhmub ja nool näitab, et kõrval on veel filtreid. */
+.mobile .rb-chips-wrap.more-r .rb-chips { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+.mobile .rb-chips-wrap.more-l .rb-chips { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); }
+.mobile .rb-chips-wrap.more-l.more-r .rb-chips { -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+.mobile .rb-chips-wrap.more-r .rb-more-r, .mobile .rb-chips-wrap.more-l .rb-more-l { display: flex; }
+.rb-more { position: absolute; top: 0; bottom: 4px; z-index: 1; width: 30px; align-items: center; justify-content: center; border: 0; border-radius: 15px; background: var(--green-d); color: #fff; font-size: 20px; font-weight: 700; line-height: 1; padding: 0 0 2px; box-shadow: 0 2px 6px #0004; cursor: pointer; }
+.rb-more-r { right: -6px; }
+.rb-more-l { left: -6px; }
 .rb-new { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: #fff; background: var(--red); padding: 1px 5px; border-radius: 4px; vertical-align: 1px; }
 .rb-empty { color: #6b6b6b; font-style: italic; }
 .lc-links { margin: 2px 0 6px 12px; font-size: 12px; }

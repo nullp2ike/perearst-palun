@@ -397,7 +397,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         scene,
         `<div class="rulebook"><h2>${esc(t('desk.rulebookTitle'))}</h2>
           <p class="rb-sub">${esc(t('desk.rulebookSub', { date: fmtDate(day.date) }))}</p>
-          <div class="rb-chips">${filters.map((f) => `<button class="btn rb-chip" data-f="${f}">${esc(chipLabel(f))}</button>`).join('')}</div>
+          <div class="rb-chips-wrap"><div class="rb-chips">${filters.map((f) => `<button class="btn rb-chip" data-f="${f}">${esc(chipLabel(f))}</button>`).join('')}</div><button class="rb-more rb-more-l" aria-label="${esc(t('rb.moreLeft'))}" tabindex="-1">‹</button><button class="rb-more rb-more-r" aria-label="${esc(t('rb.moreRight'))}" tabindex="-1">›</button></div>
           <input class="rb-search" type="search" placeholder="${esc(t('rb.search'))}" aria-label="${esc(t('rb.searchLabel'))}">
           <div class="rb-body"></div>
           <button class="btn btn-close">${esc(t('desk.close'))}</button></div>`,
@@ -433,6 +433,19 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       );
       search.addEventListener('input', render);
       render();
+      // Telefonis on filtrid ühes keritavas reas: serv tuhmub ja nool näitab, et kõrval on veel.
+      const row = m.box.querySelector<HTMLElement>('.rb-chips')!;
+      const wrap = row.parentElement!;
+      const edges = () => {
+        wrap.classList.toggle('more-l', row.scrollLeft > 4);
+        wrap.classList.toggle('more-r', row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+      };
+      row.addEventListener('scroll', edges, { passive: true });
+      wrap.querySelectorAll<HTMLButtonElement>('.rb-more').forEach((b) =>
+        b.addEventListener('click', () => row.scrollBy({ left: (b.classList.contains('rb-more-l') ? -0.7 : 0.7) * row.clientWidth, behavior: 'smooth' })),
+      );
+      chips.find((c) => c.dataset.f === filter)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+      edges();
       // Reeglite lugemise ajal kell seisab (muidu heliseks telefon kinnikaetud laual välja).
       const wasPaused = paused;
       paused = true;

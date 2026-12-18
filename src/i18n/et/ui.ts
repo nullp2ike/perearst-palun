@@ -117,6 +117,8 @@ export const ui = {
   'rb.all': 'Kõik',
   'rb.search': 'Otsi käsiraamatust…',
   'rb.searchLabel': 'Otsi käsiraamatust',
+  'rb.moreLeft': 'Eelmised filtrid',
+  'rb.moreRight': 'Veel filtreid',
   'rb.empty': 'Selles valikus pole midagi.',
   'rb.new': 'uus',
   'rb.topic.tvl': 'Töövõimetus',
