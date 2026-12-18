@@ -1,6 +1,16 @@
 // Eesti keel · kasutajaliides. Võtmed lõpuga `_html` võivad sisaldada HTML-märgistust.
 export const ui = {
   'app.title': 'Perearst, palun',
+  'intro.1': 'Detsember. Sa kolid perega Lõuna-Eesti väikelinna. Autos on Kai, Mia ja kõik, mis sinna mahtus.',
+  'intro.2': 'Linna eelmine perearst dr. Kuusk loobus äkki oma nimistust. Nüüd on praksis sinu: 1400 patsienti ja õde Maie, kes on siin töötanud 30 aastat.',
+  'intro.3': 'Pool aastat hoidis nimistut „ajutine asendaja" MegaKliinik AS. Samale omanikule kuuluvad linnas ka MegaApteek, MegaKino ja MegaÄpp. Kõik ühest kohast, kõik ühe arve peale.',
+  'intro.4': 'Üle Eesti jääb üha rohkem nimistuid ilma oma arstita. Kus perearst lahkub, sinna tuleb kett.',
+  'intro.5': 'Riigikogu otsustab, kas perearstikeskus peab ka edaspidi kuuluma arstile või võivad selle osta ketid. Kuulamine on 29. jaanuaril, siis tuleb hääletus.',
+  'intro.6': 'Komisjon vaatab väikeseid praksiseid nagu sinu oma: kas need peavad vastu? Perearstide saatus sõltub sellest, kuidas läheb sinul.',
+  'intro.skip': 'Jäta vahele ⏭',
+  'intro.start': 'Alusta →',
+  'intro.next': 'Puuduta, et edasi minna',
+  'intro.replay': '▶ Sissejuhatus',
   'sound.title': 'Heli',
   'sound.button': 'Heli sätted',
   'sound.music': '🎵 Muusika',

@@ -1,4 +1,5 @@
 import { patientSvg } from '../art/patient';
+import { runIntro } from './intro';
 import { soundToggles } from './sound';
 import { ENDINGS, endingText } from '../content/endings';
 import { resolveFates } from '../content/fates';
@@ -32,12 +33,14 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
             <button class="btn btn-big btn-new">${esc(t('title.new'))}</button>
           </div>
           <div class="snd-slot"></div>
+          <button type="button" class="btn btn-small btn-intro">${esc(t('intro.replay'))}</button>
           <p class="muted small">${esc(t('title.disclaimer'))}</p>
           <details class="debug-panel"><summary>${esc(t('debug.title'))}</summary><div class="debug-body muted small">${esc(t('debug.loading'))}</div></details>
         </div>
       </div>`);
     root.appendChild(scene);
     scene.querySelector('.snd-slot')!.replaceWith(soundToggles());
+    scene.querySelector('.btn-intro')!.addEventListener('click', () => void runIntro(root));
     /** Uue mängu alguses valib mängija, milline arst välja näeb (pilt õhtul kodus). „Tagasi" jääb tiitlisse. */
     const start = () => {
       const m = modal(

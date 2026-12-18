@@ -1,4 +1,5 @@
 import './style.css';
+import { runIntro } from './scenes/intro';
 import { DAYS } from './content/days';
 import { checkEnding } from './rules/economy';
 import { runDesk } from './scenes/desk';
@@ -198,6 +199,8 @@ async function main() {
     if (choice !== 'continue') {
       clearSave();
       clearSnapshots();
+      // Uue mängu alguses: lühike film, mis seab loo üles (saab vahele jätta).
+      await runIntro(stage);
     }
     await play(choice === 'continue' && saved ? saved : { ...newGame(randomSeed()), doctor: choice === 'continue' ? undefined : choice.doctor });
   }

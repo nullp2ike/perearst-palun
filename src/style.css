@@ -687,3 +687,86 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .sound-modal .snd-t { font-size: 16px; padding: 10px; }
 .btn-sound-inline { float: right; font-size: 16px; padding: 2px 8px; }
 .mobile .topbar .btn-sound { font-size: 17px; padding: 4px 10px; }
+
+/* ---------- Sissejuhatus ---------- */
+.intro-film { position: absolute; inset: 0; z-index: 20; background: #11161a; color: #f4efe3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; transition: opacity .45s; cursor: pointer; }
+.intro-film.in-out { opacity: 0; }
+.in-skip { position: absolute; top: 14px; right: 14px; z-index: 2; font-size: 13px; padding: 5px 12px; opacity: .75; }
+.in-skip:hover, .in-skip:focus-visible { opacity: 1; }
+.in-frame { flex: none; position: relative; width: min(100%, 860px); aspect-ratio: 400 / 240; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 40px #0008; background: #000; }
+.in-shot { position: absolute; inset: 0; opacity: 0; transition: opacity .9s; }
+.in-shot.on { opacity: 1; }
+.in-svg { width: 100%; height: 100%; display: block; }
+.in-caption { max-width: 860px; min-height: 3.2em; margin: 0; font-size: 22px; line-height: 1.45; text-align: center; }
+.in-caption.in-type { animation: in-up .7s ease-out both; }
+.in-dots { display: flex; gap: 8px; }
+.in-dots i { width: 9px; height: 9px; border-radius: 50%; background: #ffffff30; transition: background .4s; }
+.in-dots i.on { background: var(--yellow); }
+.in-foot { min-height: 52px; display: flex; align-items: center; }
+.in-hint { color: #f4efe380; }
+.mobile .intro-film { justify-content: flex-start; padding: 64px 14px 20px; gap: 16px; }
+.mobile .in-frame { margin-top: 40px; }
+.mobile .in-caption { font-size: 18px; min-height: 6.6em; }
+@keyframes in-up { from { opacity: 0; transform: translateY(10px); } }
+
+.in-snow { fill: #fff; opacity: .85; animation: in-fall linear infinite; }
+@keyframes in-fall { to { transform: translate(-24px, 480px); } }
+.in-car { transform: translate(-90px, 206px); }
+.in-shot.on .in-car { animation: in-drive 6s cubic-bezier(.2, .7, .3, 1) forwards; }
+@keyframes in-drive { from { transform: translate(-90px, 206px); } to { transform: translate(150px, 194px); } }
+.in-bounce { animation: in-bob .35s ease-in-out infinite alternate; }
+@keyframes in-bob { to { transform: translateY(-1px); } }
+.in-shot.on .in-sign { animation: in-slide 6s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes in-slide { from { transform: translateX(70px); } }
+
+.in-win { fill: #4a5666; }
+.in-shot.on .in-win { animation: in-light .8s ease-out forwards; }
+@keyframes in-light { to { fill: #ffd98a; } }
+.in-win-on { fill: #ffd98a; }
+.in-win-dark { fill: #2a3546; }
+.in-wave { transform-box: fill-box; transform-origin: 0% 100%; animation: in-wave .6s ease-in-out infinite alternate; }
+@keyframes in-wave { from { transform: rotate(-18deg); } to { transform: rotate(14deg); } }
+.in-shot.on .in-family { animation: in-walk 3.2s ease-out both; }
+@keyframes in-walk { from { transform: translateX(-90px); } }
+
+.in-rise { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); }
+.in-shot.on .in-rise { animation: in-rise 1.8s cubic-bezier(.3, 1.3, .5, 1) .4s forwards; }
+@keyframes in-rise { to { transform: scaleY(1); } }
+.in-shadow { opacity: 0; }
+.in-shot.on .in-shadow { animation: in-shade 1.2s ease-out 1.8s forwards; }
+@keyframes in-shade { to { opacity: .35; } }
+.in-pop { transform: scale(0); }
+.in-shot.on .in-pop { animation: in-pop .5s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+@keyframes in-pop { to { transform: scale(1); } }
+
+.in-dot { fill: #4c705d; stroke: #fff; stroke-width: 1; transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.in-shot.on .in-dot { animation: in-pop .4s ease-out forwards; }
+.in-shot.on .in-dot.in-mega { animation: in-pop .4s ease-out forwards, in-mega .6s ease-out forwards; }
+@keyframes in-mega { to { fill: #e0218a; } }
+.in-home-ring { transform-box: fill-box; transform-origin: center; animation: in-ring 1.6s ease-out infinite; }
+@keyframes in-ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+.in-home-label { opacity: 0; }
+.in-shot.on .in-home-label { animation: in-shade-1 .6s ease-out 1.2s forwards; }
+@keyframes in-shade-1 { to { opacity: 1; } }
+
+.in-flag { transform-box: fill-box; transform-origin: 0% 50%; animation: in-flag 1.4s ease-in-out infinite alternate; }
+@keyframes in-flag { from { transform: skewY(-4deg) scaleX(.94); } to { transform: skewY(3deg); } }
+.in-cal { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.in-shot.on .in-cal { animation: in-pop .6s cubic-bezier(.3, 1.6, .5, 1) .8s forwards; }
+.in-seat { fill: #b9b2a2; opacity: 0; }
+.in-seat:nth-child(5n) { fill: #4c705d; }
+.in-seat:nth-child(7n) { fill: #e0218a; }
+.in-shot.on .in-seat { animation: in-shade-1 .3s ease-out forwards; }
+
+.in-star { fill: #fff; animation: in-twinkle 2.4s ease-in-out infinite alternate; }
+@keyframes in-twinkle { from { opacity: .2; } to { opacity: 1; } }
+.in-glow { animation: in-glow 3s ease-in-out infinite alternate; }
+@keyframes in-glow { to { opacity: .4; } }
+.in-lastlight { opacity: 0; }
+.in-shot.on .in-lastlight { animation: in-shade-1 .2s steps(2) 1.2s forwards; }
+.in-doc { opacity: 0; }
+.in-shot.on .in-doc { animation: in-shade-1 .6s ease-out 1.6s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-film *, .intro-film { animation-duration: .01s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
+}

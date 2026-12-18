@@ -80,6 +80,10 @@ The evening card is called **Pärast tööd**. Leaving at 16:00 gives 4 free hou
 - **Protecting the list**: a trust indicator for each patient segment.
 - **Media and politics**: an interview with the journalist, a defense against the smear piece, the committee hearing (a dialogue-choice mini-game whose ammunition is your evidence).
 
+## Intro and audio
+- **Intro film** (`src/scenes/intro.ts`, art in `src/art/intro.ts`): six animated SVG shots with captions before day 1 of a new game: moving to the small town, taking over Dr. Kuusk's practice with Maie, MegaKliinik and its Apteek, Kino and Äpp, practices across Estonia going to chains, the Riigikogu hearing on 29 January, and why this practice matters. Shots advance by themselves or on tap; "Jäta vahele" skips; the title screen can replay it.
+- **Music and sound** (`src/audio/`): everything is synthesized with Web Audio, no audio files. `music.ts` composes each piece from a style and a seed: every day has its own melody in the style of its story phase, plus title, evening, audit, hearing and ending pieces. `sfx.ts` has the desk sounds (stamp, door, papers, phone, messages, four o'clock bell). Music and effects can be turned off separately (title screen, 🔊 at the desk and in the evening); the choice is saved in the browser. Audio starts on the first tap, as browsers require.
+
 ## Endings (draft)
 Victory (restriction preserved, GPs united) · Pyrrhic victory (won but burned out) · Filed the waiver for MegaKliinik's money, rich and empty · Became a MegaKliinik employee („KPI doctor") · Emigrated to Finland for triple the pay · Bankrupt/debt collector · License revoked after an audit · Bribery scandal in the newspaper · Family left · Became Minister of Health · Joined the GP association leadership · MegaKliinik buys the whole region, you're the last holdout · Secret ending: the Oligarch himself comes to your appointment as a patient.
 
