@@ -297,6 +297,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .rulebook h2 { margin: 0; color: var(--green-d); }
 .rb-sub { font-size: 12px; color: #777; }
 .rulebook li { margin-bottom: 6px; line-height: 1.4; }
+.rb-real-note { margin: 0 0 6px; font-size: 13px; color: #6b6b6b; }
+.rb-real a { color: var(--blue); }
 .rulebook table { border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
 .rulebook th, .rulebook td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; vertical-align: top; }
 .waiting-room h2 { margin: 0; color: var(--green-d); }

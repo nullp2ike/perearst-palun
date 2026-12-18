@@ -9,6 +9,7 @@ import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
 import { LATE_BURNOUT } from '../rules/inbox';
 import { AI_FEE, AI_FROM_DAY } from '../rules/ai';
+import { realLifeFor } from '../content/realLife';
 import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
@@ -384,6 +385,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <ol>${day.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>
           ${day.digilugu ? `<h3>${esc(t('desk.idCodeTitle'))}</h3><ul>${ID_CODE_HELP.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
           ${day.diagnosis ? `<h3>${esc(t('desk.dxChartTitle'))}</h3><table>${DIAGNOSIS_CHART.filter((r) => !day.diagnoses || day.diagnoses.includes(r.dx)).map((r) => `<tr><th>${esc(DIAGNOSIS_LABEL[r.dx])}</th><td>${esc(r.signs)}</td><td>${esc(r.action)}</td></tr>`).join('')}</table>` : ''}
+          <h3>${esc(t('reallife.title'))}</h3><p class="rb-real-note">${esc(t('reallife.note'))}</p>
+          <ul class="rb-real">${realLifeFor(day.day).map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join('')}</ul>
           <button class="btn btn-close">${esc(t('desk.close'))}</button></div>`,
         'rules-modal',
       );
