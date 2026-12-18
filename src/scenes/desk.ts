@@ -3,7 +3,7 @@ import { patientSvg } from '../art/patient';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { CounselTopic, DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
-import { type Citation, COST, COUNSEL_FEE, DaySession, type DayResult } from '../rules/session';
+import { type Citation, COST, COUNSEL_FEE, DaySession, type DayResult, OUT_CALL, type OutCallTo } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
@@ -280,7 +280,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     });
     phone.addEventListener('click', () => {
       const call = ses.pickUp();
-      if (!call) return;
+      if (!call) {
+        if (ses.canCallOut) dialOut();
+        return;
+      }
       phone.classList.remove('ringing');
       paused = true;
       const m = modal(
@@ -306,6 +309,53 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         }),
       );
     });
+
+    /** Telefon ei helise: arst helistab ise (õele, koju või täna käinud patsiendile). Kell seisab valiku ajal. */
+    function dialOut() {
+      paused = true;
+      const contacts: { to: OutCallTo; label: string; min: number }[] = [
+        { to: 'maie', label: t(maieLeft ? 'desk.agencyNurse' : 'desk.nurse'), min: OUT_CALL.nurseCost },
+        { to: 'kai', label: t('outcall.kai'), min: OUT_CALL.homeCost },
+        { to: 'mia', label: t('outcall.mia'), min: OUT_CALL.homeCost },
+        { to: 'patsient', label: t('outcall.patient'), min: OUT_CALL.patientCost },
+      ];
+      const list = () =>
+        `<div class="call-opts out-list">${contacts
+          .filter((c) => c.to !== 'patsient' || ses.seenToday.length)
+          .map((c) => `<button class="btn out-pick" data-to="${c.to}" ${ses.callable(c.to) ? '' : 'disabled'}>${esc(c.label)} <small>· ${esc(ses.callable(c.to) ? t('outcall.cost', { min: c.min }) : t('outcall.done'))}</small></button>`)
+          .join('')}<button class="btn btn-out-cancel">${esc(t('outcall.cancel'))}</button></div>`;
+      const m = modal(scene, `<div class="call"><div class="call-head">☎ ${esc(t('outcall.title'))}</div><div class="out-body">${list()}</div></div>`, 'phone-modal');
+      const body = m.box.querySelector<HTMLElement>('.out-body')!;
+      const close = () => {
+        m.close();
+        paused = false;
+      };
+      const talk = (to: OutCallTo, p?: PatientCase) => {
+        const reply = ses.callOut(to, p);
+        if (reply === undefined) return close();
+        spent();
+        body.innerHTML = `<p class="call-reply">${esc(reply)}</p><div class="call-opts"><button class="btn btn-hang">${esc(t('desk.hangUp'))}</button></div>`;
+        body.querySelector('.btn-hang')!.addEventListener('click', close);
+      };
+      const wire = () => {
+        body.querySelector('.btn-out-cancel')?.addEventListener('click', close);
+        body.querySelectorAll<HTMLButtonElement>('.out-pick').forEach((b) =>
+          b.addEventListener('click', () => {
+            const to = b.dataset.to as OutCallTo;
+            if (to !== 'patsient') return talk(to);
+            body.innerHTML = `<p class="call-text">${esc(t('outcall.pickPatient'))}</p><div class="call-opts">${ses.seenToday
+              .map((p, i) => `<button class="btn out-patient" data-i="${i}">${esc(p.name)} <small>· ${esc(p.wants)}</small></button>`)
+              .join('')}<button class="btn btn-out-back">${esc(t('outcall.back'))}</button></div>`;
+            body.querySelectorAll<HTMLButtonElement>('.out-patient').forEach((x) => x.addEventListener('click', () => talk('patsient', ses.seenToday[Number(x.dataset.i)])));
+            body.querySelector('.btn-out-back')!.addEventListener('click', () => {
+              body.innerHTML = list();
+              wire();
+            });
+          }),
+        );
+      };
+      wire();
+    }
 
     /** Arst läks ära: patsient lahkub vastu võtmata, laud tühjaks. */
     function leaveEarly() {

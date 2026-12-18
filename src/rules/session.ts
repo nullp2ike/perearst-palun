@@ -76,6 +76,12 @@ export type SessionEvent = { kind: 'closed' } | { kind: 'visitsClosed' } | { kin
 export type WalkInChoice = 'vastu' | 'aeg';
 
 
+/** Kellele arst saab ise helistada (kui telefon ei helise). */
+export type OutCallTo = 'maie' | 'kai' | 'mia' | 'patsient';
+
+/** Arsti enda kõned: aeg mänguminutites ja mõju. Kodune kõne aitab vähe, aga pere mure teeb rohkem halba. */
+export const OUT_CALL = { nurseCost: 2, homeCost: 6, patientCost: 6, homeRelief: -1, homeWorry: 1, patientList: 1 };
+
 /** Vaktsiini pakkumise tulemus: `now` = sai kohe, `waiting` = kapp tühi, läks ootenimekirja. */
 export interface PersuadeResult {
   option: CounselReply;
@@ -119,6 +125,10 @@ export class DaySession {
   /** Uue ajaga tagasi tulnud patsiendid: juhtumi id → esimene ootepäev ja kas mure oli äge tema esimesel päeval. */
   private readonly waiting = new Map<string, { since: number; acute: boolean }>();
   private readonly doneCalls = new Set<PhoneCall>();
+  /** Kellele arst täna ise helistas (igaühele üks kord päevas; patsiendile üks kõne päevas). */
+  private readonly calledOut = new Set<OutCallTo>();
+  /** Täna laua taga käinud patsiendid (mitte kirjad), kellele saab tagasi helistada. */
+  readonly seenToday: PatientCase[] = [];
   /** Faktid, mille arst sai sellel visiidil uuringu või lisaküsimusega (paberid ja jutt on nähtavad niikuinii). */
   private readonly learned = new Set<string>();
   private readonly usedTools = new Set<Tool>();
@@ -580,6 +590,56 @@ export class DaySession {
     this.result.log.push(t('desk.evidenceLog', { title }));
   }
 
+  /** Arst saab ise helistada, kui telefon ei helise ja tööpäev käib. */
+  get canCallOut(): boolean {
+    return !this.ringing && !this.closed && !this.leftEarly;
+  }
+
+  /** Kas sellele saab praegu helistada (igaühele üks kord päevas; patsiendile, kui täna keegi käis). */
+  callable(to: OutCallTo): boolean {
+    if (!this.canCallOut || this.calledOut.has(to)) return false;
+    return to !== 'patsient' || this.seenToday.length > 0;
+  }
+
+  /**
+   * Arsti enda kõne. Maie ütleb, mis ootesaalis toimub; Kai ja Mia toovad natuke rahu (kui kodus on mure, teeb see
+   * hoopis rohkem muret); täna käinud patsient on üllatunud ja räägib sellest teistelegi (nimistu +1).
+   * Tagastab vastuse teksti.
+   */
+  callOut(to: OutCallTo, patient?: PatientCase): string | undefined {
+    if (!this.callable(to)) return undefined;
+    if (to === 'patsient' && (!patient || !this.seenToday.includes(patient))) return undefined;
+    this.calledOut.add(to);
+    const f = this.s.family;
+    let reply: string;
+    let label: string;
+    if (to === 'maie') {
+      const n = this.queue.length + this.waitingWalkIns.length;
+      reply = t(this.maieLeft ? 'outcall.agencyReply' : 'outcall.maieReply', { n, mail: this.inbox.length });
+      label = t(this.maieLeft ? 'desk.agencyNurse' : 'desk.nurse');
+      this.spend(OUT_CALL.nurseCost);
+    } else if (to === 'kai') {
+      const worry = f.hungry > 0 || f.cold > 0;
+      reply = t(worry ? (f.cold > 0 ? 'outcall.kaiCold' : 'outcall.kaiHungry') : 'outcall.kaiOk');
+      label = t('outcall.kai');
+      applyEffects(this.s, { burnout: worry ? OUT_CALL.homeWorry : OUT_CALL.homeRelief });
+      this.spend(OUT_CALL.homeCost);
+    } else if (to === 'mia') {
+      reply = t(f.childSick ? 'outcall.miaSick' : 'outcall.miaOk');
+      label = t('outcall.mia');
+      applyEffects(this.s, { burnout: f.childSick ? OUT_CALL.homeWorry : OUT_CALL.homeRelief });
+      this.spend(OUT_CALL.homeCost);
+    } else {
+      const p = patient!;
+      reply = t('outcall.patientReply', { name: p.name.split(' ')[0] });
+      label = p.name;
+      applyEffects(this.s, { listSize: OUT_CALL.patientList });
+      this.spend(OUT_CALL.patientCost);
+    }
+    this.result.log.push(t('outcall.log', { who: label }));
+    return reply;
+  }
+
   /** Võtab heliseva telefoni vastu (laud peatab kella, kuni mängija valib vastuse). */
   pickUp(): PhoneCall | undefined {
     const call = this.ringing?.call;
@@ -660,6 +720,7 @@ export class DaySession {
     }
     this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, correct: verdict.correct, overBudget, bribe: this.bribed, ...(message ? { remote: true as const } : {}), ...(verdict.untested ? { untested: true as const } : {}) });
     this.bribed = false;
+    if (!message) this.seenToday.push(c);
     this.result.seen++;
     this.s.stats.seen++;
     this.s.month.seen++;
