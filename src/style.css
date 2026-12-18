@@ -16,6 +16,10 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #1f2622; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* iOS 26 Safari hägustab lehe ülaserva oleku riba all. Kitsas fikseeritud riba ülaservas paneb Safari kasutama
+   selle värvi (nagu fikseeritud päis) ja ülariba jääb teravaks. */
+#safe-top { display: none; position: fixed; top: 0; left: 0; right: 0; height: 2px; background: #557a66; z-index: 5; pointer-events: none; }
+@media (orientation: portrait) and (max-width: 900px) { #safe-top { display: block; } }
 #stage {
   position: absolute; left: 50%; top: 50%; width: 1280px; height: 760px;
   transform-origin: center; background: var(--green); overflow: hidden;
@@ -342,6 +346,11 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .badge-return { background: var(--yellow); color: var(--ink); border-radius: 4px; padding: 0 5px; font-size: 11px; }
 
 .fates-title { margin: 18px 0 8px; font-size: 22px; }
+.ending-resume { margin: 18px 0 14px; }
+.ending-resume h2 { margin: 0 0 4px; font-size: 20px; }
+.ending-resume p { margin: 0 0 10px; font-size: 14px; color: #6b6b6b; }
+.resume-days { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.resume-day { padding: 6px 10px; font-size: 14px; }
 .fates { display: flex; flex-direction: column; gap: 8px; text-align: left; margin-bottom: 16px; }
 .fate { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; background: var(--beige); border-radius: 8px; padding: 8px 12px; border-left: 6px solid #999; }
 .fate p { margin: 2px 0 0; font-size: 14px; line-height: 1.4; }

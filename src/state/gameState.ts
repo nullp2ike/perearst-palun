@@ -160,3 +160,52 @@ export function clearSave(): void {
     /* ignore */
   }
 }
+
+/** Iga päeva hommikune seis: mängu lõpus saab valida, millisest varasemast päevast uuesti proovida. */
+export const SNAP_KEY = 'perearst-palun-snapshots-v1';
+
+function readSnaps(): Record<string, GameState> {
+  try {
+    return JSON.parse(localStorage.getItem(SNAP_KEY) ?? '{}') as Record<string, GameState>;
+  } catch {
+    return {};
+  }
+}
+
+function writeSnaps(all: Record<string, GameState>): void {
+  try {
+    localStorage.setItem(SNAP_KEY, JSON.stringify(all));
+  } catch {
+    /* privaatrežiim või ruum otsas */
+  }
+}
+
+/** Salvestab päeva `s.day` hommikuse seisu (sama päeva vana koopia asendub). */
+export function saveSnapshot(s: GameState): void {
+  writeSnaps({ ...readSnaps(), [s.day]: s });
+}
+
+/** Päevad, mille hommikust saab jätkata (kasvavas järjekorras). */
+export function snapshotDays(): number[] {
+  return Object.keys(readSnaps()).map(Number).filter((d) => d >= 1).sort((a, b) => a - b);
+}
+
+/**
+ * Päeva `day` hommikune seis (uute väljade vaikeväärtustega). Hilisemad koopiad kustutatakse: need on teisest
+ * mängukäigust, mida enam ei toimu.
+ */
+export function restoreSnapshot(day: number): GameState | null {
+  const all = readSnaps();
+  const snap = all[day];
+  if (!snap) return null;
+  writeSnaps(Object.fromEntries(Object.entries(all).filter(([d]) => Number(d) <= day)));
+  return { ...newGame(randomSeed()), ...structuredClone(snap) };
+}
+
+export function clearSnapshots(): void {
+  try {
+    localStorage.removeItem(SNAP_KEY);
+  } catch {
+    /* ignore */
+  }
+}

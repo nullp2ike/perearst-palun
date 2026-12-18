@@ -89,7 +89,8 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
   });
 }
 
-export function runEnding(root: HTMLElement, id: string, s: GameState): Promise<void> {
+/** Lõpuekraan. `days`: päevad, mille hommikust saab uuesti proovida; tagastab valitud päeva (või `undefined`: uus algus). */
+export function runEnding(root: HTMLElement, id: string, s: GameState, days: number[] = []): Promise<number | undefined> {
   const e = ENDINGS[id] ?? ENDINGS.jatkub;
   const fates = resolveFates(s.flags);
   return new Promise((resolve) => {
@@ -110,6 +111,7 @@ export function runEnding(root: HTMLElement, id: string, s: GameState): Promise<
               ({ fate, outcome }) => `<div class="fate fate-${outcome.tone}"><div class="fate-face">${patientSvg(fate.look)}</div><div><b>${esc(fate.who)}</b><p>${esc(outcome.text)}</p></div></div>`,
             )
             .join('')}</div>` : ''}
+          ${days.length ? `<div class="ending-resume"><h2>${esc(t('ending.resumeTitle'))}</h2><p>${esc(t('ending.resumeHint'))}</p><div class="resume-days">${days.map((d) => `<button class="btn resume-day" data-day="${d}">${esc(t('ending.resumeDay', { n: d }))}</button>`).join('')}</div></div>` : ''}
           <button class="btn btn-big btn-again">${esc(t('ending.again'))}</button>
           <p class="ending-help">${esc(t('mh.endingHelp'))} <a href="https://peaasi.ee/" target="_blank" rel="noopener noreferrer">peaasi.ee</a></p>
         </div>
@@ -117,7 +119,13 @@ export function runEnding(root: HTMLElement, id: string, s: GameState): Promise<
     root.appendChild(scene);
     scene.querySelector('.btn-again')!.addEventListener('click', () => {
       scene.remove();
-      resolve();
+      resolve(undefined);
     });
+    scene.querySelectorAll<HTMLButtonElement>('.resume-day').forEach((b) =>
+      b.addEventListener('click', () => {
+        scene.remove();
+        resolve(Number(b.dataset.day));
+      }),
+    );
   });
 }

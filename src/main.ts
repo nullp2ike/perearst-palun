@@ -9,7 +9,7 @@ import { runAudit } from './scenes/audit';
 import { runHearing } from './scenes/hearing';
 import { needsAudit } from './rules/audit';
 import { HEARING_DAY } from './rules/hearing';
-import { clearSave, load, newGame, randomSeed, save, type GameState } from './state/gameState';
+import { clearSave, clearSnapshots, load, newGame, randomSeed, restoreSnapshot, save, saveSnapshot, snapshotDays, type GameState } from './state/gameState';
 import { getLocale, t } from './i18n';
 import type { DebugStart } from './debug/types';
 
@@ -68,14 +68,21 @@ async function play(s: GameState, persist = true) {
   const store = persist ? save : () => {};
   const forget = persist ? clearSave : () => {};
   /** Lõpp ekraanile; salvestus kustutatakse alles siis, kui mängija on lõpust edasi läinud. */
-  const finish = async (end: string) => {
+  const finish = async (end: string): Promise<void> => {
     store(withEnding(s, end));
-    await runEnding(stage, end, s);
+    const back = await runEnding(stage, end, s, persist ? snapshotDays() : []);
     forget();
+    // Mängija valis varasema päeva: mäng jätkub selle päeva hommikust.
+    const restored = back ? restoreSnapshot(back) : null;
+    if (restored) {
+      store(restored);
+      return play(restored, persist);
+    }
   };
   if (s.shownEnding) return finish(s.shownEnding);
   while (s.day <= DAYS.length) {
     const day = DAYS[s.day - 1];
+    if (persist) saveSnapshot(s);
     await runMorning(stage, day);
     const audited = await auditIfNeeded(s, store);
     if (audited) return finish(audited);
@@ -135,7 +142,10 @@ async function playDebug(o: DebugStart) {
   const { buildDebugState } = await import('./debug/build');
   const { state: s, ended } = buildDebugState(o);
   if (ended) console.info(`[testija] mängustiil „${o.strategy}" jõudis päeval ${ended.day} lõpuni „${ended.ending}"; seis jätkub sellest hoolimata.`);
-  if (o.save && o.mode !== 'ending') clearSave();
+  if (o.save && o.mode !== 'ending') {
+    clearSave();
+    clearSnapshots();
+  }
   if (o.mode === 'ending') return runEnding(stage, o.ending ?? 'jatkub', s);
   if (o.mode === 'hearing') s.day = DAYS.length + 1;
   await play(s, o.save);
@@ -155,7 +165,10 @@ async function main() {
       continue;
     }
     // Uus mäng asendab vana salvestuse kohe (muidu pakuks uuesti laadimine esimesel päeval vana mängu jätkamist).
-    if (choice !== 'continue') clearSave();
+    if (choice !== 'continue') {
+      clearSave();
+      clearSnapshots();
+    }
     await play(choice === 'continue' && saved ? saved : { ...newGame(randomSeed()), doctor: choice === 'continue' ? undefined : choice.doctor });
   }
 }

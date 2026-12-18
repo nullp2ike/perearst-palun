@@ -53,6 +53,9 @@ export const ui = {
   'ending.evidenceAllies': 'Tõendeid: <b>{evidence}</b> · Liitlasi: <b>{allies}</b>',
   'ending.fatesTitle': 'Mis neist sai?',
   'ending.again': 'Uuesti',
+  'ending.resumeTitle': 'Proovi uuesti varasemast päevast',
+  'ending.resumeHint': 'Mäng jätkub selle päeva hommikust, täpselt nagu see siis oli. Hilisemad päevad mängid uuesti.',
+  'ending.resumeDay': 'Päev {n}',
 
   'morning.paperDate': '{weekday}, {date} · Hind 3,90 € · Tellijatele tasuta MegaKliiniku Premium-paketiga',
   'morning.dayOf': 'Päev {day} / {total}',

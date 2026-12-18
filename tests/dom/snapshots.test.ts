@@ -1,0 +1,50 @@
+// @vitest-environment happy-dom
+// Iga päeva hommikune seis jääb alles: mängu lõpus saab valida, millisest päevast uuesti proovida.
+import { beforeEach, describe, expect, it } from 'vitest';
+import { clearSnapshots, newGame, restoreSnapshot, saveSnapshot, snapshotDays } from '../../src/state/gameState';
+import { runEnding } from '../../src/scenes/title';
+
+const at = (day: number, money: number) => ({ ...newGame(1), day, money });
+
+describe('päevade hommikused seisud', () => {
+  beforeEach(() => clearSnapshots());
+
+  it('jätkamine taastab päeva hommiku ja unustab hilisemad päevad', () => {
+    saveSnapshot(at(1, 100));
+    saveSnapshot(at(2, 200));
+    saveSnapshot(at(3, 300));
+    expect(snapshotDays()).toEqual([1, 2, 3]);
+    const s = restoreSnapshot(2)!;
+    expect(s.day).toBe(2);
+    expect(s.money).toBe(200);
+    expect(snapshotDays()).toEqual([1, 2]);
+  });
+
+  it('sama päev uuesti mängides asendab vana koopia; uus mäng kustutab kõik', () => {
+    saveSnapshot(at(1, 100));
+    saveSnapshot(at(1, 150));
+    expect(restoreSnapshot(1)!.money).toBe(150);
+    clearSnapshots();
+    expect(snapshotDays()).toEqual([]);
+    expect(restoreSnapshot(1)).toBeNull();
+  });
+
+  it('lõpuekraan pakub päevi ja tagastab valitud päeva', async () => {
+    document.body.innerHTML = '<div id="stage"></div>';
+    const root = document.getElementById('stage')!;
+    const done = runEnding(root, 'pankrot', at(5, -900), [1, 2, 3, 4, 5]);
+    const buttons = root.querySelectorAll<HTMLButtonElement>('.resume-day');
+    expect(buttons).toHaveLength(5);
+    buttons[2].click();
+    expect(await done).toBe(3);
+  });
+
+  it('ilma koopiateta lõpuekraanil päevi ei pakuta', async () => {
+    document.body.innerHTML = '<div id="stage"></div>';
+    const root = document.getElementById('stage')!;
+    const done = runEnding(root, 'pankrot', at(5, -900));
+    expect(root.querySelector('.ending-resume')).toBeNull();
+    root.querySelector<HTMLButtonElement>('.btn-again')!.click();
+    expect(await done).toBeUndefined();
+  });
+});
