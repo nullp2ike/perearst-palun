@@ -40,7 +40,7 @@ export const d10 = {
   'd10.memo.3': 'Tervisekassa tuletab meelde: tubakast loobumise ja alkoholi lühinõustamine on perearsti teenus ja selle eest makstakse. Kui patsiendiga saab eluviisist rääkida, ilmub nupp 💬. Loeng ja hirmutamine ei tööta — küsi luba, kuula, mida patsient ise tahab, ja lepi kokku üks väike samm.',
   'd10.memo.0': 'Aasta lõpus küsivad tööandjad, sugulased ja erakliinikud patsientide andmeid.',
   'd10.memo.1': 'Terviseandmeid väljastatakse ainult patsiendile endale või volitatud isikule (vaata digilugu).',
-  'd10.memo.2': 'Kui keegi küsib teise inimese andmeid ilma volituseta → KEELDU. Diagnoosiks vali „Dokument", kui väljastad.',
+  'd10.memo.2': 'Kui keegi küsib teise inimese andmeid ilma volituseta → KEELDU.',
   'd10.tonis.wants': 'töötaja haiguslugu',
   'd10.tonis.lines.0.text': 'Tervist. Olen ehitusfirma juht. Minu töötaja Jaanus Põder on sel kuul juba mitmendat korda haige.',
   'd10.tonis.lines.1.text': 'Ma tahan lihtsalt teada, mis tal viga on. Ma maksan ju tema palka. Ja teie palka ka, kaudselt.',

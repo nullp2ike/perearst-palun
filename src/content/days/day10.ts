@@ -48,7 +48,7 @@ export const day10: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu'],
   budget: true,
   patients: [
     {
@@ -123,7 +123,6 @@ export const day10: DayContent = {
         { date: '2026-04-02', text: t('d10.helgi.digilugu.1.text') },
       ],
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d10.helgi.followUps.0.question'), answer: t('d10.helgi.followUps.0.answer'), value: 'tühi' },
         { question: t('d10.helgi.followUps.1.question'), answer: t('d10.helgi.followUps.1.answer'), value: 'tühi' },

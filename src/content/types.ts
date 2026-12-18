@@ -7,7 +7,7 @@ import type { ConditionId } from './mentalHealth';
  */
 export type Stamp = 'kinnita' | 'keeldu' | 'saatekiri' | 'kiirabi' | 'ekonsult' | 'vastuvott';
 export type Tool = 'kraadiklaas' | 'stetoskoop' | 'vererohk' | 'spaatel' | 'nagemine' | 'pulsoks' | 'kiirtest' | 'streptotest';
-export type Diagnosis = 'terve' | 'viirus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'dokument' | 'ennetus' | 'angiin' | 'kurnatus' | 'arevus' | 'psyyhika';
+export type Diagnosis = 'terve' | 'viirus' | 'gripp' | 'kopsupoletik' | 'infarkt' | 'pohjus_tundmatu' | 'kriis' | 'ennetus' | 'angiin' | 'kurnatus' | 'arevus' | 'psyyhika';
 
 export interface Look {
   sex: Sex;

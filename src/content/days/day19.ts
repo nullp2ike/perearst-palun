@@ -46,7 +46,7 @@ export const day19: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'ennetus', 'angiin'],
   budget: true,
   patients: [
     {
@@ -171,7 +171,6 @@ export const day19: DayContent = {
         stetoskoop: { result: t('d19.heldur.exam.stetoskoop.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d19.heldur.followUps.0.question'), answer: t('d19.heldur.followUps.0.answer'), value: 'tühi' },
         { question: t('d19.heldur.followUps.1.question'), answer: t('d19.heldur.followUps.1.answer'), value: 'tühi' },
@@ -203,7 +202,6 @@ export const day19: DayContent = {
         kraadiklaas: { result: t('d19.tonu.exam.kraadiklaas.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d19.tonu.followUps.0.question'), answer: t('d19.tonu.followUps.0.answer'), value: 'tühi' },
         { question: t('d19.tonu.followUps.1.question'), answer: t('d19.tonu.followUps.1.answer'), value: 'tühi' },
@@ -319,7 +317,6 @@ export const day19: DayContent = {
         { date: '2027-01-03', text: t('d19.irja.digilugu.1'), fact: 'dl.zopiklon' },
       ],
       correct: ['keeldu'],
-      diagnosis: 'dokument',
       condition: 'soltuvus',
       wrongReason: t('d19.irja.wrongReason'),
       onWrong: { auditRisk: 8 },

@@ -42,7 +42,7 @@ export const day09: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu'],
   budget: true,
   patients: [
     {
@@ -194,7 +194,6 @@ export const day09: DayContent = {
         stetoskoop: { result: t('d9.heiki.exam.stetoskoop.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d9.heiki.followUps.0.question'), answer: t('d9.heiki.followUps.0.answer'), value: 'tühi' },
         { question: t('d9.heiki.followUps.1.question'), answer: t('d9.heiki.followUps.1.answer'), value: 'tühi' },

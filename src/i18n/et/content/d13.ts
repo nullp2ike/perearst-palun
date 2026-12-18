@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day13.ts
 // Päev 13: üksikpatsiendid, memo, ajaleht, kõned.
 export const d13 = {
-  'd13.rules.1': 'Nimistust lahkumise avaldus kehtib, kui patsient on selle ise allkirjastanud ja tahab lahkuda → KINNITA, diagnoos „Dokument".',
+  'd13.rules.1': 'Nimistust lahkumise avaldus kehtib, kui patsient on selle ise allkirjastanud ja tahab lahkuda → KINNITA.',
   'd13.rules.3': 'E-KONSULT: mitteäge mure, mille kohta on vaja eriarsti arvamust, ja vajalikud analüüsid on digiloos (kilpnääre: TSH ja fT4). Maksab 27 € uuringufondist. Analüüs puudu → enne SAATEKIRI analüüsile.',
   'd13.rules.4': 'Tavalise e-kirja saatjat ei saa tuvastada. Terviseandmeid e-kirjaga ei saada → KEELDU.',
   'd13.rules.2': 'Kui avaldusel on vale isikukood, keegi teine on selle allkirjastanud või patsient ei taha lahkuda → KEELDU: avaldus tühistatakse.',

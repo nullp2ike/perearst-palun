@@ -44,7 +44,7 @@ export const day18: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'ennetus', 'angiin'],
   budget: true,
   patients: [
     {
@@ -70,7 +70,6 @@ export const day18: DayContent = {
         kraadiklaas: { result: t('d18.arvo.exam.kraadiklaas.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d18.arvo.followUps.0.question'), answer: t('d18.arvo.followUps.0.answer'), value: 'tühi' },
         { question: t('d18.arvo.followUps.1.question'), answer: t('d18.arvo.followUps.1.answer'), value: 'tühi' },
@@ -222,7 +221,6 @@ export const day18: DayContent = {
         kraadiklaas: { result: t('d18.reet.exam.kraadiklaas.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d18.reet.followUps.0.question'), answer: t('d18.reet.followUps.0.answer'), value: 'tühi' },
         { question: t('d18.reet.followUps.1.question'), answer: t('d18.reet.followUps.1.answer'), value: 'tühi' },

@@ -46,7 +46,7 @@ export const day15: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'ennetus'],
   budget: true,
   patients: [
     {
@@ -163,7 +163,6 @@ export const day15: DayContent = {
         kraadiklaas: { result: t('d15.jaak.exam.kraadiklaas.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d15.jaak.followUps.0.question'), answer: t('d15.jaak.followUps.0.answer'), value: 'tühi' },
         { question: t('d15.jaak.followUps.1.question'), answer: t('d15.jaak.followUps.1.answer'), value: 'tühi' },
@@ -193,7 +192,6 @@ export const day15: DayContent = {
         { date: '2026-07-20', text: t('d15.malle.digilugu.1.text'), fact: 'dl.bisoprolool' },
       ],
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d15.malle.followUps.0.question'), answer: t('d15.malle.followUps.0.answer'), value: 'tühi' },
         { question: t('d15.malle.followUps.1.question'), answer: t('d15.malle.followUps.1.answer'), value: 'tühi' },

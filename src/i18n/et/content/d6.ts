@@ -3,7 +3,7 @@
 export const d6 = {
   'd6.rules.1': 'Patsiendi kingitus üle 30 € väärtuses on altkäemaks. Ära võta seda vastu — see läheb auditisse.',
   'd6.rules.2': 'Väike tänuavaldus (kommid, moos, kodune piim, kudumid) on lubatud.',
-  'd6.rules.3': 'Retsepti pikenduse, tõendi ja muu paberi puhul vali diagnoosiks „Dokument".',
+  'd6.rules.3': 'Retsepti pikendus, tõend ja muu paber ei ole haigus: nende puhul diagnoosi ei vali.',
   'd6.rules.4': 'Auditirisk 50 või üle → järgmisel hommikul tuleb Tervisekassa kontroll.',
   'd6.weekday': 'Esmaspäev',
   'd6.newspaper.masthead': 'PÄEVALEHT PLUSS',
@@ -16,7 +16,7 @@ export const d6 = {
   'd6.memoTitle': 'Tervisekassa · Jõulueelsed kingitused ja auditid',
   'd6.memo.0': 'Pühade eel tuuakse arstidele kingitusi. Kingitus üle 30 € on altkäemaks: kontroll leiab selle üles.',
   'd6.memo.1': 'Väike tänuavaldus — kommikarp, moos, kodune piim, villased sokid — on lubatud.',
-  'd6.memo.2': 'Uus diagnoosivalik „Dokument": retsepti pikendus ja tõendid ei ole haigus.',
+  'd6.memo.2': 'Retsepti pikendus ja tõendid ei ole haigus: nende puhul diagnoosi valima ei pea, piisab templist.',
   'd6.memo.3': 'Kui teie auditirisk tõuseb õhtuks 50-ni, külastab teid järgmisel hommikul Tervisekassa audiitor.',
   'd6.memo.4': 'Osa teie patsiente ei räägi (veel) eesti keelt. Kui jutust aru ei saa, paluge tõlkida: diagnoosi ei panda käeviibete järgi.',
   'd6.ulo.wants': 'vererõhuravimi pikendus',

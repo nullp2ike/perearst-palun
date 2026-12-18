@@ -32,7 +32,6 @@ export const maret: Arc = {
         kraadiklaas: { result: t('maret.d17.exam.kraadiklaas') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('maret.d17.followUps.0.question'), answer: t('maret.d17.followUps.0.answer'), value: 'abi' },
         { question: t('maret.d17.followUps.1.question'), answer: t('maret.d17.followUps.1.answer'), value: 'tühi' },

@@ -16,7 +16,7 @@ export const d7 = {
   'd7.memo.0': 'Perearst väljastab juhi tervisetõendi. Laual on nüüd nägemistabel.',
   'd7.memo.1': 'B-kategooria: nägemine vähemalt 0,5. C- ja D-kategooria: vähemalt 0,8. Prillid on lubatud.',
   'd7.memo.2': 'Vererõhk 180/110 või üle → tõendit ei anta. Krambihoog või teadvusekaotus viimase aasta jooksul → tõendit ei anta.',
-  'd7.memo.3': 'Tõendi puhul vali diagnoosiks „Dokument".',
+  'd7.memo.3': 'Tõend ei ole haigus: diagnoosi valima ei pea, piisab templist.',
   'd7.heino.wants': 'juhi tervisetõend (B)',
   'd7.heino.lines.0.text': 'Tere! Juhiloa tõend aegub. Lapselapsed tulevad jõuludeks ja keegi peab neid jaamast tooma.',
   'd7.heino.lines.1.text': 'Prillidega näen nagu kull. Ilma prillideta näen nagu… teine kull. Vanem.',

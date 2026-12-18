@@ -2,7 +2,7 @@
 // Päev 27: üksikpatsiendid, memo, ajaleht, kõned.
 export const d27 = {
   'd27.rules.1': 'Toidukäitleja tervisetõend: viimase 2 nädala jooksul ei tohi olla kõhulahtisust ega oksendamist, digiloos ei tohi olla soolenakkust ilma negatiivse kontrollanalüüsita ega käte mädast haava. Muidu → KEELDU.',
-  'd27.rules.2': 'Kui kõik on korras → KINNITA, diagnoos „Dokument". Tõend on tasuline (15 €).',
+  'd27.rules.2': 'Kui kõik on korras → KINNITA. Tõend on tasuline (15 €).',
   'd27.weekday': 'Teisipäev',
   'd27.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd27.newspaper.headline': 'Pärast epideemiat tahavad kõik tööle — ka kööki',

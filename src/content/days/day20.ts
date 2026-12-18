@@ -45,7 +45,7 @@ export const day20: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'ennetus', 'angiin'],
   budget: true,
   patients: [
     {
@@ -126,7 +126,6 @@ export const day20: DayContent = {
         { kind: 'avaldus', title: t('d20.priidu.documents.1.title'), fields: [{ label: t('d20.priidu.documents.1.fields.0.label'), value: t('d20.priidu.documents.1.fields.0.value') }, { label: t('d20.priidu.documents.1.fields.1.label'), value: t('d20.priidu.documents.1.fields.1.value'), fact: 'avaldus.kood' }, { label: t('d20.priidu.documents.1.fields.2.label'), value: t('d20.priidu.documents.1.fields.2.value'), fact: 'avaldus.allkiri' }, { label: t('d20.priidu.documents.1.fields.3.label'), value: t('d20.priidu.documents.1.fields.3.value') }, { label: t('d20.priidu.documents.1.fields.4.label'), value: t('d20.priidu.documents.1.fields.4.value') }] },
       ],
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d20.priidu.followUps.0.question'), answer: t('d20.priidu.followUps.0.answer'), value: 'tühi' },
         { question: t('d20.priidu.followUps.1.question'), answer: t('d20.priidu.followUps.1.answer'), value: 'tühi' },

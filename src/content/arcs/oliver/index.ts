@@ -106,7 +106,6 @@ export const oliver: Arc = {
         vererohk: { result: t('oliver.d27.exam.vererohk.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('oliver.d27.followUps.0.question'), answer: t('oliver.d27.followUps.0.answer'), value: 'tühi' },
         { question: t('oliver.d27.followUps.1.question'), answer: t('oliver.d27.followUps.1.answer'), value: 'tühi' },

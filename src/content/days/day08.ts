@@ -51,7 +51,7 @@ export const day08: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'pohjus_tundmatu', 'dokument'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'pohjus_tundmatu'],
   budget: true,
   patients: [
     {
@@ -73,7 +73,6 @@ export const day08: DayContent = {
         { date: '2026-07-01', text: t('d8.ene.digilugu.1.text'), fact: 'dl.metformiin' },
       ],
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d8.ene.followUps.0.question'), answer: t('d8.ene.followUps.0.answer'), value: 'tühi' },
         { question: t('d8.ene.followUps.1.question'), answer: t('d8.ene.followUps.1.answer'), value: 'tühi' },

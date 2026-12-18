@@ -115,7 +115,6 @@ export const asta: Arc = {
         vererohk: { result: t('asta.d8.exam.vererohk.result'), fact: 'exam.rr' },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('asta.d8.followUps.0.question'), answer: t('asta.d8.followUps.0.answer'), value: 'tühi' },
         { question: t('asta.d8.followUps.1.question'), answer: t('asta.d8.followUps.1.answer'), value: 'tühi' },

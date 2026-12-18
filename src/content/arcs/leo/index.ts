@@ -35,7 +35,6 @@ export const leo: Arc = {
         stetoskoop: { result: t('leo.d13.exam.stetoskoop') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('leo.d13.followUps.0.question'), answer: t('leo.d13.followUps.0.answer'), value: 'tühi' },
         { question: t('leo.d13.followUps.1.question'), answer: t('leo.d13.followUps.1.answer'), value: 'abi' },

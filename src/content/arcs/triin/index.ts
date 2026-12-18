@@ -76,7 +76,6 @@ export const triin: Arc = {
         kraadiklaas: { result: t('triin.d15.exam.kraadiklaas.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('triin.d15.followUps.0.question'), answer: t('triin.d15.followUps.0.answer'), value: 'tühi' },
         { question: t('triin.d15.followUps.1.question'), answer: t('triin.d15.followUps.1.answer'), value: 'tühi' },

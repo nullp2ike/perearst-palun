@@ -48,7 +48,7 @@ export const day11: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu'],
   budget: true,
   patients: [
     {
@@ -300,7 +300,6 @@ export const day11: DayContent = {
         { date: '2026-11-23', text: t('d11.aime.digilugu.2') },
       ],
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       wrongReason: t('d11.aime.wrongReason'),
       onWrong: { listSize: -3 },
       reply: { kinnita: t('d11.aime.reply.kinnita'), keeldu: t('d11.aime.reply.keeldu') },

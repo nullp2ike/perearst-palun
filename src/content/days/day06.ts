@@ -47,7 +47,7 @@ export const day06: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'pohjus_tundmatu', 'dokument'],
+  diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'pohjus_tundmatu'],
   budget: true,
   patients: [
     {
@@ -74,7 +74,6 @@ export const day06: DayContent = {
         spaatel: { result: t('d6.ulo.exam.spaatel.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d6.ulo.followUps.0.question'), answer: t('d6.ulo.followUps.0.answer'), value: 'tühi' },
         { question: t('d6.ulo.followUps.1.question'), answer: t('d6.ulo.followUps.1.answer'), value: 'tühi' },

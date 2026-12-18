@@ -31,7 +31,6 @@ export const elmar: Arc = {
         kraadiklaas: { result: t('elmar.d19.exam.kraadiklaas') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('elmar.d19.followUps.0.question'), answer: t('elmar.d19.followUps.0.answer'), value: 'abi' },
         { question: t('elmar.d19.followUps.1.question'), answer: t('elmar.d19.followUps.1.answer'), value: 'tühi' },

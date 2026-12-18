@@ -82,7 +82,6 @@ export const urmas: Arc = {
         vererohk: { result: t('urmas.d9.exam.vererohk.result'), fact: 'exam.rr' },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('urmas.d9.followUps.0.question'), answer: t('urmas.d9.followUps.0.answer'), value: 'tühi' },
         { question: t('urmas.d9.followUps.1.question'), answer: t('urmas.d9.followUps.1.answer'), value: 'tühi' },

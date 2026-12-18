@@ -116,7 +116,7 @@ describe('vigade otsingu parandused', () => {
     const s = newGame(0);
     s.vaccines = 2;
     const { ses } = seatOnly(s, 'd12-vaike');
-    const r = ses.decide('kinnita', 'dokument');
+    const r = ses.decide('kinnita', 'terve');
     expect(r.verdict.correct).toBe(false);
     expect(r.vaccine).toBe('given');
     expect(s.month.prevention).toBe(1);

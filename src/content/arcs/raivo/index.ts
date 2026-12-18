@@ -146,7 +146,6 @@ export const raivo: Arc = {
         pulsoks: { result: t('raivo.d30.exam.pulsoks.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('raivo.d30.followUps.0.question'), answer: t('raivo.d30.followUps.0.answer'), value: 'tühi' },
         { question: t('raivo.d30.followUps.1.question'), answer: t('raivo.d30.followUps.1.answer'), value: 'tühi' },

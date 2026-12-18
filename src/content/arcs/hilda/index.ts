@@ -204,7 +204,6 @@ export const hilda: Arc = {
         vererohk: { result: t('hilda.d10.exam.vererohk.result'), fact: 'exam.rr' },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('hilda.d10.followUps.0.question'), answer: t('hilda.d10.followUps.0.answer'), value: 'tühi' },
         { question: t('hilda.d10.followUps.1.question'), answer: t('hilda.d10.followUps.1.answer'), value: 'tühi' },

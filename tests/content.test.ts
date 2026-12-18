@@ -72,8 +72,11 @@ describe('sisu valideerimine', () => {
     const expires = parseDmy(id!.fields.find((f) => f.fact === 'id.kehtiv')!.value);
     if (expires < new Date(d.date + 'T00:00:00Z')) expect(p.correct).toContain('keeldu');
 
-    // Õige otsus peab olema patsiendile ka diagnoosiga saavutatav
-    if (d.diagnosis && p.correct.some((s) => s !== 'keeldu')) expect(p.diagnosis, 'diagnoos puudub').toBeDefined();
+    // Haige inimese otsus (töövõimetus- või hooldusleht, saatekiri, kiirabi…) vajab diagnoosi; tõend, retsepti
+    // pikendus ja muu paber ei ole haigus ja diagnoosi ei küsi.
+    const sickLeave = p.documents.some((x) => /töövõimetus|hooldus/i.test(x.title));
+    const illness = p.correct.some((s) => s !== 'keeldu' && (sickLeave || s !== 'kinnita'));
+    if (d.diagnosis && illness) expect(p.diagnosis, 'diagnoos puudub').toBeDefined();
   });
 
   it('telefoni lõpud viitavad olemasolevatele lõppudele', () => {

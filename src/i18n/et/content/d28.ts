@@ -2,7 +2,7 @@
 // Päev 28: üksikpatsiendid, memo, ajaleht, kõned.
 export const d28 = {
   'd28.rules.1': 'Uue ravimi soov: kontrolli digiloost koostoimeid. Varfariin + valuvaigisti (ibuprofeen, aspiriin, diklofenak) → KEELDU (verejooksu oht).',
-  'd28.rules.2': 'Opioid (tramadool, kodeiin, buprenorfiin) + teine opioid või unerohi → KEELDU. Ohutu ravim (nt paratsetamool) → KINNITA, diagnoos „Dokument".',
+  'd28.rules.2': 'Opioid (tramadool, kodeiin, buprenorfiin) + teine opioid või unerohi → KEELDU. Ohutu ravim (nt paratsetamool) → KINNITA.',
   'd28.weekday': 'Kolmapäev',
   'd28.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd28.newspaper.headline': 'MegaÄpp soovitab ravimeid, aga ei vaata, mida sa juba võtad',

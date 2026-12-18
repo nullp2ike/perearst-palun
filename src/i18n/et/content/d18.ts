@@ -14,7 +14,7 @@ export const d18 = {
   'd18.memoTitle': 'Politsei- ja Piirivalveamet · Relvaloa tervisetõend',
   'd18.memo.0': 'Relvaloa taotlejal peab nägemine olema vähemalt 0,5 (prillidega võib).',
   'd18.memo.1': 'Vaata digilugu viimase 5 aasta kohta: alkoholi- või narkosõltuvus või raske psüühikahäire → KEELDU.',
-  'd18.memo.2': 'Teadvusekaotus või krambid viimase aasta jooksul → KEELDU. Kui kõik on korras → KINNITA, diagnoos „Dokument".',
+  'd18.memo.2': 'Teadvusekaotus või krambid viimase aasta jooksul → KEELDU. Kui kõik on korras → KINNITA.',
   'd18.memo.3': 'Tervisetõend on tasuline: taotleja maksab 15 € läbivaatuse eest, ka siis, kui tõendit ei saa. Kui otsus on vale, raha tagastatakse.',
   'd18.arvo.wants': 'relvaloa tervisetõend',
   'd18.arvo.lines.0.text': 'Tervist. Arvo, jahiseltsist. Viis aastat on täis, vaja uut tõendit.',

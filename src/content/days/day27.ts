@@ -46,7 +46,7 @@ export const day27: DayContent = {
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
   diagnosis: true,
-  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'dokument', 'ennetus', 'angiin', 'kurnatus', 'arevus', 'psyyhika'],
+  diagnoses: ['terve', 'viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'ennetus', 'angiin', 'kurnatus', 'arevus', 'psyyhika'],
   budget: true,
   patients: [
     {
@@ -104,7 +104,6 @@ export const day27: DayContent = {
         vererohk: { result: t('d27.anneli.exam.vererohk.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d27.anneli.followUps.0.question'), answer: t('d27.anneli.followUps.0.answer'), value: 'tühi' },
         { question: t('d27.anneli.followUps.1.question'), answer: t('d27.anneli.followUps.1.answer'), value: 'tühi' },
@@ -165,7 +164,6 @@ export const day27: DayContent = {
         vererohk: { result: t('d27.gretel.exam.vererohk.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'dokument',
       followUps: [
         { question: t('d27.gretel.followUps.0.question'), answer: t('d27.gretel.followUps.0.answer'), value: 'tühi' },
         { question: t('d27.gretel.followUps.1.question'), answer: t('d27.gretel.followUps.1.answer'), value: 'tühi' },
