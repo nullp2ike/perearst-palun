@@ -1,6 +1,7 @@
 // Käsiraamatu filtrid: iga reegel kuulub ühte või mitmesse teemasse. Uus reegel vajab siin teemat
 // (tests/ruleTopics.test.ts kontrollib). Võti on reegli tõlkevõti, nii et sildid töötavad igas keeles.
 import { t, type TKey } from '../i18n';
+import type { PatientCase, Stamp } from './types';
 
 export type RuleTopic = 'tvl' | 'rx' | 'dx' | 'sk' | 'kiir' | 'toend' | 'ennetus' | 'vaimne' | 'dok' | 'kord';
 
@@ -50,3 +51,25 @@ export function topicsOf(rule: string): RuleTopic[] {
 }
 
 export const topicLabel = (x: RuleTopic): string => t(`rb.topic.${x}` as TKey);
+
+/**
+ * Juhtumi teemad (õhtuse kokkuvõtte päriselu linkide jaoks): mida patsient taotles ja mis oli õige tempel.
+ * Tühi loend, kui midagi ei klapi.
+ */
+export function caseTopics(c: PatientCase, stamp?: Stamp): RuleTopic[] {
+  const out = new Set<RuleTopic>();
+  const stamps = [...c.correct, ...(stamp ? [stamp] : [])];
+  if (c.condition) out.add('vaimne');
+  if (c.vaccine || c.hesitant) out.add('ennetus');
+  for (const d of c.documents) {
+    if (d.kind === 'retsept') out.add('rx');
+    if (d.kind === 'saatekiri_soov') out.add('sk');
+    if (d.kind === 'avaldus' && (d.title === t('doc.sickTitle') || /hooldusleh/i.test(d.title))) out.add('tvl');
+  }
+  if (stamps.some((x) => x === 'saatekiri' || x === 'ekonsult')) out.add('sk');
+  if (c.diagnosis && out.size === 0) out.add('dx');
+  if (stamps.includes('kiirabi')) out.add('kiir');
+  // Tõendid, andmepäringud, nimistu muutused: üldine perearsti töökord ja digilugu.
+  if (out.size === 0) out.add('dok').add('kord');
+  return [...out];
+}

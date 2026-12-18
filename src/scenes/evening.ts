@@ -9,6 +9,11 @@ import { el, esc, fmtMoney, isMobile, modal, pager } from '../ui';
 import { t } from '../i18n';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
+import { linksForTopics, REAL_LIFE, type RealLink } from '../content/realLife';
+
+const link = (l: RealLink) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`;
+/** Vea all: päris juhised samal teemal. */
+const linkRow = (links: RealLink[]) => (links.length ? `<div class="lc-links">📘 ${esc(t('evening.realFor'))} ${links.map(link).join(' · ')}</div>` : '');
 
 /** Arsti nägu läbipõlemise järgi: puhanud → rõõmus, siis rahulik, kurb, ärev ja lõpuks kurnatud. */
 export function burnoutMood(burnout: number): Mood {
@@ -25,6 +30,8 @@ export function burnoutMood(burnout: number): Mood {
  */
 export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: DayResult, persist: (s: GameState) => void = () => {}): Promise<void> {
   return new Promise((resolve) => {
+    // Täna käsiraamatusse lisandunud päris juhised.
+    const fresh = REAL_LIFE.filter((l) => l.from === day.day);
     r.log.unshift(...takeEveningNotes(s).reverse());
     const books = ledger(s, r, day);
     const { income, expenses } = books;
@@ -39,7 +46,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           <div class="ledger-sub">${esc(t('evening.sub', { seen: r.seen, wrong: r.citations.length, rebooked: r.rebooked, unseen: r.unseen + r.left }))}</div>
           <div class="ledger-lines"></div>
           <div class="ledger-total"></div>
-          ${r.citations.length ? `<div class="ledger-cites"><h3>${esc(t('evening.citesTitle'))}</h3>${r.citations.map((c) => `<div class="lc">• ${esc(c.name)}: ${esc(c.reason)} ${c.fine ? `<b>(${c.fine} €)</b>` : `<i>(${esc(t('evening.warning'))})</i>`}</div>`).join('')}</div>` : ''}
+          ${r.citations.length ? `<div class="ledger-cites"><h3>${esc(t('evening.citesTitle'))}</h3>${r.citations.map((c) => `<div class="lc">• ${esc(c.name)}: ${esc(c.reason)} ${c.fine ? `<b>(${c.fine} €)</b>` : `<i>(${esc(t('evening.warning'))})</i>`}${linkRow(linksForTopics(c.topics ?? [], day.day))}</div>`).join('')}</div>` : ''}
         </div>
         <div class="side">
           <div class="family card">
@@ -52,6 +59,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
             ${actions.length ? `<div class="res-actions">${actions.map((a) => `<label class="ra"><input type="checkbox" data-a="${a.id}"> <b>${esc(a.label)}</b>${a.cost ? ` (${a.cost} €)` : ''}<br><small>${esc(a.desc)}</small></label>`).join('')}</div>` : `<p class="muted">${esc(t('evening.noActions'))}</p>`}
           </div>
           ${r.log.length || day.eveningNote ? `<div class="card log"><h3>${esc(t('evening.events'))}</h3>${day.eveningNote ? `<p>${esc(day.eveningNote)}</p>` : ''}${r.log.map((l) => `<p>• ${esc(l)}</p>`).join('')}</div>` : ''}
+          ${fresh.length ? `<div class="card real"><h3>${esc(t('evening.realTitle'))}</h3><p class="muted small">${esc(t('evening.realNote'))}</p><ul>${fresh.map((l) => `<li>${link(l)}</li>`).join('')}</ul></div>` : ''}
           ${s.seenConditions.length ? `<button class="btn btn-journal">${esc(t('mh.journalButton', { n: s.seenConditions.length }))}</button>` : ''}
           <button class="btn btn-big btn-sleep">${esc(t('evening.sleep'))}</button>
         </div>
@@ -65,7 +73,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const resEl = scene.querySelector('.res-stats')!;
     // Telefonis kaardid ükshaaval; vaimse tervise teatmik on õhtu sündmuste juures (viimane leht).
     if (isMobile()) {
-      const cards = [...scene.querySelectorAll<HTMLElement>('.ledger, .family, .resist, .log')];
+      const cards = [...scene.querySelectorAll<HTMLElement>('.ledger, .family, .resist, .log, .real')];
       pager(scene, cards, scene.querySelector<HTMLButtonElement>('.btn-sleep')!, scene.querySelector<HTMLElement>('.btn-journal'));
     }
 

@@ -7,6 +7,7 @@ import { applyEffects, type GameState } from '../state/gameState';
 import { DAYS } from '../content/days';
 import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
 import { deliver, vaccineCase, type Delivery } from './vaccine';
+import { caseTopics, type RuleTopic } from '../content/ruleTopics';
 import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
 import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
@@ -40,6 +41,8 @@ export interface Citation {
   name: string;
   reason: string;
   fine: number;
+  /** Mis teemaga viga oli seotud (õhtul pakutakse selle teema päriselu juhiseid). */
+  topics?: RuleTopic[];
 }
 
 export interface DayResult {
@@ -336,10 +339,10 @@ export class DaySession {
     return { patient: p, citation: this.cite(p.name, w.wrongReason ?? t('walkin.wrongReason')) };
   }
 
-  private cite(name: string, reason: string, message = false): Citation {
+  private cite(name: string, reason: string, message = false, topics: RuleTopic[] = ['kord']): Citation {
     // Kirja vale vastus on rikkumine, aga trahvi ei too: trahv käib vastuvõtul tehtud vigade kohta.
     const fine = message ? 0 : citationFine(this.result.citations.filter((x) => !this.messageCitations.has(x)).length);
-    const citation = { name, reason, fine };
+    const citation: Citation = { name, reason, fine, topics };
     if (message) this.messageCitations.add(citation);
     this.result.citations.push(citation);
     this.result.fines += citation.fine;
@@ -728,7 +731,7 @@ export class DaySession {
       this.s.stats.correct++;
       this.s.month.correct++;
     } else this.s.stats.wrong++;
-    const citation = verdict.correct ? undefined : this.cite(c.name, verdict.reason ?? t('desk.violation'), !!message);
+    const citation = verdict.correct ? undefined : this.cite(c.name, verdict.reason ?? t('desk.violation'), !!message, caseTopics(c, stamp));
     // Vaimse tervise teatmik: pärast otsust (mitte enne, see reedaks vastuse) saab haiguse kohta lugeda.
     const condition = c.condition;
     if (condition && !this.s.seenConditions.includes(condition)) this.s.seenConditions.push(condition);

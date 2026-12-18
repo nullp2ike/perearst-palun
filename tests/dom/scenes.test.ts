@@ -417,6 +417,18 @@ describe('lauastseen', () => {
 });
 
 describe('õhtustseen', () => {
+  it('vea all on päriselu juhise link ja päeva uued juhised on eraldi kaardil', () => {
+    const s = newGame();
+    const day = DAYS[0];
+    const r: DayResult = { serviceFees: 0, fines: 0, citations: [{ name: 'X', reason: 'Y', fine: 0, topics: ['tvl'] }], unseen: 0, rebooked: 0, left: 0, seen: 1, log: [] };
+    runEvening(root, s, day, r);
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('.lc-links a')];
+    expect(links.length).toBeGreaterThan(0);
+    expect(links[0].href).toContain('tervisekassa.ee');
+    expect(links[0].target).toBe('_blank');
+    expect(root.querySelector('.card.real a')).toBeTruthy();
+  });
+
   it('arveldus: valikud muudavad lõppsaldot ja magama minek salvestab selle', async () => {
     const s = newGame();
     const day = DAYS[0];

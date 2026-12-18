@@ -306,6 +306,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .rb-chip { flex: none; }
 .rb-new { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: #fff; background: var(--red); padding: 1px 5px; border-radius: 4px; vertical-align: 1px; }
 .rb-empty { color: #6b6b6b; font-style: italic; }
+.lc-links { margin: 2px 0 6px 12px; font-size: 12px; }
+.lc-links a, .real a { color: var(--blue); }
+.real ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.5; font-size: 14px; }
 .rb-real-note { margin: 0 0 6px; font-size: 13px; color: #6b6b6b; }
 .rb-real a { color: var(--blue); }
 .rulebook table { border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
