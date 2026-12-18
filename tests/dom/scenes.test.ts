@@ -240,7 +240,8 @@ describe('lauastseen', () => {
       expect(r.unseen).toBe(0);
     }
     expect([...visited].sort()).toEqual(day.patients.map((p) => p.id).sort());
-  });
+    // Päev mängitakse läbi mitu korda (iga lipuga); GitHubi masinas võtab päev 5 üle 5 s.
+  }, 30_000);
 
   it('päev 3: „Lähen kohe" sulgeb vastuvõtu ja ootajad jäävad vastu võtmata', async () => {
     const s = newGame();
