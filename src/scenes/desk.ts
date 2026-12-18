@@ -717,9 +717,18 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     /** Paberi algkoht: mobiilis virn vasakul, laual kaks veergu. */
     function docSpot(i: number): { left: number; top: number } {
-      return isMobile()
-        ? { left: 6 + i * 18, top: 4 + i * 22 }
-        : { left: 24 + (i % 2) * 290 + Math.floor(i / 2) * 40, top: 158 + Math.floor(i / 2) * 190 + (i % 2) * 18 };
+      if (isMobile()) {
+        // Kitsas laud: 2×2 ruudustik (parem veerg algab telefoni ja digiloo nupu alt); viies ja edasi lähevad
+        // nihkega samade kohtade peale.
+        const col = i % 2;
+        const row = Math.floor((i % 4) / 2);
+        const layer = Math.floor(i / 4);
+        const w = surface.clientWidth || 390;
+        const h = surface.clientHeight || 340;
+        const rowH = Math.max(56, Math.floor((h - 52) / 2));
+        return { left: (col ? Math.floor(w / 2) + 2 : 4) + layer * 12, top: (col ? 48 : 4) + row * rowH + layer * 16 };
+      }
+      return { left: 24 + (i % 2) * 290 + Math.floor(i / 2) * 40, top: 158 + Math.floor(i / 2) * 190 + (i % 2) * 18 };
     }
 
     /** Lava kuju muutus: paigutuse vahetusel laotakse paberid uuesti, muidu tuuakse laualt välja jäänud tagasi. */
@@ -750,7 +759,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           .join('')}</div>
         ${d.evidence ? `<button class="btn btn-evidence">${esc(t('desk.copyEvidence'))}</button>` : ''}
       </div>`);
-      // Kitsas laud: paberid virnas vasakul (paremal on digilugu ja telefon), tööriistad jäävad nende peale.
       const spot = docSpot(i);
       node.style.left = `${spot.left}px`;
       node.style.top = `${spot.top}px`;
@@ -773,8 +781,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     function placeBribe(c: PatientCase) {
       const b = c.bribe!;
       const node = el(`<div class="doc doc-bribe"><div class="doc-title">🎁 ${esc(b.item)}</div><p>${esc(b.text)}</p><button class="btn btn-take">${esc(t('desk.takeBribe'))}</button></div>`);
-      node.style.left = isMobile() ? '120px' : '420px';
-      node.style.top = isMobile() ? '250px' : '300px';
+      // Telefonis läheb kink paberite ruudustikku järgmisele vabale kohale.
+      const spot = isMobile() ? docSpot(c.documents.length) : { left: 420, top: 300 };
+      node.style.left = `${spot.left}px`;
+      node.style.top = `${spot.top}px`;
       surface.appendChild(node);
       bringToFront(node);
       makeDraggable(node, surface, getScale);
