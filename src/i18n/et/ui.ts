@@ -276,6 +276,8 @@ export const ui = {
   'evening.resistance': 'Perearstide vastupanu',
   'evening.noActions': 'Täna õhtul pole kellelegi helistada.',
   'evening.events': 'Päeva sündmused',
+  'evening.next': 'Edasi →',
+  'evening.page': 'Leht {n}/{total}',
   'evening.sleep': 'Mine magama →',
   'evening.savings': 'Säästud',
   'evening.auditFine': 'Hommikune auditi trahv',
