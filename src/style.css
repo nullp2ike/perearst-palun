@@ -236,7 +236,10 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .stampbar:has(.stamp:nth-of-type(5)) { gap: 10px; }
 .stampbar:has(.stamp:nth-of-type(5)) .stamp { font-size: 14px; padding: 8px 11px 6px; letter-spacing: .5px; }
 .ll-warn { flex-basis: 100%; color: var(--red); font-size: 14px; font-weight: 600; margin-top: 4px; }
-.dx { max-width: 210px; font: inherit; padding: 10px; border-radius: 4px; border: 1px solid #c9bfa6; font-weight: 600; background: #fbf7ec; box-shadow: 0 3px 0 #0005; }
+.dx-modal { max-width: 560px; }
+.dx-head { font-weight: 800; font-size: 18px; margin-bottom: 12px; }
+.dx-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.dx-pick { text-align: left; }
 .shake { animation: shake .4s; outline: 3px solid var(--red); }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
@@ -411,7 +414,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .tools:has(.tool:nth-child(7)) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 .mobile .tools:has(.tool:nth-child(7)) .tool { flex-direction: row; justify-content: center; gap: 3px; min-width: 0; min-height: 30px; padding: 2px; font-size: 14px; line-height: 1.1; }
 .mobile .stampbar { height: 92px; flex-wrap: wrap; align-content: center; gap: 6px 8px; padding: 6px 8px; }
-.mobile .dx { flex: 1 1 100%; max-width: none; padding: 7px; font-size: 15px; }
+.mobile .dx-list { grid-template-columns: 1fr; }
 .mobile .stamp { flex: 1 1 0; margin-top: 0; padding: 8px 2px 6px; font-size: 13px; letter-spacing: 0; border-width: 3px; border-bottom-width: 6px; }
 .mobile .doc { width: 168px; padding: 7px 8px; font-size: 11px; }
 .mobile .doc-id { width: 190px; grid-template-columns: 58px 1fr; }

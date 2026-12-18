@@ -21,7 +21,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     let paused = false;
     let current: PatientCase | null = null;
     let busy = false; // animatsioon käib
-    let chosenDx: Diagnosis | '' = '';
     /** Kasvab iga patsiendi saabumisel ja lahkumisel: viivitusega read ja paberid kontrollivad, et sama visiit veel käib. */
     let visitSeq = 0;
     /** Mobiilis katavad hoiatus ja teatmiku nupp järgmise patsiendi nupud: uus patsient koristab need ära. */
@@ -71,7 +70,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="tools">${day.tools.map((tl) => `<button class="tool" data-tool="${tl}" title="${esc(TOOL_LABEL[tl].name)}">${TOOL_LABEL[tl].icon}<span>${esc(TOOL_LABEL[tl].name)}</span></button>`).join('')}</div>
           <div class="stampbar">
             <div class="inkpad" aria-hidden="true"></div>
-            ${day.diagnosis ? `<select class="dx"><option value="">${esc(t('desk.dxPlaceholder'))}</option>${(day.diagnoses ?? (Object.keys(DIAGNOSIS_LABEL) as Diagnosis[])).map((d) => `<option value="${d}">${esc(DIAGNOSIS_LABEL[d])}</option>`).join('')}</select>` : ''}
             ${day.stamps.map((st) => `<button class="stamp stamp-${st}" data-stamp="${st}" disabled>${esc(STAMP_LABEL[st])}</button>`).join('')}
           </div>
         </section>
@@ -150,7 +148,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const surface = $('.desk-surface');
     const phone = $('.phone');
     const dlBody = scene.querySelector('.dl-body') as HTMLElement | null;
-    const dxSel = scene.querySelector('.dx') as HTMLSelectElement | null;
     const dlPanel = scene.querySelector('.digilugu') as HTMLElement | null;
     const dlToggle = scene.querySelector('.dl-toggle') as HTMLButtonElement | null;
     dlToggle?.addEventListener('click', () => {
@@ -499,8 +496,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       followBox.classList.add('hidden');
       vacBox.classList.add('hidden');
       aiBtn.classList.add('hidden');
-      chosenDx = '';
-      if (dxSel) dxSel.value = '';
       busy = true;
       portrait.innerHTML = patientSvg(current.look, { mood: moodOf(current), animate: true });
       portrait.classList.remove('leave');
@@ -545,8 +540,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       followBox.classList.add('hidden');
       vacBox.classList.add('hidden');
       aiBtn.classList.add('hidden');
-      chosenDx = '';
-      if (dxSel) dxSel.value = '';
       busy = true;
       const channel = m.remote?.channel ?? 'padi';
       portrait.classList.remove('leave', 'enter');
@@ -739,29 +732,49 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       });
     }
 
-    dxSel?.addEventListener('change', () => (chosenDx = dxSel.value as Diagnosis | ''));
 
     stampBtns.forEach((b) =>
       b.addEventListener('click', () => {
         if (!current || busy) return;
         const stamp = b.dataset.stamp as Stamp;
-        if (day.diagnosis && current.diagnosis && stamp !== 'keeldu' && stamp !== 'ekonsult' && !chosenDx) {
-          dxSel?.classList.add('shake');
-          setTimeout(() => dxSel?.classList.remove('shake'), 500);
-          flash(scene, t('desk.pickDx'), 'neutral');
-          return;
-        }
+        // Haige inimese otsus vajab diagnoosi: see valitakse pärast templit. Keeldumine, e-konsultatsioon ja paber ei vaja.
+        if (day.diagnosis && current.diagnosis && stamp !== 'keeldu' && stamp !== 'ekonsult') return pickDx(stamp);
         decide(stamp);
       }),
     );
 
-    function decide(stamp: Stamp) {
+    /** Diagnoosi valik templi järel. „Tagasi" jätab otsuse tegemata. Kell seisab, kuni aken on lahti. */
+    function pickDx(stamp: Stamp) {
+      const wasPaused = paused;
+      paused = true;
+      const list = day.diagnoses ?? (Object.keys(DIAGNOSIS_LABEL) as Diagnosis[]);
+      const m = modal(
+        scene,
+        `<div class="dx-head">${esc(t('desk.dxHead', { stamp: STAMP_LABEL[stamp] }))}</div>
+         <div class="dx-list">${list.map((d) => `<button class="btn dx-pick" data-dx="${d}">${esc(DIAGNOSIS_LABEL[d])}</button>`).join('')}</div>
+         <button class="btn btn-small dx-back">${esc(t('desk.dxBack'))}</button>`,
+        'dx-modal',
+      );
+      const close = () => {
+        m.close();
+        paused = wasPaused;
+      };
+      m.box.querySelectorAll<HTMLButtonElement>('.dx-pick').forEach((b) =>
+        b.addEventListener('click', () => {
+          close();
+          if (current && !busy) decide(stamp, b.dataset.dx as Diagnosis);
+        }),
+      );
+      m.box.querySelector('.dx-back')!.addEventListener('click', close);
+    }
+
+    function decide(stamp: Stamp, dx?: Diagnosis) {
       const c = current!;
       visitSeq++; // patsient lahkub: tema hilinenud read ja paberid ei tule enam
       busy = true;
       stampBtns.forEach((x) => (x.disabled = true));
       const wasMessage = ses.isMessage;
-      const { overBudget, ownCost, vaccine, citation: cite, invited, condition, confessions = [] } = ses.decide(stamp, chosenDx || undefined);
+      const { overBudget, ownCost, vaccine, citation: cite, invited, condition, confessions = [] } = ses.decide(stamp, dx);
       if (invited) flash(scene, t('inbox.invited'), 'neutral');
       if (overBudget) flash(scene, t('desk.overBudget', { n: ownCost }), 'neutral');
       if (vaccine === 'wasted') flash(scene, t('vaccine.wasted'), 'bad');
@@ -800,8 +813,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           current = null;
           busy = false;
           setRemote(false);
-          chosenDx = '';
-          if (dxSel) dxSel.value = '';
           renderDigilugu();
           if (cite) citation(cite);
           if (condition) infoSlip(condition);

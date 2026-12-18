@@ -93,16 +93,20 @@ function askBestFollowUp(c: PatientCase) {
   expect($('.followups')!.classList.contains('hidden'), 'pärast küsimust peidetakse ülejäänud').toBe(true);
 }
 
+/** Templi järel küsib laud diagnoosi ainult haige inimese otsusel (mitte keeldumisel, e-konsultatsioonil ega paberil). */
+function pickDx(day: DayContent, c: PatientCase, choice: string) {
+  const picker = $('.dx-modal');
+  const needed = !!(day.diagnosis && c.diagnosis && choice !== 'keeldu' && choice !== 'ekonsult');
+  expect(!!picker, `${c.id}: diagnoosi valik pärast templit ${choice}`).toBe(needed);
+  if (picker) $<HTMLButtonElement>(`.dx-pick[data-dx="${c.diagnosis}"]`)!.click();
+}
+
 function stamp(day: DayContent, c: PatientCase, choice = c.correct[0]) {
-  const dx = $<HTMLSelectElement>('select.dx');
-  if (dx && day.diagnosis && c.diagnosis && choice !== 'keeldu') {
-    dx.value = c.diagnosis;
-    dx.dispatchEvent(new Event('change'));
-  }
   const btn = $<HTMLButtonElement>(`.stamp-${choice}`);
   expect(btn, `${c.id}: tempel ${choice} puudub päeval ${day.day}`).toBeTruthy();
   const confess = choice && c.correct.includes(choice) ? visibleDiscrepancies(c) : [];
   btn!.click();
+  pickDx(day, c, choice);
   // Õige otsuse järel ütleb arst nähtud vastuolu välja ja patsient tunnistab.
   for (const d of confess) {
     expect(dialogText(), `${c.id}: vastuolu ${d.facts.join(' × ')} küsimus`).toContain(d.question);
@@ -279,12 +283,8 @@ describe('lauastseen', () => {
         stamp(day, c);
         continue;
       }
-      const dx = $<HTMLSelectElement>('select.dx');
-      if (dx && c.diagnosis && c.correct[0] !== 'keeldu') {
-        dx.value = c.diagnosis;
-        dx.dispatchEvent(new Event('change'));
-      }
       $<HTMLButtonElement>(`.stamp-${c.correct[0]}`)!.click();
+      pickDx(day, c, c.correct[0]);
       const before = JSON.stringify({ m: s.money, a: s.auditRisk, b: s.burnout, f: s.flags });
       wait(300); // kaart on veel laual
       $<HTMLButtonElement>('.btn-take')?.click();
