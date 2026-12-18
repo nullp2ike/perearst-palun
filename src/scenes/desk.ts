@@ -10,11 +10,16 @@ import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
 import { LATE_BURNOUT } from '../rules/inbox';
 import { AI_FEE, AI_FROM_DAY } from '../rules/ai';
 import { realLifeFor } from '../content/realLife';
+import { DAYS } from '../content/days';
+import { type RuleTopic, TOPIC_ORDER, topicLabel, topicsOf } from '../content/ruleTopics';
 import type { GameState } from '../state/gameState';
 import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
+
+/** Käsiraamatu viimane filter: jääb meelde päevast päeva (mängu sees). */
+let rulebookFilter = 'tana';
 
 export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getScale: () => number): Promise<DayResult> {
   return new Promise((resolve) => {
@@ -378,18 +383,55 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     // ---------- Reeglid ----------
     $('.btn-rules').addEventListener('click', () => {
+      // Filtrid: täna lisandunud reeglid, kõik, teemad (reeglid võivad olla mitmes) ja päris juhised. Otsing vaatab kõike.
+      const prevCount = DAYS.find((d) => d.day === day.day - 1)?.rules.length ?? 0;
+      const rules = day.rules.map((text, i) => ({ text, n: i + 1, fresh: i >= prevCount, topics: topicsOf(text) }));
+      const topics = TOPIC_ORDER.filter((x) => rules.some((r) => r.topics.includes(x)));
+      const filters = ['tana', 'koik', ...topics, 'real'];
+      const chipLabel = (f: string) => (f === 'tana' ? t('rb.today') : f === 'koik' ? t('rb.all') : f === 'real' ? t('reallife.title') : topicLabel(f as RuleTopic));
+      let filter = filters.includes(rulebookFilter) ? rulebookFilter : 'tana';
+      const dxRows = day.diagnosis ? DIAGNOSIS_CHART.filter((r) => !day.diagnoses || day.diagnoses.includes(r.dx)) : [];
+      const links = realLifeFor(day.day);
       const m = modal(
         scene,
         `<div class="rulebook"><h2>${esc(t('desk.rulebookTitle'))}</h2>
           <p class="rb-sub">${esc(t('desk.rulebookSub', { date: fmtDate(day.date) }))}</p>
-          <ol>${day.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>
-          ${day.digilugu ? `<h3>${esc(t('desk.idCodeTitle'))}</h3><ul>${ID_CODE_HELP.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
-          ${day.diagnosis ? `<h3>${esc(t('desk.dxChartTitle'))}</h3><table>${DIAGNOSIS_CHART.filter((r) => !day.diagnoses || day.diagnoses.includes(r.dx)).map((r) => `<tr><th>${esc(DIAGNOSIS_LABEL[r.dx])}</th><td>${esc(r.signs)}</td><td>${esc(r.action)}</td></tr>`).join('')}</table>` : ''}
-          <h3>${esc(t('reallife.title'))}</h3><p class="rb-real-note">${esc(t('reallife.note'))}</p>
-          <ul class="rb-real">${realLifeFor(day.day).map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join('')}</ul>
+          <div class="rb-chips">${filters.map((f) => `<button class="btn rb-chip" data-f="${f}">${esc(chipLabel(f))}</button>`).join('')}</div>
+          <input class="rb-search" type="search" placeholder="${esc(t('rb.search'))}" aria-label="${esc(t('rb.searchLabel'))}">
+          <div class="rb-body"></div>
           <button class="btn btn-close">${esc(t('desk.close'))}</button></div>`,
         'rules-modal',
       );
+      const body = m.box.querySelector<HTMLElement>('.rb-body')!;
+      const search = m.box.querySelector<HTMLInputElement>('.rb-search')!;
+      const chips = [...m.box.querySelectorAll<HTMLButtonElement>('.rb-chip')];
+      const render = () => {
+        const q = search.value.trim().toLowerCase();
+        const hit = (...s: string[]) => !q || s.some((x) => x.toLowerCase().includes(q));
+        // Otsides vaadatakse kõike, filtrist sõltumata.
+        const f = q ? 'koik' : filter;
+        chips.forEach((c) => c.classList.toggle('on', !q && c.dataset.f === filter));
+        const shownRules = rules.filter((r) => (f === 'koik' || (f === 'tana' ? r.fresh : r.topics.includes(f as RuleTopic))) && f !== 'real' && hit(r.text));
+        const idHelp = day.digilugu && (f === 'koik' || f === 'dok') ? ID_CODE_HELP.filter((r) => hit(r)) : [];
+        const dx = f === 'koik' || f === 'dx' ? dxRows.filter((r) => hit(DIAGNOSIS_LABEL[r.dx], r.signs, r.action)) : [];
+        const real = f === 'koik' || f === 'real' ? links.filter((l) => hit(l.label)) : [];
+        const html = [
+          shownRules.length ? `<ol class="rb-rules">${shownRules.map((r) => `<li value="${r.n}">${r.fresh && f !== 'tana' ? `<span class="rb-new">${esc(t('rb.new'))}</span> ` : ''}${esc(r.text)}</li>`).join('')}</ol>` : '',
+          idHelp.length ? `<h3>${esc(t('desk.idCodeTitle'))}</h3><ul>${idHelp.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : '',
+          dx.length ? `<h3>${esc(t('desk.dxChartTitle'))}</h3><table>${dx.map((r) => `<tr><th>${esc(DIAGNOSIS_LABEL[r.dx])}</th><td>${esc(r.signs)}</td><td>${esc(r.action)}</td></tr>`).join('')}</table>` : '',
+          real.length ? `<h3>${esc(t('reallife.title'))}</h3><p class="rb-real-note">${esc(t('reallife.note'))}</p><ul class="rb-real">${real.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join('')}</ul>` : '',
+        ].join('');
+        body.innerHTML = html || `<p class="rb-empty">${esc(t('rb.empty'))}</p>`;
+      };
+      chips.forEach((c) =>
+        c.addEventListener('click', () => {
+          filter = rulebookFilter = c.dataset.f!;
+          search.value = '';
+          render();
+        }),
+      );
+      search.addEventListener('input', render);
+      render();
       // Reeglite lugemise ajal kell seisab (muidu heliseks telefon kinnikaetud laual välja).
       const wasPaused = paused;
       paused = true;

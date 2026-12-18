@@ -1,0 +1,52 @@
+// Käsiraamatu filtrid: iga reegel kuulub ühte või mitmesse teemasse. Uus reegel vajab siin teemat
+// (tests/ruleTopics.test.ts kontrollib). Võti on reegli tõlkevõti, nii et sildid töötavad igas keeles.
+import { t, type TKey } from '../i18n';
+
+export type RuleTopic = 'tvl' | 'rx' | 'dx' | 'sk' | 'kiir' | 'toend' | 'ennetus' | 'vaimne' | 'dok' | 'kord';
+
+export const TOPIC_ORDER: RuleTopic[] = ['tvl', 'rx', 'dx', 'sk', 'kiir', 'toend', 'ennetus', 'vaimne', 'dok', 'kord'];
+
+const R: Record<string, RuleTopic[]> = {
+  'd1.rules.0': ['tvl'], 'd1.rules.1': ['tvl'], 'd1.rules.2': ['dok'], 'd1.rules.3': ['dok'],
+  'd2.rules.1': ['rx'], 'd2.rules.2': ['rx'], 'd2.rules.3': ['dx'], 'd2.rules.4': ['tvl'], 'd2.rules.5': ['tvl'],
+  'd3.rules.1': ['dx'], 'd3.rules.2': ['dx'], 'd3.rules.3': ['dx', 'tvl'],
+  'd4.rules.1': ['sk'], 'd4.rules.2': ['sk'], 'd4.rules.3': ['sk'], 'd4.rules.4': ['sk', 'dok'],
+  'd5.rules.1': ['kiir'], 'd5.rules.2': ['kiir'], 'd5.rules.3': ['rx', 'dx'], 'd5.rules.4': ['kiir'],
+  'd6.rules.1': ['kord'], 'd6.rules.2': ['kord'], 'd6.rules.3': ['dx', 'kord'], 'd6.rules.4': ['kord'],
+  'd7.rules.1': ['toend'], 'd7.rules.2': ['toend'], 'd7.rules.3': ['toend'],
+  'd8.rules.1': ['rx', 'dok'], 'd8.rules.2': ['rx', 'dok'], 'd8.rules.3': ['kord', 'kiir'], 'd8.rules.4': ['kord'],
+  'd9.rules.1': ['kiir'], 'd9.rules.2': ['kiir'],
+  'd10.rules.1': ['dok'], 'd10.rules.2': ['dok'], 'd10.rules.3': ['ennetus'],
+  'd11.rules.1': ['dok', 'sk'], 'd11.rules.2': ['dok'], 'd11.rules.3': ['kord'], 'd11.rules.4': ['kord', 'kiir'],
+  'd12.rules.1': ['ennetus'], 'd12.rules.2': ['ennetus'], 'd12.rules.3': ['ennetus'], 'd12.rules.4': ['ennetus'],
+  'd13.rules.1': ['dok'], 'd13.rules.2': ['dok'], 'd13.rules.3': ['sk'], 'd13.rules.4': ['dok', 'kord'],
+  'd14.rules.1': ['dx'],
+  'd15.rules.1': ['toend'], 'd15.rules.2': ['kord'],
+  'd16.rules.1': ['rx', 'dx'], 'd16.rules.2': ['dx', 'rx'],
+  'd17.rules.1': ['tvl'], 'd17.rules.2': ['tvl'],
+  'd18.rules.1': ['toend'], 'd18.rules.2': ['toend'],
+  'd19.rules.1': ['rx'],
+  'd20.rules.1': ['kord', 'kiir'],
+  'd21.rules.1': ['rx'], 'd21.rules.2': ['rx'], 'd21.rules.3': ['dx', 'rx'],
+  'd22.rules.1': ['kiir', 'dx'],
+  'd23.rules.1': ['sk', 'dx'], 'd23.rules.2': ['tvl'],
+  'd24.rules.1': ['dok', 'kiir'], 'd24.rules.2': ['dok'],
+  'd25.rules.1': ['ennetus'], 'd25.rules.2': ['dx', 'rx'],
+  'd26.rules.1': ['vaimne'], 'd26.rules.2': ['vaimne', 'kiir'], 'd26.rules.3': ['vaimne'], 'd26.rules.4': ['vaimne', 'sk'],
+  'd27.rules.1': ['toend'], 'd27.rules.2': ['toend'],
+  'd28.rules.1': ['rx'], 'd28.rules.2': ['rx'], 'd28.rules.3': ['rx'],
+  'd29.rules.1': ['sk'],
+  'd30.rules.1': ['kord'],
+};
+
+export const RULE_TOPIC_KEYS = Object.keys(R);
+
+let byText: Map<string, RuleTopic[]> | null = null;
+
+/** Reegli teemad (reegli teksti järgi, praeguses keeles). Tundmatu reegel: tühi loend. */
+export function topicsOf(rule: string): RuleTopic[] {
+  byText ??= new Map(Object.entries(R).map(([k, v]) => [t(k as TKey), v]));
+  return byText.get(rule) ?? [];
+}
+
+export const topicLabel = (x: RuleTopic): string => t(`rb.topic.${x}` as TKey);

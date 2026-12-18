@@ -22,6 +22,13 @@ omitted = end of the day), plus arc calls for that day.
 Add a `PatientCase` to the day's `patients` and its text to
 `src/i18n/et/content/d<N>.ts`. Use `t('d<N>.<name>.…')` for every visible string.
 
+## Adding a rule
+
+Add it to the day's `RULES_D<N>` and its text to `src/i18n/et/content/d<N>.ts`. Then give its key one or more topics in
+`src/content/ruleTopics.ts`, so the rulebook's topic filters show it (`tests/ruleTopics.test.ts` fails otherwise).
+New rules appear under „Täna uus" on their day by themselves. If the rule has an official source, add the page to
+`src/content/realLife.ts` (only pages you have opened and checked).
+
 ## Adding a recurring character (arc)
 
 1. Copy an existing folder, e.g. `src/content/arcs/lisete/`.
