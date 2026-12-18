@@ -39,7 +39,7 @@ export const en: Record<keyof typeof source, string> = {
   'tanel.d26.wants': 'sick note',
   'tanel.d26.lines.0': 'Hello. You probably don’t remember me. Tanel, from MegaClinic. I rang you once.',
   'tanel.d26.lines.1': 'I can’t sleep. Every time the screen says “approve”, I think: what if it’s wrong again? I filled in the questionnaire in the waiting room.',
-  'tanel.d26.estq.title': 'EST-Q2 questionnaire (filled in in the waiting room)',
+  'tanel.d26.estq.title': 'EST-Q2 questionnaire (completed in the waiting room)',
   'tanel.d26.estq.depLabel': 'Depression',
   'tanel.d26.estq.dep': '9 points (cut-off 12)',
   'tanel.d26.estq.arevLabel': 'Anxiety',

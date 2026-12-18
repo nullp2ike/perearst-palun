@@ -230,7 +230,7 @@ export const ui = {
   'inbox.closing': 'Kell on {time}. Kirjad on vastatud — võite koju minna.',
   'inbox.closingLate': 'Kell on {time}. Arvutis on veel kirju: {n}. Võite jääda hiljaks või jätta homseks — siis tulevad nad ise kohale.',
   'inbox.beforeLeave': 'Oodake, arvutisse tuleb veel üks kiri.',
-  'inbox.lateNote': 'Kell on üle nelja. Kodus ootavad. (Väsimus +{b})',
+  'inbox.lateNote': 'Tööaeg on läbi. Kodus ootavad. (Väsimus +{b})',
   'inbox.channel.padi': '💻 PADI · patsiendi pöördumine',
   'inbox.channel.epost': '✉ E-post · saatjat ei ole tuvastatud',
   'inbox.channel.ekonsult': '🩺 E-konsultatsioon · eriarsti vastus',

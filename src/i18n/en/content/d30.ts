@@ -28,7 +28,7 @@ export const d30: Record<keyof typeof source, string> = {
   'd30.aili.documents.1.fields.3.value': '15 points (cut-off 12)',
   'd30.aili.documents.1.fields.4.label': 'Suicidal thoughts',
   'd30.aili.documents.1.fields.4.value': 'No',
-  'd30.aili.documents.1.title': 'EST-Q2 questionnaire (filled in in the waiting room)',
+  'd30.aili.documents.1.title': 'EST-Q2 questionnaire (completed in the waiting room)',
   'd30.aili.documents.2.reason': 'Exhaustion',
   'd30.aili.exam.vererohk.result': '136/84 mmHg',
   'd30.aili.exam.kraadiklaas.result': '36.6 °C',

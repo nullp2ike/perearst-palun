@@ -1,10 +1,17 @@
 // Keele valik: esimesel käivitusel terve ekraan, tiitlis väike lüliti. Sisu tõlgitakse mooduli laadimisel, seega uus keel vajab lehe uuesti laadimist.
-import { getLocale, LOCALES, setLocale } from '../i18n';
+import { getLocale, LOCALES, localeSaved, setLocale } from '../i18n';
 import { el, esc } from '../ui';
 
 function choose(code: string): boolean {
   const changed = code !== getLocale();
   setLocale(code);
+  if (!localeSaved(code)) {
+    // Brauser ei salvesta (nt privaatrežiim): keel jääb aadressiribale.
+    const url = new URL(location.href);
+    url.searchParams.set('lang', code);
+    location.href = url.toString();
+    return true;
+  }
   if (changed) location.reload();
   return changed;
 }

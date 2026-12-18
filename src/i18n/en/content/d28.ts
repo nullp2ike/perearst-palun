@@ -150,7 +150,7 @@ export const d28: Record<keyof typeof source, string> = {
   'd28.mart.documents.1.fields.3.value': '9 points (cut-off 12)',
   'd28.mart.documents.1.fields.4.label': 'Suicidal thoughts',
   'd28.mart.documents.1.fields.4.value': 'No',
-  'd28.mart.documents.1.title': 'EST-Q2 questionnaire (filled in in the waiting room)',
+  'd28.mart.documents.1.title': 'EST-Q2 questionnaire (completed in the waiting room)',
   'd28.mart.documents.2.reason': 'Exhaustion',
   'd28.mart.exam.vererohk.result': '126/80 mmHg',
   'd28.mart.exam.kraadiklaas.result': '36.5 °C',

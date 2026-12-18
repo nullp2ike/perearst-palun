@@ -19,24 +19,42 @@ export const LOCALES: Record<string, { name: string; flag: string; tag: string; 
 const LANG_KEY = 'perearst-palun-lang';
 export const DEFAULT_LOCALE = 'et';
 
-function initialLocale(): string {
+/** Keel aadressiribalt (`?lang=en`): varuvariant, kui brauser ei luba valikut salvestada. */
+function urlLocale(): string | undefined {
+  try {
+    const lang = new URLSearchParams(globalThis.location?.search ?? '').get('lang');
+    return lang && lang in LOCALES ? lang : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function savedLocale(): string | undefined {
   try {
     const saved = globalThis.localStorage?.getItem(LANG_KEY);
-    if (saved && saved in LOCALES) return saved;
+    return saved && saved in LOCALES ? saved : undefined;
   } catch {
-    /* localStorage puudub (testid, privaatrežiim) */
+    return undefined; /* localStorage puudub (testid, privaatrežiim) */
   }
-  return DEFAULT_LOCALE;
+}
+
+function initialLocale(): string {
+  return urlLocale() ?? savedLocale() ?? DEFAULT_LOCALE;
 }
 
 /** Kas mängija on keele juba valinud (esimesel käivitusel küsitakse). */
 export function hasChosenLocale(): boolean {
   try {
-    const saved = globalThis.localStorage?.getItem(LANG_KEY);
-    return !!saved && saved in LOCALES;
+    if (urlLocale()) return true;
+    return !!globalThis.localStorage && !!savedLocale();
   } catch {
     return true;
   }
+}
+
+/** Kas valik jäi brauserisse alles (muidu tuleb keel aadressiribale panna). */
+export function localeSaved(code: string): boolean {
+  return savedLocale() === code;
 }
 
 let locale = initialLocale();

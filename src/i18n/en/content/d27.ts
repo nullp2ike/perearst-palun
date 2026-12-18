@@ -119,7 +119,7 @@ export const d27: Record<keyof typeof source, string> = {
   'd27.tonis.documents.1.fields.3.value': '16 points (cut-off 12)',
   'd27.tonis.documents.1.fields.4.label': 'Suicidal thoughts',
   'd27.tonis.documents.1.fields.4.value': 'No',
-  'd27.tonis.documents.1.title': 'EST-Q2 questionnaire (filled in in the waiting room)',
+  'd27.tonis.documents.1.title': 'EST-Q2 questionnaire (completed in the waiting room)',
   'd27.tonis.documents.2.reason': 'Exhaustion',
   'd27.tonis.exam.vererohk.result': '144/90 mmHg',
   'd27.tonis.exam.kraadiklaas.result': '36.6 °C',

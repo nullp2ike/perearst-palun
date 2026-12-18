@@ -69,3 +69,17 @@ describe('ingliskeelne mäng', () => {
     expect(foreignLanguage({ language: 'inglise' })).toBe('inglise');
   });
 });
+
+describe('keel ilma salvestuseta', () => {
+  it('kui brauser ei salvesta, jääb keel aadressiribale', () => {
+    const loc = { href: 'http://x/perearst-palun/', search: '', reload };
+    vi.stubGlobal('location', loc);
+    const setItem = vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
+      throw new Error('quota');
+    });
+    languageSwitch().querySelector<HTMLButtonElement>('[data-lang="en"]')!.click();
+    expect(loc.href).toBe('http://x/perearst-palun/?lang=en');
+    expect(reload).not.toHaveBeenCalled();
+    setItem.mockRestore();
+  });
+});
