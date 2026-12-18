@@ -1,6 +1,6 @@
 import { makeIdCode, type Sex } from '../rules/idCode';
-import type { DayContent, DocField, Document, Look } from './types';
-import { t } from '../i18n';
+import type { DayContent, DocField, Document, Language, Look } from './types';
+import { getLocale, t } from '../i18n';
 
 export interface IdOpts {
   name: string;
@@ -47,8 +47,15 @@ export function withStartDates(day: DayContent): DayContent {
   return day;
 }
 
+/**
+ * Keel, mida mängija ei mõista: inglise keelt rääkiv patsient on ingliskeelses mängus tavaline patsient
+ * (tõlki pole vaja, tõlget ei näidata).
+ */
+export const foreignLanguage = (c: { language?: Language } | null | undefined): Language | undefined =>
+  c?.language === 'inglise' && getLocale() === 'en' ? undefined : c?.language;
+
 /** Töövõimetus- või hoolduslehe taotlus (algab visiidi päeval), mitte muu avaldus. */
-export const isSickNote = (d: Document): boolean => d.kind === 'avaldus' && (d.title.startsWith(t('doc.sickTitle')) || /hooldusleh/i.test(d.title));
+export const isSickNote = (d: Document): boolean => d.kind === 'avaldus' && (d.title.startsWith(t('doc.sickTitle')) || /hooldusleh|carer’s leave/i.test(d.title));
 
 export function sickNote(name: string, reason: string, days: number, extra: DocField[] = []): Document {
   return {

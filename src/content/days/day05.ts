@@ -278,7 +278,7 @@ export const day05: DayContent = {
     },
     {
       id: 'd5-kristjan',
-      name: 'Kristjan (MegaKliinik)',
+      name: `Kristjan (${t('art.mega')})`,
       look: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#e0218a', glasses: true },
       wants: t('d5.kristjan.wants'),
       lines: [

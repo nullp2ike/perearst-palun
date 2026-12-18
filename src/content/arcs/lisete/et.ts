@@ -109,5 +109,5 @@ export const et = {
   'lisete.d17.wrongReason': 'Lisete on 6, palavik, valged katud, köha pole ja streptotest on positiivne = angiin. Hooldusleht ja antibiootikum olid vajalikud.',
   'lisete.d17.reply.kinnita': 'Aitäh. Lisete, mis me ütleme? — Aitäh. Kas ma saan nüüd jäätist? — Ei saa. — Okei.',
   'lisete.d17.reply.keeldu': 'Aga tal on ju katud… Ma olen nüüd see isa, kes ei lähe tööle. Ja te ütlete ei?',
-  'lisete.fate7': 'Lisete läks kooli. Marek jääb nüüd iga kord haige lapsega koju ja ütleb ülemusele: „Perearst ütles." Ülemus sai vahepeal ise isaks ja ütleb nüüd sama.',
+  'lisete.fate7': 'Lisete läks kooli. Marek jääb nüüd iga kord haige lapsega koju ja ütleb ülemusele: „Perearst ütles." Ülemusel sündis vahepeal veel üks laps ja ta ütleb nüüd sama.',
 };

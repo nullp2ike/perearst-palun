@@ -2,6 +2,7 @@
 import type { ConditionId } from '../content/mentalHealth';
 import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply } from '../content/types';
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
+import { foreignLanguage } from '../content/helpers';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
 import { DAYS } from '../content/days';
@@ -504,9 +505,10 @@ export class DaySession {
 
   /** Kes saaks praeguse patsiendi jutu tõlkida. `undefined`, kui patsient räägib eesti keelt. */
   get translator(): Translator | undefined {
-    if (!this.current?.language) return undefined;
+    const lang = foreignLanguage(this.current);
+    if (!lang) return undefined;
     if (this.maieLeft) return 'telefon';
-    return this.current.language === 'vene' ? 'maie' : 'lapselaps';
+    return lang === 'vene' ? 'maie' : 'lapselaps';
   }
 
   get translateCost(): number {
@@ -614,7 +616,7 @@ export class DaySession {
    */
   giftRemark(): string | undefined {
     const c = this.current;
-    if (!c || this.isMessage || c.bribe || c.language || c.companion || c.correct.includes('kiirabi') || c.condition) return undefined;
+    if (!c || this.isMessage || c.bribe || foreignLanguage(c) || c.companion || c.correct.includes('kiirabi') || c.condition) return undefined;
     const g = this.result.gifts?.find((x) => x.remark && x.from !== c.name && !this.remarked.has(x));
     if (!g) return undefined;
     this.remarked.add(g);
@@ -695,7 +697,7 @@ export class DaySession {
     if (o.ending) this.s.pendingEnding = o.ending;
     this.spend(call.cost ?? COST.phone);
     // Õhtul peab aru saama, millele vastati: kõne sisu ja sinu vastus (ilma vastuse enda jutumärkideta).
-    this.result.log.push(t('call.log', { topic: call.topic, answer: o.label.replace(/^„|"$/g, '') }));
+    this.result.log.push(t('call.log', { topic: call.topic, answer: o.label.replace(/^[„“]|["”]$/g, '') }));
     if (o.endsDay) this.leaveEarly();
     return o;
   }

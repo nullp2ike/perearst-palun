@@ -1,5 +1,7 @@
 // Sissejuhatuse kaadrid (SVG, viewBox 0 0 400 240). Liikumine on CSS-is (`.intro-film`), klassid algavad `in-`.
 
+import { t } from '../i18n';
+
 const W = 400;
 const H = 240;
 const svg = (body: string, defs = '') => `<svg class="in-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
@@ -25,7 +27,7 @@ function practice(x: number, y: number, s = 1, lit = 'in-win'): string {
   return `<g transform="translate(${x} ${y}) scale(${s})">
     <rect x="0" y="40" width="150" height="80" fill="#efe1bf" stroke="#b79d6c" stroke-width="1.2"/>
     <path d="M-8 42 L75 0 L158 42 Z" fill="#6f4b3a"/><path d="M-8 42 L75 0 L158 42" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
-    <rect x="30" y="46" width="90" height="13" rx="2" fill="#4c705d"/><text x="75" y="55.5" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" letter-spacing=".5">PEREARSTIKESKUS</text>
+    <rect x="30" y="46" width="90" height="13" rx="2" fill="#4c705d"/><text x="75" y="55.5" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" letter-spacing=".5">${t('art.practice')}</text>
     ${win(12, 68, 0)}${win(42, 68, 1)}${win(96, 68, 2)}${win(122, 68, 3)}
     <rect x="66" y="78" width="20" height="42" fill="#6f4b3a"/><circle cx="82" cy="100" r="1.5" fill="#e8b54a"/>
     <rect x="60" y="118" width="32" height="4" fill="#cfc4b0"/>
@@ -57,7 +59,7 @@ export function shotMove(): string {
     <path d="M0 178 Q110 156 210 172 T400 164 V240 H0 Z" fill="#f3f6fa"/>
     <path d="M-10 214 Q200 186 410 206" stroke="#5d626c" stroke-width="18" fill="none"/>
     <path d="M-10 214 Q200 186 410 206" stroke="#fff" stroke-width="1.6" stroke-dasharray="10 12" fill="none" opacity=".8"/>
-    <g class="in-sign"><rect x="300" y="150" width="3" height="40" fill="#777"/><rect x="270" y="134" width="62" height="20" rx="2" fill="#2e5fa8" stroke="#fff" stroke-width="1.5"/><text x="301" y="148" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">VÄIKELINN</text></g>
+    <g class="in-sign"><rect x="300" y="150" width="3" height="40" fill="#777"/><rect x="270" y="134" width="62" height="20" rx="2" fill="#2e5fa8" stroke="#fff" stroke-width="1.5"/><text x="301" y="148" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">${t('art.town')}</text></g>
     <g class="in-car">
       <g class="in-bounce">
         <rect x="14" y="-26" width="34" height="8" rx="2" fill="#3b4250"/>
@@ -91,7 +93,7 @@ export function shotPractice(): string {
 /** 3. MegaKliinik: roosa maja kerkib üle tee, siis apteek, kino ja äpp. */
 export function shotMega(): string {
   const pop = (x: number, y: number, label: string, icon: string, i: number) =>
-    `<g class="in-pop" style="animation-delay:${2.2 + i * 0.7}s;transform-origin:${x + 30}px ${y + 30}px"><rect x="${x}" y="${y}" width="60" height="44" rx="6" fill="#fff" stroke="#e0218a" stroke-width="2.5"/><text x="${x + 30}" y="${y + 23}" text-anchor="middle" font-size="16">${icon}</text><text x="${x + 30}" y="${y + 38}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#e0218a">${label}</text></g>`;
+    `<g class="in-pop" style="animation-delay:${2.2 + i * 0.7}s;transform-origin:${x + 30}px ${y + 30}px"><rect x="${x}" y="${y}" width="60" height="44" rx="6" fill="#fff" stroke="#e0218a" stroke-width="2.5"/><text x="${x + 30}" y="${y + 23}" text-anchor="middle" font-size="16">${icon}</text><text x="${x + 30}" y="${y + 38}" text-anchor="middle" font-size="${Math.min(7.5, 88 / label.length).toFixed(1)}" font-weight="800" fill="#e0218a">${label}</text></g>`;
   return svg(
     `<rect width="${W}" height="${H}" fill="#f3d9e4"/>
     <path d="M0 196 H400 V240 H0Z" fill="#e8eef4"/><path d="M0 204 H400" stroke="#bbb" stroke-width="10"/>
@@ -100,11 +102,11 @@ export function shotMega(): string {
       <rect x="190" y="40" width="190" height="158" fill="#e0218a"/>
       ${Array.from({ length: 4 }, (_, r) => Array.from({ length: 6 }, (_, c) => `<rect x="${202 + c * 29}" y="${72 + r * 26}" width="20" height="16" fill="#ffd1ea" opacity=".85"/>`).join('')).join('')}
       <rect x="190" y="40" width="190" height="24" fill="#b5156d"/>
-      <text x="285" y="57" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" letter-spacing="1">MegaKliinik</text>
+      <text x="285" y="57" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" letter-spacing="1">${t('art.mega')}</text>
       <rect x="265" y="170" width="40" height="28" fill="#ffd1ea"/>
     </g>
     <path class="in-shadow" d="M190 198 L18 198 L18 150 L190 120Z" fill="#7a0d4a"/>
-    ${pop(10, 18, 'MegaApteek', '💊', 0)}${pop(76, 18, 'MegaKino', '🎬', 1)}${pop(142, 18, 'MegaÄpp', '📱', 2)}`,
+    ${pop(10, 18, t('art.pharmacy'), '💊', 0)}${pop(76, 18, t('art.cinema'), '🎬', 1)}${pop(142, 18, t('art.app'), '📱', 2)}`,
   );
 }
 
@@ -144,7 +146,7 @@ export function shotMap(): string {
     ${dots}
     <circle class="in-home-ring" cx="${hx}" cy="${hy}" r="9" fill="none" stroke="#4c705d" stroke-width="2.5"/>
     <circle class="in-home" cx="${hx}" cy="${hy}" r="5.5" fill="#4c705d" stroke="#fff" stroke-width="1.5"/>
-    <g class="in-home-label"><rect x="${Number(hx) - 92}" y="${Number(hy) + 8}" width="74" height="16" rx="3" fill="#fff"/><text x="${Number(hx) - 55}" y="${Number(hy) + 19.5}" text-anchor="middle" font-size="9" font-weight="800" fill="#4c705d">Sinu praksis</text></g>`,
+    <g class="in-home-label"><rect x="${Number(hx) - 92}" y="${Number(hy) + 8}" width="74" height="16" rx="3" fill="#fff"/><text x="${Number(hx) - 55}" y="${Number(hy) + 19.5}" text-anchor="middle" font-size="9" font-weight="800" fill="#4c705d">${t('art.yours')}</text></g>`,
   );
 }
 
@@ -169,7 +171,7 @@ export function shotToompea(): string {
     <path d="M60 92 L135 70 L210 92Z" fill="#8f5d55"/>
     ${Array.from({ length: 7 }, (_, i) => `<rect x="${70 + i * 19}" y="104" width="9" height="16" fill="#fff6ef"/><rect x="${70 + i * 19}" y="128" width="9" height="16" fill="#fff6ef"/>`).join('')}
     </g>
-    <g class="in-cal"><rect x="232" y="22" width="56" height="62" rx="4" fill="#fff" stroke="#c4473a" stroke-width="2"/><rect x="232" y="22" width="56" height="16" rx="4" fill="#c4473a"/><text x="260" y="34" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">JAANUAR</text><text x="260" y="72" text-anchor="middle" font-size="30" font-weight="900" fill="#2c2a26">29</text></g>
+    <g class="in-cal"><rect x="232" y="22" width="56" height="62" rx="4" fill="#fff" stroke="#c4473a" stroke-width="2"/><rect x="232" y="22" width="56" height="16" rx="4" fill="#c4473a"/><text x="260" y="34" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">${t('art.january')}</text><text x="260" y="72" text-anchor="middle" font-size="30" font-weight="900" fill="#2c2a26">29</text></g>
     <g class="in-hall"><path d="M226 228 A74 48 0 0 1 374 228" fill="#f7f1e3" stroke="#b9a77a"/>${seats}</g>`,
   );
 }

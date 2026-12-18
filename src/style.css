@@ -770,3 +770,10 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 @media (prefers-reduced-motion: reduce) {
   .intro-film *, .intro-film { animation-duration: .01s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
 }
+
+/* Keele valik */
+.lang-head { font-size: 20px; margin: 18px 0 6px; }
+.lang-btns .btn { min-width: 200px; }
+.mobile .lang-btns .btn { min-width: 0; flex: 1; }
+.lang-switch { display: flex; gap: 6px; justify-content: center; margin: 4px 0 8px; }
+.lang-switch .btn[aria-pressed='true'], .lang-btns .btn[aria-pressed='true'] { outline: 2px solid var(--green-d); }

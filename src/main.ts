@@ -11,7 +11,8 @@ import { runHearing } from './scenes/hearing';
 import { needsAudit } from './rules/audit';
 import { HEARING_DAY } from './rules/hearing';
 import { clearSave, clearSnapshots, load, newGame, randomSeed, restoreSnapshot, save, saveSnapshot, snapshotDays, type GameState } from './state/gameState';
-import { getLocale, t } from './i18n';
+import { hasChosenLocale, localeTag, t } from './i18n';
+import { runLanguagePick } from './scenes/language';
 import type { DebugStart } from './debug/types';
 import { dayStyle, initAudio, music, sfx } from './audio';
 import { ENDINGS } from './content/endings';
@@ -19,7 +20,7 @@ import { ENDINGS } from './content/endings';
 const DESKTOP = { w: 1280, h: 760 };
 const MOBILE_W = 420;
 const stage = document.getElementById('stage')!;
-document.documentElement.lang = getLocale();
+document.documentElement.lang = localeTag();
 document.title = t('app.title');
 document.getElementById('rotate')!.textContent = t('app.rotate');
 let scale = 1;
@@ -187,6 +188,8 @@ async function main() {
   if (params.has('audit')) await previewAudit();
   const day = Number(params.get('paev'));
   if (day >= 1 && day <= DAYS.length) await previewDay(day);
+  // Esimesel käivitusel küsitakse keelt (vahetus laeb lehe uuesti, siis seda enam ei küsita).
+  if (!hasChosenLocale()) await runLanguagePick(stage);
   for (;;) {
     const saved = load();
     music('intro', 0);

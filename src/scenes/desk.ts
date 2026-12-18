@@ -14,9 +14,10 @@ import { LATE_BURNOUT } from '../rules/inbox';
 import { AI_FEE, AI_FROM_DAY } from '../rules/ai';
 import { realLifeFor } from '../content/realLife';
 import { DAYS } from '../content/days';
+import { foreignLanguage } from '../content/helpers';
 import { type RuleTopic, TOPIC_ORDER, topicLabel, topicsOf } from '../content/ruleTopics';
 import type { GameState } from '../state/gameState';
-import { bringToFront, clockWords, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
+import { bringToFront, clockWords, el, esc, fmtClock, fmtMoney, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
@@ -183,7 +184,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       waitingBtn?.toggleAttribute('disabled', !ses.canReschedule);
       listEl.textContent = String(s.listSize);
       if (budgetEl) {
-        budgetEl.textContent = `${s.budget} €`;
+        budgetEl.textContent = fmtMoney(s.budget);
         budgetEl.classList.toggle('neg', s.budget < 0);
       }
       if (vaccinesEl) {
@@ -220,6 +221,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const name = label ?? { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: maieLeft ? t('desk.agencyNurse') : t('desk.nurse') }[who];
       // Võõrkeelse rea silt on originaalkeeles: eestikeelne silt reedaks tähenduse enne tõlkimist.
       const inner = fact ? `<span class="fact" data-fact="${fact}" data-label="${esc(translation ? text : (factLabel ?? text))}">${esc(text)}</span>` : esc(text);
+      if (!foreignLanguage(current)) translation = undefined;
       const foreign = translation ? ` lang="${current?.language === 'vene' ? 'ru' : 'en'}"` : '';
       const line = el(`<div class="line line-${who}">${name ? `<b>${esc(name)}:</b> ` : ''}${translation ? `<span${foreign}>${inner}</span><div class="tr">${esc(translation)}</div>` : inner}</div>`);
       dialog.appendChild(line);
@@ -661,7 +663,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       portrait.classList.add('enter');
       const { returning } = arrival;
       const rebooked = ses.waitedDays(current) > 0;
-      nameplate.innerHTML = `${current.walkIn ? `<span class="badge-walkin">${esc(t('walkin.badge'))}</span> ` : ''}${rebooked ? `<span class="badge-walkin">${esc(t('reschedule.badge'))}</span> ` : ''}${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(current.companion ? t('desk.withCompanion', { name: current.name, companion: current.companion, wants: current.wants }) : t('desk.wants', { name: current.name, wants: current.wants }))}${current.language ? ` <span class="badge-lang">${esc(t(`desk.lang.${current.language}`))}</span>` : ''}`;
+      nameplate.innerHTML = `${current.walkIn ? `<span class="badge-walkin">${esc(t('walkin.badge'))}</span> ` : ''}${rebooked ? `<span class="badge-walkin">${esc(t('reschedule.badge'))}</span> ` : ''}${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(current.companion ? t('desk.withCompanion', { name: current.name, companion: current.companion, wants: current.wants }) : t('desk.wants', { name: current.name, wants: current.wants }))}${foreignLanguage(current) ? ` <span class="badge-lang">${esc(t(`desk.lang.${current.language!}`))}</span>` : ''}`;
       dialog.innerHTML = '';
       dialog.classList.remove('translated');
       hud();

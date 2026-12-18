@@ -1,5 +1,5 @@
 import { emptyMonth, type GameState, type MonthStats } from '../state/gameState';
-import { t } from '../i18n';
+import { localeTag, t } from '../i18n';
 
 /**
  * Perearsti raha tuleb Tervisekassast kuu kaupa, mitte visiidi eest (patsient visiidi eest ei maksa).
@@ -36,7 +36,7 @@ export function dailyIncome(s: GameState, i: Income): LedgerLine[] {
   if (i.extraPay) lines.push({ id: 'lisatasu', label: t('ledger.epidemicPay'), amount: i.extraPay });
   if (i.quality) {
     const m = i.quality.month;
-    const month = new Date(i.quality.date).toLocaleString('et-EE', { month: 'long' });
+    const month = new Date(i.quality.date).toLocaleString(localeTag(), { month: 'long' });
     const share = m.seen ? Math.round((100 * m.correct) / m.seen) : 0;
     lines.push({ id: 'kvaliteet', label: t('ledger.quality', { month, share, prevention: m.prevention, violations: m.violations }), amount: qualityBonus(m) });
   }

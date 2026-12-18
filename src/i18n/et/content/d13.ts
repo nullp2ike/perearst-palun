@@ -145,7 +145,7 @@ export const d13 = {
   'd13.oskar.followUps.1.question': 'Kas teil on köha?',
   'd13.oskar.followUps.1.answer': 'Natuke. Rattaga sõites tuleb rohkem.',
   'd13.oskar.followUps.2.question': 'Kas olete juba kodus puhanud?',
-  'd13.oskar.followUps.2.answer': 'Ei, ma tulin otse marsruudilt. Pakk on veel autos.',
+  'd13.oskar.followUps.2.answer': 'Ei, ma tulin otse marsruudilt. Pakk on veel rattakastis.',
   'd13.oskar.wrongReason': 'Palavik alla 38 °C, punane kurk, kopsud puhtad = viirusnakkus, leht oli õigustatud.',
   'd13.oskar.reply.kinnita': 'Aitäh. Lähen viin paki ära ja siis magama.',
   'd13.oskar.reply.keeldu': 'Okei, sõidan edasi. Köhin kõigile pakkidele peale.',

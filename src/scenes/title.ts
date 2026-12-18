@@ -6,6 +6,7 @@ import { resolveFates } from '../content/fates';
 import type { GameState } from '../state/gameState';
 import { el, esc, fmtMoney, modal } from '../ui';
 import { t } from '../i18n';
+import { languageSwitch } from './language';
 import type { DebugStart } from '../debug/types';
 import { DOCTOR_LOOKS } from '../content/doctor';
 
@@ -33,6 +34,7 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
             <button class="btn btn-big btn-new">${esc(t('title.new'))}</button>
           </div>
           <div class="snd-slot"></div>
+          <div class="lang-slot"></div>
           <button type="button" class="btn btn-small btn-intro">${esc(t('intro.replay'))}</button>
           <p class="muted small">${esc(t('title.disclaimer'))}</p>
           <details class="debug-panel"><summary>${esc(t('debug.title'))}</summary><div class="debug-body muted small">${esc(t('debug.loading'))}</div></details>
@@ -40,6 +42,7 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
       </div>`);
     root.appendChild(scene);
     scene.querySelector('.snd-slot')!.replaceWith(soundToggles());
+    scene.querySelector('.lang-slot')!.replaceWith(languageSwitch());
     scene.querySelector('.btn-intro')!.addEventListener('click', () => void runIntro(root));
     /** Uue mängu alguses valib mängija, milline arst välja näeb (pilt õhtul kodus). „Tagasi" jääb tiitlisse. */
     const start = () => {

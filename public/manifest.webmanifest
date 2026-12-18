@@ -1,7 +1,7 @@
 {
   "name": "Perearst, palun",
   "short_name": "Perearst",
-  "description": "Videomäng väikesest perearstipraksisest suures süsteemis.",
+  "description": "Videomäng väikesest perearstipraksisest suures süsteemis. A video game about a small family practice in a big system.",
   "lang": "et",
   "start_url": "./",
   "scope": "./",

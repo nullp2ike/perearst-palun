@@ -1,4 +1,4 @@
-import { t } from './i18n';
+import { getLocale, t } from './i18n';
 
 export function esc(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -11,7 +11,8 @@ export function el<T extends HTMLElement = HTMLElement>(html: string): T {
 }
 
 export function fmtMoney(n: number): string {
-  return `${n < 0 ? '−' : ''}${Math.abs(n)} €`;
+  const sign = n < 0 ? '−' : '';
+  return getLocale() === 'en' ? `${sign}€${Math.abs(n)}` : `${sign}${Math.abs(n)} €`;
 }
 
 /** Kellaaeg sõnadega, nagu öeldakse („Kell on neli"); poole tunni pealt numbritega („Kell on 15:30"). */

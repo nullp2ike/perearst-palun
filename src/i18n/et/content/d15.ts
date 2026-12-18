@@ -28,7 +28,7 @@ export const d15 = {
   'd15.ilse.exam.kraadiklaas.result': '36,5 °C',
   'd15.ilse.exam.vererohk.result': '132/80 mmHg',
   'd15.ilse.followUps.0.question': 'Kas teil on praegu haigusnähte?',
-  'd15.ilse.followUps.0.answer': 'Ei. Ainult vanadus. Kaks nädalat vana vanadus.',
+  'd15.ilse.followUps.0.answer': 'Ei. Ainult vanadus. Kolm nädalat vana vanadus.',
   'd15.ilse.followUps.1.question': 'Kas olete varem vaktsineerinud?',
   'd15.ilse.followUps.1.answer': 'Apteegis, omal kulul. Ma olen alati olnud ettevaatlik ja vaene.',
   'd15.ilse.followUps.2.question': 'Kas teil on allergiaid?',

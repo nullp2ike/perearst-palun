@@ -2,9 +2,9 @@
 export const et = {
   // Tõendid
   'hearing.ev.mrt.title': 'MRT saatekiri nohu peale',
-  'hearing.ev.mrt.desc': 'Marta Silla MegaKliiniku leht: tavalise külmetuse peale MRT ja 240 € arve.',
+  'hearing.ev.mrt.desc': 'Marta Silla MegaKliiniku leht: tavalise külmetuse peale MRT ja 248 € arve.',
   'hearing.ev.ennetus.title': '„Ennetusplaan" terve inimese jaoks',
-  'hearing.ev.ennetus.desc': 'Kristel Mõttuse plaan: kuus eriarsti ja kolm uuringut kaebusteta patsiendile — Tervisekassa kulul.',
+  'hearing.ev.ennetus.desc': 'Kristel Mõttuse plaan: kaks eriarsti ja kolm uuringut kaebusteta patsiendile — Tervisekassa kulul.',
   'hearing.ev.apteek.title': 'MegaApteegi sisememo',
   'hearing.ev.apteek.desc': 'Laost pildistatud memo: arstid peavad suunama retseptid keti apteeki, plaan on kuu kaupa.',
   'hearing.ev.kuusk.title': 'Dr. Kuuse tunnistus',

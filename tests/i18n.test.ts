@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { LOCALES, t, type TKey } from '../src/i18n';
 import { et } from '../src/i18n/et';
+import { en } from '../src/i18n/en';
 
-const SOURCES = import.meta.glob<string>(['../src/**/*.ts', '!../src/i18n/**', '!../src/**/et.ts'], { query: '?raw', import: 'default', eager: true });
+const SOURCES = import.meta.glob<string>(['../src/**/*.ts', '!../src/i18n/**', '!../src/**/et.ts', '!../src/**/en.ts'], { query: '?raw', import: 'default', eager: true });
 
 describe('i18n', () => {
   it('interpoleerib kohatäited', () => {
@@ -25,4 +26,39 @@ describe('i18n', () => {
     const unused = (Object.keys(et) as TKey[]).filter((k) => !code.includes(`'${k}'`) && !dynamic.some((p) => k.startsWith(p)));
     expect(unused).toEqual([]);
   });
+
+  describe('inglise keel', () => {
+    const keys = Object.keys(et) as TKey[];
+    const holes = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+    const tags = (s: string) => [...s.matchAll(/<\/?([a-z]+)/g)].map((m) => m[0]).sort();
+
+    it('igal võtmel on tekst', () => {
+      for (const k of keys) expect(en[k]?.trim(), k).toBeTruthy();
+    });
+
+    it('kohatäited ja märgistus on samad', () => {
+      for (const k of keys) {
+        expect(holes(en[k]), k).toEqual(holes(et[k]));
+        if (k.endsWith('_html')) expect(tags(en[k]), k).toEqual(tags(et[k]));
+      }
+    });
+
+    it('eesti keelt pole sisse jäänud (peale nimede ja algkeelsete repliikide)', () => {
+      // Väiketähega sõna eesti täpitähtedega on tõlkimata jäänud sõna. Nimed algavad suure tähega.
+      const ALLOWED = new Set(['kama', 'õ', 'ä', 'ö', 'ü']);
+      const bad: string[] = [];
+      for (const k of keys) {
+        if (en[k] === et[k]) continue; // algkeelne repliik (vene, inglise) või nimi
+        for (const w of en[k].match(/[\p{L}’'-]*[õäöüšž][\p{L}’'-]*/gu) ?? [])
+          if (w[0] === w[0].toLowerCase() && !ALLOWED.has(w)) bad.push(`${k}: ${w}`);
+      }
+      expect(bad).toEqual([]);
+    });
+
+    it('jutumärgid on ingliskeelsed', () => {
+      const bad = keys.filter((k) => en[k] !== et[k] && /„/.test(en[k]));
+      expect(bad).toEqual([]);
+    });
+  });
 });
+

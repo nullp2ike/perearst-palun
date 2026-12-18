@@ -1,4 +1,5 @@
 import { et } from './et';
+import { en } from './en';
 
 /**
  * Tõlkevõtmed. Eesti keel on lähtekeel: iga võti peab olema `et` sõnastikus.
@@ -10,8 +11,9 @@ export type Translations = Record<TKey, string>;
 /** Mittetäielik tõlge: puuduvad võtmed kuvatakse eesti keeles. */
 export type PartialTranslations = Partial<Translations>;
 
-export const LOCALES: Record<string, { name: string; dict: PartialTranslations }> = {
-  et: { name: 'Eesti', dict: et },
+export const LOCALES: Record<string, { name: string; flag: string; tag: string; dict: PartialTranslations }> = {
+  et: { name: 'Eesti keel', flag: '🇪🇪', tag: 'et-EE', dict: et },
+  en: { name: 'English', flag: '🇬🇧', tag: 'en-GB', dict: en },
 };
 
 const LANG_KEY = 'perearst-palun-lang';
@@ -27,11 +29,26 @@ function initialLocale(): string {
   return DEFAULT_LOCALE;
 }
 
+/** Kas mängija on keele juba valinud (esimesel käivitusel küsitakse). */
+export function hasChosenLocale(): boolean {
+  try {
+    const saved = globalThis.localStorage?.getItem(LANG_KEY);
+    return !!saved && saved in LOCALES;
+  } catch {
+    return true;
+  }
+}
+
 let locale = initialLocale();
 let dict: PartialTranslations = LOCALES[locale].dict;
 
 export function getLocale(): string {
   return locale;
+}
+
+/** BCP 47 keelesilt (Intl ja `<html lang>`). */
+export function localeTag(): string {
+  return LOCALES[locale].tag;
 }
 
 /**
