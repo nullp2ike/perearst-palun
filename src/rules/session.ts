@@ -608,11 +608,11 @@ export class DaySession {
 
   /**
    * Laual olev kink jääb järgmistele patsientidele silma: igast kingist räägib üks patsient (mitte see, kes ise kingi
-   * tõi, mitte kiirabi- ega kriisipatsient, mitte kiri). Tagastab, mida ta ütleb.
+   * tõi, mitte võõrkeelne, mitte saatjaga tulnud (laps), mitte kiirabi- ega kriisipatsient, mitte kiri). Tagastab, mida ta ütleb.
    */
   giftRemark(): string | undefined {
     const c = this.current;
-    if (!c || this.isMessage || c.bribe || c.correct.includes('kiirabi') || c.condition) return undefined;
+    if (!c || this.isMessage || c.bribe || c.language || c.companion || c.correct.includes('kiirabi') || c.condition) return undefined;
     const g = this.result.gifts?.find((x) => x.remark && x.from !== c.name && !this.remarked.has(x));
     if (!g) return undefined;
     this.remarked.add(g);

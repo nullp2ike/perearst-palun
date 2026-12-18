@@ -47,6 +47,19 @@ describe('kingid laual', () => {
     expect(ses.giftRemark()).toBeUndefined();
   });
 
+  it('võõrkeelne patsient ja saatjaga laps kingist eesti keeles ei räägi', () => {
+    const foreign = all.find((p) => p.language && !p.bribe && !p.ifFlag && !p.walkIn)!;
+    const child = all.find((p) => p.companion && !p.bribe && !p.ifFlag && !p.walkIn && !p.language)!;
+    for (const other of [foreign, child]) {
+      const ses = session([giver, other]);
+      ses.next();
+      ses.takeBribe();
+      ses.decide(giver.correct[0], giver.diagnosis);
+      ses.next();
+      expect(ses.giftRemark(), other.id).toBeUndefined();
+    }
+  });
+
   it('kiirabi vajav patsient kingist ei räägi', () => {
     const urgent = all.find((p) => p.correct.includes('kiirabi') && !p.ifFlag && !p.walkIn)!;
     const ses = session([giver, urgent]);

@@ -67,7 +67,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="blotter" aria-hidden="true">${blotterSvg()}</div>
           <div class="desk-props" aria-hidden="true">${deskPropsSvg()}</div>
           <div class="desk-sign" aria-hidden="true"><span>${esc(t('desk.deskSign'))}</span></div>
-          <div class="desk-gifts" role="list" aria-label="${esc(t('gift.deskLabel'))}"></div>
           ${day.digilugu ? '' : '<div class="monitor monitor-off" aria-hidden="true"></div>'}
           <div class="desk-surface"></div>
           <div class="phone" role="button" tabindex="0" aria-label="${esc(t('desk.phone'))}" title="${esc(t('desk.phone'))}">${deskPhoneSvg()}</div>
@@ -204,9 +203,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const maieLeft = ses.maieLeft;
     /** Praeguse jutuvooru esimene rida (uus patsient, arsti küsimus, vastus templile): see jääb nähtavale ülaserva. */
     let turnTop: HTMLElement | null = null;
+    let lastWho: string | null = null;
     const newTurn = () => (turnTop = null);
-    /** Elemendi ülaserv vestlusakna keritava sisu suhtes. */
-    const topIn = (x: HTMLElement) => x.getBoundingClientRect().top - dialog.getBoundingClientRect().top + dialog.scrollTop;
+    /** Elemendi ülaserv vestlusakna sisu suhtes (aken on `position: relative`; ei sõltu lava skaalast ega kerimisest). */
+    const topIn = (x: HTMLElement) => x.offsetTop;
     /** Keri nii, et uus rida paistab, aga vooru algus ei kao üles: pikk jutt jääb algusest loetavaks. */
     function reveal(line: HTMLElement) {
       const bottom = topIn(line) + line.offsetHeight - dialog.clientHeight + 6;
@@ -221,11 +221,15 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const foreign = translation ? ` lang="${current?.language === 'vene' ? 'ru' : 'en'}"` : '';
       const line = el(`<div class="line line-${who}">${name ? `<b>${esc(name)}:</b> ` : ''}${translation ? `<span${foreign}>${inner}</span><div class="tr">${esc(translation)}</div>` : inner}</div>`);
       dialog.appendChild(line);
-      if (who === 'arst' || !turnTop || !dialog.contains(turnTop)) turnTop = line;
-      // Tõlkenupp püsib vestluse lõpus, kuni seda on vaja.
-      const ask = dialog.querySelector('.btn-translate');
+      // Uus voor: arsti küsimus, tööriista või TI-abi tulemus, Maie teade patsiendi jutu järel. Järjestikused
+      // õe/süsteemi read (nt Maie märkused enne patsiendi juttu) on üks voor.
+      const fresh = !turnTop || !dialog.contains(turnTop);
+      if (fresh || who === 'arst' || (who !== 'patsient' && lastWho === 'patsient')) turnTop = line;
+      lastWho = who;
+      // Tõlkenupp püsib vestluse lõpus, kuni seda on vaja; ka see peab paistma.
+      const ask = dialog.querySelector<HTMLElement>('.btn-translate');
       if (ask) dialog.appendChild(ask);
-      reveal(line);
+      reveal(ask ?? line);
     }
 
     /** Tõlkeabi: seni näeb mängija võõrkeelset juttu ainult originaalis. */
@@ -241,7 +245,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         else say('süsteem', t('desk.translated.telefon'));
         // Kitsal ekraanil lükkaks viimane rida tõlke vaateväljast välja: keri esimese tõlgitud rea juurde.
         const first = dialog.querySelector<HTMLElement>('.tr')?.parentElement;
-        if (first) dialog.scrollTop = first.offsetTop - dialog.offsetTop - 6;
+        if (first) dialog.scrollTop = first.offsetTop - 6;
         spent();
       });
       dialog.appendChild(b);
@@ -387,7 +391,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       vacBox.classList.add('hidden');
       dialog.querySelector('.btn-translate')?.remove();
       aiReady(false);
-      surface.innerHTML = '';
+      clearDesk();
       portrait.innerHTML = '';
       nameplate.textContent = t('desk.free');
       current = null;
@@ -458,7 +462,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       wrap.querySelectorAll<HTMLButtonElement>('.rb-more').forEach((b) =>
         b.addEventListener('click', () => row.scrollBy({ left: (b.classList.contains('rb-more-l') ? -0.7 : 0.7) * row.clientWidth, behavior: 'smooth' })),
       );
-      chips.find((c) => c.dataset.f === filter)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+      // Valitud filter rea keskele (ainult real endal: scrollIntoView keriks ka lava ja stseeni).
+      const on = chips.find((c) => c.dataset.f === filter);
+      if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
       edges();
       // Reeglite lugemise ajal kell seisab (muidu heliseks telefon kinnikaetud laual välja).
       const wasPaused = paused;
@@ -819,6 +825,16 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         node.style.left = `${Math.max(0, Math.min(surface.clientWidth - 60, node.offsetLeft))}px`;
         node.style.top = `${Math.max(0, Math.min(surface.clientHeight - 40, node.offsetTop))}px`;
       });
+      // Kingid: paigutus muutus (arvuti ↔ telefon) → algkohale; muidu ainult laua piiridesse.
+      giftNodes.forEach((node, i) => {
+        if (changed) {
+          const p = giftSpot(i);
+          node.style.left = `${p.left}px`;
+          node.style.top = `${p.top}px`;
+        }
+        node.style.left = `${Math.max(0, Math.min(surface.clientWidth - node.offsetWidth, node.offsetLeft))}px`;
+        node.style.top = `${Math.max(0, Math.min(surface.clientHeight - node.offsetHeight, node.offsetTop))}px`;
+      });
     }
 
     function placeDoc(d: Document, i: number) {
@@ -854,18 +870,31 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       });
     }
 
-    /** Kink laual: oma kihis paberite peal, päeva lõpuni. Telefonis telefoni all, arvutis laua vasakus nurgas; lohistatav. */
-    function placeGift(gift: Gift) {
-      const layer = scene.querySelector<HTMLElement>('.desk-gifts')!;
-      const n = layer.children.length;
-      const node = el(`<div class="gift" role="listitem" title="${esc(gift.item)}" aria-label="${esc(gift.item)}">${giftArt(gift.icon)}</div>`);
+    /**
+     * Kingid laual: samal pinnal mis paberid, nii et puudutus toob ette kas kingi või paberi. Päeva lõpuni: laua
+     * tühjendamisel pannakse need tagasi. Telefonis telefoni all, arvutis laua vasakus alanurgas; lohistatavad.
+     */
+    const giftNodes: HTMLElement[] = [];
+    function giftSpot(n: number) {
       const size = isMobile() ? 48 : 76;
-      const left = isMobile() ? layer.clientWidth - size - 4 - Math.floor(n / 3) * (size + 4) : 24 + n * (size + 8);
-      const top = isMobile() ? 54 + (n % 3) * (size + 2) : layer.clientHeight - size - 8;
-      node.style.left = `${Math.max(0, left)}px`;
-      node.style.top = `${Math.max(0, top)}px`;
-      layer.appendChild(node);
-      makeDraggable(node, layer, getScale, true);
+      const left = isMobile() ? surface.clientWidth - size - 4 - Math.floor(n / 3) * (size + 4) : 24 + n * (size + 8);
+      const top = isMobile() ? 54 + (n % 3) * (size + 2) : surface.clientHeight - size - 8;
+      return { left: Math.max(0, left), top: Math.max(0, top) };
+    }
+    function placeGift(gift: Gift) {
+      const node = el(`<div class="gift" role="img" title="${esc(gift.item)}" aria-label="${esc(gift.item)}">${giftArt(gift.icon)}</div>`);
+      const spot = giftSpot(giftNodes.length);
+      node.style.left = `${spot.left}px`;
+      node.style.top = `${spot.top}px`;
+      giftNodes.push(node);
+      surface.appendChild(node);
+      bringToFront(node);
+      makeDraggable(node, surface, getScale, true);
+    }
+    /** Laud tühjaks (paberid ära), kingid jäävad. */
+    function clearDesk() {
+      surface.innerHTML = '';
+      giftNodes.forEach((g) => surface.appendChild(g));
     }
 
     function placeBribe(c: PatientCase) {
@@ -964,7 +993,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         portrait.classList.add('leave');
         surface.querySelectorAll('.doc').forEach((d) => d.classList.add('doc-out'));
         setTimeout(() => {
-          surface.innerHTML = '';
+          clearDesk();
           portrait.innerHTML = '';
           nameplate.textContent = t('desk.free');
           current = null;

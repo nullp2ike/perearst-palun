@@ -128,7 +128,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 @media (prefers-reduced-motion: reduce) { [class^='pt-'] { animation: none; } }
 @keyframes enter { from { transform: translateX(-180%); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
 .nameplate { font-weight: 700; background: linear-gradient(#557a66, var(--green-d)); color: #fff; padding: 6px 10px; border-radius: 4px; font-size: 13px; box-shadow: 0 2px 0 #2f4a3d; }
-.dialog { flex: 1; overflow-y: auto; background: #fffdf7; border-radius: 4px; padding: 8px 10px; font-size: 14px; line-height: 1.4; min-height: 0;
+.dialog { position: relative; flex: 1; overflow-y: auto; background: #fffdf7; border-radius: 4px; padding: 8px 10px; font-size: 14px; line-height: 1.4; min-height: 0;
   box-shadow: 0 1px 0 #0000001a, 0 3px 8px #00000014; border-left: 3px solid #e4b8b0; }
 .line { margin-bottom: 6px; animation: fadein .25s; }
 .line-arst { color: var(--blue); }
@@ -166,14 +166,12 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .desk-surface { position: absolute; left: 0; top: 0; right: 240px; bottom: calc(96px + var(--drawers)); z-index: 1; }
 .desk-props { position: absolute; right: 14px; top: 462px; width: 112px; pointer-events: none; }
 .desk-props svg { display: block; width: 100%; }
-/* Vastu võetud kingid: oma kiht paberite peal (sama ala mis paberitel), päeva lõpuni; iga kinki saab lohistada. */
-.desk-gifts { position: absolute; left: 0; top: 0; right: 240px; bottom: calc(96px + var(--drawers)); z-index: 2; pointer-events: none; }
-.desk-gifts .gift { position: absolute; width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; font-size: 68px; line-height: 1; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; filter: drop-shadow(0 4px 3px #0006); animation: gift-in .45s ease-out; }
-.desk-gifts .gift.dragging { cursor: grabbing; filter: drop-shadow(0 10px 8px #0005); }
+/* Vastu võetud kingid: laual paberite seas päeva lõpuni; iga kinki saab lohistada ja puudutusega ette tuua. */
+.desk-surface .gift { position: absolute; width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; font-size: 68px; line-height: 1; cursor: grab; touch-action: none; user-select: none; filter: drop-shadow(0 4px 3px #0006); animation: gift-in .45s ease-out; }
+.desk-surface .gift.dragging { cursor: grabbing; filter: drop-shadow(0 10px 8px #0005); }
 .gift-svg { width: 100%; height: 100%; display: block; }
 @keyframes gift-in { from { transform: translateY(-40px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
-.mobile .desk-gifts { right: 0; bottom: calc(150px + var(--drawers)); z-index: 50; }
-.mobile .desk-gifts .gift { width: 48px; height: 48px; font-size: 42px; }
+.mobile .desk-surface .gift { width: 48px; height: 48px; font-size: 42px; }
 .desk-sign { position: absolute; right: 56px; top: 530px; pointer-events: none; padding: 6px 14px 8px; border-radius: 3px;
   background: linear-gradient(#7a5233, #5e3d24); box-shadow: 0 4px 0 #3d2616, 0 6px 10px #0005; }
 .desk-sign span { display: block; padding: 3px 10px; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #3b2a12;
@@ -629,8 +627,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .fu { flex: 1 1 0; min-width: 0; font-size: 11px; padding: 4px 6px; line-height: 1.2; }
 /* Hoiatus tuleb ka avatud akna peale, muidu aegub see nähtamatult */
 .citation { z-index: 950; }
-/* Mobiil: tööriistad ja templid jäävad paberite peale, et neid saaks alati vajutada */
-.mobile .tools, .mobile .remote-bar, .mobile .stampbar { z-index: 2; }
+/* Tööriistad, kirjariba ja templiriba on paberite pinna peal (muidu katab pind need ja neid ei saa klõpsata). */
+.tools, .remote-bar, .stampbar { z-index: 2; }
 
 /* Testija valikud uue mängu ekraanil */
 .debug-panel { margin-top: 10px; text-align: left; font-size: 14px; }

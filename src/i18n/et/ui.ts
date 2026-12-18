@@ -306,7 +306,6 @@ export const ui = {
   'desk.takeBribe': 'Võta vastu',
   'desk.bribeTaken': 'Võetud. Maie kergitab kulmu.',
   'desk.bribeTakenAgency': 'Võetud. Asendusõde ei pane tähelegi.',
-  'gift.deskLabel': 'Kingid laual',
   'gift.title': 'Tänased kingid',
   'gift.from': 'tõi {name}',
   'gift.small': 'Väike tänu (alla 30 €): lubatud.',
