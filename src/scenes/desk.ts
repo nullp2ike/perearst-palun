@@ -21,8 +21,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     let paused = false;
     let current: PatientCase | null = null;
     let busy = false; // animatsioon käib
-    let inspect = false;
-    let picked: { key: string; label: string; node: HTMLElement } | null = null;
     let chosenDx: Diagnosis | '' = '';
     /** Kasvab iga patsiendi saabumisel ja lahkumisel: viivitusega read ja paberid kontrollivad, et sama visiit veel käib. */
     let visitSeq = 0;
@@ -40,7 +38,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           ${day.day >= VACCINE_FROM_DAY ? `<div class="tb-item" title="${esc(t('vaccine.stock'))}">💉 <b class="tb-vaccines"></b></div>` : ''}
           ${ses.hasInbox ? `<button class="btn tb-inbox-item" title="${esc(t('inbox.counter'))}">📨 <b class="tb-inbox"></b><span class="m-hide"> ${esc(t('inbox.title'))}</span></button>` : ''}
           <div class="tb-spacer"></div>
-          <button class="btn btn-inspect" title="${esc(t('desk.inspectTitle'))}">🔍<span class="m-hide"> ${esc(t('desk.inspect'))} <kbd>${esc(t('desk.spaceKey'))}</kbd></span></button>
           ${day.day >= RESCHEDULE_FROM_DAY ? `<button class="btn btn-waiting" title="${esc(t('reschedule.title'))}">🪑<span class="m-hide"> ${esc(t('reschedule.title'))}</span></button>` : ''}
           <button class="btn btn-rules" title="${esc(t('desk.rules'))}">📖<span class="m-hide"> ${esc(t('desk.rules'))}</span></button>
         </header>
@@ -78,7 +75,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
             ${day.stamps.map((st) => `<button class="stamp stamp-${st}" data-stamp="${st}" disabled>${esc(STAMP_LABEL[st])}</button>`).join('')}
           </div>
         </section>
-        <div class="inspect-bar hidden"><span class="ib-text">${esc(t('desk.inspectBar'))}</span></div>
       </div>`);
     root.appendChild(scene);
 
@@ -155,7 +151,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const phone = $('.phone');
     const dlBody = scene.querySelector('.dl-body') as HTMLElement | null;
     const dxSel = scene.querySelector('.dx') as HTMLSelectElement | null;
-    const inspectBar = $('.inspect-bar');
     const dlPanel = scene.querySelector('.digilugu') as HTMLElement | null;
     const dlToggle = scene.querySelector('.dl-toggle') as HTMLButtonElement | null;
     dlToggle?.addEventListener('click', () => {
@@ -315,7 +310,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     /** Arst läks ära: patsient lahkub vastu võtmata, laud tühjaks. */
     function leaveEarly() {
       visitSeq++;
-      setInspect(false);
       setRemote(false);
       stampBtns.forEach((x) => (x.disabled = true));
       followBox.classList.add('hidden');
@@ -393,64 +387,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       });
     });
 
-    // ---------- Uurimisrežiim ----------
-    function setInspect(on: boolean) {
-      inspect = on && !!current && !busy;
-      scene.classList.toggle('inspecting', inspect);
-      inspectBar.classList.toggle('hidden', !inspect);
-      if (picked) picked.node.classList.remove('picked');
-      picked = null;
-    }
-    $('.btn-inspect').addEventListener('click', () => setInspect(!inspect));
-    const onKey = (e: KeyboardEvent) => {
-      // Avatud aknas (reeglid, kõne…) vajutab tühik nuppu, mitte ei lülita laua taga uurimisrežiimi.
-      if (scene.querySelector('.modal-backdrop') || e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement) return;
-      if (e.code === 'Space' && !(e.target instanceof HTMLSelectElement)) {
-        e.preventDefault();
-        setInspect(!inspect);
-      }
-    };
-    window.addEventListener('keydown', onKey);
     window.addEventListener('stage-resize', onStageResize);
-
-    scene.addEventListener(
-      'click',
-      (e) => {
-        if (!inspect) return;
-        const f = (e.target as HTMLElement).closest('.fact') as HTMLElement | null;
-        if (!f) return;
-        e.stopPropagation();
-        e.preventDefault();
-        const key = f.dataset.fact!;
-        const label = f.dataset.label ?? f.textContent ?? key;
-        if (!picked) {
-          picked = { key, label, node: f };
-          f.classList.add('picked');
-          inspectBar.querySelector('.ib-text')!.textContent = t('desk.inspectPicked', { label });
-          return;
-        }
-        if (picked.key === key) return;
-        const a = picked;
-        const r = ses.inspect(a.key, key);
-        f.classList.add('picked');
-        setTimeout(() => {
-          f.classList.remove('picked');
-          setInspect(false);
-          inspectBar.querySelector('.ib-text')!.textContent = t('desk.inspectBar');
-        }, 350);
-        if (r.kind === 'already') return;
-        if (r.kind === 'found') {
-          const d = r.discrepancy;
-          say('arst', d.question);
-          say('patsient', d.answer, undefined, undefined, current?.companion, d.translation);
-          spent();
-          flash(scene, t('desk.found'), 'good');
-        } else {
-          flash(scene, t('desk.notFound'), 'neutral');
-        }
-      },
-      true,
-    );
 
     // ---------- Vahendid ----------
     scene.querySelectorAll<HTMLButtonElement>('.tool').forEach((btn) => {
@@ -822,10 +759,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const c = current!;
       visitSeq++; // patsient lahkub: tema hilinenud read ja paberid ei tule enam
       busy = true;
-      setInspect(false);
       stampBtns.forEach((x) => (x.disabled = true));
       const wasMessage = ses.isMessage;
-      const { overBudget, ownCost, vaccine, citation: cite, invited, condition } = ses.decide(stamp, chosenDx || undefined);
+      const { overBudget, ownCost, vaccine, citation: cite, invited, condition, confessions = [] } = ses.decide(stamp, chosenDx || undefined);
       if (invited) flash(scene, t('inbox.invited'), 'neutral');
       if (overBudget) flash(scene, t('desk.overBudget', { n: ownCost }), 'neutral');
       if (vaccine === 'wasted') flash(scene, t('vaccine.wasted'), 'bad');
@@ -840,6 +776,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       aiBtn.classList.add('hidden');
       // Pärast otsust pole enam midagi varjata: hüvastijätt tuleb alati koos tõlkega.
       dialog.querySelector('.btn-translate')?.remove();
+      // Õige otsuse järel ütleb arst välja, mis ei klappinud, ja patsient tunnistab.
+      for (const d of confessions) {
+        say('arst', d.question);
+        say('patsient', d.answer, undefined, undefined, c.companion, d.translation);
+        dialog.lastElementChild?.classList.add('tr-show');
+      }
       const reply = invited ? t('inbox.invitedReply') : c.reply?.[stamp];
       if (reply) {
         say('patsient', reply, undefined, undefined, c.companion, c.replyTranslation?.[stamp]);
@@ -857,7 +799,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           nameplate.textContent = t('desk.free');
           current = null;
           busy = false;
-          setInspect(false);
           setRemote(false);
           chosenDx = '';
           if (dxSel) dxSel.value = '';
@@ -866,7 +807,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           if (condition) infoSlip(condition);
           hud();
         }, 450);
-      }, 1100);
+      }, 1100 + confessions.length * 1800);
     }
 
     function citation({ name, reason, fine }: Citation) {
@@ -901,7 +842,6 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     function finish() {
       finished = true;
       cancelAnimationFrame(raf);
-      window.removeEventListener('keydown', onKey);
       window.removeEventListener('stage-resize', onStageResize);
       const result = ses.finish();
       scene.remove();

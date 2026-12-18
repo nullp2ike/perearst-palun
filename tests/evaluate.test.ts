@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PatientCase } from '../src/content/types';
 import { applyFamily, checkEnding } from '../src/rules/economy';
-import { citationFine, evaluate, findDiscrepancy, TEST_COST } from '../src/rules/evaluate';
+import { citationFine, evaluate, TEST_COST } from '../src/rules/evaluate';
 import { applyEffects, newGame } from '../src/state/gameState';
 
 const base: PatientCase = {
@@ -53,11 +53,6 @@ describe('evaluate', () => {
   it('onStamp mõjub sõltumata õigsusest', () => {
     const c = { ...base, onStamp: { keeldu: { flag: 'x' } } };
     expect(evaluate(c, { stamp: 'keeldu' }, true).effects).toContainEqual({ flag: 'x' });
-  });
-
-  it('vastuolu leitakse mõlemas järjekorras', () => {
-    expect(findDiscrepancy(base, 'b', 'a')).toBeDefined();
-    expect(findDiscrepancy(base, 'a', 'c')).toBeUndefined();
   });
 
   it('kaks esimest viga on hoiatused', () => {

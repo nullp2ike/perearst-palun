@@ -34,6 +34,9 @@ Add a `PatientCase` to the day's `patients` and its text to
 3. Write `visits`, each with `day`, optional `slot`, and normal case fields.
    Branch with `ifFlag` / `ifNotFlag`; set flags with `onStamp`, `onCorrect`,
    `onWrong`, `onArrive`, `discrepancies[].onFound` or `bribe.accept`.
+   A discrepancy is confessed only after the right decision, and only if the
+   doctor saw both facts (an exam fact needs that tool, a follow-up fact needs
+   that question), so `onFound` rewards checking and deciding well.
    Set `recurring: true` so returning visits get the „🔁 Tuttav" badge.
 4. Optional: `calls` (with `day` and usually `ifFlag`), `notes` (an evening
    message shown once when a flag is set).
@@ -79,12 +82,12 @@ exclude each other, that arc flags carry the arc's prefix, and that recurring
 characters stay gender-balanced with at least one child and one teenager.
 `tests/dom/scenes.test.ts` plays the real desk and evening scenes in happy-dom
 (no browser, fake timers). For every day, once with no flags and once per flag that a
-visit depends on, it seats every patient and uses their tools, clicks both facts of every
-discrepancy in inspect mode, asks a helpful follow-up, answers the phone and stamps
-correctly. A wrong stamp must produce a citation, the evening ledger must react to
+visit depends on, it seats every patient and uses their tools, asks a helpful follow-up,
+answers the phone and stamps correctly; every discrepancy whose two facts are on screen
+must then show the doctor's question and the patient's confession. A wrong stamp must produce a citation, the evening ledger must react to
 choices, and saves must round-trip. A full 5-day run through the real scenes must end
-in exactly the same state as the simulator's fast perfect player. So when a fact key in
-a discrepancy doesn't exist on screen, the test names the case and the missing fact.
+in exactly the same state as the simulator's fast perfect player. `tests/content.test.ts` checks
+that both fact keys of every discrepancy exist in the case.
 
 `tests/content.test.ts` also checks that every case has three follow-ups, that only `'halb'` ones
 have effects, and that some cases have three helpful questions and some none.
@@ -221,7 +224,7 @@ How it works in the game:
 
 ## Health insurance
 
-ID card expiry doesn't matter to a family doctor, so it is never a reason to refuse. What matters is health insurance (ravikindlustus). From day 2, digilugu shows it in its header: „Ravikindlustus: kehtib", or in red „PUUDUB (alates …)" for a case with `uninsuredSince: 'YYYY-MM-DD'`. The header is the fact `kindlustus`, so a patient's claim can be paired with it in inspect mode.
+ID card expiry doesn't matter to a family doctor, so it is never a reason to refuse. What matters is health insurance (ravikindlustus). From day 2, digilugu shows it in its header: „Ravikindlustus: kehtib", or in red „PUUDUB (alates …)" for a case with `uninsuredSince: 'YYYY-MM-DD'`. The header is the fact `kindlustus`, so a patient's claim can contradict it (`discrepancies`).
 
 Working people are insured, so uninsured cases are people outside work (a closed sawmill, a builder back from Finland). From day 4 an uninsured patient gets no Tervisekassa referral (KEELDU: they can pay the specialist themselves). From day 5 an emergency still gets KIIRABI: emergency care is for everyone. `tests/content.test.ts` checks that uninsured cases only appear on days with digilugu.
 

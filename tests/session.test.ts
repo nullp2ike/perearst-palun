@@ -49,17 +49,52 @@ describe('tööpäev (DaySession)', () => {
     if (FOLLOWUP_LIMIT === 1) expect(ses.askFollowUp(2)).toBeUndefined();
   });
 
-  it('vastuolu ja vahend loevad ainult esimesel korral', () => {
+  it('vahend loeb ainult esimesel korral', () => {
     const s = newGame();
-    const ses = new DaySession(s, day({ patients: [patient({ discrepancies: [{ facts: ['a', 'b'], question: '?', answer: '!', onFound: { evidence: 1 } }], exam: { kraadiklaas: { result: '39' } } })] }));
+    const ses = new DaySession(s, day({ patients: [patient({ exam: { kraadiklaas: { result: '39' } } })] }));
     ses.next();
-    expect(ses.inspect('b', 'a').kind).toBe('found');
-    expect(ses.inspect('a', 'b').kind).toBe('already');
-    expect(ses.inspect('a', 'c').kind).toBe('none');
-    expect(s.evidence).toBe(1);
     expect(ses.useTool('kraadiklaas')?.result?.result).toBe('39');
     expect(ses.useTool('kraadiklaas')).toBeUndefined();
-    expect(ses.minute).toBe(COST.question + COST.tool);
+    expect(ses.minute).toBe(COST.tool);
+  });
+
+  it('tunnistus: õige otsuse järel, ainult nähtud faktidega; mõju rakendub', () => {
+    const lie = { facts: ['jutt', 'exam.temp'] as [string, string], question: '?', answer: '!', onFound: { flag: 'tunnistas' } };
+    const p = patient({ correct: ['keeldu'], lines: [{ text: 'Olen terve', fact: 'jutt' }], exam: { kraadiklaas: { result: '39', fact: 'exam.temp' } }, discrepancies: [lie] });
+    // Kraadiklaasi ei kasutatud: arst ei teadnud palavikust.
+    const s1 = newGame();
+    const a = new DaySession(s1, day({ patients: [p] }));
+    a.next();
+    expect(a.decide('keeldu').confessions).toBeUndefined();
+    expect(s1.flags).not.toContain('tunnistas');
+    // Kasutas, aga otsustas valesti: tunnistust ei tule.
+    const s2 = newGame();
+    const b = new DaySession(s2, day({ patients: [p] }));
+    b.next();
+    b.useTool('kraadiklaas');
+    expect(b.decide('kinnita').confessions).toBeUndefined();
+    expect(s2.flags).not.toContain('tunnistas');
+    // Kasutas ja keeldus: patsient tunnistab, lipp tuleb, aega ei kulu.
+    const s3 = newGame();
+    const c = new DaySession(s3, day({ patients: [p] }));
+    c.next();
+    c.useTool('kraadiklaas');
+    const before = c.minute;
+    expect(c.decide('keeldu').confessions).toEqual([lie]);
+    expect(s3.flags).toContain('tunnistas');
+    expect(c.minute).toBe(before);
+  });
+
+  it('tunnistus: lisaküsimuse vastus on fakt ainult siis, kui küsimus esitati', () => {
+    const lie = { facts: ['jutt', 'vastus'] as [string, string], question: '?', answer: '!' };
+    const p = patient({ correct: ['keeldu'], lines: [{ text: 'x', fact: 'jutt' }], followUps: [{ question: 'q', answer: 'a', fact: 'vastus', value: 'abi' }], discrepancies: [lie] });
+    const a = new DaySession(newGame(), day({ patients: [p] }));
+    a.next();
+    expect(a.decide('keeldu').confessions).toBeUndefined();
+    const b = new DaySession(newGame(), day({ patients: [p] }));
+    b.next();
+    b.askFollowUp(0);
+    expect(b.decide('keeldu').confessions).toEqual([lie]);
   });
 
   it('vale otsus: kaks hoiatust, siis trahv', () => {

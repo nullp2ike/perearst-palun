@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Mängib päevi läbi päris laua- ja õhtustseeniga (nupud, vahendid, uurimisrežiim, telefon), ilma brauserita.
+// Mängib päevi läbi päris laua- ja õhtustseeniga (nupud, vahendid, tunnistused, telefon), ilma brauserita.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DAYS } from '../../src/content/days';
 import type { DayContent, PatientCase } from '../../src/content/types';
@@ -80,18 +80,8 @@ function translate(c: PatientCase) {
   for (const l of c.lines) if (l.translation) expect(dialogText()).toContain(l.translation);
 }
 
-function inspectAll(c: PatientCase) {
-  for (const d of c.discrepancies ?? []) {
-    const [a, b] = d.facts.map(fact);
-    expect(a, `${c.id}: fakt „${d.facts[0]}" puudub ekraanilt`).toBeTruthy();
-    expect(b, `${c.id}: fakt „${d.facts[1]}" puudub ekraanilt`).toBeTruthy();
-    $('.btn-inspect')!.click();
-    a!.click();
-    b!.click();
-    wait(400);
-    expect(dialogText(), `${c.id}: vastuolu ${d.facts.join(' × ')} ei andnud vastust`).toContain(d.answer);
-  }
-}
+/** Vastuolud, mille mõlemad faktid on enne otsust ekraanil (uuringu tulemus ainult siis, kui vahendit kasutati). */
+const visibleDiscrepancies = (c: PatientCase) => (c.discrepancies ?? []).filter((d) => d.facts.every((k) => fact(k)));
 
 function askBestFollowUp(c: PatientCase) {
   const i = c.followUps?.findIndex((f) => f.value === 'abi') ?? -1;
@@ -111,8 +101,14 @@ function stamp(day: DayContent, c: PatientCase, choice = c.correct[0]) {
   }
   const btn = $<HTMLButtonElement>(`.stamp-${choice}`);
   expect(btn, `${c.id}: tempel ${choice} puudub päeval ${day.day}`).toBeTruthy();
+  const confess = choice && c.correct.includes(choice) ? visibleDiscrepancies(c) : [];
   btn!.click();
-  wait(1700);
+  // Õige otsuse järel ütleb arst nähtud vastuolu välja ja patsient tunnistab.
+  for (const d of confess) {
+    expect(dialogText(), `${c.id}: vastuolu ${d.facts.join(' × ')} küsimus`).toContain(d.question);
+    expect(dialogText(), `${c.id}: vastuolu ${d.facts.join(' × ')} tunnistus`).toContain(d.answer);
+  }
+  wait(1700 + confess.length * 1800);
 }
 
 /** Vaktsiini kartvale patsiendile: pakub vaktsiini ja vastab murele veenvalt (nagu simulaatori veatu mängija). */
@@ -198,7 +194,6 @@ async function playDesk(
     expect(message, `${c.id}: kiri või visiit`).toBe(!!c.remote && !$('.nameplate')!.textContent!.includes(t('reschedule.badge')));
     translate(c);
     if (!message) useTools(day, c);
-    inspectAll(c);
     askBestFollowUp(c);
     if (!message) persuadeBest(c);
     onPatient?.(c);
@@ -227,7 +222,7 @@ async function playEvening(s: GameState, day: DayContent, r: DayResult) {
 describe('lauastseen', () => {
   // Iga päev mängitakse läbi ilma lippudeta ja iga lipuga, millest mõni tänane visiit sõltub,
   // nii et iga patsient (ka tingimuslik variant) käib vähemalt korra laua taga.
-  it.each(DAYS.map((d) => [d.day, d] as const))('päev %i: iga patsient, vahend, vastuolu ja lisaküsimus töötab', async (_n, day) => {
+  it.each(DAYS.map((d) => [d.day, d] as const))('päev %i: iga patsient, vahend, tunnistus ja lisaküsimus töötab', async (_n, day) => {
     const flagSets = [[], ...new Set(day.patients.flatMap((p) => (p.ifFlag ? [p.ifFlag] : [])))].map((f) => (Array.isArray(f) ? f : [f]));
     const visited = new Set<string>();
     for (const flags of flagSets) {

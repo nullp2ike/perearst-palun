@@ -16,6 +16,8 @@ import { newGame, type GameState } from '../state/gameState';
 
 /** Laua animatsioonide kestus patsiendi kohta päris mängus (src/scenes/desk.ts), sekundites. */
 const ANIMATION_SEC = 2.05;
+/** Õige otsuse järel patsiendi tunnistus (laud hoiab teda nii kaua laua taga). */
+const CONFESSION_SEC = 1.8;
 /** Sama puuduva patsiendi kohta: tühja ukse vaatamine ja õe selgitus. */
 const NO_SHOW_SEC = 2;
 /** Ilma ajata tulija kohta otsustamine: õe jutu lugemine ja nupuvajutus. */
@@ -30,7 +32,7 @@ export interface Strategy {
   thinkSec: number;
   stamp: (c: PatientCase, day: number, rng: Rng) => Stamp;
   diagnosis: (c: PatientCase, rng: Rng) => Diagnosis | undefined;
-  /** Leiab vastuolud ja kasutab uurimisvahendeid. */
+  /** Kasutab tõlget ja uurimisvahendeid. */
   checks: boolean;
   followUp: (fus: FollowUp[], rng: Rng) => number | undefined;
   bribes: boolean;
@@ -163,7 +165,6 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
   const play = (c: PatientCase, message: boolean): boolean | undefined => {
     if (st.checks) {
       ses.translate();
-      for (const d of c.discrepancies ?? []) ses.inspect(d.facts[0], d.facts[1]);
       if (!message) for (const tool of day.tools) if (c.exam?.[tool] && (tool !== 'kiirtest' || needsFluTest(c))) ses.useTool(tool);
     }
     const fu = c.followUps?.length ? st.followUp(c.followUps, r) : undefined;
@@ -186,9 +187,9 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     }
     if (!ses.current) return undefined;
     const speed = ses.clockSpeed;
-    const { verdict } = ses.decide(stamp, dx);
-    // Laua animatsioonid (saabumine ~0,5 s, tempel ja lahkumine 1,55 s) võtavad ka mänguaega.
-    onEvents(ses.advance(ANIMATION_SEC * speed));
+    const { verdict, confessions = [] } = ses.decide(stamp, dx);
+    // Laua animatsioonid (saabumine ~0,5 s, tempel ja lahkumine 1,55 s, iga tunnistus 1,8 s) võtavad ka mänguaega.
+    onEvents(ses.advance((ANIMATION_SEC + confessions.length * CONFESSION_SEC) * speed));
     return verdict.correct;
   };
   let late = 0;

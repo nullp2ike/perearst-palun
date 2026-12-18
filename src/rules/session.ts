@@ -9,7 +9,7 @@ import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
 import { deliver, vaccineCase, type Delivery } from './vaccine';
 import { AI_BLIND_FLAG, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
-import { citationFine, evaluate, factPairKey, findDiscrepancy, fundCost, type Verdict } from './evaluate';
+import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
 import { canInvite, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
@@ -73,7 +73,6 @@ export type SessionEvent = { kind: 'closed' } | { kind: 'visitsClosed' } | { kin
 /** Ilma ajata tulija: `vastu` = võtan täna vahele, `aeg` = annan aja. */
 export type WalkInChoice = 'vastu' | 'aeg';
 
-export type InspectResult = { kind: 'found'; discrepancy: Discrepancy } | { kind: 'already' } | { kind: 'none' };
 
 /** Vaktsiini pakkumise tulemus: `now` = sai kohe, `waiting` = kapp tühi, läks ootenimekirja. */
 export interface PersuadeResult {
@@ -94,6 +93,8 @@ export interface DecideResult {
   invited?: boolean;
   /** Vaimse tervise teema: desk näitab „Loe lähemalt" kaarti. */
   condition?: ConditionId;
+  /** Õige otsuse peale ütleb arst vastuolu välja ja patsient tunnistab (vt `confessions`). */
+  confessions?: Discrepancy[];
 }
 
 export class DaySession {
@@ -116,7 +117,8 @@ export class DaySession {
   /** Uue ajaga tagasi tulnud patsiendid: juhtumi id → esimene ootepäev ja kas mure oli äge tema esimesel päeval. */
   private readonly waiting = new Map<string, { since: number; acute: boolean }>();
   private readonly doneCalls = new Set<PhoneCall>();
-  private readonly found = new Set<string>();
+  /** Faktid, mille arst sai sellel visiidil uuringu või lisaküsimusega (paberid ja jutt on nähtavad niikuinii). */
+  private readonly learned = new Set<string>();
   private readonly usedTools = new Set<Tool>();
   private asked = 0;
   private translated = false;
@@ -426,7 +428,7 @@ export class DaySession {
     this.bribed = false;
     this.persuaded = false;
     this.aiAsked = false;
-    this.found.clear();
+    this.learned.clear();
     this.usedTools.clear();
     this.asked = 0;
     this.translated = false;
@@ -438,20 +440,28 @@ export class DaySession {
     this.usedTools.add(tool);
     const negative = RAPID_NEGATIVE[tool];
     this.spend(negative ? COST.rapidTest : COST.tool);
-    return { result: this.current.exam?.[tool] ?? negative };
+    const result = this.current.exam?.[tool] ?? negative;
+    if (result?.fact) this.learned.add(result.fact);
+    return { result };
   }
 
-  /** Mängija väidab, et kaks fakti on vastuolus. */
-  inspect(a: string, b: string): InspectResult {
-    if (!this.current) return { kind: 'none' };
-    const d = findDiscrepancy(this.current, a, b);
-    if (!d) return { kind: 'none' };
-    const key = factPairKey(a, b);
-    if (this.found.has(key)) return { kind: 'already' };
-    this.found.add(key);
-    applyEffects(this.s, d.onFound);
-    this.spend(COST.question);
-    return { kind: 'found', discrepancy: d };
+  /**
+   * Vastuolud, mille mõlemat poolt arst nägi: paberid, patsiendi jutt, digilugu (kui see päeval on), päev ja
+   * ID-foto on alati laual; uuringu tulemus ja lisaküsimuse vastus ainult siis, kui arst neid küsis.
+   */
+  private confessions(c: PatientCase): Discrepancy[] {
+    if (!c.discrepancies?.length) return [];
+    const seen = new Set<string>(['kuupaev', 'patient.look', ...this.learned]);
+    c.lines.forEach((l) => l.fact && seen.add(l.fact));
+    c.documents.forEach((d) => {
+      if (d.photo) seen.add('id.foto');
+      d.fields.forEach((f) => f.fact && seen.add(f.fact));
+    });
+    if (this.day.digilugu && c.digilugu) {
+      seen.add('kindlustus');
+      c.digilugu.forEach((e) => e.fact && seen.add(e.fact));
+    }
+    return c.discrepancies.filter((d) => d.facts.every((f) => seen.has(f)));
   }
 
   /** Õde Maie läks MegaKliinikusse ja pole tagasi: tema asemel on agentuuri õde. */
@@ -492,6 +502,7 @@ export class DaySession {
     const f = this.current!.followUps![i];
     if (!f) return undefined;
     this.asked++;
+    if (f.fact) this.learned.add(f.fact);
     applyEffects(this.s, f.effects);
     this.spend(COST.followUp);
     return f;
@@ -657,7 +668,10 @@ export class DaySession {
     // Vaimse tervise teatmik: pärast otsust (mitte enne, see reedaks vastuse) saab haiguse kohta lugeda.
     const condition = c.condition;
     if (condition && !this.s.seenConditions.includes(condition)) this.s.seenConditions.push(condition);
-    return { verdict, overBudget, ownCost, vaccine, citation, condition };
+    // Õige otsuse järel ütleb arst välja, mis ei klappinud, ja patsient tunnistab (kirja puhul pole kellelegi öelda).
+    const confessions = verdict.correct && !message ? this.confessions(c) : [];
+    confessions.forEach((d) => applyEffects(this.s, d.onFound));
+    return { verdict, overBudget, ownCost, vaccine, citation, condition, ...(confessions.length ? { confessions } : {}) };
   }
 
   /**

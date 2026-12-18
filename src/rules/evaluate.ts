@@ -88,11 +88,3 @@ export function citationFine(mistakeIndex: number): number {
   return mistakeIndex < 2 ? 0 : 20;
 }
 
-export function factPairKey(a: string, b: string): string {
-  return [a, b].sort().join('|');
-}
-
-export function findDiscrepancy(c: PatientCase, a: string, b: string) {
-  const key = factPairKey(a, b);
-  return c.discrepancies?.find((x) => factPairKey(x.facts[0], x.facts[1]) === key);
-}

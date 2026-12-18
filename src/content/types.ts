@@ -44,7 +44,7 @@ export interface Effects {
 
 export interface Line {
   text: string;
-  fact?: string; // klõpsatav fakt inspekteerimisrežiimis
+  fact?: string; // fakt, millele vastuolu (`discrepancies`) võib viidata
   factLabel?: string;
   /** Rida on võõrkeeles: mida see eesti keeles tähendab. Mängija näeb seda pärast tõlke palumist. */
   translation?: string;
@@ -80,7 +80,7 @@ export interface Discrepancy {
   answer: string;
   /** Vastus on võõrkeeles: tähendus eesti keeles. */
   translation?: string;
-  /** Mõju, kui mängija selle vastuolu avastab. */
+  /** Mõju, kui patsient õige otsuse järel selle vastuolu üles tunnistab (vt DaySession.decide). */
   onFound?: Effects;
 }
 
@@ -93,7 +93,7 @@ export interface FollowUp {
   answer: string;
   /** Vastus on võõrkeeles: tähendus eesti keeles. */
   translation?: string;
-  /** Vastus muutub klõpsatavaks faktiks (saab kasutada vastuolu leidmiseks). */
+  /** Vastus on fakt, millele vastuolu võib viidata (tunnistus tuleb ainult siis, kui see küsimus esitati). */
   fact?: string;
   factLabel?: string;
   /** Vastab patsient ise, mitte saatja. */

@@ -63,7 +63,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     set(c.onArrive, day, c.name, 'arrives', arc);
     set(c.bribe?.accept, day, c.name, 'bribe accepted', arc);
     Object.entries(c.onStamp ?? {}).forEach(([st, e]) => set(e, day, c.name, `stamp ${STAMP_LABEL[st as Stamp]}`, arc));
-    c.discrepancies?.forEach((x) => set(x.onFound, day, c.name, 'lie found', arc));
+    c.discrepancies?.forEach((x) => set(x.onFound, day, c.name, `confesses after the right call (needs ${x.facts.join(' × ')} seen)`, arc));
     if (c.hesitant) set({ flag: c.hesitant.flag }, day, c.name, c.hesitant.topic === 'vaktsiin' ? 'convinced to get the flu vaccine (now, or from the waiting list at the next delivery)' : `counselled about ${TOPIC[c.hesitant.topic]}: wants to try`, arc);
     c.hesitant?.options.forEach((o) => set(o.effects, day, c.name, `${c.hesitant!.topic === 'vaktsiin' ? 'vaccine' : 'counselling'} reply: „${o.text}"`, arc));
     if (c.ai && !aiRight(c)) set({ flag: AI_BLIND_FLAG }, day, c.name, `asked TI-abi and followed its wrong suggestion (${STAMP_LABEL[c.ai.stamp]})`, arc);
@@ -129,7 +129,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     line('correct', c.onCorrect);
     line('wrong', c.onWrong);
     line('arrives', c.onArrive);
-    c.discrepancies?.forEach((d) => line('lie found', d.onFound));
+    c.discrepancies?.forEach((d) => line('confesses', d.onFound));
     if (c.bribe) line(`bribe: ${esc(c.bribe.item)}`, c.bribe.accept);
     return rows.length ? `<ul class="out">${rows.join('')}</ul>` : '';
   };
@@ -246,7 +246,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     const mh = c.condition ? `<span class="muted">📘 info card: ${esc(CONDITIONS[c.condition].title)}</span>` : '';
     const note = [cond, msg, ekons, mh, walkIn, r ? '' : canWait, vaccine, persuade, ai].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
     const checks = [
-      c.discrepancies?.length ? `${c.discrepancies.length} lie${c.discrepancies.length > 1 ? 's' : ''}` : '',
+      c.discrepancies?.length ? `${c.discrepancies.length} lie${c.discrepancies.length > 1 ? 's' : ''} (confessed after the right call)` : '',
       c.exam ? Object.keys(c.exam).map((t) => TOOL_LABEL[t as keyof typeof TOOL_LABEL].icon).join('') : '',
       c.bribe ? 'bribe' : '',
     ].filter(Boolean).join(' · ');

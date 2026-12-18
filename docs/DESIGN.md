@@ -29,7 +29,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 1. Patient enters → greeting, complaint as a speech bubble.
 2. Documents slide onto the desk: **ID card**, request (sick note, prescription renewal, referral, certificate), possibly a note from a chain clinic.
 3. Tools (unlocked by day): **digilugu terminal**, **examination tools** (thermometer, stethoscope, blood-pressure cuff, spatula, lamp), **rulebook** (the memos).
-4. **Inspect mode** (the Papers Please core): click two conflicting facts → a question is asked → the patient answers/admits. Examples: „I can't bend down" from a patient who just picked up a phone; digilugu already has 3 sick notes this month; patient says „no fever", thermometer shows 39.
+4. **Spotting lies** (the Papers Please core): the player compares what the patient says with the papers, digilugu and exam results. There is no separate inspect mode (it took time and added clicks). After the right decision the doctor names the contradiction and the patient admits it, if the doctor saw both sides (an exam result only if that tool was used, a follow-up answer only if asked). Examples: „I can't bend down" from a patient who just picked up a phone; digilugu already has 3 sick notes this month; patient says „no fever", thermometer shows 39.
 5. **Decision stamp**: APPROVE / DENY / DIAGNOSIS X / REFERRAL / AMBULANCE.
 6. The game clock moves ~15 min per patient. Whoever isn't seen by 16:00 gets a new time and comes back first next day, so a slow day makes tomorrow longer. Acute patients can't wait: leaving one unseen is a violation.
 7. **The phone rings** mid-appointment: MegaKliinik recruiter, partner, Tervisekassa auditor, a panicked patient. Answer (costs time) or ignore (has consequences).
@@ -103,7 +103,7 @@ doctor-please/
     scenes/
       morning.ts  desk.ts  evening.ts  ending.ts
     desk/
-      documents.ts  inspect.ts  tools.ts  digilugu.ts  phone.ts  stamp.ts  clock.ts
+      documents.ts  tools.ts  digilugu.ts  phone.ts  stamp.ts  clock.ts
     art/                    # SVG components (patients from parts: head/hair/clothes)
   tests/
 ```
@@ -124,5 +124,5 @@ doctor-please/
 
 ## Verification
 - `npm run test` — Vitest: ID code parsing, rules engine (each day's rules × example cases), resource arithmetic.
-- `npm run dev` + browser pane: play days 1–5 start to finish; check that each day adds exactly one new rule, inspect mode catches the conflicts, phone interruptions work, evening ledger arithmetic is correct, save/load survives a reload.
+- `npm run dev` + browser pane: play days 1–5 start to finish; check that each day adds exactly one new rule, patients confess after the right call, phone interruptions work, evening ledger arithmetic is correct, save/load survives a reload.
 - Playtest questions: is day 3 harder than day 1? Is the MegaKliinik offer on day 5 genuinely tempting given the loan pressure?
