@@ -20,10 +20,13 @@ describe('päevade hommikused seisud', () => {
     expect(snapshotDays()).toEqual([1, 2]);
   });
 
-  it('sama päev uuesti mängides asendab vana koopia; uus mäng kustutab kõik', () => {
-    saveSnapshot(at(1, 100));
-    saveSnapshot(at(1, 150));
-    expect(restoreSnapshot(1)!.money).toBe(150);
+  it('päeva esimene hommik jääb alles (ka auditi vastusteta); uus mäng kustutab kõik', () => {
+    saveSnapshot({ ...at(1, 100), auditAnswers: ['admit'] });
+    // Lehe uuesti laadimine auditi keskel: seisus on juba vastused, hommikut see üle ei kirjuta.
+    saveSnapshot({ ...at(1, 150), auditAnswers: ['admit', 'admit'] });
+    const s = restoreSnapshot(1)!;
+    expect(s.money).toBe(100);
+    expect(s.auditAnswers).toBeUndefined();
     clearSnapshots();
     expect(snapshotDays()).toEqual([]);
     expect(restoreSnapshot(1)).toBeNull();

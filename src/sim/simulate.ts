@@ -9,7 +9,6 @@ import { availableActions, settleEvening, takeEveningNotes } from '../rules/even
 import { applyAudit, AuditSession, needsAudit, type AuditResult } from '../rules/audit';
 import { HearingSession, type Answer, type HearingResult } from '../rules/hearing';
 import { tallyVote, voteEnding, type VoteTally } from '../rules/vote';
-import { MAX_WAIT_DAYS } from '../rules/reschedule';
 import { aiRight } from '../rules/ai';
 import { CLOCK_SPEED, DaySession, type SessionEvent, type WalkInChoice } from '../rules/session';
 import { newGame, type GameState } from '../state/gameState';
@@ -72,10 +71,9 @@ export const rescheduleWhenBehind = (minutes: number) => (ses: DaySession): numb
   const reachable = Math.floor((ses.visitsEnd - ses.minute) / minutes);
   // Kas mõni äge jääks muidu täna abita?
   if (!ses.queue.slice(reachable).some((p) => ses.isAcute(p))) return undefined;
-  // Esimene uus aeg on tasuta; kes juba ootab, sellele uus aeg maksab natuke nimistut, aga vähem kui abita jäänud äge.
-  const calm = (waited: (n: number) => boolean) => ses.queue.findIndex((p, i) => i < reachable && !ses.isAcute(p) && waited(ses.waitedDays(p)));
-  const i = [calm((n) => n === 0), calm((n) => n > 0 && n < MAX_WAIT_DAYS)].find((x) => x >= 0);
-  return i;
+  // Uue aja saab ainult see, kes pole veel oodanud: korduv edasilükkamine kuhjab järjekorra ja ajab patsiendid nimistust minema.
+  const i = ses.queue.findIndex((p, k) => k < reachable && !ses.isAcute(p) && ses.waitedDays(p) === 0);
+  return i < 0 ? undefined : i;
 };
 
 /** Vastus, mis veenab: see tegeleb patsiendi päris murega. */
@@ -417,7 +415,7 @@ export const STRATEGIES: Strategy[] = [
   },
   { ...CAREFUL, name: 'perfect, sees every walk-in', walkIn: () => 'vastu' },
   { ...CAREFUL, name: 'perfect, books every walk-in', walkIn: () => 'aeg' },
-  { ...CAREFUL, name: 'perfect, careful, reschedules when behind', reschedule: rescheduleWhenBehind(55) },
+  { ...CAREFUL, name: 'perfect, careful, reschedules when behind', reschedule: rescheduleWhenBehind(45) },
   { ...CAREFUL, name: 'perfect, never counsels or offers vaccines', persuade: undefined },
   { ...CAREFUL, name: 'perfect, buys MegaApteek vaccines', call: (call) => { const buy = call.options.findIndex((o) => (o.effects?.vaccines ?? 0) > 0); return buy >= 0 ? buy : prudentCall(call); } },
   { ...CAREFUL, name: 'perfect, follows the AI blindly', ai: 'follow' },

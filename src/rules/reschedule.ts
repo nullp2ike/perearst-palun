@@ -3,6 +3,7 @@ import { DAYS } from '../content/days';
 import type { DayContent, Diagnosis, PatientCase } from '../content/types';
 import type { GameState } from '../state/gameState';
 import { inPersonView } from './inbox';
+import { isSickNote } from '../content/helpers';
 
 /** Mängija saab ootesaalis istujale ise uue aja anda alates sellest päevast (samal päeval tulevad ka ilma ajata tulijad). */
 export const RESCHEDULE_FROM_DAY = 8;
@@ -20,7 +21,9 @@ const DATE_WINDOW = 10;
 
 /** Kuupäevad juhtumi paberites ja digiloos (DD.MM.YYYY või YYYY-MM-DD). */
 function datesIn(c: PatientCase): number[] {
-  const text = JSON.stringify([c.documents, c.digilugu, c.lines, c.exam, c.followUps]);
+  // Taotluse alguskuupäev (vaikimisi visiidi päev) ei tee juhtumit kuupäevatundlikuks; töövõimetusleht on äge niikuinii.
+  const documents = c.documents.map((d) => ({ ...d, fields: d.fields.filter((f) => f.fact !== 'avaldus.alates') }));
+  const text = JSON.stringify([documents, c.digilugu, c.lines, c.exam, c.followUps]);
   const out: number[] = [];
   for (const m of text.matchAll(/(\d{2})\.(\d{2})\.(\d{4})/g)) out.push(Date.parse(`${m[3]}-${m[2]}-${m[1]}`));
   for (const m of text.matchAll(/\d{4}-\d{2}-\d{2}/g)) out.push(Date.parse(m[0]));
@@ -37,7 +40,7 @@ export function isAcute(c: PatientCase, date: string): boolean {
   if (c.walkIn) return c.walkIn.sameDay;
   if (c.correct.includes('kiirabi')) return true;
   if (c.diagnosis && ACUTE_DX.includes(c.diagnosis)) return true;
-  if (c.documents.some((d) => d.kind === 'avaldus')) return true;
+  if (c.documents.some(isSickNote)) return true;
   if (c.exam?.kraadiklaas?.fact) return true;
   const day = Date.parse(date);
   return datesIn(c).some((d) => d <= day && day - d <= DATE_WINDOW * 86_400_000);

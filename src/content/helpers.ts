@@ -47,6 +47,9 @@ export function withStartDates(day: DayContent): DayContent {
   return day;
 }
 
+/** Töövõimetus- või hoolduslehe taotlus (algab visiidi päeval), mitte muu avaldus. */
+export const isSickNote = (d: Document): boolean => d.kind === 'avaldus' && (d.title.startsWith(t('doc.sickTitle')) || /hooldusleh/i.test(d.title));
+
 export function sickNote(name: string, reason: string, days: number, extra: DocField[] = []): Document {
   return {
     kind: 'avaldus',

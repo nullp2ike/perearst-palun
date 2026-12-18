@@ -25,6 +25,8 @@ export interface DecisionRecord {
   interrupted?: true;
   /** Kinnitav test jäi tegemata (auditis ei saa seda testi põhjenduseks tuua). */
   untested?: true;
+  /** Riskirühma vaktsiinisoov tuli tühja kapi ajal: õige oli KEELDU (ootenimekiri), mitte sisus kirjas olev KINNITA. */
+  emptyCabinet?: true;
 }
 
 export interface GameState {
@@ -182,7 +184,12 @@ function writeSnaps(all: Record<string, GameState>): void {
 
 /** Salvestab päeva `s.day` hommikuse seisu (sama päeva vana koopia asendub). */
 export function saveSnapshot(s: GameState): void {
-  writeSnaps({ ...readSnaps(), [s.day]: s });
+  const all = readSnaps();
+  // Päeva esimene koopia on päris hommik. Hiljem (nt lehe uuesti laadimisel auditi keskel) on seisus juba
+  // auditi vastused või tulemus, ja „proovi uuesti" kordaks neid.
+  if (all[s.day]) return;
+  const { auditAnswers: _answers, ...morning } = s;
+  writeSnaps({ ...all, [s.day]: morning as GameState });
 }
 
 /** Päevad, mille hommikust saab jätkata (kasvavas järjekorras). */

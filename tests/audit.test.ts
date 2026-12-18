@@ -3,6 +3,7 @@ import { DAYS } from '../src/content/days';
 import type { PatientCase } from '../src/content/types';
 import { applyAudit, AUDIT, AuditSession, findingCount, findingsFor, needsAudit, supportOf } from '../src/rules/audit';
 import { checkEnding } from '../src/rules/economy';
+import { DaySession } from '../src/rules/session';
 import { simulate, simulateAudit, sometimesRight, STRATEGIES } from '../src/sim/simulate';
 import { newGame, type DecisionRecord, type GameState } from '../src/state/gameState';
 
@@ -164,6 +165,27 @@ describe('auditi parandused (4. ülevaatus)', () => {
     while (!ses.done) ses.answer('admit');
     applyAudit(s, ses.result());
     expect(s.auditFine).toBe(ses.result().fines);
+  });
+});
+
+describe('tühi vaktsiinikapp auditis', () => {
+  it('tühja kapi ajal antud kinnitust ei saa sisus kirjas olevaga põhjendada', () => {
+    const rec = { day: 12, caseId: 'd12-kaja', stamp: 'kinnita' as const, diagnosis: 'ennetus' as const, correct: false };
+    const wrong = new AuditSession(stateWith([{ ...rec, emptyCabinet: true }]));
+    expect(wrong.answer(wrong.current!.real)).toBe('false');
+    const ok = new AuditSession(stateWith([rec]));
+    expect(ok.answer(ok.current!.real)).toBe('dropped');
+  });
+
+  it('laua taga märgitakse, kui riskirühma vaktsiinisoov tuli tühja kapi ajal', () => {
+    const s = newGame(0);
+    s.day = 12;
+    s.vaccines = 0;
+    const day = DAYS.find((d) => d.day === 12)!;
+    const ses = new DaySession(s, { ...day, calls: [], vaccineDelivery: undefined, patients: day.patients.filter((p) => p.id === 'd12-kaja') });
+    const c = ses.next()!.patient;
+    ses.decide('kinnita', c.diagnosis);
+    expect(s.history.at(-1)).toMatchObject({ caseId: 'd12-kaja', correct: false, emptyCabinet: true });
   });
 });
 

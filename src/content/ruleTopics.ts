@@ -2,6 +2,7 @@
 // (tests/ruleTopics.test.ts kontrollib). Võti on reegli tõlkevõti, nii et sildid töötavad igas keeles.
 import { t, type TKey } from '../i18n';
 import type { PatientCase, Stamp } from './types';
+import { isSickNote } from './helpers';
 
 export type RuleTopic = 'tvl' | 'rx' | 'dx' | 'sk' | 'kiir' | 'toend' | 'ennetus' | 'vaimne' | 'dok' | 'kord';
 
@@ -64,7 +65,7 @@ export function caseTopics(c: PatientCase, stamp?: Stamp): RuleTopic[] {
   for (const d of c.documents) {
     if (d.kind === 'retsept') out.add('rx');
     if (d.kind === 'saatekiri_soov') out.add('sk');
-    if (d.kind === 'avaldus' && (d.title === t('doc.sickTitle') || /hooldusleh/i.test(d.title))) out.add('tvl');
+    if (isSickNote(d)) out.add('tvl');
   }
   if (stamps.some((x) => x === 'saatekiri' || x === 'ekonsult')) out.add('sk');
   if (c.diagnosis && out.size === 0) out.add('dx');

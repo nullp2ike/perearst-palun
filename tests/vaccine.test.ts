@@ -64,6 +64,7 @@ describe('vaktsiinikapp', () => {
     expect(d.served).toEqual(['A', 'B']);
     expect(s.vaccines).toBe(day.vaccineDelivery! - 2);
     expect(s.flags).toContain('leo_vaktsineeritud');
+    expect(s.month.prevention, 'ootenimekirjast antud doos on ennetus (kvaliteeditasu)').toBe(2);
     expect(deliver(s, day)).toBeUndefined();
     expect(s.vaccines).toBe(day.vaccineDelivery! - 2);
   });

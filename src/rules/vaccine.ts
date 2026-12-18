@@ -43,6 +43,8 @@ export function deliver(s: GameState, day: DayContent): Delivery | undefined {
     const w = s.vaccineWaiting.shift()!;
     s.vaccines--;
     served.push(w.name);
+    // Ootenimekirjas on ainult riskirühm (ja veendunud kõhkleja): see on ennetus nagu laua taga antud doos.
+    s.month.prevention++;
     if (w.flag && !s.flags.includes(w.flag)) s.flags.push(w.flag);
   }
   return { doses, served };

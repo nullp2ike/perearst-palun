@@ -150,7 +150,9 @@ export class AuditSession {
     else {
       if (f.kind === 'altkaemaks' || choice < 0 || choice >= f.options.length) throw new Error('answer(): sellele leiule põhjendust pole');
       // Audit vaatab kulutust: õige tempel õige tõendiga on põhjendatud ka siis, kui diagnoos läks valesti.
-      const stampOk = f.record.correct || (f.case.correct.includes(f.record.stamp) && !f.record.untested);
+      // Tühja vaktsiinikapi ajal oli õige KEELDU, nagu arst seda laua taga nägi, mitte sisus kirjas olev KINNITA.
+      const right = f.record.emptyCabinet ? ['keeldu'] : f.case.correct;
+      const stampOk = f.record.correct || (right.includes(f.record.stamp) && !f.record.untested);
       outcome = stampOk && !f.record.interrupted && choice === f.real ? 'dropped' : 'false';
     }
     this.outcomes.push({ finding: f, outcome });

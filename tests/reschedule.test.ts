@@ -22,6 +22,11 @@ describe('kas mure on äge', () => {
     expect(isAcute(byId('d2-endel'), day(2).date)).toBe(true);
   });
 
+  it('tõendi- ja andmetaotlus ning vaktsiinisoov võivad oodata; töövõimetusleht teise eest ei või', () => {
+    for (const id of ['d7-heino', 'd10-helgi', 'd12-kaja', 'd18-arvo', 'd27-anneli']) expect(isAcute(byId(id), day(Number(id.slice(1, id.indexOf('-')))).date), id).toBe(false);
+    expect(isAcute(byId('d30-vaike'), day(30).date)).toBe(true);
+  });
+
   it('juhtum võib seda üle kirjutada', () => {
     expect(isAcute(byId('d9-salme'), day(9).date)).toBe(true);
     expect(isAcute({ ...byId('d8-ene'), acute: true }, day(8).date)).toBe(true);
