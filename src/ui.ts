@@ -14,6 +14,13 @@ export function fmtMoney(n: number): string {
   return `${n < 0 ? '−' : ''}${Math.abs(n)} €`;
 }
 
+/** Kellaaeg sõnadega, nagu öeldakse („Kell on neli"); poole tunni pealt numbritega („Kell on 15:30"). */
+export function clockWords(minute: number): string {
+  const total = 8 * 60 + Math.floor(minute);
+  if (total % 60) return fmtClock(minute);
+  return t('clock.hours').split(',')[Math.floor(total / 60) % 12];
+}
+
 export function fmtClock(minute: number): string {
   const total = 8 * 60 + Math.floor(minute);
   const h = Math.floor(total / 60);

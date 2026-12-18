@@ -111,21 +111,31 @@ export function whenReady(f: () => void): void {
   else readyCallbacks.push(f);
 }
 
+/** Sündmused, mida brauserid (ka iOS Safari) loevad kasutaja tegevuseks: alles nende sees tohib heli käivitada. */
+const GESTURES = ['pointerup', 'touchend', 'click', 'keydown'] as const;
+
 /** Paneb kuulama esimest puudutust (iOS lubab heli alles kasutaja tegevuse sees). Kutsu üks kord. */
 export function initAudio(): void {
   if (typeof window === 'undefined') return;
   const unlock = () => {
+    // iOS 17+: mängu heli on „taasesitus", mitte „taust": see kõlab ka siis, kui telefon on hääletu režiimil.
+    // Mängus on muusika ja efektide jaoks oma lülitid.
+    const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+    if (session) session.type = 'playback';
     const b = buses ?? create();
     if (!b) return;
+    // Vanem iOS: vaikne puhver kasutaja tegevuse sees „avab" heli.
+    const src = b.ctx.createBufferSource();
+    src.buffer = b.ctx.createBuffer(1, 1, b.ctx.sampleRate);
+    src.connect(b.ctx.destination);
+    src.start();
     void b.ctx.resume().then(() => {
       if (b.ctx.state !== 'running') return;
-      window.removeEventListener('pointerdown', unlock, true);
-      window.removeEventListener('keydown', unlock, true);
+      GESTURES.forEach((g) => window.removeEventListener(g, unlock, true));
       readyCallbacks.splice(0).forEach((f) => f());
     });
   };
-  window.addEventListener('pointerdown', unlock, true);
-  window.addEventListener('keydown', unlock, true);
+  GESTURES.forEach((g) => window.addEventListener(g, unlock, true));
   // Taustakaardil vaikus (ja aku säästmine telefonis).
   document.addEventListener('visibilitychange', () => {
     if (!buses) return;

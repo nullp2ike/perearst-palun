@@ -16,7 +16,7 @@ import { realLifeFor } from '../content/realLife';
 import { DAYS } from '../content/days';
 import { type RuleTopic, TOPIC_ORDER, topicLabel, topicsOf } from '../content/ruleTopics';
 import type { GameState } from '../state/gameState';
-import { bringToFront, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
+import { bringToFront, clockWords, el, esc, fmtClock, fmtDate, isMobile, makeDraggable, modal } from '../ui';
 import { t } from '../i18n';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
@@ -285,8 +285,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       for (const ev of events) {
         if (ev.kind === 'closed') {
           sfx('closing');
-          say('maie', ses.hasInbox ? t(inbox.length ? 'inbox.closingLate' : 'inbox.closing', { n: inbox.length }) : t('desk.closing'));
-        } else if (ev.kind === 'visitsClosed') say('maie', queue.length ? t('inbox.visitsClosedLeft', { n: inbox.length, left: queue.length }) : t('inbox.visitsClosed', { n: inbox.length }));
+          // Kell ütleb päeva tegeliku lõpu (viimasel päeval kell 12, mitte neli).
+          const time = clockWords(ses.dayLength);
+          say('maie', ses.hasInbox ? t(inbox.length ? 'inbox.closingLate' : 'inbox.closing', { n: inbox.length, time }) : t('desk.closing', { time }));
+        } else if (ev.kind === 'visitsClosed') {
+          const time = clockWords(ses.visitsEnd);
+          say('maie', queue.length ? t('inbox.visitsClosedLeft', { n: inbox.length, left: queue.length, time }) : t('inbox.visitsClosed', { n: inbox.length, time }));
+        }
         else if (ev.kind === 'message') {
           sfx('message');
           pingInbox();
