@@ -5,12 +5,22 @@ const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.
 
 // Vite annab JS/CSS failidele räsiga nimed — loeme need index.html-ist välja,
 // et mäng töötaks võrguta juba pärast esimest külastust.
+const assetsOf = (html) => [...html.matchAll(/(?:src|href)="\.?\/?(assets\/[^"]+)"/g)].map((m) => './' + m[1]);
+
 async function precache() {
   const c = await caches.open(CACHE);
   await c.addAll(CORE);
   const html = await (await fetch('./index.html', { cache: 'no-store' })).text();
-  const assets = [...html.matchAll(/(?:src|href)="\.?\/?(assets\/[^"]+)"/g)].map((m) => './' + m[1]);
-  await c.addAll(assets);
+  await c.addAll(assetsOf(html));
+}
+
+// Iga uus väljalase annab failidele uued räsid: vanad failid kustutatakse, et vahemälu ei kasvaks lõputult.
+async function prune(html) {
+  const keep = new Set(assetsOf(html).map((a) => new URL(a, self.registration.scope).href));
+  const c = await caches.open(CACHE);
+  for (const req of await c.keys()) {
+    if (new URL(req.url).pathname.includes('/assets/') && !keep.has(req.url)) await c.delete(req);
+  }
 }
 
 self.addEventListener('install', (e) => {
@@ -33,8 +43,18 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('./index.html', copy));
+          // Ainult päris leht läheb vahemällu (mitte 404 vms).
+          if (res.ok && (res.headers.get('content-type') || '').includes('text/html')) {
+            const copy = res.clone();
+            const text = res.clone().text();
+            e.waitUntil(
+              caches
+                .open(CACHE)
+                .then((c) => c.put('./index.html', copy))
+                .then(() => text)
+                .then(prune),
+            );
+          }
           return res;
         })
         .catch(() => caches.match('./index.html')),

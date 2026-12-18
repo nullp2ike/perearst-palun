@@ -125,7 +125,7 @@ export const d23 = {
   'd23.olev.reply.kiirabi': 'Taksojuhil oli õigus. Ärge talle öelge.',
   'd23.olev.reply.kinnita': 'Aitäh… *hingeldab* …ma istun natuke ootesaalis enne.',
   'd23.calls.0.caller': 'Tervisekassa',
-  'd23.calls.0.text': 'Tere. Epideemia tõttu lisab Tervisekassa perearstide uuringufondidesse raha röntgeni ja analüüside jaoks. Teie jaanuari fond on otsas. Kas taotlete epideemiareservi?',
+  'd23.calls.0.text': 'Tere. Epideemia tõttu lisab Tervisekassa perearstide uuringufondidesse raha röntgeni ja analüüside jaoks. Kui teie jaanuari fond saab otsa, kas taotlete epideemiareservi?',
   'd23.calls.0.options.0.label': 'Jah, palun. Kopsupõletikke tuleb iga päev.',
   'd23.calls.0.options.0.reply': 'Kinnitatud: 180 eurot lisaks teie uuringufondi jaanuari lõpuni. Kasutage mõistlikult.',
   'd23.calls.0.options.1.label': 'Ei, saame hakkama.',

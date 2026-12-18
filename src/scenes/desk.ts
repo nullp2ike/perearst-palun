@@ -404,6 +404,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       }
     };
     window.addEventListener('keydown', onKey);
+    window.addEventListener('stage-resize', onStageResize);
 
     scene.addEventListener(
       'click',
@@ -717,6 +718,27 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       }`;
     }
 
+    /** Paberi algkoht: mobiilis virn vasakul, laual kaks veergu. */
+    function docSpot(i: number): { left: number; top: number } {
+      return isMobile()
+        ? { left: 6 + i * 18, top: 4 + i * 22 }
+        : { left: 24 + (i % 2) * 290 + Math.floor(i / 2) * 40, top: 158 + Math.floor(i / 2) * 190 + (i % 2) * 18 };
+    }
+
+    /** Lava kuju muutus: paigutuse vahetusel laotakse paberid uuesti, muidu tuuakse laualt välja jäänud tagasi. */
+    function onStageResize(e: Event) {
+      const changed = (e as CustomEvent<{ layoutChanged: boolean }>).detail?.layoutChanged;
+      surface.querySelectorAll<HTMLElement>('.doc').forEach((node, i) => {
+        if (changed) {
+          const p = docSpot(i);
+          node.style.left = `${p.left}px`;
+          node.style.top = `${p.top}px`;
+        }
+        node.style.left = `${Math.max(0, Math.min(surface.clientWidth - 60, node.offsetLeft))}px`;
+        node.style.top = `${Math.max(0, Math.min(surface.clientHeight - 40, node.offsetTop))}px`;
+      });
+    }
+
     function placeDoc(d: Document, i: number) {
       const node = el(`<div class="doc doc-${d.kind}">
         <div class="doc-title">${esc(d.title)}</div>
@@ -731,14 +753,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           .join('')}</div>
         ${d.evidence ? `<button class="btn btn-evidence">${esc(t('desk.copyEvidence'))}</button>` : ''}
       </div>`);
-      if (isMobile()) {
-        // Kitsas laud: paberid virnas vasakul (paremal on digilugu ja telefon), tööriistad jäävad nende peale.
-        node.style.left = `${6 + i * 18}px`;
-        node.style.top = `${4 + i * 22}px`;
-      } else {
-        node.style.left = `${24 + (i % 2) * 290 + Math.floor(i / 2) * 40}px`;
-        node.style.top = `${158 + Math.floor(i / 2) * 190 + (i % 2) * 18}px`;
-      }
+      // Kitsas laud: paberid virnas vasakul (paremal on digilugu ja telefon), tööriistad jäävad nende peale.
+      const spot = docSpot(i);
+      node.style.left = `${spot.left}px`;
+      node.style.top = `${spot.top}px`;
       surface.appendChild(node);
       bringToFront(node);
       makeDraggable(node, surface, getScale);
@@ -870,6 +888,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       finished = true;
       cancelAnimationFrame(raf);
       window.removeEventListener('keydown', onKey);
+      window.removeEventListener('stage-resize', onStageResize);
       const result = ses.finish();
       scene.remove();
       resolve(result);

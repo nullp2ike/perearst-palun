@@ -21,6 +21,8 @@ export interface DecisionRecord {
   remote?: true;
   /** Audit on selle otsuse juba üle vaadanud. */
   audited?: boolean;
+  /** Visiit katkes (arst lahkus kõne peale) enne otsust; kirje on ainult vastu võetud kingi pärast. */
+  interrupted?: true;
 }
 
 export interface GameState {
@@ -44,6 +46,8 @@ export interface GameState {
   /** Selle kuu kvaliteedinäitajad: kuu viimasel tööpäeval maksab Tervisekassa nende järgi kvaliteeditasu. */
   month: MonthStats;
   pendingEnding?: string;
+  /** Hommikuse auditi trahv: õhtune arveraamat näitab seda eraldi reana. */
+  auditFine?: number;
   /** Kuulamisel antud vastused (lehe uuesti laadimine ei lase kuulamist uuesti teha). */
   hearingAnswers?: Answer[];
   /** Hääletuse tulemus (lõpu id), kui kuulamine on läbi. */

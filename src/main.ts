@@ -24,7 +24,9 @@ let scale = 1;
 function fit() {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const mobile = vw < 760 && vh >= vw;
+  // Kitsas ja püstine ekraan (telefon, ka tahvel püsti) saab püstise lava; laiad ekraanid laua.
+  const mobile = (vw < 760 && vh >= vw) || vh > vw * 1.15;
+  const changed = stage.classList.contains('mobile') !== mobile;
   stage.classList.toggle('mobile', mobile);
   let w = DESKTOP.w;
   let h = DESKTOP.h;
@@ -36,6 +38,8 @@ function fit() {
   stage.style.height = `${h}px`;
   scale = Math.min(vw / w, vh / h);
   stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  // Lava kuju muutus (aken kitsamaks, tahvel pööratud): laud paigutab paberid ümber.
+  window.dispatchEvent(new CustomEvent('stage-resize', { detail: { layoutChanged: changed } }));
 }
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', fit);

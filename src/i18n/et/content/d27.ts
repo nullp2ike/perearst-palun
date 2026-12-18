@@ -174,7 +174,7 @@ export const d27 = {
   'd27.calls.1.options.0.reply': '„Ma tulen homme kell seitse." Ta nutab natuke. „Filtrid on ikka alumises sahtlis?"',
   'd27.calls.1.options.1.label': 'Mul on nüüd asendusõde. Vabandust.',
   'd27.calls.1.options.1.reply': '„Saan aru." Pikk paus. „Head õnne reedel."',
-  'd27.calls.1.ignore.note': 'Maie helistas. Sõnum: „Siin Maie. Helista, kui saad. Palun."',
+  'd27.calls.1.ignore.note': 'Maie helistas. Sõnum: „Siin Maie. Helistage, kui saate. Palun."',
   'd27.resistance.kone.label': 'Kirjuta kuulamiseks 15-minutiline kõne',
   'd27.resistance.kone.desc': 'Esimene versioon on 40 minutit. Teine 25. Kolmas 15, aga ilma ühegi naljata. Neljas 15, ühe naljaga. Sa jätad neljanda.',
   'd27.eveningNote': 'Õhtul seisab su laual kaks kausta: patsientide kaardid ja tõendid Riigikogu jaoks. Mõlemad on paksud. Ühes on inimesed, teises nende kaitse.',

@@ -9,7 +9,7 @@ export const d13 = {
   'd13.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd13.newspaper.headline': 'Rahvas hääletab jalgadega: 2000 avaldust esimese kahe päevaga!',
   'd13.newspaper.sub': 'MegaKliinik teatab rekordilisest huvist. Avaldusi koguti kaubanduskeskustes, bussipeatustes ja ühel juhul matustel.',
-  'd13.newspaper.side.0': 'Terviseamet sai kaebusi avalduste kohta, mida patsiendid ei mäleta allkirjastavat. MegaKliinik: „Inimesed unustavad. See on ka terviseprobleem."',
+  'd13.newspaper.side.0': 'Terviseamet sai kaebusi avalduste kohta, mille allkirjastamist patsiendid ei mäleta. MegaKliinik: „Inimesed unustavad. See on ka terviseprobleem."',
   'd13.newspaper.side.1': 'Kaupluse ees korraldati loosimine: peaauhind kohvimasin. Osalemiseks tuli täita ankeet. Ankeet oli nimistuvahetuse avaldus.',
   'd13.newspaper.side.2': 'Seadus: patsiendil on õigus valida perearsti. MegaKliinik: „Me aitame neil valida."',
   'd13.newspaper.side.3': 'Ilmateade: tuuline. Mõned paberid lendavad väga kaugele.',

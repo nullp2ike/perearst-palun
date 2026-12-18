@@ -55,7 +55,8 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     function render() {
       const actionCost = actionsCost(actions, chosenActions);
       linesEl.innerHTML =
-        `<div class="ll ll-head">${esc(t('evening.savings'))}</div><div class="ll"><span>${esc(t('evening.opening'))}</span><span>${fmtMoney(r.startMoney ?? s.money)}</span></div>` +
+        `<div class="ll ll-head">${esc(t('evening.savings'))}</div><div class="ll"><span>${esc(t('evening.opening'))}</span><span>${fmtMoney((r.startMoney ?? s.money) + (r.auditFine ?? 0))}</span></div>` +
+        (r.auditFine ? `<div class="ll"><span>${esc(t('evening.auditFine'))}</span><span class="neg">${fmtMoney(-r.auditFine)}</span></div>` : '') +
         (r.startMoney !== undefined && s.money !== r.startMoney ? `<div class="ll"><span>${esc(t('evening.duringDay'))}</span><span class="${s.money < r.startMoney ? 'neg' : 'pos'}">${fmtMoney(s.money - r.startMoney)}</span></div>` : '') +
         income.map((l) => `<div class="ll"><span>${esc(l.label)}</span><span class="${l.amount < 0 ? 'neg' : 'pos'}">${fmtMoney(l.amount)}</span></div>`).join('') +
         expenses

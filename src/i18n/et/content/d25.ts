@@ -156,7 +156,7 @@ export const d25 = {
   'd25.lembit.wrongReason': 'Lembit on MegaKliiniku nimistus ja unerohu pikendus ei ole äge abi — see on tema perearsti töö.',
   'd25.lembit.reply.keeldu': 'Selge. Ma tulen esmaspäeval avaldusega. Kui ma magan vahepeal. Vist mitte.',
   'd25.calls.0.caller': 'Triin Laur',
-  'd25.calls.0.text': 'Üks ajakirjanik küsis, kas ma tulen järgmisel reedel Riigikogu kuulamisele. Oma nimega. Kui ma tulen, siis ma ei saa kunagi enam MegaKliinikusse tööle. Ega kuhugi teise ketti. Mida sa arvad?',
+  'd25.calls.0.text': 'Üks ajakirjanik küsis, kas ma tulen järgmisel reedel Riigikogu kuulamisele. Oma nimega. Kui ma tulen, siis ma ei saa kunagi enam MegaKliinikusse tööle. Ega kuhugi teise ketti. Mida te arvate?',
   'd25.calls.0.options.0.label': 'Tule. Ma seisan su kõrval.',
   'd25.calls.0.options.0.reply': '…Okei. Ma tulen. Ma panen oma kõige igavama kampsuni selga. Et keegi ei vaataks kampsunit, vaid kuulaks.',
   'd25.calls.0.options.1.label': 'Ära tule. Sul on oma elu. Tõendid räägivad ka ilma sinuta.',

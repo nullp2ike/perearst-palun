@@ -13,7 +13,7 @@ export const d19 = {
   'd19.memoTitle': 'Ravimiamet · Topeltretseptid',
   'd19.memo.0': 'Pärast MegaKliiniku KiirRetsepti tulevad patsiendid sama ravimi järele ka perearsti juurde.',
   'd19.memo.1': 'Vaata digilugu: kui sama ravim on viimase kuu jooksul teiselt arstilt juba välja kirjutatud → KEELDU.',
-  'd19.memo.2': 'Kui eelmine retsept on sinu nimistust ja aegunud või lõppemas, ning teist pole → pikenda nagu tavaliselt.',
+  'd19.memo.2': 'Kui eelmine retsept on kirjutatud sinu nimistus, see on aegunud või lõppemas ja teist pole → pikenda nagu tavaliselt.',
   'd19.aare.wants': 'unerohu retsepti pikendus',
   'd19.aare.lines.0.text': 'Tere. Unerohi on otsas. Ma ei saa ilma selleta magada. Ma ei ole kuskilt mujalt saanud.',
   'd19.aare.lines.0.factLabel': 'Patsient: „Ma ei ole kuskilt mujalt saanud"',

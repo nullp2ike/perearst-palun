@@ -15,7 +15,7 @@ export const endings = {
   'endings.litsents.text_altkaemaks':
     'Audiitori kaustas oli kingitus, mille sa vastu võtsid. Kaks nädalat hiljem oli see Oligarhi ajalehe esikaanel: „PEREARST VÕTTIS ALTKÄEMAKSU". Terviseamet peatas su tegevusloa, prokuratuur alustas menetlust ja MegaKliinik AS võttis su nimistu „ajutiselt" üle. Tema pressiteade algas sõnadega „Kahjuks ei saa kõiki perearste usaldada".',
   'endings.piirang_jaab.text_keeldus':
-    'Riigikogu jättis omandipiirangu alles. Kuulamise järel peatas sind koridoris MegaKliiniku juhatuse esimees: „See oli hea pakkumine." „Patsiendid ei ole kaubaartikkel," vastasid sa teist korda. Esmaspäeval on ootesaal jälle täis ja kohv on juba keedetud.',
+    'Riigikogu jättis omandipiirangu alles. Kuulamise järel peatas sind koridoris MegaKliiniku juhatuse esimees: „See oli hea pakkumine." „Vastus on ikka ei," vastasid sa. Esmaspäeval on ootesaal jälle täis ja kohv on juba keedetud.',
   'endings.piirang_kaob.text_keeldus':
     'Riigikogu kaotas omandipiirangu. Aastaga ostis MegaKliinik ära kõik naabervallade praksised. Sinu oma on viimane. Kunagi ütlesid sa nende pakkumisele ei; nüüd pakutakse 40 000 ja kirjas on sõna „viimane". Sa paned selle sahtlisse teiste juurde.',
   'endings.jatkub.text_keeldus': 'Sa pidasid vastu ja ütlesid MegaKliinikule otse ei. Nüüd on üle tee filiaal, mis ei helista enam pakkumistega — ta lihtsalt võtab su patsiente, üks õhtu korraga. Riigikogus räägitakse omandipiirangu kaotamisest. Lugu jätkub…',

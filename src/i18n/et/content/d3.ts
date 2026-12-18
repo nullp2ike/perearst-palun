@@ -101,7 +101,7 @@ export const d3 = {
   'd3.calls.0.options.0.reply': 'Aitäh! Ma tean, et see oli raske valik. Mia ootab väravas.',
   'd3.calls.0.options.1.label': 'Ma ei saa. Palu oma ema.',
   'd3.calls.0.options.1.reply': '…Hästi. Ema tuleb. Ta ütleb jälle, et perearst ei tunne oma last.',
-  'd3.calls.0.ignore.note': 'Kai helistas lasteaiast. Sa ei vastanud. Mia ootas väravas kaua.',
+  'd3.calls.0.ignore.note': 'Kai helistas: Mia on lasteaias haige. Sa ei vastanud. Mia ootas väravas kaua.',
   'd3.calls.1.caller': 'Kristjan, MegaKliinik AS',
   'd3.calls.1.text': 'Kuulsin, et sul oli täna kiire päev! Meil on ka kiired päevad, aga meil on robotid ja smuuti. Ühtlasi — mu sõber Villem käis sul? Tore tüüp, eks?',
   'd3.calls.1.options.0.label': 'Su „sõber" luuras mu kabinetis.',

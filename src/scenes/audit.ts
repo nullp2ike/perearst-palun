@@ -14,6 +14,8 @@ const INSPECTOR: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hal
  * laadimine ei laseks auditit korrata.
  */
 export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState) => void = () => {}): Promise<AuditResult> {
+  // Maie on ära (päevad 18–27, kui ta lahkus ja tagasi ei tulnud): kohvi toob asendusõde, kui üldse.
+  const maieAway = s.flags.includes('maie_lahkus') && !s.flags.includes('maie_tagasi');
   const ses = new AuditSession(s);
   return new Promise((resolve) => {
     const scene = el(`
@@ -43,7 +45,7 @@ export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState
     function renderFinding() {
       const f = ses.current!;
       $('.hr-progress').textContent = t('audit.progress', { n: ses.findings.indexOf(f) + 1, total: ses.findings.length });
-      const rec = t('audit.record', { day: f.record.day, name: f.case.name, stamp: STAMP_LABEL[f.record.stamp] });
+      const rec = t('audit.record', { day: f.record.day, name: f.case.name, stamp: f.record.interrupted ? t('audit.interrupted') : STAMP_LABEL[f.record.stamp] });
       const ask = t(`audit.ask.${f.kind}` as TKey, { item: f.case.bribe?.item ?? '' });
       speech.innerHTML = `<div class="hr-who"><b>${esc(rec)}</b></div><p>${esc(ask)}</p>`;
       reply.textContent = '';
@@ -55,8 +57,8 @@ export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState
       nextBtn.classList.add('hidden');
     }
 
-    function answered(outcome: FindingOutcome, bribe: boolean) {
-      const key: TKey = outcome === 'dropped' ? 'audit.dropped' : outcome === 'false' ? 'audit.false' : bribe ? 'audit.admittedBribe' : 'audit.admitted';
+    function answered(outcome: FindingOutcome, bribe: boolean, ownEvidence = false) {
+      const key: TKey = outcome === 'dropped' ? 'audit.dropped' : outcome === 'false' ? (ownEvidence ? 'audit.falseOwn' : 'audit.false') : bribe ? 'audit.admittedBribe' : 'audit.admitted';
       reply.textContent = t(key);
       reply.className = `hr-reply ${outcome === 'dropped' ? 'ok' : 'bad'}`;
       opts.querySelectorAll('button').forEach((b) => ((b as HTMLButtonElement).disabled = true));
@@ -68,18 +70,19 @@ export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState
       const b = (e.target as HTMLElement).closest('button');
       if (!b || b.disabled) return;
       const bribe = ses.current!.kind === 'altkaemaks';
+      const own = !b.classList.contains('au-admit') && Number(b.dataset.i) === ses.current!.real;
       const choice: AuditAnswer = b.classList.contains('au-admit') ? 'admit' : Number(b.dataset.i);
       const outcome = ses.answer(choice);
       (s.auditAnswers ??= []).push(choice);
       persist(s);
-      answered(outcome, bribe);
+      answered(outcome, bribe, own);
     });
 
     function summary() {
       const r = ses.result();
       applyAudit(s, r);
       persist(s);
-      const closing = r.revoked ? 'audit.revoked' : !ses.findings.length ? 'audit.none' : r.fines ? 'audit.withFines' : 'audit.clean';
+      const closing = r.revoked ? (maieAway ? 'audit.revokedAgency' : 'audit.revoked') : !ses.findings.length ? 'audit.none' : r.fines ? 'audit.withFines' : 'audit.clean';
       scene.innerHTML = `
         <div class="vote-card card au-summary">
           <div class="hr-kicker">${esc(t('audit.kicker'))}</div>
@@ -101,7 +104,7 @@ export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState
 
     nextBtn.addEventListener('click', () => (ses.done ? summary() : renderFinding()));
 
-    const intro = el(`<div class="hr-intro"><div class="card"><div class="hr-kicker">${esc(t('audit.kicker'))}</div><h2>${esc(t('audit.title'))}</h2><p>${esc(t('audit.intro'))}</p><button class="btn btn-big au-start">${esc(t('audit.start'))}</button></div></div>`);
+    const intro = el(`<div class="hr-intro"><div class="card"><div class="hr-kicker">${esc(t('audit.kicker'))}</div><h2>${esc(t('audit.title'))}</h2><p>${esc(t(maieAway ? 'audit.introAgency' : 'audit.intro'))}</p><button class="btn btn-big au-start">${esc(t('audit.start'))}</button></div></div>`);
     scene.appendChild(intro);
     intro.querySelector('button')!.addEventListener('click', () => {
       intro.remove();

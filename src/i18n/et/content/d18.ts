@@ -138,7 +138,7 @@ export const d18 = {
   'd18.calls.0.caller': 'Kärt Roos, MegaKliiniku filiaali juhataja',
   'd18.calls.0.text': 'Tere, naaber! Tahtsin lihtsalt öelda: Maie alustas meil täna. Ta on suurepärane. Ta küsis, kas teie asendusõde leidis filtrid üles.',
   'd18.calls.0.options.0.label': 'Ütle Maiele, et filtrid leiti.',
-  'd18.calls.0.options.0.reply': 'Ütlen! Ta naeratas esimest korda täna. Head päeva, naaber.',
+  'd18.calls.0.options.0.reply': 'Ütlen! Ta naeratas täna esimest korda. Head päeva, naaber.',
   'd18.calls.0.options.1.label': 'Ära helista mulle enam.',
   'd18.calls.0.options.1.reply': 'Muidugi. Me suhtleme edaspidi teie patsientide kaudu.',
   'd18.calls.0.ignore.note': 'MegaKliiniku filiaali juhataja helistas. Sõnum: „Maie alustas meil täna. Ta on suurepärane."',

@@ -12,7 +12,7 @@ export const d2 = {
   'd2.newspaper.side.0': 'MegaApteek alustab kampaaniat „Too retsept, saad kohvi". Kohvi müüb MegaKohvik.',
   'd2.newspaper.side.1': 'Riigikogu sotsiaalkomisjon arutab „esmatasandi paindlikkuse paketti". Ekspertidena kutsuti MegaKliiniku juhid.',
   'd2.newspaper.side.2': 'Kolumn: „Väikepraksis on nagu külapood — armas, aga kas ikka vajalik?"',
-  'd2.newspaper.side.3': 'Lõuna-Eestis puuduvad 23 perearsti. MegaKliinik lubab lahenduse, kui seadus „ei sega".',
+  'd2.newspaper.side.3': 'Lõuna-Eestis puudub 23 perearsti. MegaKliinik lubab lahenduse, kui seadus „ei sega".',
   'd2.memoTitle': 'Tervisekassa · Digiloo juurdepääs avatud',
   'd2.memo.0': 'Teil on nüüd ligipääs digiloole: patsiendi ajalugu kuvatakse automaatselt.',
   'd2.memo.1': 'Uus teenus: e-retseptide pikendamine. Kontrollige, kas ravim on varem määratud.',

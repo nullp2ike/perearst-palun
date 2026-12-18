@@ -160,7 +160,7 @@ export const d16 = {
   'd16.pirjo.reply.kinnita': 'Aitäh. Ja aitäh, et te ei pakkunudki antibiootikumi. Te olete esimene sel nädalal.',
   'd16.pirjo.reply.keeldu': 'Siis ma lähen kooli ja laulan neile kõigile nohu.',
   'd16.calls.0.caller': 'Tervisekassa',
-  'd16.calls.0.text': 'Tere! Helistan kvaliteeditasu asjus. Jaanuari lõpus arvestame jälle: õiged otsused, vaktsineerimine ja nõustamine, ootejärjekorrad. Iga patsient, kes jääb ägeda murega abita või ootab üle viie tööpäeva, võtab tasust maha. MegaKliiniku filiaal detsembri tasu ei saanud: nende krooniliste haigete andmed olid… loomingulised.',
+  'd16.calls.0.text': 'Tere! Helistan kvaliteeditasu asjus. Jaanuari lõpus arvestame jälle: õiged otsused, vaktsineerimine ja nõustamine, ootejärjekorrad. Iga patsient, kes jääb ägeda murega abita või ootab üle viie tööpäeva, võtab tasust maha. MegaKliinik detsembri tasu ei saanud: nende asendusnimistute krooniliste haigete andmed olid… loomingulised.',
   'd16.calls.0.options.0.label': 'Aitäh. Ootesaal on täis, aga me anname endast parima.',
   'd16.calls.0.options.0.reply': 'Palun. Ja jätkake samamoodi. Me vaatame jaanuari numbreid ka.',
   'd16.calls.0.ignore.note': 'Tervisekassa helistas. Kiri tuli ka: jaanuari kvaliteeditasu arvestatakse õigete otsuste, ennetuse ja ooteaegade järgi.',

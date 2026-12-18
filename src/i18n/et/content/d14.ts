@@ -163,7 +163,7 @@ export const d14 = {
   'd14.kaarel.reply.kinnita': 'Nii et äpil oli õigus. Ma ei tea, kas see rõõmustab või hirmutab.',
   'd14.kaarel.reply.keeldu': 'Isegi äpp oli lahkem.',
   'd14.calls.vaktsiin.caller': 'MegaApteek · hulgimüük',
-  'd14.calls.vaktsiin.text': 'Tere, doktor! Kuulsime, et teie riskirühma vaktsiinid on otsas. MegaKliiniku laos on gripivaktsiini küll. Teile sõbrahinnaga: viis doosi 100 euro eest. Tervisekassa seda ei maksa, aga teie patsiendid ei pea ootama.',
+  'd14.calls.vaktsiin.text': 'Tere, doktor! Kuulsime, et riigi vaktsiinitarne hilineb. MegaKliiniku laos on gripivaktsiini küll. Teile sõbrahinnaga: viis doosi 100 euro eest. Tervisekassa seda ei maksa, aga teie patsiendid ei pea ootama.',
   'd14.calls.vaktsiin.options.0.label': 'Ei, aitäh. Ootame riigi tarnet.',
   'd14.calls.vaktsiin.options.0.reply': 'Nagu soovite. Riik on aeglane. Meie ei ole.',
   'd14.calls.vaktsiin.options.1.label': 'Võtan viis doosi (100 €).',

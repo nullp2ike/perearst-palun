@@ -149,7 +149,9 @@ export class AuditSession {
     if (choice === 'admit') outcome = 'admitted';
     else {
       if (f.kind === 'altkaemaks' || choice < 0 || choice >= f.options.length) throw new Error('answer(): sellele leiule põhjendust pole');
-      outcome = f.record.correct && choice === f.real ? 'dropped' : 'false';
+      // Audit vaatab kulutust: õige tempel õige tõendiga on põhjendatud ka siis, kui diagnoos läks valesti.
+      const stampOk = f.record.correct || f.case.correct.includes(f.record.stamp);
+      outcome = stampOk && !f.record.interrupted && choice === f.real ? 'dropped' : 'false';
     }
     this.outcomes.push({ finding: f, outcome });
     return outcome;
@@ -176,6 +178,7 @@ export class AuditSession {
 export function applyAudit(s: GameState, r: AuditResult): void {
   delete s.auditAnswers;
   s.money -= r.fines;
+  if (r.fines) s.auditFine = r.fines;
   s.auditRisk = Math.min(s.auditRisk, AUDIT.resetTo);
   s.audits++;
   for (const rec of s.history) rec.audited = true;

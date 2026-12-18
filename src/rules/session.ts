@@ -59,6 +59,8 @@ export interface DayResult {
   ownTests?: number;
   /** Raha päeva alguses: õhtune vahe (patsientide tasud, kõned, kingid) näidatakse eraldi real. */
   startMoney?: number;
+  /** Täna hommikul makstud auditi trahv (juba `startMoney` sees). */
+  auditFine?: number;
   /** Arvutitöö: kaugelt lahendatud kirjad, vastuvõtule kutsutud, pärast kella nelja avatud ja vastamata jäänud kirjad. */
   answered?: number;
   invited?: number;
@@ -147,6 +149,9 @@ export class DaySession {
   ) {
     this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)));
     this.result.startMoney = s.money;
+    // Hommikune auditi trahv: õhtu algsaldo näitab raha enne trahvi ja trahv on eraldi real.
+    if (s.auditFine) this.result.auditFine = s.auditFine;
+    delete s.auditFine;
     // Tarne enne järjekorda: ootenimekirjast vaktsineeritud ei tule enam gripiga tagasi.
     this.delivery = deliver(s, day);
     if (this.delivery) this.result.log.push(t('vaccine.deliveryLog', { n: this.delivery.doses, served: this.delivery.served.length }));
@@ -585,7 +590,7 @@ export class DaySession {
     this.leftEarly = true;
     this.comingWalkIns.length = 0;
     // Vastu võetud kink jääb ajalukku ka siis, kui otsust ei jõutud teha (audit leiab selle).
-    if (this.current && this.bribed) this.s.history.push({ day: this.day.day, caseId: this.current.id, stamp: 'keeldu', correct: true, overBudget: false, bribe: true });
+    if (this.current && this.bribed) this.s.history.push({ day: this.day.day, caseId: this.current.id, stamp: 'keeldu', correct: true, overBudget: false, bribe: true, interrupted: true });
     this.bribed = false;
     if (this.current && this.message) this.inbox.unshift(this.message);
     else if (this.current) {

@@ -5,7 +5,11 @@ export const et = {
   'audit.kicker': 'Tervisekassa kontroll',
   'audit.title': 'Audiitor on ukse taga',
   'audit.intro':
-    'Enne esimest patsienti istub su kabinetis hall ülikonnas naine kaustaga. „Tervisekassa. Teie auditirisk ületas lubatu. Vaatame paar otsust üle — see ei võta kaua." Maie toob talle kohvi ja sulle näoilme.',
+    'Enne esimest patsienti istub su kabinetis hallis ülikonnas naine kaustaga. „Tervisekassa. Teie auditirisk ületas lubatu. Vaatame paar otsust üle — see ei võta kaua." Maie toob talle kohvi ja sulle näoilme.',
+  'audit.introAgency':
+    'Enne esimest patsienti istub su kabinetis hallis ülikonnas naine kaustaga. „Tervisekassa. Teie auditirisk ületas lubatu. Vaatame paar otsust üle — see ei võta kaua." Asendusõde ei tea, kas talle peaks kohvi pakkuma.',
+  'audit.interrupted': 'visiit katkes, otsust ei tehtud',
+  'audit.falseOwn': '„See on küll selle patsiendi paber, aga see ei põhjenda teie otsust." Kaja teeb raske märke.',
   'audit.inspector': 'Audiitor Kaja Kask',
   'audit.start': 'Alustame',
   'audit.progress': 'Leid {n}/{total}',
@@ -29,7 +33,8 @@ export const et = {
   'audit.riskAfter': 'Auditirisk langeb {n}-ni.',
   'audit.clean': '„Kõik korras. Ma kirjutan, et teil oli lihtsalt raske nädal." Kaja jätab tassi lauale ja lahkub.',
   'audit.withFines': '„Trahvid tulevad e-postiga. Järgmine kord dokumenteerige paremini."',
-  'audit.revoked': '„Ma pean selle edasi saatma. Teie tegevusluba peatatakse uurimise ajaks." Maie peidab nutu kätte.',
+  'audit.revoked': '„Ma pean selle edasi saatma. Teie tegevusluba peatatakse uurimise ajaks." Maie peidab näo kätesse.',
+  'audit.revokedAgency': '„Ma pean selle edasi saatma. Teie tegevusluba peatatakse uurimise ajaks." Asendusõde vaatab kella.',
   'audit.continue': 'Tööpäeva juurde',
   'audit.revokedContinue': 'Edasi',
   'audit.none': '„Huvitav — midagi kahtlast ei leia. Võib-olla oli see lihtsalt kõnede pärast." Kaja lahkub.',

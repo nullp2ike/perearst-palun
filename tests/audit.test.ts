@@ -73,7 +73,7 @@ describe('Tervisekassa audit', () => {
   });
 
   it('vale otsust ei saa põhjendada ka õige tõendiga', () => {
-    const ses = new AuditSession(stateWith([{ correct: false }]));
+    const ses = new AuditSession(stateWith([{ correct: false, stamp: 'saatekiri' }]));
     expect(ses.answer(ses.current!.real)).toBe('false');
   });
 
@@ -143,5 +143,26 @@ describe('auditi tasakaal', () => {
     let lost = 0;
     for (let seed = 1; seed <= 300; seed++) if (simulate(sometimesRight(0.8), seed).ending === 'litsents') lost++;
     expect(lost).toBeLessThanOrEqual(15);
+  });
+});
+
+describe('auditi parandused (4. ülevaatus)', () => {
+  it('õige kiirabi koos vale diagnoosiga on õige tõendiga põhjendatud', () => {
+    const s = stateWith([{ day: 5, caseId: 'd5-ants', stamp: 'kiirabi', diagnosis: 'viirus', correct: false }]);
+    const ses = new AuditSession(s);
+    expect(ses.answer(ses.current!.real)).toBe('dropped');
+  });
+
+  it('katkenud visiidi kingi kirjet ei saa põhjendada', () => {
+    const s = stateWith([{ day: 5, caseId: 'd5-ants', stamp: 'keeldu', correct: true, bribe: true, interrupted: true }]);
+    expect(findingsFor(s)[0].kind).toBe('altkaemaks');
+  });
+
+  it('hommikune auditi trahv jõuab õhtusesse arveraamatusse', () => {
+    const s = stateWith([{ correct: false }]);
+    const ses = new AuditSession(s);
+    while (!ses.done) ses.answer('admit');
+    applyAudit(s, ses.result());
+    expect(s.auditFine).toBe(ses.result().fines);
   });
 });
