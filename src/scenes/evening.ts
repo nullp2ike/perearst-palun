@@ -29,16 +29,22 @@ export function burnoutMood(burnout: number): Mood {
  * Õhtune arveldus. `persist` kutsutakse kohe pärast õhtu tulemuse rakendamist (enne ööekraani), et lehe uuesti
  * laadimine ööekraanil ei kordaks sama päeva.
  */
-/** Kink õhtul: mis see oli, kes tõi ja mida see arstiga tegi. Lugu edasi viivaid lippe ei näidata. */
+const signed = (n: number) => (n > 0 ? `+${n}` : `−${-n}`);
+
+/** Kink õhtul kodu all: mis see oli, kes tõi ja kuidas see arsti stressi (läbipõlemist) mõjutas. Lugu edasi viivaid lippe ei näidata. */
 function giftRow(g: Gift): string {
   const fx = g.effects;
-  const notes = [
-    fx.burnout ? t('gift.burnout', { n: fx.burnout > 0 ? `+${fx.burnout}` : `−${-fx.burnout}` }) : '',
-    fx.auditRisk ? t('gift.auditRisk', { n: fx.auditRisk }) : '',
-    fx.money ? t('gift.money', { n: fx.money }) : '',
-    g.seenBy ? t('gift.seenBy', { name: g.seenBy }) : '',
-  ].filter(Boolean);
-  return `<div class="gift-row${g.small ? '' : ' gift-bribe'}"><span class="gift-icon" aria-hidden="true">${giftArt(g.icon)}</span><div><b>${esc(g.item)}</b> <span class="muted">· ${esc(t('gift.from', { name: g.from }))}</span><br><small><span class="gift-kind">${esc(t(g.small ? 'gift.small' : 'gift.bribe'))}</span> ${notes.map(esc).join(' ')}</small></div></div>`;
+  const stress = fx.burnout
+    ? `<span class="gift-stress ${fx.burnout < 0 ? 'down' : 'up'}">${esc(t('gift.burnout', { n: signed(fx.burnout) }))}</span>`
+    : `<span class="gift-stress">${esc(t('gift.noBurnout'))}</span>`;
+  const notes = [fx.auditRisk ? t('gift.auditRisk', { n: fx.auditRisk }) : '', fx.money ? t('gift.money', { n: fx.money }) : '', g.seenBy ? t('gift.seenBy', { name: g.seenBy }) : ''].filter(Boolean);
+  return `<div class="gift-row${g.small ? '' : ' gift-bribe'}"><span class="gift-icon" aria-hidden="true">${giftArt(g.icon)}</span><div><b>${esc(g.item)}</b> <span class="muted">· ${esc(t('gift.from', { name: g.from }))}</span><br>${stress}<br><small><span class="gift-kind">${esc(t(g.small ? 'gift.small' : 'gift.bribe'))}</span> ${notes.map(esc).join(' ')}</small></div></div>`;
+}
+
+/** Kodu kaardi kingid: iga kink ja kokku, kui palju need täna läbipõlemist muutsid. */
+function giftsAtHome(gifts: Gift[]): string {
+  const total = gifts.reduce((n, g) => n + (g.effects.burnout ?? 0), 0);
+  return `<div class="fam-gifts"><h4>${esc(t('gift.title'))}</h4>${gifts.map(giftRow).join('')}${gifts.length > 1 && total ? `<div class="gift-total">${esc(t('gift.total', { n: signed(total) }))}</div>` : ''}</div>`;
 }
 
 export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: DayResult, persist: (s: GameState) => void = () => {}): Promise<void> {
@@ -65,8 +71,8 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           <div class="family card">
             <h3>${esc(t('evening.home'))}</h3>
             <div class="fam-row"><div class="fam-face"></div><div class="fam-status"></div></div>
+            ${r.gifts?.length ? giftsAtHome(r.gifts) : ''}
           </div>
-          ${r.gifts?.length ? `<div class="card gifts"><h3>${esc(t('gift.title'))}</h3>${r.gifts.map(giftRow).join('')}</div>` : ''}
           <div class="resist card">
             <h3>${esc(t('evening.resistance'))}</h3>
             <div class="res-stats"></div>
@@ -87,7 +93,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const resEl = scene.querySelector('.res-stats')!;
     // Telefonis kaardid ükshaaval; vaimse tervise teatmik on õhtu sündmuste juures (viimane leht).
     if (isMobile()) {
-      const cards = [...scene.querySelectorAll<HTMLElement>('.ledger, .family, .gifts, .resist, .log, .real')];
+      const cards = [...scene.querySelectorAll<HTMLElement>('.ledger, .family, .resist, .log, .real')];
       pager(scene, cards, scene.querySelector<HTMLButtonElement>('.btn-sleep')!, scene.querySelector<HTMLElement>('.btn-journal'));
     }
 

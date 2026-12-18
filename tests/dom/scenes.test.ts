@@ -421,13 +421,15 @@ describe('õhtustseen', () => {
   it('vastu võetud kink on õhtul oma kaardil koos mõjuga', () => {
     const s = newGame();
     const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 1, log: [],
-      gifts: [{ item: 'Vana Tallinna kinkekarp', icon: '🍾', from: 'Ülo Saar', small: false, effects: { auditRisk: 12, burnout: -3 }, seenBy: 'Tiiu Kask' }] };
+      gifts: [{ item: 'Vana Tallinna kinkekarp', icon: '🍾', from: 'Ülo Saar', small: false, effects: { auditRisk: 12, burnout: -3 }, seenBy: 'Tiiu Kask' },
+        { item: 'Villased sokid', icon: '🧦', from: 'Sirje Laur', small: true, effects: { burnout: -3 } }] };
     runEvening(root, s, DAYS[5], r);
-    const card = $('.card.gifts')!.textContent!;
+    const card = $('.family .fam-gifts')!.textContent!;
     expect(card).toContain('Vana Tallinna kinkekarp');
     expect(card).toContain('Auditirisk +12');
-    expect(card).toContain('läbipõlemine −3');
+    expect(card).toContain('Läbipõlemine −3');
     expect(card).toContain('Tiiu Kask nägi');
+    expect(card).toContain('Kingid kokku: läbipõlemine −6');
   });
 
   it('vea all on päriselu juhise link ja päeva uued juhised on eraldi kaardil', () => {

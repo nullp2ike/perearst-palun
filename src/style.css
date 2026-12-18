@@ -650,7 +650,13 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .debug-body .dbg-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 4px; border: 1px solid rgba(0,0,0,.15); border-radius: 8px; }
 .debug-body .hidden { display: none; }
 .mobile .debug-body .dbg-stats { grid-template-columns: 1fr 1fr; }
-/* Õhtu: täna vastu võetud kingid ja mida need tegid. */
-.gifts .gift-row { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; }
-.gifts .gift-icon { font-size: 28px; line-height: 1; width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; }
-.gifts .gift-bribe .gift-kind { color: var(--red); font-weight: 600; }
+/* Õhtu, kodu kaardil: täna vastu võetud kingid ja kuidas need stressi mõjutasid. */
+.fam-gifts { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #0002; }
+.fam-gifts h4 { margin: 0 0 4px; font-size: 13px; }
+.fam-gifts .gift-row { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; font-size: 13px; }
+.fam-gifts .gift-icon { font-size: 28px; line-height: 1; width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; }
+.fam-gifts .gift-stress { font-weight: 700; color: #6b6b6b; }
+.fam-gifts .gift-stress.down { color: var(--green-d); }
+.fam-gifts .gift-stress.up { color: var(--red); }
+.fam-gifts .gift-bribe .gift-kind { color: var(--red); font-weight: 600; }
+.fam-gifts .gift-total { margin-top: 4px; font-weight: 700; color: var(--green-d); font-size: 13px; }

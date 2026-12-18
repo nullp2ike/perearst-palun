@@ -324,7 +324,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     ['Gifts', [
       ['On the desk', 'an accepted gift stays on the desk for the rest of the day (its icon)'],
       ['Seen', 'the next in-person patient remarks on each gift once; not the giver, anyone bringing a gift themselves, an emergency or a crisis patient. Text only, no effect'],
-      ['Evening', 'a "Kingid laual" card lists each gift, who brought it and its effect (small thanks allowed; a bribe can be found by the audit)'],
+      ['Evening', 'the Kodu (home) card lists today\'s gifts: who brought each, its effect on burnout, and the total; also audit risk or money, and whether it was small thanks (allowed) or a bribe the audit can find'],
     ]],
     ['Waiting times', [
       ['Rule', 'Tervisekassa: an acute problem is seen the same day, anything else within 5 working days'],
