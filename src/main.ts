@@ -12,6 +12,8 @@ import { HEARING_DAY } from './rules/hearing';
 import { clearSave, clearSnapshots, load, newGame, randomSeed, restoreSnapshot, save, saveSnapshot, snapshotDays, type GameState } from './state/gameState';
 import { getLocale, t } from './i18n';
 import type { DebugStart } from './debug/types';
+import { dayStyle, initAudio, music, sfx } from './audio';
+import { ENDINGS } from './content/endings';
 
 const DESKTOP = { w: 1280, h: 760 };
 const MOBILE_W = 420;
@@ -47,6 +49,20 @@ window.addEventListener('orientationchange', fit);
 fit();
 const getScale = () => scale;
 
+// Heli: lubatakse esimese puudutusega. Iga nupp teeb vaikse klõpsu (templitel ja vahenditel on oma heli).
+initAudio();
+document.addEventListener(
+  'click',
+  (e) => {
+    const b = (e.target as Element | null)?.closest?.('button');
+    if (b && !b.disabled && !b.matches('.stamp, .tool, .btn-sleep, [data-nosfx]')) sfx('click');
+  },
+  true,
+);
+
+/** Lõpu muusika: hea või halb. */
+const endingMusic = (end: string) => music(ENDINGS[end]?.good ? 'good' : 'bad', 0);
+
 /**
  * Kui eelmise õhtu auditirisk ületas piiri, tuleb Tervisekassa. Tagastab lõpu, kui audit (või trahv) mängu lõpetas.
  * Iga vastus ja tulemus salvestatakse kohe; kui audit mängu lõpetab, kustutatakse salvestus kohe — lehe uuesti
@@ -54,6 +70,7 @@ const getScale = () => scale;
  */
 async function auditIfNeeded(s: GameState, store: (s: GameState) => void): Promise<string | undefined> {
   if (!needsAudit(s)) return undefined;
+  music('audit', 0);
   await runAudit(stage, s, (st) => store(withEnding(st, checkEnding(st))));
   return checkEnding(s);
 }
@@ -70,6 +87,7 @@ async function play(s: GameState, persist = true) {
   /** Lõpp ekraanile; salvestus kustutatakse alles siis, kui mängija on lõpust edasi läinud. */
   const finish = async (end: string): Promise<void> => {
     store(withEnding(s, end));
+    endingMusic(end);
     const back = await runEnding(stage, end, s, persist ? snapshotDays() : []);
     forget();
     // Mängija valis varasema päeva: mäng jätkub selle päeva hommikust.
@@ -83,10 +101,14 @@ async function play(s: GameState, persist = true) {
   while (s.day <= DAYS.length) {
     const day = DAYS[s.day - 1];
     if (persist) saveSnapshot(s);
+    // Igal päeval oma lugu (stiil loo etapi järgi); laua taga vaiksemalt, et tekst jääks põhiliseks.
+    music(dayStyle(day.day), day.day, 0.85);
     await runMorning(stage, day);
     const audited = await auditIfNeeded(s, store);
     if (audited) return finish(audited);
+    music(dayStyle(day.day), day.day, 0.6);
     const result = await runDesk(stage, s, day, getScale);
+    music('evening', day.day, 0.9);
     // Õhtu tulemus salvestatakse kohe (järgmise päeva algusena või lõpuna):
     // lehe uuesti laadimine ööekraanil ei lase päeva uuesti mängida.
     await runEvening(stage, s, day, result, (st) => {
@@ -104,6 +126,7 @@ async function play(s: GameState, persist = true) {
   const storeAfter = (st: GameState) => store({ ...st, day: DAYS.length + 1 });
   // Kampaania lõpus (päev HEARING_DAY) otsustavad kuulamine ja hääletus lõpu. Kuulamine on viimase päeva
   // pärastlõunal, enne järgmise hommiku auditit: komisjon näeb auditiriski sellisena, nagu see päeva lõpus oli.
+  if (!s.hearingEnding) music('hearing', 0);
   const end = s.hearingEnding ?? (DAYS.length >= HEARING_DAY ? await runHearing(stage, s, storeAfter) : 'jatkub');
   const audited = await auditIfNeeded(s, storeAfter);
   return finish(audited ?? end);
@@ -113,7 +136,9 @@ async function play(s: GameState, persist = true) {
 async function previewHearing() {
   const { simulate, STRATEGIES } = await import('./sim/simulate');
   const s = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, activist'))!).hearingState;
+  music('hearing', 0);
   const end = await runHearing(stage, s);
+  endingMusic(end);
   await runEnding(stage, end, s);
   history.replaceState(null, '', location.pathname);
 }
@@ -123,6 +148,7 @@ async function previewAudit() {
   const { simulate, STRATEGIES } = await import('./sim/simulate');
   const s = simulate(STRATEGIES.find((x) => x.name.startsWith('coin-flipper'))!, 1, { audits: false }).state;
   s.auditRisk = Math.max(s.auditRisk, 50);
+  music('audit', 0);
   await runAudit(stage, s);
   if (s.pendingEnding) await runEnding(stage, s.pendingEnding, s);
   history.replaceState(null, '', location.pathname);
@@ -146,7 +172,10 @@ async function playDebug(o: DebugStart) {
     clearSave();
     clearSnapshots();
   }
-  if (o.mode === 'ending') return runEnding(stage, o.ending ?? 'jatkub', s);
+  if (o.mode === 'ending') {
+    endingMusic(o.ending ?? 'jatkub');
+    return runEnding(stage, o.ending ?? 'jatkub', s);
+  }
   if (o.mode === 'hearing') s.day = DAYS.length + 1;
   await play(s, o.save);
 }
@@ -159,6 +188,7 @@ async function main() {
   if (day >= 1 && day <= DAYS.length) await previewDay(day);
   for (;;) {
     const saved = load();
+    music('intro', 0);
     const choice = await runTitle(stage, !!saved);
     if (typeof choice === 'object' && choice.kind === 'debug') {
       await playDebug(choice);

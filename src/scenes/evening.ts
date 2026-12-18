@@ -1,10 +1,12 @@
 import type { DayContent, Mood, ResistanceAction } from '../content/types';
+import { soundButton } from './sound';
 import { patientSvg } from '../art/patient';
 import { doctorLook } from '../content/doctor';
 import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
 import { actionsCost, actionsHours, closingBalance, eveningHours, isPaid, ledger, restFrom, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult, Gift } from '../rules/session';
 import { giftArt } from '../art/gifts';
+import { sfx } from '../audio';
 import type { GameState } from '../state/gameState';
 import { el, esc, fmtClock, fmtMoney, isMobile, modal, pager } from '../ui';
 import { t } from '../i18n';
@@ -103,6 +105,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
         </div>
       </div>`);
     root.appendChild(scene);
+    scene.querySelector('.ledger h2')!.append(soundButton('btn-sound-inline'));
 
     const linesEl = scene.querySelector('.ledger-lines')!;
     const totalEl = scene.querySelector('.ledger-total')!;
@@ -190,6 +193,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     scene.querySelector('.btn-journal')?.addEventListener('click', () => openJournal(scene, s));
 
     scene.querySelector('.btn-sleep')!.addEventListener('click', () => {
+      sfx('sleep');
       const notes = settleEvening(s, day, r, choice, chosenActions);
       persist(s);
       scene.remove();

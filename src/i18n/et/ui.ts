@@ -1,6 +1,14 @@
 // Eesti keel · kasutajaliides. Võtmed lõpuga `_html` võivad sisaldada HTML-märgistust.
 export const ui = {
   'app.title': 'Perearst, palun',
+  'sound.title': 'Heli',
+  'sound.button': 'Heli sätted',
+  'sound.music': '🎵 Muusika',
+  'sound.sfx': '🔊 Heliefektid',
+  'sound.on': 'sees',
+  'sound.off': 'väljas',
+  'sound.close': 'Sulge',
+  'sound.note': 'Muusika ja helid on mängu jaoks loodud ja sünteesitakse brauseris.',
   'app.rotate': '📱 Pööra telefon püsti',
 
   'title.logo_html': 'PEREARST,<br><span>palun</span>',

@@ -1,6 +1,8 @@
 import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, deskTopSvg, diplomaSvg } from '../art/cabinet';
+import { soundButton } from './sound';
 import { patientSvg } from '../art/patient';
 import { giftArt } from '../art/gifts';
+import { setRinging, sfx } from '../audio';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { CounselTopic, DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
@@ -263,6 +265,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       last = now;
       if (!paused) handle(ses.advance(dt * ses.clockSpeed));
       hud();
+      setRinging(!finished && phone.classList.contains('ringing'));
       if (!finished) raf = requestAnimationFrame(tick);
     };
     let finished = false;
@@ -280,15 +283,19 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     // ---------- Telefon ----------
     function handle(events: ReturnType<DaySession['advance']>) {
       for (const ev of events) {
-        if (ev.kind === 'closed') say('maie', ses.hasInbox ? t(inbox.length ? 'inbox.closingLate' : 'inbox.closing', { n: inbox.length }) : t('desk.closing'));
-        else if (ev.kind === 'visitsClosed') say('maie', queue.length ? t('inbox.visitsClosedLeft', { n: inbox.length, left: queue.length }) : t('inbox.visitsClosed', { n: inbox.length }));
+        if (ev.kind === 'closed') {
+          sfx('closing');
+          say('maie', ses.hasInbox ? t(inbox.length ? 'inbox.closingLate' : 'inbox.closing', { n: inbox.length }) : t('desk.closing'));
+        } else if (ev.kind === 'visitsClosed') say('maie', queue.length ? t('inbox.visitsClosedLeft', { n: inbox.length, left: queue.length }) : t('inbox.visitsClosed', { n: inbox.length }));
         else if (ev.kind === 'message') {
+          sfx('message');
           pingInbox();
           if (!ses.visitsClosed) say('maie', t('inbox.arrived', { name: ev.patient.name, wants: ev.patient.wants }));
-        }
-        else if (ev.kind === 'ring') phone.classList.add('ringing');
-        else if (ev.kind === 'walkin') say('maie', t(maieLeft ? 'walkin.arrivedAgency' : 'walkin.arrived', { name: ev.patient.name }));
-        else {
+        } else if (ev.kind === 'ring') phone.classList.add('ringing');
+        else if (ev.kind === 'walkin') {
+          sfx('knock');
+          say('maie', t(maieLeft ? 'walkin.arrivedAgency' : 'walkin.arrived', { name: ev.patient.name }));
+        } else {
           phone.classList.remove('ringing');
           say('süsteem', t('desk.missedCall', { caller: ev.call.caller }));
         }
@@ -399,6 +406,18 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       renderDigilugu();
       say('maie', t(maieLeft ? 'desk.leftEarlyAgency' : 'desk.leftEarly'));
     }
+
+    // Heli sätted: kell seisab, kuni aken on lahti.
+    let pausedBeforeSound = false;
+    $('.btn-rules').after(
+      soundButton('', {
+        open: () => {
+          pausedBeforeSound = paused;
+          paused = true;
+        },
+        close: () => (paused = pausedBeforeSound),
+      }),
+    );
 
     // ---------- Reeglid ----------
     $('.btn-rules').addEventListener('click', () => {
@@ -529,6 +548,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     function useTool(tool: Tool) {
       const used = ses.useTool(tool);
       if (!used) return;
+      sfx('tool');
       const r = used.result;
       const tl = TOOL_LABEL[tool];
       say('süsteem', `${tl.icon} ${tl.name}: ${r ? r.result : t('desk.toolNothing')}`, r?.fact, r ? `${tl.name}: ${r.result}` : undefined);
@@ -629,6 +649,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       vacBox.classList.add('hidden');
       aiReady(false);
       busy = true;
+      sfx('door');
+      setTimeout(() => sfx('paper'), 450);
       portrait.innerHTML = patientSvg(current.look, { mood: moodOf(current), animate: true });
       portrait.classList.remove('leave');
       portrait.classList.add('enter');
@@ -911,7 +933,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         if (ses.current !== c) return; // otsus on tehtud, patsient lahkub — kinki enam ei võeta
         const gift = ses.takeBribe();
         // Vastu võetud kink jääb päeva lõpuni lauale: järgmised patsiendid näevad seda.
-        if (gift) placeGift(gift);
+        if (gift) {
+          sfx('gift');
+          placeGift(gift);
+        }
         (e.target as HTMLButtonElement).replaceWith(el(`<em>${esc(t(maieLeft ? 'desk.bribeTakenAgency' : 'desk.bribeTaken'))}</em>`));
       });
     }
@@ -959,6 +984,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       busy = true;
       stampBtns.forEach((x) => (x.disabled = true));
       const wasMessage = ses.isMessage;
+      sfx('stamp');
       const { overBudget, ownCost, vaccine, citation: cite, invited, condition, confessions = [] } = ses.decide(stamp, dx);
       if (invited) flash(scene, t('inbox.invited'), 'neutral');
       if (overBudget) flash(scene, t('desk.overBudget', { n: ownCost }), 'neutral');
@@ -1038,6 +1064,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     function finish() {
       finished = true;
+      setRinging(false);
       cancelAnimationFrame(raf);
       window.removeEventListener('stage-resize', onStageResize);
       const result = ses.finish();
@@ -1055,6 +1082,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 }
 
 function flash(root: HTMLElement, text: string, kind: 'good' | 'neutral' | 'bad') {
+  if (kind !== 'neutral') sfx(kind);
   const n = el(`<div class="flash flash-${kind}">${esc(text)}</div>`);
   root.appendChild(n);
   setTimeout(() => n.remove(), 1600);

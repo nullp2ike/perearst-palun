@@ -677,3 +677,13 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .fam-gifts .gift-stress.up { color: var(--red); }
 .fam-gifts .gift-bribe .gift-kind { color: var(--red); font-weight: 600; }
 .fam-gifts .gift-total { margin-top: 4px; font-weight: 700; color: var(--green-d); font-size: 13px; }
+
+/* ---------- Heli sätted ---------- */
+.snd-toggles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0 4px; }
+.snd-t { font-size: 14px; padding: 6px 12px; }
+.snd-t.off { opacity: .6; }
+.sound-modal { max-width: 380px; text-align: center; }
+.sound-modal .snd-toggles { flex-direction: column; }
+.sound-modal .snd-t { font-size: 16px; padding: 10px; }
+.btn-sound-inline { float: right; font-size: 16px; padding: 2px 8px; }
+.mobile .topbar .btn-sound { font-size: 17px; padding: 4px 10px; }

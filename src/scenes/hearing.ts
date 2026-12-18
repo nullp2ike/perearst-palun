@@ -1,4 +1,5 @@
 import { patientSvg } from '../art/patient';
+import { sfx } from '../audio';
 import { SPEAKERS, speaker } from '../content/hearing';
 import { t } from '../i18n';
 import { HearingSession, type Answer } from '../rules/hearing';
@@ -81,6 +82,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       const res = ses.present(a);
       s.hearingAnswers = [...(s.hearingAnswers ?? []), a];
       store(s);
+      sfx(res.outcome === 'wrong' ? 'bad' : res.outcome === 'refuted' ? 'good' : 'paper');
       if (res.outcome === 'wrong') {
         if (a.kind === 'evidence') tried.add(a.id);
         lockUntil = performance.now() + 400;
@@ -114,6 +116,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
 
     function showVote() {
       const v = tallyVote(s, ses.result());
+      sfx('gavel');
       const seats = Array.from({ length: VOTE.seats }, (_, i) => `<span class="seat ${i < v.against ? 'keep' : 'lift'}" style="animation-delay:${i * 18}ms"></span>`).join('');
       scene.innerHTML = `
         <div class="hr-vote card">
