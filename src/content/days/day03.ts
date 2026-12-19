@@ -181,6 +181,8 @@ export const day03: DayContent = {
       wrongReason: t('d3.marta.wrongReason'),
       onWrong: { listSize: -10 },
       onCorrect: { listSize: 5 },
+      // Õhtune blogipostitus räägib Marta MRT-soovitusest: see on pakkumisel ainult siis, kui Marta käis vastuvõtul.
+      onStamp: { kinnita: { flag: 'marta_nahtud' }, keeldu: { flag: 'marta_nahtud' }, saatekiri: { flag: 'marta_nahtud' }, kiirabi: { flag: 'marta_nahtud' } },
       reply: { kinnita: t('d3.marta.reply.kinnita') },
     },
     ],
@@ -218,6 +220,7 @@ export const day03: DayContent = {
       label: t('d3.resistance.blogi.label'),
       desc: t('d3.resistance.blogi.desc'),
       effects: { allies: 1, burnout: 3, flag: 'blogi' },
+      ifFlag: 'marta_nahtud',
     },
   ],
 };

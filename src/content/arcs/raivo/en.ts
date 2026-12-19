@@ -18,7 +18,7 @@ export const en: Record<keyof typeof source, string> = {
   'raivo.d6.wrongReason': 'Everything but the blood pressure was normal — no sign of back trouble. The note was for changing tyres, not for an illness.',
   'raivo.d6.bribe.item': 'Free winter tyre change',
   'raivo.d6.bribe.remark': 'A tyre-change voucher on the desk… So sick notes come with new tyres now?',
-  'raivo.d6.bribe.text': 'Raivo slides a business card across the desk: “Mates’ rates: zero. Usual price €80. Your car, first thing tomorrow.”',
+  'raivo.d6.bribe.text': 'Raivo slides a voucher across the desk: “Mates’ rates: zero. Usual price €80. Your car, first thing tomorrow.”',
   'raivo.d6.reply.keeldu': 'Right then. I’ll go to the depot and do tyres in the evenings. Pressure’ll go up, but what can you do.',
   'raivo.d6.reply.kinnita': 'Thanks, doctor! You’re one of us now.',
   'raivo.d9.maie': 'Raivo Saar, the tyre man. He was sitting in the waiting room with his eyes shut, holding his head. I put him first.',

@@ -224,3 +224,16 @@ describe('õhtu: arsti nägu', () => {
     expect([0, 30, 60, 80, 95].map(burnoutMood)).toEqual(['roomus', 'rahulik', 'kurb', 'arev', 'haige']);
   });
 });
+
+describe('sisu pisiparandused', () => {
+  it('päev 3: blogipostitus Marta MRT-st on pakkumisel ainult siis, kui Marta käis vastuvõtul', async () => {
+    const { availableActions } = await import('../src/rules/evening');
+    const d3 = DAYS.find((d) => d.day === 3)!;
+    const ids = (s: GameState) => availableActions(d3, s).map((a) => a.id);
+    expect(ids(withFlags())).not.toContain('d3-blogi');
+    expect(ids(withFlags('marta_nahtud'))).toContain('d3-blogi');
+    // Iga tempel, mille Marta võib saada, märgib ta nähtuks.
+    const marta = d3.patients.find((p) => p.id === 'd3-marta')!;
+    for (const stamp of ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'] as const) expect(marta.onStamp?.[stamp]?.flag).toBe('marta_nahtud');
+  });
+});
