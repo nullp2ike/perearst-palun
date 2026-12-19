@@ -730,7 +730,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .fam-gifts { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #0002; }
 .fam-gifts h4 { margin: 0 0 4px; font-size: 13px; }
 .fam-gifts .gift-row { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; font-size: 13px; }
-.fam-gifts .gift-icon { font-size: 28px; line-height: 1; width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; }
+/* Emoji on mõnes kirjas (Noto, Android) tähest ligi veerandi laiem: 24px mahub 32px kasti igas seadmes. */
+.fam-gifts .gift-icon { font-size: 24px; line-height: 1; width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; }
 .fam-gifts .gift-stress { font-weight: 700; color: #6b6b6b; }
 .fam-gifts .gift-stress.down { color: var(--green-d); }
 .fam-gifts .gift-stress.up { color: var(--red); }
