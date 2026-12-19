@@ -54,6 +54,8 @@ export interface GameState {
   auditFine?: number;
   /** Kuulamisel antud vastused (lehe uuesti laadimine ei lase kuulamist uuesti teha). */
   hearingAnswers?: Answer[];
+  /** Hommikulehe häältelugeja: tänane seis ridade kaupa ja eelmise hommiku oma (muutuse näitamiseks). */
+  poll?: { day: number; now: Record<string, number>; before?: Record<string, number> };
   /** Hääletuse tulemus (lõpu id), kui kuulamine on läbi. */
   hearingEnding?: string;
   /** Mäng on läbi ja see lõpp on ekraanil: uuesti laadimine näitab sama lõppu. */

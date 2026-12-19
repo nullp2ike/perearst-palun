@@ -9,6 +9,7 @@ import { availableActions, eveningHours, settleEvening, takeEveningNotes } from 
 import { applyAudit, AuditSession, needsAudit, type AuditResult } from '../rules/audit';
 import { HearingSession, type Answer, type HearingResult } from '../rules/hearing';
 import { tallyVote, voteEnding, type VoteTally } from '../rules/vote';
+import { bestAnswer } from '../rules/forecast';
 import { aiRight } from '../rules/ai';
 import { CLOCK_SPEED, DaySession, type SessionEvent, type WalkInChoice } from '../rules/session';
 import { newGame, type GameState } from '../state/gameState';
@@ -309,14 +310,9 @@ export function simulateHearing(s: GameState, policy: HearingPolicy, seed = 1): 
   const ses = new HearingSession(s);
   const r = rng(seed);
   for (let guard = 0; !ses.done && guard < 100; guard++) {
-    const c = ses.current!;
     let a: Answer = { kind: 'silent' };
-    if (policy === 'best') {
-      const ev = ses.evidence.find((e) => c.refutedBy.includes(e.id));
-      const wit = ses.availableWitnesses().find((w) => c.witnesses.includes(w.id));
-      if (ev) a = { kind: 'evidence', id: ev.id };
-      else if (wit) a = { kind: 'witness', id: wit.id };
-    } else if (policy === 'random') {
+    if (policy === 'best') a = bestAnswer(ses);
+    else if (policy === 'random') {
       const opts: Answer[] = [{ kind: 'silent' }, ...ses.evidence.map((e) => ({ kind: 'evidence' as const, id: e.id })), ...ses.availableWitnesses().map((w) => ({ kind: 'witness' as const, id: w.id }))];
       a = opts[Math.floor(r() * opts.length)];
     }

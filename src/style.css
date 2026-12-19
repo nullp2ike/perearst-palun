@@ -77,6 +77,32 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .paper-sub { font-style: italic; font-size: 17px; }
 .paper-cols { columns: 2; column-gap: 24px; font-size: 14px; line-height: 1.45; border-top: 1px solid #0003; padding-top: 8px; }
 .paper-cols p { margin: 0 0 10px; break-inside: avoid; }
+/* Häältelugeja lehe allservas: kast nagu ajalehe infograafika. */
+.poll { margin-top: 12px; border: 2px solid var(--ink); padding: 8px 12px 9px; font-family: 'Inter Variable', system-ui, sans-serif; font-size: 13px; line-height: 1.35; }
+.poll-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.poll-head b { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; background: var(--ink); color: #f4f1ea; padding: 1px 7px; }
+.poll-head span { font-family: Georgia, serif; font-style: italic; font-size: 14px; }
+.poll-nums { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.poll-nums b { font-size: 22px; font-weight: 800; }
+.poll-nums span:first-child b { color: var(--green-d); }
+.poll-nums span:last-child { text-align: right; }
+.poll-nums span:last-child b { color: var(--mega); }
+.poll-bar { position: relative; height: 14px; margin: 3px 0 15px; background: var(--mega); border: 1px solid var(--ink); }
+.poll-keep { position: absolute; left: 0; top: 0; bottom: 0; background: var(--green-d); border-right: 1px solid var(--ink); }
+.poll-need { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--ink); }
+.poll-need em { position: absolute; top: 100%; left: 0; transform: translateX(-50%); font-style: normal; font-size: 10px; font-weight: 700; line-height: 1.1; }
+.poll-say { margin: 0; font-weight: 600; }
+.poll-delta { font-weight: 700; white-space: nowrap; color: #555; }
+.poll .up { color: var(--green-d); }
+.poll .down { color: var(--red); }
+/* Laual on muutused arvude kõrval (leht jääb madalam), telefonis nende all. */
+.poll-body { display: flex; gap: 18px; align-items: flex-start; }
+.poll-main { flex: 0 0 43%; min-width: 0; }
+.poll-why { flex: 1 1 0; min-width: 0; list-style: none; margin: 8px 0 0; padding: 0 0 0 14px; border-left: 1px solid #0003; }
+.poll-why li { display: grid; grid-template-columns: 26px 1fr; column-gap: 6px; }
+.poll-why b { text-align: right; }
+.poll-why .poll-more { color: #666; display: block; padding-left: 32px; }
+.poll-note { margin: 5px 0 0; font-size: 11px; color: #666; font-style: italic; }
 .memo { flex: 1; background: #fffef5; padding: 24px 26px; transform: rotate(1.2deg); box-shadow: 6px 8px 0 rgba(0,0,0,.2); border-top: 10px solid var(--blue); }
 .memo-head { font-weight: 800; font-size: 18px; color: var(--blue); margin-bottom: 10px; }
 .memo ul { padding-left: 18px; line-height: 1.5; }
@@ -510,6 +536,14 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .paper-sub { font-size: 15px; }
 .mobile .paper-cols { columns: 1; font-size: 13px; }
 .mobile .memo { transform: none; padding: 16px 18px; flex: none; }
+/* Telefonis on häältelugeja kohe juhtloo all: väiksel ekraanil ei jää see kerimise taha. */
+.mobile .paper { display: flex; flex-direction: column; }
+.mobile .paper-cols { order: 2; margin-top: 12px; }
+.mobile .poll { margin-top: 10px; padding: 7px 10px 8px; }
+.mobile .poll-nums b { font-size: 20px; }
+.mobile .poll-body { display: block; }
+.mobile .poll-main { flex: none; }
+.mobile .poll-why { margin-top: 4px; padding-left: 0; border-left: 0; }
 
 /* Laud */
 .mobile .desk-scene { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }

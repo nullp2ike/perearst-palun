@@ -23,6 +23,8 @@ import { CLAIMS, speaker } from '../content/hearing';
 import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
 import { HEARING_DAY } from '../rules/hearing';
 import { VOTE } from '../rules/vote';
+import { forecastVote } from '../rules/forecast';
+import { simulate, STRATEGIES } from '../sim/simulate';
 import { AUDIT } from '../rules/audit';
 import { canMiss, NO_SHOW, REASONS } from '../rules/noShow';
 import { moodOf } from '../content/moods';
@@ -302,6 +304,13 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     }).join('') +
     '</tbody>';
   labelCells($('hearTable'));
+  // Häältelugeja seis valitud hommikutel kahe näidismängija käes (sama arvutus, mida mäng lehes näitab).
+  const POLL_DAYS = [1, 5, 10, 15, 20, 25, DAYS.length];
+  const POLL_PLAYERS: [string, string][] = [['Flawless, no evening actions', 'perfect, careful (30'], ['Flawless, every evening action', 'perfect, activist']];
+  const pollByDay = (name: string) => {
+    const st = STRATEGIES.find((x) => x.name.startsWith(name))!;
+    return POLL_DAYS.map((d) => `day ${d}: ${forecastVote(simulate(st, 1, { days: d - 1, audits: false }).state).against}`).join(' · ');
+  };
   $('voteMech').innerHTML = [
     ['Evidence', EVIDENCE.map((e) => [e.title, `from ${e.from}`] as [string, string])],
     ['Witnesses (once each)', WITNESSES.map((w) => [w.name, `from ${w.from}`] as [string, string])],
@@ -315,6 +324,11 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['List size', `±1 per ${VOTE.listStep} patients from ${VOTE.listBase}`],
       ['Audit risk', `−1 per ${VOTE.auditStep} points`],
       ['Hearing day', String(HEARING_DAY)],
+    ] as [string, string][]],
+    ['Vote count in the morning paper', [
+      ['Shows', 'The tally if the hearing were that day and every claim got the best answer the player holds'],
+      ['Change', 'Since the previous morning, with up to three reasons'],
+      ...POLL_PLAYERS.map(([label, name]) => [label, pollByDay(name)] as [string, string]),
     ] as [string, string][]],
   ].map(([h, rows]) => `<div><h3>${esc(h)}</h3><dl>${(rows as [string, string][]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('');
 

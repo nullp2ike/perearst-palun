@@ -27,6 +27,8 @@ export const VOTE = {
 };
 
 export interface VoteLine {
+  /** Püsiv võti (häältelugeja võrdleb päevi selle järgi): `base`, `claim:<id>`, `attack:<id>`, `allies` jne. */
+  key: string;
   reason: string;
   votes: number;
 }
@@ -41,21 +43,21 @@ export interface VoteTally {
 }
 
 export function tallyVote(s: GameState, h: HearingResult): VoteTally {
-  const lines: VoteLine[] = [{ reason: t('vote.base'), votes: VOTE.baseAgainst }];
+  const lines: VoteLine[] = [{ key: 'base', reason: t('vote.base'), votes: VOTE.baseAgainst }];
   for (const o of h.outcomes) {
-    if (!o.claim.attack && o.outcome === 'refuted') lines.push({ reason: t('vote.claim', { label: o.claim.label }), votes: o.claim.swing });
-    if (o.claim.attack && o.outcome !== 'refuted') lines.push({ reason: t('vote.attackLost', { label: o.claim.label }), votes: -o.claim.swing });
+    if (!o.claim.attack && o.outcome === 'refuted') lines.push({ key: `claim:${o.claim.id}`, reason: t('vote.claim', { label: o.claim.label }), votes: o.claim.swing });
+    if (o.claim.attack && o.outcome !== 'refuted') lines.push({ key: `attack:${o.claim.id}`, reason: t('vote.attackLost', { label: o.claim.label }), votes: -o.claim.swing });
   }
-  if (h.wrong) lines.push({ reason: t('vote.credibility', { n: h.wrong }), votes: -h.wrong * VOTE.perWrong });
-  if (s.allies) lines.push({ reason: t('vote.allies', { n: s.allies }), votes: Math.min(s.allies * VOTE.perAlly, VOTE.allyMax) });
-  if (s.flags.includes('toendid_ajakirjanikule')) lines.push({ reason: t('vote.media'), votes: VOTE.media });
-  if (s.flags.includes('artikkel_teine')) lines.push({ reason: t('vote.media2'), votes: VOTE.media2 });
-  if (s.flags.includes('kone_valmis')) lines.push({ reason: t('vote.speech'), votes: VOTE.speech });
-  if (s.flags.includes('kaust_korras')) lines.push({ reason: t('vote.folder'), votes: VOTE.folder });
+  if (h.wrong) lines.push({ key: 'credibility', reason: t('vote.credibility', { n: h.wrong }), votes: -h.wrong * VOTE.perWrong });
+  if (s.allies) lines.push({ key: 'allies', reason: t('vote.allies', { n: s.allies }), votes: Math.min(s.allies * VOTE.perAlly, VOTE.allyMax) });
+  if (s.flags.includes('toendid_ajakirjanikule')) lines.push({ key: 'media', reason: t('vote.media'), votes: VOTE.media });
+  if (s.flags.includes('artikkel_teine')) lines.push({ key: 'media2', reason: t('vote.media2'), votes: VOTE.media2 });
+  if (s.flags.includes('kone_valmis')) lines.push({ key: 'speech', reason: t('vote.speech'), votes: VOTE.speech });
+  if (s.flags.includes('kaust_korras')) lines.push({ key: 'folder', reason: t('vote.folder'), votes: VOTE.folder });
   const list = Math.trunc((s.listSize - VOTE.listBase) / VOTE.listStep);
-  if (list) lines.push({ reason: t('vote.list', { n: s.listSize }), votes: list });
+  if (list) lines.push({ key: 'list', reason: t('vote.list', { n: s.listSize }), votes: list });
   const audit = Math.floor(s.auditRisk / VOTE.auditStep);
-  if (audit) lines.push({ reason: t('vote.audit', { n: s.auditRisk }), votes: -audit });
+  if (audit) lines.push({ key: 'audit', reason: t('vote.audit', { n: s.auditRisk }), votes: -audit });
 
   const against = Math.max(0, Math.min(VOTE.seats, lines.reduce((sum, l) => sum + l.votes, 0)));
   return { against, for: VOTE.seats - against, kept: against >= VOTE.majority, lines };

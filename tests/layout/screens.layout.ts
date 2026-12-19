@@ -68,7 +68,12 @@ window.__mount = async (kind, n) => {
   const scale = () => stage.getBoundingClientRect().width / stage.offsetWidth;
   if (kind === 'lang') return void (await m('/src/scenes/language.ts')).runLanguagePick(stage);
   if (kind === 'intro') return void (await m('/src/scenes/intro.ts')).runIntro(stage);
-  if (kind === 'morning') return void (await m('/src/scenes/morning.ts')).runMorning(stage, DAYS[n - 1]);
+  if (kind === 'morning') {
+    // Häältelugeja pikim kuju: eelmine leht oli lähteseis, nii et muutuste rida on täis (1. päeval muutusi pole).
+    const s = await before(n);
+    s.poll = { day: n - 1, now: { base: 30 } };
+    return void (await m('/src/scenes/morning.ts')).runMorning(stage, DAYS[n - 1], (await m('/src/rules/forecast.ts')).readPoll(s));
+  }
   if (kind === 'desk') return void (await m('/src/scenes/desk.ts')).runDesk(stage, await before(n), DAYS[n - 1], scale);
   if (kind === 'evening') {
     const s = await before(n);
