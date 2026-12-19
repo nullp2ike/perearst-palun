@@ -11,6 +11,11 @@ export function endingText(e: Ending, flags: string[]): string {
   return e.variants?.find((v) => flags.includes(v.flag))?.text ?? e.text;
 }
 
+/** Lipp, mille variant kehtib (sama eelisjärjekord mis tekstil); `undefined`, kui kehtib põhitekst. */
+export function endingVariant(e: Ending, flags: string[]): string | undefined {
+  return e.variants?.find((v) => flags.includes(v.flag))?.flag;
+}
+
 export const ENDINGS: Record<string, Ending> = {
   pankrot: {
     title: t('endings.pankrot.title'),

@@ -1,0 +1,101 @@
+// @vitest-environment happy-dom
+// Lõpufilmid: igal lõpul ja selle igal tekstivariandil on film; film järgib samu lippe mis lõputekst.
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ENDINGS } from '../../src/content/endings';
+import { endingFilm, runEndingFilm } from '../../src/scenes/endingFilm';
+import { runEnding } from '../../src/scenes/title';
+import { newGame } from '../../src/state/gameState';
+import { et } from '../../src/i18n/et';
+
+let root: HTMLElement;
+beforeEach(() => {
+  vi.useFakeTimers();
+  document.body.innerHTML = '<div id="stage"></div>';
+  root = document.getElementById('stage')!;
+});
+afterEach(() => vi.useRealTimers());
+
+const specs = Object.entries(ENDINGS).flatMap(([id, e]) => [[id, undefined] as const, ...(e.variants ?? []).map((v) => [id, v.flag] as const)]);
+const captions = (id: string, flags: string[]) => endingFilm(id, flags).map((s) => s.caption);
+
+describe('lõpufilm', () => {
+  it.each(specs)('%s (%s): 3–4 kaadrit, igal pilt ja tekst', (id, flag) => {
+    const film = endingFilm(id, flag ? [flag] : []);
+    expect(film.length).toBeGreaterThanOrEqual(3);
+    expect(film.length).toBeLessThanOrEqual(4);
+    for (const s of film) {
+      expect(s.art).toMatch(/^<svg[\s\S]*<\/svg>$/);
+      expect(s.art).not.toMatch(/undefined|NaN/);
+      expect(s.caption.length).toBeGreaterThan(10);
+      // Tõlkimata võti näeks välja nagu „endfilm.x.1".
+      expect(s.caption).not.toMatch(/^endfilm\./);
+    }
+  });
+
+  it('iga tekstivariant muudab ka filmi', () => {
+    for (const [id, e] of Object.entries(ENDINGS)) for (const v of e.variants ?? []) expect(captions(id, [v.flag]), `${id}:${v.flag}`).not.toEqual(captions(id, []));
+  });
+
+  it('variantide eelisjärjekord on sama mis lõputekstil', () => {
+    // piirang_kaob: „keeldus" kaalub üles „kaalumisel", mõlemad kaaluvad üles Hilda surma.
+    expect(captions('piirang_kaob', ['hilda_suri', 'loobumine_kaalumisel', 'keeldus_loobumast'])).toEqual(captions('piirang_kaob', ['keeldus_loobumast']));
+    expect(captions('piirang_kaob', ['hilda_suri', 'loobumine_kaalumisel'])).toEqual(captions('piirang_kaob', ['loobumine_kaalumisel']));
+  });
+
+  it('Hilda ei too moosi, kui ta suri', () => {
+    expect(captions('piirang_kaob', []).join(' ')).toContain('Hilda');
+    expect(captions('piirang_kaob', ['hilda_suri']).join(' ')).not.toContain('Hilda');
+    expect(endingFilm('piirang_kaob', ['hilda_suri']).at(-1)!.art).not.toContain('en-hilda');
+    expect(endingFilm('piirang_kaob', []).at(-1)!.art).toContain('en-hilda');
+  });
+
+  it('filmi tekstid ei räägi lõputekstile vastu: iga filmi lause tuum on ka lõputekstis', () => {
+    // Nimed ja arvud, mis filmis esinevad, peavad olema ka sama variandi lõputekstis.
+    for (const [id, flag] of specs) {
+      const e = ENDINGS[id];
+      const text = (e.variants?.find((v) => v.flag === flag)?.text ?? e.text) + ' ' + e.title;
+      for (const c of captions(id, flag ? [flag] : [])) for (const w of c.match(/\b(?:Kai|Mia|Hilda|Leida Tamm|Tartu\w*|Soome|\d[\d ]*\d|\d)\b/g) ?? []) expect(text, `${id}:${flag ?? ''} „${w}"`).toContain(w);
+    }
+  });
+
+  it('kõik filmivõtmed on kasutusel', () => {
+    const used = new Set(specs.flatMap(([id, flag]) => captions(id, flag ? [flag] : [])));
+    for (const [k, v] of Object.entries(et)) if (k.startsWith('endfilm.') && k.split('.').length === 3) expect(used.has(v), k).toBe(true);
+  });
+
+  it('mängib kaadrid läbi; „Jäta vahele" ja „Edasi" lõpetavad', async () => {
+    const done = runEndingFilm(root, 'loobusid');
+    const scene = root.querySelector('.end-film.bad')!;
+    expect(scene.querySelectorAll('.in-shot').length).toBe(4);
+    const on = () => [...root.querySelectorAll('.in-shot')].findIndex((s) => s.classList.contains('on'));
+    expect(on()).toBe(0);
+    vi.advanceTimersByTime(6100);
+    expect(on()).toBe(1);
+    root.querySelector<HTMLElement>('.in-caption')!.click();
+    root.querySelector<HTMLElement>('.in-caption')!.click();
+    expect(on()).toBe(3);
+    const next = root.querySelector<HTMLButtonElement>('.in-start')!;
+    expect(next.classList.contains('hidden')).toBe(false);
+    expect(next.textContent).toBe('Edasi →');
+    next.click();
+    vi.advanceTimersByTime(500);
+    await done;
+    expect(root.querySelector('.end-film')).toBeNull();
+
+    const again = runEndingFilm(root, 'piirang_jaab');
+    expect(root.querySelector('.end-film.good')).not.toBeNull();
+    root.querySelector<HTMLButtonElement>('.in-skip')!.click();
+    vi.advanceTimersByTime(500);
+    await again;
+    expect(root.querySelector('.end-film')).toBeNull();
+  });
+
+  it('lõpukaardilt saab filmi uuesti vaadata', () => {
+    void runEnding(root, 'pankrot', newGame());
+    expect(root.querySelector('.end-film')).toBeNull();
+    root.querySelector<HTMLButtonElement>('.btn-film')!.click();
+    expect(root.querySelectorAll('.end-film .in-shot').length).toBe(3);
+    // Lõpukaart jääb filmi alla alles.
+    expect(root.querySelector('.scene.ending')).not.toBeNull();
+  });
+});

@@ -89,6 +89,10 @@ window.__mount = async (kind, n) => {
     const s = await before(12);
     return void (await m('/src/scenes/title.ts')).runEnding(stage, n, s, [3, 7, 11]);
   }
+  if (kind === 'endfilm') {
+    const [id, flag] = String(n).split(':');
+    return void (await m('/src/scenes/endingFilm.ts')).runEndingFilm(stage, id, flag ? [flag] : []);
+  }
   if (kind === 'hearing') return void (await m('/src/scenes/hearing.ts')).runHearing(stage, (await sim('perfect, activist')).hearingState);
   if (kind === 'audit') {
     const s = (await sim('coin-flipper', { audits: false })).state;
@@ -98,6 +102,20 @@ window.__mount = async (kind, n) => {
   throw new Error('tundmatu stseen: ' + kind);
 };
 window.__endings = async () => Object.keys((await import(new URL('/src/content/endings.ts', location.href).href)).ENDINGS);
+// Lõpufilmide paigutus on kõigil sama (pilt, tekst, punktid, nupp) ja pilti ennast kontroll ei vaata.
+// Seepärast piisab kahest kaadrist: kõige pikema tekstiga kaader ja kõige pikema tekstiga viimane kaader (seal on nupp).
+window.__films = async () => {
+  const { ENDINGS } = await import(new URL('/src/content/endings.ts', location.href).href);
+  const { endingFilm } = await import(new URL('/src/scenes/endingFilm.ts', location.href).href);
+  const shots = Object.entries(ENDINGS)
+    .flatMap(([id, e]) => [id, ...(e.variants || []).map((v) => id + ':' + v.flag)])
+    .flatMap((spec) => {
+      const [id, flag] = spec.split(':');
+      return endingFilm(id, flag ? [flag] : []).map((x, i, f) => ({ spec, i, len: x.caption.length, last: i === f.length - 1 }));
+    });
+  const longest = (list) => list.reduce((b, x) => (x.len > b.len ? x : b));
+  return [longest(shots), longest(shots.filter((x) => x.last))];
+};
 `;
 
 let server: ViteDevServer;
@@ -226,6 +244,13 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
   for (const id of (await page.evaluate('window.__endings()')) as string[]) {
     await mount(page, 'ending', id);
     yield `lõpp ${id}`;
+  }
+
+  for (const f of (await page.evaluate('window.__films()')) as { spec: string; i: number }[]) {
+    await mount(page, 'endfilm', f.spec);
+    await page.waitForSelector('.end-film .in-caption');
+    for (let i = 0; i < f.i; i++) await click(page, '.end-film .in-caption');
+    yield `lõpufilm ${f.spec}: kaader ${f.i + 1}`;
   }
 
   await mount(page, 'hearing');

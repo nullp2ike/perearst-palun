@@ -1,6 +1,7 @@
 import './fonts.css';
 import './style.css';
 import { runIntro } from './scenes/intro';
+import { runEndingFilm } from './scenes/endingFilm';
 import { DAYS } from './content/days';
 import { checkEnding } from './rules/economy';
 import { runDesk } from './scenes/desk';
@@ -88,9 +89,11 @@ async function play(s: GameState, persist = true) {
   const store = persist ? save : () => {};
   const forget = persist ? clearSave : () => {};
   /** Lõpp ekraanile; salvestus kustutatakse alles siis, kui mängija on lõpust edasi läinud. */
-  const finish = async (end: string): Promise<void> => {
+  const finish = async (end: string, seen = false): Promise<void> => {
     store(withEnding(s, end));
     endingMusic(end);
+    // Lõpufilm üks kord: uuesti laadides tuleb kohe lõpukaart (filmi saab sealt uuesti vaadata).
+    if (!seen) await runEndingFilm(stage, end, s.flags);
     const back = await runEnding(stage, end, s, persist ? snapshotDays() : []);
     forget();
     // Mängija valis varasema päeva: mäng jätkub selle päeva hommikust.
@@ -100,7 +103,7 @@ async function play(s: GameState, persist = true) {
       return play(restored, persist);
     }
   };
-  if (s.shownEnding) return finish(s.shownEnding);
+  if (s.shownEnding) return finish(s.shownEnding, true);
   while (s.day <= DAYS.length) {
     const day = DAYS[s.day - 1];
     if (persist) saveSnapshot(s);
@@ -142,6 +145,7 @@ async function previewHearing() {
   music('hearing', 0);
   const end = await runHearing(stage, s);
   endingMusic(end);
+  await runEndingFilm(stage, end, s.flags);
   await runEnding(stage, end, s);
   history.replaceState(null, '', location.pathname);
 }
@@ -153,7 +157,10 @@ async function previewAudit() {
   s.auditRisk = Math.max(s.auditRisk, 50);
   music('audit', 0);
   await runAudit(stage, s);
-  if (s.pendingEnding) await runEnding(stage, s.pendingEnding, s);
+  if (s.pendingEnding) {
+    await runEndingFilm(stage, s.pendingEnding, s.flags);
+    await runEnding(stage, s.pendingEnding, s);
+  }
   history.replaceState(null, '', location.pathname);
 }
 
@@ -177,6 +184,7 @@ async function playDebug(o: DebugStart) {
   }
   if (o.mode === 'ending') {
     endingMusic(o.ending ?? 'jatkub');
+    await runEndingFilm(stage, o.ending ?? 'jatkub', s.flags);
     return runEnding(stage, o.ending ?? 'jatkub', s);
   }
   if (o.mode === 'hearing') s.day = DAYS.length + 1;

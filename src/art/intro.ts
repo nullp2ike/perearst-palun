@@ -2,12 +2,12 @@
 
 import { t } from '../i18n';
 
-const W = 400;
-const H = 240;
-const svg = (body: string, defs = '') => `<svg class="in-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
+export const W = 400;
+export const H = 240;
+export const svg = (body: string, defs = '') => `<svg class="in-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
 
 /** Langev lumi: punktid eri kiiruse ja viivitusega. */
-function snow(n: number, seed = 1): string {
+export function snow(n: number, seed = 1): string {
   let a = seed;
   const r = () => ((a = (a * 9301 + 49297) % 233280) / 233280);
   return Array.from({ length: n }, () => {
@@ -18,11 +18,11 @@ function snow(n: number, seed = 1): string {
   }).join('');
 }
 
-const spruce = (x: number, y: number, h: number, fill = '#2f4a3e') =>
+export const spruce = (x: number, y: number, h: number, fill = '#2f4a3e') =>
   `<path d="M${x} ${y - h} L${x - h * 0.38} ${y} H${x + h * 0.38} Z" fill="${fill}"/><path d="M${x} ${y - h * 0.65} L${x - h * 0.3} ${y - h * 0.1} H${x + h * 0.3} Z" fill="#fff" opacity=".35"/>`;
 
 /** Väike perearstikeskus: krohvitud maja, viilkatus, valgustatud aknad ja silt. */
-function practice(x: number, y: number, s = 1, lit = 'in-win'): string {
+export function practice(x: number, y: number, s = 1, lit = 'in-win', extra = ''): string {
   const win = (wx: number, wy: number, i: number) => `<rect class="${lit}" style="animation-delay:${0.6 + i * 0.35}s" x="${wx}" y="${wy}" width="22" height="20" rx="1.5"/><path d="M${wx + 11} ${wy}v20M${wx} ${wy + 10}h22" stroke="#7b5a3a" stroke-width="1.4"/>`;
   return `<g transform="translate(${x} ${y}) scale(${s})">
     <rect x="0" y="40" width="150" height="80" fill="#efe1bf" stroke="#b79d6c" stroke-width="1.2"/>
@@ -31,11 +31,12 @@ function practice(x: number, y: number, s = 1, lit = 'in-win'): string {
     ${win(12, 68, 0)}${win(42, 68, 1)}${win(96, 68, 2)}${win(122, 68, 3)}
     <rect x="66" y="78" width="20" height="42" fill="#6f4b3a"/><circle cx="82" cy="100" r="1.5" fill="#e8b54a"/>
     <rect x="60" y="118" width="32" height="4" fill="#cfc4b0"/>
+    ${extra}
   </g>`;
 }
 
 /** Inimene kaugelt: mantel, pea, juuksed. */
-function figure(x: number, y: number, coat: string, hair: string, opts: { bun?: boolean; small?: boolean; cls?: string; arm?: boolean } = {}): string {
+export function figure(x: number, y: number, coat: string, hair: string, opts: { bun?: boolean; small?: boolean; cls?: string; arm?: boolean } = {}): string {
   const k = opts.small ? 0.65 : 1;
   return `<g class="${opts.cls ?? ''}" transform="translate(${x} ${y}) scale(${k})">
     <path d="M-9 0 Q-10 -24 0 -26 Q10 -24 9 0 Z" fill="${coat}"/>
@@ -46,8 +47,22 @@ function figure(x: number, y: number, coat: string, hair: string, opts: { bun?: 
   </g>`;
 }
 
-const skyDusk = `<linearGradient id="in-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a5c"/><stop offset=".65" stop-color="#9a6f86"/><stop offset="1" stop-color="#e3a98a"/></linearGradient>`;
-const skyNight = `<linearGradient id="in-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a2c"/><stop offset="1" stop-color="#2c3b57"/></linearGradient>`;
+export const skyDusk = `<linearGradient id="in-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a5c"/><stop offset=".65" stop-color="#9a6f86"/><stop offset="1" stop-color="#e3a98a"/></linearGradient>`;
+export const skyNight = `<linearGradient id="in-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a2c"/><stop offset="1" stop-color="#2c3b57"/></linearGradient>`;
+
+/** Pereauto: punane universaal, katuseboks peal. `cls` paneb liikuma (CSS). */
+export function car(cls: string): string {
+  return `<g class="${cls}">
+      <g class="in-bounce">
+        <rect x="14" y="-26" width="34" height="8" rx="2" fill="#3b4250"/>
+        <path d="M0 -8 Q2 -20 16 -22 L46 -22 Q56 -20 62 -10 L70 -8 Q74 -6 74 0 L74 4 L-2 4 L-2 -2 Q-2 -7 0 -8Z" fill="#c4473a"/>
+        <path d="M18 -19 L30 -19 L30 -10 L12 -10 Q13 -16 18 -19Z M34 -19 L45 -19 Q52 -17 56 -10 L34 -10Z" fill="#cfe3f0"/>
+        <circle cx="70" cy="-4" r="2.2" fill="#ffe7a1"/>
+      </g>
+      <circle cx="14" cy="5" r="6.5" fill="#222"/><circle cx="14" cy="5" r="2.5" fill="#999"/>
+      <circle cx="58" cy="5" r="6.5" fill="#222"/><circle cx="58" cy="5" r="2.5" fill="#999"/>
+    </g>`;
+}
 
 /** 1. Kolimine: auto sõidab talvisel maanteel väikelinna poole. */
 export function shotMove(): string {
@@ -60,16 +75,7 @@ export function shotMove(): string {
     <path d="M-10 214 Q200 186 410 206" stroke="#5d626c" stroke-width="18" fill="none"/>
     <path d="M-10 214 Q200 186 410 206" stroke="#fff" stroke-width="1.6" stroke-dasharray="10 12" fill="none" opacity=".8"/>
     <g class="in-sign"><rect x="300" y="150" width="3" height="40" fill="#777"/><rect x="270" y="134" width="62" height="20" rx="2" fill="#2e5fa8" stroke="#fff" stroke-width="1.5"/><text x="301" y="148" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">${t('art.town')}</text></g>
-    <g class="in-car">
-      <g class="in-bounce">
-        <rect x="14" y="-26" width="34" height="8" rx="2" fill="#3b4250"/>
-        <path d="M0 -8 Q2 -20 16 -22 L46 -22 Q56 -20 62 -10 L70 -8 Q74 -6 74 0 L74 4 L-2 4 L-2 -2 Q-2 -7 0 -8Z" fill="#c4473a"/>
-        <path d="M18 -19 L30 -19 L30 -10 L12 -10 Q13 -16 18 -19Z M34 -19 L45 -19 Q52 -17 56 -10 L34 -10Z" fill="#cfe3f0"/>
-        <circle cx="70" cy="-4" r="2.2" fill="#ffe7a1"/>
-      </g>
-      <circle cx="14" cy="5" r="6.5" fill="#222"/><circle cx="14" cy="5" r="2.5" fill="#999"/>
-      <circle cx="58" cy="5" r="6.5" fill="#222"/><circle cx="58" cy="5" r="2.5" fill="#999"/>
-    </g>
+    ${car('in-car')}
     ${snow(70, 3)}`,
     skyDusk,
   );
@@ -129,9 +135,10 @@ const PRACTICES: [number, number, boolean][] = [
 /** Sinu praksis: Lõuna-Eesti väikelinn. */
 const HOME: [number, number] = [26.75, 57.95];
 
-/** 4. Kaart: praksised üle Eesti, mitmes kohas tuleb kett asemele. */
-export function shotMap(): string {
-  const dots = PRACTICES.map(([lon, lat, mega], i) => {
+/** 4. Kaart: praksised üle Eesti, mitmes kohas tuleb kett asemele. `all`: kett võtab kõik peale sinu oma (lõpufilm). */
+export function shotMap(all = false): string {
+  const dots = PRACTICES.map(([lon, lat, chain], i) => {
+    const mega = all || chain;
     const [x, y] = ll(lon, lat).split(' ');
     return `<circle class="in-dot${mega ? ' in-mega' : ''}" cx="${x}" cy="${y}" r="5" style="animation-delay:${0.2 + i * 0.06}s${mega ? `, ${2.4 + i * 0.12}s` : ''}"/>`;
   }).join('');

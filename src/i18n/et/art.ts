@@ -1,4 +1,4 @@
-// Eesti keel · tekstid piltidel (src/art/intro.ts)
+// Eesti keel · tekstid piltidel (src/art/intro.ts, src/art/ending.ts)
 export const art = {
   'art.practice': 'PEREARSTIKESKUS',
   'art.town': 'VÄIKELINN',
@@ -8,4 +8,31 @@ export const art = {
   'art.pharmacy': 'MegaApteek',
   'art.cinema': 'MegaKino',
   'art.app': 'MegaÄpp',
+  // Lõpufilmid (src/art/ending.ts)
+  'art.repo': 'INKASSO',
+  'art.temp': 'ajutine asendaja',
+  'art.nextSlot': 'LÄHIM VABA AEG',
+  'art.giveUp': 'LOOBUMISAVALDUS',
+  'art.licence': 'TEGEVUSLUBA',
+  'art.suspended': 'PEATATUD',
+  'art.audit': 'AUDIT',
+  'art.headlineSafe': 'VÄIKEPRAKSISED — KAS TÕESTI OHUTUD?',
+  'art.headlineBribe': 'PEREARST VÕTTIS ALTKÄEMAKSU',
+  'art.note': 'Sa hoolid kõigist peale meie.',
+  'art.closed': 'SULETUD',
+  'art.premium': 'MegaKliinik Premium',
+  'art.hello': 'Tere, klient! Teie aeg algas.',
+  'art.account': 'KONTO',
+  'art.loan': 'LAEN',
+  'art.balance': 'KONTOJÄÄK',
+  'art.appSays': 'Ei saanud aru. Palun korrake.',
+  'art.restriction': 'OMANDIPIIRANG',
+  'art.stays': 'JÄÄB',
+  'art.goes': 'KAOB',
+  'art.goodOffer': 'See oli hea pakkumine.',
+  'art.stillNo': 'Vastus on ikka ei.',
+  'art.marketLater': 'Turg teeb oma otsuse hiljem.',
+  'art.ambulance': 'KIIRABI',
+  'art.offer': '40 000 €',
+  'art.lastOffer': 'VIIMANE',
 };

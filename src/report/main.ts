@@ -6,6 +6,7 @@ import { ARCS } from '../content/arcs';
 import type { Arc } from '../content/arcs/types';
 import { DAYS } from '../content/days';
 import { ENDINGS } from '../content/endings';
+import { endingFilm } from '../scenes/endingFilm';
 import { DIAGNOSIS_LABEL, STAMP_LABEL, TOOL_LABEL } from '../content/reference';
 import type { Effects, PatientCase, PhoneCall, Stamp } from '../content/types';
 import { BASE_FEE, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, EVENING_HOURS_BURNOUT, FUND, NURSE, QUALITY } from '../rules/economy';
@@ -275,12 +276,15 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
   // ---------- Endings ----------
   const callEndings = calls.flatMap(({ day, call }) => call.options.filter((o) => o.ending).map((o) => ({ ending: o.ending!, how: `Day ${day} call from ${call.caller}: „${o.label}"` })));
   $('endTable').innerHTML =
-    '<thead><tr><th>Ending</th><th>Trigger</th><th>Text</th></tr></thead><tbody>' +
+    '<thead><tr><th>Ending</th><th>Trigger</th><th>Text</th><th>Film (shown before the card)</th></tr></thead><tbody>' +
     Object.entries(ENDINGS)
       .map(([id, e]) => {
         const rule = ENDING_RULES.find((r) => r.ending === id);
         const trig = rule ? `${esc(rule.stat)} ${esc(rule.test)}` : callEndings.filter((c) => c.ending === id).map((c) => esc(c.how)).join('<br>') || (id === 'jatkub' ? `Survive all ${DAYS.length} days` : id === 'litsents' ? `Tervisekassa audit: ${AUDIT.revokeAt} violation points (${AUDIT.revokeAtRepeat} on a repeat audit)` : id.startsWith('piirang') ? `Riigikogu vote on day ${HEARING_DAY}: ${id === 'piirang_kaob' ? 'restriction lifted' : id.endsWith('labipolenud') ? 'kept, burnout ≥ 80' : 'kept'}` : '');
-        return `<tr><td><b class="${e.good ? 'pos' : 'neg'}">${esc(e.title)}</b><br><code>${esc(id)}</code></td><td>${trig}</td><td>${esc(e.text)}</td></tr>`;
+        // Film: põhivariandi kaadrite tekstid; lipuga variandid eraldi, kui need filmi muudavad.
+        const shots = (flags: string[]) => `<ol>${endingFilm(id, flags).map((f) => `<li>${esc(f.caption)}</li>`).join('')}</ol>`;
+        const film = shots([]) + (e.variants ?? []).map((v) => `<details><summary>${flagChip(v.flag, 'read')}</summary>${shots([v.flag])}</details>`).join('');
+        return `<tr><td><b class="${e.good ? 'pos' : 'neg'}">${esc(e.title)}</b><br><code>${esc(id)}</code></td><td>${trig}</td><td>${esc(e.text)}</td><td>${film}</td></tr>`;
       })
       .join('') +
     '</tbody>';

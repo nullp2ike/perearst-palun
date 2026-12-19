@@ -1,5 +1,6 @@
 import { patientSvg } from '../art/patient';
 import { runIntro } from './intro';
+import { runEndingFilm } from './endingFilm';
 import { soundToggles } from './sound';
 import { ENDINGS, endingText } from '../content/endings';
 import { resolveFates } from '../content/fates';
@@ -125,11 +126,13 @@ export function runEnding(root: HTMLElement, id: string, s: GameState, days: num
             .join('')}</div>` : ''}
           ${days.length ? `<div class="ending-resume"><h2>${esc(t('ending.resumeTitle'))}</h2><p>${esc(t('ending.resumeHint'))}</p><div class="resume-days">${days.map((d) => `<button class="btn resume-day" data-day="${d}">${esc(t('ending.resumeDay', { n: d }))}</button>`).join('')}</div></div>` : ''}
           <button class="btn btn-big btn-again">${esc(t('ending.again'))}</button>
+          <div><button type="button" class="btn btn-small btn-film">${esc(t('endfilm.replay'))}</button></div>
           <p class="ending-help">${esc(t('mh.endingHelp'))} <a href="https://peaasi.ee/" target="_blank" rel="noopener noreferrer">peaasi.ee</a></p>
         </div>
       </div>`);
     root.appendChild(scene);
     growCard(scene, scene.querySelector<HTMLElement>('.ending-box')!, 0.96);
+    scene.querySelector('.btn-film')!.addEventListener('click', () => void runEndingFilm(root, id, s.flags));
     scene.querySelector('.btn-again')!.addEventListener('click', () => {
       scene.remove();
       resolve(undefined);
