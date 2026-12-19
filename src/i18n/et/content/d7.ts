@@ -93,7 +93,7 @@ export const d7 = {
   'd7.sandra.exam.vererohk.result': '118/74 mmHg',
   'd7.sandra.exam.stetoskoop.result': 'süda rütmiline',
   'd7.sandra.exam.kraadiklaas.result': '36,7 °C',
-  'd7.sandra.followUps.0.question': 'Kas teil on kunagi olnud minestamist või krampe?',
+  'd7.sandra.followUps.0.question': 'Kas teil on tervisega varem midagi juhtunud?',
   'd7.sandra.followUps.0.answer': 'Ah, see suvine asi? See oli kuumus. Ja vähe magamist. Ma ei loe seda.',
   'd7.sandra.followUps.1.question': 'Kas te võtate mingeid ravimeid?',
   'd7.sandra.followUps.1.answer': 'Ei. Mulle küll öeldi midagi neuroloogist, aga sinna on kuuekuuline järjekord.',

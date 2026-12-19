@@ -100,6 +100,7 @@ export const d5 = {
   'd5.helju.followUps.1.answer': 'Raamatukogu juhatajalt. Tema kuulis mehelt, mees kuulis vallavanemalt saunas. Saunas ei valetata, doktor.',
   'd5.helju.followUps.2.question': 'Kas te olite vahepeal terve?',
   'd5.helju.followUps.2.answer': 'Olin! Kolmapäeval juba palavikuta. Istusin kodus, nagu te käskisite. Aga Ilma tuli kirikukoori noote tooma ja köhis terve õhtu mulle kõrva.',
+  'd5.helju.followUps.2.answerUus': 'Olin! Kolmapäeval juba palavikuta. Istusin kodus, kuigi lehte ei antud. Aga Ilma tuli kirikukoori noote tooma ja köhis terve õhtu mulle kõrva.',
   'd5.kertu.followUps.0.question': 'Kas te kirjutate minust ka?',
   'd5.kertu.followUps.0.answer': 'Ainult siis, kui te midagi rumalat teete. See oli nali. Peaaegu.',
   'd5.kertu.followUps.1.question': 'Kes teile MegaKliinikust rääkinud on?',

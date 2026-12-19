@@ -139,8 +139,9 @@ export const endel: Arc = {
         { question: t('endel.d4_uuesti.followUps.2.question'), answer: t('endel.d4_uuesti.followUps.2.answer'), value: 'abi' },
       ],
       wrongReason: t('endel.d4_uuesti.wrong'),
-      onWrong: { auditRisk: 25, flag: F.spiraal },
-      onStamp: { keeldu: { flag: F.teine_ei } },
+      onWrong: { auditRisk: 25 },
+      // Spiraal algab ainult siis, kui opioid päriselt pikendati.
+      onStamp: { keeldu: { flag: F.teine_ei }, kinnita: { flag: F.spiraal } },
       reply: {
         keeldu: t('endel.d4_uuesti.reply_keeldu'),
         kinnita: t('endel.d4_uuesti.reply_kinnita'),

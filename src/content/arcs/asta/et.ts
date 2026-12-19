@@ -34,6 +34,7 @@ export const et = {
   'asta.d5_kopsud.followUps.2.question': 'Kas hingeldus on ka siis, kui te istute?',
   'asta.d5_kopsud.followUps.2.answer': 'Istudes ka. Traktoris pidin aknast välja hingama, naaber arvas, et mul on paha.',
   'asta.d5_kopsud.reply_saatekiri': 'Haiglasse? Aga lehmad… Naaber lüpsab. Naaber võlgneb mulle nüüd kaks korda.',
+  'asta.d5_kopsud.reply_kiirabi': 'Kiirabi? Minu pärast? …Hea küll. Öelge naabrile, et lehmad tahavad lüpsmist kell viis.',
   'asta.d5_kopsud.reply_kinnita': 'Seitse päeva kodus. Lehmad on rõõmsad, mina mitte.',
   'asta.fate1': 'Asta viidi lõpuks naabri traktoriga otse haiglasse. Kopsupõletik oli nii raske, et ta veetis jõulud intensiivis. Lehmad müüdi.',
   'asta.fate2': 'Ravimata viirusnakkus läks kopsupõletikuks, aga röntgen ja antibiootikumid aitasid. Asta on terve. Naaber võlgneb talle nüüd vähem.',

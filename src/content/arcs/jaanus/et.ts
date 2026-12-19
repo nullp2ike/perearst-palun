@@ -48,7 +48,7 @@ export const et = {
   'jaanus.d4_a.followUps.1.question': 'Kuidas emal läheb?',
   'jaanus.d4_a.followUps.1.answer': 'Ema käib juba rollaatoriga poes. Ütleb, et naabrimees on hakanud temaga flirtima.',
   'jaanus.d4_a.followUps.2.question': 'Kus selg täpselt valutab?',
-  'jaanus.d4_a.followUps.2.answer': 'Siin… või siin. Oleneb, kuidas seisan. Täna hommikul tõstsin kaks kotti tsementi, polnud viga.',
+  'jaanus.d4_a.followUps.2.answer': 'Siin… või siin. Oleneb, kuidas seisan. Täna hommikul tõstsin ema trepist üles, polnud viga.',
   'jaanus.d4_b.wants': 'töövõimetusleht',
   'jaanus.d4_b.line1': 'Doktor. Mäletate mind? Mind vallandati ehituselt.',
   'jaanus.d4_b.line2': 'Nüüd töötan MegaApteegi laos. Seal ei anta haiguspäevi, aga palavikuga ei saa ju pakke tõsta.',

@@ -35,6 +35,7 @@ export const en: Record<keyof typeof source, string> = {
   'asta.d5_kopsud.followUps.2.question': 'Are you short of breath even when sitting?',
   'asta.d5_kopsud.followUps.2.answer': 'Sitting too. In the tractor I had to breathe out of the window, the neighbour thought I was going to be sick.',
   'asta.d5_kopsud.reply_saatekiri': 'Hospital? But the cows… The neighbour can do the milking. Now she owes me twice over.',
+  'asta.d5_kopsud.reply_kiirabi': 'An ambulance? For me? …All right. Tell the neighbour the cows want milking at five.',
   'asta.d5_kopsud.reply_kinnita': 'Seven days at home. The cows are happy, I’m not.',
   'asta.fate1': 'In the end the neighbour drove Asta straight to hospital on the tractor. The pneumonia was so bad she spent Christmas in intensive care. The cows were sold.',
   'asta.fate2': 'The untreated viral infection turned into pneumonia, but the X-ray and antibiotics did the job. Asta is well. The neighbour owes her a bit less now.',

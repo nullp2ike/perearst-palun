@@ -49,7 +49,7 @@ export const en: Record<keyof typeof source, string> = {
   'jaanus.d4_a.followUps.1.question': 'How’s your mother doing?',
   'jaanus.d4_a.followUps.1.answer': 'Mum’s already going to the shop with her walker. She says the old man next door has started flirting with her.',
   'jaanus.d4_a.followUps.2.question': 'Where exactly does your back hurt?',
-  'jaanus.d4_a.followUps.2.answer': 'Here… or here. Depends how I’m standing. This morning I lifted two bags of cement, no problem.',
+  'jaanus.d4_a.followUps.2.answer': 'Here… or here. Depends how I’m standing. This morning I carried Mum up the stairs, no problem.',
   'jaanus.d4_b.wants': 'sick note',
   'jaanus.d4_b.line1': 'Doctor. Remember me? I got fired from the building site.',
   'jaanus.d4_b.line2': 'Now I work at the MegaPharmacy warehouse. They don’t do sick days there, but you can’t lift boxes with a fever, can you.',

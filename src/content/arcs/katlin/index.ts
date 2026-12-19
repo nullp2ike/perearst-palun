@@ -136,7 +136,8 @@ export const katlin: Arc = {
         { question: t('katlin.d5_jalle.followUps.2.question'), answer: t('katlin.d5_jalle.followUps.2.answer'), value: 'tühi' },
       ],
       wrongReason: t('katlin.d5_jalle.wrong'),
-      onWrong: { auditRisk: 15, flag: F.leht2 },
+      onWrong: { auditRisk: 15 },
+      onStamp: { kinnita: { flag: F.leht2 } },
       onCorrect: { flag: F.lopuks_ei },
       reply: {
         keeldu: t('katlin.d5_jalle.reply_keeldu'),

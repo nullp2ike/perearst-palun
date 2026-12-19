@@ -94,7 +94,7 @@ export const d7: Record<keyof typeof source, string> = {
   'd7.sandra.exam.vererohk.result': '118/74 mmHg',
   'd7.sandra.exam.stetoskoop.result': 'heart rhythm regular',
   'd7.sandra.exam.kraadiklaas.result': '36.7 °C',
-  'd7.sandra.followUps.0.question': 'Have you ever fainted or had a seizure?',
+  'd7.sandra.followUps.0.question': 'Has anything happened with your health before?',
   'd7.sandra.followUps.0.answer': 'Oh, that thing in the summer? That was the heat. And not enough sleep. I don’t count it.',
   'd7.sandra.followUps.1.question': 'Are you taking any medication?',
   'd7.sandra.followUps.1.answer': 'No. Someone did say something about a neurologist, but there’s a six-month waiting list.',

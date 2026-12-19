@@ -101,6 +101,7 @@ export const d5: Record<keyof typeof source, string> = {
   'd5.helju.followUps.1.answer': 'From the head librarian. She heard it from her husband, and he heard it from the mayor in the sauna. Nobody lies in a sauna, doctor.',
   'd5.helju.followUps.2.question': 'Were you well in between?',
   'd5.helju.followUps.2.answer': 'I was! By Wednesday the fever was gone. I stayed home, just like you told me. But then Ilma came round with the choir’s sheet music and coughed in my ear all evening.',
+  'd5.helju.followUps.2.answerUus': 'I was! By Wednesday the fever was gone. I stayed home, sick note or no sick note. But then Ilma came round with the choir’s sheet music and coughed in my ear all evening.',
   'd5.kertu.followUps.0.question': 'Are you going to write about me too?',
   'd5.kertu.followUps.0.answer': 'Only if you do something stupid. That was a joke. Mostly.',
   'd5.kertu.followUps.1.question': 'Who’s been telling you about MegaClinic?',

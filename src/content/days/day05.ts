@@ -146,7 +146,7 @@ export const day05: DayContent = {
       followUps: [
         { question: t('d5.helju.followUps.0.question'), answer: t('d5.helju.followUps.0.answer'), value: 'halb', effects: { burnout: 4 } },
         { question: t('d5.helju.followUps.1.question'), answer: t('d5.helju.followUps.1.answer'), value: 'tühi' },
-        { question: t('d5.helju.followUps.2.question'), answer: t('d5.helju.followUps.2.answer'), value: 'abi' },
+        { question: t('d5.helju.followUps.2.question'), answer: t('d5.helju.followUps.2.answerUus'), value: 'abi' },
       ],
       wrongReason: t('d5.helju_uus.wrongReason'),
       onCorrect: { listSize: 10 },
@@ -278,6 +278,8 @@ export const day05: DayContent = {
     },
     {
       id: 'd5-kristjan',
+      // Kuupäev digiloos ei tee muret ägedaks.
+      acute: false,
       name: `Kristjan (${t('art.mega')})`,
       look: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#e0218a', glasses: true },
       wants: t('d5.kristjan.wants'),

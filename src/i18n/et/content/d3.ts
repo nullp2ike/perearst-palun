@@ -14,7 +14,7 @@ export const d3 = {
   'd3.memoTitle': 'Sotsiaalministeerium · Lihtsustatud diagnostika',
   'd3.memo.0': 'Teie kasutuses on nüüd uurimisvahendid: kraadiklaas, stetoskoop ja spaatel.',
   'd3.memo.1': 'Uuringuvahendi kasutamiseks vajutage sellel. Iga uuring võtab aega.',
-  'd3.memo.2': 'Töövõimetuslehe kinnitamisel valige diagnoos: Viirusnakkus või Terve (simulant). Mis viirus see täpselt on, ministeerium teada ei soovi.',
+  'd3.memo.2': 'Töövõimetuslehe kinnitamisel valige diagnoos: Viirusnakkus. Tervele (simulandile) lehte ei kinnitata. Mis viirus see täpselt on, ministeerium teada ei soovi.',
   'd3.memo.3': 'Diagnostikatabel on käsiraamatus.',
   'd3.tiit.wants': 'töövõimetusleht',
   'd3.tiit.lines.0.text': 'Tere… Tunne on nagu rong oleks üle sõitnud. Kaks korda.',

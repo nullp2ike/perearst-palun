@@ -15,7 +15,7 @@ export const d3: Record<keyof typeof source, string> = {
   'd3.memoTitle': 'Ministry of Social Affairs · Simplified diagnostics',
   'd3.memo.0': 'You now have examination tools: a thermometer, a stethoscope and a tongue depressor.',
   'd3.memo.1': 'Click a tool to use it. Every examination takes time.',
-  'd3.memo.2': 'When approving a sick note, choose a diagnosis: Viral infection or Healthy (malingerer). The ministry does not wish to know which virus exactly.',
+  'd3.memo.2': 'When approving a sick note, choose the diagnosis: Viral infection. A healthy patient (a malingerer) gets no sick note. The ministry does not wish to know which virus exactly.',
   'd3.memo.3': 'The diagnosis chart is in the handbook.',
   'd3.tiit.wants': 'sick note',
   'd3.tiit.lines.0.text': 'Hello… I feel like I’ve been hit by a train. Twice.',

@@ -111,9 +111,11 @@ export const jaanus: Arc = {
         { question: t('jaanus.d4_a.followUps.2.question'), answer: t('jaanus.d4_a.followUps.2.answer'), value: 'abi' },
       ],
       wrongReason: t('jaanus.d4_a.wrong'),
-      onWrong: { auditRisk: 15, flag: F.teine_leht },
+      onWrong: { auditRisk: 15 },
+      // Leht antakse ainult KINNITA-ga; muu vale tempel teist lehte ei tekita.
+      onStamp: { kinnita: { flag: F.teine_leht } },
       onCorrect: { flag: F.teine_keelatud },
-      bribe: { item: t('jaanus.d4_a.bribe_item'), icon: 'angerjas', remark: t('jaanus.d4_a.bribe_remark'), text: t('jaanus.d4_a.bribe_text'), accept: { auditRisk: 10, money: 12, flag: F.angerjas } },
+      bribe: { item: t('jaanus.d4_a.bribe_item'), icon: 'angerjas', remark: t('jaanus.d4_a.bribe_remark'), text: t('jaanus.d4_a.bribe_text'), accept: { auditRisk: 10, money: 35, flag: F.angerjas } },
       reply: { keeldu: t('jaanus.d4_a.reply_keeldu'), kinnita: t('jaanus.d4_a.reply_kinnita') },
     },
     {
@@ -193,7 +195,7 @@ export const jaanus: Arc = {
       ],
       wrongReason: t('jaanus.d6.wrongReason'),
       onWrong: { auditRisk: 15 },
-      bribe: { item: t('jaanus.d6.bribe.item'), icon: 'angerjas', remark: t('jaanus.d6.bribe.remark'), text: t('jaanus.d6.bribe.text'), accept: { auditRisk: 12, money: 15 } },
+      bribe: { item: t('jaanus.d6.bribe.item'), icon: 'angerjas', remark: t('jaanus.d6.bribe.remark'), text: t('jaanus.d6.bribe.text'), accept: { auditRisk: 12, money: 38 } },
       reply: { keeldu: t('jaanus.d6.reply.keeldu'), kinnita: t('jaanus.d6.reply.kinnita') },
     },
   ],

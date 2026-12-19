@@ -59,6 +59,8 @@ export const urmas: Arc = {
     {
       day: 9, slot: 3,
       id: 'd9-urmas',
+      // Kuupäev digiloos ei tee muret ägedaks.
+      acute: false,
       name: 'Urmas Kivi',
       look: URMAS_TERVE,
       ifFlag: F.paastetud,

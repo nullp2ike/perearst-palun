@@ -74,7 +74,8 @@ export const asta: Arc = {
         vererohk: { result: t('asta.d5_kopsud.exam_vererohk') },
         spaatel: { result: t('asta.d5_kopsud.exam_spaatel') },
       },
-      correct: ['saatekiri'],
+      // Raske kopsupõletik: kiirabi on sama õige kui saatekiri haiglasse (nagu Lisetel samal päeval).
+      correct: ['saatekiri', 'kiirabi'],
       diagnosis: 'kopsupoletik',
       followUps: [
         { question: t('asta.d5_kopsud.followUps.0.question'), answer: t('asta.d5_kopsud.followUps.0.answer'), value: 'halb', effects: { burnout: 4 } },
@@ -86,6 +87,7 @@ export const asta: Arc = {
       onWrong: { flag: F.kopsud_ravimata, listSize: -15, burnout: 8 },
       reply: {
         saatekiri: t('asta.d5_kopsud.reply_saatekiri'),
+        kiirabi: t('asta.d5_kopsud.reply_kiirabi'),
         kinnita: t('asta.d5_kopsud.reply_kinnita'),
       },
     },
