@@ -550,6 +550,21 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .doc-title { font-size: 10px; }
 .mobile .df-l { font-size: 9px; }
 .mobile .stamp-mark { font-size: 14px; right: 4px; bottom: 8px; }
+/* Kõrgemal telefonil on laual ruumi üle: jutt saab rohkem kõrgust ja suurema kirja, paberid on laiemad ja suurema
+   kirjaga. Mõõt on lava kõrgus (680–960 px; cqh = 1% sellest), 680 juures on kõik nagu enne. */
+@supports (container-type: size) {
+  .mobile .desk-scene { container-type: size; }
+  .mobile .booth { grid-template-rows: clamp(168px, 24.7cqh, 218px) auto auto; }
+  .mobile .window { height: 100%; }
+  .mobile .cab-left, .mobile .cab-door { top: auto; bottom: 0; height: 168px; }
+  .mobile .dialog { font-size: clamp(13px, calc(7.2px + .86cqh), 15.5px); }
+  .mobile .nameplate, .mobile .fu { font-size: clamp(12px, calc(6.2px + .86cqh), 14px); }
+  .mobile .digilugu { font-size: clamp(13px, calc(7.2px + .86cqh), 15px); }
+  .mobile .doc { width: clamp(168px, calc(59px + 16cqh), 200px); font-size: clamp(11px, calc(4.2px + 1cqh), 13px); }
+  .mobile .doc-id { width: clamp(190px, calc(142px + 7cqh), 204px); }
+  .mobile .doc-title { font-size: clamp(10px, calc(4.6px + .8cqh), 11.5px); }
+  .mobile .df-l { font-size: clamp(9px, calc(3.6px + .8cqh), 10.5px); }
+}
 .mobile .flash { top: 230px; width: 88%; text-align: center; }
 .mobile .citation { left: 8px; right: 8px; width: auto; bottom: calc(156px + var(--drawers)); }
 .mobile .modal { max-width: 94%; max-height: 92%; padding: 16px; }
@@ -647,7 +662,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .hr-answers { order: 2; }
 .mobile .hr-actions { order: 1; margin-top: 0; justify-content: space-between; }
 .mobile .hr-card { padding: 6px 8px; }
-.mobile .hr-card small { font-size: 10px; }
+.mobile .hr-card small { font-size: 11.5px; }
 /* Tervisekassa audit (kasutab kuulamise stiile) */
 .audit { background: linear-gradient(#4a4f57, #2c3036); }
 .au-desk { display: flex; gap: 14px; align-items: flex-start; }
@@ -751,6 +766,12 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .intro-film { justify-content: flex-start; padding: 64px 14px 20px; gap: 16px; }
 .mobile .in-frame { margin-top: 40px; }
 .mobile .in-caption { font-size: 18px; min-height: 6.6em; }
+/* Kõrgemal ekraanil on filmi tekst suurem (cqh = 1% stseeni kõrgusest). */
+@supports (container-type: size) {
+  .mobile .intro-film { container-type: size; }
+  .mobile .in-caption { font-size: clamp(18px, 2.7cqh, 25px); }
+  .mobile .in-hint { font-size: clamp(12px, 1.7cqh, 15px); }
+}
 @keyframes in-up { from { opacity: 0; transform: translateY(10px); } }
 
 .in-snow { fill: #fff; opacity: .85; animation: in-fall linear infinite; }

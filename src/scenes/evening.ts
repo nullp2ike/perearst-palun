@@ -8,7 +8,7 @@ import type { DayResult, Gift } from '../rules/session';
 import { giftArt } from '../art/gifts';
 import { sfx } from '../audio';
 import type { GameState } from '../state/gameState';
-import { el, esc, fmtClock, fmtMoney, isMobile, modal, pager } from '../ui';
+import { el, esc, fmtClock, fmtMoney, growCard, isMobile, modal, pager } from '../ui';
 import { t } from '../i18n';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
@@ -207,6 +207,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       if (notes.length) {
         const n = el(`<div class="scene night"><div class="night-box">${notes.map((x) => `<p>${esc(x)}</p>`).join('')}<button class="btn btn-big">${esc(t('evening.newDay'))}</button></div></div>`);
         root.appendChild(n);
+        growCard(n, n.querySelector<HTMLElement>('.night-box')!, 0.9);
         n.querySelector('button')!.addEventListener('click', () => {
           n.remove();
           resolve();

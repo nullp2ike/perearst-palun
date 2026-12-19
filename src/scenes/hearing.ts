@@ -5,7 +5,7 @@ import { t } from '../i18n';
 import { HearingSession, type Answer } from '../rules/hearing';
 import { tallyVote, voteEnding, VOTE } from '../rules/vote';
 import type { GameState } from '../state/gameState';
-import { el, esc } from '../ui';
+import { autoGrow, el, esc, growCard } from '../ui';
 
 /** Riigikogu kuulamine ja hääletus. Tagastab lõpu id. */
 export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState) => void = () => {}): Promise<string> {
@@ -138,10 +138,23 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
     // Sissejuhatus
     const intro = el(`<div class="hr-intro"><div class="card"><div class="hr-kicker">${esc(t('hearing.kicker'))}</div><h2>${esc(t('hearing.title'))}</h2><p>${esc(t('hearing.intro'))}</p><button class="btn btn-big hr-start">${esc(t('hearing.start'))}</button></div></div>`);
     scene.appendChild(intro);
+    growCard(intro, intro.querySelector<HTMLElement>('.card')!, 0.9);
+    growScene(scene);
     intro.querySelector('.hr-start')!.addEventListener('click', () => {
       intro.remove();
       if (ses.done) showVote();
       else renderClaim();
     });
   });
+}
+
+/**
+ * Telefonis: kui kuulamise või auditi sisu ei täida ekraani, on see suurem. Iga väide on uus sisu, seega mõõdetakse
+ * iga muutuse järel uuesti. Sissejuhatuse kaart katab stseeni ja kasvab eraldi.
+ */
+export function growScene(scene: HTMLElement): void {
+  const parts = () => ([...scene.children] as HTMLElement[]).filter((c) => !c.classList.contains('hr-intro'));
+  // Tõendite nimekiri kerib ise: kui see juba ei mahu, ei tohi teksti suurendada.
+  const fits = () => scene.scrollHeight <= scene.clientHeight && [...scene.querySelectorAll('.hr-answers')].every((a) => a.scrollHeight <= a.clientHeight + 1);
+  autoGrow(scene, parts, fits, { max: 1.3, regrow: true });
 }

@@ -4,7 +4,7 @@ import { soundToggles } from './sound';
 import { ENDINGS, endingText } from '../content/endings';
 import { resolveFates } from '../content/fates';
 import type { GameState } from '../state/gameState';
-import { el, esc, fmtMoney, modal } from '../ui';
+import { el, esc, fmtMoney, growCard, modal } from '../ui';
 import { t } from '../i18n';
 import { languageSwitch } from './language';
 import type { DebugStart } from '../debug/types';
@@ -45,6 +45,7 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
     root.appendChild(scene);
     scene.querySelector('.snd-slot')!.replaceWith(soundToggles());
     scene.querySelector('.lang-slot')!.replaceWith(languageSwitch());
+    growCard(scene, scene.querySelector<HTMLElement>('.title-box')!);
     scene.querySelector('.btn-intro')!.addEventListener('click', () => void runIntro(root));
     /** Uue mängu alguses valib mängija, milline arst välja näeb (pilt õhtul kodus). „Tagasi" jääb tiitlisse. */
     const start = () => {
@@ -128,6 +129,7 @@ export function runEnding(root: HTMLElement, id: string, s: GameState, days: num
         </div>
       </div>`);
     root.appendChild(scene);
+    growCard(scene, scene.querySelector<HTMLElement>('.ending-box')!, 0.96);
     scene.querySelector('.btn-again')!.addEventListener('click', () => {
       scene.remove();
       resolve(undefined);

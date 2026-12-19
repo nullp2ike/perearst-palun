@@ -41,6 +41,7 @@ export function modal(root: HTMLElement, inner: string, cls = ''): { box: HTMLEl
   const behind = [...root.children].filter((n): n is HTMLElement => n instanceof HTMLElement && !n.inert);
   behind.forEach((n) => (n.inert = true));
   root.appendChild(wrap);
+  growCard(wrap, wrap.querySelector('.modal') as HTMLElement, 0.9, { max: 1.3 });
   // Fookus ei tohi jääda avanud nupule: muidu klahv Tühik/Enter vajutab seda uuesti akna taga.
   (document.activeElement as HTMLElement | null)?.blur?.();
   const box = wrap.querySelector('.modal') as HTMLElement;
@@ -143,45 +144,25 @@ export function pager(scene: HTMLElement, cards: HTMLElement[], finish: HTMLButt
   next.addEventListener('click', () => go(page + 1));
   show(0);
 
-  // Kui lehel on ruumi üle, on kaardi tekst suurem. Sisu muutudes (õhtused valikud) ja lava kuju muutudes uuesti.
-  const pages = [...track.children] as HTMLElement[];
-  let queued = false;
-  // Sisu muutudes mõõdetakse uuesti ainult leht, mis enam ära ei mahu: muidu hüppaks tekst iga valikuga.
-  let all = false;
-  const refit = (everything: boolean) => {
-    all ||= everything;
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      if (!scene.isConnected) return window.removeEventListener('stage-resize', onResize);
-      pages.filter((p) => all || p.scrollHeight > p.clientHeight).forEach(fitPage);
-      all = false;
-    });
-  };
-  const onResize = () => refit(true);
-  pages.forEach(fitPage);
-  new MutationObserver(() => refit(false)).observe(track, { childList: true, subtree: true, characterData: true });
-  window.addEventListener('stage-resize', onResize);
+  // Kui lehel on ruumi üle, on kaardi tekst suurem (vt autoGrow).
+  for (const pg of [...track.children] as HTMLElement[]) autoGrow(pg, () => [...pg.children] as HTMLElement[], () => pg.scrollHeight <= pg.clientHeight);
 }
 
-/** Suurim suurendus, mille juures lühike leht veel kerimata ära mahub. */
-const PAGE_ZOOM_MAX = 1.4;
+/** Suurim suurendus, mille juures lühike sisu veel kerimata ära mahub. */
+const ZOOM_MAX = 1.4;
 
 /**
- * Suurendab lehe kaarte (CSS zoom: tekst kasvab ja murdub uuesti, kaart jääb lehe laiuseks) nii palju, kui lehe
- * kõrgus lubab. Pikk leht jääb tavasuuruses ja keritakse.
+ * Suurendab elemente (CSS zoom: tekst kasvab ja murdub uuesti, laius jääb ümbrise järgi) nii palju, kui `fits`
+ * lubab. Kui sisu ei mahu ka tavasuuruses, jääb tavasuurus (ja ümbris keritakse).
  */
-function fitPage(page: HTMLElement): void {
-  const cards = [...page.children] as HTMLElement[];
-  const set = (z: number) => cards.forEach((c) => (c.style.zoom = z === 1 ? '' : String(z)));
-  const fits = () => page.scrollHeight <= page.clientHeight;
+function growToFit(targets: HTMLElement[], fits: () => boolean, max: number): void {
+  const set = (z: number) => targets.forEach((c) => (c.style.zoom = z === 1 ? '' : String(z)));
   set(1);
-  if (!page.clientHeight || !fits()) return;
-  let lo = 1;
-  let hi = PAGE_ZOOM_MAX;
-  set(hi);
+  if (!fits()) return;
+  set(max);
   if (fits()) return;
+  let lo = 1;
+  let hi = max;
   for (let i = 0; i < 6; i++) {
     const mid = (lo + hi) / 2;
     set(mid);
@@ -191,4 +172,46 @@ function fitPage(page: HTMLElement): void {
   // Ridade murdumine ei kasva suurendusega päris ühtlaselt: kontrolli üle ja astu vajadusel alla.
   let z = Math.floor(lo * 100) / 100;
   for (set(z); z > 1 && !fits(); set(z)) z = Math.max(1, Math.round((z - 0.02) * 100) / 100);
+}
+
+/**
+ * Telefonis: kui `host`-is on ruumi üle, on `targets` suuremad ja tekst loetavam. Mõõdetakse uuesti, kui lava kuju
+ * muutub. Sisu muutudes mõõdetakse uuesti ainult siis, kui see enam ära ei mahu (muidu hüppaks tekst iga
+ * valikuga); `regrow` mõõdab iga muutuse järel täiesti uuesti (stseenid, kus iga samm on uus sisu). Laual ei tee
+ * midagi: seal on lava kindla suurusega.
+ */
+export function autoGrow(host: HTMLElement, targets: () => HTMLElement[], fits: () => boolean, opts: { max?: number; regrow?: boolean } = {}): void {
+  const fit = () => {
+    if (!isMobile()) return targets().forEach((c) => (c.style.zoom = ''));
+    if (host.clientHeight) growToFit(targets(), fits, opts.max ?? ZOOM_MAX);
+  };
+  let queued = false;
+  let full = false;
+  const refit = (everything: boolean) => {
+    full ||= everything;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      if (!host.isConnected) {
+        window.removeEventListener('stage-resize', onResize);
+        observer.disconnect();
+        return;
+      }
+      if (full || opts.regrow || !isMobile() || !fits()) fit();
+      full = false;
+    });
+  };
+  const onResize = () => refit(true);
+  const observer = new MutationObserver(() => refit(false));
+  fit();
+  observer.observe(host, { childList: true, subtree: true, characterData: true });
+  window.addEventListener('stage-resize', onResize);
+}
+
+/** `autoGrow` ühele keskel olevale kaardile: kaart kasvab, kuni võtab `room` osa ümbrise kõrgusest. */
+export function growCard(host: HTMLElement, card: HTMLElement, room = 0.94, opts: { max?: number; regrow?: boolean } = {}): void {
+  // Mõõdud ekraanil (lava on skaleeritud, suhe mitte). Oma kerimisega kaart ei tohi kerima hakata.
+  const fits = () => card.getBoundingClientRect().height <= host.getBoundingClientRect().height * room && card.scrollHeight <= card.clientHeight + 1;
+  autoGrow(host, () => [card], fits, opts);
 }

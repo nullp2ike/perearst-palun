@@ -4,7 +4,8 @@ import type { Look } from '../content/types';
 import { t, type TKey } from '../i18n';
 import { applyAudit, AUDIT, AuditSession, type AuditResult, type FindingOutcome } from '../rules/audit';
 import type { AuditAnswer, GameState } from '../state/gameState';
-import { el, esc, fmtMoney } from '../ui';
+import { el, esc, fmtMoney, growCard } from '../ui';
+import { growScene } from './hearing';
 
 const INSPECTOR: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#5d6470' };
 
@@ -107,6 +108,8 @@ export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState
 
     const intro = el(`<div class="hr-intro"><div class="card"><div class="hr-kicker">${esc(t('audit.kicker'))}</div><h2>${esc(t('audit.title'))}</h2><p>${esc(t(maieAway ? 'audit.introAgency' : 'audit.intro'))}</p><button class="btn btn-big au-start">${esc(t('audit.start'))}</button></div></div>`);
     scene.appendChild(intro);
+    growCard(intro, intro.querySelector<HTMLElement>('.card')!, 0.9);
+    growScene(scene);
     intro.querySelector('button')!.addEventListener('click', () => {
       intro.remove();
       if (ses.done) summary();

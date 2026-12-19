@@ -1,6 +1,6 @@
 // Keele valik: esimesel käivitusel terve ekraan, tiitlis väike lüliti. Sisu tõlgitakse mooduli laadimisel, seega uus keel vajab lehe uuesti laadimist.
 import { getLocale, LOCALES, localeSaved, setLocale } from '../i18n';
-import { el, esc } from '../ui';
+import { el, esc, growCard } from '../ui';
 
 function choose(code: string): boolean {
   const changed = code !== getLocale();
@@ -40,6 +40,7 @@ export function runLanguagePick(root: HTMLElement): Promise<void> {
         </div>
       </div>`);
     root.appendChild(scene);
+    growCard(scene, scene.querySelector<HTMLElement>('.title-box')!);
     scene.querySelectorAll<HTMLButtonElement>('.lang-pick').forEach((b) =>
       b.addEventListener('click', () => {
         if (choose(b.dataset.lang!)) return;
