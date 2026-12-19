@@ -839,7 +839,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         const w = surface.clientWidth || 390;
         const h = surface.clientHeight || 340;
         const rowH = Math.max(56, Math.floor((h - 52) / 2));
-        return { left: (col ? Math.floor(w / 2) + 2 : 4) + layer * 12, top: (col ? 48 : 4) + row * rowH + layer * 16 };
+        return { left: (col ? Math.floor(w / 2) + 2 : 4) + layer * 12, top: (col ? 56 : 4) + row * rowH + layer * 16 };
       }
       return { left: 24 + (i % 2) * 290 + Math.floor(i / 2) * 40, top: 158 + Math.floor(i / 2) * 190 + (i % 2) * 18 };
     }

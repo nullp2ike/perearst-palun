@@ -522,12 +522,13 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .dl-toggle.on { background: #2f5d8a; color: #fff; }
 .mobile .dl-toggle.ping { animation: ping .9s 2; }
 @keyframes ping { 50% { box-shadow: 0 0 0 6px #e8b54a; } }
-.mobile .digilugu { display: none; left: 8px; right: 8px; top: 60px; bottom: calc(156px + var(--drawers)); width: auto; z-index: 400; font-size: 13px; border-width: 6px; border-bottom-width: 10px; }
+/* Avatud digilugu katab laua kuni templiteni, ka vahendid: nii on tal kõrgust ja ta ei jää vahendite peale poolikult. */
+.mobile .digilugu { display: none; left: 8px; right: 8px; top: 60px; bottom: calc(96px + var(--drawers)); width: auto; z-index: 400; font-size: 13px; border-width: 6px; border-bottom-width: 10px; }
 .mobile .monitor::after { display: none; }
 .mobile .digilugu.open { display: flex; }
 .mobile .tools { left: 6px; right: 6px; bottom: calc(96px + var(--drawers)); gap: 5px; padding: 5px; justify-content: center; }
 .mobile .tool { font-size: 20px; padding: 3px 6px; min-width: 64px; }
-.mobile .tool span { font-size: 9px; }
+.mobile .tool span { font-size: 11px; line-height: 1.15; }
 .mobile .stampbar:has(.stamp:nth-of-type(5)) { gap: 6px 5px; }
 .mobile .stampbar:has(.stamp:nth-of-type(5)) .stamp { font-size: 12px; padding: 8px 1px 6px; letter-spacing: 0; }
 .mobile .remote-bar { left: 6px; right: 6px; bottom: calc(96px + var(--drawers)); padding: 5px 8px; justify-content: space-between; }
@@ -538,9 +539,12 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .padi-avatar { width: 44px; height: 52px; font-size: 26px; }
 .mobile .padi-from { font-size: 10px; text-align: center; }
 .mobile .padi-from span { font-size: 9px; }
-/* Seitse või kaheksa vahendit (alates päevast 21) ei mahu ühte ritta: kaks madalat rida, ikoon nime kõrval. */
-.mobile .tools:has(.tool:nth-child(7)) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-.mobile .tools:has(.tool:nth-child(7)) .tool { flex-direction: row; justify-content: center; gap: 3px; min-width: 0; min-height: 30px; padding: 2px; font-size: 14px; line-height: 1.1; }
+/* Üle nelja vahendi (alates päevast 7) ei mahu loetava kirjaga ühte ritta. Viis või kuus: kolm veergu, ikoon nime
+   kõrval. Seitse või kaheksa (alates päevast 21): neli veergu nime laiuse järgi, ikoon nime kohal. */
+.mobile .tools:has(.tool:nth-child(5)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.mobile .tools:has(.tool:nth-child(5)) .tool { flex-direction: row; justify-content: center; gap: 4px; min-width: 0; min-height: 30px; padding: 2px 3px; font-size: 15px; line-height: 1.1; }
+.mobile .tools:has(.tool:nth-child(7)) { grid-template-columns: repeat(4, auto); justify-content: stretch; }
+.mobile .tools:has(.tool:nth-child(7)) .tool { flex-direction: column; gap: 1px; padding: 2px 1px; font-size: 15px; }
 .mobile .stampbar { height: calc(92px + var(--drawers)); flex-wrap: wrap; align-content: center; gap: 6px 8px; padding: 6px 8px calc(6px + var(--drawers)); }
 .mobile .dx-list { grid-template-columns: 1fr; }
 .mobile .stamp { flex: 1 1 0; margin-top: 0; padding: 8px 2px 6px; font-size: 13px; letter-spacing: 0; border-width: 3px; border-bottom-width: 6px; }
@@ -618,7 +622,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .hr-speech.attack { border-left: 6px solid var(--red); }
 .hr-attack { color: var(--red); font-weight: 800; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
 .hr-who { font-size: 13px; color: #555; }
-.hr-reply { min-height: 26px; color: #fff; font-size: 15px; }
+/* flex: none, sest kindel min-height lubaks kitsal ekraanil vastuse kokku suruda ja tekst jookseks nuppude alla. */
+.hr-reply { min-height: 26px; flex: none; color: #fff; font-size: 15px; }
 .hr-line.refuted b { color: #8fdca4; }
 .hr-line.silent b { color: #ffb4a8; }
 .hr-wrong { color: #ffd27a; font-weight: 700; }
