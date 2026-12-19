@@ -1,8 +1,8 @@
-// English · Mental health handbook: condition cards, helplines and links (sources: Peaasi.ee, Terviseportaal, Palun abi, Lasteabi).
+// English · Health guide (mental health): condition cards, helplines and links (sources: Peaasi.ee, Terviseportaal, Palun abi, Lasteabi).
 import type { mh as source } from '../../et/content/mh';
 export const mh: Record<keyof typeof source, string> = {
   'mh.button': '📘 Read more: {title}',
-  'mh.slip': 'Added to the handbook: {title}',
+  'mh.slip': 'Added to the health guide: {title}',
   'mh.whatHead': 'What it is',
   'mh.signsHead': 'What to look out for',
   'mh.helpHead': 'Where to get help',
@@ -11,10 +11,10 @@ export const mh: Record<keyof typeof source, string> = {
   'mh.note': 'The game simplifies things. In real life, help often starts with the family doctor, who assesses the situation and refers you on. You can also see a mental health nurse on your own, without a referral.',
   'mh.close': 'Back to work',
   'mh.checked': 'Numbers and links checked on {date}.',
-  'mh.journalTitle': '📘 Handbook',
+  'mh.journalTitle': '📘 Health guide',
   'mh.journalIntro': 'Conditions you have come across at the practice. Tap one to read what it is and where real help is available.',
-  'mh.journalEmpty': 'The handbook is still empty.',
-  'mh.journalButton': '📘 Handbook ({n})',
+  'mh.journalEmpty': 'The health guide is still empty.',
+  'mh.journalButton': '📘 Health guide ({n})',
   'mh.endingHelp': 'If things are hard for you right now: emotional support line 116 123, children and young people 116 111, in danger 112. More information and free counselling:',
 
   'mh.depressioon.title': 'Depression',

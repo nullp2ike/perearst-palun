@@ -26,7 +26,7 @@ export const en: Record<keyof typeof source, string> = {
   'maret.d17.reply.keeldu': 'Without my inhaler? But I can’t manage without it.',
   'maret.d23.maie': 'Maret Kukk, the lady with asthma. She was already coughing in the waiting room. The others moved their chairs away.',
   'maret.d23.wants': 'antiviral medicine',
-  'maret.d23.lines.0': 'Hello. The fever came on last night, and then the cough in the small hours. The inhaler isn’t helping much.',
+  'maret.d23.lines.0': 'Hello. The fever came on last night, and then the cough during the night. The inhaler isn’t helping much.',
   'maret.d23.lines.1': 'Everyone on the tram was coughing. Now I’m the one coughing.',
   'maret.d23.doc.title': 'Antiviral medicine request',
   'maret.d23.doc.drug': 'Oseltamivir 75 mg',

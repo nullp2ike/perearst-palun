@@ -3,7 +3,7 @@ import type { et as source } from './et';
 export const en: Record<keyof typeof source, string> = {
   'audit.digilugu': 'Health record',
   'audit.application': 'Request',
-  'audit.kicker': 'Health Insurance Fund inspection',
+  'audit.kicker': 'Health Insurance Fund audit',
   'audit.title': 'The auditor is at the door',
   'audit.intro':
     'Before the first patient, a woman in a grey suit is sitting in your office with a folder. “Health Insurance Fund. Your audit risk has exceeded the limit. We’ll review a few decisions — it won’t take long.” Maie brings her a coffee, and you a look.',
