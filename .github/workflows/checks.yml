@@ -1,12 +1,11 @@
 name: Layout checks in WebKit
 
-# Paigutuse kontroll Safari mootoriga (iPhone'i brauser), ilma avaldamata. Käivita harul enne riskantset
-# paigutuse muudatust: Actions → Layout checks in WebKit → Run workflow, või
+# Paigutuse kontroll Safari mootoriga (iPhone'i brauser) kõigis lava kujudes, ilma avaldamata. Avaldamisel
+# (deploy.yml) käib WebKitis läbi kolm telefoni kuju. Käivita harul enne riskantset paigutuse muudatust:
+# Actions → Layout checks in WebKit → Run workflow, või
 # gh api -X POST repos/{owner}/{repo}/actions/workflows/checks.yml/dispatches -f ref=<haru>
 on:
   workflow_dispatch:
-  push:
-    branches: [main-aerrsd]
 
 permissions:
   contents: read

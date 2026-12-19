@@ -24,6 +24,9 @@ const LAYOUTS = [
   { name: 'telefon 960 (pikk)', w: 360, h: 840 },
 ];
 const LANGS = ['et', 'en'];
+/** LAYOUT_ONLY="715,909" käib läbi ainult kujud, mille nimes on üks neist (avaldamisel on WebKiti ring lühem). */
+const ONLY = process.env.LAYOUT_ONLY?.split(',').map((x) => x.trim()).filter(Boolean);
+const WALKED = LAYOUTS.filter((l) => !ONLY?.length || ONLY.some((o) => l.name.includes(o)));
 
 /** Päevad, mille laud ja õhtu läbi käiakse: algus, PADI ja uus aeg, palju vahendeid ja templeid, vaimne tervis. */
 const DESK_DAYS = [1, 5, 12, 16, 22, 27];
@@ -41,6 +44,7 @@ const ALLOW: { sel: string; kind: string; by?: string; why: string }[] = [
   { sel: '.title', kind: 'overlap covered', by: '.debug-panel', why: 'testija valikud avanevad tiitli peale' },
   { sel: '.debug-panel label', kind: 'spill', why: 'WebKit loeb rippmenüü pikima valiku sildi kerimislaiuse hulka; nähtav tekst mahub' },
   { sel: '.hearing', kind: 'overlap covered', by: '.hr-intro', why: 'kuulamise ja auditi sissejuhatus on saali peal, kuni mängija alustab' },
+  { sel: '.desk-scene', kind: 'overlap covered', by: '.citation, .flash, .mh-slip', why: 'trahvikviitung ja teated on ajutised: klõps või mõni sekund viib need ära' },
   { sel: '.desk-surface', kind: 'overlap covered', by: '.digilugu', why: 'telefonis avaneb digilugu laua peale' },
   { sel: '.tools, .remote-bar', kind: 'covered', by: '.digilugu', why: 'telefonis katab avatud digilugu vahendid üleni (poolik kattumine on viga)' },
   { sel: '.desk-surface', kind: 'overlap covered', by: '.tools, .remote-bar, .stampbar, .doc', why: 'paberid on lohistatavad ja võivad ulatuda vahendite ja templite alla; puudutus avab paberi suurelt' },
@@ -305,7 +309,7 @@ describe('kontroll leiab vead', () => {
 });
 
 describe.concurrent('paigutus: miski ei jää lõigatuks ega kättesaamatuks', () => {
-  for (const layout of LAYOUTS)
+  for (const layout of WALKED)
     for (const lang of LANGS)
       it(`${layout.name}, ${lang}`, async () => {
         const phone = layout.w < 760;

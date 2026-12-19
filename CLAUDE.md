@@ -9,7 +9,7 @@ Pushing to `main` deploys the live game to GitHub Pages. Once a change is finish
 - the tests pass (`npm test`);
 - if it changes what players see: the layout checks pass (`npm run test:layout`) and you have looked at the change in the browser.
 
-`npm run test:layout` opens every screen in a real browser, in several phone shapes, on desktop and in both languages, and fails on clipped, overlapping or unreachable text. It needs Chromium: `npx playwright install chromium`, or set `CHROMIUM_PATH` to a browser that is already installed. The deploy workflow runs it too. When you add a screen, add it to `tests/layout/screens.layout.ts`.
+`npm run test:layout` opens every screen in a real browser, in several phone shapes, on desktop and in both languages, and fails on clipped, overlapping or unreachable text. It needs Chromium: `npx playwright install chromium`, or set `CHROMIUM_PATH` to a browser that is already installed. The deploy workflow runs it too, in Chromium and in WebKit (the iPhone's engine, three phone shapes), so a deploy can fail on a WebKit-only problem you can't see locally: read the failed job's log. To try a branch in WebKit without deploying, run the "Layout checks in WebKit" workflow on it. When you add a screen, add it to `tests/layout/screens.layout.ts`.
 
 Push by fast-forward only: `git fetch origin main && git merge-base --is-ancestor origin/main HEAD && git push origin HEAD:main`. Then wait for the deploy workflow to finish and tell the user whether it succeeded. If the deploy fails, fix it and push again.
 
