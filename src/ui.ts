@@ -142,4 +142,53 @@ export function pager(scene: HTMLElement, cards: HTMLElement[], finish: HTMLButt
   dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
   next.addEventListener('click', () => go(page + 1));
   show(0);
+
+  // Kui lehel on ruumi üle, on kaardi tekst suurem. Sisu muutudes (õhtused valikud) ja lava kuju muutudes uuesti.
+  const pages = [...track.children] as HTMLElement[];
+  let queued = false;
+  // Sisu muutudes mõõdetakse uuesti ainult leht, mis enam ära ei mahu: muidu hüppaks tekst iga valikuga.
+  let all = false;
+  const refit = (everything: boolean) => {
+    all ||= everything;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      if (!scene.isConnected) return window.removeEventListener('stage-resize', onResize);
+      pages.filter((p) => all || p.scrollHeight > p.clientHeight).forEach(fitPage);
+      all = false;
+    });
+  };
+  const onResize = () => refit(true);
+  pages.forEach(fitPage);
+  new MutationObserver(() => refit(false)).observe(track, { childList: true, subtree: true, characterData: true });
+  window.addEventListener('stage-resize', onResize);
+}
+
+/** Suurim suurendus, mille juures lühike leht veel kerimata ära mahub. */
+const PAGE_ZOOM_MAX = 1.4;
+
+/**
+ * Suurendab lehe kaarte (CSS zoom: tekst kasvab ja murdub uuesti, kaart jääb lehe laiuseks) nii palju, kui lehe
+ * kõrgus lubab. Pikk leht jääb tavasuuruses ja keritakse.
+ */
+function fitPage(page: HTMLElement): void {
+  const cards = [...page.children] as HTMLElement[];
+  const set = (z: number) => cards.forEach((c) => (c.style.zoom = z === 1 ? '' : String(z)));
+  const fits = () => page.scrollHeight <= page.clientHeight;
+  set(1);
+  if (!page.clientHeight || !fits()) return;
+  let lo = 1;
+  let hi = PAGE_ZOOM_MAX;
+  set(hi);
+  if (fits()) return;
+  for (let i = 0; i < 6; i++) {
+    const mid = (lo + hi) / 2;
+    set(mid);
+    if (fits()) lo = mid;
+    else hi = mid;
+  }
+  // Ridade murdumine ei kasva suurendusega päris ühtlaselt: kontrolli üle ja astu vajadusel alla.
+  let z = Math.floor(lo * 100) / 100;
+  for (set(z); z > 1 && !fits(); set(z)) z = Math.max(1, Math.round((z - 0.02) * 100) / 100);
 }
