@@ -1,0 +1,27 @@
+name: Layout checks in WebKit
+
+# Paigutuse kontroll Safari mootoriga (iPhone'i brauser), ilma avaldamata. Käivita harul enne riskantset
+# paigutuse muudatust: Actions → Layout checks in WebKit → Run workflow, või
+# gh api -X POST repos/{owner}/{repo}/actions/workflows/checks.yml/dispatches -f ref=<haru>
+on:
+  workflow_dispatch:
+  push:
+    branches: [main-aerrsd]
+
+permissions:
+  contents: read
+
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
+      - run: npm run test:layout
+        env:
+          LAYOUT_BROWSER: webkit
