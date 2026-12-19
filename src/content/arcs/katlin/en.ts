@@ -16,7 +16,7 @@ export const en: Record<keyof typeof source, string> = {
   'katlin.d3.reply_keeldu': 'I was meant to go to a gig in Riga. OK.',
   'katlin.d3.reply_kinnita': 'Yesss! Riga, here I come!',
   'katlin.d3.followUps.0.question': 'What time did you take your temperature?',
-  'katlin.d3.followUps.0.answer': 'In the morning. Or last night. It was my mum’s thermometer, it always shows a bit extra.',
+  'katlin.d3.followUps.0.answer': 'In the morning. Or last night. It was my mum’s thermometer, it always reads a bit high.',
   'katlin.d3.followUps.1.question': 'Does your employer know you’re here?',
   'katlin.d3.followUps.1.answer': 'Why are you asking that? Are you going to ring my boss? That’s personal data! I’m making a complaint.',
   'katlin.d3.followUps.2.question': 'So what are you actually doing tomorrow night?',

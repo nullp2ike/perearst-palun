@@ -74,7 +74,7 @@ export const en: Record<keyof typeof source, string> = {
   'asta.d12.documents.1.fields.2.value': 'Free (Health Insurance Fund)',
   'asta.d12.documents.1.title': 'Flu vaccine request',
   'asta.d12.digilugu.0.text': 'E-prescription: Amlodipine 5 mg, 6 months',
-  'asta.d12.digilugu.1.text': 'Viral infection, home treatment (your appointment)',
+  'asta.d12.digilugu.1.text': 'Viral infection, treated at home (your appointment)',
   'asta.d12.exam.kraadiklaas.result': '36.5 °C',
   'asta.d12.exam.vererohk.result': '136/84 mmHg',
   'asta.d12.followUps.0.question': 'Do you have a cough or a fever right now?',

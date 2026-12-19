@@ -2,7 +2,7 @@
 import type { et as source } from './et';
 export const en: Record<keyof typeof source, string> = {
   'oliver.d2.wants': 'sick note',
-  'oliver.d2.line1': 'Hi. My back hurts. I work on a building site and I can’t bend over at all.',
+  'oliver.d2.line1': 'Hi. My back’s gone. I work on a building site and I can’t bend over at all.',
   'oliver.d2.line1_fact': 'Patient: “can’t bend over at all”',
   'oliver.d2.line2': '*his phone drops to the floor; he bends down and snatches it up*',
   'oliver.d2.doc2_reason': 'Back pain',
@@ -53,7 +53,7 @@ export const en: Record<keyof typeof source, string> = {
   'oliver.d27.exam.kraadiklaas.result': '36.6 °C',
   'oliver.d27.exam.vererohk.result': '116/70 mmHg',
   'oliver.d27.followUps.0.question': 'Have you had any diarrhoea or vomiting?',
-  'oliver.d27.followUps.0.answer': 'No. Only when Mum reads out the schedule does my stomach start churning. But that’s nerves.',
+  'oliver.d27.followUps.0.answer': 'No. My stomach only churns when Mum reads out the schedule. But that’s nerves.',
   'oliver.d27.followUps.1.question': 'Any cuts on your hands?',
   'oliver.d27.followUps.1.answer': 'No. Look. I even cut my nails.',
   'oliver.d27.followUps.2.question': 'How did the wall turn out?',

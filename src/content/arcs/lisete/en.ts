@@ -58,8 +58,8 @@ export const en: Record<keyof typeof source, string> = {
   'lisete.d5_kopsud.reply_kinnita': 'Treat her at home? Are you sure? …You’re the doctor.',
 
   'lisete.d5_hooldus.maie': 'Lisete Saar and her dad Marek. This time they’re smiling.',
-  'lisete.d5_hooldus.wants': 'carer’s leave (2 days)',
-  'lisete.d5_hooldus.line1': 'Hello! Her ear doesn’t hurt any more, but her nose is blocked and she’s still listless. This time I’m asking straight out: carer’s leave for two days.',
+  'lisete.d5_hooldus.wants': 'carer’s leave note (2 days)',
+  'lisete.d5_hooldus.line1': 'Hello! Her ear doesn’t hurt any more, but her nose is blocked and she’s still not herself. This time I’m asking straight out: carer’s leave for two days.',
   'lisete.d5_hooldus.line2': 'I drew you a picture! That’s you and that’s a thermometer.',
   'lisete.d5_hooldus.line3': 'And my boss… he finally said he’s got kids too. Who knew.',
   'lisete.d5_hooldus.doc2_reason': 'Caring for child: blocked nose after ear infection',
@@ -110,5 +110,5 @@ export const en: Record<keyof typeof source, string> = {
   'lisete.d17.wrongReason': 'Lisete is 6, has a fever and white patches, no cough, and a positive strep test = strep throat. Carer’s leave and an antibiotic were needed.',
   'lisete.d17.reply.kinnita': 'Thank you. Lisete, what do we say? — Thank you. Can I have ice cream now? — No. — OK.',
   'lisete.d17.reply.keeldu': 'But she’s got patches… I’m the dad who stays off work now. And you say no?',
-  'lisete.fate7': 'Lisete started school. Now Marek stays at home every time his child is ill and tells his boss: “Doctor’s orders.” Meanwhile his boss has had another baby and says the same thing.',
+  'lisete.fate7': 'Lisete started school. Now Marek stays at home every time his child is ill and tells his boss: “Doctor’s orders.” Meanwhile his boss has had another baby and now says the same thing.',
 };
