@@ -50,6 +50,8 @@ export const hilda: Arc = {
       day: 4,
       slot: 0,
       id: 'd4-hilda',
+      // Koormusvalu rinnus: tuleb samal päeval üle vaadata.
+      acute: true,
       name: 'Hilda Tamm',
       look: HILDA,
       ifNotFlag: F.solvatud,
@@ -94,6 +96,8 @@ export const hilda: Arc = {
       day: 4,
       slot: 1,
       id: 'd4-hilda-halvem',
+      // Koormusvalu rinnus: tuleb samal päeval üle vaadata.
+      acute: true,
       name: 'Hilda Tamm',
       look: { ...HILDA, pale: true },
       wants: t('hilda.d4_halvem.wants'),

@@ -18,6 +18,8 @@ export const endel: Arc = {
       day: 2,
       slot: 1,
       id: 'd2-endel',
+      // Kuupäevast sõltuv otsus (30 päeva reegel): uue ajaga võiks õige vastus olla teine.
+      acute: true,
       name: 'Endel Mets',
       look: { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'salk', shirt: '#2f3e58', beard: true, pale: true },
       wants: t('endel.d2.wants'),
@@ -56,6 +58,8 @@ export const endel: Arc = {
       day: 4,
       slot: 2,
       id: 'd4-endel-abi',
+      // Palus ise sõltuvusravi: seda hetke ei lükata edasi.
+      acute: true,
       name: 'Endel Mets',
       look: { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'salk', shirt: '#2f3e58', beard: true, pale: true },
       wants: t('endel.d4_abi.wants'),
@@ -100,6 +104,8 @@ export const endel: Arc = {
       day: 4,
       slot: 3,
       id: 'd4-endel-uuesti',
+      // Eelmisel ööl opioidimürgistusega EMO-s: ei saa oodata.
+      acute: true,
       name: 'Endel Mets',
       look: { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'salk', shirt: '#2f3e58', beard: true, pale: true },
       wants: t('endel.d4_uuesti.wants'),
@@ -150,6 +156,8 @@ export const endel: Arc = {
     {
       day: 28, slot: 0,
       id: 'd28-endel',
+      // Asendusravil ja tagasilanguse äärel: ei saa oodata.
+      acute: true,
       name: 'Endel Mets',
       look: ENDEL,
       ifFlag: F.ravile,

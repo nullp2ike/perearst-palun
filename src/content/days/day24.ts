@@ -174,6 +174,8 @@ export const day24: DayContent = {
     },
     {
       id: 'd24-helve',
+      // Paberiasi: kuupäev paberil ei tee muret ägedaks, uus aeg on lubatud.
+      acute: false,
       name: 'Helve Lambot',
       look: HELVE,
       wants: t('d24.helve.wants'),

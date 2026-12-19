@@ -81,7 +81,7 @@ export const et = {
   'hearing.cl.kinkekaart.refuted': 'Seltsi esindaja: „Sama kaart saadeti kõigile piirkonna arstidele. Küsimus ei ole, kes selle vastu võttis, vaid miks MegaKliinik seda jagas."',
   'hearing.cl.kinkekaart.silent': 'Komisjon vaatab sind. Keegi köhatab.',
   'hearing.ev.voltsavaldus.title': 'Võltsitud nimistuvahetuse avaldus',
-  'hearing.ev.voltsavaldus.desc': 'Avaldus patsiendi nimel, keda ei küsitud: vale isikukood, allkiri „E. Rand". Patsient ei teadnud sellest midagi.',
+  'hearing.ev.voltsavaldus.desc': 'Avaldus patsiendi nimel, keda ei küsitud: vale isikukood ja võõra käega allkiri. Patsient ei teadnud sellest midagi.',
   'hearing.ev.loosimine.title': 'MegaKliiniku avalduste kaust',
   'hearing.ev.loosimine.desc': '30 avaldust kogutud loosimisel „Võida kohvimasin!". Sisemine juhend: patsientide teavitamine ei ole vajalik. Agendi tasu 15 € avalduse eest.',
   'hearing.ev.megaapp.title': 'MegaÄpi väljatrükid',

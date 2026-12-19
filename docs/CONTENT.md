@@ -100,6 +100,23 @@ that both fact keys of every discrepancy exist in the case.
 `tests/content.test.ts` also checks that every case has three follow-ups, that only `'halb'` ones
 have effects, and that some cases have three helpful questions and some none.
 
+`tests/content-checks.test.ts` catches three mistakes that reviews kept finding by hand. Each
+failure says what to change in the case:
+
+- **Urgent because of a date.** A recent date in the papers or digilugu makes a case acute by
+  default, which once made certificates and repeat prescriptions urgent. Such a case must say
+  `acute: true` or `acute: false` itself.
+- **A flag on any wrong stamp.** When the right answer is KEELDU, a flag that means "it was
+  issued" belongs in `onStamp: { kinnita: { flag } }`, not `onWrong`: SAATEKIRI, KIIRABI and
+  E-KONSULT are wrong too, but they issue nothing. A flag that means "the patient didn't get the
+  right thing" may stay in `onWrong`; add the case to `ANY_WRONG_STAMP` in the test with the reason.
+- **Evidence that doesn't match its document.** For hearing evidence that comes from copying a
+  document, every number and short quote in the description must be in what the player saw of
+  that patient (a total may be the sum of the document's euro amounts), in both languages. If
+  several patients' documents give the same evidence, the description must hold for each of
+  them, so it can't quote one patient's name or signature. `COLLECTIVE` in the test lists
+  evidence that describes a whole pile of documents.
+
 ## Story map
 
 `npm run dev`, then open <http://localhost:5173/report.html>. It is a story map built from the live content: arc swimlanes, a flag index (set by / read by, unused hooks marked), day unlocks, every case with filters, endings and their triggers, economy numbers, and cast balance. It is not part of the game build. `npm run report` builds a static copy into `dist-report/`.
@@ -162,7 +179,7 @@ An Estonian family doctor isn't paid per visit, and patients don't pay for a vis
 
 Tervisekassa's rule (terviseportaal „Arstiabi ooteajad", Tervisekassa's waiting-list review; checked December 2026): an acute problem is seen the same day, anything else within five working days. Tervisekassa's trusted doctors check it. The rules are in `src/rules/reschedule.ts`.
 
-- **Acute or not:** `isAcute` decides from the case: a sick note, a measured fever (`exam.kraadiklaas` with a fact), an emergency (`kiirabi`), an acute diagnosis (virus, flu, pneumonia, infarction, crisis, tonsillitis, exhaustion), or a date in the papers or digilugu from the last 10 days (the 30-day opioid rule, the 48-hour flu rule: the right answer would change tomorrow). A walk-in's `sameDay` decides for walk-ins. Set `acute: true | false` on a case when the guess is wrong (worried patients who want an ambulance, a child with a fever who wants antibiotics). `tests/reschedule.test.ts` checks the rules.
+- **Acute or not:** `isAcute` decides from the case: a sick note, a measured fever (`exam.kraadiklaas` with a fact), an emergency (`kiirabi`), an acute diagnosis (virus, flu, pneumonia, infarction, crisis, tonsillitis, exhaustion), or a date in the papers or digilugu from the last 10 days (the 30-day opioid rule, the 48-hour flu rule: the right answer would change tomorrow). A walk-in's `sameDay` decides for walk-ins. Set `acute: true | false` on a case when the guess is wrong (worried patients who want an ambulance, a child with a fever who wants antibiotics), and always when a recent date is the only reason: `tests/content-checks.test.ts` fails until the case says so. `tests/reschedule.test.ts` checks the rules.
 - **At 16:00:** non-acute patients still waiting get a new time from Maie and come first thing the next working day, with the same case. A sick note's start date moves to the new day. Acute patients left unseen: a citation, `UNSEEN_PENALTY` on the list and a violation.
 - **Waiting room list (from day 8):** the 🪑 button lists who is waiting. Maie can give anyone a new time (`COST.triage`). For an acute patient that is a citation, `UNSEEN_PENALTY` and a violation.
 - **Patience:** the first new time is free; each further one costs `POSTPONE_PENALTY`. Past `MAX_WAIT_DAYS` working days the patient leaves the list and complains (`WAITED_TOO_LONG`), a violation.

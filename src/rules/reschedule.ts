@@ -30,20 +30,30 @@ function datesIn(c: PatientCase): number[] {
   return out;
 }
 
+/** Miks mure on äge: juhtum ütleb seda ise, õe hinnang ilma ajata tulijale või tuletatud põhjus. */
+export type AcuteReason = 'juhtum' | 'ilma_ajata' | 'kiirabi' | 'diagnoos' | 'leht' | 'palavik' | 'kuupaev';
+
 /**
- * Kas patsient peab saama abi samal päeval. Juhtum võib seda ise öelda (`acute`); muidu on äge:
- * kiirabi, äge diagnoos, palavik, töövõimetusleht (algab visiidi päeval) ja juhtum, mille õige otsus
- * sõltub kuupäevast (paberitel on kuupäev viimase 10 päeva seest).
+ * Miks patsient peab saama abi samal päeval (esimene sobiv põhjus) või `undefined`, kui ta võib oodata.
+ * Juhtum võib seda ise öelda (`acute`); muidu on äge: kiirabi, äge diagnoos, töövõimetusleht (algab visiidi päeval),
+ * palavik ja juhtum, mille õige otsus sõltub kuupäevast (paberitel on kuupäev viimase 10 päeva seest).
+ * Kuupäev üksi on ainult varuvariant: sisu kontroll (tests/content-checks.test.ts) nõuab, et selline juhtum
+ * ütleks `acute` ise, sest paberiasi (tõend, retsepti pikendus) võib enamasti oodata.
  */
-export function isAcute(c: PatientCase, date: string): boolean {
-  if (c.acute !== undefined) return c.acute;
-  if (c.walkIn) return c.walkIn.sameDay;
-  if (c.correct.includes('kiirabi')) return true;
-  if (c.diagnosis && ACUTE_DX.includes(c.diagnosis)) return true;
-  if (c.documents.some(isSickNote)) return true;
-  if (c.exam?.kraadiklaas?.fact) return true;
+export function acuteReason(c: PatientCase, date: string): AcuteReason | undefined {
+  if (c.acute !== undefined) return c.acute ? 'juhtum' : undefined;
+  if (c.walkIn) return c.walkIn.sameDay ? 'ilma_ajata' : undefined;
+  if (c.correct.includes('kiirabi')) return 'kiirabi';
+  if (c.diagnosis && ACUTE_DX.includes(c.diagnosis)) return 'diagnoos';
+  if (c.documents.some(isSickNote)) return 'leht';
+  if (c.exam?.kraadiklaas?.fact) return 'palavik';
   const day = Date.parse(date);
-  return datesIn(c).some((d) => d <= day && day - d <= DATE_WINDOW * 86_400_000);
+  return datesIn(c).some((d) => d <= day && day - d <= DATE_WINDOW * 86_400_000) ? 'kuupaev' : undefined;
+}
+
+/** Kas patsient peab saama abi samal päeval (vt `acuteReason`). */
+export function isAcute(c: PatientCase, date: string): boolean {
+  return acuteReason(c, date) !== undefined;
 }
 
 const dmy = (date: string) => date.split('-').reverse().join('.');

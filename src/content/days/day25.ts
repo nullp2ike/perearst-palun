@@ -259,6 +259,8 @@ export const day25: DayContent = {
     },
     {
       id: 'd25-lembit',
+      // Unerohu pikendus ei ole äge abi (seda ütleb ka trahvi põhjus): uus aeg on lubatud.
+      acute: false,
       name: 'Lembit Org',
       look: LEMBIT,
       wants: t('d25.lembit.wants'),

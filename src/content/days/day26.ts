@@ -213,6 +213,8 @@ export const day26: DayContent = {
     },
     {
       id: 'd26-eerik',
+      // Paanikahood, patsient usub, et sureb: tuleb samal päeval üle vaadata.
+      acute: true,
       name: 'Eerik Leppik',
       look: EERIK,
       wants: t('d26.eerik.wants'),

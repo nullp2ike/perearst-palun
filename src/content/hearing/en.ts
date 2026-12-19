@@ -82,7 +82,7 @@ export const en: Record<keyof typeof source, string> = {
   'hearing.cl.kinkekaart.refuted': 'The Society’s representative: “The same card was sent to every doctor in the region. The question isn’t who accepted it, but why MegaClinic was handing them out.”',
   'hearing.cl.kinkekaart.silent': 'The committee looks at you. Someone clears their throat.',
   'hearing.ev.voltsavaldus.title': 'Forged list transfer application',
-  'hearing.ev.voltsavaldus.desc': 'An application in the name of a patient who was never asked: wrong personal ID code, signed “E. Rand”. The patient knew nothing about it.',
+  'hearing.ev.voltsavaldus.desc': 'An application in the name of a patient who was never asked: wrong personal ID code, signed in someone else’s hand. The patient knew nothing about it.',
   'hearing.ev.loosimine.title': 'MegaClinic’s folder of applications',
   'hearing.ev.loosimine.desc': '30 list transfer applications collected through a “Win a coffee machine!” prize draw. Internal guidance: patients need not be informed. Agent’s fee: €15 per application.',
   'hearing.ev.megaapp.title': 'MegaApp printouts',
