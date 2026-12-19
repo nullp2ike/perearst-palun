@@ -63,7 +63,7 @@ export const elmar: Arc = {
       documents: [ID(), rxRenewal('Elmar Vahtra', t('elmar.d24.drug'))],
       digilugu: [
         { date: '2017-09-12', text: t('elmar.digilugu') },
-        { date: '2027-01-12', text: t('elmar.d24.digilugu.1') },
+        { date: '2027-01-15', text: t('elmar.d24.digilugu.1') },
       ],
       exam: {
         kraadiklaas: { result: t('elmar.d24.exam.kraadiklaas'), fact: 'exam.temp' },

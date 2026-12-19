@@ -159,7 +159,7 @@ export const d13: Record<keyof typeof source, string> = {
   'd13.calls.0.options.1.reply': 'She’ll wait. She’s drawing you a pink house with a big cross on top.',
   'd13.calls.0.ignore.note': 'Kai called. Message: “Mia is asking if the pink house is a baddie.”',
   'd13.resistance.terviseamet.label': 'Send the forged applications to the Health Board',
-  'd13.resistance.terviseamet.desc': 'Elmar Rand’s application with the wrong ID code, the dates, the collection points. The Health Board registers the complaint. Some applications are cancelled.',
+  'd13.resistance.terviseamet.desc': 'The forged application, the dates, the collection points. The Health Board registers the complaint. Some applications are cancelled.',
   'd13.resistance.kirjad.label': 'Send your list a letter: “Nobody is closing our practice”',
   'd13.resistance.kirjad.desc': 'Maie prints, you sign. The postage costs more than your day’s pay. Almost.',
   'd13.eveningNote': 'Nurse Maie, reading the applications: “One is signed ‘Mickey Mouse’. According to MegaClinic, he now lives in our area.”',

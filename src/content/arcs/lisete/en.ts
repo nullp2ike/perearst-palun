@@ -79,8 +79,8 @@ export const en: Record<keyof typeof source, string> = {
 
   'lisete.note_ravimata': 'Marek rang in the evening from the children’s hospital. Lisete has pneumonia. He didn’t shout. He just said: “You saw her.”',
   'lisete.fate1': 'In the end Lisete was taken to the children’s hospital by ambulance. Ten days on a ward, Christmas on a drip. Marek lost his shifts anyway — and he will never forgive himself for it. Or you.',
-  'lisete.fate2': 'Lisete got antibiotics in hospital and recovered. Marek now brings her to surgery at the first sniffle. Every sniffle.',
-  'lisete.fate3': 'Lisete’s picture hung on your surgery wall for years. Marek tells everyone that a family doctor once told him “no” — and it was the best thing anyone ever did for his family.',
+  'lisete.fate2': 'Lisete got antibiotics in hospital and recovered. Marek now brings her in at the first sniffle. Every sniffle.',
+  'lisete.fate3': 'Lisete’s picture hung on your consulting-room wall for years. Marek tells everyone that a family doctor once told him “no” — and it was the best thing anyone ever did for his family.',
   'lisete.fate4': 'Lisete got better at home watching cartoons. Marek got carer’s leave and lost one shift. He says it was worth it.',
   'lisete.fate6': 'Lisete got better at home. Marek was as honest with his boss as he was with you — and the boss gave him day shifts for Christmas. Marek still isn’t sure which of them surprised him more.',
   'lisete.fate5': 'Lisete went to kindergarten with a fever and infected half her group. The kindergarten emailed every parent: “please keep sick children at home”. Marek read it twice.',

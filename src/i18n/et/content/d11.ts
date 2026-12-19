@@ -170,7 +170,7 @@ export const d11 = {
   'd11.resistance.maie.desc': '„Tere, siin õde Maie. Me oleme ikka siin." Kolmkümmend kõnet, igaühes küsimus lapselaste kohta.',
   'd11.eveningNote': 'Õde Maie vaatab aknast üle tee: „Neil on uksel turvamees. Meil on uksel mina." Ta ei tundu muretsevat. Peaaegu.',
   'd11.merike.remote': 'Tere! Paremal ribide all valutab juba kolm kuud, eriti pärast rasvast toitu. Tegin MegaKliinikus ultraheli, sest teil oli järjekord — tulemus peaks digiloos olema. Kas saaksin saatekirja kirurgile? Merike',
-  'd11.aime.lines.0.text': 'Tere, doktor. Kirjutasin teile, aga vastust ei tulnud, nii et tulin bussiga.',
+  'd11.aime.lines.0.text': 'Tere, doktor. Kirjutasin teile ka, aga tulin parem ise, bussiga.',
   'd11.aime.lines.1.text': 'Vererõhurohi on otsas. Sama, mis ikka. Palun pikendage.',
   'd11.aime.wants': 'vererõhurohu retsepti pikendus',
   'd11.aime.remote': 'Tere, doktor. Palun pikendage mu vererõhurohtu, sama mis ikka. Bussiga sinna tulla on talvel raske, peatus on kaugel. Tervitades Aime Sinijärv',

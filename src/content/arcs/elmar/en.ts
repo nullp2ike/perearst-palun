@@ -26,7 +26,7 @@ export const en: Record<keyof typeof source, string> = {
   'elmar.d19.reply.keeldu': 'No? Then I’ll come back. On the bus. Twenty minutes.',
   'elmar.d24.maie': 'Elmar Vahtra, the gentleman who always has a bus to catch. A neighbour drove him in. He didn’t say a word about the bus.',
   'elmar.d24.wants': 'cough medicine',
-  'elmar.d24.lines.0': 'Hello… I had flu a week ago. It passed, but yesterday the fever came back and I can’t breathe.',
+  'elmar.d24.lines.0': 'Hello… I had flu last week. It passed, but yesterday the fever came back and I can’t breathe.',
   'elmar.d24.lines.1': 'Just give me some cough medicine. I don’t want to go to hospital, I’ve got the dog.',
   'elmar.d24.drug': 'Cough medicine',
   'elmar.d24.digilugu.1': 'Flu, treated at home',

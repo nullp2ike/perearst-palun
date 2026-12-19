@@ -17,6 +17,8 @@ export const VOTE = {
   media2: 2,
   /** Ettevalmistatud kõne. */
   speech: 2,
+  /** Korda seatud tõendite kaust (päev 25). */
+  folder: 1,
   /** Iga nii mitu patsienti üle/alla 1400 annab/võtab ühe hääle. */
   listStep: 25,
   listBase: 1400,
@@ -49,6 +51,7 @@ export function tallyVote(s: GameState, h: HearingResult): VoteTally {
   if (s.flags.includes('toendid_ajakirjanikule')) lines.push({ reason: t('vote.media'), votes: VOTE.media });
   if (s.flags.includes('artikkel_teine')) lines.push({ reason: t('vote.media2'), votes: VOTE.media2 });
   if (s.flags.includes('kone_valmis')) lines.push({ reason: t('vote.speech'), votes: VOTE.speech });
+  if (s.flags.includes('kaust_korras')) lines.push({ reason: t('vote.folder'), votes: VOTE.folder });
   const list = Math.trunc((s.listSize - VOTE.listBase) / VOTE.listStep);
   if (list) lines.push({ reason: t('vote.list', { n: s.listSize }), votes: list });
   const audit = Math.floor(s.auditRisk / VOTE.auditStep);

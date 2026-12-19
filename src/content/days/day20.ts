@@ -113,6 +113,8 @@ export const day20: DayContent = {
     },
     {
       id: 'd20-priidu',
+      // Paberiasi: kuupäev paberil ei tee muret ägedaks, uus aeg on lubatud.
+      acute: false,
       name: 'Priidu Kangro',
       look: PRIIDU,
       wants: t('d20.priidu.wants'),

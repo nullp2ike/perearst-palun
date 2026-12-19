@@ -2,7 +2,7 @@
 // Day 20: one-off patients, memo, newspaper, calls.
 import type { d20 as source } from '../../et/content/d20';
 export const d20: Record<keyof typeof source, string> = {
-  'd20.rules.1': 'At the end of surgery hours the door closes. Every patient with an acute problem who is left without help is more likely to go across the road that evening.',
+  'd20.rules.1': 'At the end of consulting hours the door closes. Every patient with an acute problem who is left without help is more likely to go across the road that evening.',
   'd20.weekday': 'Friday',
   'd20.newspaper.masthead': 'DAILY PLUS',
   'd20.newspaper.headline': 'Parliament calls: ownership restriction hearing set for 29 January',
@@ -55,7 +55,7 @@ export const d20: Record<keyof typeof source, string> = {
   'd20.aino.followUps.0.question': 'Do you have any symptoms at the moment?',
   'd20.aino.followUps.0.answer': 'No. That’s why I came quickly, before the flu gets here.',
   'd20.aino.followUps.1.question': 'Did your sister Merike get to see the surgeon?',
-  'd20.aino.followUps.1.answer': 'She did. They took the stones out. She keeps them in a jar and shows everyone.',
+  'd20.aino.followUps.1.answer': 'Still waiting for a date. Meanwhile she shows everyone the ultrasound picture.',
   'd20.aino.followUps.2.question': 'Have you been vaccinated before?',
   'd20.aino.followUps.2.answer': 'At the pharmacy. Twenty euros. Now I’m saving. I’ll spend it on cake.',
   'd20.aino.wrongReason': 'Aino was born on 02.01.1962 — she is 65 and entitled to the free vaccine.',
@@ -127,8 +127,8 @@ export const d20: Record<keyof typeof source, string> = {
   'd20.raul.exam.kraadiklaas.result': '36.6 °C',
   'd20.raul.discrepancies.0.question': 'You say you haven’t had any seizures, but in August an ambulance took you in after a seizure.',
   'd20.raul.discrepancies.0.answer': 'That was one time! I take pills now. I won’t have a fit out hunting, I’m calm out there.',
-  'd20.raul.followUps.0.question': 'Do you take your epilepsy medication regularly?',
-  'd20.raul.followUps.0.answer': 'Nearly. When I remember.',
+  'd20.raul.followUps.0.question': 'Do you take any medication every day?',
+  'd20.raul.followUps.0.answer': 'One. Nearly every day. When I remember.',
   'd20.raul.followUps.1.question': 'Do you have a driving licence?',
   'd20.raul.followUps.1.answer': 'The neurologist took it away. But a gun isn’t a car.',
   'd20.raul.followUps.2.question': 'Does anyone go hunting with you?',

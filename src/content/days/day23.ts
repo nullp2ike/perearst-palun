@@ -171,7 +171,7 @@ export const day23: DayContent = {
       ],
       ai: { text: t('d23.siim.ai'), stamp: 'kinnita', diagnosis: 'gripp' },
       wrongReason: t('d23.siim.wrongReason'),
-      onWrong: { listSize: -8, burnout: 4 },
+      onWrong: { auditRisk: 6 },
       reply: { kinnita: t('d23.siim.reply.kinnita'), keeldu: t('d23.siim.reply.keeldu') },
     },
     {

@@ -2,7 +2,7 @@
 // Day 30: one-off patients, memo, newspaper, calls.
 import type { d30 as source } from '../../et/content/d30';
 export const d30: Record<keyof typeof source, string> = {
-  'd30.rules.1': 'Today surgery hours are 08:00–12:00 only. The Riigikogu hearing starts at 13:00. All earlier rules still apply.',
+  'd30.rules.1': 'Today consulting hours are 08:00–12:00 only. The Riigikogu hearing starts at 13:00. All earlier rules still apply.',
   'd30.weekday': 'Friday',
   'd30.newspaper.masthead': 'DAILY PLUS',
   'd30.newspaper.headline': 'TODAY ON TOOMPEA: FAMILY DOCTOR VS MEGACLINIC',
@@ -12,7 +12,7 @@ export const d30: Record<keyof typeof source, string> = {
   'd30.newspaper.side.2': 'The ministry: “We are neutral.” The ministry’s adviser will sit next to MegaClinic at the hearing.',
   'd30.newspaper.side.3': 'Weather: clear, cold and windy. On Toompea, all three at once.',
   'd30.memoTitle': 'The last morning before the hearing',
-  'd30.memo.0': 'Surgery is morning only today. The waiting room is quiet — many people came only to wish you luck.',
+  'd30.memo.0': 'Consulting hours are morning only today. The waiting room is quiet — many people came only to wish you luck.',
   'd30.memo.1': 'All earlier rules still apply.',
   'd30.memo.2': 'At 12:00, lock the door. At 13:00, you speak.',
   'd30.aili.wants': 'sick note',
@@ -61,8 +61,8 @@ export const d30: Record<keyof typeof source, string> = {
   'd30.edgar.followUps.0.answer': 'No. Just my back and my mood.',
   'd30.edgar.followUps.1.question': 'Have you tried physiotherapy?',
   'd30.edgar.followUps.1.answer': 'No. Is that a medicine? No? Then I’ll give it a go.',
-  'd30.edgar.followUps.2.question': 'Do you know that tramadol and sleeping pills together are dangerous?',
-  'd30.edgar.followUps.2.answer': 'The app didn’t say. The app said “fine”. The app says “fine” to everything.',
+  'd30.edgar.followUps.2.question': 'What did the app say about your other medicines?',
+  'd30.edgar.followUps.2.answer': 'Nothing. The app said “fine”. The app says “fine” to everything.',
   'd30.edgar.wrongReason': 'Tramadol (an opioid) taken with sleeping pills suppresses breathing — this combination is not prescribed.',
   'd30.edgar.reply.keeldu': 'Fair enough. Physiotherapy. And I’ll be watching the broadcast today. You’ll mention the app there too, right?',
   'd30.vaike.wants': 'sick note for her grown-up son',

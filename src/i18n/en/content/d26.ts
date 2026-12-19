@@ -18,7 +18,7 @@ export const d26: Record<keyof typeof source, string> = {
   'd26.memo.0': 'After the epidemic, many people will come in exhausted or with mood disorders. Have the patient fill in the EST-Q questionnaire.',
   'd26.memo.1': 'Depression or exhaustion score 12 or above → sick note and diagnosis “Depression / exhaustion”. Below 12 → REFUSE.',
   'd26.memo.2': 'If the questionnaire says “Suicidal thoughts: Yes” → AMBULANCE. Immediately. Even if the patient is smiling.',
-  'd26.memo.4': 'The epidemic is over: surgery hours run until 15:00 again, with computer work after that.',
+  'd26.memo.4': 'The epidemic is over: consulting hours run until 15:00 again, with computer work after that.',
   'd26.memo.5': 'Not everyone needs a sick note. Alongside the family doctor, the mental health nurse and the psychologist are the first line of help, and a referral to them is free. A panic attack can feel like a heart attack: if A&E has checked the heart and there’s no pain now, the right stamp is REFERRAL.',
   'd26.memo.6': 'After each decision you can read in the 📘 handbook what the condition was and where to find real help. In the evening the handbook is on your desk.',
   'd26.memo.3': 'The Health Insurance Fund has extended the epidemic bonus to the end of January: €25 a day.',

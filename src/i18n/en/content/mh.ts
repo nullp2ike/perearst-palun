@@ -12,7 +12,7 @@ export const mh: Record<keyof typeof source, string> = {
   'mh.close': 'Back to work',
   'mh.checked': 'Numbers and links checked on {date}.',
   'mh.journalTitle': '📘 Handbook',
-  'mh.journalIntro': 'Conditions you have come across at the surgery. Tap one to read what it is and where real help is available.',
+  'mh.journalIntro': 'Conditions you have come across at the practice. Tap one to read what it is and where real help is available.',
   'mh.journalEmpty': 'The handbook is still empty.',
   'mh.journalButton': '📘 Handbook ({n})',
   'mh.endingHelp': 'If things are hard for you right now: emotional support line 116 123, children and young people 116 111, in danger 112. More information and free counselling:',

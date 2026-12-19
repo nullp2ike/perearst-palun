@@ -307,6 +307,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Allies', `+${VOTE.perAlly} each, at most +${VOTE.allyMax}`],
       ['Evidence sent to the press', `+${VOTE.media}; Kertu's second article +${VOTE.media2}`],
       ['Speech prepared', `+${VOTE.speech}`],
+      ['Evidence folder sorted (day 25)', `+${VOTE.folder}`],
       ['List size', `±1 per ${VOTE.listStep} patients from ${VOTE.listBase}`],
       ['Audit risk', `−1 per ${VOTE.auditStep} points`],
       ['Hearing day', String(HEARING_DAY)],

@@ -37,7 +37,7 @@ export const en: Record<keyof typeof source, string> = {
   'oliver.d4_ulle.followUps.2.answer': 'Officially, yes. Unofficially, I’ve been ill since the 2009 financial crisis.',
   'oliver.d4_ulle.reply_kinnita': 'Thank you. And next time, ask him to pick something up off the floor. I do it every morning.',
   'oliver.d4_ulle.reply_keeldu': 'Interesting. My son gets one, I don’t. The whole site will hear about this.',
-  'oliver.fate1': 'Oliver finished the new game in two days. The next week five builders came to your surgery with “back pain”. None of them could bend over, until a phone hit the floor.',
+  'oliver.fate1': 'Oliver finished the new game in two days. The next week five builders came to your practice with “back pain”. None of them could bend over, until a phone hit the floor.',
   'oliver.fate2': 'Oliver finished the wall. His mum checked it with a spirit level: straight. Oliver will never say so, but he’s proud.',
   'oliver.d27.maie': 'Oliver Raudsepp, the lad who wanted a sick note for a new game. He’s grown up since then. In six weeks.',
   'oliver.d27.wants': 'food handler health certificate',

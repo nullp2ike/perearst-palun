@@ -83,6 +83,8 @@ export const day15: DayContent = {
     },
     {
       id: 'd15-aivar',
+      // Paberiasi: kuupäev paberil ei tee muret ägedaks, uus aeg on lubatud.
+      acute: false,
       name: 'Aivar Lõoke',
       look: AIVAR,
       wants: t('d15.aivar.wants'),

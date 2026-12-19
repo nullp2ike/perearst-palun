@@ -25,7 +25,7 @@ export const et = {
   'elmar.d19.reply.keeldu': 'Ei? Siis ma tulen uuesti. Bussiga. Kahekümne minutiga.',
   'elmar.d24.maie': 'Elmar Vahtra, see bussiga härra. Naaber tõi ta autoga. Ta ei rääkinud bussist sõnagi.',
   'elmar.d24.wants': 'köharohi',
-  'elmar.d24.lines.0': 'Tere… Gripp oli nädal aega tagasi. Läks üle, aga eile tõusis palavik uuesti ja hingata ei saa.',
+  'elmar.d24.lines.0': 'Tere… Gripp oli eelmisel nädalal. Läks üle, aga eile tõusis palavik uuesti ja hingata ei saa.',
   'elmar.d24.lines.1': 'Andke mingi köharohi. Ma ei taha haiglasse, mul on koer.',
   'elmar.d24.drug': 'Köharohi',
   'elmar.d24.digilugu.1': 'Gripp, kodune ravi',

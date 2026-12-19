@@ -53,6 +53,8 @@ export const day13: DayContent = {
   patients: [
     {
       id: 'd13-elmar',
+      // Paberiasi: kuupäev paberil ei tee muret ägedaks, uus aeg on lubatud.
+      acute: false,
       name: 'Elmar Rand',
       look: ELMAR,
       wants: t('d13.elmar.wants'),
@@ -79,6 +81,8 @@ export const day13: DayContent = {
     },
     {
       id: 'd13-kadri',
+      // Paberiasi: kuupäev paberil ei tee muret ägedaks, uus aeg on lubatud.
+      acute: false,
       name: 'Kadri Mänd',
       look: KADRI,
       wants: t('d13.kadri.wants'),
@@ -104,6 +108,8 @@ export const day13: DayContent = {
     },
     {
       id: 'd13-lembit',
+      // Paberiasi: kuupäev paberil ei tee muret ägedaks, uus aeg on lubatud.
+      acute: false,
       name: 'Lembit Ots',
       look: LEMBIT,
       wants: t('d13.lembit.wants'),

@@ -51,6 +51,8 @@ export const day19: DayContent = {
   patients: [
     {
       id: 'd19-aare',
+      // Paberiasi: kuupäev paberil ei tee muret ägedaks, uus aeg on lubatud.
+      acute: false,
       name: 'Aare Lepik',
       look: AARE,
       wants: t('d19.aare.wants'),
@@ -82,6 +84,8 @@ export const day19: DayContent = {
     },
     {
       id: 'd19-liivi',
+      // Paberiasi: kuupäev paberil ei tee muret ägedaks, uus aeg on lubatud.
+      acute: false,
       name: 'Liivi Raudsepp',
       look: LIIVI,
       wants: t('d19.liivi.wants'),

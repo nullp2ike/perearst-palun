@@ -72,7 +72,7 @@ export const d19 = {
   'd19.tonu.exam.vererohk.result': '124/80 mmHg',
   'd19.tonu.exam.kraadiklaas.result': '36,6 °C',
   'd19.tonu.followUps.0.question': 'Mitu ööd nädalas te töötate?',
-  'd19.tonu.followUps.0.answer': 'Kolm. Tehases. Masinad ei maga, ma ka mitte.',
+  'd19.tonu.followUps.0.answer': 'Viis-kuus. Tehases. Masinad ei maga, ma ka mitte.',
   'd19.tonu.followUps.1.question': 'Kas MegaKliinik on teile midagi kirjutanud?',
   'd19.tonu.followUps.1.answer': 'Ei. Ma ei ole seal käinud. Mul pole aega isegi magada.',
   'd19.tonu.followUps.2.question': 'Kas olete proovinud magada ilma rohuta?',

@@ -158,7 +158,7 @@ export const d13 = {
   'd13.calls.0.options.1.reply': 'Ta ootab. Ta joonistab sulle roosa maja, kus on suur rist peal.',
   'd13.calls.0.ignore.note': 'Kai helistas. Sõnum: „Mia küsib, kas roosa maja on kuri."',
   'd13.resistance.terviseamet.label': 'Saada võltsitud avaldused Terviseametile',
-  'd13.resistance.terviseamet.desc': 'Elmar Ranna avaldus vale isikukoodiga, kuupäevad, kogumiskohad. Terviseamet registreerib kaebuse. Mõned avaldused tühistatakse.',
+  'd13.resistance.terviseamet.desc': 'Võltsitud avaldus, kuupäevad, kogumiskohad. Terviseamet registreerib kaebuse. Mõned avaldused tühistatakse.',
   'd13.resistance.kirjad.label': 'Saada nimistule kiri: „Keegi ei sulge meie praksist"',
   'd13.resistance.kirjad.desc': 'Maie trükib, sina allkirjastad. Postikulu on suurem kui sinu päevapalk. Peaaegu.',
   'd13.eveningNote': 'Õde Maie loeb avaldusi: „Ühel on allkirjaks „Mickey Hiir". MegaKliiniku andmetel on ta nüüd meie piirkonna elanik."',

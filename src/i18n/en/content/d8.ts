@@ -151,7 +151,7 @@ export const d8: Record<keyof typeof source, string> = {
   'd8.memo.3': 'New: people also turn up without an appointment. The nurse talks to them in the waiting room and tells you what’s wrong.',
   'd8.memo.4': 'Acute illness (new fever, acute pain, injury) or life in danger → see them the same day. Anything else (certificate, long-standing complaint, test results) → give them an appointment within 5 working days.',
   'd8.rules.3': 'Walk-in: acute illness (new fever, acute pain, injury) or life in danger → see them the same day. Anything else (certificate, long-standing complaint, discussing test results) → give them an appointment within 5 working days.',
-  'd8.rules.4': 'Anyone not seen by the end of surgery hours gets a new appointment from the nurse for the next working day. A patient with an acute problem left without help is a violation. Nobody may wait more than 5 working days.',
+  'd8.rules.4': 'Anyone not seen by the end of consulting hours gets a new appointment from the nurse for the next working day. A patient with an acute problem left without help is a violation. Nobody may wait more than 5 working days.',
   'd8.memo.5': 'New: the waiting room list. If the day runs late, the nurse can give a waiting patient a new appointment for the next working day. Someone with an acute problem must not be sent home.',
   'd8.robin.companion': 'Kaisa (mum)',
   'd8.robin.wants': 'carer’s leave note for a child',

@@ -87,6 +87,8 @@ export const raivo: Arc = {
     {
       day: 13, slot: 2,
       id: 'd13-raivo',
+      // Paberiasi: kuupäev paberil ei tee muret ägedaks, uus aeg on lubatud.
+      acute: false,
       name: 'Raivo Saar',
       look: RAIVO,
       ifFlag: F.paastetud,

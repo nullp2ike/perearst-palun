@@ -98,6 +98,8 @@ export const day11: DayContent = {
     },
     {
       id: 'd11-merike',
+      // Paberiasi: kuupäev paberil ei tee muret ägedaks, uus aeg on lubatud.
+      acute: false,
       name: 'Merike Lepp',
       look: MERIKE,
       wants: t('d11.merike.wants'),

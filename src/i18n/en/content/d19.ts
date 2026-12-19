@@ -73,7 +73,7 @@ export const d19: Record<keyof typeof source, string> = {
   'd19.tonu.exam.vererohk.result': '124/80 mmHg',
   'd19.tonu.exam.kraadiklaas.result': '36.6 °C',
   'd19.tonu.followUps.0.question': 'How many nights a week do you work?',
-  'd19.tonu.followUps.0.answer': 'Three. At the factory. The machines don’t sleep, and neither do I.',
+  'd19.tonu.followUps.0.answer': 'Five or six. At the factory. The machines don’t sleep, and neither do I.',
   'd19.tonu.followUps.1.question': 'Has MegaClinic prescribed you anything?',
   'd19.tonu.followUps.1.answer': 'No. I’ve never been. I don’t even have time to sleep.',
   'd19.tonu.followUps.2.question': 'Have you tried sleeping without the pills?',
