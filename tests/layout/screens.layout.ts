@@ -46,6 +46,7 @@ const ALLOW: { sel: string; kind: string; by?: string; why: string }[] = [
   { sel: '.debug-panel label', kind: 'spill', why: 'WebKit loeb rippmenüü pikima valiku sildi kerimislaiuse hulka; nähtav tekst mahub' },
   { sel: '.hearing', kind: 'overlap covered', by: '.hr-intro', why: 'kuulamise ja auditi sissejuhatus on saali peal, kuni mängija alustab' },
   { sel: '.desk-scene', kind: 'overlap covered', by: '.citation, .flash, .mh-slip', why: 'trahvikviitung ja teated on ajutised: klõps või mõni sekund viib need ära' },
+  { sel: '.desk-scene', kind: 'overlap covered', by: '.doc-out', why: 'templi järel lendavad paberid laualt ära (0,4 s) ja võivad hetkeks millegi peal olla' },
   { sel: '.desk-surface', kind: 'overlap covered', by: '.digilugu', why: 'telefonis avaneb digilugu laua peale' },
   { sel: '.tools, .remote-bar', kind: 'covered', by: '.digilugu', why: 'telefonis katab avatud digilugu vahendid üleni (poolik kattumine on viga)' },
   { sel: '.desk-surface', kind: 'overlap covered', by: '.tools, .remote-bar, .stampbar, .doc', why: 'paberid on lohistatavad ja võivad ulatuda vahendite ja templite alla; puudutus avab paberi suurelt' },
