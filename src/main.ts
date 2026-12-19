@@ -1,3 +1,4 @@
+import './fonts.css';
 import './style.css';
 import { runIntro } from './scenes/intro';
 import { DAYS } from './content/days';
@@ -182,7 +183,21 @@ async function playDebug(o: DebugStart) {
   await play(s, o.save);
 }
 
+/**
+ * Mängu kiri (fonts.css) peab olema kohal enne esimest stseeni: paigutus mõõdetakse teksti järgi. Aeglase võrguga
+ * ei oodata üle hetke; hiljem saabunud kiri (ka š/ž ja kirillitsa osad) paneb stseenid end uuesti mõõtma.
+ */
+async function fontsReady(): Promise<void> {
+  const fonts = document.fonts;
+  if (!fonts?.load) return;
+  const refit = () => window.dispatchEvent(new CustomEvent('stage-resize', { detail: { layoutChanged: false } }));
+  fonts.addEventListener?.('loadingdone', refit);
+  const wanted = ['400 16px "Inter Variable"', '700 16px "Inter Variable"', 'italic 700 16px "Inter Variable"'];
+  await Promise.race([Promise.all(wanted.map((f) => fonts.load(f))).catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
+}
+
 async function main() {
+  await fontsReady();
   const params = new URLSearchParams(location.search);
   if (params.has('kuulamine')) await previewHearing();
   if (params.has('audit')) await previewAudit();

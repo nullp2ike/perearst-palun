@@ -6,8 +6,10 @@ Content rules are in `docs/CONTENT.md`, translations in `docs/I18N.md`, design i
 
 Pushing to `main` deploys the live game to GitHub Pages. Once a change is finished, push it to `main` without asking, but only after:
 
-- the tests pass;
-- you have checked the change in the browser if it changes what players see.
+- the tests pass (`npm test`);
+- if it changes what players see: the layout checks pass (`npm run test:layout`) and you have looked at the change in the browser.
+
+`npm run test:layout` opens every screen in a real browser, in several phone shapes, on desktop and in both languages, and fails on clipped or unreachable text. It needs Chromium: `npx playwright install chromium`, or set `CHROMIUM_PATH` to a browser that is already installed. The deploy workflow runs it too. When you add a screen, add it to `tests/layout/screens.layout.ts`.
 
 Push by fast-forward only: `git fetch origin main && git merge-base --is-ancestor origin/main HEAD && git push origin HEAD:main`. Then wait for the deploy workflow to finish and tell the user whether it succeeded. If the deploy fails, fix it and push again.
 

@@ -11,7 +11,7 @@
   --blue: #3c6ea8;
   --yellow: #e8b54a;
   --mega: #e0218a;
-  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   color: var(--ink);
 }
 * { box-sizing: border-box; }
@@ -72,7 +72,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .morning { display: flex; gap: 30px; padding: 40px; background: var(--wood); align-items: flex-start; }
 .paper { flex: 1.4; background: #f4f1ea; padding: 26px 32px; transform: rotate(-1.5deg); box-shadow: 6px 8px 0 rgba(0,0,0,.2); font-family: Georgia, serif; }
 .paper-mast { font-size: 44px; font-weight: 900; text-align: center; border-bottom: 4px double var(--ink); letter-spacing: 1px; }
-.paper-date { font-size: 12px; text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); font-family: system-ui; }
+.paper-date { font-size: 12px; text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); font-family: 'Inter Variable', system-ui, sans-serif; }
 .paper h1 { font-size: 34px; line-height: 1.1; margin: 18px 0 8px; }
 .paper-sub { font-style: italic; font-size: 17px; }
 .paper-cols { columns: 2; column-gap: 24px; font-size: 14px; line-height: 1.45; border-top: 1px solid #0003; padding-top: 8px; }

@@ -1,0 +1,290 @@
+/**
+ * Paigutuse kontroll päris brauseris: `npm run test:layout`.
+ *
+ * Iga ekraan avatakse mitmes lava kujus (laud ja eri kõrgusega telefonid) mõlemas keeles ja kontrollitakse, et
+ * ükski tekst ega nupp ei jää lõigatuks ega kättesaamatuks (vt probe.ts). Happy-DOM-i testid seda ei näe: seal
+ * pole paigutust. Lava on kindla laiusega ja skaleeritakse ekraanile, seega loeb telefonis ainult ekraani kuju
+ * (lava kõrgus 680–960), mitte seadme pikslid.
+ *
+ * Vajab Chromiumi: `npx playwright install chromium` (või CHROMIUM_PATH juba paigaldatud brauserile).
+ */
+import { chromium, type Browser, type Page } from 'playwright';
+import { createServer, type ViteDevServer } from 'vite';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { probe } from './probe';
+
+/** Lava kujud. Telefonis on lava 420 lai ja kõrgus tuleb ekraani kujust; nimes on lava kõrgus. */
+const LAYOUTS = [
+  { name: 'laud', w: 1280, h: 760 },
+  { name: 'telefon 680 (madal)', w: 375, h: 600 },
+  { name: 'telefon 715 (Safari ribadega)', w: 390, h: 664 },
+  { name: 'telefon 747 (iPhone SE)', w: 375, h: 667 },
+  { name: 'telefon 818', w: 390, h: 760 },
+  { name: 'telefon 909 (täisekraan)', w: 390, h: 844 },
+  { name: 'telefon 960 (pikk)', w: 360, h: 840 },
+];
+const LANGS = ['et', 'en'];
+
+/** Päevad, mille laud ja õhtu läbi käiakse: algus, PADI ja uus aeg, palju vahendeid ja templeid, vaimne tervis. */
+const DESK_DAYS = [1, 5, 12, 22, 27];
+const MORNING_DAYS = [1, 12, 27];
+const EVENING_DAYS = [1, 5, 15, 22];
+
+/**
+ * Teadaolevad erandid: mis on nii mõeldud. Iga rida vajab põhjust; uut erandit lisa ainult siis, kui ekraan on
+ * päriselt korras.
+ */
+const ALLOW: { sel: string; kind: string; why: string }[] = [
+  { sel: '.pg-track', kind: 'sideways', why: 'telefoni lehed käivad külgsuunas (scroll-snap)' },
+  { sel: '.rb-chips', kind: 'sideways', why: 'käsiraamatu filtrid on keritav rida, noolega "veel"' },
+];
+
+/** Lehel: stseeni otse lavale panek (sama kood, mis mängus; simuleeritud seis nagu `?paev=N`). */
+const MOUNT_JS = `
+window.__mount = async (kind, n) => {
+  const stage = document.getElementById('stage');
+  stage.querySelectorAll('.scene, .modal-backdrop').forEach((x) => x.remove());
+  const m = (p) => import(p);
+  const { DAYS } = await m('/src/content/days/index.ts');
+  const sim = async (name, opts) => {
+    const { simulate, STRATEGIES } = await m('/src/sim/simulate.ts');
+    return simulate(STRATEGIES.find((x) => x.name.startsWith(name)), 1, opts);
+  };
+  const before = async (day) => { const s = (await sim('perfect, activist', { days: day - 1 })).state; s.day = day; return s; };
+  const scale = () => stage.getBoundingClientRect().width / stage.offsetWidth;
+  if (kind === 'lang') return void (await m('/src/scenes/language.ts')).runLanguagePick(stage);
+  if (kind === 'intro') return void (await m('/src/scenes/intro.ts')).runIntro(stage);
+  if (kind === 'morning') return void (await m('/src/scenes/morning.ts')).runMorning(stage, DAYS[n - 1]);
+  if (kind === 'desk') return void (await m('/src/scenes/desk.ts')).runDesk(stage, await before(n), DAYS[n - 1], scale);
+  if (kind === 'evening') {
+    const s = await before(n);
+    // Raske õhtu: vead trahvidega, kingid, sündmused, külm ja näljane pere. Nii on kõik kaardid pikimad.
+    s.family = { hungry: 2, cold: 1, childSick: true };
+    s.burnout = 85;
+    const long = DAYS[n - 1].patients.slice(0, 3);
+    const r = {
+      serviceFees: 12, fines: 60, unseen: 2, rebooked: 3, left: 1, seen: 9, leftAt: 480 + 9 * 60 + 20, startMoney: s.money - 15, ownTests: 20, aiFees: 3,
+      citations: long.map((p, i) => ({ name: p.name, reason: p.onWrong && p.explain ? p.explain : 'Vale otsus: ' + p.name, fine: i ? 30 : 0, topics: [] })),
+      log: long.map((p) => p.name + ': ' + (p.complaint || '').slice(0, 120)),
+      gifts: [
+        { item: 'Maasikamoos', icon: '🍓', from: long[0].name, small: true, effects: { burnout: -2 } },
+        { item: 'Ümbrik', icon: '✉️', from: long[1 % long.length].name, small: false, effects: { burnout: 3, auditRisk: 8, money: 40 } },
+      ],
+    };
+    return void (await m('/src/scenes/evening.ts')).runEvening(stage, s, DAYS[n - 1], r);
+  }
+  if (kind === 'ending') {
+    const s = await before(12);
+    return void (await m('/src/scenes/title.ts')).runEnding(stage, n, s, [3, 7, 11]);
+  }
+  if (kind === 'hearing') return void (await m('/src/scenes/hearing.ts')).runHearing(stage, (await sim('perfect, activist')).hearingState);
+  if (kind === 'audit') {
+    const s = (await sim('coin-flipper', { audits: false })).state;
+    s.auditRisk = Math.max(s.auditRisk, 50);
+    return void (await m('/src/scenes/audit.ts')).runAudit(stage, s);
+  }
+  throw new Error('tundmatu stseen: ' + kind);
+};
+window.__endings = async () => Object.keys((await import('/src/content/endings.ts')).ENDINGS);
+`;
+
+let server: ViteDevServer;
+let browser: Browser;
+let base = '';
+
+beforeAll(async () => {
+  server = await createServer({ logLevel: 'silent', server: { port: 0, host: '127.0.0.1' } });
+  await server.listen();
+  const addr = server.httpServer!.address();
+  base = `http://127.0.0.1:${typeof addr === 'object' && addr ? addr.port : 5173}/`;
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+});
+
+afterAll(async () => {
+  await browser?.close();
+  await server?.close();
+});
+
+/** Ootab, kuni kiri on laetud, lõplikud animatsioonid läbi ja suurendus (autoGrow) uuesti mõõdetud. */
+async function settle(page: Page): Promise<void> {
+  await page.evaluate(`(async () => {
+    await document.fonts.ready;
+    const finite = document.getAnimations().filter((a) => a.effect && a.effect.getComputedTiming().iterations !== Infinity);
+    await Promise.race([Promise.allSettled(finite.map((a) => a.finished)), new Promise((r) => setTimeout(r, 2500))]);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
+  })()`);
+}
+
+const mount = (page: Page, kind: string, n?: number | string) => page.evaluate(`window.__mount(${JSON.stringify(kind)}, ${JSON.stringify(n ?? null)})`);
+const has = (page: Page, sel: string) => page.evaluate(`!!document.querySelector(${JSON.stringify(sel)})`) as Promise<boolean>;
+/** Klõps lehe sees (ei oota nähtavust ega keri): nupp võib olla lava skaleerimise tõttu Playwrighti jaoks „kaetud". */
+const click = (page: Page, sel: string) =>
+  page.evaluate(`(() => { const b = document.querySelector(${JSON.stringify(sel)}); if (b) b.click(); return !!b; })()`) as Promise<boolean>;
+/** Sulgeb akna selle oma nupuga; kui sellist nuppu pole, võtab akna ära (suvalist nuppu ei vajuta: see võib mängu edasi viia). */
+const closeModal = async (page: Page) => {
+  for (let i = 0; i < 3 && (await has(page, '.modal-backdrop')); i++) {
+    if (!(await click(page, '.modal .btn-close, .modal .btn-back, .modal .look-back, .modal .btn-walkin-close'))) break;
+    await page.waitForTimeout(60);
+  }
+  await page.evaluate(`document.querySelectorAll('.modal-backdrop').forEach((x) => x.remove()); document.querySelectorAll('#stage [inert]').forEach((x) => (x.inert = false));`);
+};
+
+/** Käib läbi kõik ekraanid; iga `yield` on üks seis, mida kontrollitakse. */
+async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
+  await page.goto(base);
+  await page.waitForSelector('.scene.title .btn-new');
+  yield 'tiitel';
+  await click(page, '.btn-new');
+  await page.waitForSelector('.modal');
+  yield 'tiitel: arsti valik';
+  await closeModal(page);
+  await click(page, '.debug-panel summary');
+  await page.waitForSelector('.debug-body select');
+  yield 'tiitel: testija valikud';
+
+  await mount(page, 'lang');
+  yield 'keelevalik';
+  await mount(page, 'intro');
+  await page.waitForFunction(`(document.querySelector('.in-caption')?.textContent ?? '').length > 10`);
+  yield 'sissejuhatav film';
+
+  for (const d of MORNING_DAYS) {
+    await mount(page, 'morning', d);
+    yield `hommik ${d}`;
+  }
+
+  for (const d of DESK_DAYS) {
+    await mount(page, 'desk', d);
+    await page.waitForSelector('.desk-scene');
+    yield `laud ${d}: algus`;
+    await closeModal(page);
+    await click(page, '.btn-next');
+    await page.waitForFunction(`!!document.querySelector('.doc, .modal, .padi-screen')`, undefined, { timeout: 8000 }).catch(() => {});
+    yield `laud ${d}: patsient`;
+    await closeModal(page);
+    if (await click(page, '.btn-rules')) {
+      await page.waitForSelector('.modal');
+      yield `laud ${d}: käsiraamat`;
+      await closeModal(page);
+    }
+    if (await click(page, '.btn-waiting')) {
+      await page.waitForSelector('.modal');
+      yield `laud ${d}: ooteruum`;
+      await closeModal(page);
+    }
+    if (phone && (await click(page, '.dl-toggle'))) {
+      yield `laud ${d}: tervise infosüsteem`;
+      await click(page, '.dl-toggle');
+    }
+    if (await click(page, '.phone')) {
+      await page.waitForTimeout(150);
+      if (await has(page, '.modal')) yield `laud ${d}: telefon`;
+      await closeModal(page);
+    }
+    if (await click(page, '.stamp:not(:disabled)')) {
+      await page.waitForTimeout(300);
+      yield `laud ${d}: tempel`;
+      await closeModal(page);
+    }
+  }
+
+  for (const d of EVENING_DAYS) {
+    await mount(page, 'evening', d);
+    await page.waitForSelector('.evening .fam-face svg');
+    yield `õhtu ${d}`;
+    if (await click(page, '.res-actions .ra:not(:disabled)')) yield `õhtu ${d}: valik tehtud`;
+    if (d === 5) {
+      await click(page, '.btn-sleep');
+      if (await has(page, '.scene.night')) yield 'öö';
+    }
+  }
+
+  for (const id of (await page.evaluate('window.__endings()')) as string[]) {
+    await mount(page, 'ending', id);
+    yield `lõpp ${id}`;
+  }
+
+  await mount(page, 'hearing');
+  await page.waitForSelector('.hr-intro');
+  yield 'kuulamine: sissejuhatus';
+  await click(page, '.hr-start');
+  await page.waitForSelector('.hr-speech p');
+  yield 'kuulamine: väide';
+  if (await click(page, '.hr-card:not(:disabled)')) yield 'kuulamine: vastus';
+
+  await mount(page, 'audit');
+  await page.waitForSelector('.hr-intro');
+  yield 'audit: sissejuhatus';
+  await click(page, '.hr-intro button');
+  await page.waitForSelector('.au-options button');
+  yield 'audit: küsimus';
+  if (await click(page, '.au-opt, .au-admit')) yield 'audit: vastus';
+}
+
+/** Kontroll ise: meelega katki tehtud paigutus peab vea andma, muidu ei tähenda roheline tulemus midagi. */
+describe('kontroll leiab vead', () => {
+  const broken = async (css: string) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+    await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', 'en');`);
+    const page = await ctx.newPage();
+    try {
+      await page.goto(base);
+      await page.waitForSelector('.scene.title .btn-new');
+      await settle(page);
+      expect(await page.evaluate(probe, ALLOW), 'terve tiitel on puhas').toEqual([]);
+      await page.addStyleTag({ content: css });
+      await settle(page);
+      return await page.evaluate(probe, ALLOW);
+    } finally {
+      await ctx.close();
+    }
+  };
+
+  it('ekraanist kõrgem kaart, mida ei saa kerida (nagu ingliskeelne tiitel telefonis oli)', async () => {
+    const found = await broken('.mobile .title { display: grid !important; place-items: center; overflow: visible !important; } .mobile .title-box { zoom: 1.6 !important; }');
+    expect(found.some((p) => p.startsWith('clipped:'))).toBe(true);
+  });
+
+  it('tekst, mis ei mahu oma nupu sisse', async () => {
+    const found = await broken('.btn-new { width: 50px !important; white-space: nowrap !important; overflow: hidden !important; }');
+    expect(found.some((p) => p.startsWith('spill:') && p.includes('New game'))).toBe(true);
+  });
+
+  it('külgsuunas keriv stseen', async () => {
+    const found = await broken('.mobile .title-box { width: 520px !important; flex: none !important; }');
+    expect(found.some((p) => p.startsWith('sideways:') || p.startsWith('clipped:'))).toBe(true);
+  });
+});
+
+describe.concurrent('paigutus: miski ei jää lõigatuks ega kättesaamatuks', () => {
+  for (const layout of LAYOUTS)
+    for (const lang of LANGS)
+      it(`${layout.name}, ${lang}`, async () => {
+        const phone = layout.w < 760;
+        const ctx = await browser.newContext({ viewport: { width: layout.w, height: layout.h }, hasTouch: phone, isMobile: phone, deviceScaleFactor: 1 });
+        await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', ${JSON.stringify(lang)});`);
+        await ctx.addInitScript(MOUNT_JS);
+        const page = await ctx.newPage();
+        const errors: string[] = [];
+        page.on('pageerror', (e) => errors.push(e.message));
+        const problems: string[] = [];
+        let screens = 0;
+        try {
+          for await (const screen of walk(page, phone)) {
+            screens++;
+            await settle(page);
+            for (const p of await page.evaluate(probe, ALLOW)) problems.push(`${screen} · ${p}`);
+            // Laual on ülariba üks rida (murdumine lükkaks kogu laua alla).
+            if (!phone && (await has(page, '.topbar'))) {
+              const h = (await page.evaluate(`document.querySelector('.topbar').offsetHeight`)) as number;
+              if (h > 56) problems.push(`${screen} · ülariba murdub kahele reale (${h}px)`);
+            }
+          }
+        } finally {
+          await ctx.close();
+        }
+        expect(errors, 'lehel tekkinud vead').toEqual([]);
+        expect(screens, 'läbi käidud ekraanid').toBeGreaterThan(50);
+        expect(problems, `${problems.length} paigutuse viga`).toEqual([]);
+      });
+});
