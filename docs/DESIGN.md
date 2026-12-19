@@ -92,7 +92,7 @@ Victory (restriction preserved, GPs united) · Pyrrhic victory (won but burned o
 
 **Font:** the game ships its own copy of Inter (`src/fonts.css`, from `@fontsource-variable/inter`, OFL-1.1): Latin, extended Latin and Cyrillic. Without it every device used its own system font, text had a different width on each, and screens that fit on one phone were cut off on another. The newspaper (Georgia) and the clock and health record (monospace) still use system fonts.
 
-**Layout checks:** `npm run test:layout` (`tests/layout/`) opens every screen in Chromium in seven stage shapes (desktop and six phone heights) and both languages, and fails when text or a button is clipped, spills out of its box, or a scene scrolls sideways. The phone stage is always 420 wide and 680–960 tall, so only the screen's shape matters, not the device.
+**Layout checks:** `npm run test:layout` (`tests/layout/`) opens every screen in Chromium in seven stage shapes (desktop and six phone heights) and both languages, and fails when text or a button is clipped, spills out of its box, is partly or wholly under another element, or a scene scrolls sideways. Pop-ups that are meant to cover things (the phone health record, tester options, the hearing intro) are listed in `ALLOW` with a reason. The phone stage is always 420 wide and 680–960 tall, so only the screen's shape matters, not the device.
 
 ```
 doctor-please/

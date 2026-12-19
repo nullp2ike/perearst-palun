@@ -8,7 +8,7 @@
  *
  * Vajab Chromiumi: `npx playwright install chromium` (või CHROMIUM_PATH juba paigaldatud brauserile).
  */
-import { chromium, type Browser, type Page } from 'playwright';
+import { chromium, webkit, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { probe } from './probe';
@@ -26,7 +26,7 @@ const LAYOUTS = [
 const LANGS = ['et', 'en'];
 
 /** Päevad, mille laud ja õhtu läbi käiakse: algus, PADI ja uus aeg, palju vahendeid ja templeid, vaimne tervis. */
-const DESK_DAYS = [1, 5, 12, 22, 27];
+const DESK_DAYS = [1, 5, 12, 16, 22, 27];
 const MORNING_DAYS = [1, 12, 27];
 const EVENING_DAYS = [1, 5, 15, 22];
 
@@ -34,9 +34,15 @@ const EVENING_DAYS = [1, 5, 15, 22];
  * Teadaolevad erandid: mis on nii mõeldud. Iga rida vajab põhjust; uut erandit lisa ainult siis, kui ekraan on
  * päriselt korras.
  */
-const ALLOW: { sel: string; kind: string; why: string }[] = [
+const ALLOW: { sel: string; kind: string; by?: string; why: string }[] = [
   { sel: '.pg-track', kind: 'sideways', why: 'telefoni lehed käivad külgsuunas (scroll-snap)' },
   { sel: '.rb-chips', kind: 'sideways', why: 'käsiraamatu filtrid on keritav rida, noolega "veel"' },
+  { sel: '.rb-chips', kind: 'overlap covered', by: '.rb-more', why: 'nool "veel" on keritava filtririba serva peal' },
+  { sel: '.title', kind: 'overlap covered', by: '.debug-panel', why: 'testija valikud avanevad tiitli peale' },
+  { sel: '.hearing', kind: 'overlap covered', by: '.hr-intro', why: 'kuulamise ja auditi sissejuhatus on saali peal, kuni mängija alustab' },
+  { sel: '.desk-surface', kind: 'overlap covered', by: '.digilugu', why: 'telefonis avaneb digilugu laua peale' },
+  { sel: '.tools, .remote-bar', kind: 'covered', by: '.digilugu', why: 'telefonis katab avatud digilugu vahendid üleni (poolik kattumine on viga)' },
+  { sel: '.desk-surface', kind: 'overlap covered', by: '.tools, .remote-bar, .stampbar, .doc', why: 'paberid on lohistatavad ja võivad ulatuda vahendite ja templite alla; puudutus avab paberi suurelt' },
 ];
 
 /** Lehel: stseeni otse lavale panek (sama kood, mis mängus; simuleeritud seis nagu `?paev=N`). */
@@ -97,7 +103,8 @@ beforeAll(async () => {
   await server.listen();
   const addr = server.httpServer!.address();
   base = `http://127.0.0.1:${typeof addr === 'object' && addr ? addr.port : 5173}/`;
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+  // LAYOUT_BROWSER=webkit käivitab sama kontrolli Safari mootoriga (iPhone'i brauser); vaikimisi Chromium.
+  browser = process.env.LAYOUT_BROWSER === 'webkit' ? await webkit.launch() : await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 });
 
 afterAll(async () => {
@@ -128,6 +135,16 @@ const closeModal = async (page: Page) => {
   }
   await page.evaluate(`document.querySelectorAll('.modal-backdrop').forEach((x) => x.remove()); document.querySelectorAll('#stage [inert]').forEach((x) => (x.inert = false));`);
 };
+
+/** Ootab, kuni lavale pole `ms` jooksul midagi lisandunud (patsiendi jutt ja paberid saabuvad ükshaaval). */
+const quiet = (page: Page, ms = 600) =>
+  page
+    .waitForFunction(
+      `(() => { const n = document.querySelectorAll('#stage *').length; const w = window; if (w.__n !== n) { w.__n = n; w.__at = performance.now(); } return performance.now() - w.__at >= ${ms}; })()`,
+      undefined,
+      { timeout: 8000, polling: 100 },
+    )
+    .catch(() => {});
 
 /** Käib läbi kõik ekraanid; iga `yield` on üks seis, mida kontrollitakse. */
 async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
@@ -160,6 +177,7 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
     await closeModal(page);
     await click(page, '.btn-next');
     await page.waitForFunction(`!!document.querySelector('.doc, .modal, .padi-screen')`, undefined, { timeout: 8000 }).catch(() => {});
+    await quiet(page);
     yield `laud ${d}: patsient`;
     await closeModal(page);
     if (await click(page, '.btn-rules')) {
@@ -248,6 +266,34 @@ describe('kontroll leiab vead', () => {
   it('tekst, mis ei mahu oma nupu sisse', async () => {
     const found = await broken('.btn-new { width: 50px !important; white-space: nowrap !important; overflow: hidden !important; }');
     expect(found.some((p) => p.startsWith('spill:') && p.includes('New game'))).toBe(true);
+  });
+
+  it('tekst teise teksti peal', async () => {
+    const found = await broken('.title .tagline { position: relative; top: -44px; background: #fff; }');
+    expect(found.some((p) => /^(overlap|covered):/.test(p) && p.includes('logo'))).toBe(true);
+  });
+
+  it('telefonis jääb avatud digilugu poolikult vahendite peale (nagu alates päevast 21 oli)', async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+    await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', 'et');`);
+    await ctx.addInitScript(MOUNT_JS);
+    const page = await ctx.newPage();
+    try {
+      await page.goto(base);
+      await page.waitForSelector('.scene.title .btn-new');
+      await mount(page, 'desk', 22);
+      await page.waitForSelector('.desk-scene');
+      await closeModal(page);
+      await click(page, '.dl-toggle');
+      await settle(page);
+      expect(await page.evaluate(probe, ALLOW), 'terve laud on puhas').toEqual([]);
+      await page.addStyleTag({ content: '.mobile .digilugu { bottom: calc(156px + var(--drawers)) !important; }' });
+      await settle(page);
+      const found = (await page.evaluate(probe, ALLOW)) as string[];
+      expect(found.some((p) => p.startsWith('overlap:') && p.includes('button.tool'))).toBe(true);
+    } finally {
+      await ctx.close();
+    }
   });
 
   it('külgsuunas keriv stseen', async () => {
