@@ -102,6 +102,61 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
   });
 }
 
+/**
+ * „Mis neist sai?": üks tegelane korraga, libistades vasakule-paremale (CSS scroll-snap; järgmine kaart paistab servast).
+ * All on nooled, täpid (värv = saatuse toon) ja loendur. Klaviatuuril nooleklahvid.
+ */
+function swipeFates(scene: HTMLElement): void {
+  const track = scene.querySelector<HTMLElement>('.fates-track');
+  const nav = scene.querySelector<HTMLElement>('.fates-nav');
+  if (!track || !nav) return;
+  const cards = [...track.children] as HTMLElement[];
+  const dots = [...nav.querySelectorAll<HTMLElement>('.fates-dots i')];
+  const count = nav.querySelector<HTMLElement>('.fates-count')!;
+  const prev = nav.querySelector<HTMLButtonElement>('.fates-prev')!;
+  const next = nav.querySelector<HTMLButtonElement>('.fates-next')!;
+  let at = -1;
+  /** Noolega liikudes keritakse sujuvalt: vahepealsed kerimisasendid ei tohi täppe tagasi viia. */
+  let moving: ReturnType<typeof setTimeout> | undefined;
+  const show = (i: number) => {
+    if (i === at) return;
+    at = i;
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    count.textContent = t('ending.fateCount', { n: i + 1, total: cards.length });
+    prev.disabled = i === 0;
+    next.disabled = i === cards.length - 1;
+  };
+  /** Kaart, mis on praegu ees: lähim vasak serv; lõppu keritud rajal viimane. */
+  const nearest = () => {
+    if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) return cards.length - 1;
+    let best = 0;
+    cards.forEach((c, k) => {
+      if (Math.abs(c.offsetLeft - track.scrollLeft) < Math.abs(cards[best].offsetLeft - track.scrollLeft)) best = k;
+    });
+    return best;
+  };
+  const go = (i: number) => {
+    const n = Math.max(0, Math.min(cards.length - 1, i));
+    show(n);
+    clearTimeout(moving);
+    moving = setTimeout(() => (moving = undefined), 600);
+    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollTo?.({ left: cards[n].offsetLeft, behavior: calm ? 'auto' : 'smooth' });
+  };
+  track.addEventListener('scroll', () => {
+    if (!moving) show(nearest());
+  });
+  prev.addEventListener('click', () => go(at - 1));
+  next.addEventListener('click', () => go(at + 1));
+  dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+  track.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    go(at + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  show(0);
+}
+
 /** Lõpuekraan. `days`: päevad, mille hommikust saab uuesti proovida; tagastab valitud päeva (või `undefined`: uus algus). */
 export function runEnding(root: HTMLElement, id: string, s: GameState, days: number[] = []): Promise<number | undefined> {
   const e = ENDINGS[id] ?? ENDINGS.jatkub;
@@ -119,11 +174,19 @@ export function runEnding(root: HTMLElement, id: string, s: GameState, days: num
             <div>${t('ending.listMoney', { list: s.listSize, money: fmtMoney(s.money) })}</div>
             <div>${t('ending.evidenceAllies', { evidence: s.evidence, allies: s.allies })}</div>
           </div>
-          ${fates.length ? `<h2 class="fates-title">${esc(t('ending.fatesTitle'))}</h2><div class="fates">${fates
-            .map(
-              ({ fate, outcome }) => `<div class="fate fate-${outcome.tone}"><div class="fate-face">${patientSvg(fate.look)}</div><div><b>${esc(fate.who)}</b><p>${esc(outcome.text)}</p></div></div>`,
-            )
-            .join('')}</div>` : ''}
+          ${fates.length ? `<h2 class="fates-title">${esc(t('ending.fatesTitle'))}</h2>
+          <div class="fates${fates.length === 1 ? ' single' : ''}">
+            <div class="fates-track" tabindex="0" role="group" aria-label="${esc(t('ending.fatesTitle'))}">${fates
+              .map(
+                ({ fate, outcome }) => `<div class="fate fate-${outcome.tone}"><div class="fate-face">${patientSvg(fate.look)}</div><div><b>${esc(fate.who)}</b><p>${esc(outcome.text)}</p></div></div>`,
+              )
+              .join('')}</div>
+            ${fates.length > 1 ? `<div class="fates-nav">
+              <button type="button" class="btn fates-arrow fates-prev" aria-label="${esc(t('ending.fatePrev'))}">‹</button>
+              <div class="fates-mid"><div class="fates-dots">${fates.map(({ outcome }) => `<i class="${outcome.tone}"></i>`).join('')}</div><div class="fates-count" aria-live="polite"></div></div>
+              <button type="button" class="btn fates-arrow fates-next" aria-label="${esc(t('ending.fateNext'))}">›</button>
+            </div>` : ''}
+          </div>` : ''}
           ${days.length ? `<div class="ending-resume"><h2>${esc(t('ending.resumeTitle'))}</h2><p>${esc(t('ending.resumeHint'))}</p><div class="resume-days">${days.map((d) => `<button class="btn resume-day" data-day="${d}">${esc(t('ending.resumeDay', { n: d }))}</button>`).join('')}</div></div>` : ''}
           <button class="btn btn-big btn-again">${esc(t('ending.again'))}</button>
           <div><button type="button" class="btn btn-small btn-film">${esc(t('endfilm.replay'))}</button></div>
@@ -131,6 +194,7 @@ export function runEnding(root: HTMLElement, id: string, s: GameState, days: num
         </div>
       </div>`);
     root.appendChild(scene);
+    swipeFates(scene);
     growCard(scene, scene.querySelector<HTMLElement>('.ending-box')!, 0.96);
     scene.querySelector('.btn-film')!.addEventListener('click', () => void runEndingFilm(root, id, s.flags));
     scene.querySelector('.btn-again')!.addEventListener('click', () => {

@@ -39,6 +39,7 @@ const EVENING_DAYS = [1, 5, 15, 22];
  */
 const ALLOW: { sel: string; kind: string; by?: string; why: string }[] = [
   { sel: '.pg-track', kind: 'sideways', why: 'telefoni lehed käivad külgsuunas (scroll-snap)' },
+  { sel: '.fates-track', kind: 'sideways', why: 'lõpu tegelased käivad ükshaaval, libistades (scroll-snap)' },
   { sel: '.rb-chips', kind: 'sideways', why: 'käsiraamatu filtrid on keritav rida, noolega "veel"' },
   { sel: '.rb-chips', kind: 'overlap covered', by: '.rb-more', why: 'nool "veel" on keritava filtririba serva peal' },
   { sel: '.title', kind: 'overlap covered', by: '.debug-panel', why: 'testija valikud avanevad tiitli peale' },
@@ -244,6 +245,14 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
   for (const id of (await page.evaluate('window.__endings()')) as string[]) {
     await mount(page, 'ending', id);
     yield `lõpp ${id}`;
+    // Tegelaste karussell: järgmine kaart ja viimane kaart (seal on „järgmine" nool hall).
+    if (id === 'jatkub' && (await click(page, '.fates-next'))) {
+      await page.waitForTimeout(700);
+      yield 'lõpp: teine tegelane';
+      await page.evaluate(`[...document.querySelectorAll('.fates-dots i')].at(-1).click()`);
+      await page.waitForTimeout(900);
+      yield 'lõpp: viimane tegelane';
+    }
   }
 
   for (const f of (await page.evaluate('window.__films()')) as { spec: string; i: number }[]) {

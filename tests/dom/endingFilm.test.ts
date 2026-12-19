@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ENDINGS } from '../../src/content/endings';
 import { endingFilm, runEndingFilm } from '../../src/scenes/endingFilm';
 import { runEnding } from '../../src/scenes/title';
+import { FATES } from '../../src/content/fates';
 import { newGame } from '../../src/state/gameState';
 import { et } from '../../src/i18n/et';
 
@@ -97,5 +98,66 @@ describe('lõpufilm', () => {
     expect(root.querySelectorAll('.end-film .in-shot').length).toBe(3);
     // Lõpukaart jääb filmi alla alles.
     expect(root.querySelector('.scene.ending')).not.toBeNull();
+  });
+});
+
+describe('lõpukaart: „Mis neist sai?" käib ükshaaval', () => {
+  /** Lipud, millega iga tegelase esimene saatus kehtib: lõpus on kõik tegelased. */
+  const ALL = [...new Set(FATES.flatMap((f) => f.outcomes[0].when))];
+
+  const open = (flags: string[]) => {
+    const s = newGame();
+    s.flags = flags;
+    void runEnding(root, 'jatkub', s);
+    return {
+      cards: root.querySelectorAll('.fates-track .fate').length,
+      count: () => root.querySelector('.fates-count')?.textContent,
+      on: () => [...root.querySelectorAll('.fates-dots i')].findIndex((d) => d.classList.contains('on')),
+      prev: root.querySelector<HTMLButtonElement>('.fates-prev'),
+      next: root.querySelector<HTMLButtonElement>('.fates-next'),
+    };
+  };
+
+  it('nooled ja täpid viivad järgmise tegelase juurde, otstes on nool välja lülitatud', () => {
+    const c = open(ALL);
+    expect(c.cards).toBeGreaterThan(3);
+    expect(root.querySelectorAll('.fates-dots i').length).toBe(c.cards);
+    expect(c.count()).toBe(`1 / ${c.cards}`);
+    expect(c.prev!.disabled).toBe(true);
+    c.next!.click();
+    expect(c.count()).toBe(`2 / ${c.cards}`);
+    expect(c.on()).toBe(1);
+    expect(c.prev!.disabled).toBe(false);
+    root.querySelector<HTMLElement>('.fates-dots i:last-child')!.click();
+    expect(c.count()).toBe(`${c.cards} / ${c.cards}`);
+    expect(c.next!.disabled).toBe(true);
+    // Üle otsa ei lähe.
+    c.next!.click();
+    expect(c.on()).toBe(c.cards - 1);
+    root.querySelector('.fates-track')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    expect(c.on()).toBe(c.cards - 2);
+  });
+
+  it('täpi värv näitab saatuse tooni', () => {
+    open(ALL);
+    const tones = [...root.querySelectorAll('.fates-track .fate')].map((f) => f.className.match(/fate-(good|bad|neutral)/)![1]);
+    expect(tones.length).toBeGreaterThan(3);
+    expect([...root.querySelectorAll('.fates-dots i')].map((d) => d.className.replace(/\s*on\s*/, '').trim())).toEqual(tones);
+  });
+});
+
+describe('lõpukaart: üks tegelane või mitte ühtegi', () => {
+  it('ühe tegelasega pole nooli ega täppe', () => {
+    const s = newGame();
+    s.flags = FATES[0].outcomes[0].when.slice();
+    void runEnding(root, 'jatkub', s);
+    expect(root.querySelectorAll('.fates-track .fate').length).toBe(1);
+    expect(root.querySelector('.fates.single')).not.toBeNull();
+    expect(root.querySelector('.fates-nav')).toBeNull();
+  });
+
+  it('ilma tegelasteta jääb osa ära', () => {
+    void runEnding(root, 'jatkub', newGame());
+    expect(root.querySelector('.fates')).toBeNull();
   });
 });

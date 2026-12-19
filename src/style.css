@@ -445,11 +445,26 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .ending-resume p { margin: 0 0 10px; font-size: 14px; color: #6b6b6b; }
 .resume-days { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .resume-day { padding: 6px 10px; font-size: 14px; }
-.fates { display: flex; flex-direction: column; gap: 8px; text-align: left; margin-bottom: 16px; }
-.fate { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; background: var(--beige); border-radius: 8px; padding: 8px 12px; border-left: 6px solid #999; }
-.fate p { margin: 2px 0 0; font-size: 14px; line-height: 1.4; }
+/* „Mis neist sai?": üks tegelane korraga, libistades (vt swipeFates). Järgmine kaart paistab servast. */
+.fates { text-align: left; margin-bottom: 16px; }
+.fates-track { position: relative; display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 8px; }
+.fates-track::-webkit-scrollbar { display: none; }
+.fates-track:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.fate { flex: 0 0 90%; box-sizing: border-box; scroll-snap-align: start; scroll-snap-stop: always; display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; background: var(--beige); border-radius: 8px; padding: 12px 14px; border-left: 6px solid #999; }
+.fates.single .fate { flex-basis: 100%; }
+.fate b { font-size: 18px; }
+.fate p { margin: 3px 0 0; font-size: 15px; line-height: 1.45; }
 .fate-good { border-left-color: #3f8f55; } .fate-bad { border-left-color: var(--red); } .fate-neutral { border-left-color: var(--yellow); }
-.fate-face { width: 64px; height: 76px; background: #fff; border-radius: 6px; overflow: hidden; }
+.fate-face { width: 84px; height: 100px; background: #fff; border-radius: 6px; overflow: hidden; }
+.fates-nav { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.ending .fates .fates-arrow { flex: none; width: 48px; height: 42px; padding: 0 0 4px; font-size: 30px; font-weight: 700; line-height: 1; }
+.fates-arrow:disabled { opacity: .35; cursor: default; }
+.fates-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fates-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.fates-dots i { width: 9px; height: 9px; border-radius: 50%; background: #999; opacity: .4; cursor: pointer; transition: transform .2s, opacity .2s; }
+.fates-dots i.good { background: #3f8f55; } .fates-dots i.bad { background: var(--red); } .fates-dots i.neutral { background: var(--yellow); }
+.fates-dots i.on { opacity: 1; transform: scale(1.55); }
+.fates-count { font-size: 13px; color: #6b6b6b; font-variant-numeric: tabular-nums; }
 
 .dl-toggle { display: none; }
 .m-show { display: none; }
@@ -601,8 +616,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 /* Lõpp */
 .mobile .ending-box { width: 94%; max-height: 96%; padding: 20px 16px; }
 .mobile .ending h1 { font-size: 28px; }
-.mobile .fate { grid-template-columns: 48px 1fr; }
-.mobile .fate-face { width: 48px; height: 58px; }
+.mobile .fate { grid-template-columns: 64px 1fr; gap: 12px; padding: 10px 12px; }
+.mobile .fate-face { width: 64px; height: 76px; }
 
 .mobile .m-hide { display: none; }
 .mobile .topbar .btn-rules, .mobile .topbar .btn-waiting, .mobile .topbar .btn-ai { font-size: 17px; padding: 4px 10px; }
