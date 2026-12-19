@@ -243,7 +243,7 @@ export const ui: Record<keyof typeof source, string> = {
   'ai.speaker': 'AI assistant',
   'ai.suggest': '{text} Recommendation: {stamp}{dx}.',
   'ai.dx': ', diagnosis “{dx}”',
-  'ai.generic': 'Summary: the patient requests: {wants}. Health record entries: {n}{last}. The documents do not support a single recommendation. The decision rests with the doctor.',
+  'ai.generic': 'Summary. The patient requests: {wants}. Health record entries: {n}{last}. The documents do not support a single recommendation. The decision rests with the doctor.',
   'ai.lastEntry': ', most recent: “{text}”',
   'ai.followedLog': '{name}: you approved the AI assistant’s recommendation, and it was wrong. The pilot log recorded: “doctor agreed”.',
   'reschedule.title': 'Waiting room',

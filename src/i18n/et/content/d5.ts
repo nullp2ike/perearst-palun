@@ -16,7 +16,7 @@ export const d5 = {
   'd5.memoTitle': 'Terviseamet · Erakorraline abi',
   'd5.memo.0': 'Avatud on KIIRABI-tempel. Infarkti kahtlusel kutsu kiirabi kohe.',
   'd5.memo.1': 'Diagnoos lisandus: Infarkti kahtlus.',
-  'd5.memo.2': 'Reedeti on ootesaal pikem. Tervisekassa soovib teile jõudu.',
+  'd5.memo.2': 'Reedeti on järjekord pikem. Tervisekassa soovib teile jõudu.',
   'd5.mart.wants': 'kiire abi (süda!)',
   'd5.mart.lines.0.text': 'Doktor, mul on süda! Süda! Lasite mind järjekorrast ette, eks?',
   'd5.mart.lines.0.factLabel': 'Patsient: „Mul on süda!"',

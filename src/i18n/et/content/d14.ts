@@ -137,7 +137,7 @@ export const d14 = {
   'd14.grete.wrongReason': 'Kõik näidud normis — äpi „krooniline väsimus" ei ole põhjus 30 päeva lehe jaoks.',
   'd14.grete.reply.keeldu': 'Huvitav. Äpp ütleb ühte, teie teist. Ma pean seda oma tööl kuidagi selgitama.',
   'd14.kaarel.wants': 'töövõimetusleht',
-  'd14.kaarel.lines.0.text': 'Tere. Äpp ütles „gripp". Ma ei usu äppe, aga ma tunnen end tõesti nagu gripp.',
+  'd14.kaarel.lines.0.text': 'Tere. Äpp ütles „gripp". Ma ei usu äppe, aga ma tunnen end tõesti nagu gripihaige.',
   'd14.kaarel.lines.1.text': 'Palavik, kõik valutab. Ma tulin, et keegi päris inimene ütleks seda ka.',
   'd14.kaarel.documents.1.reason': 'Palavik, valud',
   'd14.kaarel.documents.2.fields.0.label': 'Sümptomid (patsiendi sisestatud)',

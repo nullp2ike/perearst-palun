@@ -242,7 +242,7 @@ export const ui = {
   'ai.speaker': 'TI-abi',
   'ai.suggest': '{text} Soovitus: {stamp}{dx}.',
   'ai.dx': ', diagnoos „{dx}"',
-  'ai.generic': 'Kokkuvõte: patsient soovib: {wants}. Digiloo kirjeid: {n}{last}. Paberitest ühest soovitust ei tulene. Otsus on arsti oma.',
+  'ai.generic': 'Kokkuvõte. Patsient soovib: {wants}. Digiloo kirjeid: {n}{last}. Paberitest ühest soovitust ei tulene. Otsus on arsti oma.',
   'ai.lastEntry': ', viimane: „{text}"',
   'ai.followedLog': '{name}: kinnitasid TI-abi soovituse, mis oli vale. Piloodi logi salvestas: „arst nõustus".',
   'reschedule.title': 'Ootesaal',

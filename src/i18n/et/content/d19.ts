@@ -146,7 +146,7 @@ export const d19 = {
   'd19.javier.documents.1.title': 'Antibiootikumi retsepti soov',
   'd19.javier.exam.kraadiklaas.result': '37,3 °C',
   'd19.javier.exam.stetoskoop.result': 'kopsud puhtad',
-  'd19.javier.exam.spaatel.result': 'kurk punane, katte ei ole',
+  'd19.javier.exam.spaatel.result': 'kurk punane, katuid ei ole',
   'd19.javier.followUps.0.question': 'Kas teil on ka köha?',
   'd19.javier.followUps.0.answer': 'A little. Mostly in meetings.',
   'd19.javier.followUps.0.translation': 'Natuke. Peamiselt koosolekutel.',

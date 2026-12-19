@@ -242,7 +242,7 @@ export const d27 = {
   'd27.joosep.documents.1.fields.4.label': 'Enesetapumõtted',
   'd27.joosep.documents.1.fields.4.value': 'Ei',
   'd27.joosep.documents.1.title': 'EST-Q2 küsimustik',
-  'd27.joosep.digilugu.0.text': 'Abikaasa surm. Hõõrdumus põlveliigeses, valu vajadusel paratsetamool.',
+  'd27.joosep.digilugu.0.text': 'Abikaasa surm. Põlveliigese artroos, valu korral paratsetamool.',
   'd27.joosep.exam.vererohk.result': '138/84 mmHg',
   'd27.joosep.exam.kraadiklaas.result': '36,4 °C',
   'd27.joosep.exam.pulsoks.result': 'SpO₂ 97%',

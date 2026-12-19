@@ -48,7 +48,7 @@ export const en: Record<keyof typeof source, string> = {
   'lisete.d5_kopsud.exam_spaatel': 'throat red',
   'lisete.d5_kopsud.wrong': 'Child with a 39.6 °C fever and crackles in the lung — pneumonia, needs hospital now.',
   'lisete.d5_kopsud.followUps.0.question': 'Is she drinking and going for a wee?',
-  'lisete.d5_kopsud.followUps.0.answer': 'Only a few sips since yesterday. She hasn’t been on the potty since this morning.',
+  'lisete.d5_kopsud.followUps.0.answer': 'Only a few sips since yesterday. She hasn’t had a wee since this morning.',
   'lisete.d5_kopsud.followUps.1.question': 'Why didn’t you keep her at home on Wednesday?',
   'lisete.d5_kopsud.followUps.1.answer': 'You’re asking ME? You wrote the certificate! …*silence* No. You’re right. I know. I haven’t slept since.',
   'lisete.d5_kopsud.followUps.2.question': 'Lisete, where does it hurt?',

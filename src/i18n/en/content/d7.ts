@@ -160,7 +160,7 @@ export const d7: Record<keyof typeof source, string> = {
   'd7.asko.followUps.2.answer': 'A colleague. Doesn’t have a licence. But young, quick learner.',
   'd7.asko.wrongReason': 'Blood pressure 188/112 — at 180/110 or above, no certificate is issued.',
   'd7.asko.reply.keeldu': 'Absurd! I’m going to MegaClinic. One selfie and done.',
-  'd7.calls.0.caller': 'Dr Leida Tamm (next village)',
+  'd7.calls.0.caller': 'Dr Leida Tamm (family doctor in the next parish)',
   'd7.calls.0.topic': 'Dr Leida Tamm from the next village asked you to see her urgent patients over the holidays.',
   'd7.calls.0.text': 'Hello, colleague! I’m tied up for three days over the holidays and there’s no locum. If any of my patients ring, could you see them? Only urgent things.',
   'd7.calls.0.options.0.label': 'Of course. Send them to me.',

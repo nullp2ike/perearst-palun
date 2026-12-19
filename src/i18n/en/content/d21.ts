@@ -74,7 +74,7 @@ export const d21: Record<keyof typeof source, string> = {
   'd21.kadri.documents.1.fields.2.label': 'Reason',
   'd21.kadri.documents.1.fields.2.value': 'Flu, pregnancy',
   'd21.kadri.documents.1.title': 'Antiviral request',
-  'd21.kadri.digilugu.0.text': 'Pregnancy confirmed, due date 2027-04-14',
+  'd21.kadri.digilugu.0.text': 'Pregnancy confirmed, due date 14.04.2027',
   'd21.kadri.exam.kraadiklaas.result': '38.6 °C',
   'd21.kadri.exam.stetoskoop.result': 'lungs clear',
   'd21.kadri.exam.vererohk.result': '112/70 mmHg',

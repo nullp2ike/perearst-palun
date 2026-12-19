@@ -31,7 +31,7 @@ export const et = {
   'hilda.d4.wrong': 'Pikaajaline koormusvalu rinnus + kõrge vererõhk vajab kardioloogi.',
   'hilda.d4.bribe_item': 'Purk mustsõstramoosi',
   'hilda.d4.bribe_remark': 'Mustsõstramoos? Mina viisin eelmisele arstile ka moosi. Tema ütles, et ei tohi.',
-  'hilda.d4.bribe_text': 'Hilda tõi omatehtud moosi. „Ilma moosita ma ei lahku."',
+  'hilda.d4.bribe_text': 'Hilda tõi omatehtud moosi. „Koju ma seda moosi tagasi ei vii."',
   'hilda.d4.reply_saatekiri': 'Neli kuud? Noh. Ma ootan. Ma olen terve elu oodanud.',
   'hilda.d4.reply_keeldu': 'Siis ma vist pean MegaKliinikusse… Kuidagi.',
   'hilda.d4.followUps.0.question': 'Kas pigistus läheb puhates üle?',

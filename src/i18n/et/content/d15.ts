@@ -53,7 +53,7 @@ export const d15 = {
   'd15.aivar.documents.1.title': 'Nimistuvahetuse avaldus · MegaKliinik AS',
   'd15.aivar.followUps.0.question': 'Kas te ise tahate lahkuda?',
   'd15.aivar.followUps.0.answer': 'Ma ei tea. Ma pole mõelnud. Naine mõtleb.',
-  'd15.aivar.followUps.1.question': 'Kas teil on naise volitus?',
+  'd15.aivar.followUps.1.question': 'Kas naisel on teie volitus?',
   'd15.aivar.followUps.1.answer': 'Mis volitus? Me oleme abielus.',
   'd15.aivar.followUps.2.question': 'Miks teie naine tahab vahetada?',
   'd15.aivar.followUps.2.answer': 'Neil on õhtune vastuvõtt. Ja tasuta kohv. Peamiselt kohv.',

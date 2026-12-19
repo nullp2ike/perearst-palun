@@ -47,7 +47,7 @@ export const et = {
   'lisete.d5_kopsud.exam_spaatel': 'kurk punane',
   'lisete.d5_kopsud.wrong': 'Lapsel palavik 39,6 °C ja räginad kopsus — kopsupõletik, vajab kohe haiglat.',
   'lisete.d5_kopsud.followUps.0.question': 'Kas ta joob ja käib pissil?',
-  'lisete.d5_kopsud.followUps.0.answer': 'Eilsest saadik ainult paar lonksu. Potil pole ta hommikust saadik käinud.',
+  'lisete.d5_kopsud.followUps.0.answer': 'Eilsest saadik ainult paar lonksu. Pissil pole ta hommikust saadik käinud.',
   'lisete.d5_kopsud.followUps.1.question': 'Miks te teda kolmapäeval koju ei jätnud?',
   'lisete.d5_kopsud.followUps.1.answer': 'Te küsite seda MINULT? Te kirjutasite ju tõendi! …*vaikib* Ei. Teil on õigus. Ma tean. Ma ei maga sellest saadik.',
   'lisete.d5_kopsud.followUps.2.question': 'Lisete, kus sul valus on?',

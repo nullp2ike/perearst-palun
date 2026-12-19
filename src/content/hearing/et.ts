@@ -98,7 +98,7 @@ export const et = {
   'hearing.ev.tiprotokoll.desc': 'Väljaõpe 2 nädalat. TI soovitus kinnitatakse, arst kaasatakse ainult TI soovitusel. 4 minutit patsiendi kohta. Vastutab kinnitaja.',
   'hearing.cl.digi.label': 'MegaÄpp diagnoosib täpsemalt kui väsinud perearst',
   'hearing.cl.digi.text': 'Digiriik tähendab, et inimene saab abi kümne sekundiga. Meie äpp on 99,9% täpne. Perearst on inimene. Inimesed teevad vigu.',
-  'hearing.cl.digi.refuted': 'Väljatrükk: „Seedehäire. Joo kummeliteed." Patsient: infarkt. Ametnik vaatab kaua oma telefoni ja paneb selle siis ära.',
+  'hearing.cl.digi.refuted': 'Väljatrükk: „Seedehäire. Joo kummeliteed." Patsient: infarkt. Nõunik vaatab kaua oma telefoni ja paneb selle siis ära.',
   'hearing.cl.digi.silent': 'Komisjon on vaimustuses. Üks liige laadib äpi kohe alla.',
   'hearing.cl.ti.label': 'MegaDoc TI on täpsem kui perearst',
   'hearing.cl.ti.text': 'Meie tehisintellekt on 94% täpne ja ei väsi kunagi. Iga otsuse kinnitab koolitatud terviseassistent. Perearstil on kaheksa minutit ja halb tuju.',

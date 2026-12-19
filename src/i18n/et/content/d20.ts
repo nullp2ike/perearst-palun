@@ -32,7 +32,7 @@ export const d20 = {
   'd20.mattias.counsel.2.text': 'Selge, see pole sigaret. Aga selles on nikotiin ja sellest tekib sõltuvus kiiremini, kui arvad. Mis sa ise arvad, kas sa saaksid praegu nädala ilma?',
   'd20.mattias.counsel.2.reply': '…Nädal? Ilmselt mitte. See on tegelikult päris jube. Okei. Ma proovin.',
   'd20.mattias.wrongReason': 'Palavik, valged katud mandlitel, köha pole ja streptotest on positiivne: angiin, antibiootikum oli vajalik.',
-  'd20.mattias.reply.kinnita': 'Aitäh. Ma ei rääkinud emale sellest, mis siin räägiti. Teie ka mitte, eks?',
+  'd20.mattias.reply.kinnita': 'Aitäh. Ma ei räägi emale sellest, mis siin räägiti. Teie ka mitte, eks?',
   'd20.mattias.reply.keeldu': 'Ei midagi? Siis ma lähen koju ja neelan valu alla.',
   'd20.memoTitle': 'Terviseamet · Nädala lõpp ja gripi hoiatus',
   'd20.memo.0': 'Järgmisel nädalal on oodata gripiepideemiat. Puhka nädalavahetusel.',

@@ -75,7 +75,7 @@ export const d29 = {
   'd29.liis.followUps.2.question': 'Kas ma võin teile anda kliiniku numbri?',
   'd29.liis.followUps.2.answer': 'Jah, palun. Ma helistan täna. Või homme. Täna.',
   'd29.liis.wrongReason': 'Psühhiaatri juurde ei ole saatekirja vaja — Liis saab pöörduda otse (KEELDU). Ärevuse korral sobib ka tasuta SAATEKIRI vaimse tervise õele.',
-  'd29.liis.reply.saatekiri': 'Vaimse tervise õde? Hästi, see on vähemalt algus. Ja psühhiaatrile helistan ise, kui öelda, et saab otse.',
+  'd29.liis.reply.saatekiri': 'Vaimse tervise õde? Hästi, see on vähemalt algus. Ja psühhiaatrile helistan ise, kui te ütlete, et saab otse.',
   'd29.liis.reply.keeldu': 'Otse… Aitäh, et ütlesite. Ma arvasin, et keeldute mind aitamast. Te aitasite.',
   'd29.peeter.wants': 'valuvaigisti retsept',
   'd29.peeter.lines.0.text': 'Tere. Pea valutab. Äpp ütles: aspiriin, suur doos. Ma olen alati aspiriini võtnud.',

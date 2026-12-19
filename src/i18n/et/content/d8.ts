@@ -128,7 +128,7 @@ export const d8 = {
   'd8.daniel.lines.0.text': 'Tere! Mina olen Daniel. Sorry, that is all my Estonian so far.',
   'd8.daniel.lines.0.translation': 'Tere! Mina olen Daniel. Vabandust, rohkem ma eesti keelt veel ei oska.',
   'd8.daniel.lines.1.text': 'I\'ve had a fever since yesterday and everything hurts. Even my hair. My boss says I need a “haigusleht”. I practised that word all morning.',
-  'd8.daniel.lines.1.translation': 'Mul on eilsest palavik ja kõik valutab. Ülemus ütleb, et mul on vaja haiguslehte. Ma harjutasin seda sõna terve hommiku.',
+  'd8.daniel.lines.1.translation': 'Mul on eilsest palavik ja kõik valutab. Isegi juuksed. Ülemus ütleb, et mul on vaja haiguslehte. Ma harjutasin seda sõna terve hommiku.',
   'd8.daniel.documents.1.reason': '„Fever"',
   'd8.daniel.exam.kraadiklaas.result': '38,6 °C',
   'd8.daniel.exam.stetoskoop.result': 'kopsud puhtad',

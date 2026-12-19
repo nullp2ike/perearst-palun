@@ -73,7 +73,7 @@ export const d21 = {
   'd21.kadri.documents.1.fields.2.label': 'Põhjus',
   'd21.kadri.documents.1.fields.2.value': 'Gripp, rasedus',
   'd21.kadri.documents.1.title': 'Viirusevastase ravimi soov',
-  'd21.kadri.digilugu.0.text': 'Rasedus kinnitatud, sünnitustähtaeg 2027-04-14',
+  'd21.kadri.digilugu.0.text': 'Rasedus kinnitatud, sünnitustähtaeg 14.04.2027',
   'd21.kadri.exam.kraadiklaas.result': '38,6 °C',
   'd21.kadri.exam.stetoskoop.result': 'kopsud puhtad',
   'd21.kadri.exam.vererohk.result': '112/70 mmHg',
