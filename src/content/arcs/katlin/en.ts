@@ -51,7 +51,7 @@ export const en: Record<keyof typeof source, string> = {
   'katlin.d5_jalle.doc3_field1_value': 'katlin_rokib',
   'katlin.d5_jalle.doc3_field2_label': '17.12.2026 · Riga',
   'katlin.d5_jalle.doc3_field2_value': '“Sick note = free ticket 🤘 #thanksdoc”',
-  'katlin.d5_jalle.dl1': 'Sick note 3 d: high fever (by you)',
+  'katlin.d5_jalle.dl1': 'Sick note 3 days: high fever (by you)',
   'katlin.d5_jalle.exam_kraadiklaas': '36.7 °C',
   'katlin.d5_jalle.exam_stetoskoop': 'lungs clear',
   'katlin.d5_jalle.exam_vererohk': '120/75 mmHg',

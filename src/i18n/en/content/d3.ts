@@ -29,7 +29,7 @@ export const d3: Record<keyof typeof source, string> = {
   'd3.anu.wants': 'sick note',
   'd3.anu.lines.0.text': 'Hello. Runny nose, scratchy throat. I work at a kindergarten — the kids cough right in my face.',
   'd3.anu.documents.1.reason': 'Runny nose, sore throat',
-  'd3.anu.digilugu.0.text': 'Sick note 3 d: common cold',
+  'd3.anu.digilugu.0.text': 'Sick note 3 days: common cold',
   'd3.anu.exam.kraadiklaas.result': '37.4 °C',
   'd3.anu.exam.stetoskoop.result': 'lungs clear',
   'd3.anu.exam.spaatel.result': 'throat red, tonsils swollen',

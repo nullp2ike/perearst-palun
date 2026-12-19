@@ -41,7 +41,7 @@ export const en: Record<keyof typeof source, string> = {
   'lisete.d5_kopsud.line3': 'Daddy, it’s hard to breathe.',
   'lisete.d5_kopsud.doc2_to': 'Children’s Hospital',
   'lisete.d5_kopsud.doc2_reason': 'High fever, shortness of breath',
-  'lisete.d5_kopsud.dl1': 'Kindergarten certificate: child is healthy (issued by you)',
+  'lisete.d5_kopsud.dl1': 'Kindergarten certificate: child is healthy (by you)',
   'lisete.d5_kopsud.exam_kraadiklaas': '39.6 °C',
   'lisete.d5_kopsud.exam_stetoskoop': 'crackles in the right lung',
   'lisete.d5_kopsud.exam_vererohk': '95/60 mmHg (normal for a child)',

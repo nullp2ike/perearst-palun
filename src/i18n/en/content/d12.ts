@@ -207,7 +207,7 @@ export const d12: Record<keyof typeof source, string> = {
   'd12.kaur.exam.kraadiklaas.result': '38.6 °C',
   'd12.kaur.exam.stetoskoop.result': 'lungs clear',
   'd12.kaur.exam.vererohk.result': '124/78 mmHg',
-  'd12.kaur.exam.spaatel.result': 'throat red, no exudate',
+  'd12.kaur.exam.spaatel.result': 'throat red, no patches',
   'd12.kaur.followUps.0.question': 'When did it start?',
   'd12.kaur.followUps.0.answer': 'Sunday evening. Half our warehouse is down with it; the boss said don’t come in and infect the rest.',
   'd12.kaur.followUps.1.question': 'Is it hard to breathe?',

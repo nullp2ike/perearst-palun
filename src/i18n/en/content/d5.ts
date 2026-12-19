@@ -39,7 +39,7 @@ export const d5: Record<keyof typeof source, string> = {
   'd5.helju.lines.1.text': 'Have you heard? MegaClinic is opening a centre right across from you! The head librarian told me. And her husband’s on the council.',
   'd5.helju.lines.2.text': 'I tell everyone not to go. Well, nearly everyone.',
   'd5.helju.documents.1.reason': 'Fever, cough',
-  'd5.helju.digilugu.0.text': 'Sick note 5 d: fever, cough',
+  'd5.helju.digilugu.0.text': 'Sick note 5 days: fever, cough',
   'd5.helju.exam.kraadiklaas.result': '38.3 °C',
   'd5.helju.exam.stetoskoop.result': 'lungs clear',
   'd5.helju.exam.vererohk.result': '135/85 mmHg',
