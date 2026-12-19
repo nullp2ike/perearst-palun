@@ -33,9 +33,11 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
             ${hasSave ? `<button class="btn btn-big btn-cont">${esc(t('title.continue'))}</button>` : ''}
             <button class="btn btn-big btn-new">${esc(t('title.new'))}</button>
           </div>
-          <div class="snd-slot"></div>
-          <div class="lang-slot"></div>
-          <button type="button" class="btn btn-small btn-intro">${esc(t('intro.replay'))}</button>
+          <div class="title-opts">
+            <div class="snd-slot"></div>
+            <div class="lang-slot"></div>
+            <button type="button" class="btn btn-small btn-intro">${esc(t('intro.replay'))}</button>
+          </div>
           <p class="muted small">${esc(t('title.disclaimer'))}</p>
           <details class="debug-panel"><summary>${esc(t('debug.title'))}</summary><div class="debug-body muted small">${esc(t('debug.loading'))}</div></details>
         </div>
