@@ -527,8 +527,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .monitor::after { display: none; }
 .mobile .digilugu.open { display: flex; }
 .mobile .tools { left: 6px; right: 6px; bottom: calc(96px + var(--drawers)); gap: 5px; padding: 5px; justify-content: center; }
-.mobile .tool { font-size: 20px; padding: 3px 6px; min-width: 64px; }
-.mobile .tool span { font-size: 11px; line-height: 1.15; }
+/* Nupp ei tohi kitsas reas kokku minna alla oma pikima sõna (kindel min-width lubaks seda): alampiir on sildil. */
+.mobile .tool { font-size: 20px; padding: 3px 6px; min-width: min-content; }
+.mobile .tool span { font-size: 11px; line-height: 1.15; min-width: 52px; }
 .mobile .stampbar:has(.stamp:nth-of-type(5)) { gap: 6px 5px; }
 .mobile .stampbar:has(.stamp:nth-of-type(5)) .stamp { font-size: 12px; padding: 8px 1px 6px; letter-spacing: 0; }
 .mobile .remote-bar { left: 6px; right: 6px; bottom: calc(96px + var(--drawers)); padding: 5px 8px; justify-content: space-between; }

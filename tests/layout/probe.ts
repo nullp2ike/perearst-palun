@@ -45,7 +45,9 @@ export function probe(allow: { sel: string; kind: string; by?: string }[]): stri
       const scrollsY = cs.overflowY === 'auto' || cs.overflowY === 'scroll';
       const slack = parseFloat(cs.fontSize) * 0.5;
       let spills = false;
-      if (e.scrollWidth > e.clientWidth + 1 && !scrollsX) spills = true;
+      // Rippmenüü kerimislaius on WebKitis pikima valiku laius, kuigi nähtav tekst mahub: seda ei mõõdeta.
+      if (e.matches('select')) spills = false;
+      else if (e.scrollWidth > e.clientWidth + 1 && !scrollsX) spills = true;
       else if (e.scrollHeight > e.clientHeight + 1 && !scrollsY && cs.overflowY !== 'visible') spills = true;
       else if (!scrollsX && !scrollsY) {
         const range = document.createRange();
@@ -120,8 +122,12 @@ export function probe(allow: { sel: string; kind: string; by?: string }[]): stri
       if (right - left < 2 || bottom - top < 2) continue;
       const cx = (left + right) / 2;
       const cy = (top + bottom) / 2;
-      points.push([cx, cy], [left, cy], [right, cy]);
-      if (control) points.push([cx, top], [cx, bottom]);
+      // Nupul võetakse servapunktid kasti seest (15%): serv ise võib naabriga paari piksli jagu kattuda
+      // (ujuv nupp pealkirjas, suurendus), ilma et midagi oleks peidus.
+      const dx = control ? Math.max(1, (right - left) * 0.15) : 0;
+      const dy = control ? Math.max(1, (bottom - top) * 0.2) : 0;
+      points.push([cx, cy], [left + dx, cy], [right - dx, cy]);
+      if (control) points.push([cx, top + dy], [cx, bottom - dy]);
     }
     if (!points.length) continue;
     const covers = new Map<Element, number>();
