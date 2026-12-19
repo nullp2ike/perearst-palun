@@ -418,6 +418,22 @@ describe('lauastseen', () => {
 });
 
 describe('õhtustseen', () => {
+  it('kodu kaardil on perepilt: kolm nägu, külmas toas jäälilled', () => {
+    const s = newGame();
+    const day = DAYS[0];
+    const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [], leftAt: 480 };
+    runEvening(root, s, day, r);
+    const art = $('.fam-face .family-art')!;
+    expect(art, 'perepilt').toBeTruthy();
+    expect(art.querySelectorAll(':scope > svg').length, 'arst, Kai ja Mia').toBe(3);
+    expect($('.fam-face')!.getAttribute('aria-label')).toBe('Sina, Kai ja Mia kodus');
+    const warm = art.outerHTML;
+    root.innerHTML = '';
+    s.family = { hungry: 0, cold: 1, childSick: true };
+    runEvening(root, s, day, r);
+    expect($('.fam-face .family-art')!.outerHTML, 'külm ja haige laps muudavad pilti').not.toBe(warm);
+    expect($('.fam-face .family-art')!.outerHTML).toContain('#eaf4fb');
+  });
   it('pärast tööd: tunnid näha, valik võtab aega ja mis ei mahu, on keelatud', () => {
     const s = newGame();
     const day = DAYS.find((d) => d.day === 15)!;

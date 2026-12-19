@@ -397,7 +397,7 @@ export const ui = {
   'evening.events': 'Päeva sündmused',
   'call.log': '📞 {topic} Sinu vastus: „{answer}"',
   'pager.next': 'Edasi →',
-  'evening.you': 'Sina',
+  'evening.familyPicture': 'Sina, Kai ja Mia kodus',
   'pager.page': 'Leht {n}/{total}',
   'evening.realTitle': 'Päriselus',
   'evening.realNote': 'Tänased teemad päris elus (ka käsiraamatus):',

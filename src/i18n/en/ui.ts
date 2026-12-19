@@ -398,7 +398,7 @@ export const ui: Record<keyof typeof source, string> = {
   'evening.events': 'Today’s events',
   'call.log': '📞 {topic} Your answer: “{answer}”',
   'pager.next': 'Next →',
-  'evening.you': 'You',
+  'evening.familyPicture': 'You, Kai and Mia at home',
   'pager.page': 'Page {n}/{total}',
   'evening.realTitle': 'In real life',
   'evening.realNote': 'Today’s topics in real life (also in the handbook):',

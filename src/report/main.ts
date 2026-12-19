@@ -325,6 +325,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     ['After work (evening actions)', [
       ['Free time', `${EVENING.hours} h if you leave by 16:00; each started hour past 16:00 takes one away, at least ${EVENING.minHours} h is left`],
       ['Evening clinic', `with evening hours open (day 11 action), Tuesday and Thursday evenings have ${EVENING.clinicHours} h less`],
+      ['Family picture', 'the Kodu (home) card shows the doctor, partner Kai and child Mia on the sofa. The doctor\'s face follows burnout; Kai and Mia smile when all is well, look sad when the family is hungry or cold, Mia is pale and Kai worried when Mia is sick, and the room turns cold blue with a frosted window when heating is unpaid. Kai\'s look depends on the doctor chosen at the start; Mia has the doctor\'s hair and skin'],
       ['Actions', 'each takes 0–3 h (0 = money only); actions that no longer fit are disabled. Tags show time, cost and effects on allies, evidence, list, burnout and audit risk; story flags stay hidden'],
       ['Rest', `unused hours are rest: burnout −1 per ${EVENING.restHoursPerPoint} h, applied after the ending check`],
       ['Card', '"Pärast tööd": when you got home, free hours, a meter, and one-line explanations of Tõendid, Liitlased, Nimistu and Auditirisk'],

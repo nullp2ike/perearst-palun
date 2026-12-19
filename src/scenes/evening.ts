@@ -1,7 +1,7 @@
 import type { DayContent, Mood, ResistanceAction } from '../content/types';
 import { soundButton } from './sound';
-import { patientSvg } from '../art/patient';
-import { doctorLook } from '../content/doctor';
+import { familySvg } from '../art/family';
+import { childLook, doctorLook, partnerLook } from '../content/doctor';
 import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
 import { actionsCost, actionsHours, closingBalance, eveningHours, isPaid, ledger, restFrom, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult, Gift } from '../rules/session';
@@ -147,9 +147,16 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
         }),
       );
       const f = s.family;
-      faceEl.innerHTML = patientSvg(doctorLook(s.doctor), { mood: burnoutMood(s.burnout) });
+      // Perepilt: näod käivad sama seisuga kaasas, mida kõrval olevad read ütlevad.
+      const low = f.hungry > 0 || f.cold > 0;
+      faceEl.innerHTML = familySvg({
+        doctor: { look: doctorLook(s.doctor), mood: burnoutMood(s.burnout) },
+        partner: { look: partnerLook(s.doctor), mood: f.childSick ? 'arev' : low ? 'kurb' : 'roomus' },
+        child: { look: childLook(s.doctor, f.childSick), mood: f.childSick ? 'haige' : low ? 'kurb' : 'roomus' },
+        cold: f.cold > 0,
+      });
       faceEl.setAttribute('role', 'img');
-      faceEl.setAttribute('aria-label', t('evening.you'));
+      faceEl.setAttribute('aria-label', t('evening.familyPicture'));
       famEl.innerHTML = [
         `<div>${esc(t('evening.partner', { state: f.hungry ? t('evening.hungry') : t('evening.ok') }))}</div>`,
         `<div>${esc(t('evening.child', { state: f.childSick ? t('evening.sick') : f.cold ? t('evening.cold') : t('evening.ok') }))}</div>`,
