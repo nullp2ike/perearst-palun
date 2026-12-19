@@ -2,7 +2,7 @@ import { CLAIMS, type Claim } from '../content/hearing';
 import { EVIDENCE, WITNESSES, type EvidenceItem, type Witness } from '../content/hearing/evidence';
 import type { GameState } from '../state/gameState';
 
-/** Kuulamine ja hääletus on kampaania lõpus. Praegune 5-päevane mäng sinna ei jõua (eelvaade: `?kuulamine`). */
+/** Kuulamine ja hääletus on kampaania lõpus, pärast viimast päeva (eelvaade: `?kuulamine`). */
 export const HEARING_DAY = 30;
 
 export type Answer = { kind: 'evidence'; id: string } | { kind: 'witness'; id: string } | { kind: 'silent' };

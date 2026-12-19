@@ -647,3 +647,47 @@ describe('ilma ajata tulija', () => {
     expect(badge).toBe(true);
   });
 });
+
+describe('kuulamise reeglid', () => {
+  const start = () => {
+    const s = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, activist'))!).hearingState;
+    void runHearing(root, s);
+    return s;
+  };
+
+  it('enne kuulamist on reeglite kaart: vastamise viisid, vea hind, rünnak ja hääletuse arvud', async () => {
+    const { VOTE } = await import('../../src/rules/vote');
+    const { HearingSession } = await import('../../src/rules/hearing');
+    const s = start();
+    const ses = new HearingSession(s);
+    const card = $('.hr-intro .card')!;
+    expect(card.querySelectorAll('.hr-rules li').length).toBe(5);
+    const text = card.textContent!;
+    // Arvud tulevad reeglitest, mitte tekstist.
+    expect(card.querySelector('.hr-rule-wrong')!.textContent).toContain(`${VOTE.perWrong} häält`);
+    for (const n of [VOTE.seats, VOTE.majority, VOTE.baseAgainst]) expect(card.querySelector('.hr-rules-vote')!.textContent).toContain(String(n));
+    const swings = ses.claims.filter((c) => !c.attack).map((c) => c.swing);
+    expect(text).toContain(`${Math.min(...swings)}–${Math.max(...swings)} häält`);
+    expect(card.querySelector('.hr-have')!.textContent).toBe(`Väiteid: ${ses.claims.length} · Tõendeid: ${ses.evidence.length} · Tunnistajaid: ${ses.availableWitnesses().length}`);
+    // Ükski {muutuja} ei jäänud asendamata.
+    expect(text).not.toMatch(/[{}]/);
+    expect($('.hr-start')!.textContent).toBe('Alusta kuulamist');
+  });
+
+  it('„Reeglid" avab kaardi kuulamise ajal uuesti ega muuda kuulamise seisu', () => {
+    const s = start();
+    $<HTMLButtonElement>('.hr-start')!.click();
+    expect($('.hr-intro')).toBeNull();
+    const claim = $('.hr-speech p')!.textContent;
+    $<HTMLButtonElement>('.hr-help')!.click();
+    // Teine klõps ei ava teist kaarti.
+    $<HTMLButtonElement>('.hr-help')!.click();
+    expect(root.querySelectorAll('.hr-intro').length).toBe(1);
+    expect($('.hr-intro .hr-start')!.textContent).toBe('Tagasi kuulamisele');
+    expect($('.hr-intro .hr-rules')).not.toBeNull();
+    $<HTMLButtonElement>('.hr-intro .hr-start')!.click();
+    expect($('.hr-intro')).toBeNull();
+    expect($('.hr-speech p')!.textContent).toBe(claim);
+    expect(s.hearingAnswers ?? []).toEqual([]);
+  });
+});

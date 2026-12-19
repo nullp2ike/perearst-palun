@@ -17,6 +17,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
           <div class="hr-kicker">${esc(t('hearing.kicker'))}</div>
           <h2>${esc(t('hearing.title'))}</h2>
           <div class="hr-progress"></div>
+          <button type="button" class="btn btn-small hr-help">${esc(t('hearing.rules'))}</button>
         </div>
         <div class="hr-bench">${SPEAKERS.map((sp) => `<div class="hr-sp" data-sp="${sp.id}"><div class="hr-face">${patientSvg(sp.look)}</div><small>${esc(sp.name)}</small></div>`).join('')}</div>
         <div class="hr-speech card"></div>
@@ -135,16 +136,48 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       });
     }
 
-    // Sissejuhatus
-    const intro = el(`<div class="hr-intro"><div class="card"><div class="hr-kicker">${esc(t('hearing.kicker'))}</div><h2>${esc(t('hearing.title'))}</h2><p>${esc(t('hearing.intro'))}</p><button class="btn btn-big hr-start">${esc(t('hearing.start'))}</button></div></div>`);
-    scene.appendChild(intro);
-    growCard(intro, intro.querySelector<HTMLElement>('.card')!, 0.9);
-    growScene(scene);
-    intro.querySelector('.hr-start')!.addEventListener('click', () => {
-      intro.remove();
-      if (ses.done) showVote();
-      else renderClaim();
+    /**
+     * Reeglite kaart saali peal: enne kuulamist (nupp „Alusta kuulamist") ja hiljem nupu „Reeglid" alt (nupp „Tagasi").
+     * Arvud tulevad hääletuse kaaludest ja selle mängija väidetest, mitte tekstist. Kui kaart ei mahu, kerib tekst
+     * ja nupp jääb all nähtavale.
+     */
+    function rulesCard(first: boolean, close: () => void): void {
+      const swings = ses.claims.filter((c) => !c.attack).map((c) => c.swing);
+      const rule = (html: string, cls = '') => `<li class="${cls}">${html}</li>`;
+      const intro = el(`<div class="hr-intro"><div class="card">
+          <div class="hr-kicker">${esc(t('hearing.kicker'))}</div>
+          <h2>${esc(t('hearing.title'))}</h2>
+          <div class="hr-rules-body">
+          ${first ? `<p>${esc(t('hearing.intro'))}</p>` : ''}
+          <h3 class="hr-rules-title">${esc(t('hearing.rulesTitle'))}</h3>
+          <p class="hr-rules-lead">${esc(t('hearing.rule.lead'))}</p>
+          <ul class="hr-rules">
+            ${rule(t('hearing.rule.evidence_html'))}
+            ${rule(t('hearing.rule.witness_html'))}
+            ${rule(t('hearing.rule.silent_html'))}
+            ${rule(t('hearing.rule.wrong_html', { n: VOTE.perWrong }), 'hr-rule-wrong')}
+            ${rule(t('hearing.rule.attack_html'), 'hr-rule-attack')}
+          </ul>
+          <p class="hr-rules-vote">${t('hearing.rule.vote_html', { seats: VOTE.seats, majority: VOTE.majority, base: VOTE.baseAgainst, min: Math.min(...swings), max: Math.max(...swings) })}</p>
+          <div class="hr-have">${esc(t('hearing.have', { claims: ses.claims.length, evidence: ses.evidence.length, witnesses: ses.availableWitnesses().length }))}</div>
+          </div>
+          <button class="btn btn-big hr-start">${esc(t(first ? 'hearing.start' : 'hearing.rulesBack'))}</button>
+        </div></div>`);
+      scene.appendChild(intro);
+      growCard(intro, intro.querySelector<HTMLElement>('.card')!, 0.94);
+      const start = intro.querySelector<HTMLButtonElement>('.hr-start')!;
+      start.addEventListener('click', () => {
+        intro.remove();
+        close();
+      });
+      if (!first) start.focus({ preventScroll: true });
+    }
+
+    $('.hr-help').addEventListener('click', () => {
+      if (!scene.querySelector('.hr-intro')) rulesCard(false, () => {});
     });
+    rulesCard(true, () => (ses.done ? showVote() : renderClaim()));
+    growScene(scene);
   });
 }
 

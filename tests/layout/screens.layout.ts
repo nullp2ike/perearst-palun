@@ -269,6 +269,10 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
   await click(page, '.hr-start');
   await page.waitForSelector('.hr-speech p');
   yield 'kuulamine: väide';
+  await click(page, '.hr-help');
+  await page.waitForSelector('.hr-intro');
+  yield 'kuulamine: reeglid';
+  await click(page, '.hr-start');
   if (await click(page, '.hr-card:not(:disabled)')) yield 'kuulamine: vastus';
 
   await mount(page, 'audit');

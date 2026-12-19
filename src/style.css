@@ -654,9 +654,24 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .hr-card:hover:not(:disabled) { transform: translateY(-2px); }
 .hr-card:disabled { opacity: .4; cursor: default; }
 .hr-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: auto; flex: none; }
-.hr-intro { position: absolute; inset: 0; background: #0008; display: grid; place-items: center; z-index: 5; }
-.hr-intro .card { width: 560px; padding: 24px 28px; }
-.hr-intro p { line-height: 1.5; font-size: 15px; }
+/* Flex, mitte grid: kaardi max-height protsent peab arvestama ümbrise kõrgust (grid-i auto-reas see ei kehti). */
+.hr-intro { position: absolute; inset: 0; background: #0008; display: flex; align-items: center; justify-content: center; z-index: 5; }
+.hr-intro .card { width: 620px; max-height: 96%; box-sizing: border-box; padding: 22px 28px; display: flex; flex-direction: column; align-items: flex-start; }
+.hr-intro .card > * { flex: none; max-width: 100%; }
+.hr-intro .card > .hr-rules-body { flex: 1 1 auto; min-height: 0; align-self: stretch; overflow-y: auto; padding-bottom: 16px; }
+/* Kui tekst ei mahu, hajub see nupu kohal: märk, et alla saab kerida. Lõpuni keritult katab hajutus ainult tühja serva. */
+.hr-rules-body::after { content: ''; position: sticky; bottom: -16px; display: block; height: 20px; margin: -4px 0 -16px; background: linear-gradient(#faf6ea00, var(--paper)); pointer-events: none; }
+.hr-intro h2 { margin: 2px 0 8px; }
+.hr-intro p { line-height: 1.5; font-size: 15px; margin: 0 0 10px; }
+/* Reeglid enne kuulamist (vt rulesCard). */
+.hr-rules-title { margin: 12px 0 4px; font-size: 16px; }
+.hr-rules { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.hr-rules li { background: var(--beige); border-radius: 6px; border-left: 5px solid #b9b2a2; padding: 6px 10px; font-size: 14px; line-height: 1.4; }
+.hr-rules li.hr-rule-wrong { border-left-color: var(--yellow); }
+.hr-rules li.hr-rule-attack { border-left-color: var(--red); }
+.hr-intro p.hr-rules-vote { font-size: 14px; line-height: 1.45; }
+.hr-have { background: #e6f1e9; border-radius: 6px; padding: 6px 10px; margin: 0; font-size: 14px; font-weight: 700; text-align: center; }
+.hr-help { align-self: center; }
 .hr-vote { margin: auto; width: 720px; padding: 22px 28px; text-align: center; }
 .hr-vote h2 { margin: 4px 0 12px; }
 .seats { display: grid; grid-template-columns: repeat(17, 22px); gap: 5px; justify-content: center; margin: 8px 0 12px; }
@@ -679,6 +694,13 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .hr-answers { grid-template-columns: 1fr; gap: 8px; }
 .mobile .hr-card { width: 100%; }
 .mobile .hr-intro .card, .mobile .hr-vote { width: 94%; padding: 16px; }
+.mobile .hr-intro .card { padding: 14px 14px 12px; }
+.mobile .hr-intro h2 { font-size: 19px; margin: 2px 0 6px; }
+.mobile .hr-intro p { font-size: 13.5px; line-height: 1.4; margin: 0 0 7px; }
+.mobile .hr-rules-title { margin: 8px 0 3px; font-size: 15px; }
+.mobile .hr-rules { gap: 4px; margin-bottom: 7px; }
+.mobile .hr-rules li { padding: 4px 8px; font-size: 13px; line-height: 1.35; }
+.mobile .hr-intro p.hr-rules-vote, .mobile .hr-have { font-size: 13px; }
 .mobile .seats { grid-template-columns: repeat(13, 18px); gap: 4px; }
 .mobile .seat { width: 18px; height: 18px; }
 .mobile .hr-answers { order: 2; }
