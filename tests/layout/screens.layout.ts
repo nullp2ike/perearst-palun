@@ -50,7 +50,8 @@ const MOUNT_JS = `
 window.__mount = async (kind, n) => {
   const stage = document.getElementById('stage');
   stage.querySelectorAll('.scene, .modal-backdrop').forEach((x) => x.remove());
-  const m = (p) => import(p);
+  // Täis-URL: WebKitis pole süstitud skriptil alus-URL-i ja suhteline import ebaõnnestub.
+  const m = (p) => import(new URL(p, location.href).href);
   const { DAYS } = await m('/src/content/days/index.ts');
   const sim = async (name, opts) => {
     const { simulate, STRATEGIES } = await m('/src/sim/simulate.ts');
@@ -91,7 +92,7 @@ window.__mount = async (kind, n) => {
   }
   throw new Error('tundmatu stseen: ' + kind);
 };
-window.__endings = async () => Object.keys((await import('/src/content/endings.ts')).ENDINGS);
+window.__endings = async () => Object.keys((await import(new URL('/src/content/endings.ts', location.href).href)).ENDINGS);
 `;
 
 let server: ViteDevServer;
