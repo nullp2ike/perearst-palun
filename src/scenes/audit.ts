@@ -68,7 +68,8 @@ export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState
 
     opts.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest('button');
-      if (!b || b.disabled) return;
+      // e.detail > 1: alustamise topeltklõpsu teine pool ei tohi valida vastust.
+      if (!b || b.disabled || e.detail > 1) return;
       const bribe = ses.current!.kind === 'altkaemaks';
       const own = !b.classList.contains('au-admit') && Number(b.dataset.i) === ses.current!.real;
       const choice: AuditAnswer = b.classList.contains('au-admit') ? 'admit' : Number(b.dataset.i);
@@ -102,7 +103,7 @@ export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState
       });
     }
 
-    nextBtn.addEventListener('click', () => (ses.done ? summary() : renderFinding()));
+    nextBtn.addEventListener('click', (e) => e.detail > 1 || (ses.done ? summary() : renderFinding()));
 
     const intro = el(`<div class="hr-intro"><div class="card"><div class="hr-kicker">${esc(t('audit.kicker'))}</div><h2>${esc(t('audit.title'))}</h2><p>${esc(t(maieAway ? 'audit.introAgency' : 'audit.intro'))}</p><button class="btn btn-big au-start">${esc(t('audit.start'))}</button></div></div>`);
     scene.appendChild(intro);

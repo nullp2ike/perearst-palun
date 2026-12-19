@@ -40,7 +40,7 @@ export function runIntro(root: HTMLElement): Promise<void> {
     };
 
     const show = (n: number) => {
-      if (n >= shots.length) return;
+      if (done || n >= shots.length) return;
       i = n;
       clearTimeout(timer);
       shots.forEach((s, k) => s.classList.toggle('on', k === n));

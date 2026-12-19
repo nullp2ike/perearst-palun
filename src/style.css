@@ -76,6 +76,10 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .tb-spacer { flex: 1; }
 .tb-item b.neg { color: #ffb4a8; }
 .topbar .btn { padding: 6px 12px; }
+/* Päev 13+: ülaribal on kõik nupud; ükski silt ei murdu kahele reale. */
+.topbar > * { white-space: nowrap; flex-shrink: 0; }
+.topbar:has(.btn-ai) { gap: 14px; }
+.topbar:has(.btn-ai) .btn { padding: 6px 10px; }
 .topbar .fact { color: #fff; }
 
 /* Vasak pool: kabineti sein, patsient tooli ees */

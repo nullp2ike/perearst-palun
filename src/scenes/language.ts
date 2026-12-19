@@ -12,6 +12,13 @@ function choose(code: string): boolean {
     location.href = url.toString();
     return true;
   }
+  if (new URLSearchParams(location.search).has('lang')) {
+    // Aadressi ?lang= võidaks salvestatud valiku; eemaldame selle, muidu ei saaks keelt vahetada.
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    location.href = url.toString();
+    return true;
+  }
   if (changed) location.reload();
   return changed;
 }

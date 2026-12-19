@@ -83,3 +83,14 @@ describe('keel ilma salvestuseta', () => {
     setItem.mockRestore();
   });
 });
+
+describe('?lang aadressis', () => {
+  it('salvestatud valik eemaldab ?lang-i, muidu jääks aadressi keel peale', () => {
+    const loc = { href: 'http://x/perearst-palun/?lang=en&paev=3', search: '?lang=en&paev=3', reload };
+    vi.stubGlobal('location', loc);
+    languageSwitch().querySelector<HTMLButtonElement>('[data-lang="et"]')!.click();
+    expect(localStorage.getItem('perearst-palun-lang')).toBe('et');
+    expect(loc.href).toBe('http://x/perearst-palun/?paev=3');
+    expect(reload).not.toHaveBeenCalled();
+  });
+});

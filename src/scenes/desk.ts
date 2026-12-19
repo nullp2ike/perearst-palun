@@ -385,7 +385,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
             body.innerHTML = `<p class="call-text">${esc(t('outcall.pickPatient'))}</p><div class="call-opts">${ses.seenToday
               .map((p, i) => `<button class="btn out-patient" data-i="${i}">${esc(p.name)} <small>· ${esc(p.wants)}</small></button>`)
               .join('')}<button class="btn btn-out-back">${esc(t('outcall.back'))}</button></div>`;
-            body.querySelectorAll<HTMLButtonElement>('.out-patient').forEach((x) => x.addEventListener('click', () => talk('patsient', ses.seenToday[Number(x.dataset.i)])));
+            body.querySelectorAll<HTMLButtonElement>('.out-patient').forEach((x) => x.addEventListener('click', (e) => e.detail > 1 || talk('patsient', ses.seenToday[Number(x.dataset.i)])));
             body.querySelector('.btn-out-back')!.addEventListener('click', () => {
               body.innerHTML = list();
               wire();
@@ -524,7 +524,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           })
           .join('');
         list.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) =>
-          b.addEventListener('click', () => {
+          b.addEventListener('click', (e) => {
+            // Topeltklõpsu teine pool maanduks ümberjoonistatud nimekirjas järgmise patsiendi nupul.
+            if (e.detail > 1) return;
             const r = ses.reschedule(Number(b.dataset.i));
             if (!r) return;
             if (r.citation) citation(r.citation);
@@ -777,8 +779,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           followBox.classList.toggle('hidden', !ses.canAskFollowUp || !current.followUps?.length);
         });
         vacBox.querySelectorAll<HTMLButtonElement>('.vo').forEach((b) =>
-          b.addEventListener('click', () => {
-            if (!current || busy) return;
+          b.addEventListener('click', (e) => {
+            if (!current || busy || e.detail > 1) return;
             const r = ses.persuade(Number(b.dataset.i));
             if (!r) return;
             const c = current;
