@@ -18,7 +18,7 @@ export const d11: Record<keyof typeof source, string> = {
   'd11.memo.0': 'January brings a new month’s test budget. Its size depends on your patient list: every patient who leaves takes their share with them.',
   'd11.memo.1': 'Printed results from private clinics count only if they are in the health record. Don’t decide on the printout alone.',
   'd11.memo.3': 'From the new year the day is split in two: consulting hours 8:00–15:00, then computer work. On the family practice digital platform (PADI), patients send messages, photos and prescription requests. Many of them don’t need to come in at all.',
-  'd11.memo.4': 'An unanswered message carries over to tomorrow, and the patient turns up in person. An acute message must not be left waiting. From four o’clock it’s overtime — and overtime wears you out.',
+  'd11.memo.4': 'A good answer saves the patient a trip, and word gets around. An unanswered message carries over to tomorrow: the patient turns up in person, annoyed, and tells others about it. An acute message must not be left waiting. From four o’clock it’s overtime — and overtime wears you out.',
   'd11.memo.2': 'If the health record shows a patient has moved to another patient list, they are no longer your patient. Exception: their life is in danger.',
   'd11.allan.counsel.worry': 'Exercise? I’m in the office ten hours a day. In the evening I pick the kids up from kindergarten and collapse on the sofa. When am I supposed to exercise?',
   'd11.allan.counsel.0.text': 'Exercise is good for your health. Have a think about it.',

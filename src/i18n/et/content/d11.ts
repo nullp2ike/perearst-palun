@@ -17,7 +17,7 @@ export const d11 = {
   'd11.memo.0': 'Jaanuaris algab uue kuu uuringufond. Selle suurus sõltub nimistust: iga lahkunud patsient viib oma osa kaasa.',
   'd11.memo.1': 'Erakliinikute paberitulemused kehtivad ainult siis, kui need on digiloos. Ära tee otsust ainult paberi põhjal.',
   'd11.memo.3': 'Uuest aastast on päev jagatud: 8–15 vastuvõtt, siis arvutitöö. Perearstiabi digiplatvormil (PADI) saadavad patsiendid kirju, pilte ja retseptisoove. Paljud ei peagi kohale tulema.',
-  'd11.memo.4': 'Vastamata kiri jääb homseks ja patsient tuleb kohale. Ägedat kirja ei tohi jätta ootama. Kella neljast on ületunnid — need väsitavad.',
+  'd11.memo.4': 'Hea vastus kirjale säästab patsiendil tee ja see jutt levib. Vastamata kiri jääb homseks: patsient tuleb pahasena kohale ja räägib sellest teistelegi. Ägedat kirja ei tohi jätta ootama. Kella neljast on ületunnid — need väsitavad.',
   'd11.memo.2': 'Kui patsient on digiloo järgi läinud üle teise nimistusse, ei ole ta enam sinu patsient. Erand: elu on ohus.',
   'd11.allan.counsel.worry': 'Liikumine? Ma olen kontoris kümme tundi päevas. Õhtul toon lapsed lasteaiast ja kukun diivanile. Millal ma liigun?',
   'd11.allan.counsel.0.text': 'Liikumine on tervisele kasulik. Mõelge selle peale.',

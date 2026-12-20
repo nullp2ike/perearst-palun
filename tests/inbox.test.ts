@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import type { DayContent, PatientCase } from '../src/content/types';
-import { canInvite, EKONSULT_COST, INBOX_CLOCK_SPEED, LATE_BURNOUT, UNANSWERED_PENALTY, VISITS_END } from '../src/rules/inbox';
+import { ANSWERED_REWARD, canInvite, EKONSULT_COST, INBOX_CLOCK_SPEED, LATE_BURNOUT, UNANSWERED_PENALTY, VISITS_END } from '../src/rules/inbox';
 import { rebookedCases } from '../src/rules/reschedule';
 import { DaySession, UNSEEN_PENALTY } from '../src/rules/session';
 import { newGame } from '../src/state/gameState';
+import { t } from '../src/i18n';
 
 const LOOK = { sex: 'N', age: 'kesk', skin: '#fff', hair: '#000', hairStyle: 'nutt', shirt: '#000' } as const;
 function patient(over: Partial<PatientCase> = {}): PatientCase {
@@ -108,6 +109,29 @@ describe('arvutitöö (PADI postkast)', () => {
     expect(r.citations.map((c) => c.name)).toEqual(['Kiri b']);
     expect(s.rebooked).toEqual([{ caseId: 'a', since: 11 }]);
     expect(s.listSize).toBe(list + UNANSWERED_PENALTY + UNSEEN_PENALTY);
+  });
+
+  it('õigesti lahendatud kiri kasvatab nimistut (mitte raha), vale ja kutse mitte', () => {
+    const s = newGame();
+    const list = s.listSize;
+    const money = s.money;
+    const ses = new DaySession(s, day({ patients: [message('a', { correct: ['kinnita'] }), message('b', { correct: ['kinnita'] }), message('c', { correct: ['vastuvott'] })] }));
+    ses.advance(VISITS_END);
+    ses.openMessage();
+    expect(ses.decide('kinnita').verdict.correct).toBe(true);
+    ses.openMessage();
+    expect(ses.decide('keeldu').verdict.correct).toBe(false);
+    ses.openMessage();
+    expect(ses.decide('vastuvott').invited).toBe(true);
+    const r = ses.finish();
+    expect(r.answeredRight).toBe(1);
+    expect(s.listSize).toBe(list + ANSWERED_REWARD);
+    expect(s.money).toBe(money);
+    expect(r.log).toContain(t('inbox.answeredLog', { n: 1, list: ANSWERED_REWARD }));
+  });
+
+  it('vastamata kiri maksab rohkem kui õige vastus annab', () => {
+    expect(-UNANSWERED_PENALTY).toBeGreaterThan(ANSWERED_REWARD);
   });
 
   it('pärast kella nelja avatud kiri väsitab', () => {

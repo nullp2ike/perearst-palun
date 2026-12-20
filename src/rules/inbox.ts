@@ -14,8 +14,13 @@ export const VISITS_END = 420;
 export const INBOX_CLOCK_SPEED = 0.5;
 /** Iga kiri, mille arst avab pärast kella nelja: läbipõlemine kasvab. */
 export const LATE_BURNOUT = 2;
-/** Vastamata kiri: patsient tuleb järgmisel tööpäeval ise kohale ja on pahane. */
-export const UNANSWERED_PENALTY = -1;
+/** Vastamata kiri: patsient tuleb järgmisel tööpäeval ise kohale, on pahane ja räägib sellest teistelegi. */
+export const UNANSWERED_PENALTY = -3;
+/**
+ * Õigesti kaugelt lahendatud kiri: patsient ei pidanud kohale tulema ja räägib sellest teistele (nimistu, mitte raha).
+ * Kutse vastuvõtule seda ei anna.
+ */
+export const ANSWERED_REWARD = 1;
 /** E-konsultatsiooni hind uuringufondist (Tervisekassa teenus 3039, 2023: 27,46 €). Tagasi lükatud e-konsultatsiooni eest ei maksta. */
 export const EKONSULT_COST = 27;
 

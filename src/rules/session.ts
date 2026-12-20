@@ -13,7 +13,7 @@ import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
 import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
 import { TWIST } from './twist';
-import { canInvite, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
+import { ANSWERED_REWARD, canInvite, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
 import { todaysCases } from './alternates';
 import { hearingIdle } from './forecast';
 import { DIFFICULTY, difficultyOf } from './difficulty';
@@ -93,6 +93,8 @@ export interface DayResult {
   auditFine?: number;
   /** Arvutitöö: kaugelt lahendatud kirjad, vastuvõtule kutsutud, pärast kella nelja avatud ja vastamata jäänud kirjad. */
   answered?: number;
+  /** Neist õigesti vastatud (igaüks annab nimistule `ANSWERED_REWARD`). */
+  answeredRight?: number;
   invited?: number;
   late?: number;
   unanswered?: number;
@@ -820,6 +822,10 @@ export class DaySession {
     const verdict = evaluate(c, { stamp, diagnosis, tools: [...this.usedTools] }, this.day.diagnosis);
     verdict.effects.forEach((fx) => applyEffects(this.s, fx));
     if (message) this.result.answered = (this.result.answered ?? 0) + 1;
+    if (message && verdict.correct) {
+      this.result.answeredRight = (this.result.answeredRight ?? 0) + 1;
+      applyEffects(this.s, { listSize: ANSWERED_REWARD });
+    }
     const cost = fundCost(c, stamp);
     const overBudget = cost > 0 && this.s.budget < 0;
     let vaccine: DecideResult['vaccine'];
@@ -907,6 +913,7 @@ export class DaySession {
     const before = this.result.rebooked;
     for (const p of left) if (!acute.includes(p)) this.postpone(p);
     if (this.result.rebooked > before) this.result.log.push(t('reschedule.closingLog', { n: this.result.rebooked - before }));
+    if (this.result.answeredRight) this.result.log.push(t('inbox.answeredLog', { n: this.result.answeredRight, list: this.result.answeredRight * ANSWERED_REWARD }));
     this.closeInbox();
     this.closeTwist();
     this.result.leftAt = this.minute;

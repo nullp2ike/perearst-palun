@@ -14,7 +14,7 @@ import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
 import { DIFFICULTY } from '../rules/difficulty';
 import { CHECKED, CONDITIONS, HELPLINES } from '../content/mentalHealth';
 import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiRight } from '../rules/ai';
-import { canInvite, EKONSULT_COST, EKONSULT_FROM_DAY, INBOX_CLOCK_SPEED, INBOX_FROM_DAY, LATE_BURNOUT, remoteCorrect, UNANSWERED_PENALTY, VISITS_END, visitsEnd } from '../rules/inbox';
+import { canInvite, EKONSULT_COST, EKONSULT_FROM_DAY, INBOX_CLOCK_SPEED, INBOX_FROM_DAY, LATE_BURNOUT, remoteCorrect, UNANSWERED_PENALTY, ANSWERED_REWARD, VISITS_END, visitsEnd } from '../rules/inbox';
 import { giftArt } from '../art/gifts';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, RESCHEDULE_FROM_DAY, WAITED_TOO_LONG } from '../rules/reschedule';
 import { EVENING, FLAG_NOTES } from '../rules/evening';
@@ -445,6 +445,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Opening', 'the 📨 button opens a message between patients (an urgent one should not wait until 15:00); after the last patient the next-button opens them in order'],
       ['Answer', 'the same stamps as at the desk, judged by the message\'s own right answer; no exam tools. A wrong answer is a citation without a fine'],
       ['Invite in', 'asks the patient to come tomorrow as a booked visit, decided then with exams. Right for what needs an exam (sore throat for antibiotics); allowed for anything not acute, but it takes tomorrow\'s visit time. Not allowed for an emergency or an unverified e-mail'],
+      ['Answered correctly', `list +${ANSWERED_REWARD} each (the patient didn't have to come in and tells others); no money. An invitation gives nothing`],
       ['Unanswered at the end', `comes in person next working day (list ${UNANSWERED_PENALTY}). An emergency message left unanswered: citation, list ${UNSEEN_PENALTY}, a violation`],
       ['Overtime', `the workday ends at 16:00; each message opened after that adds ${LATE_BURNOUT} burnout. Going home leaves the rest for tomorrow`],
       ['E-konsult', `from day ${EKONSULT_FROM_DAY}: a non-acute question to a specialist through the health information system, with the needed tests in the digilugu (thyroid: TSH and fT4). ${EKONSULT_COST} € (Tervisekassa service 3039). Missing tests → refer for the test first. The specialist answers a few days later: advice, or takes the patient over`],
