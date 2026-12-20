@@ -34,7 +34,7 @@ describe('kuu kokkuvõte', () => {
 
   it('erilised päevad ja auditipäevad on märgitud', () => {
     const r = run('80% right, expert', { difficulty: 'rahulik' });
-    const marks = monthMarkers(r.state.log!);
+    const marks = monthMarkers(r.state);
     expect(marks.filter((m) => m.kind === 'twist').map((m) => m.day)).toEqual([9, 14, 18]);
     expect(marks.filter((m) => m.kind === 'audit')).toHaveLength(r.audits.length);
   });

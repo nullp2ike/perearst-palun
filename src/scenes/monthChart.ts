@@ -2,7 +2,7 @@
 // erilised päevad, auditid ja kõige kallimad vead. Andmed: rules/month.ts.
 import { t } from '../i18n';
 import { BANKRUPT_BELOW, BURNOUT_LIMIT, LIST_LOST_BELOW } from '../rules/economy';
-import { monthMarkers, worstMistakes, type MonthMarker } from '../rules/month';
+import { monthLastDay, monthMarkers, worstMistakes, type MonthMarker } from '../rules/month';
 import type { DayLog, GameState } from '../state/gameState';
 import { esc, fmtMoney } from '../ui';
 
@@ -37,7 +37,7 @@ export function monthHtml(s: GameState): string {
   const log = s.log ?? [];
   if (log.length < 2) return '';
   const last = log[log.length - 1];
-  const markers = monthMarkers(log);
+  const markers = monthMarkers(s);
   const worst = worstMistakes(s);
   const legend = [...new Map(markers.map((m) => [markerLabel(m), m])).keys()];
   return `<section class="month" aria-labelledby="month-title">
@@ -75,10 +75,11 @@ export function wireMonth(scene: HTMLElement, s: GameState): void {
   if (!root || log.length < 2) return;
   const plots = root.querySelector<HTMLElement>('.mc-plots')!;
   const readout = root.querySelector<HTMLElement>('.mc-readout')!;
-  const markers = monthMarkers(log);
+  const markers = monthMarkers(s);
   const worst = worstMistakes(s);
   const d0 = log[0].day;
-  const d1 = log[log.length - 1].day;
+  // Mängu lõpetanud auditi hommik on graafikul veel üks päev (jooned lõpevad eelmise õhtuga).
+  const d1 = monthLastDay(s);
   let width = 0;
   let active: number | undefined;
   const x = (d: number) => PAD_L + ((d - d0) / (d1 - d0)) * (width - PAD_L - PAD_R);
@@ -151,7 +152,7 @@ export function wireMonth(scene: HTMLElement, s: GameState): void {
     axis.setAttribute('width', String(width));
     axis.setAttribute('height', String(AXIS_H));
     axis.setAttribute('viewBox', `0 0 ${width} ${AXIS_H}`);
-    const ticks = log.map((p) => p.day).filter((day) => day === d0 || day === d1 || (day % 5 === 0 && day - d0 >= 3 && d1 - day >= 3));
+    const ticks = Array.from({ length: d1 - d0 + 1 }, (_, i) => d0 + i).filter((day) => day === d0 || day === d1 || (day % 5 === 0 && day - d0 >= 3 && d1 - day >= 3));
     for (const day of ticks) axis.append(svgEl('text', { class: 'mc-tick', x: x(day), y: 12, 'text-anchor': day === d1 && ticks.length > 1 ? 'end' : day === d0 ? 'start' : 'middle' }, String(day)));
     show(active);
   };
@@ -160,20 +161,21 @@ export function wireMonth(scene: HTMLElement, s: GameState): void {
     active = day;
     const p = log.find((q) => q.day === day);
     for (const c of cursors) {
-      const vis = p ? 'visible' : 'hidden';
-      c.line.setAttribute('visibility', vis);
-      c.dot.setAttribute('visibility', vis);
-      if (!p) continue;
-      const cx = String(x(p.day));
+      // Päeval ilma lõpuseisuta (mängu lõpetanud auditi hommik) on ainult joon, punkti pole.
+      c.line.setAttribute('visibility', day === undefined ? 'hidden' : 'visible');
+      c.dot.setAttribute('visibility', p ? 'visible' : 'hidden');
+      if (day === undefined) continue;
+      const cx = String(x(day));
       c.line.setAttribute('x1', cx);
       c.line.setAttribute('x2', cx);
+      if (!p) continue;
       c.dot.setAttribute('cx', cx);
       c.dot.setAttribute('cy', String(c.y(p)));
     }
-    if (!p) return;
-    const parts = [t('month.readout', { day: p.day, money: fmtMoney(p.money), burnout: p.burnout, list: p.list })];
-    if (p.fines) parts.push(t('month.readoutFines', { fines: fmtMoney(p.fines) }));
-    for (const m of markers.filter((q) => q.day === p.day)) parts.push(markerLabel(m));
+    if (day === undefined) return;
+    const parts = p ? [t('month.readout', { day: p.day, money: fmtMoney(p.money), burnout: p.burnout, list: p.list })] : [t('month.readoutDay', { day })];
+    if (p?.fines) parts.push(t('month.readoutFines', { fines: fmtMoney(p.fines) }));
+    for (const m of markers.filter((q) => q.day === day)) parts.push(markerLabel(m));
     const text = parts.join(' · ');
     if (readout.textContent !== text) readout.textContent = text;
   };
@@ -186,16 +188,15 @@ export function wireMonth(scene: HTMLElement, s: GameState): void {
   };
   const onPoint = (e: PointerEvent) => {
     const day = dayAt(e.clientX);
-    if (day !== undefined && log.some((q) => q.day === day)) show(day);
+    if (day !== undefined) show(day);
   };
   plots.addEventListener('pointermove', onPoint);
   plots.addEventListener('pointerdown', onPoint);
   plots.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
-    const i = log.findIndex((q) => q.day === active);
-    const next = i < 0 ? (e.key === 'ArrowRight' ? 0 : log.length - 1) : Math.max(0, Math.min(log.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
-    show(log[next].day);
+    const step = e.key === 'ArrowRight' ? 1 : -1;
+    show(active === undefined ? (step > 0 ? d0 : d1) : Math.max(d0, Math.min(d1, active + step)));
   });
 
   const measure = (w: number) => {

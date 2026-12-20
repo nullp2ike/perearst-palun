@@ -86,6 +86,8 @@ export interface GameState {
   seenConditions: ConditionId[];
   /** Päevade lõpuseisud kuu graafiku jaoks; vanadel salvestustel puudub. */
   log?: DayLog[];
+  /** Päevad, mille hommikul oli Tervisekassa audit (ka mängu lõpetanud audit); vanadel salvestustel puudub. */
+  auditDays?: number[];
   /** Pooleli auditi senised vastused (salvestatakse kohe, et lehe uuesti laadimine ei laseks vastust muuta). */
   auditAnswers?: AuditAnswer[];
 }
@@ -106,6 +108,8 @@ export const emptyMonth = (): MonthStats => ({ seen: 0, correct: 0, prevention: 
 export type AuditAnswer = number | 'admit';
 
 export const SAVE_KEY = 'perearst-palun-save-v2';
+
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /** Juhuslik seeme uuele mängule (kunagi mitte 0). */
 export const randomSeed = () => 1 + Math.floor(Math.random() * 0x7fffffff);
@@ -162,8 +166,19 @@ export function load(): GameState | null {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
     // Vanemates salvestustes uusi välju pole: täida need uue mängu vaikeväärtustega.
-    const saved = JSON.parse(raw) as Partial<GameState>;
-    const s = { ...newGame(randomSeed()), ...saved };
+    const parsed: unknown = JSON.parse(raw);
+    if (!isRecord(parsed)) return null;
+    const base = newGame(randomSeed());
+    // Vigase kujuga väli (nt `null` massiivi asemel) asendub vaikeväärtusega; mõistetamatu päev tähendab uut algust.
+    const saved = Object.fromEntries(
+      Object.entries(parsed).filter(([k, v]) => {
+        const want = (base as unknown as Record<string, unknown>)[k];
+        if (want === undefined) return v !== null;
+        return typeof v === typeof want && Array.isArray(v) === Array.isArray(want) && v !== null && (typeof v !== 'number' || Number.isFinite(v));
+      }),
+    ) as Partial<GameState>;
+    if (!Number.isInteger(saved.day) || saved.day! < 1) return null;
+    const s = { ...base, ...saved, family: { ...base.family, ...saved.family }, month: { ...base.month, ...saved.month }, stats: { ...base.stats, ...saved.stats } };
     // Seemneta salvestus saab seemne kohe: muidu loosiks iga uus laadimine juhuslikud sündmused uuesti.
     if (saved.seed === undefined) save(s);
     return s;
@@ -185,7 +200,8 @@ export const SNAP_KEY = 'perearst-palun-snapshots-v1';
 
 function readSnaps(): Record<string, GameState> {
   try {
-    return JSON.parse(localStorage.getItem(SNAP_KEY) ?? '{}') as Record<string, GameState>;
+    const all: unknown = JSON.parse(localStorage.getItem(SNAP_KEY) ?? '{}');
+    return isRecord(all) ? Object.fromEntries(Object.entries(all).filter(([, v]) => isRecord(v))) as Record<string, GameState> : {};
   } catch {
     return {};
   }

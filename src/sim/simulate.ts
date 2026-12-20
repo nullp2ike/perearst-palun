@@ -249,8 +249,7 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     if (ok) correct++;
   }
   const endMinute = Math.round(ses.minute);
-  // Enne lahkumist tulevad tänased kõned veel läbi.
-  for (let call = ses.nextPendingCall(); call; call = ses.nextPendingCall()) onEvents(ses.advance(Math.max(0, call.atMinute - ses.minute)));
+  remainingCalls(ses, onEvents);
   const result = ses.finish();
   takeEveningNotes(s);
   settleEvening(s, day, result, st.evening(s), new Set(st.resistance?.(availableActions(day, s), s, eveningHours(day, s, result).total) ?? []));
@@ -277,6 +276,17 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
 
 /** Mängib uue mängu algusest lõpuni (või kuni lõpuni, mis tuleb varem). */
 /** `audits: false` jätab Tervisekassa auditid vahele (nt auditi eelvaate jaoks, et ajalugu jääks alles). `days` peatab varem (päeva eelvaade). */
+/**
+ * Enne lahkumist tulevad tänased kõned veel läbi. Helisev kõne peab enne vastamata jääma (või vastatama): kuni see
+ * heliseb, järgmine kõne ei alga, ja ilma selleta jääks kell seisma.
+ */
+export function remainingCalls(ses: DaySession, onEvents: (e: SessionEvent[]) => void): void {
+  for (let call = ses.nextPendingCall(); call; call = ses.nextPendingCall()) {
+    const to = ses.ringing ? ses.ringing.until + 0.01 : call.atMinute;
+    onEvents(ses.advance(Math.max(0, to - ses.minute)));
+  }
+}
+
 export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean; days?: number; difficulty?: Difficulty } = {}): GameRun {
   const s: GameState = { ...newGame(seed), ...(opts.difficulty ? { difficulty: opts.difficulty } : {}) };
   const r = rng(seed);

@@ -184,6 +184,7 @@ export function applyAudit(s: GameState, r: AuditResult): void {
   if (r.fines) s.auditFine = r.fines;
   s.auditRisk = Math.min(s.auditRisk, AUDIT.resetTo);
   s.audits++;
+  s.auditDays = [...(s.auditDays ?? []), s.day];
   for (const rec of s.history) rec.audited = true;
   const flag = (f: string) => !s.flags.includes(f) && s.flags.push(f);
   const unflag = (f: string) => (s.flags = s.flags.filter((x) => x !== f));

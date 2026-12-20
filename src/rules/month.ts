@@ -12,14 +12,30 @@ export function logDay(s: GameState, r: Pick<DayResult, 'fines'>): void {
 
 export type MonthMarker = { day: number; kind: 'twist'; twist: Twist } | { day: number; kind: 'audit' };
 
-/** Erilised päevad ja auditipäevad, mis jäävad logitud päevade sisse. */
-export function monthMarkers(log: DayLog[]): MonthMarker[] {
+/** Graafiku viimane päev: viimane logitud päev või järgmise päeva hommik, kui audit lõpetas seal mängu. */
+export function monthLastDay(s: Pick<GameState, 'log' | 'auditDays'>): number {
+  const last = s.log?.at(-1)?.day ?? 0;
+  return s.auditDays?.includes(last + 1) ? last + 1 : last;
+}
+
+/**
+ * Erilised päevad ja auditipäevad graafiku päevade sees. Auditipäevad tulevad `auditDays`-st; vanal salvestusel
+ * tuletatakse need auditite arvu kasvust (esimese logitud päeva kohta pole võrdlust, see jääb märkimata).
+ */
+export function monthMarkers(s: Pick<GameState, 'log' | 'auditDays'>): MonthMarker[] {
+  const log = s.log ?? [];
+  if (!log.length) return [];
+  const first = log[0].day;
+  const last = monthLastDay(s);
+  const audits = s.auditDays
+    ? s.auditDays.filter((d) => d >= first && d <= last)
+    : log.filter((x, i) => i > 0 && x.audits > log[i - 1].audits).map((x) => x.day);
   const out: MonthMarker[] = [];
-  log.forEach((x, i) => {
-    const twist = DAYS[x.day - 1]?.twist;
-    if (twist) out.push({ day: x.day, kind: 'twist', twist });
-    if (x.audits > (i ? log[i - 1].audits : 0)) out.push({ day: x.day, kind: 'audit' });
-  });
+  for (let day = first; day <= last; day++) {
+    const twist = DAYS[day - 1]?.twist;
+    if (twist && log.some((x) => x.day === day)) out.push({ day, kind: 'twist', twist });
+    if (audits.includes(day)) out.push({ day, kind: 'audit' });
+  }
   return out;
 }
 

@@ -389,7 +389,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['When visits end', `(${fmtClock(VISITS_END)} from day ${INBOX_FROM_DAY}, 16:00 before that and on epidemic days) non-acute patients still waiting get a new time and come first next working day, same case. Acute ones left unseen: citation, list ${UNSEEN_PENALTY}, a violation`],
       ['Waiting room list', `from day ${RESCHEDULE_FROM_DAY}: send a waiting patient home with a new time (${COST.triage} game min). Acute: citation, list ${UNSEEN_PENALTY}, a violation`],
       ['Postponed again', `list ${POSTPONE_PENALTY} each time`],
-      ['Waited too long', `over ${MAX_WAIT_DAYS} working days: leaves the list (${WAITED_TOO_LONG.listSize}), complains (audit risk +${WAITED_TOO_LONG.auditRisk}), a violation`],
+      ['Waited too long', `over ${MAX_WAIT_DAYS} working days: leaves the list (${WAITED_TOO_LONG.listSize}), complains (audit risk +${WAITED_TOO_LONG.auditRisk}), a violation. Also when the same person's next visit is already on today's list (recurring characters): the old visit ends the same way, so nobody comes twice in a day`],
       ['Cases that can wait', `${cases.filter((x) => !x.c.walkIn && !isAcute(x.c, DAYS.find((d) => d.day === x.day)!.date)).length} of ${cases.filter((x) => !x.c.walkIn).length} booked cases`],
     ]],
     ['Tervisekassa audit', [

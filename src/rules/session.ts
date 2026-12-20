@@ -206,8 +206,18 @@ export class DaySession {
     // Kõrvaltegelaste asemel võivad tulla varupatsiendid (seemne järgi, iga mäng isemoodi).
     const today = todaysCases(day, s.seed).filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
     // Eile uue aja saanud tulevad hommikul esimesena.
-    const back = rebookedCases(s, day);
+    // Kui sama inimese uus visiit on täna niikuinii järjekorras (või kirjana postkastis), loobub ta vanast ootamisest:
+    // muidu tuleks ta täna kaks korda.
+    const todayNames = new Set(today.filter((p) => !p.walkIn).map((p) => p.name));
+    const rebooked = rebookedCases(s, day);
+    const back = rebooked.filter((b) => !todayNames.has(b.patient.name));
     s.rebooked = [];
+    for (const b of rebooked.filter((x) => todayNames.has(x.patient.name))) {
+      applyEffects(s, WAITED_TOO_LONG);
+      s.month.violations++;
+      this.result.left++;
+      this.result.log.push(t('reschedule.gaveUpLog', { name: b.patient.name }));
+    }
     for (const b of back) this.waiting.set(b.patient.id, { since: b.since, acute: isAcute(b.original, DAYS.find((d) => d.day === b.since)?.date ?? day.date) });
     const booked = today.filter((p) => !p.walkIn && !p.remote);
     this.queue = [...back.map((b) => b.patient), ...booked];
