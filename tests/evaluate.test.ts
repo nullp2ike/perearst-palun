@@ -1,3 +1,4 @@
+import { DIFFICULTY } from '../src/rules/difficulty';
 import { describe, expect, it } from 'vitest';
 import type { PatientCase } from '../src/content/types';
 import { applyFamily, checkEnding } from '../src/rules/economy';
@@ -56,7 +57,11 @@ describe('evaluate', () => {
   });
 
   it('kaks esimest viga on hoiatused', () => {
-    expect([0, 1, 2, 3].map(citationFine)).toEqual([0, 0, 20, 20]);
+    expect([0, 1, 2, 3].map((i) => citationFine(i))).toEqual([0, 0, 20, 20]);
+  });
+
+  it('rahulikul tempol on kolm hoiatust', () => {
+    expect([0, 1, 2, 3].map((i) => citationFine(i, DIFFICULTY.rahulik.freeWarnings))).toEqual([0, 0, 0, 20]);
   });
 });
 

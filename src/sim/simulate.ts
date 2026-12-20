@@ -11,6 +11,7 @@ import { HearingSession, type Answer, type HearingResult } from '../rules/hearin
 import { tallyVote, voteEnding, type VoteTally } from '../rules/vote';
 import { bestAnswer } from '../rules/forecast';
 import { aiRight } from '../rules/ai';
+import { DIFFICULTY, difficultyOf, type Difficulty } from '../rules/difficulty';
 import { CLOCK_SPEED, DaySession, type SessionEvent, type WalkInChoice } from '../rules/session';
 import { newGame, type GameState } from '../state/gameState';
 
@@ -150,6 +151,8 @@ const needsFluTest = (c: PatientCase) => (c.correct.includes('kinnita') || c.exa
 function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats {
   const day = DAYS[dayIndex];
   const ses = new DaySession(s, day);
+  /** Laua kell (rahulikul tempol aeglasem): mõtlemise ja otsuste reaalsekundid mänguminutiteks. */
+  const deskSpeed = CLOCK_SPEED * DIFFICULTY[difficultyOf(s)].clock;
   let correct = 0;
   const onEvents = (events: SessionEvent[]) => {
     for (const ev of events) {
@@ -207,7 +210,7 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
   for (;;) {
     const w = ses.walkInWaiting;
     if (w) {
-      onEvents(ses.advance(TRIAGE_SEC * CLOCK_SPEED));
+      onEvents(ses.advance(TRIAGE_SEC * deskSpeed));
       ses.triage((st.walkIn ?? rightTriage)(w, r));
       continue;
     }
@@ -232,15 +235,15 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     const later = st.reschedule?.(ses);
     if (later !== undefined) {
       ses.reschedule(later);
-      onEvents(ses.advance(TRIAGE_SEC * CLOCK_SPEED));
+      onEvents(ses.advance(TRIAGE_SEC * deskSpeed));
       continue;
     }
     if (ses.takeNoShow()) {
-      onEvents(ses.advance(NO_SHOW_SEC * CLOCK_SPEED));
+      onEvents(ses.advance(NO_SHOW_SEC * deskSpeed));
       continue;
     }
     const { patient: c } = ses.next()!;
-    onEvents(ses.advance(st.thinkSec * CLOCK_SPEED));
+    onEvents(ses.advance(st.thinkSec * deskSpeed));
     const ok = play(c, false);
     if (ok === undefined) break;
     if (ok) correct++;
@@ -274,8 +277,8 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
 
 /** Mängib uue mängu algusest lõpuni (või kuni lõpuni, mis tuleb varem). */
 /** `audits: false` jätab Tervisekassa auditid vahele (nt auditi eelvaate jaoks, et ajalugu jääks alles). `days` peatab varem (päeva eelvaade). */
-export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean; days?: number } = {}): GameRun {
-  const s = newGame(seed);
+export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean; days?: number; difficulty?: Difficulty } = {}): GameRun {
+  const s: GameState = { ...newGame(seed), ...(opts.difficulty ? { difficulty: opts.difficulty } : {}) };
   const r = rng(seed);
   const days: DayStats[] = [];
   const audits: AuditResult[] = [];

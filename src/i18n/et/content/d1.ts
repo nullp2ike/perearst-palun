@@ -16,7 +16,7 @@ export const d1 = {
   'd1.memo.0': 'Palju õnne konkursi võidu puhul! Nimistu on teile kinnitatud. Täna, esimesel vastuvõtupäeval, menetlete ainult töövõimetuslehti: haigele endale või haige pereliikme hooldajale.',
   'd1.memo.1': 'Kontrollige ID-kaardil fotot ja nime.',
   'd1.memo.2': 'Võrrelge patsiendi juttu paberitega. Kui jutt ja paberid ei klapi, on põhjust keelduda.',
-  'd1.memo.3': 'Vead toovad hoiatuse, kolmandast veast alates trahvi.',
+  'd1.memo.3': 'Päeva esimesed vead toovad hoiatuse, edasised trahvi.',
   'd1.memo.5': 'Raha: Tervisekassa maksab pearaha nimistu järgi ja baasraha. Visiidi eest tasu ei ole. Kuu lõpus tuleb kvaliteeditasu: mida vähem vigu, seda suurem.',
   'd1.memo.4': 'Soovi korral võite patsiendile esitada ühe lisaküsimuse. See võtab aega ja iga küsimus ei ole hea küsimus.',
   'd1.malle.wants': 'töövõimetusleht',

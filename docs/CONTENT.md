@@ -129,6 +129,8 @@ The evening settlement lives in `src/rules/evening.ts`. The desk and evening sce
 them, so the game and the simulator always use the same rules. Balance numbers
 (`COST`, `FOLLOWUP_LIMIT`, `DAY_LENGTH`, `CLOCK_SPEED`, `UNSEEN_PENALTY`, `OVER_FUND_SHARE`) are there too.
 
+**Pace** (`src/rules/difficulty.ts`). A new game asks for a pace next to the doctor's look. Calm runs the clock at 0.75× (desk and inbox) and gives three free warnings a day instead of two; Normal is the game as balanced. The inspector day still has no free warnings. Balance content for Normal: Calm only has to be easier. Old saves without the field count as Normal.
+
 `npm run sim` plays the whole game with scripted players (`src/sim/simulate.ts`):
 perfect, slow, approves everything, refuses everything, skips food, takes bribes,
 coin-flipper and so on. The first five days are lenient on purpose: the full game is longer

@@ -1,6 +1,7 @@
 import type { Diagnosis, Effects, PatientCase, Stamp, Tool } from '../content/types';
 import { t } from '../i18n';
 import { EKONSULT_COST } from './inbox';
+import { DIFFICULTY } from './difficulty';
 
 export interface Decision {
   stamp: Stamp;
@@ -84,7 +85,7 @@ export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean
 }
 
 /** Papers Please stiilis: esimesed kaks viga päevas on hoiatused, edasi trahv. */
-export function citationFine(mistakeIndex: number): number {
-  return mistakeIndex < 2 ? 0 : 20;
+export function citationFine(mistakeIndex: number, freeWarnings = DIFFICULTY.tavaline.freeWarnings): number {
+  return mistakeIndex < freeWarnings ? 0 : 20;
 }
 

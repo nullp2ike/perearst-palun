@@ -10,11 +10,13 @@ import { t } from '../i18n';
 import { languageSwitch } from './language';
 import type { DebugStart } from '../debug/types';
 import { DOCTOR_LOOKS } from '../content/doctor';
+import type { Difficulty } from '../rules/difficulty';
 
 /** Uus mäng valitud välimusega (`DOCTOR_LOOKS` indeks). */
 export interface NewGame {
   kind: 'new';
   doctor: number;
+  difficulty: Difficulty;
 }
 
 export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame | 'continue' | DebugStart> {
@@ -48,19 +50,34 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
     scene.querySelector('.lang-slot')!.replaceWith(languageSwitch());
     growCard(scene, scene.querySelector<HTMLElement>('.title-box')!);
     scene.querySelector('.btn-intro')!.addEventListener('click', () => void runIntro(root));
-    /** Uue mängu alguses valib mängija, milline arst välja näeb (pilt õhtul kodus). „Tagasi" jääb tiitlisse. */
+    /**
+     * Uue mängu alguses valib mängija tempo (rules/difficulty.ts) ja selle, milline arst välja näeb (pilt õhtul kodus).
+     * Välimuse valik alustab mängu. „Tagasi" jääb tiitlisse.
+     */
     const start = () => {
+      let difficulty: Difficulty = 'tavaline';
+      const pace = (d: Difficulty) =>
+        `<button type="button" class="btn pace-pick" data-pace="${d}" aria-pressed="${d === difficulty}"><b>${esc(t(`title.pace.${d}`))}</b><small>${esc(t(`title.pace.${d}Desc`))}</small></button>`;
       const m = modal(
         scene,
-        `<h2 class="look-head">${esc(t('title.lookTitle'))}</h2><p class="muted small">${esc(t('title.lookHint'))}</p>
+        `<h2 class="look-head">${esc(t('title.paceTitle'))}</h2>
+         <div class="pace-grid" role="group" aria-label="${esc(t('title.paceTitle'))}">${pace('rahulik')}${pace('tavaline')}</div>
+         <h2 class="look-head">${esc(t('title.lookTitle'))}</h2><p class="muted small">${esc(t('title.lookHint'))}</p>
          <div class="look-grid">${DOCTOR_LOOKS.map((l, i) => `<button class="btn look-pick" data-look="${i}" aria-label="${esc(t('title.lookOption', { n: i + 1 }))}">${patientSvg(l)}</button>`).join('')}</div>
          <button class="btn btn-small look-back">${esc(t('title.lookBack'))}</button>`,
         'look-modal',
       );
+      const paces = [...m.box.querySelectorAll<HTMLButtonElement>('.pace-pick')];
+      paces.forEach((b) =>
+        b.addEventListener('click', () => {
+          difficulty = b.dataset.pace as Difficulty;
+          paces.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        }),
+      );
       m.box.querySelectorAll<HTMLButtonElement>('.look-pick').forEach((b) =>
         b.addEventListener('click', () => {
           scene.remove();
-          resolve({ kind: 'new', doctor: Number(b.dataset.look) });
+          resolve({ kind: 'new', doctor: Number(b.dataset.look), difficulty });
         }),
       );
       m.box.querySelector('.look-back')!.addEventListener('click', m.close);

@@ -228,7 +228,7 @@ async function main() {
       // Uue mängu alguses: lühike film, mis seab loo üles (saab vahele jätta).
       await runIntro(stage);
     }
-    await play(choice === 'continue' && saved ? saved : { ...newGame(randomSeed()), doctor: choice === 'continue' ? undefined : choice.doctor });
+    await play(choice === 'continue' && saved ? saved : { ...newGame(randomSeed()), ...(choice === 'continue' ? {} : { doctor: choice.doctor, difficulty: choice.difficulty }) });
   }
 }
 

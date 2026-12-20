@@ -13,7 +13,20 @@ describe('uus mäng: arsti välimus', () => {
     click(root, '.btn-new');
     expect(root.querySelectorAll('.look-pick')).toHaveLength(DOCTOR_LOOKS.length);
     click(root, '.look-pick[data-look="3"]');
-    expect(await done).toEqual({ kind: 'new', doctor: 3 });
+    expect(await done).toEqual({ kind: 'new', doctor: 3, difficulty: 'tavaline' });
+  });
+
+  it('tempo valik tuleb mängu kaasa', async () => {
+    document.body.innerHTML = '<div id="stage"></div>';
+    const root = document.getElementById('stage')!;
+    const done = runTitle(root, false);
+    click(root, '.btn-new');
+    expect(root.querySelector('.pace-pick[data-pace="tavaline"]')!.getAttribute('aria-pressed')).toBe('true');
+    click(root, '.pace-pick[data-pace="rahulik"]');
+    expect(root.querySelector('.pace-pick[data-pace="rahulik"]')!.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('.pace-pick[data-pace="tavaline"]')!.getAttribute('aria-pressed')).toBe('false');
+    click(root, '.look-pick[data-look="0"]');
+    expect(await done).toEqual({ kind: 'new', doctor: 0, difficulty: 'rahulik' });
   });
 
   it('„Tagasi" jätab tiitlisse; salvestuse korral küsitakse enne kinnitust', () => {

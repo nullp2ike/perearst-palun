@@ -16,6 +16,7 @@ import { TWIST } from './twist';
 import { canInvite, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
 import { todaysCases } from './alternates';
 import { hearingIdle } from './forecast';
+import { DIFFICULTY, difficultyOf } from './difficulty';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
 export const CLOCK_SPEED = 1.6;
@@ -245,7 +246,7 @@ export class DaySession {
 
   /** Mängu-minuteid reaalajas sekundis: arvutis liigub kell aeglasemalt. */
   get clockSpeed(): number {
-    return this.atComputer ? INBOX_CLOCK_SPEED : CLOCK_SPEED;
+    return (this.atComputer ? INBOX_CLOCK_SPEED : CLOCK_SPEED) * DIFFICULTY[difficultyOf(this.s)].clock;
   }
 
   advance(minutes: number): SessionEvent[] {
@@ -378,7 +379,7 @@ export class DaySession {
   private cite(name: string, reason: string, message = false, topics: RuleTopic[] = ['kord']): Citation {
     // Kirja vale vastus on rikkumine, aga trahvi ei too: trahv käib vastuvõtul tehtud vigade kohta.
     const inspector = this.day.twist === 'kontroll' && !message;
-    const fine = message ? 0 : inspector ? TWIST.inspectorFine : citationFine(this.result.citations.filter((x) => !this.messageCitations.has(x)).length);
+    const fine = message ? 0 : inspector ? TWIST.inspectorFine : citationFine(this.result.citations.filter((x) => !this.messageCitations.has(x)).length, DIFFICULTY[difficultyOf(this.s)].freeWarnings);
     if (inspector) applyEffects(this.s, { auditRisk: TWIST.inspectorRisk });
     const citation: Citation = { name, reason, fine, topics };
     if (message) this.messageCitations.add(citation);

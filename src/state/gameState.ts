@@ -1,6 +1,7 @@
 import type { Answer } from '../rules/hearing';
 import type { Diagnosis, Effects, Stamp } from '../content/types';
 import type { ConditionId } from '../content/mentalHealth';
+import type { Difficulty } from '../rules/difficulty';
 
 export interface FamilyState {
   hungry: number; // päevi järjest söömata
@@ -67,6 +68,8 @@ export interface GameState {
   audits: number;
   /** Mängu seeme juhuslikele sündmustele (src/rules/noShow.ts). 0: juhuslikke sündmusi pole. */
   seed: number;
+  /** Uue mängu alguses valitud tempo (vt rules/difficulty.ts); puudub = tavaline. */
+  difficulty?: Difficulty;
   /** Vaimse tervise teatmik: haigused, mida mängija on vastuvõtul kohanud (vt content/mentalHealth.ts). */
   seenConditions: ConditionId[];
   /** Pooleli auditi senised vastused (salvestatakse kohe, et lehe uuesti laadimine ei laseks vastust muuta). */
