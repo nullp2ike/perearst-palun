@@ -31,7 +31,7 @@ const WALKED = LAYOUTS.filter((l) => !ONLY?.length || ONLY.some((o) => l.name.in
 /** Päevad, mille laud ja õhtu läbi käiakse: algus, PADI ja uus aeg, palju vahendeid ja templeid, vaimne tervis. */
 const DESK_DAYS = [1, 5, 12, 16, 22, 27];
 const MORNING_DAYS = [1, 12, 27];
-const EVENING_DAYS = [1, 5, 15, 22];
+const EVENING_DAYS = [1, 5, 15, 22, 25];
 
 /**
  * Teadaolevad erandid: mis on nii mõeldud. Iga rida vajab põhjust; uut erandit lisa ainult siis, kui ekraan on
@@ -75,6 +75,8 @@ window.__mount = async (kind, n) => {
     // Raske õhtu: vead trahvidega, kingid, sündmused, külm ja näljane pere. Nii on kõik kaardid pikimad.
     s.family = { hungry: 2, cold: 1, childSick: true };
     s.burnout = 85;
+    // Kuulamise vahekokkuvõtte õhtul pikim Maie lause („kaugel"): liitlasi ega tõendeid pole.
+    if (n === 25) { s.flags = []; s.allies = 0; }
     const long = DAYS[n - 1].patients.slice(0, 3);
     const r = {
       serviceFees: 12, fines: 60, unseen: 2, rebooked: 3, left: 1, seen: 9, leftAt: 480 + 9 * 60 + 20, startMoney: s.money - 15, ownTests: 20, aiFees: 3,

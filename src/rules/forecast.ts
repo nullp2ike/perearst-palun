@@ -1,7 +1,9 @@
 import type { GameState } from '../state/gameState';
 import type { Claim } from '../content/hearing';
+import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
+import type { ResistanceAction } from '../content/types';
 import { HearingSession, type Answer } from './hearing';
-import { tallyVote, type VoteTally } from './vote';
+import { tallyVote, VOTE, VOTE_FLAGS, type VoteTally } from './vote';
 
 /**
  * Jagab tunnistajad väidete vahel nii, et hääli tuleks kõige rohkem: iga tunnistaja räägib ühe korra, nii et
@@ -53,4 +55,29 @@ export function forecastVote(s: GameState): VoteTally {
   const ses = new HearingSession(now);
   for (let guard = 0; !ses.done && guard < 100; guard++) ses.present(bestAnswer(ses));
   return tallyVote(now, ses.result());
+}
+
+/** Lipud, mis kuulamisel loevad: tõendi või tunnistaja allikad ja otse hääli toovad lipud. */
+const HEARING_FLAGS = new Set<string>([...EVIDENCE.map((e) => e.from), ...WITNESSES.map((w) => w.from), ...VOTE_FLAGS]);
+
+/** Õhtune tegevus loeb kuulamisel: toob liitlase, tõendi või tunnistaja või otse hääli. Õhtu kaardil märk 🏛. */
+export function countsAtHearing(a: ResistanceAction): boolean {
+  return (a.effects.allies ?? 0) > 0 || (a.effects.flag !== undefined && HEARING_FLAGS.has(a.effects.flag));
+}
+
+/**
+ * Õe Maie vahekokkuvõtted: nendel õhtutel ütleb ta, kuidas kuulamine praegu paistab. Ilma arvudeta, aga sama
+ * arvutusega, mis hääletus (`forecastVote`): mängija saab teada, et õhtud ja tõendid loevad, enne kui on hilja.
+ */
+export const HEARING_CHECKPOINTS = [12, 19, 25];
+/** Nii palju enamusest allpool on seis „kaugel". */
+export const HEARING_FAR = 12;
+
+export type HearingOutlook = 'far' | 'close' | 'ahead';
+
+/** Kuidas kuulamine selle õhtu seisuga paistab, kui täna on vahekokkuvõtte päev; muidu undefined. */
+export function hearingOutlook(day: number, s: GameState): HearingOutlook | undefined {
+  if (!HEARING_CHECKPOINTS.includes(day)) return undefined;
+  const votes = forecastVote(s).against;
+  return votes >= VOTE.majority ? 'ahead' : votes >= VOTE.majority - HEARING_FAR ? 'close' : 'far';
 }

@@ -13,6 +13,7 @@ import { t } from '../i18n';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
 import { linksForTopics, REAL_LIFE, type RealLink } from '../content/realLife';
+import { countsAtHearing, hearingOutlook } from '../rules/forecast';
 
 const link = (l: RealLink) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`;
 /** Vea all: päris juhised samal teemal. */
@@ -37,6 +38,7 @@ const signed = (n: number) => (n > 0 ? `+${n}` : `−${-n}`);
 const FX = { allies: 'evening.fx.allies', evidence: 'evening.fx.evidence', listSize: 'evening.fx.listSize', burnout: 'evening.fx.burnout', auditRisk: 'evening.fx.auditRisk' } as const;
 function actionTags(a: ResistanceAction): string {
   const tags = [`<span class="ra-tag ra-time">${esc(a.hours ? t('evening.hoursTag', { n: a.hours }) : t('evening.moneyOnly'))}</span>`];
+  if (countsAtHearing(a)) tags.push(`<span class="ra-tag ra-hearing">${esc(t('evening.hearingTag'))}</span>`);
   if (a.cost) tags.push(`<span class="ra-tag ra-cost">${esc(fmtMoney(-a.cost))}</span>`);
   for (const k of Object.keys(FX) as (keyof typeof FX)[]) {
     const n = a.effects[k];
@@ -75,6 +77,9 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const chosenActions = new Set<string>();
     const actions = availableActions(day, s);
     const hours = eveningHours(day, s, r);
+    // Kuulamine: kas mõni tegevus loeb seal (märk 🏛) ja vahekokkuvõtte õhtul õe Maie hinnang seisule.
+    const outlook = hearingOutlook(day.day, s);
+    const marked = actions.some(countsAtHearing);
 
     const scene = el(`
       <div class="scene evening">
@@ -94,7 +99,8 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           <div class="resist card">
             <h3>${esc(t('evening.afterWork'))}</h3>
             <p class="aw-intro">${esc(t('evening.homeAt', { time: fmtClock(hours.leftAt), n: hours.total }))}${hours.late ? ` <span class="aw-why">${esc(t('evening.lateHours', { n: hours.late }))}</span>` : ''}${hours.clinic ? ` <span class="aw-why">${esc(t('evening.clinicHours', { n: hours.clinic }))}</span>` : ''}</p>
-            ${actions.length ? `<p class="aw-hint">${esc(t('evening.chooseHint'))}</p><div class="aw-meter"></div><div class="res-actions">${actions.map((a) => `<button type="button" class="ra" data-a="${a.id}" aria-pressed="false"><b>${esc(a.label)}</b><small>${esc(a.desc)}</small>${actionTags(a)}</button>`).join('')}</div>` : `<p class="muted">${esc(t('evening.noActions'))}</p>`}
+            ${outlook ? `<p class="aw-outlook ${outlook}">${esc(t(`evening.outlook.${outlook}`))}</p>` : ''}
+            ${actions.length ? `<p class="aw-hint">${esc(t('evening.chooseHint'))}${marked ? ` ${esc(t('evening.hearingLegend'))}` : ''}</p><div class="aw-meter"></div><div class="res-actions">${actions.map((a) => `<button type="button" class="ra" data-a="${a.id}" aria-pressed="false"><b>${esc(a.label)}</b><small>${esc(a.desc)}</small>${actionTags(a)}</button>`).join('')}</div>` : `<p class="muted">${esc(t('evening.noActions'))}</p>`}
             <div class="aw-rest"></div>
             <div class="res-stats"></div>
           </div>

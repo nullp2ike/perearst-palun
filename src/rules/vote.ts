@@ -28,6 +28,9 @@ export const VOTE = {
   auditStep: 25,
 };
 
+/** Lipud, mis toovad hääletusel otse hääli (ajakirjandus, Kertu teine lugu, kõne, tõendite kaust). */
+export const VOTE_FLAGS = ['toendid_ajakirjanikule', 'artikkel_teine', 'kone_valmis', 'kaust_korras'] as const;
+
 export interface VoteLine {
   /** Püsiv võti (kuulamise häältelugeja leiab selle järgi, mida vastus muutis): `base`, `claim:<id>`, `attack:<id>`, `allies` jne. */
   key: string;

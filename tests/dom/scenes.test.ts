@@ -434,6 +434,30 @@ describe('õhtustseen', () => {
     expect($('.fam-face .family-art')!.outerHTML, 'külm ja haige laps muudavad pilti').not.toBe(warm);
     expect($('.fam-face .family-art')!.outerHTML).toContain('#eaf4fb');
   });
+  it('kuulamise vihjed: 🏛 märk loevatel tegevustel ja Maie vahekokkuvõte ainult vahekokkuvõtte õhtul', async () => {
+    const { countsAtHearing, HEARING_CHECKPOINTS } = await import('../../src/rules/forecast');
+    const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [], leftAt: 480 };
+    // Päev 4: Dr. Kuuse lugu ja selts loevad kuulamisel.
+    const s = newGame();
+    s.day = 4;
+    runEvening(root, s, DAYS[3], r);
+    const buttons = [...root.querySelectorAll<HTMLElement>('.ra')];
+    expect(buttons.length).toBeGreaterThan(0);
+    for (const b of buttons) {
+      const a = DAYS[3].resistance!.find((x) => x.id === b.dataset.a)!;
+      expect(!!b.querySelector('.ra-hearing'), a.id).toBe(countsAtHearing(a));
+    }
+    expect($('.aw-hint')!.textContent).toContain('🏛 märgiga tegevused loevad Riigikogu kuulamisel.');
+    expect($('.aw-outlook')).toBeNull();
+    // Vahekokkuvõtte õhtul räägib Maie; ilma liitlaste ja tõenditeta on seis kaugel.
+    root.innerHTML = '';
+    const d = HEARING_CHECKPOINTS[0];
+    const late = newGame();
+    late.day = d;
+    runEvening(root, late, DAYS[d - 1], r);
+    expect($('.aw-outlook.far')!.textContent).toMatch(/^Maie: „Postkontoris/);
+  });
+
   it('pärast tööd: tunnid näha, valik võtab aega ja mis ei mahu, on keelatud', () => {
     const s = newGame();
     const day = DAYS.find((d) => d.day === 15)!;
