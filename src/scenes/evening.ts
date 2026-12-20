@@ -1,3 +1,4 @@
+import { DAYS } from '../content/days';
 import type { DayContent, Mood, ResistanceAction } from '../content/types';
 import { soundButton } from './sound';
 import { familySvg } from '../art/family';
@@ -166,7 +167,9 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       famEl.innerHTML = [
         `<div>${esc(t('evening.partner', { state: f.hungry ? t('evening.hungry') : t('evening.ok') }))}</div>`,
         `<div>${esc(t('evening.child', { state: f.childSick ? t('evening.sick') : f.cold ? t('evening.cold') : t('evening.ok') }))}</div>`,
-        `<div>${esc(t('evening.burnout'))} <meter min="0" max="100" low="50" high="80" optimum="0" value="${s.burnout}"></meter> ${s.burnout}%</div>`,
+        `<div>${esc(t('evening.burnout'))} <meter min="0" max="100" low="50" high="80" optimum="0" value="${s.burnout}"></meter> ${s.burnout}%${
+          day.day < DAYS.length ? ` <span class="burn-next">${esc(t('evening.burnoutTomorrow', { n: burnoutTomorrow() }))}</span>` : ''
+        }</div>`,
       ].join('');
       const stat = (label: string, help: Parameters<typeof t>[0]) => `<div class="rs"><div>${label}</div><small>${esc(t(help))}</small></div>`;
       resEl.innerHTML =
@@ -202,6 +205,13 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
         render();
       }),
     );
+
+    /** Homne hommikune läbipõlemine nende valikutega: sama arveldus seisu koopia peal (tööpäeva väsimus, pere, puhkus). */
+    function burnoutTomorrow(): number {
+      const copy = structuredClone(s);
+      settleEvening(copy, day, r, choice, chosenActions);
+      return copy.burnout;
+    }
 
     scene.querySelector('.btn-journal')?.addEventListener('click', () => openJournal(scene, s));
 

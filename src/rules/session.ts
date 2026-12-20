@@ -689,7 +689,13 @@ export class DaySession {
     return g.remark;
   }
 
+  /** Sama tõend (sama `evidenceId`, nt mitu MegaÄpi väljatrükki) läheb kausta üks kord. */
+  hasEvidence(evidenceId?: string): boolean {
+    return !!evidenceId && this.s.flags.includes(`toend:${evidenceId}`);
+  }
+
   collectEvidence(title: string, evidenceId?: string): void {
+    if (this.hasEvidence(evidenceId)) return;
     applyEffects(this.s, { evidence: 1, flag: evidenceId ? `toend:${evidenceId}` : undefined });
     this.spend(COST.evidence);
     this.result.log.push(t('desk.evidenceLog', { title }));

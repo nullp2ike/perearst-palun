@@ -910,7 +910,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
               }</div>`,
           )
           .join('')}</div>
-        ${d.evidence ? `<button class="btn btn-evidence">${esc(t('desk.copyEvidence'))}</button>` : ''}
+        ${d.evidence ? (ses.hasEvidence(d.evidenceId) ? `<button class="btn btn-evidence" disabled>${esc(t('desk.alreadyCopied'))}</button>` : `<button class="btn btn-evidence">${esc(t('desk.copyEvidence'))}</button>`) : ''}
       </div>`);
       const spot = docSpot(i);
       node.style.left = `${spot.left}px`;
@@ -922,7 +922,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const evBtn = node.querySelector('.btn-evidence') as HTMLButtonElement | null;
       evBtn?.addEventListener('click', () => {
         // Lahkumise animatsiooni ajal (otsus tehtud) või järgmise patsiendi ajal ei saa enam kopeerida.
-        if (busy || !current || !current.documents.includes(d)) return;
+        if (busy || !current || !current.documents.includes(d) || ses.hasEvidence(d.evidenceId)) return;
         ses.collectEvidence(d.title, d.evidenceId);
         evBtn.disabled = true;
         evBtn.textContent = t('desk.copied');

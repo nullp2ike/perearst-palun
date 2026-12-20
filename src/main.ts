@@ -106,14 +106,23 @@ async function play(s: GameState, persist = true) {
   if (s.shownEnding) return finish(s.shownEnding, true);
   while (s.day <= DAYS.length) {
     const day = DAYS[s.day - 1];
-    if (persist) saveSnapshot(s);
-    // Igal päeval oma lugu (stiil loo etapi järgi); laua taga vaiksemalt, et tekst jääks põhiliseks.
-    music(dayStyle(day.day), day.day, 0.85);
-    await runMorning(stage, day);
-    const audited = await auditIfNeeded(s, store);
-    if (audited) return finish(audited);
-    music(dayStyle(day.day), day.day, 0.6);
-    const result = await runDesk(stage, s, day, getScale);
+    // Lõpetatud päev, mille õhtu jäi pooleli (leht laeti õhtuekraanil uuesti): päeva ei mängita uuesti.
+    let result = s.pendingEvening;
+    delete s.pendingEvening;
+    if (!result) {
+      if (persist) saveSnapshot(s);
+      // Päeva algus salvestatakse kohe: ka esimesel päeval saab pärast lehe uuesti laadimist jätkata.
+      store(s);
+      // Igal päeval oma lugu (stiil loo etapi järgi); laua taga vaiksemalt, et tekst jääks põhiliseks.
+      music(dayStyle(day.day), day.day, 0.85);
+      await runMorning(stage, day);
+      const audited = await auditIfNeeded(s, store);
+      if (audited) return finish(audited);
+      music(dayStyle(day.day), day.day, 0.6);
+      result = await runDesk(stage, s, day, getScale);
+      // Päev on läbi: õhtuekraanil lehe uuesti laadimine näitab sama õhtut, mitte sama päeva uuesti.
+      store({ ...s, pendingEvening: result });
+    }
     music('evening', day.day, 0.9);
     // Õhtu tulemus salvestatakse kohe (järgmise päeva algusena või lõpuna):
     // lehe uuesti laadimine ööekraanil ei lase päeva uuesti mängida.

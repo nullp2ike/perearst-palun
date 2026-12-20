@@ -2,6 +2,7 @@ import type { Answer } from '../rules/hearing';
 import type { Diagnosis, Effects, Stamp } from '../content/types';
 import type { ConditionId } from '../content/mentalHealth';
 import type { Difficulty } from '../rules/difficulty';
+import type { DayResult } from '../rules/session';
 
 export interface FamilyState {
   hungry: number; // päevi järjest söömata
@@ -86,6 +87,8 @@ export interface GameState {
   seenConditions: ConditionId[];
   /** Päevade lõpuseisud kuu graafiku jaoks; vanadel salvestustel puudub. */
   log?: DayLog[];
+  /** Laua päev on läbi, õhtu on pooleli: päeva tulemus (lehe uuesti laadimine näitab sama õhtut). */
+  pendingEvening?: DayResult;
   /** Päevad, mille hommikul oli Tervisekassa audit (ka mängu lõpetanud audit); vanadel salvestustel puudub. */
   auditDays?: number[];
   /** Pooleli auditi senised vastused (salvestatakse kohe, et lehe uuesti laadimine ei laseks vastust muuta). */
