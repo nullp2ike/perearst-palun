@@ -12,8 +12,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps webkit chromium
+      - run: npx playwright install --with-deps webkit
+      - name: Regression test WITHOUT the fix (expected to fail)
+        run: LAYOUT_BROWSER=webkit npx vitest run --config vitest.layout.config.ts -t "patsiendi sisenemine" || echo "FAILED AS EXPECTED"
+      - run: cp src/style.fixed.css src/style.css
+      - name: Regression test WITH the fix
+        run: LAYOUT_BROWSER=webkit npx vitest run --config vitest.layout.config.ts -t "patsiendi sisenemine"
       - run: (npx vite --port 5199 > /tmp/vite.log 2>&1 &) && sleep 5
       - run: BR=webkit node probe/real.cjs 390 844 2 || true
-      - run: BR=webkit node probe/real.cjs 1280 760 2 || true
-      - run: BR=chromium node probe/real.cjs 390 844 2 || true
