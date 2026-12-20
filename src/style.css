@@ -124,7 +124,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .sil { position: absolute; bottom: -8%; width: 26%; height: 60%; background: #61766a; border-radius: 45% 45% 10% 10% / 30% 30% 6% 6%; filter: blur(1.6px); }
 .sil::before { content: ''; position: absolute; left: 50%; bottom: 96%; width: 62%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: inherit; }
 .portrait { position: absolute; left: 50%; bottom: 0; width: 230px; height: 276px; transform: translateX(-50%); transition: transform .45s, opacity .45s; }
-.portrait.enter { animation: enter .5s ease-out; }
+/* Sisenemine käib ainult kaadrite järgi. Üleminek on lahkumise jaoks: kui `.leave` eemaldatakse järgmise patsiendi
+   tulekul, ei tohi see käivituda (WebKit jooksutas seda kaadrite kõrval ja patsient libises sisse kaks korda). */
+.portrait.enter { animation: enter .5s ease-out; transition: none; }
 .portrait.leave { transform: translateX(160%); opacity: 0; }
 /* Patsiendi liikumine: aeglane ja väike. */
 .pt-breathe, .pt-tremble { transform-box: fill-box; transform-origin: 50% 100%; }

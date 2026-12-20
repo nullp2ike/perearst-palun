@@ -347,6 +347,37 @@ describe('kontroll leiab vead', () => {
   });
 });
 
+describe('patsiendi sisenemine', () => {
+  // Lahkumise üleminek (.leave) käivitus WebKitis ka järgmise patsiendi tulekul, sisenemise kaadrite kõrval:
+  // kui kaadrid lõppesid, hüppas patsient tagasi ja libises teist korda sisse. Sisenemisel tohib käia ainult `enter`.
+  it('teine patsient tuleb sisse ühe animatsiooniga, lahkumise üleminekut ei käivitu', async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', 'et');`);
+    await ctx.addInitScript(MOUNT_JS);
+    const page = await ctx.newPage();
+    const anims = () => page.evaluate(`document.querySelector('.portrait').getAnimations().map((a) => a.constructor.name + ':' + (a.animationName || a.transitionProperty))`) as Promise<string[]>;
+    try {
+      await page.goto(base);
+      await page.waitForSelector('.scene.title .btn-new');
+      await mount(page, 'desk', 2);
+      await page.waitForSelector('.desk-scene', { state: 'attached' });
+      expect(await click(page, '.btn-next')).toBe(true);
+      expect(await anims()).toEqual(['CSSAnimation:enter']);
+      // Esimene patsient saadetakse ära: portree lahkub (.leave) ja tühjeneb.
+      await page.waitForFunction(`[...document.querySelectorAll('.stamp')].some((s) => !s.disabled)`);
+      expect(await click(page, '.stamp-keeldu')).toBe(true);
+      await page.waitForFunction(`document.querySelector('.portrait.leave') && !document.querySelector('.portrait svg')`, null, { timeout: 15000 });
+      await page.waitForFunction(`!document.querySelector('.btn-next').disabled`);
+      expect(await click(page, '.btn-next')).toBe(true);
+      expect(await anims()).toEqual(['CSSAnimation:enter']);
+      await page.waitForTimeout(250);
+      expect(await anims()).toEqual(['CSSAnimation:enter']);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 describe.concurrent('paigutus: miski ei jää lõigatuks ega kättesaamatuks', () => {
   for (const layout of WALKED)
     for (const lang of LANGS)
