@@ -66,14 +66,14 @@ describe('erilised päevad', () => {
     expect($('.dl-q')!.textContent).not.toContain(t('desk.dlPaper', { name: '' }).trim());
   });
 
-  it('Maie haige: õde on asendusõde ja uue aja hind on kahekordne', () => {
+  it('Maie haige: õde on asendusõde ja uue aja andmine võtab kaks korda kauem', () => {
     const d = dayOf('ode_haige');
     const s = newGame();
     s.day = d.day;
     runDesk(root, s, d, () => 1);
     expect($('.tb-twist')!.textContent).toContain('🤒');
     $<HTMLButtonElement>('.btn-waiting')!.click();
-    expect(root.textContent).toContain(t('reschedule.intro', { min: COST.triage * TWIST.sickTriageFactor }));
+    expect(root.textContent).toContain(t('reschedule.intro', { min: COST.triage * TWIST.sickRescheduleFactor }));
   });
 
   it('kontrollija: viga toob kohe trahvi ja kontrollija märkuse', () => {

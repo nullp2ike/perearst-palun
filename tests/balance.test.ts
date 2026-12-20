@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ARCS } from '../src/content/arcs';
 import { DAYS } from '../src/content/days';
 import { endingSpread, simulate, simulateHearing, sometimesRight, STRATEGIES } from '../src/sim/simulate';
-import { tallyVote, VOTE } from '../src/rules/vote';
+import { tallyVote, VOTE, voteEnding } from '../src/rules/vote';
 
 const byName = (prefix: string) => STRATEGIES.find((s) => s.name.startsWith(prefix))!;
 
@@ -93,6 +93,11 @@ describe('Riigikogu hääletus', () => {
 
   it('tõendeid koguv ja liitlasi leidnud veatu mängija võidab hääletuse', () => {
     expect(simulateHearing(activist, 'best').vote.kept).toBe(true);
+  });
+
+  // Puhas võit (mitte läbipõlenud) peab jääma parimale mängijale kättesaadavaks, ka erilised päevad arvesse võttes.
+  it('parim mängija saab puhta võidu, mitte läbipõlenud võidu', () => {
+    expect(voteEnding(activist, simulateHearing(activist, 'best').vote)).toBe('piirang_jaab');
   });
 
   // Kuulamine peab jääma pingeliseks: ka parim mängija jõuab enamuseni alles teisel poolel ja ei saa endale lubada palju vigu.

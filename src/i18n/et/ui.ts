@@ -508,7 +508,7 @@ export const ui = {
   'twist.elekter.back': 'Tuled läksid põlema! Elekter on tagasi ja digilugu töötab jälle.',
   'twist.elekter.log': 'Kell 12 tuli elekter tagasi.',
   'twist.ode_haige.title': '🤒 Maie on haige',
-  'twist.ode_haige.text': 'Maie helistas hommikul: palavik. Päevaks tuleb agentuurist asendusõde, kes patsiente ei tunne. Uue aja andmine võtab kaks korda kauem, vererõhu ja palaviku mõõdad ise (+{extra} min) ja agentuur küsib päeva eest {fee} €.',
+  'twist.ode_haige.text': 'Maie helistas hommikul: palavik. Päevaks tuleb agentuurist asendusõde, kes patsiente ei tunne. Ootesaalis istujale uue aja andmine võtab kaks korda kauem ja agentuur küsib päeva eest {fee} €.',
   'twist.ode_haige.badge': 'Maie on haige',
   'twist.ode_haige.log': 'Maie oli haige. Asendusõde agentuurist maksis {fee} €.',
   'twist.kontroll.title': '🕵️ Tervisekassa kontrollija',

@@ -9,7 +9,7 @@ import type { Twist } from '../content/types';
 /** Erilise päeva selgitus hommikuses teates (numbrid tulevad reeglitest). */
 export function twistText(tw: Twist): string {
   if (tw === 'elekter') return t('twist.elekter.text', { min: TWIST.paperCard });
-  if (tw === 'ode_haige') return t('twist.ode_haige.text', { extra: TWIST.sickToolExtra, fee: TWIST.agencyFee });
+  if (tw === 'ode_haige') return t('twist.ode_haige.text', { fee: TWIST.agencyFee });
   return t('twist.kontroll.text', { fine: TWIST.inspectorFine, risk: TWIST.inspectorRisk, clean: -TWIST.cleanAudit });
 }
 

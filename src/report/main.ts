@@ -24,13 +24,13 @@ import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
 import { HEARING_DAY } from '../rules/hearing';
 import { VOTE } from '../rules/vote';
 import { countsAtHearing, forecastVote, HEARING_CHECKPOINTS, HEARING_FAR } from '../rules/forecast';
-import { SICK_TOOLS, TWIST, TWIST_ICON } from '../rules/twist';
+import { TWIST, TWIST_ICON } from '../rules/twist';
 import type { Twist } from '../content/types';
 
 /** Erilise päeva reeglid kaardi jaoks (numbrid tulevad reeglitest). */
 const TWIST_SUMMARY: Record<Twist, string> = {
   elekter: `power cut until ${fmtClock(TWIST.powerBackAt)}: the health record is down and each patient's paper file takes ${TWIST.paperCard} min to fetch (no insurance check on paper); the desk is dimmed and a message says when the power is back`,
-  ode_haige: `Maie is off sick, an agency nurse covers: no nurse hints, phone interpreter, rescheduling and walk-in decisions take ${TWIST.sickTriageFactor}× as long, ${SICK_TOOLS.join(' and ')} take +${TWIST.sickToolExtra} min, the agency charges ${TWIST.agencyFee} € (own ledger line) and the day adds +${TWIST.sickBurnout} burnout`,
+  ode_haige: `Maie is off sick, an agency nurse covers: no nurse hints, phone interpreter, rescheduling a waiting patient takes ${TWIST.sickRescheduleFactor}× as long, the agency charges ${TWIST.agencyFee} € (own ledger line) and the day adds +${TWIST.sickBurnout} burnout`,
   kontroll: `Tervisekassa inspector in the room: every visit mistake costs ${TWIST.inspectorFine} € from the first one and adds +${TWIST.inspectorRisk} audit risk; a day without visit mistakes lowers audit risk by ${-TWIST.cleanAudit}`,
 };
 import { simulate, STRATEGIES } from '../sim/simulate';

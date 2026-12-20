@@ -4,7 +4,7 @@ import { DAYS } from '../src/content/days';
 import type { DayContent, PatientCase } from '../src/content/types';
 import { COST, DaySession } from '../src/rules/session';
 import { ledger } from '../src/rules/evening';
-import { SICK_TOOLS, TWIST, TWISTS } from '../src/rules/twist';
+import { TWIST, TWISTS } from '../src/rules/twist';
 import { NURSE } from '../src/rules/economy';
 import { newGame } from '../src/state/gameState';
 import { t } from '../src/i18n';
@@ -28,10 +28,6 @@ describe('erilised päevad: sisu', () => {
   it('Maie haigus on enne päeva, mil ta võib MegaKliinikusse minna', () => {
     const leaves = DAYS.find((d) => d.calls.some((c) => [...c.options.map((o) => o.effects), c.ignore.effects].some((e) => e?.flag === 'maie_lahkus')))!;
     expect(dayOf('ode_haige').day).toBeLessThan(leaves.day);
-  });
-
-  it('haige õe päeval on õe tavalised mõõtmised olemas', () => {
-    for (const tool of SICK_TOOLS) expect(dayOf('ode_haige').tools).toContain(tool);
   });
 
   it('elekter tuleb tagasi enne vastuvõtu lõppu', () => {
@@ -81,16 +77,16 @@ describe('elektrikatkestus', () => {
 });
 
 describe('Maie on haige', () => {
-  it('laua taga on asendusõde: uus aeg võtab kaks korda kauem, mõõtmine kauem, tõlgib telefon', () => {
+  it('laua taga on asendusõde: uus aeg võtab kaks korda kauem, muu aeg ei muutu, tõlgib telefon', () => {
     const d = dayOf('ode_haige');
     const { ses } = session(d);
     expect(ses.nurseAway).toBe(true);
     expect(ses.maieLeft).toBe(false);
-    expect(ses.triageCost).toBe(COST.triage * TWIST.sickTriageFactor);
+    expect(ses.rescheduleCost).toBe(COST.triage * TWIST.sickRescheduleFactor);
     ses.next();
     let before = ses.minute;
     ses.useTool('vererohk');
-    expect(ses.minute - before).toBe(COST.tool + TWIST.sickToolExtra);
+    expect(ses.minute - before).toBe(COST.tool);
     before = ses.minute;
     ses.useTool('stetoskoop');
     expect(ses.minute - before).toBe(COST.tool);
@@ -114,7 +110,7 @@ describe('Maie on haige', () => {
   it('tavapäeval on Maie tööl', () => {
     const { ses } = session(DAYS.find((d) => d.day === 13)!);
     expect(ses.nurseAway).toBe(false);
-    expect(ses.triageCost).toBe(COST.triage);
+    expect(ses.rescheduleCost).toBe(COST.triage);
     expect(ses.finish().agencyFee).toBeUndefined();
   });
 });

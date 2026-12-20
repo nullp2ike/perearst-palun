@@ -517,7 +517,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const m = modal(
         scene,
         `<div class="waiting-room"><h2>${esc(t('reschedule.title'))}</h2>
-          <p class="rb-sub">${esc(t('reschedule.intro', { min: ses.triageCost }))}</p>
+          <p class="rb-sub">${esc(t('reschedule.intro', { min: ses.rescheduleCost }))}</p>
           <ol class="wr-list"></ol>
           <button class="btn btn-close">${esc(t('reschedule.close'))}</button></div>`,
         'rules-modal',
@@ -617,7 +617,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
          <div class="walkin-body"><div class="walkin-face">${patientSvg(p.look, { mood: moodOf(p) })}</div>
          <div><div class="walkin-who">${esc(t('walkin.nurseSays', { nurse }))}</div><p class="call-text">${esc(w.triage)}</p></div></div>
          <p class="walkin-status">${esc(t('walkin.status', { clock: fmtClock(ses.minute), n: queue.length }))}</p>
-         <div class="call-opts"><button class="btn" data-c="vastu">${esc(t('walkin.accept', { min: ses.triageCost }))}</button><button class="btn" data-c="aeg">${esc(t('walkin.book'))}</button></div></div>`,
+         <div class="call-opts"><button class="btn" data-c="vastu">${esc(t('walkin.accept', { min: COST.triage }))}</button><button class="btn" data-c="aeg">${esc(t('walkin.book'))}</button></div></div>`,
         'phone-modal walkin-modal',
       );
       m.box.querySelectorAll<HTMLButtonElement>('[data-c]').forEach((b) =>

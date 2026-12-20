@@ -62,7 +62,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 - Days 11–18: MegaKliinik opens a branch across the street, the Oligarch's newspaper runs a smear piece, poaching of list patients, a GP association meeting.
 - Day 11 onward: **computer work**. Visits end at 15:00, then the doctor answers PADI messages (renewals, photos, questions, an occasional emergency) or invites the patient in; from day 13 the **E-KONSULT** stamp asks a specialist without a waiting list. Overtime after 16:00 raises burnout (see CONTENT.md).
 - Day 15 onward: the Tervisekassa **TI-abi** pilot (AI assistant): useful to a doctor who checks it, harmful to MegaKliinik's unqualified „health assistant" who confirms it blindly (see CONTENT.md).
-- **Special days** break the routine once each: a power cut on day 9 (no health record until noon, paper files from the archive), Maie off sick on day 14 (agency nurse, slower triage, extra cost) and a Tervisekassa inspector in the room on day 18 (every mistake fined at once, a clean day lowers audit risk). See CONTENT.md.
+- **Special days** break the routine once each: a power cut on day 9 (no health record until noon, paper files from the archive), Maie off sick on day 14 (agency nurse, slower rescheduling, extra cost) and a Tervisekassa inspector in the room on day 18 (every mistake fined at once, a clean day lowers audit risk). See CONTENT.md.
 - Days 19–25: Flu epidemic (volume), the whistleblower nurse arc, the Riigikogu committee hearing.
 - Days 26–30: **Riigikogu vote** on lifting the ownership restriction — the outcome depends on allies + evidence + media + list size.
 

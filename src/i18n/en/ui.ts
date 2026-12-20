@@ -509,7 +509,7 @@ export const ui: Record<keyof typeof source, string> = {
   'twist.elekter.back': 'The lights are on! The power is back and the health record works again.',
   'twist.elekter.log': 'The power came back at 12:00.',
   'twist.ode_haige.title': '🤒 Maie is off sick',
-  'twist.ode_haige.text': 'Maie phoned this morning: she has a temperature. An agency nurse is covering for the day, and she doesn’t know the patients. New appointments take twice as long, you take blood pressure and temperature yourself (+{extra} min) and the agency charges €{fee} for the day.',
+  'twist.ode_haige.text': 'Maie phoned this morning: she has a temperature. An agency nurse is covering for the day, and she doesn’t know the patients. Giving a waiting patient a new appointment takes twice as long, and the agency charges €{fee} for the day.',
   'twist.ode_haige.badge': 'Maie is off sick',
   'twist.ode_haige.log': 'Maie was off sick. The agency nurse cost €{fee}.',
   'twist.kontroll.title': '🕵️ Health Insurance Fund inspector',

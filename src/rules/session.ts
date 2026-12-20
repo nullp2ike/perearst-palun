@@ -12,7 +12,7 @@ import { caseTopics, type RuleTopic } from '../content/ruleTopics';
 import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
 import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
-import { SICK_TOOLS, TWIST } from './twist';
+import { TWIST } from './twist';
 import { canInvite, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
@@ -352,7 +352,7 @@ export class DaySession {
     if (!p) return undefined;
     const w = p.walkIn!;
     this.waitingWalkIns.shift();
-    this.spend(this.triageCost);
+    this.spend(COST.triage);
     if (choice === 'vastu') {
       this.queue.unshift(p);
       this.result.log.push(t('walkin.acceptLog', { name: p.name }));
@@ -409,7 +409,7 @@ export class DaySession {
     const p = this.queue[index];
     if (!p) return undefined;
     this.queue.splice(index, 1);
-    this.spend(this.triageCost);
+    this.spend(this.rescheduleCost);
     if (this.isAcute(p)) {
       this.result.unseen++;
       this.s.month.violations++;
@@ -490,7 +490,7 @@ export class DaySession {
     if (!this.current || this.message || this.usedTools.has(tool)) return undefined;
     this.usedTools.add(tool);
     const negative = RAPID_NEGATIVE[tool];
-    this.spend((negative ? COST.rapidTest : COST.tool) + (this.day.twist === 'ode_haige' && SICK_TOOLS.includes(tool) ? TWIST.sickToolExtra : 0));
+    this.spend(negative ? COST.rapidTest : COST.tool);
     const result = this.current.exam?.[tool] ?? negative;
     if (result?.fact) this.learned.add(result.fact);
     return { result };
@@ -526,9 +526,9 @@ export class DaySession {
     return this.maieLeft || this.day.twist === 'ode_haige';
   }
 
-  /** Uue aja andmine või ilma ajata tulija otsus (asendusõega kauem). */
-  get triageCost(): number {
-    return COST.triage * (this.day.twist === 'ode_haige' ? TWIST.sickTriageFactor : 1);
+  /** Ootesaalis istujale uue aja andmine (asendusõega kauem). */
+  get rescheduleCost(): number {
+    return COST.triage * (this.day.twist === 'ode_haige' ? TWIST.sickRescheduleFactor : 1);
   }
 
   /** Elektrikatkestuse päev ja elekter pole veel tagasi. */
