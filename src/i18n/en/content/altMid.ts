@@ -22,7 +22,7 @@ export const altMid: Record<keyof typeof source, string> = {
   'a11.merilin.reply.kinnita': 'Thank you! Maybe I’ll come back after all. Once the gym sessions run out.',
 
   'a12.kristo.wants': 'sick note',
-  'a12.kristo.lines.0.text': 'Hello… everything hurts. Even my hair. The fever came up last night.',
+  'a12.kristo.lines.0.text': 'Hello… everything hurts. Even my eyeballs. The fever came up last night.',
   'a12.kristo.lines.1.text': 'A colleague at the office coughed for two days straight. He said it was an allergy. An allergy to Christmas presents.',
   'a12.kristo.documents.1.reason': 'Fever, muscle aches',
   'a12.kristo.exam.kraadiklaas.result': '38.6 °C',

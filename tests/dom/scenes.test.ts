@@ -273,7 +273,7 @@ describe('lauastseen', () => {
     root.querySelectorAll<HTMLButtonElement>('.call-opts [data-i]')[call.options.findIndex((o) => o.endsDay)].click();
     $('.btn-hang')!.click();
     expect($('.portrait')!.innerHTML).toBe('');
-    expect(dialogText()).toContain('Maie paneb ukse lukku');
+    expect(dialogText()).toContain('Ukse panen ise lukku');
     expect($('.btn-next')!.textContent).toMatch(/lõpeta päev/);
     $('.btn-next')!.click();
     const r = await done;

@@ -172,7 +172,7 @@ export const d12 = {
   'd12.oie.wants': 'vererõhurohu retsept',
   'd12.oie.walkIn.triage': 'Proua Õie Kaljurand, 74, ilma ajata. Tuli ainult vererõhurohu retsepti pärast, ütleb ise. Muuseas köhib eilsest, mõõtsin palavikku: 38,6. Trepist üles tulles pidi kaks korda puhkama. Ütleb, et köha pole hullu ja ta võib ka järgmisel nädalal tulla.',
   'd12.oie.walkIn.wrongReason': 'Proua Kaljurand köhis eilsest, palavik 38,6 ja trepil õhupuudus: äge haigestumine. Ta pidi saama arsti juurde samal päeval, ükskõik mille pärast ta ise ütles, et tuli.',
-  'd12.oie.walkIn.bookedReply': 'Järgmisel nädalal? Hästi, kullake. Mul on aega küll. Köha läheb ehk niikuinii üle.',
+  'd12.oie.walkIn.bookedReply': 'Järgmisel tööpäeval? Hästi, kullake. Mul on aega küll. Köha läheb ehk niikuinii üle.',
   'd12.oie.lines.0.text': 'Tere, doktor. Ma tulin ainult retsepti pärast, ei taha teid kauaks kinni pidada.',
   'd12.oie.lines.1.text': 'Köha? See on talvel ikka. Selle pärast ma teid tülitama ei hakka.',
   'd12.oie.documents.1.drug': 'Enalapriil 10 mg',

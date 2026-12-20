@@ -315,7 +315,7 @@ export const day05: DayContent = {
       topic: t('d5.calls.0.topic'),
       text: t('d5.calls.0.text'),
       options: [
-        { label: t('d5.calls.0.options.0.label'), reply: t('d5.calls.0.options.0.reply'), ending: 'loobusid' },
+        { label: t('d5.calls.0.options.0.label'), reply: t('d5.calls.0.options.0.reply'), ending: 'loobusid', effects: { money: 85000 } },
         { label: t('d5.calls.0.options.1.label'), reply: t('d5.calls.0.options.1.reply'), effects: { flag: 'loobumine_kaalumisel', auditRisk: 5 } },
         { label: t('d5.calls.0.options.2.label'), reply: t('d5.calls.0.options.2.reply'), effects: { flag: 'keeldus_loobumast', burnout: -5 } },
       ],

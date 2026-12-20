@@ -14,7 +14,7 @@ export const en: Record<keyof typeof source, string> = {
   'tanel.note_hoiatatud': 'Tanel from MegaClinic sent the boy to the doctor on duty. The doctor listened to his chest: pneumonia, not an ear infection. The child got the right treatment in time.',
   'tanel.note_usub': 'MegaClinic ad in the newspaper: “Yesterday our MegaDoc AI approved 1,200 treatment recommendations. Waiting time: 0 minutes.”',
   'tanel.d22.wants': 'sick note extension',
-  'tanel.d22.lines.0': 'Hello. The day before yesterday I went to MegaClinic, you get in straight away there. A young man typed what I said into a tablet computer and the machine said it’s a virus. Here’s the printout.',
+  'tanel.d22.lines.0': 'Hello. The day before yesterday I went to MegaClinic, you get in straight away there. A young man typed what I said into an iPad and the machine said it’s a virus. Here’s the printout.',
   'tanel.d22.lines.1': 'But I can’t get up the stairs any more. *out of breath* Can a virus go on this long?',
   'tanel.d22.doc.title': 'MegaDoc AI assessment',
   'tanel.d22.doc.dxLabel': 'Assessment',

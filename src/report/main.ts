@@ -119,7 +119,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     const names: Record<string, string> = { money: '€', burnout: 'burnout', listSize: 'list', auditRisk: 'audit', evidence: 'evidence', allies: 'allies', budget: 'budget' };
     return Object.entries(e)
       .filter(([k]) => k !== 'flag')
-      .map(([k, v]) => `<span class="${(k === 'burnout' || k === 'auditRisk') === (Number(v) > 0) ? 'neg' : 'pos'}">${esc(names[k] ?? k)} ${Number(v) > 0 ? '+' : '−'}${Math.abs(Number(v))}</span>`)
+      .map(([k, v]) => k === 'childSick' ? '<span class="neg">Mia ill</span>' : `<span class="${(k === 'burnout' || k === 'auditRisk') === (Number(v) > 0) ? 'neg' : 'pos'}">${esc(names[k] ?? k)} ${Number(v) > 0 ? '+' : '−'}${Math.abs(Number(v))}</span>`)
       .join(' ');
   };
   const face = (c: PatientCase | Arc) => `<span class="face">${patientSvg(c.look, { mood: moodOf(c) })}</span>`;

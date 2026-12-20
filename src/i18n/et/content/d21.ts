@@ -180,7 +180,7 @@ export const d21 = {
   'd21.aavo.wants': 'midagi kõrvetiste vastu',
   'd21.aavo.walkIn.triage': 'Mees, Aavo Rohtla, 61, ilma ajata. Istub ootesaalis, käsi rinnal, otsaesine märg, kahvatu. Ütleb, et need on kõrvetised, sõi hommikul rasvast, ja ootab rahulikult, kuni ajaga inimesed on läbi.',
   'd21.aavo.walkIn.wrongReason': 'Valu rinnus, higine ja kahvatu: elu võib olla ohus. Sellist inimest ei saadeta ootama ega koju.',
-  'd21.aavo.walkIn.bookedReply': 'Hästi, ma tulen siis… nädala pärast. Ma vist istun enne natuke autos, enne kui sõidan.',
+  'd21.aavo.walkIn.bookedReply': 'Hästi, ma tulen siis… järgmisel tööpäeval. Ma vist istun enne natuke autos, enne kui sõidan.',
   'd21.aavo.lines.0.text': 'Pole midagi, doktor. Kõrvetised. Ma sõin hommikul seapekki.',
   'd21.aavo.lines.1.text': 'Valu läheb vasakusse kätte ka, aga see on vist sellest, et ma eile lund rookisin.',
   'd21.aavo.lines.1.factLabel': 'Valu kiirgub vasakusse kätte',

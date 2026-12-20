@@ -173,7 +173,7 @@ export const d12: Record<keyof typeof source, string> = {
   'd12.oie.wants': 'blood pressure prescription',
   'd12.oie.walkIn.triage': 'Mrs Õie Kaljurand, 74, walk-in. Says she’s only come for her blood pressure prescription. She’s been coughing since yesterday, by the way; I took her temperature: 38.6. She had to stop twice for a rest on the way up the stairs. Says the cough is nothing and she can just as well come next week.',
   'd12.oie.walkIn.wrongReason': 'Mrs Kaljurand had been coughing since yesterday, with a temperature of 38.6 and breathlessness on the stairs: an acute illness. She needed to see a doctor the same day, whatever she said she’d come for.',
-  'd12.oie.walkIn.bookedReply': 'Next week? All right, dear. I’ve got plenty of time. The cough will probably clear up anyway.',
+  'd12.oie.walkIn.bookedReply': 'The next working day? All right, dear. I’ve got plenty of time. The cough will probably clear up anyway.',
   'd12.oie.lines.0.text': 'Hello, doctor. I’ve only come for my prescription, I won’t keep you long.',
   'd12.oie.lines.1.text': 'The cough? Oh, that’s just winter. I wouldn’t bother you with that.',
   'd12.oie.documents.1.drug': 'Enalapril 10 mg',

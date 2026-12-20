@@ -105,7 +105,7 @@ export const d9: Record<keyof typeof source, string> = {
   'd9.eveningNote': 'Nurse Maie: “The first day after the holidays is always like this. Dr Kuusk used to say Christmas comes twice: once at home and once here.”',
   'd9.heiki.wants': 'driver’s medical certificate (B)',
   'd9.heiki.walkIn.triage': 'Man, Heiki Raadik, 51. Wants a driver’s medical certificate, category B. Says it’s very urgent: his old certificate is valid for another three weeks, but his wife told him to get all his paperwork in order before New Year. No complaints, blood pressure 134/86.',
-  'd9.heiki.walkIn.bookedReply': 'Within five days? Oh, all right. But give me a morning slot. I’m not sitting here half the day again.',
+  'd9.heiki.walkIn.bookedReply': 'The next working day? Oh, all right. But give me a morning slot. I’m not sitting here half the day again.',
   'd9.heiki.lines.0.text': 'Hello. Driver’s medical certificate. Category B. It’s a five-minute job.',
   'd9.heiki.lines.1.text': 'I’ve got my glasses on, my blood pressure’s normal, my father drove till he was eighty.',
   'd9.heiki.documents.1.title': 'Driver’s medical certificate application',

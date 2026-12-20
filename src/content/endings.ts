@@ -3,6 +3,8 @@ export interface Ending {
   title: string;
   text: string;
   good?: boolean;
+  /** Mäng lõppes enne kuu lõppu ja arst lahkus praksisest: tegelaste saatused (mis eeldavad, et arst jäi) jäävad ära. */
+  early?: true;
   /** Teksti variandid: esimene, mille lipp on seatud, asendab `text`. */
   variants?: { flag: string; text: string }[];
 }
@@ -18,27 +20,33 @@ export function endingVariant(e: Ending, flags: string[]): string | undefined {
 
 export const ENDINGS: Record<string, Ending> = {
   pankrot: {
+    early: true,
     title: t('endings.pankrot.title'),
     text: t('endings.pankrot.text'),
   },
   labipolemine: {
+    early: true,
     title: t('endings.labipolemine.title'),
     text: t('endings.labipolemine.text'),
   },
   litsents: {
+    early: true,
     title: t('endings.litsents.title'),
     text: t('endings.litsents.text'),
     variants: [{ flag: 'audit_altkaemaks', text: t('endings.litsents.text_altkaemaks') }],
   },
   pere_lahkus: {
+    early: true,
     title: t('endings.pere_lahkus.title'),
     text: t('endings.pere_lahkus.text'),
   },
   nimistu_kadunud: {
+    early: true,
     title: t('endings.nimistu_kadunud.title'),
     text: t('endings.nimistu_kadunud.text'),
   },
   loobusid: {
+    early: true,
     title: t('endings.loobusid.title'),
     text: t('endings.loobusid.text'),
   },

@@ -19,7 +19,7 @@ import { DAYS } from '../content/days';
 import { foreignLanguage } from '../content/helpers';
 import { type RuleTopic, TOPIC_ORDER, topicLabel, topicsOf } from '../content/ruleTopics';
 import type { GameState } from '../state/gameState';
-import { bringToFront, clockWords, el, esc, fmtClock, fmtMoney, fmtDate, isMobile, makeDraggable, modal } from '../ui';
+import { bringToFront, clockWords, el, esc, fmtClock, fmtMoney, fmtDate, isMobile, makeDraggable, modal, SIDEWAYS_QUERY } from '../ui';
 import { t } from '../i18n';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
@@ -265,11 +265,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     // ---------- Kell ----------
     let last = performance.now();
+    // Külili telefonis katab mängu „keera telefon püsti" (style.css #rotate): kell seisab, kuni mängu ei näe.
+    const sideways = typeof matchMedia === 'function' ? matchMedia(SIDEWAYS_QUERY) : undefined;
     const tick = (now: number) => {
       // Taustakaardil peatub requestAnimationFrame: tagasi tulles ei hüppa kell edasi.
       const dt = Math.min((now - last) / 1000, 0.25);
       last = now;
-      if (!paused) handle(ses.advance(dt * ses.clockSpeed));
+      if (!paused && !sideways?.matches) handle(ses.advance(dt * ses.clockSpeed));
       hud();
       setRinging(!finished && phone.classList.contains('ringing'));
       if (!finished) raf = requestAnimationFrame(tick);
@@ -874,6 +876,23 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       return { left: 24 + (i % 2) * 290 + Math.floor(i / 2) * 40, top: 158 + Math.floor(i / 2) * 190 + (i % 2) * 18 };
     }
 
+    /**
+     * Paber ei tohi algul jääda vahendite, templite või kirja riba alla: neid ei saa klõpsuga ette tuua (teise paberi
+     * saab). Liiga madalale jääv paber tõuseb, kuni mahub riba kohale (võib siis teist paberit osaliselt katta).
+     */
+    function fitAboveTray(node: HTMLElement) {
+      const k = getScale() || 1;
+      const top0 = surface.getBoundingClientRect().top;
+      const bars = ['.tools', '.remote-bar', '.stampbar']
+        .map((sel) => scene.querySelector<HTMLElement>(sel))
+        .filter((b): b is HTMLElement => !!b && !b.classList.contains('hidden') && b.offsetHeight > 0);
+      if (!bars.length) return;
+      const limit = Math.min(...bars.map((b) => (b.getBoundingClientRect().top - top0) / k)) - 6;
+      // Telefonis on parema veeru kohal telefon ja digiloo nupp (vt docSpot).
+      const minTop = isMobile() && node.offsetLeft > surface.clientWidth / 2 - 10 ? 56 : 4;
+      if (node.offsetTop + node.offsetHeight > limit) node.style.top = `${Math.max(minTop, Math.floor(limit - node.offsetHeight))}px`;
+    }
+
     /** Lava kuju muutus: paigutuse vahetusel laotakse paberid uuesti, muidu tuuakse laualt välja jäänud tagasi. */
     function onStageResize(e: Event) {
       const changed = (e as CustomEvent<{ layoutChanged: boolean }>).detail?.layoutChanged;
@@ -882,6 +901,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           const p = docSpot(i);
           node.style.left = `${p.left}px`;
           node.style.top = `${p.top}px`;
+          fitAboveTray(node);
         }
         node.style.left = `${Math.max(0, Math.min(surface.clientWidth - 60, node.offsetLeft))}px`;
         node.style.top = `${Math.max(0, Math.min(surface.clientHeight - 40, node.offsetTop))}px`;
@@ -916,6 +936,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       node.style.left = `${spot.left}px`;
       node.style.top = `${spot.top}px`;
       surface.appendChild(node);
+      fitAboveTray(node);
       bringToFront(node);
       makeDraggable(node, surface, getScale);
       node.addEventListener('pointerdown', () => bringToFront(node));
@@ -1072,7 +1093,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       }, 1100 + confessions.length * 1800);
     }
 
-    function citation({ name, reason, fine }: Citation) {
+    function citation({ name, reason, fine, warningsLeft }: Citation) {
       if (day.twist === 'kontroll' && fine) {
         say('süsteem', t('twist.kontroll.noted'));
         const insp = scene.querySelector<HTMLElement>('.inspector');
@@ -1084,7 +1105,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       }
       const slip = el(`<div class="citation"><div class="ct-head">${esc(t('desk.citeHead', { kind: fine ? t('desk.citeFine') : t('desk.citeWarning') }))}</div>
         <div class="ct-body">${esc(t('desk.citePatient', { name }))}<br>${esc(reason)}</div>
-        <div class="ct-foot">${esc(fine ? t('desk.citeFineAmount', { fine }) : t('desk.citeWarningText'))}</div></div>`);
+        <div class="ct-foot">${esc(fine ? t('desk.citeFineAmount', { fine }) : warningsLeft === undefined ? t('desk.citeMessageWarningText') : warningsLeft ? t('desk.citeWarningsLeftText', { n: warningsLeft }) : t('desk.citeWarningText'))}</div></div>`);
       scene.appendChild(slip);
       const kill = () => slip.remove();
       slip.addEventListener('click', kill);

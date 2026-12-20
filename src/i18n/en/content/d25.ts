@@ -203,7 +203,7 @@ export const d25: Record<keyof typeof source, string> = {
   'd25.raissa.reply.kinnita': 'Thanks! Come on, Gran. …She says she’ll have a little rest on the stairs first.',
   'd25.elvi.wants': 'referral to an orthopaedist',
   'd25.elvi.walkIn.triage': 'Mrs Elvi Saarsoo, 69, no appointment and very annoyed. Her knee has hurt for three years. A neighbour told her MegaClinic gets you to an orthopaedist straight away, and now she’s demanding that you see her at once. No fever, the knee isn’t red or swollen, she’s walking the way she always does.',
-  'd25.elvi.walkIn.bookedReply': 'In five days?! I’ve waited three years, so five more days… Fine. But I’ll tell my neighbour you’ve got a queue too.',
+  'd25.elvi.walkIn.bookedReply': 'The next working day?! I’ve waited three years, so one more day… Fine. But I’ll tell my neighbour you’ve got a queue too.',
   'd25.elvi.lines.0.text': 'My knee. Three years. I want to see an orthopaedist and I want it today.',
   'd25.elvi.lines.1.text': 'My neighbour got a referral from MegaClinic in one day. Nothing’s even wrong with them. They just fancied one.',
   'd25.elvi.documents.1.to': 'orthopaedist',

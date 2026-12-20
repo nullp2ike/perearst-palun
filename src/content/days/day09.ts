@@ -213,7 +213,7 @@ export const day09: DayContent = {
       topic: t('d9.calls.0.topic'),
       text: t('d9.calls.0.text'),
       options: [
-        { label: t('d9.calls.0.options.0.label'), reply: t('d9.calls.0.options.0.reply'), ending: 'loobusid' },
+        { label: t('d9.calls.0.options.0.label'), reply: t('d9.calls.0.options.0.reply'), ending: 'loobusid', effects: { money: 85000 } },
         { label: t('d9.calls.0.options.1.label'), reply: t('d9.calls.0.options.1.reply'), effects: { flag: 'keeldus_loobumast', burnout: -4 } },
       ],
       ignore: { note: t('d9.calls.0.ignore.note') },

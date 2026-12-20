@@ -77,6 +77,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const choice: EveningChoice = { kute: true, toit: true, rohud: true };
     const chosenActions = new Set<string>();
     const actions = availableActions(day, s);
+    const lastDay = day.day >= DAYS.length;
     const hours = eveningHours(day, s, r);
     // Kuulamine: kas mõni tegevus loeb seal (märk 🏛) ja vahekokkuvõtte õhtul õe Maie hinnang seisule.
     const outlook = hearingOutlook(day.day, s);
@@ -85,7 +86,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const scene = el(`
       <div class="scene evening">
         <div class="ledger">
-          <h2>${esc(t('evening.title', { day: day.day }))}</h2>
+          <h2>${esc(t(lastDay ? 'evening.lastTitle' : 'evening.title', { day: day.day }))}</h2>
           <div class="ledger-sub">${esc(t('evening.sub', { seen: r.seen, wrong: r.citations.length, rebooked: r.rebooked, unseen: r.unseen + r.left }))}</div>
           <div class="ledger-lines"></div>
           <div class="ledger-total"></div>
@@ -98,17 +99,17 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
             ${r.gifts?.length ? giftsAtHome(r.gifts) : ''}
           </div>
           <div class="resist card">
-            <h3>${esc(t('evening.afterWork'))}</h3>
-            <p class="aw-intro">${esc(t('evening.homeAt', { time: fmtClock(hours.leftAt), n: hours.total }))}${hours.late ? ` <span class="aw-why">${esc(t('evening.lateHours', { n: hours.late }))}</span>` : ''}${hours.clinic ? ` <span class="aw-why">${esc(t('evening.clinicHours', { n: hours.clinic }))}</span>` : ''}</p>
+            <h3>${esc(t(lastDay ? 'evening.lastAfterWork' : 'evening.afterWork'))}</h3>
+            <p class="aw-intro">${esc(t(lastDay ? 'evening.lastHomeAt' : 'evening.homeAt', { time: fmtClock(hours.leftAt), n: hours.total }))}${hours.late ? ` <span class="aw-why">${esc(t('evening.lateHours', { n: hours.late }))}</span>` : ''}${hours.clinic ? ` <span class="aw-why">${esc(t('evening.clinicHours', { n: hours.clinic }))}</span>` : ''}</p>
             ${outlook ? `<p class="aw-outlook ${outlook}">${esc(t(`evening.outlook.${outlook}`))}</p>` : ''}
-            ${actions.length ? `<p class="aw-hint">${esc(t('evening.chooseHint'))}${marked ? ` ${esc(t('evening.hearingLegend'))}` : ''}</p><div class="aw-meter"></div><div class="res-actions">${actions.map((a) => `<button type="button" class="ra" data-a="${a.id}" aria-pressed="false"><b>${esc(a.label)}</b><small>${esc(a.desc)}</small>${actionTags(a)}</button>`).join('')}</div>` : `<p class="muted">${esc(t('evening.noActions'))}</p>`}
+            ${actions.length ? `<p class="aw-hint">${esc(t('evening.chooseHint'))}${marked ? ` ${esc(t('evening.hearingLegend'))}` : ''}</p><div class="aw-meter"></div><div class="res-actions">${actions.map((a) => `<button type="button" class="ra" data-a="${a.id}" aria-pressed="false"><b>${esc(a.label)}</b><small>${esc(a.desc)}</small>${actionTags(a)}</button>`).join('')}</div>` : `<p class="muted">${esc(t(lastDay ? 'evening.lastNoActions' : 'evening.noActions'))}</p>`}
             <div class="aw-rest"></div>
             <div class="res-stats"></div>
           </div>
           ${r.log.length || day.eveningNote ? `<div class="card log"><h3>${esc(t('evening.events'))}</h3>${day.eveningNote ? `<p>${esc(day.eveningNote)}</p>` : ''}${r.log.map((l) => `<p>• ${esc(l)}</p>`).join('')}</div>` : ''}
           ${fresh.length ? `<div class="card real"><h3>${esc(t('evening.realTitle'))}</h3><p class="muted small">${esc(t('evening.realNote'))}</p><ul>${fresh.map((l) => `<li>${link(l)}</li>`).join('')}</ul></div>` : ''}
           ${s.seenConditions.length ? `<button class="btn btn-journal">${esc(t('mh.journalButton', { n: s.seenConditions.length }))}</button>` : ''}
-          <button class="btn btn-big btn-sleep">${esc(t('evening.sleep'))}</button>
+          <button class="btn btn-big btn-sleep">${esc(t(lastDay ? 'evening.toHearing' : 'evening.sleep'))}</button>
         </div>
       </div>`);
     root.appendChild(scene);
@@ -221,7 +222,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       persist(s);
       scene.remove();
       if (notes.length) {
-        const n = el(`<div class="scene night"><div class="night-box">${notes.map((x) => `<p>${esc(x)}</p>`).join('')}<button class="btn btn-big">${esc(t('evening.newDay'))}</button></div></div>`);
+        const n = el(`<div class="scene night"><div class="night-box">${notes.map((x) => `<p>${esc(x)}</p>`).join('')}<button class="btn btn-big">${esc(t(lastDay ? 'evening.toHearing' : 'evening.newDay'))}</button></div></div>`);
         root.appendChild(n);
         growCard(n, n.querySelector<HTMLElement>('.night-box')!, 0.9);
         n.querySelector('button')!.addEventListener('click', () => {

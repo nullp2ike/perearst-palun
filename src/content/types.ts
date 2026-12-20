@@ -41,6 +41,8 @@ export interface Effects {
   budget?: number;
   /** Tasuta gripivaktsiini doosid kapis. */
   vaccines?: number;
+  /** Laps jääb haigeks (kodukaart, rohtude rida õhtul). */
+  childSick?: true;
   flag?: string;
 }
 

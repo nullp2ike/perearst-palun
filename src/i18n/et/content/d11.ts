@@ -27,7 +27,7 @@ export const d11 = {
   'd11.allan.counsel.2.text': 'Kümme tundi kontoris on tõesti palju. Mis oleks teie päevas kõige lihtsam koht natuke liikuda? Te otsustate ise.',
   'd11.allan.counsel.2.reply': 'Kõige lihtsam… Lasteaed on kilomeetri kaugusel. Ma võiksin lastega jala minna. Neile meeldiks.',
   'd11.allan.wants': 'saatekiri kardioloogile',
-  'd11.allan.lines.0.text': 'Tere. Käisin hommikul MegaKliiniku avamisel tasuta tervisekontrollis. Kolesterool on kriitiline!',
+  'd11.allan.lines.0.text': 'Tere. Käisin eile MegaKliiniku avamisel tasuta tervisekontrollis. Kolesterool on kriitiline!',
   'd11.allan.lines.1.text': 'Neil on oma kardioloog, aga vaja on teie saatekirja. Muidu maksab 120 eurot.',
   'd11.allan.documents.1.fields.0.label': 'Kolesterool',
   'd11.allan.documents.1.fields.0.value': '9,8 mmol/l — KRIITILINE',

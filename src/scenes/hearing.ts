@@ -153,7 +153,8 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       }
       answered = true;
       const sp = speaker(c.speaker);
-      reply.innerHTML = `<div class="hr-line ${res.outcome}"><b>${esc(sp.name)}:</b> ${esc(res.outcome === 'refuted' ? c.onRefuted : c.onSilent)}</div>${countChange(before, kindOf(c))}`;
+      const said = esc(res.outcome === 'refuted' ? c.onRefuted : c.onSilent);
+      reply.innerHTML = `<div class="hr-line ${res.outcome}${c.narrated ? ' narrated' : ''}">${c.narrated ? said : `<b>${esc(sp.name)}:</b> ${said}`}</div>${countChange(before, kindOf(c))}`;
       renderCards();
       nextBtn.textContent = ses.done ? t('hearing.toVote') : t('hearing.next');
       nextBtn.classList.remove('hidden');
@@ -186,7 +187,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
           <h2>${esc(t('vote.title'))}</h2>
           <div class="seats">${seats}</div>
           <h3 class="vote-result ${v.kept ? 'kept' : 'lifted'}">${esc(v.kept ? t('vote.kept', { against: v.against, for: v.for }) : t('vote.lifted', { against: v.against, for: v.for }))}</h3>
-          <div class="vote-lines">${v.lines.map((l) => `<div class="vl"><span>${esc(l.reason)}</span><b class="${l.votes < 0 ? 'neg' : ''}">${l.votes > 0 && l !== v.lines[0] ? '+' : ''}${l.votes}</b></div>`).join('')}</div>
+          <div class="vote-lines">${v.lines.map((l) => `<div class="vl"><span>${esc(l.reason)}</span><b class="${l.votes < 0 ? 'neg' : ''}">${l.votes > 0 && l !== v.lines[0] ? '+' : ''}${String(l.votes).replace('-', '−')}</b></div>`).join('')}</div>
           <button class="btn btn-big vote-continue">${esc(t('vote.continue'))}</button>
         </div>`;
       scene.querySelector('.vote-continue')!.addEventListener('click', () => {

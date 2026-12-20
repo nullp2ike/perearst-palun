@@ -153,6 +153,7 @@ export function applyEffects(s: GameState, e: Effects | undefined): void {
   if (e.allies) s.allies += e.allies;
   if (e.budget) s.budget += e.budget;
   if (e.vaccines) s.vaccines = Math.max(0, s.vaccines + e.vaccines);
+  if (e.childSick) s.family.childSick = true;
   if (e.flag && !s.flags.includes(e.flag)) s.flags.push(e.flag);
 }
 

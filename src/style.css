@@ -1122,3 +1122,4 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mc-worst li span { display: block; color: #4a463f; }
 .mc-num { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: #fff; font-style: normal; font-weight: 800; font-size: 11px; margin-top: 1px; }
 .burn-next { font-size: .9em; opacity: .85; white-space: nowrap; }
+.hr-line.narrated { font-style: italic; }

@@ -104,7 +104,7 @@ export const d9 = {
   'd9.eveningNote': 'Õde Maie: „Esimene päev pärast pühi on alati selline. Doktor Kuusk ütles, et jõulud tulevad kaks korda: korra kodus ja korra siin."',
   'd9.heiki.wants': 'juhi tervisetõend (B)',
   'd9.heiki.walkIn.triage': 'Mees, Heiki Raadik, 51. Tahab juhi tervisetõendit, B-kategooria. Ütleb, et on väga kiire: vana tõend kehtib veel kolm nädalat, aga naine käskis enne aastavahetust kõik paberid korda teha. Kaebusi pole, rõhk 134/86.',
-  'd9.heiki.walkIn.bookedReply': 'Viie päeva jooksul? No olgu. Aga andke mulle hommikune aeg. Ma ei taha jälle siin pool päeva istuda.',
+  'd9.heiki.walkIn.bookedReply': 'Järgmisel tööpäeval? No olgu. Aga andke mulle hommikune aeg. Ma ei taha jälle siin pool päeva istuda.',
   'd9.heiki.lines.0.text': 'Tere. Juhiloa tõend. B. See võtab ju viis minutit.',
   'd9.heiki.lines.1.text': 'Prillid on mul ees, rõhk on normaalne, minu isa sõitis kaheksakümneni.',
   'd9.heiki.documents.1.title': 'Juhi tervisetõendi taotlus',

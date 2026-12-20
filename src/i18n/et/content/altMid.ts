@@ -21,7 +21,7 @@ export const altMid = {
   'a11.merilin.reply.kinnita': 'Aitäh! Võib-olla tulen ikka tagasi. Kui trenn otsa saab.',
 
   'a12.kristo.wants': 'töövõimetusleht',
-  'a12.kristo.lines.0.text': 'Tere… kõik valutab. Isegi juuksed. Eile õhtul tõusis palavik.',
+  'a12.kristo.lines.0.text': 'Tere… kõik valutab. Isegi silmamunad. Eile õhtul tõusis palavik.',
   'a12.kristo.lines.1.text': 'Kontoris köhis üks kolleeg kaks päeva järjest. Ta ütles, et see on allergia. Allergia jõulukingi vastu.',
   'a12.kristo.documents.1.reason': 'Palavik, lihasvalu',
   'a12.kristo.exam.kraadiklaas.result': '38,6 °C',

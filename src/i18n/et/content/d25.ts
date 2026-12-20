@@ -202,7 +202,7 @@ export const d25 = {
   'd25.raissa.reply.kinnita': 'Aitäh! Vanaema, lähme. …Ta ütleb, et puhkab enne natuke trepil.',
   'd25.elvi.wants': 'saatekiri ortopeedile',
   'd25.elvi.walkIn.triage': 'Proua Elvi Saarsoo, 69, ilma ajata ja väga pahane. Põlv valutab kolm aastat. Naaber ütles, et MegaKliinikus saab kohe ortopeedi juurde, ja nüüd nõuab ta, et teie võtaksite ta kohe. Palavikku pole, põlv ei ole punane ega paistes, kõnnib nagu ikka.',
-  'd25.elvi.walkIn.bookedReply': 'Viie päeva pärast?! Kolm aastat olen oodanud, viis päeva veel… Hästi. Aga ma ütlen naabrile, et teil on ka järjekord.',
+  'd25.elvi.walkIn.bookedReply': 'Järgmisel tööpäeval?! Kolm aastat olen oodanud, üks päev veel… Hästi. Aga ma ütlen naabrile, et teil on ka järjekord.',
   'd25.elvi.lines.0.text': 'Põlv. Kolm aastat. Ma tahan ortopeedi juurde ja ma tahan seda täna.',
   'd25.elvi.lines.1.text': 'Naaber sai MegaKliinikust saatekirja ühe päevaga. Tal ei valutagi midagi, ta lihtsalt tahtis.',
   'd25.elvi.documents.1.to': 'ortopeed',

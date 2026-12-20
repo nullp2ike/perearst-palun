@@ -194,10 +194,10 @@ export const day03: DayContent = {
       text: t('d3.calls.0.text'),
       options: [
         // Lahkud kohe: ägedad ootajad jäävad abita (rikkumine), ülejäänud saavad uue aja.
-        { label: t('d3.calls.0.options.0.label'), reply: t('d3.calls.0.options.0.reply'), effects: { burnout: -5, flag: 'mia_toodud' }, endsDay: true },
-        { label: t('d3.calls.0.options.1.label'), reply: t('d3.calls.0.options.1.reply'), effects: { burnout: 10, flag: 'mia_ema' } },
+        { label: t('d3.calls.0.options.0.label'), reply: t('d3.calls.0.options.0.reply'), effects: { burnout: -5, childSick: true, flag: 'mia_toodud' }, endsDay: true },
+        { label: t('d3.calls.0.options.1.label'), reply: t('d3.calls.0.options.1.reply'), effects: { burnout: 10, childSick: true, flag: 'mia_ema' } },
       ],
-      ignore: { note: t('d3.calls.0.ignore.note'), effects: { burnout: 12, flag: 'mia_unustatud' } },
+      ignore: { note: t('d3.calls.0.ignore.note'), effects: { burnout: 12, childSick: true, flag: 'mia_unustatud' } },
       cost: 6, // „Lähen kohe" lõpetab niikuinii päeva; „Ma ei saa" on lühike kõne
     },
     {

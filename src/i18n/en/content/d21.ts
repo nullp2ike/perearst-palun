@@ -181,7 +181,7 @@ export const d21: Record<keyof typeof source, string> = {
   'd21.aavo.wants': 'something for heartburn',
   'd21.aavo.walkIn.triage': 'A man, Aavo Rohtla, 61, no appointment. Sitting in the waiting room with his hand on his chest, forehead damp, pale. Says it’s heartburn, he ate something fatty this morning, and he’s happy to wait until the booked patients are done.',
   'd21.aavo.walkIn.wrongReason': 'Chest pain, sweaty and pale: his life may be in danger. Someone like that is not sent off to wait, or home.',
-  'd21.aavo.walkIn.bookedReply': 'All right, I’ll come back… in a week, then. I think I’ll sit in the car for a bit before I drive.',
+  'd21.aavo.walkIn.bookedReply': 'All right, I’ll come back… on the next working day, then. I think I’ll sit in the car for a bit before I drive.',
   'd21.aavo.lines.0.text': 'It’s nothing, doctor. Heartburn. I had pork fat for breakfast.',
   'd21.aavo.lines.1.text': 'The pain goes into my left arm too, but that’s probably from shovelling snow yesterday.',
   'd21.aavo.lines.1.factLabel': 'Pain radiates to the left arm',

@@ -48,6 +48,8 @@ export interface Citation {
   fine: number;
   /** Mis teemaga viga oli seotud (õhtul pakutakse selle teema päriselu juhiseid). */
   topics?: RuleTopic[];
+  /** Hoiatuse korral: mitu tasuta hoiatust täna veel alles on (kirja vastuse puhul puudub). */
+  warningsLeft?: number;
 }
 
 /** Täna vastu võetud kink: see jääb lauale ja õhtul on näha, mida see tegi. */
@@ -389,9 +391,12 @@ export class DaySession {
   private cite(name: string, reason: string, message = false, topics: RuleTopic[] = ['kord']): Citation {
     // Kirja vale vastus on rikkumine, aga trahvi ei too: trahv käib vastuvõtul tehtud vigade kohta.
     const inspector = this.day.twist === 'kontroll' && !message;
-    const fine = message ? 0 : inspector ? TWIST.inspectorFine : citationFine(this.result.citations.filter((x) => !this.messageCitations.has(x)).length, DIFFICULTY[difficultyOf(this.s)].freeWarnings);
+    const counted = this.result.citations.filter((x) => !this.messageCitations.has(x)).length;
+    const free = DIFFICULTY[difficultyOf(this.s)].freeWarnings;
+    const fine = message ? 0 : inspector ? TWIST.inspectorFine : citationFine(counted, free);
     if (inspector) applyEffects(this.s, { auditRisk: TWIST.inspectorRisk });
     const citation: Citation = { name, reason, fine, topics };
+    if (!fine && !message) citation.warningsLeft = Math.max(0, free - counted - 1);
     if (message) this.messageCitations.add(citation);
     this.result.citations.push(citation);
     this.result.fines += citation.fine;
@@ -795,7 +800,8 @@ export class DaySession {
       applyEffects(this.s, c.ignore.effects);
       this.result.log.push(c.ignore.note);
     }
-    this.result.log.push(t('desk.leftEarlyLog'));
+    const nobodyWaiting = !this.queue.length && !this.waitingWalkIns.length && !this.inbox.length;
+    this.result.log.push(t(nobodyWaiting ? 'desk.leftEarlyEmptyLog' : 'desk.leftEarlyLog'));
   }
 
   /** Templi löömine: hinnang, mõjud, tasu, uuringufond ja trahv. */

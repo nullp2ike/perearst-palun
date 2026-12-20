@@ -28,7 +28,7 @@ export const d11: Record<keyof typeof source, string> = {
   'd11.allan.counsel.2.text': 'Ten hours in the office really is a lot. Where in your day would it be easiest to move a bit more? It’s your call.',
   'd11.allan.counsel.2.reply': 'Easiest… The kindergarten is a kilometre away. I could walk there with the kids. They’d like that.',
   'd11.allan.wants': 'referral to a cardiologist',
-  'd11.allan.lines.0.text': 'Hello. This morning I had a free health check at the MegaClinic opening. My cholesterol is critical!',
+  'd11.allan.lines.0.text': 'Hello. Yesterday I had a free health check at the MegaClinic opening. My cholesterol is critical!',
   'd11.allan.lines.1.text': 'They have their own cardiologist, but they need a referral from you. Otherwise it’s €120.',
   'd11.allan.documents.1.fields.0.label': 'Cholesterol',
   'd11.allan.documents.1.fields.0.value': '9.8 mmol/L — CRITICAL',

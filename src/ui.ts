@@ -215,3 +215,6 @@ export function growCard(host: HTMLElement, card: HTMLElement, room = 0.94, opts
   const fits = () => card.getBoundingClientRect().height <= host.getBoundingClientRect().height * room && card.scrollHeight <= card.clientHeight + 1;
   autoGrow(host, () => [card], fits, opts);
 }
+
+/** Külili telefon: mängu katab „keera telefon püsti" (sama tingimus kui style.css-is `#rotate`). */
+export const SIDEWAYS_QUERY = '(orientation: landscape) and (max-height: 500px) and (pointer: coarse)';

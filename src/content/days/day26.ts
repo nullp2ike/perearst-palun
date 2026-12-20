@@ -255,7 +255,7 @@ export const day26: DayContent = {
       topic: t('d26.calls.0.topic'),
       text: t('d26.calls.0.text'),
       options: [
-        { label: t('d26.calls.0.options.0.label'), reply: t('d26.calls.0.options.0.reply'), ending: 'loobusid' },
+        { label: t('d26.calls.0.options.0.label'), reply: t('d26.calls.0.options.0.reply'), ending: 'loobusid', effects: { money: 150000 } },
         { label: t('d26.calls.0.options.1.label'), reply: t('d26.calls.0.options.1.reply'), effects: { flag: 'keeldus_kolmandat_korda', burnout: -2 } },
       ],
       ignore: { note: t('d26.calls.0.ignore.note') },
@@ -269,7 +269,7 @@ export const day26: DayContent = {
       topic: t('d26.calls.1.topic'),
       text: t('d26.calls.1.text'),
       options: [
-        { label: t('d26.calls.1.options.0.label'), reply: t('d26.calls.1.options.0.reply'), ending: 'loobusid' },
+        { label: t('d26.calls.1.options.0.label'), reply: t('d26.calls.1.options.0.reply'), ending: 'loobusid', effects: { money: 150000 } },
         { label: t('d26.calls.1.options.1.label'), reply: t('d26.calls.1.options.1.reply'), effects: { flag: 'keeldus_loobumast', burnout: -2 } },
       ],
       ignore: { note: t('d26.calls.1.ignore.note') },

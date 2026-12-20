@@ -324,7 +324,7 @@ export const day14: DayContent = {
       topic: t('d14.calls.0.topic'),
       text: t('d14.calls.0.text'),
       options: [
-        { label: t('d14.calls.0.options.0.label'), reply: t('d14.calls.0.options.0.reply'), ending: 'loobusid' },
+        { label: t('d14.calls.0.options.0.label'), reply: t('d14.calls.0.options.0.reply'), ending: 'loobusid', effects: { money: 110000 } },
         { label: t('d14.calls.0.options.1.label'), reply: t('d14.calls.0.options.1.reply'), effects: { flag: 'keeldus_teist_korda', burnout: -3 } },
       ],
       ignore: { note: t('d14.calls.0.ignore.note') },

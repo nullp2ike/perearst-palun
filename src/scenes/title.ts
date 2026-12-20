@@ -178,7 +178,8 @@ function swipeFates(scene: HTMLElement): void {
 /** Lõpuekraan. `days`: päevad, mille hommikust saab uuesti proovida; tagastab valitud päeva (või `undefined`: uus algus). */
 export function runEnding(root: HTMLElement, id: string, s: GameState, days: number[] = []): Promise<number | undefined> {
   const e = ENDINGS[id] ?? ENDINGS.jatkub;
-  const fates = resolveFates(s.flags);
+  // Saatused eeldavad, et arst jäi praksisesse: varajase lõpu järel neid ei näidata.
+  const fates = e.early ? [] : resolveFates(s.flags);
   return new Promise((resolve) => {
     const scene = el(`
       <div class="scene ending ${e.good ? 'good' : 'bad'}">
