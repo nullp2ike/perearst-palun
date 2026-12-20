@@ -267,12 +267,13 @@ The campaign ends with a Riigikogu committee hearing on lifting the ownership re
 - **Claims** (`src/content/hearing/index.ts`, texts in `et.ts`):
   - Each claim lists the evidence (`refutedBy`) and witnesses that answer it, and the votes it moves (`swing`).
   - Attacks (`attack: true`) only come with `ifFlag` or `ifAuditRisk`. Evidence can't refute them, but a witness can take them off.
+  - MegaKliinik counter-moves (`counter: true`) come last, for every player, with no condition. Unanswered they cost `swing` votes; evidence or a witness fends them off and the votes stay. Each must be answerable by both evidence and a witness, so a player who spent every witness can still use a document.
   - Presenting a wrong item keeps the claim open and costs credibility.
-- **Vote** (`src/rules/vote.ts`): the weights live in `VOTE`. `tallyVote` returns the lines the vote board shows, and `voteEnding` picks `piirang_jaab`, `piirang_jaab_labipolenud` or `piirang_kaob`.
+- **Vote** (`src/rules/vote.ts`): the weights live in `VOTE`, including `lobby` (MegaKliinik's lobbying, taken off the party-line votes before the first claim). `tallyVote` returns the lines the vote board shows, and `voteEnding` picks `piirang_jaab`, `piirang_jaab_labipolenud` or `piirang_kaob`.
 - **Evening actions** can require a flag (`ifFlag`) or a number of pieces of evidence (`minEvidence`). For example, sending evidence to Kertu needs her number and at least one piece of evidence.
 - Every evening action has `hours` (0–3) from the evening's free time (4 h, less after overtime). Family outings and Saturday shifts take 2–3, a post, letter or call 1, money-only gestures 0. A day's actions together should take more than 4 hours when the choice matters, so the player has to pick.
 
-`tests/content.test.ts` checks that every evidence item, witness and attack condition has a source in the content, and that every normal claim can be answered. `npm run sim` prints the vote for each simulated player. Today only the activist (who collects evidence and spends evening hours on story actions first) wins. Two flags from the last week also add votes: `artikkel_teine` (Kertu's second article, `VOTE.media2`) and `kone_valmis` (the prepared speech, `VOTE.speech`).
+`tests/content.test.ts` checks that every evidence item, witness and attack condition has a source in the content, and that every normal claim can be answered. `npm run sim` prints the vote for each simulated player. Today only the activist (who collects evidence and spends evening hours on story actions first) wins, and only in the second half of the hearing with a narrow margin: `tests/balance.test.ts` checks that the majority comes no earlier than halfway, that the final count stays at or below 70, and that leaving both counter-moves unanswered plus two wrong answers loses. Two flags from the last week also add votes: `artikkel_teine` (Kertu's second article, `VOTE.media2`) and `kone_valmis` (the prepared speech, `VOTE.speech`).
 
 ## Tervisekassa audit
 

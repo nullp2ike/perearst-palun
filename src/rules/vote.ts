@@ -7,11 +7,13 @@ export const VOTE = {
   seats: 101,
   /** Säilitamise poolt enne kuulamist (erakondade seisukohad). Võiduks on vaja `majority`. */
   baseAgainst: 30,
+  /** MegaKliiniku lobitöö: võtab säilitamise poolt hääli enne, kui kuulamine algab. */
+  lobby: 12,
   majority: 51,
   perWrong: 2,
   perAlly: 1,
   /** Liitlastest tuleb kõige rohkem nii mitu häält: kuulamine peab loeb rohkem kui kontaktid. */
-  allyMax: 8,
+  allyMax: 6,
   media: 3,
   /** Kertu teine lugu kuulamise hommikul. */
   media2: 2,
@@ -43,10 +45,17 @@ export interface VoteTally {
 }
 
 export function tallyVote(s: GameState, h: HearingResult): VoteTally {
-  const lines: VoteLine[] = [{ key: 'base', reason: t('vote.base'), votes: VOTE.baseAgainst }];
+  const lines: VoteLine[] = [
+    { key: 'base', reason: t('vote.base'), votes: VOTE.baseAgainst },
+    { key: 'lobby', reason: t('vote.lobby'), votes: -VOTE.lobby },
+  ];
   for (const o of h.outcomes) {
-    if (!o.claim.attack && o.outcome === 'refuted') lines.push({ key: `claim:${o.claim.id}`, reason: t('vote.claim', { label: o.claim.label }), votes: o.claim.swing });
-    if (o.claim.attack && o.outcome !== 'refuted') lines.push({ key: `attack:${o.claim.id}`, reason: t('vote.attackLost', { label: o.claim.label }), votes: -o.claim.swing });
+    const costs = o.claim.attack || o.claim.counter;
+    if (!costs && o.outcome === 'refuted') lines.push({ key: `claim:${o.claim.id}`, reason: t('vote.claim', { label: o.claim.label }), votes: o.claim.swing });
+    if (costs && o.outcome !== 'refuted') {
+      const kind = o.claim.counter ? 'counter' : 'attack';
+      lines.push({ key: `${kind}:${o.claim.id}`, reason: t(o.claim.counter ? 'vote.counterLost' : 'vote.attackLost', { label: o.claim.label }), votes: -o.claim.swing });
+    }
   }
   if (h.wrong) lines.push({ key: 'credibility', reason: t('vote.credibility', { n: h.wrong }), votes: -h.wrong * VOTE.perWrong });
   if (s.allies) lines.push({ key: 'allies', reason: t('vote.allies', { n: s.allies }), votes: Math.min(s.allies * VOTE.perAlly, VOTE.allyMax) });

@@ -1,12 +1,14 @@
 import { patientSvg } from '../art/patient';
 import { sfx } from '../audio';
-import { SPEAKERS, speaker } from '../content/hearing';
+import { SPEAKERS, speaker, type Claim } from '../content/hearing';
 import { t } from '../i18n';
 import { HearingSession, type Answer } from '../rules/hearing';
 import { tallyVote, voteEnding, VOTE, type VoteTally } from '../rules/vote';
 import type { GameState } from '../state/gameState';
 import { autoGrow, el, esc, growCard } from '../ui';
 
+/** Väite liik häälte muutuse sõnastamiseks. */
+const kindOf = (c: Claim): '' | 'attack' | 'counter' => (c.attack ? 'attack' : c.counter ? 'counter' : '');
 const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '±0');
 const pct = (n: number) => `${((100 * n) / VOTE.seats).toFixed(2)}%`;
 
@@ -14,11 +16,11 @@ const pct = (n: number) => `${((100 * n) / VOTE.seats).toFixed(2)}%`;
  * Mis selle vastusega häältes muutus ja miks: hääletuse ridade vahe enne ja pärast vastust. Ühe vastusega muutub
  * kõige rohkem üks rida (ümber lükatud väide, vastuseta rünnak või vale vastus); ilma muutuseta vastusel on oma lause.
  */
-function changeLine(before: VoteTally, after: VoteTally, attack: boolean): { votes: number; reason: string } {
+function changeLine(before: VoteTally, after: VoteTally, held: '' | 'attack' | 'counter'): { votes: number; reason: string } {
   const old = new Map(before.lines.map((l) => [l.key, l.votes]));
   const moved = after.lines.find((l) => l.votes !== (old.get(l.key) ?? 0));
   const votes = after.against - before.against;
-  if (!moved) return { votes, reason: t(attack ? 'hearing.count.attackHeld' : 'hearing.count.none') };
+  if (!moved) return { votes, reason: t(held === 'counter' ? 'hearing.count.counterHeld' : held === 'attack' ? 'hearing.count.attackHeld' : 'hearing.count.none') };
   return { votes, reason: moved.key === 'credibility' ? t('hearing.count.wrong') : moved.reason };
 }
 
@@ -93,8 +95,8 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
     }
 
     /** Vastuse mõju häältele koos põhjusega; vastuse rea alla. */
-    function countChange(before: VoteTally, attack: boolean): string {
-      const c = changeLine(before, tally, attack);
+    function countChange(before: VoteTally, held: '' | 'attack' | 'counter'): string {
+      const c = changeLine(before, tally, held);
       renderCount(c.votes);
       const cls = c.votes > 0 ? 'up' : c.votes < 0 ? 'down' : '';
       return `<div class="hr-delta ${cls}"><b>${signed(c.votes)}</b> ${esc(c.reason)}</div>`;
@@ -122,7 +124,9 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       scene.querySelectorAll('.hr-sp').forEach((n) => n.classList.toggle('on', (n as HTMLElement).dataset.sp === c.speaker));
       $('.hr-progress').textContent = t('hearing.progress', { n: ses.result().outcomes.length + 1, total: ses.claims.length });
       speech.classList.toggle('attack', !!c.attack);
-      speech.innerHTML = `${c.attack ? `<div class="hr-attack">${esc(t('hearing.attack'))}</div>` : ''}<div class="hr-who"><b>${esc(sp.name)}</b> · ${esc(sp.role)}</div><p>${esc(c.text)}</p>`;
+      speech.classList.toggle('counter', !!c.counter);
+      const banner = c.attack ? `<div class="hr-attack">${esc(t('hearing.attack'))}</div>` : c.counter ? `<div class="hr-counter">${esc(t('hearing.counter'))}</div>` : '';
+      speech.innerHTML = `${banner}<div class="hr-who"><b>${esc(sp.name)}</b> · ${esc(sp.role)}</div><p>${esc(c.text)}</p>`;
       reply.innerHTML = '';
       nextBtn.classList.add('hidden');
       renderCards();
@@ -143,13 +147,13 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       if (res.outcome === 'wrong') {
         if (a.kind === 'evidence') tried.add(a.id);
         lockUntil = performance.now() + 400;
-        reply.innerHTML = `<div class="hr-wrong">${esc(t('hearing.wrong'))}</div>${countChange(before, !!c.attack)}`;
+        reply.innerHTML = `<div class="hr-wrong">${esc(t('hearing.wrong'))}</div>${countChange(before, kindOf(c))}`;
         renderCards();
         return;
       }
       answered = true;
       const sp = speaker(c.speaker);
-      reply.innerHTML = `<div class="hr-line ${res.outcome}"><b>${esc(sp.name)}:</b> ${esc(res.outcome === 'refuted' ? c.onRefuted : c.onSilent)}</div>${countChange(before, !!c.attack)}`;
+      reply.innerHTML = `<div class="hr-line ${res.outcome}"><b>${esc(sp.name)}:</b> ${esc(res.outcome === 'refuted' ? c.onRefuted : c.onSilent)}</div>${countChange(before, kindOf(c))}`;
       renderCards();
       nextBtn.textContent = ses.done ? t('hearing.toVote') : t('hearing.next');
       nextBtn.classList.remove('hidden');
@@ -199,7 +203,8 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
      * ja nupp jääb all nähtavale.
      */
     function rulesCard(first: boolean, close: () => void): void {
-      const swings = ses.claims.filter((c) => !c.attack).map((c) => c.swing);
+      const swings = ses.claims.filter((c) => !c.attack && !c.counter).map((c) => c.swing);
+      const counters = ses.claims.filter((c) => c.counter).map((c) => c.swing);
       const rule = (html: string, cls = '') => `<li class="${cls}">${html}</li>`;
       const intro = el(`<div class="hr-intro"><div class="card">
           <div class="hr-kicker">${esc(t('hearing.kicker'))}</div>
@@ -214,8 +219,9 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
             ${rule(t('hearing.rule.silent_html'))}
             ${rule(t('hearing.rule.wrong_html', { n: VOTE.perWrong }), 'hr-rule-wrong')}
             ${rule(t('hearing.rule.attack_html'), 'hr-rule-attack')}
+            ${counters.length ? rule(t('hearing.rule.counter_html', { n: counters.length, max: Math.max(...counters) }), 'hr-rule-counter') : ''}
           </ul>
-          <p class="hr-rules-vote">${t('hearing.rule.vote_html', { seats: VOTE.seats, majority: VOTE.majority, base: VOTE.baseAgainst, min: Math.min(...swings), max: Math.max(...swings) })} ${esc(t('hearing.rule.count'))}</p>
+          <p class="hr-rules-vote">${t('hearing.rule.vote_html', { seats: VOTE.seats, majority: VOTE.majority, base: VOTE.baseAgainst, lobby: VOTE.lobby, min: Math.min(...swings), max: Math.max(...swings) })} ${esc(t('hearing.rule.count'))}</p>
           <div class="hr-have">${esc(t('hearing.have', { claims: ses.claims.length, evidence: ses.evidence.length, witnesses: ses.availableWitnesses().length }))}</div>
           </div>
           <button class="btn btn-big hr-start">${esc(t(first ? 'hearing.start' : 'hearing.rulesBack'))}</button>

@@ -62,7 +62,7 @@ describe('tallyVote', () => {
   const base = tallyVote(newGame(), none).against;
 
   it('algseisus kaotatakse omandipiirang', () => {
-    expect(base).toBe(VOTE.baseAgainst);
+    expect(base).toBe(VOTE.baseAgainst - VOTE.lobby);
     expect(tallyVote(newGame(), none).kept).toBe(false);
   });
 
@@ -85,7 +85,7 @@ describe('tallyVote', () => {
   });
 
   it('read liituvad kokku ja lõpp sõltub tulemusest ning läbipõlemisest', () => {
-    const s = { ...newGame(), allies: 20, listSize: 1900 };
+    const s = { ...newGame(), allies: 20, listSize: 2300 };
     const v = tallyVote(s, none);
     expect(v.lines.reduce((sum, l) => sum + l.votes, 0)).toBe(v.against);
     expect(v.against + v.for).toBe(VOTE.seats);

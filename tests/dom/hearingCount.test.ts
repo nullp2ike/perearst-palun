@@ -101,14 +101,20 @@ describe('häältelugeja kuulamisel', () => {
         ses.present({ kind: 'evidence', id: wrong.id });
         give({ kind: 'evidence', id: wrong.id });
       }
+      // Rünnak ja MegaKliiniku vastukäik võtavad vastamata jäädes hääli; tõrjutuna jääb seis samaks.
+      const costs = !!(c.attack || c.counter);
       const a: Answer = c.attack ? { kind: 'silent' } : bestAnswer(ses);
-      if (c.attack) lost += c.swing;
       const was = count();
       ses.present(a);
       give(a);
       expect(count(), c.id).toBe(tallyVote(s, ses.result()).against);
-      if (c.attack) expect(delta()).toBe(`−${c.swing} ${t('vote.attackLost', { label: c.label })}`);
-      else expect(count() - was).toBe(a.kind === 'silent' ? 0 : c.swing);
+      if (costs && a.kind === 'silent') {
+        lost += c.swing;
+        expect(delta()).toBe(`−${c.swing} ${t(c.counter ? 'vote.counterLost' : 'vote.attackLost', { label: c.label })}`);
+      } else if (costs) {
+        expect(count() - was).toBe(0);
+        expect(delta()).toContain(t('hearing.count.counterHeld'));
+      } else expect(count() - was).toBe(a.kind === 'silent' ? 0 : c.swing);
       $<HTMLButtonElement>('.hr-next')!.click();
     }
     expect(lost).toBeGreaterThan(0);

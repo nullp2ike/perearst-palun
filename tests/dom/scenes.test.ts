@@ -661,12 +661,15 @@ describe('kuulamise reeglid', () => {
     const s = start();
     const ses = new HearingSession(s);
     const card = $('.hr-intro .card')!;
-    expect(card.querySelectorAll('.hr-rules li').length).toBe(5);
+    expect(card.querySelectorAll('.hr-rules li').length).toBe(6);
+    const counters = ses.claims.filter((c) => c.counter);
+    expect(counters.length).toBeGreaterThan(0);
+    expect(card.querySelector('.hr-rule-counter')!.textContent).toContain(`${counters.length} väidet`);
     const text = card.textContent!;
     // Arvud tulevad reeglitest, mitte tekstist.
     expect(card.querySelector('.hr-rule-wrong')!.textContent).toContain(`${VOTE.perWrong} häält`);
-    for (const n of [VOTE.seats, VOTE.majority, VOTE.baseAgainst]) expect(card.querySelector('.hr-rules-vote')!.textContent).toContain(String(n));
-    const swings = ses.claims.filter((c) => !c.attack).map((c) => c.swing);
+    for (const n of [VOTE.seats, VOTE.majority, VOTE.baseAgainst, VOTE.lobby]) expect(card.querySelector('.hr-rules-vote')!.textContent).toContain(String(n));
+    const swings = ses.claims.filter((c) => !c.attack && !c.counter).map((c) => c.swing);
     expect(text).toContain(`${Math.min(...swings)}–${Math.max(...swings)} häält`);
     expect(card.querySelector('.hr-have')!.textContent).toBe(`Väiteid: ${ses.claims.length} · Tõendeid: ${ses.evidence.length} · Tunnistajaid: ${ses.availableWitnesses().length}`);
     // Ükski {muutuja} ei jäänud asendamata.

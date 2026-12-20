@@ -297,7 +297,17 @@ describe('kuulamine', () => {
       if (c.attack) expect(c.refutedBy, `${c.id}: rünnakut ei lükata tõendiga ümber`).toEqual([]);
       if (c.ifFlag) expect(setFlags, `${c.id}: ${c.ifFlag}`).toContain(c.ifFlag);
       if (c.orFlag) expect(setFlags, `${c.id}: ${c.orFlag}`).toContain(c.orFlag);
+      // MegaKliiniku vastukäik tuleb kõigile ja on tõrjutav nii tõendi kui ka tunnistajaga.
+      if (c.counter) {
+        expect(c.attack, c.id).toBeFalsy();
+        expect([c.ifFlag, c.ifNotFlag, c.ifAuditRisk, c.orFlag].filter((x) => x !== undefined), c.id).toEqual([]);
+        expect(c.refutedBy.length * c.witnesses.length, c.id).toBeGreaterThan(0);
+      }
     }
+    // Vastukäigud on kuulamise viimased väited.
+    const firstCounter = CLAIMS.findIndex((c) => c.counter);
+    expect(firstCounter).toBeGreaterThan(0);
+    expect(CLAIMS.slice(firstCounter).every((c) => c.counter)).toBe(true);
   });
 });
 

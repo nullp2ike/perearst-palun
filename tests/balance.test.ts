@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ARCS } from '../src/content/arcs';
 import { DAYS } from '../src/content/days';
 import { endingSpread, simulate, simulateHearing, sometimesRight, STRATEGIES } from '../src/sim/simulate';
+import { tallyVote, VOTE } from '../src/rules/vote';
 
 const byName = (prefix: string) => STRATEGIES.find((s) => s.name.startsWith(prefix))!;
 
@@ -92,6 +93,28 @@ describe('Riigikogu hääletus', () => {
 
   it('tõendeid koguv ja liitlasi leidnud veatu mängija võidab hääletuse', () => {
     expect(simulateHearing(activist, 'best').vote.kept).toBe(true);
+  });
+
+  // Kuulamine peab jääma pingeliseks: ka parim mängija jõuab enamuseni alles teisel poolel ja ei saa endale lubada palju vigu.
+  it('aktivisti võit sünnib kuulamise teisel poolel ja kitsa varuga', () => {
+    const run = simulateHearing(activist, 'best');
+    const outcomes = run.hearing.outcomes;
+    let count = tallyVote(activist, { outcomes: [], wrong: 0 }).against;
+    const reached = outcomes.findIndex((o) => {
+      const costs = o.claim.attack || o.claim.counter;
+      if (!costs && o.outcome === 'refuted') count += o.claim.swing;
+      if (costs && o.outcome !== 'refuted') count -= o.claim.swing;
+      return count >= VOTE.majority;
+    });
+    expect(reached).toBeGreaterThanOrEqual(outcomes.length / 2);
+    expect(run.vote.against).toBeLessThanOrEqual(70);
+  });
+
+  it('kui aktivist jätab vastukäigud vastamata ja eksib kaks korda, kaotab ta', () => {
+    const run = simulateHearing(activist, 'best');
+    const outcomes = run.hearing.outcomes.map((o) => (o.claim.counter ? { ...o, answer: { kind: 'silent' as const }, outcome: 'silent' as const } : o));
+    expect(outcomes.some((o) => o.claim.counter)).toBe(true);
+    expect(tallyVote(activist, { outcomes, wrong: 2 }).kept).toBe(false);
   });
 
   it('kuulamisel vaikides kaotab ka aktivist', () => {

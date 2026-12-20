@@ -664,6 +664,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .hr-delta.down b { color: #ffb4a8; }
 .hr-speech p { font-size: 17px; line-height: 1.45; margin: 6px 0 0; }
 .hr-speech.attack { border-left: 6px solid var(--red); }
+.hr-speech.counter { border-left: 6px solid var(--mega); }
+.hr-counter { color: var(--mega); font-weight: 800; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.hr-rules li.hr-rule-counter { border-left-color: var(--mega); }
 .hr-attack { color: var(--red); font-weight: 800; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
 .hr-who { font-size: 13px; color: #555; }
 /* flex: none, sest kindel min-height lubaks kitsal ekraanil vastuse kokku suruda ja tekst jookseks nuppude alla. */

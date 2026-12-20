@@ -300,7 +300,9 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     CLAIMS.map((c) => {
       const by = [...c.refutedBy.map((id) => `📄 ${esc(evTitle(id))}`), ...c.witnesses.map((id) => `🙋 ${esc(witName(id))}`)].join('<br>') || '<span class="muted">nothing</span>';
       const cond = [c.ifFlag ? flagChip(c.ifFlag, 'need') : '', c.ifAuditRisk !== undefined ? `audit risk ≥ ${c.ifAuditRisk}` : ''].join(' ') || 'always';
-      return `<tr><td>${esc(speaker(c.speaker).name)}</td><td>${c.attack ? '<b class="neg">Attack:</b> ' : ''}<b>${esc(c.label)}</b><br><small>${esc(c.text)}</small></td><td>${by}</td><td><b class="${c.attack ? 'neg' : 'pos'}">${c.attack ? `−${c.swing} if not countered` : `+${c.swing} if refuted`}</b></td><td>${cond}</td></tr>`;
+      const costs = c.attack || c.counter;
+      const kind = c.attack ? '<b class="neg">Attack:</b> ' : c.counter ? '<b class="neg">MegaKliinik counter-move:</b> ' : '';
+      return `<tr><td>${esc(speaker(c.speaker).name)}</td><td>${kind}<b>${esc(c.label)}</b><br><small>${esc(c.text)}</small></td><td>${by}</td><td><b class="${costs ? 'neg' : 'pos'}">${costs ? `−${c.swing} if not countered` : `+${c.swing} if refuted`}</b></td><td>${c.counter ? 'always, at the end' : cond}</td></tr>`;
     }).join('') +
     '</tbody>';
   labelCells($('hearTable'));
@@ -315,7 +317,9 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     ['Evidence', EVIDENCE.map((e) => [e.title, `from ${e.from}`] as [string, string])],
     ['Witnesses (once each)', WITNESSES.map((w) => [w.name, `from ${w.from}`] as [string, string])],
     [`Vote (${VOTE.seats} seats, ${VOTE.majority} keeps the restriction)`, [
-      ['Starting votes to keep', String(VOTE.baseAgainst)],
+      ['Starting votes to keep (party lines)', String(VOTE.baseAgainst)],
+      ['MegaKliinik lobbying', `−${VOTE.lobby}, before the first claim`],
+      ['MegaKliinik counter-moves', `${CLAIMS.filter((c) => c.counter).length} closing claims for everyone; −${CLAIMS.filter((c) => c.counter).map((c) => c.swing).join('/')} each if not countered with evidence or a witness`],
       ['Wrong evidence', `−${VOTE.perWrong} each`],
       ['Allies', `+${VOTE.perAlly} each, at most +${VOTE.allyMax}`],
       ['Evidence sent to the press', `+${VOTE.media}; Kertu's second article +${VOTE.media2}`],
@@ -327,7 +331,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     ] as [string, string][]],
     ['Live vote count in the hearing', [
       ['Shows', `Votes to keep against votes to lift, a bar with the majority line (${VOTE.majority}) and how many are missing; on screen from the first claim`],
-      ['Changes', 'After each answer, with the reason: a refuted claim, a wrong answer, an attack left unanswered'],
+      ['Changes', 'After each answer, with the reason: a refuted claim, a wrong answer, an attack or counter-move left unanswered'],
       ['Final vote', 'Equals the last count'],
       ...POLL_PLAYERS.map(([label, name]) => [`${label}: votes a flawless hearing would give after day N`, pollByDay(name)] as [string, string]),
     ] as [string, string][]],
