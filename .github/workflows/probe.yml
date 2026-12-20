@@ -1,0 +1,19 @@
+name: Probe patient entrance (temporary)
+on:
+  push:
+    branches: [probe-anim-webkit]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit chromium
+      - run: (npx vite --port 5199 > /tmp/vite.log 2>&1 &) && sleep 5
+      - run: BR=webkit node probe/real.cjs 390 844 2 || true
+      - run: BR=webkit node probe/real.cjs 1280 760 2 || true
+      - run: BR=chromium node probe/real.cjs 390 844 2 || true
