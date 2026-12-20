@@ -38,7 +38,7 @@ import { simulate, STRATEGIES } from '../sim/simulate';
 import { AUDIT } from '../rules/audit';
 import { canMiss, NO_SHOW, REASONS } from '../rules/noShow';
 import { moodOf } from '../content/moods';
-import { VACCINE_FROM_DAY } from '../rules/vaccine';
+import { VACCINE_FROM_DAY, WAIT_FLU } from '../rules/vaccine';
 import type { CounselTopic } from '../content/types';
 
 const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetamine: 'smoking', alkohol: 'alcohol', toitumine: 'eating', liikumine: 'exercise' };
@@ -433,6 +433,8 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Stock', `shown in the top bar; deliveries ${DAYS.filter((d) => d.vaccineDelivery).map((d) => `day ${d.day}: ${d.vaccineDelivery}`).join(', ')} doses. In the real 2026/27 season the delivery was late and came in batches, with a special delivery in foreign-language packaging; the game moves the dates`],
       ['Approve', 'uses a dose. Given to someone not eligible, it is wrong and the dose is wasted'],
       ['Empty cabinet', 'refusing is right for an eligible patient: they go on the waiting list and get a dose first at the next delivery. Approving is a citation'],
+      ['Waiting has a price', `once per game, on a delivery morning, the first person on the waiting list without a story flag caught the flu overnight: hospital, off the list, family moves to MegaKliinik (list ${WAIT_FLU.listSize}). A player who doesn't buy on day 14 loses Ilse Varik this way`],
+      ['Bought doses', 'doses from a call (MegaApteek, day 14: 5 for 100 €) go to the waiting list at once; the rest stay in the cabinet. The hearing still brings it up (vaktsiin_megalt)'],
       ['Requests', `${vaccineAsks.length} vaccine requests (${vaccineAsks.filter((x) => x.c.correct.includes('kinnita')).length} eligible)`],
       ['Hesitant patients', `${hesitant.length} risk-group patients come for something else. Offering the vaccine takes ${COST.persuade} game min; they say what they fear and you pick one of three replies: one convinces, one irritates (list −3), one changes nothing. Unconvinced, they come back with flu during the epidemic`],
       ['MegaApteek', 'day 14 call: buy 5 doses for 100 € (a hearing attack), refuse, or ask where the doses came from (hearing evidence)'],

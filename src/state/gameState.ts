@@ -57,6 +57,8 @@ export interface GameState {
   vaccines: number;
   /** Riskirühma patsiendid, kes ootavad järgmist vaktsiinitarnet. `flag` seatakse, kui nad vaktsiini saavad. */
   vaccineWaiting: { name: string; flag?: string }[];
+  /** Ootenimekirjas gripiga haigestunud patsient (kord mängus, vt rules/vaccine.ts `WAIT_FLU`). */
+  vaccineSick?: string;
   family: FamilyState;
   /** Uue aja saanud patsiendid: tulevad järgmisel tööpäeval esimesena (vt rules/reschedule.ts). */
   /** `started`: visiit algas juba (arst lahkus kõne peale), saabumise mõju ja kink ei kordu. */

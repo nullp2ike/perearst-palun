@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import type { PatientCase } from '../src/content/types';
 import { COST, COUNSEL_FEE, DaySession } from '../src/rules/session';
-import { deliver, vaccineCase } from '../src/rules/vaccine';
+import { deliver, vaccineCase, WAIT_FLU } from '../src/rules/vaccine';
+import { simulate, STRATEGIES } from '../src/sim/simulate';
 import { newGame, type GameState } from '../src/state/gameState';
 
 const find = (id: string) => {
@@ -57,6 +58,7 @@ describe('vaktsiinikapp', () => {
 
   it('tarne tuleb päeva kohta üks kord ja ootenimekiri saab esimesena', () => {
     const s = newGame(0);
+    s.vaccineSick = 'X'; // ootamise haigestumine on juba olnud
     s.vaccineWaiting.push({ name: 'A' }, { name: 'B', flag: 'leo_vaktsineeritud' });
     const day = DAYS[15];
     expect(day.vaccineDelivery).toBeGreaterThan(2);
@@ -67,6 +69,42 @@ describe('vaktsiinikapp', () => {
     expect(s.month.prevention, 'ootenimekirjast antud doos on ennetus (kvaliteeditasu)').toBe(2);
     expect(deliver(s, day)).toBeUndefined();
     expect(s.vaccines).toBe(day.vaccineDelivery! - 2);
+  });
+
+  it('ootamise hind: üle öö oodanud riskirühma patsient jääb enne tarnet haigeks (kord mängus, loo tegelased mitte)', () => {
+    const s = newGame(0);
+    const list = s.listSize;
+    s.vaccineWaiting.push({ name: 'Leo', flag: 'leo_vaktsineeritud' }, { name: 'A' }, { name: 'B' });
+    const d = deliver(s, DAYS[15])!;
+    expect(d.sick).toBe('A');
+    expect(s.vaccineSick).toBe('A');
+    expect(d.served).toEqual(['Leo', 'B']);
+    expect(s.listSize).toBe(list + WAIT_FLU.listSize);
+    s.vaccineWaiting.push({ name: 'C' });
+    expect(deliver(s, DAYS[21])!.sick).toBeUndefined();
+  });
+
+  it('MegaApteegi kulleri doosid lähevad kohe ootenimekirjale', () => {
+    const day = DAYS[13];
+    const call = day.calls!.find((c) => c.options.some((o) => (o.effects?.vaccines ?? 0) > 0))!;
+    const buy = call.options.findIndex((o) => (o.effects?.vaccines ?? 0) > 0);
+    const s = newGame(0);
+    s.day = day.day;
+    const ses = new DaySession(s, day);
+    s.vaccineWaiting.push({ name: 'Leo', flag: 'leo_vaktsineeritud' }, { name: 'A' });
+    ses.answer(call, buy);
+    expect(ses.courierServed).toEqual(['Leo', 'A']);
+    expect(s.vaccineWaiting).toEqual([]);
+    expect(s.vaccines).toBe(call.options[buy].effects!.vaccines! - 2);
+    expect(s.flags).toContain('leo_vaktsineeritud');
+    const no = call.options.findIndex((o) => !o.effects?.vaccines);
+    ses.answer(call, no);
+    expect(ses.courierServed).toEqual([]);
+  });
+
+  it('kes MegaApteegist ei osta, sellel jääb keegi ootenimekirjast haiglasse; ostjal mitte', () => {
+    expect(simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, careful (30'))!).state.vaccineSick).toBeDefined();
+    expect(simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, buys MegaApteek'))!).state.vaccineSick).toBeUndefined();
   });
 
   it('juhtum ei muutu, kui kapis on doose või patsient pole riskirühmas', () => {

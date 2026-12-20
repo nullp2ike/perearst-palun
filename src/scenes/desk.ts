@@ -362,6 +362,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
             m.close();
             paused = false;
             ses.answer(call, i);
+            if (ses.courierServed.length) say('maie', t('vaccine.courier', { n: ses.courierServed.length }));
             if (o.endsDay) leaveEarly();
             spent();
           });
@@ -1154,6 +1155,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const back = queue.filter((p) => ses.waitedDays(p) > 0).length;
     if (back) say('maie', t('reschedule.backLog', { n: back }));
     const dv = ses.delivery;
+    if (dv?.sick) say('maie', t('vaccine.sick', { name: dv.sick }));
     if (dv) say('maie', t('vaccine.morning', { n: dv.doses, served: dv.served.length ? t('vaccine.morningServed', { n: dv.served.length }) : t('vaccine.morningNone') }));
   });
 }

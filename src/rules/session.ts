@@ -7,7 +7,7 @@ import { t } from '../i18n';
 import { addPrevention, applyEffects, type GameState } from '../state/gameState';
 import { DAYS } from '../content/days';
 import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
-import { deliver, vaccineCase, type Delivery } from './vaccine';
+import { deliver, serveWaiting, vaccineCase, type Delivery } from './vaccine';
 import { caseTopics, type RuleTopic } from '../content/ruleTopics';
 import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
@@ -179,6 +179,8 @@ export class DaySession {
   readonly delivery?: Delivery;
   /** Laua taga istuja kinki võeti vastu (auditi ajaloo jaoks). */
   private bribed = false;
+  /** Viimase kõne vastusega tulnud doosidest ootenimekirjast vaktsineeritud (laud näitab Maie lauset). */
+  courierServed: string[] = [];
   /** Kingid, millest mõni patsient on juba rääkinud. */
   private readonly remarked = new Set<Gift>();
   /** Kes täna kohale ei ilmu (harva). */
@@ -209,6 +211,7 @@ export class DaySession {
     delete s.auditFine;
     // Tarne enne järjekorda: ootenimekirjast vaktsineeritud ei tule enam gripiga tagasi.
     this.delivery = deliver(s, day);
+    if (this.delivery?.sick) this.result.log.push(t('vaccine.sickLog', { name: this.delivery.sick }));
     if (this.delivery) this.result.log.push(t('vaccine.deliveryLog', { n: this.delivery.doses, served: this.delivery.served.length }));
     // Kõrvaltegelaste asemel võivad tulla varupatsiendid (seemne järgi, iga mäng isemoodi).
     const today = todaysCases(day, s.seed).filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
@@ -783,6 +786,9 @@ export class DaySession {
   answer(call: PhoneCall, optionIndex: number): PhoneOption {
     const o = call.options[optionIndex];
     applyEffects(this.s, o.effects);
+    // Kulleriga tulnud doosid: Maie kutsub ootenimekirja kohe kohale.
+    this.courierServed = o.effects?.vaccines ? serveWaiting(this.s) : [];
+    if (this.courierServed.length) this.result.log.push(t('vaccine.courierLog', { names: this.courierServed.join(', ') }));
     if (o.ending) this.s.pendingEnding = o.ending;
     this.spend(call.cost ?? COST.phone);
     // Õhtul peab aru saama, millele vastati: kõne sisu ja sinu vastus (ilma vastuse enda jutumärkideta).
