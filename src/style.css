@@ -306,6 +306,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .doc-bribe { display: flex; flex-direction: column; align-items: flex-start; }
 .mobile .doc-bribe .btn-take, .mobile .doc-bribe > em { order: -1; margin: 2px 0 4px; }
 .mobile .doc-bribe .doc-title { order: -2; }
+.mobile .doc:has(> .btn-evidence) { display: flex; flex-direction: column; align-items: stretch; }
+.mobile .doc > .btn-evidence { order: -1; margin: 2px 0 6px; align-self: flex-start; font-size: 12px; padding: 4px 8px; }
+.mobile .doc:has(> .btn-evidence) > .doc-title { order: -2; }
 .df { margin-bottom: 3px; }
 .df-l { color: #777; font-size: 10px; display: block; text-transform: uppercase; }
 .df-v { font-weight: 600; }
@@ -1043,3 +1046,25 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .lang-btns .btn { min-width: 0; flex: 1; }
 .lang-switch { display: flex; gap: 6px; justify-content: center; margin: 4px 0 8px; }
 .lang-switch .btn[aria-pressed='true'], .lang-btns .btn[aria-pressed='true'] { outline: 2px solid var(--green-d); }
+
+/* Erilised päevad: hommikune selgitus, ülariba märk, elektrikatkestus laual. */
+.memo-twist { margin: 4px 0 10px; padding: 10px 12px; border-radius: 8px; background: #fff3d6; border: 2px dashed var(--yellow); line-height: 1.4; }
+.memo-twist .mt-kicker { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #9a6a12; }
+.memo-twist .mt-title { font-weight: 800; font-size: 16px; margin: 2px 0 4px; }
+.memo-twist p { margin: 0; }
+.memo-twist.tw-kontroll { background: #fde9e6; border-color: var(--red); }
+.memo-twist.tw-kontroll .mt-kicker { color: var(--red); }
+.memo-twist.tw-ode_haige { background: #e8f1ec; border-color: var(--green); }
+.memo-twist.tw-ode_haige .mt-kicker { color: var(--green-d); }
+.tb-twist { background: #0000002e; border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+.tb-twist.tw-elekter { color: #ffe08a; }
+.tb-twist.tw-kontroll { background: #c4473a66; }
+.power-out .back-wall, .power-out .desk-top, .power-out .booth { filter: brightness(.72) saturate(.8); transition: filter .8s; }
+.back-wall, .desk-top, .booth { transition: filter .8s; }
+.dl-power { color: #ffcf66; margin-bottom: 8px; }
+.digilugu .dl-paper { font-family: inherit; font-size: 12px; padding: 6px 10px; }
+/* Postkasti või TI-abiga päeval on ülariba täis: erilise päeva märk on ainult ikoon (selgitus oli hommikuses
+   teates, silt on vihjena). */
+.topbar:is(:has(.btn-ai), :has(.tb-inbox-item)) .tb-twist .tw-long { display: none; }
+.topbar:is(:has(.btn-ai), :has(.tb-inbox-item)):has(.tb-twist) { gap: 9px; }
+.dl-ins-paper { color: #d8c48a; font-weight: 600; }

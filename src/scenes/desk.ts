@@ -12,6 +12,7 @@ import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
 import { LATE_BURNOUT } from '../rules/inbox';
 import { AI_FEE, AI_FROM_DAY } from '../rules/ai';
+import { TWIST, TWIST_ICON } from '../rules/twist';
 import { realLifeFor } from '../content/realLife';
 import { DAYS } from '../content/days';
 import { foreignLanguage } from '../content/helpers';
@@ -38,7 +39,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const clearSlips = () => scene.querySelectorAll('.citation, .mh-slip').forEach((n) => n.remove());
 
     const scene = el(`
-      <div class="scene desk-scene">
+      <div class="scene desk-scene${ses.powerOut ? ' power-out' : ''}">
         <header class="topbar">
           <div class="tb-day">${esc(t('desk.day', { day: day.day }))} · <span class="fact" data-fact="kuupaev" data-label="${esc(t('desk.todayLabel'))}"><span class="m-hide">${day.weekday} </span>${fmtDate(day.date)}</span></div>
           <div class="tb-clock">08:00</div>
@@ -46,6 +47,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="tb-item">${esc(t('desk.list'))}: <b class="tb-list"></b></div>
           ${day.budget ? `<div class="tb-item"><span class="m-hide">${esc(t('desk.budgetLong'))}</span><span class="m-show">${esc(t('desk.budgetShort'))}</span>: <b class="tb-budget"></b></div>` : ''}
           ${day.day >= VACCINE_FROM_DAY ? `<div class="tb-item" title="${esc(t('vaccine.stock'))}">💉 <b class="tb-vaccines"></b></div>` : ''}
+          ${day.twist ? `<div class="tb-item tb-twist tw-${day.twist}" title="${esc(t(`twist.${day.twist}.badge`))}">${TWIST_ICON[day.twist]}<span class="m-hide tw-long"> ${esc(t(`twist.${day.twist}.badge`))}</span></div>` : ''}
           ${ses.hasInbox ? `<button class="btn tb-inbox-item" title="${esc(t('inbox.counter'))}">📨 <b class="tb-inbox"></b><span class="m-hide"> ${esc(t('inbox.title'))}</span></button>` : ''}
           <div class="tb-spacer"></div>
           ${day.day >= AI_FROM_DAY ? `<button class="btn btn-ai" disabled title="${esc(t('ai.title', { min: COST.ai, fee: AI_FEE }))}" aria-label="${esc(t('ai.title', { min: COST.ai, fee: AI_FEE }))}">🤖<span class="m-hide"> ${esc(t('ai.short'))}</span></button>` : ''}
@@ -202,8 +204,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       homeBtn.classList.toggle('hidden', !(ses.closed && inbox.length > 0 && !current && !busy));
     }
 
-    /** Õde Maie läks MegaKliinikusse: agentuuri õde ei tunne patsiente ega räägi neist. */
-    const maieLeft = ses.maieLeft;
+    /** Maie pole tööl (läks MegaKliinikusse või on täna haige): agentuuri õde ei tunne patsiente ega räägi neist. */
+    const maieLeft = ses.nurseAway;
     /** Praeguse jutuvooru esimene rida (uus patsient, arsti küsimus, vastus templile): see jääb nähtavale ülaserva. */
     let turnTop: HTMLElement | null = null;
     let lastWho: string | null = null;
@@ -302,6 +304,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         else if (ev.kind === 'walkin') {
           sfx('knock');
           say('maie', t(maieLeft ? 'walkin.arrivedAgency' : 'walkin.arrived', { name: ev.patient.name }));
+        } else if (ev.kind === 'power') {
+          scene.classList.remove('power-out');
+          scene.querySelector('.tb-twist')?.remove();
+          sfx('message');
+          say('süsteem', t('twist.elekter.back'));
+          renderDigilugu();
         } else {
           phone.classList.remove('ringing');
           say('süsteem', t('desk.missedCall', { caller: ev.call.caller }));
@@ -509,7 +517,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const m = modal(
         scene,
         `<div class="waiting-room"><h2>${esc(t('reschedule.title'))}</h2>
-          <p class="rb-sub">${esc(t('reschedule.intro', { min: COST.triage }))}</p>
+          <p class="rb-sub">${esc(t('reschedule.intro', { min: ses.triageCost }))}</p>
           <ol class="wr-list"></ol>
           <button class="btn btn-close">${esc(t('reschedule.close'))}</button></div>`,
         'rules-modal',
@@ -609,7 +617,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
          <div class="walkin-body"><div class="walkin-face">${patientSvg(p.look, { mood: moodOf(p) })}</div>
          <div><div class="walkin-who">${esc(t('walkin.nurseSays', { nurse }))}</div><p class="call-text">${esc(w.triage)}</p></div></div>
          <p class="walkin-status">${esc(t('walkin.status', { clock: fmtClock(ses.minute), n: queue.length }))}</p>
-         <div class="call-opts"><button class="btn" data-c="vastu">${esc(t('walkin.accept', { min: COST.triage }))}</button><button class="btn" data-c="aeg">${esc(t('walkin.book'))}</button></div></div>`,
+         <div class="call-opts"><button class="btn" data-c="vastu">${esc(t('walkin.accept', { min: ses.triageCost }))}</button><button class="btn" data-c="aeg">${esc(t('walkin.book'))}</button></div></div>`,
         'phone-modal walkin-modal',
       );
       m.box.querySelectorAll<HTMLButtonElement>('[data-c]').forEach((b) =>
@@ -814,9 +822,25 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         void dlToggle.offsetWidth;
         dlToggle.classList.add('ping');
       }
+      if (!ses.recordVisible) {
+        // Elektrikatkestus: digilugu ei tööta, paberkaardi saab arhiivist tuua (kirjal paberkaarti pole).
+        dlBody.innerHTML = `<div class="dl-empty dl-power">⚡ ${esc(t('desk.dlPowerOut'))}</div>${
+          ses.canFetchPaperCard ? `<button class="btn dl-paper">${esc(t('desk.paperCard', { min: TWIST.paperCard }))}</button>` : ''
+        }`;
+        dlBody.querySelector('.dl-paper')?.addEventListener('click', () => {
+          if (busy || !ses.fetchPaperCard()) return;
+          sfx('paper');
+          renderDigilugu();
+          spent();
+        });
+        return;
+      }
+      const paper = ses.powerOut;
       const ins = current.uninsuredSince ? t('desk.dlUninsured', { date: fmtDate(current.uninsuredSince) }) : t('desk.dlInsured');
-      const insRow = `<div class="dl-ins ${current.uninsuredSince ? 'dl-ins-no' : ''}"><span class="fact" data-fact="kindlustus" data-label="${esc(ins)}">${esc(ins)}</span></div>`;
-      dlBody.innerHTML = `<div class="dl-q">${esc(t('desk.dlQuery', { code }))}</div>${insRow}${
+      const insRow = paper
+        ? `<div class="dl-ins dl-ins-paper">${esc(t('desk.dlPaperIns'))}</div>`
+        : `<div class="dl-ins ${current.uninsuredSince ? 'dl-ins-no' : ''}"><span class="fact" data-fact="kindlustus" data-label="${esc(ins)}">${esc(ins)}</span></div>`;
+      dlBody.innerHTML = `<div class="dl-q">${esc(paper ? t('desk.dlPaper', { name: current.name }) : t('desk.dlQuery', { code }))}</div>${insRow}${
         entries.length
           ? entries
               .map((e) => {
@@ -1043,6 +1067,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     }
 
     function citation({ name, reason, fine }: Citation) {
+      if (day.twist === 'kontroll' && fine) say('süsteem', t('twist.kontroll.noted'));
       const slip = el(`<div class="citation"><div class="ct-head">${esc(t('desk.citeHead', { kind: fine ? t('desk.citeFine') : t('desk.citeWarning') }))}</div>
         <div class="ct-body">${esc(t('desk.citePatient', { name }))}<br>${esc(reason)}</div>
         <div class="ct-foot">${esc(fine ? t('desk.citeFineAmount', { fine }) : t('desk.citeWarningText'))}</div></div>`);

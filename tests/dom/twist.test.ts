@@ -1,0 +1,96 @@
+// @vitest-environment happy-dom
+// Erilised päevad laual ja hommikuses teates.
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DAYS } from '../../src/content/days';
+import type { DayContent } from '../../src/content/types';
+import { runDesk } from '../../src/scenes/desk';
+import { runMorning } from '../../src/scenes/morning';
+import { CLOCK_SPEED, COST } from '../../src/rules/session';
+import { TWIST } from '../../src/rules/twist';
+import { newGame } from '../../src/state/gameState';
+import { t } from '../../src/i18n';
+
+let root: HTMLElement;
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance', 'Date'] });
+  document.body.innerHTML = '<div id="stage"></div>';
+  root = document.getElementById('stage')!;
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector(sel) as T | null;
+const wait = (ms: number) => vi.advanceTimersByTime(ms);
+const dayOf = (tw: string) => DAYS.find((d) => d.twist === tw)!;
+const quiet = (d: DayContent): DayContent => ({ ...d, calls: [], patients: d.patients.filter((p) => !p.walkIn && !p.remote) });
+
+describe('erilised päevad', () => {
+  it.each(['elekter', 'ode_haige', 'kontroll'])('hommikune teade selgitab päeva (%s)', (tw) => {
+    const d = dayOf(tw);
+    void runMorning(root, d);
+    const box = $('.memo-twist')!;
+    expect(box.textContent).toContain(t(`twist.${tw}.title` as 'twist.elekter.title'));
+    expect(box.classList.contains(`tw-${tw}`)).toBe(true);
+  });
+
+  it('tavapäeval erilise päeva kasti ega märki pole', () => {
+    const d = DAYS.find((x) => x.day === 13)!;
+    void runMorning(root, d);
+    expect($('.memo-twist')).toBeNull();
+    root.innerHTML = '';
+    runDesk(root, newGame(), d, () => 1);
+    expect($('.tb-twist')).toBeNull();
+  });
+
+  it('elektrikatkestus: digilugu on maas, paberkaardi saab tuua, kell 12 tuleb elekter tagasi', () => {
+    const d = quiet(dayOf('elekter'));
+    const s = newGame();
+    s.day = d.day;
+    runDesk(root, s, d, () => 1);
+    expect($('.desk-scene')!.classList.contains('power-out')).toBe(true);
+    expect($('.tb-twist')!.textContent).toContain('⚡');
+    $('.btn-next')!.click();
+    wait(1900);
+    expect($('.dl-power')).toBeTruthy();
+    expect($('.dl-row')).toBeNull();
+    $('.dl-paper')!.click();
+    expect($('.dl-q')!.textContent).toContain(t('desk.dlPaper', { name: '' }).trim());
+    expect($('.dl-paper')).toBeNull();
+    expect($('.dl-ins')!.textContent).toBe(t('desk.dlPaperIns'));
+    // Kell jookseb keskpäevani (laual istuja ootab otsust).
+    wait(((TWIST.powerBackAt + 5) / CLOCK_SPEED) * 1000);
+    expect($('.desk-scene')!.classList.contains('power-out')).toBe(false);
+    expect($('.tb-twist')).toBeNull();
+    expect($('.dialog')!.textContent).toContain(t('twist.elekter.back'));
+    expect($('.dl-q')!.textContent).not.toContain(t('desk.dlPaper', { name: '' }).trim());
+  });
+
+  it('Maie haige: õde on asendusõde ja uue aja hind on kahekordne', () => {
+    const d = dayOf('ode_haige');
+    const s = newGame();
+    s.day = d.day;
+    runDesk(root, s, d, () => 1);
+    expect($('.tb-twist')!.textContent).toContain('🤒');
+    $<HTMLButtonElement>('.btn-waiting')!.click();
+    expect(root.textContent).toContain(t('reschedule.intro', { min: COST.triage * TWIST.sickTriageFactor }));
+  });
+
+  it('kontrollija: viga toob kohe trahvi ja kontrollija märkuse', () => {
+    const d = quiet(dayOf('kontroll'));
+    const s = newGame();
+    s.day = d.day;
+    runDesk(root, s, d, () => 1);
+    expect($('.tb-twist')!.textContent).toContain('🕵️');
+    $('.btn-next')!.click();
+    wait(1900);
+    const name = $('.nameplate')!.textContent!;
+    const c = d.patients.find((p) => name.includes(p.name))!;
+    const wrong = c.correct.includes('kinnita') ? 'keeldu' : 'kinnita';
+    $<HTMLButtonElement>(`.stamp-${wrong}`)!.click();
+    root.querySelector<HTMLButtonElement>('.dx-pick')?.click();
+    wait(1700);
+    expect($('.citation')?.textContent).toContain(`${TWIST.inspectorFine}`);
+    expect($('.dialog')!.textContent).toContain(t('twist.kontroll.noted'));
+  });
+});

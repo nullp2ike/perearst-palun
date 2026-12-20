@@ -29,8 +29,9 @@ const ONLY = process.env.LAYOUT_ONLY?.split(',').map((x) => x.trim()).filter(Boo
 const WALKED = LAYOUTS.filter((l) => !ONLY?.length || ONLY.some((o) => l.name.includes(o)));
 
 /** Päevad, mille laud ja õhtu läbi käiakse: algus, PADI ja uus aeg, palju vahendeid ja templeid, vaimne tervis. */
-const DESK_DAYS = [1, 5, 12, 16, 22, 27];
-const MORNING_DAYS = [1, 12, 27];
+// 9, 14 ja 18 on erilised päevad (elektrikatkestus, Maie haige, kontrollija).
+const DESK_DAYS = [1, 5, 9, 12, 14, 16, 18, 22, 27];
+const MORNING_DAYS = [1, 9, 12, 14, 18, 27];
 const EVENING_DAYS = [1, 5, 15, 22, 25];
 
 /**
@@ -221,6 +222,15 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
     if (phone && (await click(page, '.dl-toggle'))) {
       yield `laud ${d}: tervise infosüsteem`;
       await click(page, '.dl-toggle');
+    }
+    // Elektrikatkestus: paberkaart arhiivist (telefonis on digilugu nupu taga).
+    if (d === 9) {
+      if (phone) await click(page, '.dl-toggle');
+      if (await click(page, '.dl-paper')) {
+        await page.waitForTimeout(150);
+        yield `laud ${d}: paberkaart`;
+      }
+      if (phone) await click(page, '.dl-toggle');
     }
     if (await click(page, '.phone')) {
       await page.waitForTimeout(150);

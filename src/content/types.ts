@@ -342,7 +342,12 @@ export interface DayContent {
   resistance?: ResistanceAction[];
   /** Hommikul saabub nii mitu tasuta gripivaktsiini doosi (ootenimekiri saab need esimesena). */
   vaccineDelivery?: number;
+  /** Eriline päev: elektrikatkestus, õde haige või Tervisekassa kontrollija toas (reeglid: `src/rules/twist.ts`). */
+  twist?: Twist;
 }
+
+/** Erilise päeva liik: `elekter` = elekter kuni keskpäevani ära, `ode_haige` = Maie haige, `kontroll` = kontrollija toas. */
+export type Twist = 'elekter' | 'ode_haige' | 'kontroll';
 
 export interface ResistanceAction {
   id: string;

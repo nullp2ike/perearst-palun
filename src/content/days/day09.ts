@@ -41,6 +41,7 @@ export const day09: DayContent = {
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
   digilugu: true,
+  twist: 'elekter',
   diagnosis: true,
   diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu'],
   budget: true,

@@ -8,7 +8,7 @@ export const VOTE = {
   /** Säilitamise poolt enne kuulamist (erakondade seisukohad). Võiduks on vaja `majority`. */
   baseAgainst: 30,
   /** MegaKliiniku lobitöö: võtab säilitamise poolt hääli enne, kui kuulamine algab. */
-  lobby: 12,
+  lobby: 13,
   majority: 51,
   perWrong: 2,
   perAlly: 1,

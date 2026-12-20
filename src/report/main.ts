@@ -24,6 +24,15 @@ import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
 import { HEARING_DAY } from '../rules/hearing';
 import { VOTE } from '../rules/vote';
 import { countsAtHearing, forecastVote, HEARING_CHECKPOINTS, HEARING_FAR } from '../rules/forecast';
+import { SICK_TOOLS, TWIST, TWIST_ICON } from '../rules/twist';
+import type { Twist } from '../content/types';
+
+/** Erilise päeva reeglid kaardi jaoks (numbrid tulevad reeglitest). */
+const TWIST_SUMMARY: Record<Twist, string> = {
+  elekter: `power cut until ${fmtClock(TWIST.powerBackAt)}: the health record is down and each patient's paper file takes ${TWIST.paperCard} min to fetch (no insurance check on paper); the desk is dimmed and a message says when the power is back`,
+  ode_haige: `Maie is off sick, an agency nurse covers: no nurse hints, phone interpreter, rescheduling and walk-in decisions take ${TWIST.sickTriageFactor}× as long, ${SICK_TOOLS.join(' and ')} take +${TWIST.sickToolExtra} min, the agency charges ${TWIST.agencyFee} € (own ledger line) and the day adds +${TWIST.sickBurnout} burnout`,
+  kontroll: `Tervisekassa inspector in the room: every visit mistake costs ${TWIST.inspectorFine} € from the first one and adds +${TWIST.inspectorRisk} audit risk; a day without visit mistakes lowers audit risk by ${-TWIST.cleanAudit}`,
+};
 import { simulate, STRATEGIES } from '../sim/simulate';
 import { AUDIT } from '../rules/audit';
 import { canMiss, NO_SHOW, REASONS } from '../rules/noShow';
@@ -219,6 +228,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       <p class="muted">${dayCases.length - arcN} one-off · ${arcN} arc visits (incl. variants) · ${d.rules.length} rules in force</p>
       ${d.day >= INBOX_FROM_DAY ? `<p>📨 Visits until ${fmtClock(visitsEnd(d, d.dayLength ?? DAY_LENGTH))}${visitsEnd(d, d.dayLength ?? DAY_LENGTH) < (d.dayLength ?? DAY_LENGTH) ? ', then computer work' : d.visitsEnd ? ' (epidemic: messages only as overtime)' : ' (short day: messages after visits)'} · ${dayCases.filter((x) => x.c.remote).length} messages</p>` : ''}
       ${d.vaccineDelivery ? `<p>💉 Vaccine delivery: ${d.vaccineDelivery} doses (waiting list first)</p>` : ''}
+      ${d.twist ? `<p class="warn">${TWIST_ICON[d.twist]} Special day: ${esc(TWIST_SUMMARY[d.twist])}</p>` : ''}
       <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)} <span class="muted">· ${esc(c.topic)}</span>${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}${c.options.some((o) => o.endsDay) ? ' <span class="warn">can close the practice early</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
       ${d.resistance?.length ? `<h4>Evening actions</h4><ul>${d.resistance.map((r) => `<li>${countsAtHearing(r) ? '🏛 ' : ''}${esc(r.label)} (${r.hours} h${r.cost ? `, ${r.cost} €` : ''})</li>`).join('')}</ul>` : ''}
     </article>`;
@@ -438,6 +448,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Help lines', HELPLINES.map((h) => `${h.number} ${h.name} (${h.hours})`).join(' · ')],
       ...mhCases.map(({ day, c }) => [`D${day}`, `${c.name}: ${CONDITIONS[c.condition!].title}`] as [string, string]),
     ]],
+    ['Special days', DAYS.filter((d) => d.twist).map((d) => [`${TWIST_ICON[d.twist!]} Day ${d.day}`, TWIST_SUMMARY[d.twist!]] as [string, string])],
     ['Mistakes', [['Citations', `first 2 per day: warning; then ${citationFine(2)} € each (wrong answers to messages: warning only, not counted)`], ['Burnout', `+4 every day, +${NURSE.agencyBurnout} with an agency nurse, +${EVENING_HOURS_BURNOUT} with evening hours; more from hunger and a sick child`]]],
   ];
   $('mech').innerHTML = mech.map(([h, rows]) => `<div><h3>${esc(h)}</h3><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('');

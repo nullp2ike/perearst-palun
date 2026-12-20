@@ -12,6 +12,7 @@ import { caseTopics, type RuleTopic } from '../content/ruleTopics';
 import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
 import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
+import { SICK_TOOLS, TWIST } from './twist';
 import { canInvite, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
@@ -77,6 +78,10 @@ export interface DayResult {
   ownTests?: number;
   /** TI-abi päringute tasu (praksis maksab). */
   aiFees?: number;
+  /** Erilise päeva asendusõe agentuuritasu (praksis maksab). */
+  agencyFee?: number;
+  /** Kontrollija hinnang päevale (ainult kontrollipäeval). */
+  inspection?: 'clean' | 'dirty';
   /** Raha päeva alguses: õhtune vahe (patsientide tasud, kõned, kingid) näidatakse eraldi real. */
   startMoney?: number;
   /** Täna hommikul makstud auditi trahv (juba `startMoney` sees). */
@@ -90,7 +95,7 @@ export interface DayResult {
   leftAt?: number;
 }
 
-export type SessionEvent = { kind: 'closed' } | { kind: 'visitsClosed' } | { kind: 'message'; patient: PatientCase } | { kind: 'ring'; call: PhoneCall } | { kind: 'missed'; call: PhoneCall } | { kind: 'walkin'; patient: PatientCase };
+export type SessionEvent = { kind: 'closed' } | { kind: 'visitsClosed' } | { kind: 'message'; patient: PatientCase } | { kind: 'ring'; call: PhoneCall } | { kind: 'missed'; call: PhoneCall } | { kind: 'walkin'; patient: PatientCase } | { kind: 'power' };
 
 /** Ilma ajata tulija: `vastu` = võtan täna vahele, `aeg` = annan aja. */
 export type WalkInChoice = 'vastu' | 'aeg';
@@ -178,6 +183,10 @@ export class DaySession {
   private readonly comingMessages: PatientCase[];
   /** Laua taga on kiri: algne juhtum (kutsumise ja vastamata jätmise jaoks). */
   private message: PatientCase | null = null;
+  /** Elektrikatkestuse päeval: selle patsiendi paberkaart on arhiivist toodud. */
+  private paperCard = false;
+  /** Elekter tuli tagasi (sündmus on antud). */
+  private powerBack = false;
 
   constructor(
     readonly s: GameState,
@@ -259,6 +268,11 @@ export class DaySession {
       this.waitingWalkIns.push(patient);
       events.push({ kind: 'walkin', patient });
     }
+    if (this.day.twist === 'elekter' && !this.powerBack && this.minute >= TWIST.powerBackAt) {
+      this.powerBack = true;
+      this.result.log.push(t('twist.elekter.log'));
+      events.push({ kind: 'power' });
+    }
     if (this.ringing) {
       if (this.minute > this.ringing.until) {
         const call = this.ringing.call;
@@ -338,7 +352,7 @@ export class DaySession {
     if (!p) return undefined;
     const w = p.walkIn!;
     this.waitingWalkIns.shift();
-    this.spend(COST.triage);
+    this.spend(this.triageCost);
     if (choice === 'vastu') {
       this.queue.unshift(p);
       this.result.log.push(t('walkin.acceptLog', { name: p.name }));
@@ -360,7 +374,9 @@ export class DaySession {
 
   private cite(name: string, reason: string, message = false, topics: RuleTopic[] = ['kord']): Citation {
     // Kirja vale vastus on rikkumine, aga trahvi ei too: trahv käib vastuvõtul tehtud vigade kohta.
-    const fine = message ? 0 : citationFine(this.result.citations.filter((x) => !this.messageCitations.has(x)).length);
+    const inspector = this.day.twist === 'kontroll' && !message;
+    const fine = message ? 0 : inspector ? TWIST.inspectorFine : citationFine(this.result.citations.filter((x) => !this.messageCitations.has(x)).length);
+    if (inspector) applyEffects(this.s, { auditRisk: TWIST.inspectorRisk });
     const citation: Citation = { name, reason, fine, topics };
     if (message) this.messageCitations.add(citation);
     this.result.citations.push(citation);
@@ -393,7 +409,7 @@ export class DaySession {
     const p = this.queue[index];
     if (!p) return undefined;
     this.queue.splice(index, 1);
-    this.spend(COST.triage);
+    this.spend(this.triageCost);
     if (this.isAcute(p)) {
       this.result.unseen++;
       this.s.month.violations++;
@@ -466,6 +482,7 @@ export class DaySession {
     this.usedTools.clear();
     this.asked = 0;
     this.translated = false;
+    this.paperCard = false;
   }
 
   /** Uurimisvahend. `undefined`, kui seda vahendit on sellel patsiendil juba kasutatud (või kui laual on kiri). */
@@ -473,7 +490,7 @@ export class DaySession {
     if (!this.current || this.message || this.usedTools.has(tool)) return undefined;
     this.usedTools.add(tool);
     const negative = RAPID_NEGATIVE[tool];
-    this.spend(negative ? COST.rapidTest : COST.tool);
+    this.spend((negative ? COST.rapidTest : COST.tool) + (this.day.twist === 'ode_haige' && SICK_TOOLS.includes(tool) ? TWIST.sickToolExtra : 0));
     const result = this.current.exam?.[tool] ?? negative;
     if (result?.fact) this.learned.add(result.fact);
     return { result };
@@ -491,8 +508,9 @@ export class DaySession {
       if (d.photo) seen.add('id.foto');
       d.fields.forEach((f) => f.fact && seen.add(f.fact));
     });
-    if (this.day.digilugu && c.digilugu) {
-      seen.add('kindlustus');
+    if (this.recordVisible && c.digilugu) {
+      // Paberkaardil on sissekanded, aga kindlustust saab vaadata ainult Tervisekassa andmetest (elekter).
+      if (!this.powerOut) seen.add('kindlustus');
       c.digilugu.forEach((e) => e.fact && seen.add(e.fact));
     }
     return c.discrepancies.filter((d) => d.facts.every((f) => seen.has(f)));
@@ -503,11 +521,44 @@ export class DaySession {
     return this.s.flags.includes('maie_lahkus') && !this.s.flags.includes('maie_tagasi');
   }
 
+  /** Maie pole täna tööl (lahkus või on haige): laua taga on agentuuri asendusõde. */
+  get nurseAway(): boolean {
+    return this.maieLeft || this.day.twist === 'ode_haige';
+  }
+
+  /** Uue aja andmine või ilma ajata tulija otsus (asendusõega kauem). */
+  get triageCost(): number {
+    return COST.triage * (this.day.twist === 'ode_haige' ? TWIST.sickTriageFactor : 1);
+  }
+
+  /** Elektrikatkestuse päev ja elekter pole veel tagasi. */
+  get powerOut(): boolean {
+    return this.day.twist === 'elekter' && this.minute < TWIST.powerBackAt;
+  }
+
+  /** Arst näeb praeguse patsiendi digilugu (elektri ajal ainult toodud paberkaarti). */
+  get recordVisible(): boolean {
+    return this.day.digilugu && (!this.powerOut || this.paperCard);
+  }
+
+  /** Elektri ajal saab laua taga istuja paberkaardi arhiivist tuua (üks kord, mitte kirjale). */
+  get canFetchPaperCard(): boolean {
+    return !!this.current && !this.message && this.day.digilugu && this.powerOut && !this.paperCard;
+  }
+
+  /** Toob paberkaardi (võtab aega). `false`, kui seda ei saa praegu teha. */
+  fetchPaperCard(): boolean {
+    if (!this.canFetchPaperCard) return false;
+    this.paperCard = true;
+    this.spend(TWIST.paperCard);
+    return true;
+  }
+
   /** Kes saaks praeguse patsiendi jutu tõlkida. `undefined`, kui patsient räägib eesti keelt. */
   get translator(): Translator | undefined {
     const lang = foreignLanguage(this.current);
     if (!lang) return undefined;
-    if (this.maieLeft) return 'telefon';
+    if (this.nurseAway) return 'telefon';
     return lang === 'vene' ? 'maie' : 'lapselaps';
   }
 
@@ -656,11 +707,11 @@ export class DaySession {
     if (to === 'maie') {
       const n = this.queue.length + this.waitingWalkIns.length;
       // PADI kirju mainitakse alles siis, kui postkast on mängus.
-      const key = this.maieLeft
+      const key = this.nurseAway
         ? this.hasInbox ? 'outcall.agencyReply' : 'outcall.agencyReplyNoMail'
         : this.hasInbox ? 'outcall.maieReply' : 'outcall.maieReplyNoMail';
       reply = t(key, { n, mail: this.inbox.length });
-      label = t(this.maieLeft ? 'desk.agencyNurse' : 'desk.nurse');
+      label = t(this.nurseAway ? 'desk.agencyNurse' : 'desk.nurse');
       this.spend(OUT_CALL.nurseCost);
     } else if (to === 'kai') {
       const worry = f.hungry > 0 || f.cold > 0;
@@ -826,8 +877,24 @@ export class DaySession {
     for (const p of left) if (!acute.includes(p)) this.postpone(p);
     if (this.result.rebooked > before) this.result.log.push(t('reschedule.closingLog', { n: this.result.rebooked - before }));
     this.closeInbox();
+    this.closeTwist();
     this.result.leftAt = this.minute;
     return this.result;
+  }
+
+  /** Erilise päeva lõpp: asendusõe tasu ja väsimus; kontrollija hinnang. */
+  private closeTwist(): void {
+    if (this.day.twist === 'ode_haige') {
+      this.result.agencyFee = TWIST.agencyFee;
+      applyEffects(this.s, { burnout: TWIST.sickBurnout });
+      this.result.log.push(t('twist.ode_haige.log', { fee: TWIST.agencyFee }));
+    }
+    if (this.day.twist === 'kontroll') {
+      const mistakes = this.result.citations.filter((x) => !this.messageCitations.has(x)).length;
+      if (!mistakes) applyEffects(this.s, { auditRisk: TWIST.cleanAudit });
+      this.result.inspection = mistakes ? 'dirty' : 'clean';
+      this.result.log.push(mistakes ? t('twist.kontroll.dirtyLog', { n: mistakes, risk: mistakes * TWIST.inspectorRisk }) : t('twist.kontroll.cleanLog', { risk: -TWIST.cleanAudit }));
+    }
   }
 
   /**

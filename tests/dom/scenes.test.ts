@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DAYS } from '../../src/content/days';
 import type { DayContent, PatientCase } from '../../src/content/types';
 import { checkEnding } from '../../src/rules/economy';
+import { voteEnding } from '../../src/rules/vote';
 import type { DayResult, WalkInChoice } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
 import { runEvening } from '../../src/scenes/evening';
@@ -188,7 +189,7 @@ async function playDesk(
       onNoShow?.();
       wait(1250); // õde selgitab, siis saab järgmise kutsuda
       expect($<HTMLButtonElement>('.btn-next')!.disabled).toBe(false);
-      expect(dialogText()).toContain('Õde Maie:');
+      expect(dialogText()).toMatch(/Õde Maie:|Asendusõde:/);
       continue;
     }
     if (!$('.nameplate') || $('.portrait')!.innerHTML === '') continue; // päeva lõpp: kõne või lahkumine
@@ -375,7 +376,9 @@ describe('lauastseen', () => {
     expect($('.vote-result')!.textContent).toContain(String(expected.against));
     expect(root.querySelectorAll('.seat.keep').length).toBe(expected.against);
     $<HTMLButtonElement>('.vote-continue')!.click();
-    expect(await done).toBe('piirang_jaab');
+    // Aktivist hoiab piirangu alles (kas läbipõlenult või mitte, sõltub tema väsimusest mängu lõpus).
+    expect(expected.kept).toBe(true);
+    expect(await done).toBe(voteEnding(s, expected));
   });
 
   it('kuulamine: vale tõend jätab väite alles ja keelab selle kaardi', () => {

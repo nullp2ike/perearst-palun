@@ -321,6 +321,14 @@ On day 17 MegaKliinik offers Maie a job. Matching the offer sets `maie_palk`: he
 
 Paid services: a health certificate (the gun-licence certificate from day 18) earns 15 € through `onCorrect: { money: 15 }` when the decision is right.
 
+## Special days (days 9, 14 and 18)
+A day can set `twist` in its `DayContent`. Each special day changes one familiar thing at the desk; the morning memo explains it in a box (`.memo-twist`), the top bar shows a badge (icon only on crowded days), and the numbers are `TWIST` in `src/rules/twist.ts`.
+- `elekter` (day 9): power cut until 12:00. The health record is down; the doctor can fetch the seated patient's paper file from the archive (6 min, once per patient, not for messages). The paper file shows the entries but not insurance. At 12:00 `advance()` sends a `power` event (even while the phone rings), the desk lights up and the record works again. Discrepancies that use record facts only count once the doctor has seen the record (`recordVisible`).
+- `ode_haige` (day 14): Maie is off sick and an agency nurse covers. It reuses the agency-nurse behaviour (`nurseAway`): no nurse hints, the phone interpreter, the agency texts. Rescheduling and walk-in decisions take twice as long, blood pressure and temperature take +1 min, the agency charges 20 € (its own ledger line, `agencyFee`) and the day adds +2 burnout. The sick day must stay before day 17, when Maie can leave for MegaKliinik.
+- `kontroll` (day 18): a Tervisekassa inspector sits in the room. Every visit mistake costs 20 € from the first one (no free warnings) and adds +5 audit risk; a day without a single visit mistake lowers audit risk by 15. Wrong answers to messages stay warnings.
+
+A new special day needs: the value in `Twist`, its rules in `session.ts`, a `twist.<id>.*` text set in both `ui.ts` files, a line in `twistText` (`src/scenes/morning.ts`) and in `TWIST_SUMMARY` (`src/report/main.ts`), and a day in `tests/layout/screens.layout.ts`.
+
 ## Viral infections and flu
 - **`terve` (healthy, a simulant) is always KEELDU.** The diagnosis picker opens only after an approving stamp, and it doesn't offer `terve`: approving a healthy person is wrong whatever the diagnosis.
 - **Fever never identifies the virus.** Until day 20 the only viral diagnosis is `viirus` ("Viirusnakkus"), for a cold and a flu-like fever alike. Never write "38 °C = gripp". Patients, newspapers and old digilugu entries may still say "gripp".

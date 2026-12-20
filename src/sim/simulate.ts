@@ -164,6 +164,8 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
   const play = (c: PatientCase, message: boolean): boolean | undefined => {
     if (st.checks) {
       ses.translate();
+      // Elektrikatkestus: hoolikas arst toob paberkaardi, kui patsiendil on haiguslugu.
+      if (c.digilugu?.length) ses.fetchPaperCard();
       if (!message) for (const tool of day.tools) if (c.exam?.[tool] && (tool !== 'kiirtest' || needsFluTest(c))) ses.useTool(tool);
     }
     const fu = c.followUps?.length ? st.followUp(c.followUps, r) : undefined;
