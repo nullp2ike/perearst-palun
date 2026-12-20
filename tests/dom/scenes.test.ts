@@ -370,6 +370,7 @@ describe('lauastseen', () => {
     const s = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, activist'))!).state;
     const done = runHearing(root, s);
     $<HTMLButtonElement>('.hr-start')!.click();
+    $<HTMLButtonElement>('.hr-next')!.click(); // praksise andmed → arutelu
     for (let guard = 0; guard < 20 && $('.hr-speech'); guard++) {
       const text = $('.hr-speech p')!.textContent!;
       const { CLAIMS } = await import('../../src/content/hearing');
@@ -396,6 +397,7 @@ describe('lauastseen', () => {
     const s = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, activist'))!).state;
     runHearing(root, s);
     $<HTMLButtonElement>('.hr-start')!.click();
+    $<HTMLButtonElement>('.hr-next')!.click(); // praksise andmed → arutelu
     const text = $('.hr-speech p')!.textContent!;
     const wrong = [...root.querySelectorAll<HTMLButtonElement>('[data-ev]')].find((b) => b.dataset.ev !== 'mrt')!;
     wrong.click();

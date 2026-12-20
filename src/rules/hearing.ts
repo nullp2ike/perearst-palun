@@ -34,7 +34,7 @@ export function heldEvidence(s: GameState): EvidenceItem[] {
 }
 
 export function heldWitnesses(s: GameState): Witness[] {
-  return WITNESSES.filter((w) => s.flags.includes(w.from) && !(w.unless && s.flags.includes(w.unless)));
+  return WITNESSES.filter((w) => (w.need ? w.need(s) : s.flags.includes(w.from)) && !(w.unless && s.flags.includes(w.unless)));
 }
 
 /** Kuulamise loogika ilma kasutajaliideseta (kasutavad stseen, simulaator ja testid). */

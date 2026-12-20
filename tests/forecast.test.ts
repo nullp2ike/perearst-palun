@@ -5,13 +5,13 @@ import { EVIDENCE, WITNESSES } from '../src/content/hearing/evidence';
 import { CAMPAIGN_FLAG, forecastVote, hearingIdle } from '../src/rules/forecast';
 import { DaySession } from '../src/rules/session';
 import { DAYS } from '../src/content/days';
-import { VOTE } from '../src/rules/vote';
+import { recordLines, VOTE } from '../src/rules/vote';
 import { simulate, simulateHearing, STRATEGIES } from '../src/sim/simulate';
 import { newGame, type GameState } from '../src/state/gameState';
 
 const claim = (id: string) => CLAIMS.find((c) => c.id === id)!;
-/** Uue mängu seis: lähteseis miinus lobitöö miinus vastamata vastukäigud (tõendeid ega tunnistajaid veel pole). */
-const START = VOTE.baseAgainst - VOTE.lobby - CLAIMS.filter((c) => c.counter).reduce((n, c) => n + c.swing, 0);
+/** Uue mängu seis: lähteseis miinus lobitöö miinus vastamata vastukäigud (tõendeid ega tunnistajaid veel pole) pluss praksise andmed (alguse nimistu ületab MegaKliiniku prognoosi). */
+const START = VOTE.baseAgainst - VOTE.lobby - CLAIMS.filter((c) => c.counter).reduce((n, c) => n + c.swing, 0) + recordLines(newGame()).reduce((n, l) => n + l.votes, 0);
 const evidence = (id: string) => EVIDENCE.find((e) => e.id === id)!.from;
 const witness = (id: string) => WITNESSES.find((w) => w.id === id)!.from;
 

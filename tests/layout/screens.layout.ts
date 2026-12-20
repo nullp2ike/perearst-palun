@@ -281,6 +281,9 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
   await page.waitForSelector('.hr-intro');
   yield 'kuulamine: sissejuhatus';
   await click(page, '.hr-start');
+  await page.waitForSelector('.hr-record');
+  yield 'kuulamine: praktika tulemused';
+  await click(page, '.hr-next');
   await page.waitForSelector('.hr-speech p');
   yield 'kuulamine: väide';
   await click(page, '.hr-help');

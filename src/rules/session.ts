@@ -4,7 +4,7 @@ import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
 import { foreignLanguage } from '../content/helpers';
 import { t } from '../i18n';
-import { applyEffects, type GameState } from '../state/gameState';
+import { addPrevention, applyEffects, type GameState } from '../state/gameState';
 import { DAYS } from '../content/days';
 import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
 import { deliver, vaccineCase, type Delivery } from './vaccine';
@@ -657,7 +657,7 @@ export class DaySession {
       this.result.log.push(t(`counsel.log.${option.result}`, { name, topic: t(`counsel.topic.${h.topic}`) }));
       if (option.result === 'veendunud') {
         applyEffects(this.s, { flag: h.flag });
-        this.s.month.prevention++;
+        addPrevention(this.s);
       }
       return { option };
     }
@@ -667,7 +667,7 @@ export class DaySession {
     if (this.s.vaccines > 0) {
       this.s.vaccines--;
       applyEffects(this.s, { flag: h.flag });
-      this.s.month.prevention++;
+      addPrevention(this.s);
       this.result.log.push(t('vaccine.givenLog', { name }));
       return { option, vaccinated: 'now' };
     }
@@ -833,7 +833,7 @@ export class DaySession {
       this.s.vaccines--;
       // Riskirühm sai doosi ka siis, kui diagnoos läks valesti (selle eest tuleb oma hoiatus).
       vaccine = c.correct.includes('kinnita') ? 'given' : 'wasted';
-      if (vaccine === 'given') this.s.month.prevention++;
+      if (vaccine === 'given') addPrevention(this.s);
       if (vaccine === 'wasted') this.result.log.push(t('vaccine.wastedLog', { name: c.name }));
     } else if (c.vaccine && stamp === 'keeldu' && this.waitlist) {
       this.s.vaccineWaiting.push({ name: c.name });

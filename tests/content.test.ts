@@ -286,7 +286,8 @@ describe('kuulamine', () => {
   setFlags.add(AI_BLIND_FLAG);
 
   it('iga tõendi ja tunnistaja lipp on sisus kuskil saadaval', () => {
-    for (const x of [...EVIDENCE, ...WITNESSES]) expect(setFlags, `${x.id}: ${x.from}`).toContain(x.from);
+    // Tingimusega tunnistaja (nt rõdul istuvad patsiendid) ei tule lipust.
+    for (const x of [...EVIDENCE, ...WITNESSES.filter((w) => !w.need)]) expect(setFlags, `${x.id}: ${x.from}`).toContain(x.from);
   });
 
   it('väited viitavad olemasolevatele tõenditele ja tunnistajatele; tavalise väite saab ümber lükata', () => {

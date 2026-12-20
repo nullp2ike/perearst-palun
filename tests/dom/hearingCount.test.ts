@@ -5,7 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { t } from '../../src/i18n';
 import { bestAnswer } from '../../src/rules/forecast';
 import { HearingSession, type Answer } from '../../src/rules/hearing';
-import { tallyVote, VOTE } from '../../src/rules/vote';
+import { recordLines, tallyVote, VOTE } from '../../src/rules/vote';
+import { gratefulPatients, patientNames, PATIENTS_NEEDED } from '../../src/content/hearing/evidence';
 import { runHearing } from '../../src/scenes/hearing';
 import { simulate, STRATEGIES } from '../../src/sim/simulate';
 import type { GameState } from '../../src/state/gameState';
@@ -29,6 +30,8 @@ const before = (s: GameState) => tallyVote({ ...s, hearingAnswers: undefined }, 
 function start(s: GameState) {
   void runHearing(root, s);
   $<HTMLButtonElement>('.hr-start')!.click();
+  // Esimees loeb ette praksise andmed; arutelu algab nupust.
+  if ($('.hr-record')) $<HTMLButtonElement>('.hr-next')!.click();
 }
 
 /** Vajutab vastuse nuppu nagu mängija. */
@@ -136,5 +139,57 @@ describe('häältelugeja kuulamisel', () => {
     start(structuredClone(s));
     expect(count()).toBe(shown);
     expect(count()).toBe(tallyVote(s, new HearingSession(s).result()).against);
+  });
+});
+
+describe('praksise andmed ja rõdul istuvad patsiendid', () => {
+  it('esimees loeb enne arutelu ette praksise andmed; need on häältelugejas juba sees', () => {
+    const s = state();
+    void runHearing(root, s);
+    $<HTMLButtonElement>('.hr-start')!.click();
+    const lines = recordLines(s);
+    expect(lines.length).toBeGreaterThan(0);
+    const shown = [...root.querySelectorAll('.hr-record .hr-delta')].map((d) => d.textContent!.replace(/\s+/g, ' ').trim());
+    expect(shown).toEqual(lines.map((l) => `${l.votes > 0 ? '+' : '−'}${Math.abs(l.votes)} ${l.reason}`));
+    expect($('.hr-speech p')!.textContent).toContain(t('hearing.record.forecast', { n: VOTE.listBase }));
+    expect(count()).toBe(before(s).against);
+    expect($('.hr-next')!.textContent).toBe(t('hearing.record.start'));
+    $<HTMLButtonElement>('.hr-next')!.click();
+    expect($('.hr-record')).toBeNull();
+    expect($('.hr-speech p')!.textContent).toBe(new HearingSession(s).current!.text);
+  });
+
+  it('pooleli kuulamisel andmeid uuesti ette ei loeta', () => {
+    const s = state();
+    s.hearingAnswers = [{ kind: 'silent' }];
+    void runHearing(root, s);
+    $<HTMLButtonElement>('.hr-start')!.click();
+    expect($('.hr-record')).toBeNull();
+  });
+
+  it('hea lõpuga patsiendid on tunnistaja: näod kaardil ja oma lugu väite juures', () => {
+    const s = state();
+    expect(gratefulPatients(s).length).toBeGreaterThanOrEqual(PATIENTS_NEEDED);
+    start(s);
+    const card = $('[data-w="patsiendid"]')!;
+    expect(card.querySelectorAll('.hr-faces i').length).toBe(Math.min(6, gratefulPatients(s).length));
+    const ses = new HearingSession(s);
+    // Vasta kõigele vaikides, kuni tuleb väide, millele patsiendid sobivad.
+    while (!ses.current!.witnesses.includes('patsiendid')) {
+      ses.present({ kind: 'silent' });
+      give({ kind: 'silent' });
+      $<HTMLButtonElement>('.hr-next')!.click();
+    }
+    const c = ses.current!;
+    give({ kind: 'witness', id: 'patsiendid' });
+    const line = $('.hr-line')!;
+    expect(line.classList.contains('narrated')).toBe(true);
+    expect(line.textContent).toContain(patientNames(s));
+    expect(line.textContent).not.toContain(c.onRefuted);
+  });
+
+  it('liiga vähe hea lõpuga patsiente: rõdu on tühi', () => {
+    const s = { ...state(), flags: [] };
+    expect(new HearingSession(s).availableWitnesses().map((w) => w.id)).not.toContain('patsiendid');
   });
 });

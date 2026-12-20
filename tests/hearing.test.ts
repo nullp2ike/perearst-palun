@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CLAIMS } from '../src/content/hearing';
 import { EVIDENCE, WITNESSES } from '../src/content/hearing/evidence';
 import { claimsFor, HearingSession, type HearingResult } from '../src/rules/hearing';
-import { tallyVote, voteEnding, VOTE } from '../src/rules/vote';
+import { recordLines, tallyVote, voteEnding, VOTE, VOTE_FLAGS } from '../src/rules/vote';
 import { newGame, type GameState } from '../src/state/gameState';
 
 const withFlags = (...flags: string[]): GameState => ({ ...newGame(), flags });
@@ -62,7 +62,9 @@ describe('tallyVote', () => {
   const base = tallyVote(newGame(), none).against;
 
   it('algseisus kaotatakse omandipiirang', () => {
-    expect(base).toBe(VOTE.baseAgainst - VOTE.lobby);
+    // Alguse nimistu (1400) on MegaKliiniku prognoosist kõrgem: see on ainus praksise andmete rida.
+    expect(recordLines(newGame()).map((l) => [l.key, l.votes])).toEqual([['list', VOTE.listMax]]);
+    expect(base).toBe(VOTE.baseAgainst - VOTE.lobby + VOTE.listMax);
     expect(tallyVote(newGame(), none).kept).toBe(false);
   });
 
@@ -72,8 +74,13 @@ describe('tallyVote', () => {
     expect(tallyVote(newGame(), { outcomes: [], wrong: 2 }).against).toBe(base - 2 * VOTE.perWrong);
     expect(tallyVote({ ...newGame(), allies: 3 }, none).against).toBe(base + 3 * VOTE.perAlly);
     expect(tallyVote(withFlags('toendid_ajakirjanikule'), none).against).toBe(base + VOTE.media);
-    expect(tallyVote({ ...newGame(), listSize: 1500 }, none).against).toBe(base + 4);
-    expect(tallyVote({ ...newGame(), listSize: 1300 }, none).against).toBe(base - 4);
+    // Nimistu MegaKliiniku prognoosi vastu, kokku kõige rohkem VOTE.listMax mõlemas suunas.
+    const atForecast = tallyVote({ ...newGame(), listSize: VOTE.listBase }, none).against;
+    expect(atForecast).toBe(base - VOTE.listMax);
+    expect(tallyVote({ ...newGame(), listSize: VOTE.listBase + 4 * VOTE.listStep }, none).against).toBe(atForecast + 4);
+    expect(tallyVote({ ...newGame(), listSize: VOTE.listBase - 4 * VOTE.listStep }, none).against).toBe(atForecast - 4);
+    expect(tallyVote({ ...newGame(), listSize: 3000 }, none).against).toBe(atForecast + VOTE.listMax);
+    expect(tallyVote({ ...newGame(), listSize: 100 }, none).against).toBe(atForecast - VOTE.listMax);
     expect(tallyVote({ ...newGame(), auditRisk: 60 }, none).against).toBe(base - 2);
     const attackLost: HearingResult = { outcomes: [{ claim: claim('angerjas'), answer: { kind: 'silent' }, outcome: 'silent' }], wrong: 0 };
     expect(tallyVote(newGame(), attackLost).against).toBe(base - claim('angerjas').swing);
@@ -84,9 +91,23 @@ describe('tallyVote', () => {
     expect(tallyVote({ ...newGame(), allies: 30 }, none).against).toBe(base + VOTE.allyMax);
   });
 
+  it('praksise andmed: õiged otsused, õigel ajal kiirabi ja ennetus toovad hääli', () => {
+    const s = (over: Partial<GameState>) => ({ ...newGame(), listSize: VOTE.listBase, ...over });
+    const votes = (st: GameState) => Object.fromEntries(recordLines(st).map((l) => [l.key, l.votes]));
+    expect(votes(s({ stats: { seen: 100, correct: 96, wrong: 4 } }))).toEqual({ accuracy: 3 });
+    expect(votes(s({ stats: { seen: 100, correct: 91, wrong: 9 } }))).toEqual({ accuracy: 2 });
+    expect(votes(s({ stats: { seen: 100, correct: 79, wrong: 21 } }))).toEqual({});
+    const caught = (n: number) => Array.from({ length: n }, (_, i) => ({ day: 1, caseId: `k${i}`, stamp: 'kiirabi' as const, correct: true, overBudget: false, bribe: false }));
+    expect(votes(s({ history: caught(9) }))).toEqual({ emergencies: 1 });
+    expect(votes(s({ history: caught(40) }))).toEqual({ emergencies: VOTE.emergencyMax });
+    expect(votes(s({ history: [...caught(5)].map((h) => ({ ...h, remote: true as const })) }))).toEqual({});
+    expect(votes(s({ stats: { seen: 0, correct: 0, wrong: 0, prevention: 12 } }))).toEqual({ prevention: 2 });
+  });
+
   it('read liituvad kokku ja lõpp sõltub tulemusest ning läbipõlemisest', () => {
-    const s = { ...newGame(), allies: 20, listSize: 2300 };
-    const v = tallyVote(s, none);
+    const s = { ...newGame(), allies: 20, flags: [...VOTE_FLAGS] };
+    const all: HearingResult = { outcomes: CLAIMS.filter((c) => !c.attack && !c.counter).map((c) => ({ claim: c, answer: { kind: 'silent' as const }, outcome: 'refuted' as const })), wrong: 0 };
+    const v = tallyVote(s, all);
     expect(v.lines.reduce((sum, l) => sum + l.votes, 0)).toBe(v.against);
     expect(v.against + v.for).toBe(VOTE.seats);
     expect(voteEnding(s, v)).toBe('piirang_jaab');

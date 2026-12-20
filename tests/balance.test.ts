@@ -100,26 +100,25 @@ describe('Riigikogu hääletus', () => {
     expect(voteEnding(activist, simulateHearing(activist, 'best').vote)).toBe('piirang_jaab');
   });
 
-  // Kuulamine peab jääma pingeliseks: ka parim mängija jõuab enamuseni alles teisel poolel ja ei saa endale lubada palju vigu.
-  it('aktivisti võit sünnib kuulamise teisel poolel ja kitsa varuga', () => {
-    const run = simulateHearing(activist, 'best');
-    const outcomes = run.hearing.outcomes;
-    let count = tallyVote(activist, { outcomes: [], wrong: 0 }).against;
-    const reached = outcomes.findIndex((o) => {
-      const costs = o.claim.attack || o.claim.counter;
-      if (!costs && o.outcome === 'refuted') count += o.claim.swing;
-      if (costs && o.outcome !== 'refuted') count -= o.claim.swing;
-      return count >= VOTE.majority;
-    });
-    expect(reached).toBeGreaterThanOrEqual(outcomes.length / 2);
-    expect(run.vote.against).toBeLessThanOrEqual(70);
+  // Kuulamine peab jääma pingeliseks: ka parim mängija alustab arutelu enamusest allpool ja võidab mõõduka varuga.
+  it('aktivist alustab arutelu enamusest allpool ja võidab mõõduka varuga', () => {
+    expect(tallyVote(activist, { outcomes: [], wrong: 0 }).against).toBeLessThan(VOTE.majority);
+    expect(simulateHearing(activist, 'best').vote.against).toBeLessThanOrEqual(80);
   });
 
-  it('kui aktivist jätab vastukäigud vastamata ja eksib kaks korda, kaotab ta', () => {
-    const run = simulateHearing(activist, 'best');
-    const outcomes = run.hearing.outcomes.map((o) => (o.claim.counter ? { ...o, answer: { kind: 'silent' as const }, outcome: 'silent' as const } : o));
-    expect(outcomes.some((o) => o.claim.counter)).toBe(true);
-    expect(tallyVote(activist, { outcomes, wrong: 2 }).kept).toBe(false);
+  // Võiduteid on mitu: kaks kolmest (töö laua taga, tõendid, õhtud kuulamisele) võidab, üksi mitte.
+  it('veatu töö ja kopeeritud tõendid ilma õhtuteta võidavad napilt; kaks valet vastust kaotavad', () => {
+    const st = { ...byName('perfect, careful'), evidence: true };
+    const s = simulate(st).hearingState;
+    const run = simulateHearing(s, 'best');
+    expect(run.vote.kept).toBe(true);
+    expect(run.vote.against).toBeLessThanOrEqual(VOTE.majority + 4);
+    expect(tallyVote(s, { ...run.hearing, wrong: 2 }).kept).toBe(false);
+  });
+
+  it('õhtud kuulamisele ilma tõendeid kopeerimata võidavad', () => {
+    const s = simulate({ ...byName('perfect, activist'), evidence: false }).hearingState;
+    expect(simulateHearing(s, 'best').vote.kept).toBe(true);
   });
 
   it('kuulamisel vaikides kaotab ka aktivist', () => {

@@ -21,7 +21,7 @@ import { EVENING, FLAG_NOTES } from '../rules/evening';
 import { CLOCK_SPEED, COST, COUNSEL_FEE, OUT_CALL, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
 import { newGame } from '../state/gameState';
 import { CLAIMS, speaker } from '../content/hearing';
-import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
+import { EVIDENCE, PATIENTS_NEEDED, WITNESSES } from '../content/hearing/evidence';
 import { HEARING_DAY } from '../rules/hearing';
 import { VOTE } from '../rules/vote';
 import { countsAtHearing, forecastVote, HEARING_CHECKPOINTS, HEARING_FAR } from '../rules/forecast';
@@ -337,7 +337,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
   };
   $('voteMech').innerHTML = [
     ['Evidence (each document goes into the folder once)', EVIDENCE.map((e) => [e.title, `from ${e.from}`] as [string, string])],
-    ['Witnesses (once each)', WITNESSES.map((w) => [w.name, `from ${w.from}`] as [string, string])],
+    ['Witnesses (once each)', WITNESSES.map((w) => [w.name, w.need ? `${PATIENTS_NEEDED}+ patients with a good fate (not Mia); refutes the claims it is listed on with its own lines, naming the patients` : `from ${w.from}`] as [string, string])],
     [`Vote (${VOTE.seats} seats, ${VOTE.majority} keeps the restriction)`, [
       ['Starting votes to keep (party lines)', String(VOTE.baseAgainst)],
       ['MegaKliinik lobbying', `−${VOTE.lobby}, before the first claim`],
@@ -347,8 +347,12 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Evidence sent to the press', `+${VOTE.media}; Kertu's second article +${VOTE.media2}`],
       ['Speech prepared', `+${VOTE.speech}`],
       ['Evidence folder sorted (day 25)', `+${VOTE.folder}`],
-      ['List size', `±1 per ${VOTE.listStep} patients from ${VOTE.listBase}`],
-      ['Audit risk', `−1 per ${VOTE.auditStep} points`],
+      ['Practice record (read by the chair before the first claim)', 'the lines below; already in the count when the debate starts'],
+      ['· List size', `±1 per ${VOTE.listStep} patients against MegaKliinik's forecast of ${VOTE.listBase}, at most ±${VOTE.listMax}`],
+      ['· Correct decisions (whole game)', VOTE.accuracy.map(([min, v]) => `${Math.round(min * 100)}%+: +${v}`).join(' · ')],
+      ['· Sent by ambulance in time', `+1 per ${VOTE.emergencyStep} correct ambulance decisions at the desk, at most +${VOTE.emergencyMax}`],
+      ['· Prevention', `+1 per ${VOTE.preventionStep} vaccinated or counselled patients (whole game), at most +${VOTE.preventionMax}`],
+      ['· Audit risk', `−1 per ${VOTE.auditStep} points`],
       ['Hearing day', String(HEARING_DAY)],
     ] as [string, string][]],
     ['Live vote count in the hearing', [

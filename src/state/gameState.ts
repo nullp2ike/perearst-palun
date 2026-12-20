@@ -74,7 +74,8 @@ export interface GameState {
   shownEnding?: string;
   /** Arsti välimus (`DOCTOR_LOOKS` indeks), valitud uue mängu alguses. */
   doctor?: number;
-  stats: { correct: number; wrong: number; seen: number };
+  /** Kogu mängu otsused; `prevention` = vaktsineeritud ja nõustatud (kuu näitajad on `month`-is ja algavad uuel kuul nullist). */
+  stats: { correct: number; wrong: number; seen: number; prevention?: number };
   /** Kõik otsused (auditi jaoks). */
   history: DecisionRecord[];
   /** Mitu auditit on olnud. */
@@ -155,6 +156,12 @@ export function applyEffects(s: GameState, e: Effects | undefined): void {
   if (e.vaccines) s.vaccines = Math.max(0, s.vaccines + e.vaccines);
   if (e.childSick) s.family.childSick = true;
   if (e.flag && !s.flags.includes(e.flag)) s.flags.push(e.flag);
+}
+
+/** Ennetus (vaktsineeritud või eluviisi muutma veendunud patsient): kuu kvaliteedinäitaja ja kogu mängu aruanne. */
+export function addPrevention(s: GameState): void {
+  s.month.prevention++;
+  s.stats.prevention = (s.stats.prevention ?? 0) + 1;
 }
 
 export function save(s: GameState): void {

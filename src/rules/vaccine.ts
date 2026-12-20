@@ -3,7 +3,7 @@
 // detsembris lõppesid riskirühma varud ja eritarne tuli võõrkeelsetes pakendites. Mängus on ajajoon nihutatud.
 import type { DayContent, PatientCase } from '../content/types';
 import { t } from '../i18n';
-import type { GameState } from '../state/gameState';
+import { addPrevention, type GameState } from '../state/gameState';
 
 /** Vaktsiinid (ja doosid ülaribal) alates sellest päevast. */
 export const VACCINE_FROM_DAY = 12;
@@ -44,7 +44,7 @@ export function deliver(s: GameState, day: DayContent): Delivery | undefined {
     s.vaccines--;
     served.push(w.name);
     // Ootenimekirjas on ainult riskirühm (ja veendunud kõhkleja): see on ennetus nagu laua taga antud doos.
-    s.month.prevention++;
+    addPrevention(s);
     if (w.flag && !s.flags.includes(w.flag)) s.flags.push(w.flag);
   }
   return { doses, served };

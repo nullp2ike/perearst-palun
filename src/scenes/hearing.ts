@@ -3,7 +3,8 @@ import { sfx } from '../audio';
 import { SPEAKERS, speaker, type Claim } from '../content/hearing';
 import { t } from '../i18n';
 import { HearingSession, type Answer } from '../rules/hearing';
-import { tallyVote, voteEnding, VOTE, type VoteTally } from '../rules/vote';
+import { recordLines, tallyVote, voteEnding, VOTE, type VoteTally } from '../rules/vote';
+import { gratefulPatients, WITNESSES } from '../content/hearing/evidence';
 import type { GameState } from '../state/gameState';
 import { autoGrow, el, esc, growCard } from '../ui';
 
@@ -70,6 +71,11 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
     let lockUntil = 0;
     /** Häältelugeja seis: sama arvutus, mis lõpuhääletusel, seni antud vastuste peal. */
     let tally = tallyVote(s, ses.result());
+    /** Rõdul istuvate patsientide näod tunnistaja kaardil (kuni kuus). */
+    const patientFaces = `<span class="hr-faces" aria-hidden="true">${gratefulPatients(s)
+      .slice(0, 6)
+      .map((f) => `<i>${patientSvg(f.fate.look, { mood: 'roomus' })}</i>`)
+      .join('')}</span>`;
 
     /** Häältelugeja: säilitamise ja kaotamise hääled, riba enamuse joonega ja kas hääli on juba piisavalt. */
     function renderCount(change?: number) {
@@ -111,7 +117,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
         : `<p class="muted">${esc(t('hearing.noEvidence'))}</p>`;
       const wits = ses.availableWitnesses();
       witBox.innerHTML = wits.length
-        ? wits.map((w) => `<button class="hr-card hr-card-w" data-w="${w.id}" ${lock ? 'disabled' : ''}><b>🙋 ${esc(w.name)}</b><small>${esc(w.desc)}</small></button>`).join('')
+        ? wits.map((w) => `<button class="hr-card hr-card-w" data-w="${w.id}" ${lock ? 'disabled' : ''}><b>🙋 ${esc(w.name)}</b>${w.id === 'patsiendid' ? patientFaces : ''}<small>${esc(w.desc)}</small></button>`).join('')
         : `<p class="muted">${esc(t('hearing.noWitnesses'))}</p>`;
       silentBtn.disabled = lock;
     }
@@ -129,6 +135,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       speech.innerHTML = `${banner}<div class="hr-who"><b>${esc(sp.name)}</b> · ${esc(sp.role)}</div><p>${esc(c.text)}</p>`;
       reply.innerHTML = '';
       nextBtn.classList.add('hidden');
+      silentBtn.classList.remove('hidden');
       renderCards();
       // Uus väide algab ülevalt: kaardid ja (mobiilis) kogu vaade keritakse algusesse.
       answersBox.scrollTop = 0;
@@ -153,8 +160,11 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       }
       answered = true;
       const sp = speaker(c.speaker);
-      const said = esc(res.outcome === 'refuted' ? c.onRefuted : c.onSilent);
-      reply.innerHTML = `<div class="hr-line ${res.outcome}${c.narrated ? ' narrated' : ''}">${c.narrated ? said : `<b>${esc(sp.name)}:</b> ${said}`}</div>${countChange(before, kindOf(c))}`;
+      // Tunnistajal võib selle väite kohta olla oma lugu (nt rõdul püsti tõusvad patsiendid).
+      const own = res.outcome === 'refuted' && a.kind === 'witness' ? WITNESSES.find((w) => w.id === a.id)?.replyFor?.(c.id, s) : undefined;
+      const narrated = own !== undefined || !!c.narrated;
+      const said = esc(own ?? (res.outcome === 'refuted' ? c.onRefuted : c.onSilent));
+      reply.innerHTML = `<div class="hr-line ${res.outcome}${narrated ? ' narrated' : ''}">${narrated ? said : `<b>${esc(sp.name)}:</b> ${said}`}</div>${countChange(before, kindOf(c))}`;
       renderCards();
       nextBtn.textContent = ses.done ? t('hearing.toVote') : t('hearing.next');
       nextBtn.classList.remove('hidden');
@@ -240,8 +250,31 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
     $('.hr-help').addEventListener('click', () => {
       if (!scene.querySelector('.hr-intro')) rulesCard(false, () => {});
     });
+    /**
+     * Enne esimest väidet loeb esimees ette praksise andmed: need read on häältelugejas juba sees, siin on näha, kust
+     * need tulid. Pooleli kuulamisel (leht laaditi uuesti) jääb see vahele.
+     */
+    function renderRecord() {
+      const chair = SPEAKERS.find((x) => x.id === 'esimees')!;
+      const lines = recordLines(s);
+      scene.querySelectorAll('.hr-sp').forEach((n) => n.classList.toggle('on', (n as HTMLElement).dataset.sp === chair.id));
+      $('.hr-progress').textContent = '';
+      speech.classList.remove('attack', 'counter');
+      speech.innerHTML = `<div class="hr-who"><b>${esc(chair.name)}</b> · ${esc(chair.role)}</div><p>${esc(t('hearing.record.text'))} ${esc(t('hearing.record.forecast', { n: VOTE.listBase }))}</p>`;
+      reply.innerHTML = lines.length
+        ? `<div class="hr-record">${lines.map((l) => `<div class="hr-delta ${l.votes > 0 ? 'up' : 'down'}"><b>${signed(l.votes)}</b> ${esc(l.reason)}</div>`).join('')}</div>`
+        : `<div class="hr-record"><div class="hr-delta">${esc(t('hearing.record.empty'))}</div></div>`;
+      answered = true;
+      renderCards();
+      silentBtn.classList.add('hidden');
+      nextBtn.textContent = t('hearing.record.start');
+      nextBtn.classList.remove('hidden');
+      nextBtn.focus({ preventScroll: true });
+    }
+    const fresh = !ses.result().outcomes.length && !ses.wrong;
+
     renderCount();
-    rulesCard(true, () => (ses.done ? showVote() : renderClaim()));
+    rulesCard(true, () => (ses.done ? showVote() : fresh ? renderRecord() : renderClaim()));
     growScene(scene);
   });
 }

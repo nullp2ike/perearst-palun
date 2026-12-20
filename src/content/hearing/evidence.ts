@@ -1,4 +1,7 @@
-import { t } from '../../i18n';
+import { localeTag, t } from '../../i18n';
+import type { GameState } from '../../state/gameState';
+import { ARCS } from '../arcs';
+import { resolveFates } from '../fates';
 
 /** Tõend kuulamisel: konkreetne dokument või tunnistus, mille mängija on päevade jooksul kogunud. */
 export interface EvidenceItem {
@@ -17,7 +20,33 @@ export interface Witness {
   from: string;
   /** Tunnistajat ei saa kutsuda, kui see lipp on seatud. */
   unless?: string;
+  /** Tunnistaja tuleb selle tingimuse järgi, mitte lipu järgi. */
+  need?: (s: GameState) => boolean;
+  /** Tunnistaja oma sõnad, kui ta selle väite ümber lükkab (muidu väite `onRefuted`). Jutustus, mitte kõneleja sõnad. */
+  replyFor?: (claimId: string, s: GameState) => string | undefined;
 }
+
+/** Patsiendid, kelle lugu lõppes hästi (lõpu „Mis neist sai?" hea saatus; sinu enda laps ei loe). */
+export function gratefulPatients(s: Pick<GameState, 'flags'>) {
+  return resolveFates(s.flags).filter((f) => f.outcome.tone === 'good' && ARCS.some((a) => a.who === f.fate.who));
+}
+/** Nii mitu hea lõpuga patsienti tuleb Toompeale rõdule ja on üks tunnistaja. */
+export const PATIENTS_NEEDED = 8;
+
+/** Rõdul püsti tõusjad: kolm eesnime ja „veel N". */
+export function patientNames(s: Pick<GameState, 'flags'>): string {
+  const names = gratefulPatients(s).map((f) => f.fate.who.split(' ')[0]);
+  const shown = names.slice(0, 3);
+  if (names.length > 3) shown.push(t('hearing.wit.patsiendid.more', { n: names.length - 3 }));
+  return new Intl.ListFormat(localeTag(), { type: 'conjunction' }).format(shown);
+}
+
+const PATIENT_REPLIES = {
+  jarjekord: 'hearing.wit.patsiendid.jarjekord',
+  maal: 'hearing.wit.patsiendid.maal',
+  kvaliteet: 'hearing.wit.patsiendid.kvaliteet',
+  kysitlus: 'hearing.wit.patsiendid.kysitlus',
+} as const;
 
 export const EVIDENCE: EvidenceItem[] = [
   { id: 'mrt', title: t('hearing.ev.mrt.title'), desc: t('hearing.ev.mrt.desc'), from: 'toend:mrt' },
@@ -47,4 +76,6 @@ export const WITNESSES: Witness[] = [
   { id: 'maie', name: t('hearing.wit.maie.name'), desc: t('hearing.wit.maie.desc'), from: 'maie_tunnistab' },
   { id: 'triin', name: t('hearing.wit.triin.name'), desc: t('hearing.wit.triin.desc'), from: 'triin_tunnistab' },
   { id: 'tanel', name: t('hearing.wit.tanel.name'), desc: t('hearing.wit.tanel.desc'), from: 'tanel_tunnistab' },
+  { id: 'patsiendid', name: t('hearing.wit.patsiendid.name'), desc: t('hearing.wit.patsiendid.desc'), from: 'patsiendid_toompeal', need: (s) => gratefulPatients(s).length >= PATIENTS_NEEDED,
+    replyFor: (id, s) => (id in PATIENT_REPLIES ? t(PATIENT_REPLIES[id as keyof typeof PATIENT_REPLIES], { names: patientNames(s) }) : undefined) },
 ];
