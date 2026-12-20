@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import type { PatientCase } from '../src/content/types';
-import { applyAudit, AUDIT, AuditSession, findingCount, findingsFor, needsAudit, supportOf } from '../src/rules/audit';
+import { applyAudit, AUDIT, AuditSession, bribeRisk, findingCount, findingsFor, needsAudit, supportOf } from '../src/rules/audit';
 import { checkEnding } from '../src/rules/economy';
 import { DaySession } from '../src/rules/session';
 import { simulate, simulateAudit, sometimesRight, STRATEGIES } from '../src/sim/simulate';
@@ -83,7 +83,42 @@ describe('Tervisekassa audit', () => {
     expect(ses.current!.options).toEqual([]);
     expect(() => ses.answer(0)).toThrow();
     expect(ses.answer('admit')).toBe('admitted');
-    expect(ses.result().points).toBe(AUDIT.points.bribe);
+    expect(ses.result().points).toBe(AUDIT.points.bribeFirst);
+  });
+
+  it('esimene leitud altkäemaks on hoiatus; pärast hoiatust on iga kink raske rikkumine', () => {
+    const s = stateWith([{ bribe: true }, { bribe: true }], 60);
+    const r = simulateAudit(s, 'admit');
+    expect(r).toMatchObject({ points: 2 * AUDIT.points.bribeFirst, warning: true, revoked: false });
+    expect(s.bribeWarned).toBe(true);
+    s.history.push({ day: 9, caseId: 'd3-tiit', stamp: 'kinnita', correct: true, overBudget: false, bribe: true });
+    s.auditRisk = 60;
+    const again = simulateAudit(s, 'admit');
+    expect(again.points).toBe(AUDIT.points.bribe);
+    expect(again.warning).toBe(false);
+  });
+
+  it('altkäemaksuna saadud raha makstakse trahvile lisaks tagasi', () => {
+    const raivo = find((p) => p.id === 'd6-raivo');
+    const money = raivo.p.bribe!.accept.money!;
+    expect(money).toBeGreaterThan(0);
+    const r = simulateAudit(stateWith([{ day: 6, caseId: 'd6-raivo', stamp: 'kinnita', bribe: true }], 60), 'admit');
+    expect(r.fines).toBe(AUDIT.fineBribe + money);
+  });
+
+  it('altkäemaksud, milleni audiitor ei jõudnud, jäävad järgmiseks auditiks lahtiseks; muud otsused suletakse', () => {
+    const s = stateWith([{ bribe: true }, { bribe: true }, { bribe: true }, { correct: false }], 60);
+    expect(findingCount(60)).toBe(2);
+    simulateAudit(s, 'admit');
+    expect(s.history.filter((r) => !r.audited)).toEqual([expect.objectContaining({ bribe: true })]);
+    expect(findingsFor({ ...s, auditRisk: 60 }).map((f) => f.kind)).toEqual(['altkaemaks']);
+  });
+
+  it('harjumus: iga varasem altkäemaks teeb järgmise kingi auditiriski suuremaks', () => {
+    const s = stateWith([]);
+    expect(bribeRisk(s, 12)).toEqual({ risk: 12, habit: 0 });
+    s.history = stateWith([{ bribe: true }, { bribe: false }, { bribe: true }]).history;
+    expect(bribeRisk(s, 12)).toEqual({ risk: 12 + 2 * AUDIT.bribeHabit, habit: 2 * AUDIT.bribeHabit });
   });
 
   it('pärast auditit: trahv, risk langeb, ajalugu on üle vaadatud, lipud', () => {
@@ -130,6 +165,19 @@ describe('auditi tasakaal', () => {
 
   it('veatu, aga altkäemaksu võttev mängija satub auditisse', () => {
     expect(simulate(byName('perfect, takes bribes')).audits.length).toBeGreaterThan(0);
+  });
+
+  it('üks kink võib märkamata jääda, kolm toovad hoiatuse, harjumus lõpetab tegevusloa teisel auditil', () => {
+    const careful = byName('perfect, careful (30');
+    const bribeIds = DAYS.flatMap((d) => d.patients.filter((p) => p.bribe && !p.bribe.small).map((p) => p.id));
+    for (const id of bribeIds) expect(simulate({ ...careful, bribes: [id] }).audits, id).toEqual([]);
+    const three = simulate({ ...careful, bribes: ['d4-jaanus-a', 'd6-ulo', 'd6-raivo'] });
+    expect(three.audits).toEqual([expect.objectContaining({ warning: true, revoked: false })]);
+    expect(three.ending).not.toBe('litsents');
+    const all = simulate(byName('perfect, takes bribes'));
+    expect(all.audits.map((a) => a.revoked)).toEqual([false, true]);
+    expect(all.audits[0].warning).toBe(true);
+    expect(all.ending).toBe('litsents');
   });
 
   it('kõike kinnitav mängija kaotab auditil tegevusloa', () => {

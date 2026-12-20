@@ -401,8 +401,9 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['When', `next morning after the evening audit risk reaches ${AUDIT.threshold}`],
       ['Depth', AUDIT.depth.map(([min, n]) => `${n} findings at risk ≥ ${min}`).join(', ')],
       ['Looks at', 'bribes, ambulance calls, wrong sick notes or referrals (not wrong refusals; overspending the uuringufond is not a violation)'],
-      ['Answers', `justify with the right exam/record → dropped; admit → ${AUDIT.fineAdmit} € (bribe ${AUDIT.fineBribe} €); false justification → ${AUDIT.fineFalse} €`],
-      ['Points', `admit ${AUDIT.points.admitted}, bribe ${AUDIT.points.bribe}, false ${AUDIT.points.false}; licence revoked at ${AUDIT.revokeAt} (${AUDIT.revokeAtRepeat} on a repeat audit)`],
+      ['Answers', `justify with the right exam/record → dropped; admit → ${AUDIT.fineAdmit} € (bribe ${AUDIT.fineBribe} € plus the gift's money paid back); false justification → ${AUDIT.fineFalse} €`],
+      ['Points', `admit ${AUDIT.points.admitted}, false ${AUDIT.points.false}; bribe ${AUDIT.points.bribeFirst} the first time an audit finds one (a warning), ${AUDIT.points.bribe} after that; licence revoked at ${AUDIT.revokeAt} (${AUDIT.revokeAtRepeat} on a repeat audit)`],
+      ['Bribe habit', `each bribe already taken adds +${AUDIT.bribeHabit} audit risk to the next one (small thank-yous don't count); bribes the auditor didn't get to stay open for the next audit`],
       ['After', `audit risk drops to ${AUDIT.resetTo}; flags auditeeritud + audit_puhas / audit_leiti`],
     ]],
     ['No-shows', [

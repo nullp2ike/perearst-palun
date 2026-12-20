@@ -57,7 +57,7 @@ function giftRow(g: Gift): string {
   const stress = fx.burnout
     ? `<span class="gift-stress ${fx.burnout < 0 ? 'down' : 'up'}">${esc(t('gift.burnout', { n: signed(fx.burnout) }))}</span>`
     : `<span class="gift-stress">${esc(t('gift.noBurnout'))}</span>`;
-  const notes = [fx.auditRisk ? t('gift.auditRisk', { n: fx.auditRisk }) : '', fx.money ? t('gift.money', { n: fx.money }) : '', g.seenBy ? t('gift.seenBy', { name: g.seenBy }) : ''].filter(Boolean);
+  const notes = [fx.auditRisk ? t('gift.auditRisk', { n: fx.auditRisk }) : '', g.habit ? t('gift.habit', { n: g.habit }) : '', fx.money ? t('gift.money', { n: fx.money }) : '', g.seenBy ? t('gift.seenBy', { name: g.seenBy }) : ''].filter(Boolean);
   return `<div class="gift-row${g.small ? '' : ' gift-bribe'}"><span class="gift-icon" aria-hidden="true">${giftArt(g.icon)}</span><div><b>${esc(g.item)}</b> <span class="muted">· ${esc(t('gift.from', { name: g.from }))}</span><br>${stress}<br><small><span class="gift-kind">${esc(t(g.small ? 'gift.small' : 'gift.bribe'))}</span> ${notes.map(esc).join(' ')}</small></div></div>`;
 }
 

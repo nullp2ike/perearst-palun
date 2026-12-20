@@ -86,7 +86,7 @@ window.__mount = async (kind, n) => {
       log: long.map((p) => p.name + ': ' + (p.complaint || '').slice(0, 120)),
       gifts: [
         { item: 'Maasikamoos', icon: '🍓', from: long[0].name, small: true, effects: { burnout: -2 } },
-        { item: 'Ümbrik', icon: '✉️', from: long[1 % long.length].name, small: false, effects: { burnout: 3, auditRisk: 8, money: 40 } },
+        { item: 'Ümbrik', icon: '✉️', from: long[1 % long.length].name, small: false, effects: { burnout: 3, auditRisk: 18, money: 40 }, habit: 10 },
       ],
     };
     return void (await m('/src/scenes/evening.ts')).runEvening(stage, s, DAYS[n - 1], r);

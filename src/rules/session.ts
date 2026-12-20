@@ -13,6 +13,7 @@ import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
 import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
 import { TWIST } from './twist';
+import { bribeRisk } from './audit';
 import { ANSWERED_REWARD, canInvite, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
 import { todaysCases } from './alternates';
 import { hearingIdle } from './forecast';
@@ -62,6 +63,8 @@ export interface Gift {
   remark?: string;
   /** Patsient, kes kinki laual märkas. */
   seenBy?: string;
+  /** Altkäemaksu auditiriskist harjumuse osa (varasemad altkäemaksud). */
+  habit?: number;
 }
 
 export interface DayResult {
@@ -680,9 +683,12 @@ export class DaySession {
     const c = this.current;
     const b = c?.bribe;
     if (!c || !b || this.result.gifts?.some((g) => g.from === c.name && g.item === b.item)) return undefined;
-    applyEffects(this.s, b.accept);
+    // Iga varasem altkäemaks teeb järgmise riskantsemaks (väike tänukink pole altkäemaks).
+    const { risk, habit } = b.small ? { risk: b.accept.auditRisk ?? 0, habit: 0 } : bribeRisk(this.s, b.accept.auditRisk ?? 0);
+    const effects = habit ? { ...b.accept, auditRisk: risk } : b.accept;
+    applyEffects(this.s, effects);
     if (!b.small) this.bribed = true;
-    const gift: Gift = { item: b.item, icon: b.icon ?? '🎁', from: c.name, small: !!b.small, effects: b.accept, remark: b.remark };
+    const gift: Gift = { item: b.item, icon: b.icon ?? '🎁', from: c.name, small: !!b.small, effects, remark: b.remark, ...(habit ? { habit } : {}) };
     (this.result.gifts ??= []).push(gift);
     return gift;
   }

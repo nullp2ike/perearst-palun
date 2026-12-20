@@ -23,8 +23,13 @@ export const AUDIT = {
   fineAdmit: 30,
   fineBribe: 40,
   fineFalse: 60,
-  /** Rikkumispunktid: tunnistatud viga 1, vale põhjendus 2, altkäemaks 2. */
-  points: { admitted: 1, false: 2, bribe: 2 },
+  /**
+   * Rikkumispunktid: tunnistatud viga 1, vale põhjendus 2. Altkäemaks: esimesel korral 1 (hoiatus), pärast hoiatust 2.
+   * Altkäemaksu trahvile lisandub kingi rahaline väärtus: see makstakse tagasi.
+   */
+  points: { admitted: 1, false: 2, bribe: 2, bribeFirst: 1 },
+  /** Harjumus: iga varem vastu võetud altkäemaks lisab järgmise kingi auditiriskile nii palju. */
+  bribeHabit: 5,
   /** Nii mitu punkti ühes auditis → tegevusluba peatatakse. Korduval auditil on piir madalam. */
   revokeAt: 4,
   revokeAtRepeat: 3,
@@ -52,6 +57,8 @@ export interface AuditResult {
   points: number;
   limit: number;
   revoked: boolean;
+  /** Altkäemaks leiti esimest korda: hoiatus (järgmine leitud kink on raske rikkumine). */
+  warning?: boolean;
 }
 
 export function needsAudit(s: GameState): boolean {
@@ -119,9 +126,11 @@ export class AuditSession {
   readonly findings: Finding[];
   private readonly outcomes: AuditResult['outcomes'] = [];
   private readonly limit: number;
+  private readonly warned: boolean;
 
   constructor(s: GameState) {
     this.findings = findingsFor(s);
+    this.warned = !!s.bribeWarned;
     this.limit = s.audits > 0 ? AUDIT.revokeAtRepeat : AUDIT.revokeAt;
     // Pooleli audit (leht laaditi uuesti): antud vastused jäävad kehtima.
     const saved = s.auditAnswers ?? [];
@@ -169,12 +178,24 @@ export class AuditSession {
         points += AUDIT.points.false;
       } else if (outcome === 'admitted') {
         const bribe = finding.kind === 'altkaemaks';
-        fines += bribe ? AUDIT.fineBribe : AUDIT.fineAdmit;
-        points += bribe ? AUDIT.points.bribe : AUDIT.points.admitted;
+        fines += bribe ? AUDIT.fineBribe + bribePayback(finding) : AUDIT.fineAdmit;
+        points += bribe ? (this.warned ? AUDIT.points.bribe : AUDIT.points.bribeFirst) : AUDIT.points.admitted;
       }
     }
-    return { outcomes: [...this.outcomes], fines, points, limit: this.limit, revoked: points >= this.limit };
+    const warning = !this.warned && this.outcomes.some((o) => o.finding.kind === 'altkaemaks');
+    return { outcomes: [...this.outcomes], fines, points, limit: this.limit, revoked: points >= this.limit, warning };
   }
+}
+
+/** Altkäemaksuna saadud raha, mis tuleb leiu korral tagasi maksta. */
+export function bribePayback(f: Finding): number {
+  return f.kind === 'altkaemaks' ? Math.max(0, f.case.bribe?.accept.money ?? 0) : 0;
+}
+
+/** Järgmise altkäemaksu auditirisk: kingi oma risk pluss harjumus (iga varem vastu võetud altkäemaks lisab `bribeHabit`). */
+export function bribeRisk(s: GameState, base: number): { risk: number; habit: number } {
+  const habit = AUDIT.bribeHabit * s.history.filter((r) => r.bribe).length;
+  return { risk: base + habit, habit };
 }
 
 /** Rakendab auditi tulemuse: trahvid, riski langus, lipud; liiga palju tõsiseid leide → tegevusloa peatamine. */
@@ -185,7 +206,10 @@ export function applyAudit(s: GameState, r: AuditResult): void {
   s.auditRisk = Math.min(s.auditRisk, AUDIT.resetTo);
   s.audits++;
   s.auditDays = [...(s.auditDays ?? []), s.day];
-  for (const rec of s.history) rec.audited = true;
+  // Üle vaadatud otsused on suletud. Altkäemaksud, milleni audiitor seekord ei jõudnud, jäävad lahtiseks: harjumus tuleb järgmisel auditil välja.
+  const reviewed = new Set(r.outcomes.map((o) => o.finding.record));
+  for (const rec of s.history) if (!rec.bribe || reviewed.has(rec)) rec.audited = true;
+  if (r.warning) s.bribeWarned = true;
   const flag = (f: string) => !s.flags.includes(f) && s.flags.push(f);
   const unflag = (f: string) => (s.flags = s.flags.filter((x) => x !== f));
   flag('auditeeritud');

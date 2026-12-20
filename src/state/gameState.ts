@@ -80,6 +80,8 @@ export interface GameState {
   history: DecisionRecord[];
   /** Mitu auditit on olnud. */
   audits: number;
+  /** Audit on altkäemaksu juba leidnud ja hoiatuse teinud: järgmine leitud kink on raske rikkumine. */
+  bribeWarned?: boolean;
   /** Mängu seeme juhuslikele sündmustele (src/rules/noShow.ts). 0: juhuslikke sündmusi pole. */
   seed: number;
   /** Uue mängu alguses valitud tempo (vt rules/difficulty.ts); puudub = tavaline. */

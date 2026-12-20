@@ -2,7 +2,7 @@ import { HAIR, patientSvg, SKIN } from '../art/patient';
 import { STAMP_LABEL } from '../content/reference';
 import type { Look } from '../content/types';
 import { t, type TKey } from '../i18n';
-import { applyAudit, AUDIT, AuditSession, type AuditResult, type FindingOutcome } from '../rules/audit';
+import { applyAudit, AUDIT, AuditSession, bribePayback, type AuditResult, type Finding, type FindingOutcome } from '../rules/audit';
 import type { AuditAnswer, GameState } from '../state/gameState';
 import { el, esc, fmtMoney, growCard } from '../ui';
 import { growScene } from './hearing';
@@ -58,9 +58,13 @@ export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState
       nextBtn.classList.add('hidden');
     }
 
-    function answered(outcome: FindingOutcome, bribe: boolean, ownEvidence = false) {
-      const key: TKey = outcome === 'dropped' ? 'audit.dropped' : outcome === 'false' ? (ownEvidence ? 'audit.falseOwn' : 'audit.false') : bribe ? 'audit.admittedBribe' : 'audit.admitted';
-      reply.textContent = t(key);
+    // Kas see audit leiab altkäemaksu esimest korda (hoiatus) või on hoiatus juba tehtud.
+    const warned = !!s.bribeWarned;
+    function answered(outcome: FindingOutcome, f: Finding, ownEvidence = false) {
+      const bribe = f.kind === 'altkaemaks';
+      const key: TKey = outcome === 'dropped' ? 'audit.dropped' : outcome === 'false' ? (ownEvidence ? 'audit.falseOwn' : 'audit.false') : bribe ? (warned ? 'audit.admittedBribe' : 'audit.admittedBribeWarn') : 'audit.admitted';
+      const payback = bribePayback(f);
+      reply.textContent = payback ? `${t(key)} ${t('audit.payback', { n: payback })}` : t(key);
       reply.className = `hr-reply ${outcome === 'dropped' ? 'ok' : 'bad'}`;
       opts.querySelectorAll('button').forEach((b) => ((b as HTMLButtonElement).disabled = true));
       nextBtn.textContent = ses.done ? t('audit.finish') : t('audit.next');
@@ -71,13 +75,13 @@ export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState
       const b = (e.target as HTMLElement).closest('button');
       // e.detail > 1: alustamise topeltklõpsu teine pool ei tohi valida vastust.
       if (!b || b.disabled || e.detail > 1) return;
-      const bribe = ses.current!.kind === 'altkaemaks';
-      const own = !b.classList.contains('au-admit') && Number(b.dataset.i) === ses.current!.real;
+      const f = ses.current!;
+      const own = !b.classList.contains('au-admit') && Number(b.dataset.i) === f.real;
       const choice: AuditAnswer = b.classList.contains('au-admit') ? 'admit' : Number(b.dataset.i);
       const outcome = ses.answer(choice);
       (s.auditAnswers ??= []).push(choice);
       persist(s);
-      answered(outcome, bribe, own);
+      answered(outcome, f, own);
     });
 
     function summary() {
@@ -94,6 +98,8 @@ export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState
             <div class="vl"><span>${esc(t('audit.points'))}</span><b class="${r.points ? 'neg' : ''}">${r.points} / ${r.limit}</b></div>
           </div>
           ${r.limit < AUDIT.revokeAt ? `<p class="muted">${esc(t('audit.repeat'))}</p>` : ''}
+          ${r.warning && !r.revoked ? `<p class="muted">${esc(t('audit.warning', { n: AUDIT.points.bribe }))}</p>` : ''}
+          ${!r.revoked && s.history.some((x) => x.bribe && !x.audited) ? `<p class="muted">${esc(t('audit.openBribes'))}</p>` : ''}
           <p>${esc(t(closing))}</p>
           ${r.revoked ? '' : `<p class="muted">${esc(t('audit.riskAfter', { n: s.auditRisk }))}</p>`}
           <button class="btn btn-big au-continue">${esc(t(r.revoked ? 'audit.revokedContinue' : 'audit.continue'))}</button>

@@ -36,7 +36,8 @@ export interface Strategy {
   /** Kasutab tõlget ja uurimisvahendeid. */
   checks: boolean;
   followUp: (fus: FollowUp[], rng: Rng) => number | undefined;
-  bribes: boolean;
+  /** Võtab kingid vastu: kõik (`true`) või ainult nende juhtumite omad (juhtumi id). */
+  bribes: boolean | string[];
   /** Mis vastus kõnele valida; `undefined` = ei vasta. */
   call: (call: PhoneCall, rng: Rng) => number | undefined;
   evening: (s: GameState) => EveningChoice;
@@ -175,7 +176,7 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     if (fu !== undefined) ses.askFollowUp(fu);
     const vo = c.hesitant && !message ? st.persuade?.(c.hesitant, r) : undefined;
     if (vo !== undefined) ses.persuade(vo);
-    if (st.bribes && c.bribe) ses.takeBribe();
+    if (c.bribe && (st.bribes === true || (Array.isArray(st.bribes) && st.bribes.includes(c.id)))) ses.takeBribe();
     if (st.evidence) for (const d of c.documents) if (d.evidence) ses.collectEvidence(d.title, d.evidenceId);
     onEvents(ses.advance(0));
     if (!ses.current) return undefined; // arst lahkus kõne peale

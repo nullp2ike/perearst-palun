@@ -895,6 +895,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const limit = Math.min(...bars.map((b) => (b.getBoundingClientRect().top - top0) / k)) - 6;
       // Telefonis on parema veeru kohal telefon ja digiloo nupp (vt docSpot).
       const minTop = isMobile() && node.offsetLeft > surface.clientWidth / 2 - 10 ? 56 : 4;
+      // Väga madal laud (320 px telefon): paber, mis riba kohale ei mahu, läheb tihedamaks (silt ja väärtus ühel real).
+      node.classList.remove('doc-tight');
+      if (node.offsetHeight > limit - minTop) node.classList.add('doc-tight');
       if (node.offsetTop + node.offsetHeight > limit) node.style.top = `${Math.max(minTop, Math.floor(limit - node.offsetHeight))}px`;
     }
 

@@ -304,9 +304,10 @@ When the evening audit risk is `AUDIT.threshold` (50) or more, the next morning 
   - If the automatic pick doesn't fit, set `auditTool` on the case (for example Ants: the stethoscope).
   - A bribe can only be admitted.
 - **Outcome:**
-  - **Fines:** admitted 30 €, bribe 40 €, false justification 60 €.
-  - **Violation points:** admitted 1, bribe 2, false justification 2. The licence is revoked at 4, or at 3 on a repeat audit. This replaced the old "audit risk 100 ends the game" rule.
-  - **Afterwards:** risk drops to 20 and the reviewed decisions aren't audited again.
+  - **Fines:** admitted 30 €, bribe 40 € plus the money the gift was worth (`bribe.accept.money`, paid back), false justification 60 €.
+  - **Violation points:** admitted 1, false justification 2. A bribe is 1 point the first time an audit finds one (a warning, `GameState.bribeWarned`) and 2 points after that. The licence is revoked at 4, or at 3 on a repeat audit. This replaced the old "audit risk 100 ends the game" rule.
+  - **Afterwards:** risk drops to 20 and the reviewed decisions aren't audited again. Bribes the auditor didn't get to stay open for the next audit.
+- **Bribes add up** (`bribeRisk`): each bribe already taken adds `AUDIT.bribeHabit` (5) to the next one's audit risk. Small thank-yous don't count. The evening gift list shows the extra. So one or two bribes can go unnoticed, three on day 6 bring an audit with a warning, and taking every bribe loses the licence at the second audit (`tests/audit.test.ts` checks this).
   - **Flags:** `auditeeritud`, plus `audit_puhas` or `audit_leiti`.
 
 ## Every flag must lead somewhere

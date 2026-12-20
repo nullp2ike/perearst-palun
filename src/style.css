@@ -312,6 +312,10 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .df { margin-bottom: 3px; }
 .df-l { color: #777; font-size: 10px; display: block; text-transform: uppercase; }
 .df-v { font-weight: 600; }
+/* Paber, mis ei mahu madalal laual riba kohale (vt fitAboveTray): silt ja väärtus ühel real. */
+.doc-tight .df { margin-bottom: 1px; }
+.doc-tight .df-l { display: inline; }
+.doc-tight .doc-title { margin-bottom: 3px; }
 .btn-evidence { margin-top: 6px; font-size: 11px; padding: 5px 8px; background: #fde3f0; }
 .stamp-mark { position: absolute; right: 10px; bottom: 14px; transform: rotate(-14deg); border: 4px solid; padding: 4px 8px; font-weight: 900; font-size: 18px; border-radius: 6px; animation: stampin .2s ease-out; background: #fff8; pointer-events: none; }
 .mark-kinnita { color: #3f8f55; } .mark-keeldu { color: var(--red); } .mark-saatekiri { color: var(--blue); } .mark-kiirabi { color: #e07a1f; } .mark-ekonsult { color: #6a3d8f; } .mark-vastuvott { color: #2f5f99; }
