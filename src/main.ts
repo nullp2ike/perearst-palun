@@ -12,7 +12,6 @@ import { runAudit } from './scenes/audit';
 import { runHearing } from './scenes/hearing';
 import { needsAudit } from './rules/audit';
 import { HEARING_DAY } from './rules/hearing';
-import { readPoll } from './rules/forecast';
 import { clearSave, clearSnapshots, load, newGame, randomSeed, restoreSnapshot, save, saveSnapshot, snapshotDays, type GameState } from './state/gameState';
 import { hasChosenLocale, localeTag, t } from './i18n';
 import { runLanguagePick } from './scenes/language';
@@ -110,7 +109,7 @@ async function play(s: GameState, persist = true) {
     if (persist) saveSnapshot(s);
     // Igal päeval oma lugu (stiil loo etapi järgi); laua taga vaiksemalt, et tekst jääks põhiliseks.
     music(dayStyle(day.day), day.day, 0.85);
-    await runMorning(stage, day, readPoll(s));
+    await runMorning(stage, day);
     const audited = await auditIfNeeded(s, store);
     if (audited) return finish(audited);
     music(dayStyle(day.day), day.day, 0.6);

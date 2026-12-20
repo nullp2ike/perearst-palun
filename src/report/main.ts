@@ -304,7 +304,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     }).join('') +
     '</tbody>';
   labelCells($('hearTable'));
-  // Häältelugeja seis valitud hommikutel kahe näidismängija käes (sama arvutus, mida mäng lehes näitab).
+  // Mitu häält annaks veatu kuulamine valitud päevade järel kahe näidismängija seisu peal.
   const POLL_DAYS = [1, 5, 10, 15, 20, 25, DAYS.length];
   const POLL_PLAYERS: [string, string][] = [['Flawless, no evening actions', 'perfect, careful (30'], ['Flawless, every evening action', 'perfect, activist']];
   const pollByDay = (name: string) => {
@@ -325,10 +325,11 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Audit risk', `−1 per ${VOTE.auditStep} points`],
       ['Hearing day', String(HEARING_DAY)],
     ] as [string, string][]],
-    ['Vote count in the morning paper', [
-      ['Shows', 'The tally if the hearing were that day and every claim got the best answer the player holds'],
-      ['Change', 'Since the previous morning, with up to three reasons'],
-      ...POLL_PLAYERS.map(([label, name]) => [label, pollByDay(name)] as [string, string]),
+    ['Live vote count in the hearing', [
+      ['Shows', `Votes to keep against votes to lift, a bar with the majority line (${VOTE.majority}) and how many are missing; on screen from the first claim`],
+      ['Changes', 'After each answer, with the reason: a refuted claim, a wrong answer, an attack left unanswered'],
+      ['Final vote', 'Equals the last count'],
+      ...POLL_PLAYERS.map(([label, name]) => [`${label}: votes a flawless hearing would give after day N`, pollByDay(name)] as [string, string]),
     ] as [string, string][]],
   ].map(([h, rows]) => `<div><h3>${esc(h)}</h3><dl>${(rows as [string, string][]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('');
 

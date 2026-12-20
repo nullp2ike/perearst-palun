@@ -171,6 +171,7 @@ export const et = {
   'hearing.rule.wrong_html': '<b>Vale vastus</b> maksab {n} häält. Väide jääb lauale: võid proovida uuesti või jätta vastamata.',
   'hearing.rule.attack_html': '<b>Rünnak sinu vastu</b> (punane serv) käib sinu enda tegude kohta. Tõendid siin ei aita, ainult õige tunnistaja. Vastamata rünnak võtab hääli.',
   'hearing.rule.vote_html': '<b>Lõpus hääletab Riigikogu.</b> Kohti on {seats}. Omandipiirangu säilitamiseks on vaja {majority} häält, alguses on sul {base}. Iga ümber lükatud väide toob {min}–{max} häält. Loevad ka liitlased, ajakirjandus, nimistu suurus ja auditirisk.',
+  'hearing.rule.count': 'Häältelugeja ekraanil näitab praegust seisu ja muutub pärast iga vastust.',
   'hearing.have': 'Väiteid: {claims} · Tõendeid: {evidence} · Tunnistajaid: {witnesses}',
   'hearing.rules': 'Reeglid',
   'hearing.rulesBack': 'Tagasi kuulamisele',
@@ -185,6 +186,15 @@ export const et = {
   'hearing.attack': 'Rünnak sinu vastu',
   'hearing.progress': 'Väide {n}/{total}',
   'hearing.toVote': 'Hääletusele →',
+  // Häältelugeja kuulamise ajal (arvud tulevad hääletuse kaaludest).
+  'hearing.count.keep': 'Piirang jääb',
+  'hearing.count.lift': 'Piirang kaob',
+  'hearing.count.short': '{need} häälest puudu {n}',
+  'hearing.count.enough': 'Enamus ({need}) on koos',
+  'hearing.count.bar': 'Säilitamise poolt {against} häält {seats}-st, vaja on {need}',
+  'hearing.count.wrong': 'Vale vastus',
+  'hearing.count.none': 'Väide jäi vastuseta: hääli juurde ei tulnud',
+  'hearing.count.attackHeld': 'Rünnak tõrjutud: hääled jäid alles',
   // Hääletus
   'vote.title': 'Riigikogu hääletus',
   'vote.kept': 'Omandipiirang jääb! {against} poolt säilitamist, {for} kaotamist.',

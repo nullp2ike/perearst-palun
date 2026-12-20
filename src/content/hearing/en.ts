@@ -172,6 +172,7 @@ export const en: Record<keyof typeof source, string> = {
   'hearing.rule.wrong_html': '<b>A wrong answer</b> costs {n} votes. The claim stays open: try again or say nothing.',
   'hearing.rule.attack_html': '<b>Attack on you</b> (red edge) is about something you did yourself. Evidence does not help here, only the right witness. An unanswered attack costs votes.',
   'hearing.rule.vote_html': '<b>At the end the Riigikogu votes.</b> There are {seats} seats. Keeping the ownership restriction takes {majority} votes, and you start with {base}. Each claim you refute brings {min}–{max} votes. Your allies, the press, the size of your patient list and your audit risk count too.',
+  'hearing.rule.count': 'The vote count on screen shows where things stand and changes after each answer.',
   'hearing.have': 'Claims: {claims} · Evidence: {evidence} · Witnesses: {witnesses}',
   'hearing.rules': 'Rules',
   'hearing.rulesBack': 'Back to the hearing',
@@ -186,6 +187,15 @@ export const en: Record<keyof typeof source, string> = {
   'hearing.attack': 'Attack on you',
   'hearing.progress': 'Claim {n}/{total}',
   'hearing.toVote': 'To the vote →',
+  // Vote count during the hearing (the numbers come from the vote weights).
+  'hearing.count.keep': 'Restriction stays',
+  'hearing.count.lift': 'Restriction goes',
+  'hearing.count.short': '{n} short of {need}',
+  'hearing.count.enough': 'Majority of {need} reached',
+  'hearing.count.bar': '{against} of {seats} votes to keep the restriction, {need} needed',
+  'hearing.count.wrong': 'Wrong answer',
+  'hearing.count.none': 'Claim left unanswered: no votes gained',
+  'hearing.count.attackHeld': 'Attack fended off: no votes lost',
   // Vote
   'vote.title': 'Riigikogu vote',
   'vote.kept': 'The ownership restriction stays! {against} to keep it, {for} to lift it.',

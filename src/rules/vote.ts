@@ -27,7 +27,7 @@ export const VOTE = {
 };
 
 export interface VoteLine {
-  /** Püsiv võti (häältelugeja võrdleb päevi selle järgi): `base`, `claim:<id>`, `attack:<id>`, `allies` jne. */
+  /** Püsiv võti (kuulamise häältelugeja leiab selle järgi, mida vastus muutis): `base`, `claim:<id>`, `attack:<id>`, `allies` jne. */
   key: string;
   reason: string;
   votes: number;
