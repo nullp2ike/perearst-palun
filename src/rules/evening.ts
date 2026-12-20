@@ -6,6 +6,7 @@ import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
 import { applyFamily, applyNewMonth, isMonthEnd, applyPoaching, applyRest, checkEnding, dailyExpenses, dailyIncome, type EveningChoice, type LedgerLine } from './economy';
 import { DAY_LENGTH, type DayResult } from './session';
+import { CAMPAIGN_FLAG, countsAtHearing } from './forecast';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
 export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis', 'artikkel_ilmus', 'ohtune_vastuvott', 'avaldused_teatatud', 'apiblogi', 'keeldus_teist_korda', 'leida_jaab', 'leida_myys', 'kertu_toetatud', 'kiirretsept_teatatud', 'maie_palk', 'maie_lahkus', 'triin_kaitse', 'triin_appi', 'kiirabi_tanab', 'oie_paastetud', 'kart_keeldutud', 'kaust_korras', 'mihkel_abi', 'keeldus_kolmandat_korda', 'tugigrupp', 'maie_tagasi', 'maie_tunnistab', 'kone_valmis', 'artikkel_teine', 'kart_head_onne', 'noustatud_urve', 'noustatud_allan', 'noustatud_kalev', 'noustatud_mattias', 'noustatud_tiia', 'ti_pimesi'] as const;
@@ -122,6 +123,7 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
   const ids = new Set(done.map((a) => a.id));
   s.money = closingBalance(s, ledger(s, r, day), choice, actionsCost(done, ids));
   for (const a of done) applyEffects(s, a.effects);
+  if (done.some(countsAtHearing) && !s.flags.includes(CAMPAIGN_FLAG)) s.flags.push(CAMPAIGN_FLAG);
   const notes = applyFamily(s, choice);
   const poached = applyPoaching(s, day.poaching, r.unseen + r.left);
   if (poached) notes.push(poached);

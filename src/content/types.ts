@@ -304,6 +304,8 @@ export interface PhoneCall {
   ifFlag?: string;
   /** Kõne jääb ära, kui see lipp on seatud. */
   ifNotFlag?: string;
+  /** Kõne tuleb ainult siis, kui kuulamiseks pole veel midagi kogutud (vt `hearingIdle` failis rules/forecast.ts). */
+  ifIdle?: boolean;
 }
 
 export interface Newspaper {

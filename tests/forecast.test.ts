@@ -2,10 +2,12 @@
 import { describe, expect, it } from 'vitest';
 import { CLAIMS } from '../src/content/hearing';
 import { EVIDENCE, WITNESSES } from '../src/content/hearing/evidence';
-import { forecastVote } from '../src/rules/forecast';
+import { CAMPAIGN_FLAG, forecastVote, hearingIdle } from '../src/rules/forecast';
+import { DaySession } from '../src/rules/session';
+import { DAYS } from '../src/content/days';
 import { VOTE } from '../src/rules/vote';
 import { simulate, simulateHearing, STRATEGIES } from '../src/sim/simulate';
-import { newGame } from '../src/state/gameState';
+import { newGame, type GameState } from '../src/state/gameState';
 
 const claim = (id: string) => CLAIMS.find((c) => c.id === id)!;
 /** Uue mängu seis: lähteseis miinus lobitöö miinus vastamata vastukäigud (tõendeid ega tunnistajaid veel pole). */
@@ -51,5 +53,37 @@ describe('forecastVote', () => {
     const before = structuredClone(s);
     expect(forecastVote(s).against).toBe(START + claim('apteek').swing);
     expect(s).toEqual(before);
+  });
+});
+
+describe('Kertu meeldetuletus (päev 10)', () => {
+  const day10 = DAYS[9];
+  const nudge = day10.calls.find((c) => c.ifIdle)!;
+
+  it('helistab arstile, kellel pole kuulamiseks midagi, ja mitte sellele, kellel on', () => {
+    const idle = newGame();
+    idle.day = 10;
+    expect(hearingIdle(idle)).toBe(true);
+    expect(new DaySession(idle, day10).calls).toContain(nudge);
+    for (const change of [(s: GameState) => s.flags.push(CAMPAIGN_FLAG), (s: GameState) => s.flags.push('toendid_ajakirjanikule')]) {
+      const busy = newGame();
+      busy.day = 10;
+      change(busy);
+      expect(hearingIdle(busy)).toBe(false);
+      expect(new DaySession(busy, day10).calls).not.toContain(nudge);
+    }
+  });
+
+  it('liitlane või tunnistaja telefonikõnest ei loe õhtuseks tööks', () => {
+    const s = newGame();
+    s.allies = 1;
+    s.flags.push('leida_liitlane');
+    expect(hearingIdle(s)).toBe(true);
+  });
+
+  it('õhtuseid tegevusi mittevaliv mängija saab kõne, aktivist mitte', () => {
+    const before = (name: string) => simulate(STRATEGIES.find((x) => x.name.startsWith(name))!, 1, { days: 9 }).state;
+    expect(hearingIdle(before('perfect, fast'))).toBe(true);
+    expect(hearingIdle(before('perfect, activist'))).toBe(false);
   });
 });
