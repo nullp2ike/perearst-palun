@@ -319,7 +319,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     [`Vote (${VOTE.seats} seats, ${VOTE.majority} keeps the restriction)`, [
       ['Starting votes to keep (party lines)', String(VOTE.baseAgainst)],
       ['MegaKliinik lobbying', `−${VOTE.lobby}, before the first claim`],
-      ['MegaKliinik counter-moves', `${CLAIMS.filter((c) => c.counter).length} closing claims for everyone; −${CLAIMS.filter((c) => c.counter).map((c) => c.swing).join('/')} each if not countered with evidence or a witness`],
+      ['MegaKliinik counter-moves', `${CLAIMS.filter((c) => c.counter).length} closing claims for everyone; −${[...new Set(CLAIMS.filter((c) => c.counter).map((c) => c.swing))].join('/')} each if not countered with evidence or a witness`],
       ['Wrong evidence', `−${VOTE.perWrong} each`],
       ['Allies', `+${VOTE.perAlly} each, at most +${VOTE.allyMax}`],
       ['Evidence sent to the press', `+${VOTE.media}; Kertu's second article +${VOTE.media2}`],
