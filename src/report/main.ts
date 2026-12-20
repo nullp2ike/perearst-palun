@@ -52,7 +52,15 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
   // ---------- Model ----------
   const arcOf = new Map<string, Arc>();
   ARCS.forEach((a) => a.visits.forEach((v) => arcOf.set(v.id, a)));
-  const cases: { day: number; slot: number; c: PatientCase }[] = DAYS.flatMap((d) => d.patients.map((c, i) => ({ day: d.day, slot: i + 1, c })));
+  const cases: { day: number; slot: number; c: PatientCase; replaces?: PatientCase }[] = DAYS.flatMap((d) => d.patients.map((c, i) => ({ day: d.day, slot: i + 1, c })));
+  // Varupatsiendid: mängu seeme valib igal päeval originaali või tema varupatsiendi (rules/alternates.ts).
+  const altCases: (typeof cases)[number][] = DAYS.flatMap((d) =>
+    (d.alternates ?? []).map((c) => {
+      const i = d.patients.findIndex((p) => p.id === c.alternateOf);
+      return { day: d.day, slot: i + 1, c, replaces: d.patients[i] };
+    }),
+  );
+  const tableCases = [...cases, ...altCases].sort((a, b) => a.day - b.day || a.slot - b.slot || Number(!!a.replaces) - Number(!!b.replaces));
   const walkIns = cases.filter((x) => x.c.walkIn);
   const hesitant = cases.filter((x) => x.c.hesitant?.topic === 'vaktsiin');
   const counselled = cases.filter((x) => x.c.hesitant && x.c.hesitant.topic !== 'vaktsiin');
@@ -69,7 +77,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
   const sets: Use[] = [];
   const reads: Use[] = [];
   const set = (e: Effects | undefined, day: number, who: string, how: string, arc?: string) => e?.flag && sets.push({ flag: e.flag, day, who, how, arc });
-  for (const { day, c } of cases) {
+  for (const { day, c } of [...cases, ...altCases]) {
     const arc = arcOf.get(c.id)?.id;
     set(c.onCorrect, day, c.name, 'correct decision', arc);
     set(c.onWrong, day, c.name, 'wrong decision', arc);
@@ -125,6 +133,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
   const figs: [number, string][] = [
     [DAYS.length, 'days'],
     [oneOff, 'one-off cases'],
+    [altCases.length, 'alternate patients'],
     [arcVisits, 'arc visits'],
     [ARCS.length, 'story arcs'],
     [allFlags.length, 'flags'],
@@ -228,6 +237,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       <p class="muted">${dayCases.length - arcN} one-off · ${arcN} arc visits (incl. variants) · ${d.rules.length} rules in force</p>
       ${d.day >= INBOX_FROM_DAY ? `<p>📨 Visits until ${fmtClock(visitsEnd(d, d.dayLength ?? DAY_LENGTH))}${visitsEnd(d, d.dayLength ?? DAY_LENGTH) < (d.dayLength ?? DAY_LENGTH) ? ', then computer work' : d.visitsEnd ? ' (epidemic: messages only as overtime)' : ' (short day: messages after visits)'} · ${dayCases.filter((x) => x.c.remote).length} messages</p>` : ''}
       ${d.vaccineDelivery ? `<p>💉 Vaccine delivery: ${d.vaccineDelivery} doses (waiting list first)</p>` : ''}
+      ${d.alternates?.length ? `<p>🔀 Alternates (the seed picks one of each pair): ${d.alternates.map((a) => `${esc(a.name)} ⇄ ${esc(d.patients.find((p) => p.id === a.alternateOf)?.name)}`).join(', ')}</p>` : ''}
       ${d.twist ? `<p class="warn">${TWIST_ICON[d.twist]} Special day: ${esc(TWIST_SUMMARY[d.twist])}</p>` : ''}
       <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)} <span class="muted">· ${esc(c.topic)}</span>${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}${c.options.some((o) => o.endsDay) ? ' <span class="warn">can close the practice early</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
       ${d.resistance?.length ? `<h4>Evening actions</h4><ul>${d.resistance.map((r) => `<li>${countsAtHearing(r) ? '🏛 ' : ''}${esc(r.label)} (${r.hours} h${r.cost ? `, ${r.cost} €` : ''})</li>`).join('')}</ul>` : ''}
@@ -237,7 +247,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
   // ---------- Cases ----------
   $('fDay').innerHTML += DAYS.map((d) => `<option value="${d.day}">Day ${d.day}</option>`).join('');
   const mayMiss = (day: number, c: PatientCase) => day >= NO_SHOW.fromDay && canMiss(c);
-  const caseRow = ({ day, slot, c }: (typeof cases)[number]) => {
+  const caseRow = ({ day, slot, c, replaces }: (typeof cases)[number]) => {
     const arc = arcOf.get(c.id);
     const cond = [c.ifFlag ? `if ${flagChip(c.ifFlag, 'read')}` : '', c.ifNotFlag ? `unless ${flagChip(c.ifNotFlag, 'read')}` : ''].filter(Boolean).join('<br>');
     const walkIn = c.walkIn ? `<span class="${c.walkIn.sameDay ? 'warn' : 'muted'}">walk-in at ${fmtClock(c.walkIn.atMinute)}: ${c.walkIn.sameDay ? 'acute, must be seen today' : 'not acute, book a time'}</span>` : '';
@@ -258,20 +268,21 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     const dayDate = DAYS.find((d) => d.day === day)!.date;
     const canWait = !c.walkIn && !isAcute(c, dayDate) ? '<span class="muted">can wait: gets a new time if not seen</span>' : '';
     const mh = c.condition ? `<span class="muted">📘 info card: ${esc(CONDITIONS[c.condition].title)}</span>` : '';
-    const note = [cond, msg, ekons, mh, walkIn, r ? '' : canWait, vaccine, persuade, ai].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
+    const alt = replaces ? `<span class="muted">🔀 alternate for ${esc(replaces.name)}: each game's seed picks one of the two (about half the games each)</span>` : '';
+    const note = [alt, cond, msg, ekons, mh, walkIn, r ? '' : canWait, vaccine, persuade, ai].filter(Boolean).join('<br>') || (mayMiss(day, c) ? '<span class="muted">may not show up</span>' : '');
     const checks = [
       c.discrepancies?.length ? `${c.discrepancies.length} lie${c.discrepancies.length > 1 ? 's' : ''} (confessed after the right call)` : '',
       c.exam ? Object.keys(c.exam).map((t) => TOOL_LABEL[t as keyof typeof TOOL_LABEL].icon).join('') : '',
       c.bribe ? 'bribe' : '',
     ].filter(Boolean).join(' · ');
-    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}${c.language ? `, speaks ${c.language === 'vene' ? 'Russian' : 'English'}` : ''}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.correct.includes('saatekiri') ? `<small>${{ uuring: 'test, from the fund', eriarst: 'specialist, free', vaimne: 'mental health nurse / psychologist, free' }[referralKind(c)]}</small>` : ''}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</td><td>${checks}</td><td>${fuList(c)}</td><td>${note}</td><td>${outcomes(c)}</td></tr>`;
+    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}${replaces ? ' 🔀' : ''}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}${c.language ? `, speaks ${c.language === 'vene' ? 'Russian' : 'English'}` : ''}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.correct.includes('saatekiri') ? `<small>${{ uuring: 'test, from the fund', eriarst: 'specialist, free', vaimne: 'mental health nurse / psychologist, free' }[referralKind(c)]}</small>` : ''}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</td><td>${checks}</td><td>${fuList(c)}</td><td>${note}</td><td>${outcomes(c)}</td></tr>`;
   };
   const renderCases = () => {
     const day = ($('fDay') as HTMLSelectElement).value;
     const q = ($('fText') as HTMLInputElement).value.trim().toLowerCase();
     const onlyArc = ($('fArc') as HTMLInputElement).checked;
     const onlyCond = ($('fCond') as HTMLInputElement).checked;
-    const rows = cases.filter(
+    const rows = tableCases.filter(
       (x) =>
         (!day || x.day === Number(day)) &&
         (!onlyArc || arcOf.has(x.c.id)) &&
@@ -279,7 +290,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
         (!q || JSON.stringify(x.c).toLowerCase().includes(q)),
     );
     $('caseTable').innerHTML = `<thead><tr><th>Day · slot</th><th>Patient</th><th>Story</th><th>Wants</th><th>Correct</th><th>Checks</th><th>Follow-ups</th><th>Condition</th><th>Consequences</th></tr></thead><tbody>${rows.map(caseRow).join('')}</tbody>`;
-    $('fCount').textContent = `${rows.length} of ${cases.length}`;
+    $('fCount').textContent = `${rows.length} of ${tableCases.length}`;
     labelCells($('caseTable'));
   };
   ['fDay', 'fText', 'fArc', 'fCond'].forEach((id) => $(id).addEventListener('input', renderCases));
@@ -394,6 +405,12 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Fixed per game', 'picked from the save\'s seed, so a reload changes nothing'],
       ...REASONS.filter((x) => x.effects).map((x) => [Object.entries(x.effects!).map(([k, v]) => `${k === 'listSize' ? 'List' : 'Burnout'} ${Number(v) < 0 ? '−' : '+'}${Math.abs(Number(v))}`).join(', '), `„${x.text}"`] as [string, string]),
       ['No effect', `${REASONS.filter((x) => !x.effects).length} other reasons`],
+    ]],
+    ['Shuffled patients', [
+      ['What', `${altCases.length} alternate patients, one on each day from day 2 except day ${DAYS.find((d) => d.day > 1 && !d.alternates?.length)?.day ?? '—'} (no side characters there)`],
+      ['Swap', 'each alternate mirrors one side character of the same day: same correct stamp and diagnosis, same rules and tools, a different person and story'],
+      ['Pick', 'the save\'s seed picks the original or the alternate, about half the games each, fixed per game, so a reload changes nothing'],
+      ['Never swapped', 'story characters, walk-ins, messages, emergencies, bribes, anyone with evidence or flags'],
     ]],
     ['Walk-ins', [
       ['When', `from day ${WALK_IN_FROM_DAY}; they reach the waiting room at a set time (${walkIns.length} in the month)`],

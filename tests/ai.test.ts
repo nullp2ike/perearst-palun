@@ -1,13 +1,14 @@
 // Tervisekassa TI-abi pilootprojekt: hea tööriist eksperdi käes, ohtlik pimesi uskujale.
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
+import { allCases } from '../src/rules/alternates';
 import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiAnswer, aiRight } from '../src/rules/ai';
 import { ledger } from '../src/rules/evening';
 import { COST, DaySession } from '../src/rules/session';
 import { newGame } from '../src/state/gameState';
 
 const day = (n: number) => DAYS.find((d) => d.day === n)!;
-const all = DAYS.flatMap((d) => d.patients.map((p) => ({ d, p })));
+const all = DAYS.flatMap((d) => allCases(d).map((p) => ({ d, p })));
 const byId = (id: string) => all.find((x) => x.p.id === id)!;
 const withAi = all.filter((x) => x.p.ai);
 

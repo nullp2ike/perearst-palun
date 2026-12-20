@@ -8,6 +8,7 @@ import { FLAG_NOTES } from '../src/rules/evening';
 import { EVIDENCE, WITNESSES } from '../src/content/hearing/evidence';
 import type { DayContent, PatientCase } from '../src/content/types';
 import { parseIdCode } from '../src/rules/idCode';
+import { allCases } from '../src/rules/alternates';
 
 function factsOf(c: PatientCase): Set<string> {
   const f = new Set<string>(['kuupaev', 'patient.look']);
@@ -28,7 +29,8 @@ function parseDmy(s: string): Date {
   return new Date(Date.UTC(y, m - 1, d));
 }
 
-const all: [DayContent, PatientCase][] = DAYS.flatMap((d) => d.patients.map((p) => [d, p] as [DayContent, PatientCase]));
+// Varupatsiendid käivad samade kontrollide alt läbi.
+const all: [DayContent, PatientCase][] = DAYS.flatMap((d) => allCases(d).map((p) => [d, p] as [DayContent, PatientCase]));
 
 describe('sisu valideerimine', () => {
   it('päevad on järjest ja reeglid kasvavad', () => {
@@ -46,7 +48,7 @@ describe('sisu valideerimine', () => {
   });
 
   it('terve (simulant) on alati KEELDU: diagnoosivalikus pärast kinnitavat templit tervet pole', () => {
-    for (const d of DAYS) for (const c of d.patients) if (c.diagnosis === 'terve') expect(c.correct, c.id).toEqual(['keeldu']);
+    for (const d of DAYS) for (const c of allCases(d)) if (c.diagnosis === 'terve') expect(c.correct, c.id).toEqual(['keeldu']);
   });
 
   it('patsiendi ID-d on unikaalsed', () => {
@@ -109,7 +111,7 @@ function settableFlags(): Map<string, string[]> {
     if (e?.flag) m.set(e.flag, [...(m.get(e.flag) ?? []), src]);
   };
   for (const d of DAYS) {
-    for (const p of d.patients) {
+    for (const p of allCases(d)) {
       add(p.onCorrect, p.id);
       add(p.onWrong, p.id);
       add(p.onArrive, p.id);
@@ -210,7 +212,7 @@ describe('lood', () => {
 });
 
 describe('lisaküsimused', () => {
-  const all = DAYS.flatMap((d) => d.patients);
+  const all = DAYS.flatMap(allCases);
   it('igal patsiendil on täpselt kolm lisaküsimust (ainult kirjana tulnul võib neid mitte olla)', () => {
     for (const p of all) {
       if (p.remote && !p.followUps) continue;
@@ -232,7 +234,7 @@ describe('lisaküsimused', () => {
 });
 
 describe('vaktsiinid', () => {
-  const all = DAYS.flatMap((d) => d.patients.map((p) => ({ d, p })));
+  const all = DAYS.flatMap((d) => allCases(d).map((p) => ({ d, p })));
   it('vaktsiini kartval patsiendil on üks veenev, üks ärritav ja üks neutraalne vastus', () => {
     const hesitant = all.filter(({ p }) => p.hesitant);
     expect(hesitant.length).toBeGreaterThanOrEqual(3);

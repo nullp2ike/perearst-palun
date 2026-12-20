@@ -316,6 +316,13 @@ On about one day in five (never days 1–2), one patient is called but doesn't t
 - Only side characters can miss: no recurring patients, flags, gifts, evidence, allies or KIIRABI cases (`canMiss`). A one-off patient whose visit matters to the story needs one of these.
 - The pick depends on the game's `seed`, so reloading doesn't change it. Seed 0 (the default in tests) turns no-shows off.
 
+## Shuffled patients (alternates)
+Every day from day 2 except day 14 has one alternate patient, so a replay meets different people. The game's `seed` picks, per day, either the original side character or its alternate (about half the games each); seed 0, the default in tests, always plays the original day. The code is in `src/rules/alternates.ts`, the patients in `src/content/alternates/` (`early.ts`, `mid.ts`, `late.ts`) with texts in `src/i18n/{et,en}/content/alt*.ts`.
+- An alternate sets `alternateOf` to the id of one side character of the same day and mirrors it: the same correct stamps, diagnosis, referral kind and condition, the same day's rules and only that day's tools, a similar `onWrong`. Only the person and the story change.
+- Both the alternate and its original must be side characters (`canMiss`): no walk-ins, messages, flags, evidence, allies, bribes or KIIRABI.
+- Ids are `alt<day>-<name>`, text keys `a<day>.<name>.*`. Names must not repeat any patient or arc character, and avoid a surname that a recurring family already uses. Keep men and women balanced.
+- Code that needs every case a day can show (lookups, the audit's distractors, tests) uses `allCases(day)`; the session queue uses `todaysCases(day, seed)`. `tests/alternates.test.ts` checks the rules above; the per-day scene test plays every alternate.
+
 ## Nurse Maie (from day 17)
 On day 17 MegaKliinik offers Maie a job. Matching the offer sets `maie_palk`: her salary rises from 25 € to 35 € a day. Letting her go, or ignoring the knock, sets `maie_lahkus`: an agency nurse costs 30 € a day, adds +2 burnout every workday and never comments on patients (`maieNote` is hidden). The amounts are `NURSE` in `src/rules/economy.ts`.
 

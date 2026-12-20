@@ -5,10 +5,11 @@
 // Iga kontrolli veateade ütleb, mida juhtumis muuta. Erandite nimekirjad on siin failis koos põhjusega.
 import { describe, expect, it, vi } from 'vitest';
 import { DAYS } from '../src/content/days';
+import { allCases } from '../src/rules/alternates';
 import type { DayContent, PatientCase } from '../src/content/types';
 import { acuteReason } from '../src/rules/reschedule';
 
-const all: [DayContent, PatientCase][] = DAYS.flatMap((d) => d.patients.map((p) => [d, p] as [DayContent, PatientCase]));
+const all: [DayContent, PatientCase][] = DAYS.flatMap((d) => allCases(d).map((p) => [d, p] as [DayContent, PatientCase]));
 
 describe('kas mure on äge', () => {
   it('kuupäev paberites üksi ei otsusta: selline juhtum ütleb `acute` ise', () => {

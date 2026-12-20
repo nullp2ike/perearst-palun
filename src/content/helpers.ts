@@ -41,7 +41,7 @@ export function startField(dmy: string): DocField {
 export function withStartDates(day: DayContent): DayContent {
   const [y, m, d] = day.date.split('-');
   const today = `${d}.${m}.${y}`;
-  for (const p of day.patients)
+  for (const p of [...day.patients, ...(day.alternates ?? [])])
     for (const doc of p.documents)
       if (doc.kind === 'avaldus' && !doc.fields.some((f) => f.fact === 'avaldus.alates')) doc.fields.push(startField(today));
   return day;

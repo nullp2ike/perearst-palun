@@ -1,4 +1,6 @@
 import { ARCS } from '../arcs';
+import { ALTERNATES } from '../alternates';
+import { allCases } from '../../rules/alternates';
 import { withStartDates } from '../helpers';
 import type { DayContent, PatientCase } from '../types';
 import { day01 } from './day01';
@@ -40,7 +42,7 @@ function withArcs(day: DayContent): DayContent {
     .sort((a, b) => (a.slot ?? Infinity) - (b.slot ?? Infinity))
     .forEach((v) => patients.splice(Math.min(v.slot ?? Infinity, patients.length), 0, v));
   const calls = [...day.calls, ...ARCS.flatMap((a) => a.calls ?? []).filter((c) => c.day === day.day)];
-  return { ...day, patients, calls };
+  return { ...day, patients, calls, ...(ALTERNATES[day.day]?.length ? { alternates: ALTERNATES[day.day] } : {}) };
 }
 
 const RAW = [day01, day02, day03, day04, day05, day06, day07, day08, day09, day10, day11, day12, day13, day14, day15, day16, day17, day18, day19, day20, day21, day22, day23, day24, day25, day26, day27, day28, day29, day30];
@@ -51,7 +53,7 @@ export const DAYS: DayContent[] = RAW.map(withArcs).map((d) => (d.day >= 2 ? wit
 /** Juhtum id järgi (nt auditi jaoks salvestatud otsuse juurde). */
 export function findCase(id: string): PatientCase | undefined {
   for (const d of DAYS) {
-    const c = d.patients.find((p) => p.id === id);
+    const c = allCases(d).find((p) => p.id === id);
     if (c) return c;
   }
   return undefined;

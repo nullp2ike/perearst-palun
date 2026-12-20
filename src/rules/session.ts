@@ -14,6 +14,7 @@ import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FRO
 import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
 import { TWIST } from './twist';
 import { canInvite, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
+import { todaysCases } from './alternates';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
 export const CLOCK_SPEED = 1.6;
@@ -200,7 +201,8 @@ export class DaySession {
     // Tarne enne järjekorda: ootenimekirjast vaktsineeritud ei tule enam gripiga tagasi.
     this.delivery = deliver(s, day);
     if (this.delivery) this.result.log.push(t('vaccine.deliveryLog', { n: this.delivery.doses, served: this.delivery.served.length }));
-    const today = day.patients.filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
+    // Kõrvaltegelaste asemel võivad tulla varupatsiendid (seemne järgi, iga mäng isemoodi).
+    const today = todaysCases(day, s.seed).filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
     // Eile uue aja saanud tulevad hommikul esimesena.
     const back = rebookedCases(s, day);
     s.rebooked = [];

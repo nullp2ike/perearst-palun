@@ -5,6 +5,7 @@ import { DAYS } from '../../src/content/days';
 import type { DayContent, PatientCase } from '../../src/content/types';
 import { checkEnding } from '../../src/rules/economy';
 import { voteEnding } from '../../src/rules/vote';
+import { allCases, withAllAlternates } from '../../src/rules/alternates';
 import type { DayResult, WalkInChoice } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
 import { runEvening } from '../../src/scenes/evening';
@@ -54,8 +55,8 @@ function seated(day: DayContent, seen: Set<PatientCase>, s: GameState): PatientC
   const plate = $('.nameplate')!.textContent ?? '';
   // Eile uue aja saanud patsient tuleb teiselt päevalt.
   const c =
-    day.patients.find((p) => !seen.has(p) && plate.includes(p.name) && (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag))) ??
-    DAYS.flatMap((d) => d.patients).find((p) => !seen.has(p) && plate.includes(p.name) && plate.includes(t('reschedule.badge')));
+    allCases(day).find((p) => !seen.has(p) && plate.includes(p.name) && (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag))) ??
+    DAYS.flatMap((d) => allCases(d)).find((p) => !seen.has(p) && plate.includes(p.name) && plate.includes(t('reschedule.badge')));
   expect(c, `nimesilt „${plate}" ei vasta ühelegi patsiendile`).toBeTruthy();
   return c!;
 }
@@ -241,7 +242,17 @@ describe('lauastseen', () => {
       expect(r.citations, `lipud [${flags}]: veatu mängu korral pole trahve`).toEqual([]);
       expect(r.unseen).toBe(0);
     }
-    expect([...visited].sort()).toEqual(day.patients.map((p) => p.id).sort());
+    // Varupatsiendid: päev veel kord, iga varupatsient oma algse juhtumi asemel.
+    if (day.alternates?.length) {
+      document.body.innerHTML = '<div id="stage"></div>';
+      root = document.getElementById('stage')!;
+      const s = newGame();
+      s.day = day.day;
+      const r = await playDesk(s, withAllAlternates(day), (c) => visited.add(c.id));
+      expect(r.citations, 'varupatsientidega veatu mängu korral pole trahve').toEqual([]);
+      expect(r.unseen).toBe(0);
+    }
+    expect([...visited].sort()).toEqual(allCases(day).map((p) => p.id).sort());
     // Päev mängitakse läbi mitu korda (iga lipuga); GitHubi masinas võtab päev 5 üle 5 s.
   }, 30_000);
 

@@ -244,6 +244,8 @@ export interface PatientCase {
   maieNote?: string;
   /** Korduv tegelane (sama nimi eri päevadel). */
   recurring?: boolean;
+  /** Varupatsient: tuleb mõnes mängus selle sama päeva juhtumi (id) asemel. */
+  alternateOf?: string;
   /** Patsient ilmub ainult siis, kui lipp on (pole) seatud. */
   ifFlag?: string;
   ifNotFlag?: string;
@@ -342,6 +344,11 @@ export interface DayContent {
   resistance?: ResistanceAction[];
   /** Hommikul saabub nii mitu tasuta gripivaktsiini doosi (ootenimekiri saab need esimesena). */
   vaccineDelivery?: number;
+  /**
+   * Varupatsiendid: igaüks asendab sama päeva kõrvaltegelast (`alternateOf`) sama õige otsusega. Mängu seeme
+   * otsustab, kumb tuleb (vt `src/rules/alternates.ts`).
+   */
+  alternates?: PatientCase[];
   /** Eriline päev: elektrikatkestus, õde haige või Tervisekassa kontrollija toas (reeglid: `src/rules/twist.ts`). */
   twist?: Twist;
 }

@@ -5,6 +5,7 @@ import { t } from '../i18n';
 import type { AuditAnswer, DecisionRecord, GameState } from '../state/gameState';
 import { hash } from './hash';
 import { remoteView } from './inbox';
+import { allCases } from './alternates';
 
 /** Tervisekassa auditi numbrid (tasakaalustamiseks siin). */
 export const AUDIT = {
@@ -81,7 +82,7 @@ export function supportOf(c: PatientCase): string {
 /** Teiste patsientide tõendid segajateks (alates sama päeva juhtumitest, et need oleksid usutavad). */
 function distractors(c: PatientCase, day: number, n: number): string[] {
   const own = supportOf(c);
-  const pool = [...DAYS[day - 1].patients, ...DAYS.flatMap((d) => d.patients)]
+  const pool = [...allCases(DAYS[day - 1]), ...DAYS.flatMap(allCases)]
     .map(supportOf)
     .filter((w, i, all) => w !== own && all.indexOf(w) === i);
   const start = hash(c.id) % pool.length;

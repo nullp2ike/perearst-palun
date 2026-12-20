@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { ARCS } from '../src/content/arcs';
 import { DAYS } from '../src/content/days';
+import { allCases } from '../src/rules/alternates';
 import type { PatientCase } from '../src/content/types';
 
-const all: PatientCase[] = [...DAYS.flatMap((d) => d.patients), ...ARCS.flatMap((a) => a.visits)];
+const all: PatientCase[] = [...DAYS.flatMap((d) => allCases(d)), ...ARCS.flatMap((a) => a.visits)];
 const byId = (id: string) => {
   const p = all.find((x) => x.id === id);
   if (!p) throw new Error(`puudub: ${id}`);
