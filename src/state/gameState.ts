@@ -30,6 +30,18 @@ export interface DecisionRecord {
   emptyCabinet?: true;
 }
 
+/** Ühe tööpäeva lõpuseis (õhtu järel): mängu lõpus joonistatakse sellest kuu graafik (vt rules/month.ts). */
+export interface DayLog {
+  day: number;
+  money: number;
+  burnout: number;
+  list: number;
+  /** Tänased trahvid (€). */
+  fines: number;
+  /** Mitu auditit on seni olnud (kasv näitab, et tol hommikul oli audit). */
+  audits: number;
+}
+
 export interface GameState {
   day: number;
   money: number;
@@ -72,6 +84,8 @@ export interface GameState {
   difficulty?: Difficulty;
   /** Vaimse tervise teatmik: haigused, mida mängija on vastuvõtul kohanud (vt content/mentalHealth.ts). */
   seenConditions: ConditionId[];
+  /** Päevade lõpuseisud kuu graafiku jaoks; vanadel salvestustel puudub. */
+  log?: DayLog[];
   /** Pooleli auditi senised vastused (salvestatakse kohe, et lehe uuesti laadimine ei laseks vastust muuta). */
   auditAnswers?: AuditAnswer[];
 }

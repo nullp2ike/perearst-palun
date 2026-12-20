@@ -1,4 +1,5 @@
 // Õhtune arveldus ilma kasutajaliideseta. Õhtustseen (scenes/evening.ts) ja simulaator kasutavad mõlemad seda.
+import { logDay } from './month';
 import { ARCS } from '../content/arcs';
 import { DAYS } from '../content/days';
 import type { DayContent, ResistanceAction } from '../content/types';
@@ -131,11 +132,13 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
   const ending = checkEnding(s);
   if (ending) {
     s.pendingEnding = ending;
+    logDay(s, r);
     return notes;
   }
   // Kasutamata vaba aeg on puhkus (nagu nädalavahetus: alles pärast lõppude kontrolli).
   s.burnout = Math.max(0, s.burnout - restFrom(hours - actionsHours(done, ids)));
   const next = nextDate(day);
   for (const note of [applyRest(s, day.date, next), applyNewMonth(s, day.date, next)]) if (note) notes.push(note);
+  logDay(s, r);
   return notes;
 }

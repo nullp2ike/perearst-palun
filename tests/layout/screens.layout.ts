@@ -92,7 +92,8 @@ window.__mount = async (kind, n) => {
     return void (await m('/src/scenes/evening.ts')).runEvening(stage, s, DAYS[n - 1], r);
   }
   if (kind === 'ending') {
-    const s = await before(12);
+    // Terve kuu vigadega (eriliste päevade, auditite ja kallimate vigadega): kuu graafik on kõige täiem.
+    const s = (await sim('80% right, expert', { difficulty: 'rahulik' })).state;
     return void (await m('/src/scenes/title.ts')).runEnding(stage, n, s, [3, 7, 11]);
   }
   if (kind === 'endfilm') {

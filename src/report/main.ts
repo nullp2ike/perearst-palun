@@ -9,7 +9,7 @@ import { ENDINGS } from '../content/endings';
 import { endingFilm } from '../scenes/endingFilm';
 import { DIAGNOSIS_LABEL, STAMP_LABEL, TOOL_LABEL } from '../content/reference';
 import type { Effects, PatientCase, PhoneCall, Stamp } from '../content/types';
-import { BASE_FEE, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, EVENING_HOURS_BURNOUT, FUND, NURSE, QUALITY } from '../rules/economy';
+import { BANKRUPT_BELOW, BASE_FEE, BURNOUT_LIMIT, LIST_LOST_BELOW, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, EVENING_HOURS_BURNOUT, FUND, NURSE, QUALITY } from '../rules/economy';
 import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
 import { DIFFICULTY } from '../rules/difficulty';
 import { CHECKED, CONDITIONS, HELPLINES } from '../content/mentalHealth';
@@ -467,6 +467,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Help lines', HELPLINES.map((h) => `${h.number} ${h.name} (${h.hours})`).join(' · ')],
       ...mhCases.map(({ day, c }) => [`D${day}`, `${c.name}: ${CONDITIONS[c.condition!].title}`] as [string, string]),
     ]],
+    ['Ending screen', [['Your month', `three small charts on one day axis: money, burnout and patient list at the end of each evening (GameState.log), each with its game-over line (money < ${BANKRUPT_BELOW} €, burnout ${BURNOUT_LIMIT}, list < ${LIST_LOST_BELOW}). Special days and audit mornings are marked; tap or arrow keys show a day's numbers. Old saves without a log skip the chart`], ['Costliest mistakes', 'the 3 wrong decisions that cost most: lost list + 2 × burnout + audit risk + money lost ÷ 2, +8 if it set a story flag, +10 for a bribe (onWrong plus the stamp\'s onStamp). Shown with the day, the patient and the wrong-reason text, and numbered on the chart']]],
     ['Special days', DAYS.filter((d) => d.twist).map((d) => [`${TWIST_ICON[d.twist!]} Day ${d.day}`, TWIST_SUMMARY[d.twist!]] as [string, string])],
     ['Mistakes', [['Citations', `first ${DIFFICULTY.tavaline.freeWarnings} per day (Calm pace: ${DIFFICULTY.rahulik.freeWarnings}): warning; then ${citationFine(DIFFICULTY.tavaline.freeWarnings)} € each; none on the inspector day (wrong answers to messages: warning only, not counted)`], ['Burnout', `+4 every day, +${NURSE.agencyBurnout} with an agency nurse, +${EVENING_HOURS_BURNOUT} with evening hours; more from hunger and a sick child`]]],
   ];

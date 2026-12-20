@@ -8,6 +8,7 @@ import type { GameState } from '../state/gameState';
 import { el, esc, fmtMoney, growCard, modal } from '../ui';
 import { t } from '../i18n';
 import { languageSwitch } from './language';
+import { monthHtml, wireMonth } from './monthChart';
 import type { DebugStart } from '../debug/types';
 import { DOCTOR_LOOKS } from '../content/doctor';
 import type { Difficulty } from '../rules/difficulty';
@@ -191,6 +192,7 @@ export function runEnding(root: HTMLElement, id: string, s: GameState, days: num
             <div>${t('ending.listMoney', { list: s.listSize, money: fmtMoney(s.money) })}</div>
             <div>${t('ending.evidenceAllies', { evidence: s.evidence, allies: s.allies })}</div>
           </div>
+          ${monthHtml(s)}
           ${fates.length ? `<h2 class="fates-title">${esc(t('ending.fatesTitle'))}</h2>
           <div class="fates${fates.length === 1 ? ' single' : ''}">
             <div class="fates-track" tabindex="0" role="group" aria-label="${esc(t('ending.fatesTitle'))}">${fates
@@ -211,6 +213,7 @@ export function runEnding(root: HTMLElement, id: string, s: GameState, days: num
         </div>
       </div>`);
     root.appendChild(scene);
+    wireMonth(scene, s);
     swipeFates(scene);
     growCard(scene, scene.querySelector<HTMLElement>('.ending-box')!, 0.96);
     scene.querySelector('.btn-film')!.addEventListener('click', () => void runEndingFilm(root, id, s.flags));

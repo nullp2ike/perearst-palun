@@ -131,6 +131,8 @@ them, so the game and the simulator always use the same rules. Balance numbers
 
 **Pace** (`src/rules/difficulty.ts`). A new game asks for a pace next to the doctor's look. Calm runs the clock at 0.75× (desk and inbox) and gives three free warnings a day instead of two; Normal is the game as balanced. The inspector day still has no free warnings. Balance content for Normal: Calm only has to be easier. Old saves without the field count as Normal.
 
+**Your month** (`src/rules/month.ts`, `src/scenes/monthChart.ts`). Every evening settlement appends the day's closing money, burnout, list, fines and audit count to `GameState.log`. The ending screen draws them as three small charts on one day axis, with each game-over line, the special days and audit mornings, and the three costliest mistakes (`worstMistakes`: weighed by `onWrong` and `onStamp` effects, story flags and bribes). A case's `wrongReason` is what the player reads there, so it should make sense out of context.
+
 `npm run sim` plays the whole game with scripted players (`src/sim/simulate.ts`):
 perfect, slow, approves everything, refuses everything, skips food, takes bribes,
 coin-flipper and so on. The first five days are lenient on purpose: the full game is longer
