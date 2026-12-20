@@ -432,6 +432,19 @@ describe('lauastseen', () => {
 });
 
 describe('õhtustseen', () => {
+  it('viimane õhtu viib kuulamisele, mitte uude päeva', () => {
+    const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [], leftAt: 240 };
+    const last = DAYS[DAYS.length - 1];
+    const s = { ...newGame(), day: last.day };
+    runEvening(root, s, last, r);
+    expect($('h2')!.textContent).toContain(t('evening.lastTitle', { day: last.day }));
+    expect($('.btn-sleep')!.textContent).toBe(t('evening.toHearing'));
+    expect($('.burn-next')).toBeNull();
+    root.innerHTML = '';
+    runEvening(root, { ...newGame(), day: 5 }, DAYS[4], r);
+    expect($('.btn-sleep')!.textContent).toBe(t('evening.sleep'));
+    expect($('.burn-next')).toBeTruthy();
+  });
   it('kodu kaardil on perepilt: kolm nägu, külmas toas jäälilled', () => {
     const s = newGame();
     const day = DAYS[0];

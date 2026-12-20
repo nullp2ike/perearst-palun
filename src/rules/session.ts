@@ -355,6 +355,11 @@ export class DaySession {
   }
 
   /** Millal jõuab ootesaali järgmine ilma ajata tulija (`undefined`, kui täna enam kedagi ei tule). */
+  /** Ilma ajata tulijaid ootesaalis (arst pole veel otsustanud). */
+  get walkInsWaiting(): number {
+    return this.waitingWalkIns.length;
+  }
+
   get nextWalkInAt(): number | undefined {
     return this.closed ? undefined : this.comingWalkIns[0]?.walkIn!.atMinute;
   }

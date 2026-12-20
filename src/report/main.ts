@@ -298,7 +298,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
   renderCases();
 
   // ---------- Endings ----------
-  const callEndings = calls.flatMap(({ day, call }) => call.options.filter((o) => o.ending).map((o) => ({ ending: o.ending!, how: `Day ${day} call from ${call.caller}: „${o.label}"` })));
+  const callEndings = calls.flatMap(({ day, call }) => call.options.filter((o) => o.ending).map((o) => ({ ending: o.ending!, how: `Day ${day} call from ${call.caller}: „${o.label}"${o.effects?.money ? ` (+${o.effects.money} €)` : ''}` })));
   $('endTable').innerHTML =
     '<thead><tr><th>Ending</th><th>Trigger</th><th>Text</th><th>Film (shown before the card)</th></tr></thead><tbody>' +
     Object.entries(ENDINGS)
@@ -308,7 +308,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
         // Film: põhivariandi kaadrite tekstid; lipuga variandid eraldi, kui need filmi muudavad.
         const shots = (flags: string[]) => `<ol>${endingFilm(id, flags).map((f) => `<li>${esc(f.caption)}</li>`).join('')}</ol>`;
         const film = shots([]) + (e.variants ?? []).map((v) => `<details><summary>${flagChip(v.flag, 'read')}</summary>${shots([v.flag])}</details>`).join('');
-        return `<tr><td><b class="${e.good ? 'pos' : 'neg'}">${esc(e.title)}</b><br><code>${esc(id)}</code></td><td>${trig}</td><td>${esc(e.text)}</td><td>${film}</td></tr>`;
+        return `<tr><td><b class="${e.good ? 'pos' : 'neg'}">${esc(e.title)}</b><br><code>${esc(id)}</code>${e.early ? '<br><span class="muted">early: no character fates</span>' : ''}</td><td>${trig}</td><td>${esc(e.text)}</td><td>${film}</td></tr>`;
       })
       .join('') +
     '</tbody>';
@@ -336,7 +336,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     return POLL_DAYS.map((d) => `day ${d}: ${forecastVote(simulate(st, 1, { days: d - 1, audits: false }).state).against}`).join(' · ');
   };
   $('voteMech').innerHTML = [
-    ['Evidence', EVIDENCE.map((e) => [e.title, `from ${e.from}`] as [string, string])],
+    ['Evidence (each document goes into the folder once)', EVIDENCE.map((e) => [e.title, `from ${e.from}`] as [string, string])],
     ['Witnesses (once each)', WITNESSES.map((w) => [w.name, `from ${w.from}`] as [string, string])],
     [`Vote (${VOTE.seats} seats, ${VOTE.majority} keeps the restriction)`, [
       ['Starting votes to keep (party lines)', String(VOTE.baseAgainst)],
@@ -372,6 +372,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Evening clinic', `with evening hours open (day 11 action), Tuesday and Thursday evenings have ${EVENING.clinicHours} h less`],
       ['Family picture', 'the Kodu (home) card shows the doctor, partner Kai and child Mia on the sofa. The doctor\'s face follows burnout; Kai and Mia smile when all is well, look sad when the family is hungry or cold, Mia is pale and Kai worried when Mia is sick, and the room turns cold blue with a frosted window when heating is unpaid. Kai\'s look depends on the doctor chosen at the start; Mia has the doctor\'s hair and skin'],
       ['Actions', 'each takes 0–3 h (0 = money only); actions that no longer fit are disabled. Tags show time, cost and effects on allies, evidence, list, burnout and audit risk; story flags stay hidden'],
+      ['Reload', 'a finished workday is saved with its evening: reloading the page reopens the same evening instead of replaying the day'],
       ['🏛 Counts at the hearing', 'tag on every action that wins an ally, produces hearing evidence or a witness, or sets a vote flag (press, Kertu\'s second article, speech, folder); the hint line explains the mark. Marked with 🏛 in the day list'],
       ['Kertu\'s reminder', 'day 10: journalist Kertu phones only if the doctor has not yet chosen a single 🏛 evening action (allies or witnesses from phone calls don\'t count). She explains that desk work doesn\'t reach the Riigikogu and points at the 🏛 actions; asking her for help gives +1 ally. The first 🏛 action sets the flag ohtu_kuulamisele'],
       ['Maie on the hearing', `on the evenings of days ${HEARING_CHECKPOINTS.join(', ')} nurse Maie says how the hearing looks, without numbers, from the same tally as the vote (a flawless hearing on that evening\'s state): far (more than ${HEARING_FAR} below ${VOTE.majority}), close, or majority reached`],
@@ -469,7 +470,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     ]],
     ['Ending screen', [['Your month', `three small charts on one day axis: money, burnout and patient list at the end of each evening (GameState.log), each with its game-over line (money < ${BANKRUPT_BELOW} €, burnout ${BURNOUT_LIMIT}, list < ${LIST_LOST_BELOW}). Special days and audit mornings are marked; tap or arrow keys show a day's numbers. Old saves without a log skip the chart`], ['Costliest mistakes', 'the 3 wrong decisions that cost most: lost list + 2 × burnout + audit risk + money lost ÷ 2, +8 if it set a story flag, +10 for a bribe (onWrong plus the stamp\'s onStamp). Shown with the day, the patient and the wrong-reason text, and numbered on the chart']]],
     ['Special days', DAYS.filter((d) => d.twist).map((d) => [`${TWIST_ICON[d.twist!]} Day ${d.day}`, TWIST_SUMMARY[d.twist!]] as [string, string])],
-    ['Mistakes', [['Citations', `first ${DIFFICULTY.tavaline.freeWarnings} per day (Calm pace: ${DIFFICULTY.rahulik.freeWarnings}): warning; then ${citationFine(DIFFICULTY.tavaline.freeWarnings)} € each; none on the inspector day (wrong answers to messages: warning only, not counted)`], ['Burnout', `+4 every day, +${NURSE.agencyBurnout} with an agency nurse, +${EVENING_HOURS_BURNOUT} with evening hours; more from hunger and a sick child`]]],
+    ['Mistakes', [['Citations', `first ${DIFFICULTY.tavaline.freeWarnings} per day (Calm pace: ${DIFFICULTY.rahulik.freeWarnings}): warning; then ${citationFine(DIFFICULTY.tavaline.freeWarnings)} € each; none on the inspector day (wrong answers to messages: warning only, not counted). The slip says how many free warnings are left today`], ['Burnout', `+4 every day, +${NURSE.agencyBurnout} with an agency nurse, +${EVENING_HOURS_BURNOUT} with evening hours; more from hunger and a sick child`]]],
   ];
   $('mech').innerHTML = mech.map(([h, rows]) => `<div><h3>${esc(h)}</h3><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('');
 

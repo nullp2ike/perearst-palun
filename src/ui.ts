@@ -69,7 +69,10 @@ export function makeDraggable(node: HTMLElement, bounds: HTMLElement, getScale: 
     const oy = node.offsetTop;
     // Mobiilis on laud madal: paberi saab lugemiseks lükata üles patsiendi kohale (aga mitte ülemise riba alla).
     const desk = bounds.offsetParent as HTMLElement | null;
-    const minTop = isMobile() && desk ? -Math.max(10, desk.offsetTop - 70) : -10;
+    let minTop = isMobile() && desk ? -Math.max(10, desk.offsetTop - 70) : -10;
+    // Ülemine riba võib kitsal ekraanil olla kahel real: paber jääb selle alumise serva alla.
+    const bar = isMobile() ? node.closest('.scene')?.querySelector('.topbar') : null;
+    if (bar) minTop = Math.max(minTop, (bar.getBoundingClientRect().bottom - bounds.getBoundingClientRect().top) / scale + 4);
     node.classList.add('dragging');
     node.style.zIndex = String(++zTop);
     node.setPointerCapture(ev.pointerId);

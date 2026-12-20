@@ -531,6 +531,10 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .tb-clock { font-size: 20px; padding: 0 8px; }
 .mobile .tb-spacer { display: none; }
 .mobile .topbar .btn { padding: 5px 9px; font-size: 13px; }
+/* Väikestel nuppudel on puudutamiseks suurem ala kui paistab (paigutus ei muutu). */
+.mobile .topbar .btn, .mobile .tb-twist, .mobile .tool { position: relative; }
+.mobile .topbar .btn::after, .mobile .tb-twist::after { content: ''; position: absolute; inset: -5px 0; }
+.mobile .tool::after { content: ''; position: absolute; inset: -2px 0; }
 .mobile .booth { display: grid; grid-template-columns: 148px minmax(0, 1fr); grid-template-rows: 168px auto auto; gap: 6px; padding: 6px; box-shadow: 0 4px 0 #8e6340; z-index: 1; }
 .mobile .window { height: 168px; }
 .mobile .cab-diploma { width: 34px; top: 3%; }
@@ -1060,7 +1064,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .memo-twist.tw-kontroll .mt-kicker { color: var(--red); }
 .memo-twist.tw-ode_haige { background: #e8f1ec; border-color: var(--green); }
 .memo-twist.tw-ode_haige .mt-kicker { color: var(--green-d); }
-.tb-twist { background: #0000002e; border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+.tb-twist { background: #0000002e; border-radius: 6px; padding: 2px 8px; white-space: nowrap; cursor: pointer; }
 .tb-twist.tw-elekter { color: #ffe08a; }
 .tb-twist.tw-kontroll { background: #c4473a66; }
 /* Elektrikatkestus: tuba on hämar, aga tekst (dialoog, paberid, templid) jääb heledaks ja loetavaks. */

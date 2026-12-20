@@ -34,6 +34,13 @@ describe('erilised päevad', () => {
     expect(box.classList.contains(`tw-${tw}`)).toBe(true);
   });
 
+  it('erilise päeva märgi puudutus ütleb, mis päev see on (telefonis on märgil ainult ikoon)', () => {
+    const d = quiet(dayOf('ode_haige'));
+    runDesk(root, { ...newGame(), day: d.day }, d, () => 1);
+    $('.tb-twist')!.click();
+    expect($('.dialog')!.textContent).toContain(t('twist.ode_haige.badge'));
+  });
+
   it('tavapäeval erilise päeva kasti ega märki pole', () => {
     const d = DAYS.find((x) => x.day === 13)!;
     void runMorning(root, d);

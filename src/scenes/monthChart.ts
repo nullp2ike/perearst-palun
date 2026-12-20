@@ -98,11 +98,14 @@ export function wireMonth(scene: HTMLElement, s: GameState): void {
     };
     // Märgirida: erilised päevad, auditid ja kallimad vead päeva kohal (samal päeval üksteise kohal).
     const marks = root.querySelector<SVGSVGElement>('.mc-marks')!;
-    const stack = new Map<number, number>();
+    // Kitsal ekraanil on päevad vaid mõne piksli kaugusel: märk läheb esimesele reale, kus naabrit liiga lähedal pole.
+    const taken: { cx: number; lv: number }[] = [];
     const level = (d: number) => {
-      const n = stack.get(d) ?? 0;
-      stack.set(d, n + 1);
-      return n;
+      const cx = x(d);
+      let lv = 0;
+      while (taken.some((q) => q.lv === lv && Math.abs(q.cx - cx) < ROW - 2)) lv++;
+      taken.push({ cx, lv });
+      return lv;
     };
     const items: { day: number; draw: (cx: number, cy: number) => SVGElement[] }[] = [
       ...markers.map((m) => ({ day: m.day, draw: (cx: number, cy: number) => [svgEl('text', { class: 'mc-icon', x: cx, y: cy + 5, 'text-anchor': 'middle' }, markerIcon(m))] })),
@@ -153,7 +156,7 @@ export function wireMonth(scene: HTMLElement, s: GameState): void {
     axis.setAttribute('height', String(AXIS_H));
     axis.setAttribute('viewBox', `0 0 ${width} ${AXIS_H}`);
     const ticks = Array.from({ length: d1 - d0 + 1 }, (_, i) => d0 + i).filter((day) => day === d0 || day === d1 || (day % 5 === 0 && day - d0 >= 3 && d1 - day >= 3));
-    for (const day of ticks) axis.append(svgEl('text', { class: 'mc-tick', x: x(day), y: 12, 'text-anchor': day === d1 && ticks.length > 1 ? 'end' : day === d0 ? 'start' : 'middle' }, String(day)));
+    for (const day of ticks) axis.append(svgEl('text', { class: 'mc-tick', x: x(day), y: 12, 'text-anchor': 'middle' }, String(day)));
     show(active);
   };
 

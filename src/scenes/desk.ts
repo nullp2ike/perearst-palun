@@ -48,7 +48,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="tb-item">${esc(t('desk.list'))}: <b class="tb-list"></b></div>
           ${day.budget ? `<div class="tb-item"><span class="m-hide">${esc(t('desk.budgetLong'))}</span><span class="m-show">${esc(t('desk.budgetShort'))}</span>: <b class="tb-budget"></b></div>` : ''}
           ${day.day >= VACCINE_FROM_DAY ? `<div class="tb-item" title="${esc(t('vaccine.stock'))}">💉 <b class="tb-vaccines"></b></div>` : ''}
-          ${day.twist ? `<div class="tb-item tb-twist tw-${day.twist}" title="${esc(t(`twist.${day.twist}.badge`))}">${TWIST_ICON[day.twist]}<span class="m-hide tw-long"> ${esc(t(`twist.${day.twist}.badge`))}</span></div>` : ''}
+          ${day.twist ? `<div class="tb-item tb-twist tw-${day.twist}" role="button" tabindex="0" title="${esc(t(`twist.${day.twist}.badge`))}" aria-label="${esc(t(`twist.${day.twist}.badge`))}">${TWIST_ICON[day.twist]}<span class="m-hide tw-long"> ${esc(t(`twist.${day.twist}.badge`))}</span></div>` : ''}
           ${ses.hasInbox ? `<button class="btn tb-inbox-item" title="${esc(t('inbox.counter'))}">📨 <b class="tb-inbox"></b><span class="m-hide"> ${esc(t('inbox.title'))}</span></button>` : ''}
           <div class="tb-spacer"></div>
           ${day.day >= AI_FROM_DAY ? `<button class="btn btn-ai" disabled title="${esc(t('ai.title', { min: COST.ai, fee: AI_FEE }))}" aria-label="${esc(t('ai.title', { min: COST.ai, fee: AI_FEE }))}">🤖<span class="m-hide"> ${esc(t('ai.short'))}</span></button>` : ''}
@@ -103,6 +103,11 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const followBox = $('.followups');
     const vacBox = $('.vaccine-offer');
     const aiBtn = scene.querySelector<HTMLButtonElement>('.btn-ai');
+    // Telefonis on päeva eripära ülaribal ainult ikoon: puudutus ütleb, mis päev see on.
+    const twistBadge = scene.querySelector<HTMLElement>('.tb-twist');
+    const sayTwist = () => day.twist && say('süsteem', `${TWIST_ICON[day.twist]} ${t(`twist.${day.twist}.badge`)}`);
+    twistBadge?.addEventListener('click', sayTwist);
+    twistBadge?.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), sayTwist()));
     /** TI-abi nupp on ülaribal alati samas kohas; hall, kui selle patsiendi kohta ei saa (enam) küsida. */
     const aiReady = (on: boolean) => aiBtn && (aiBtn.disabled = !on);
     // TI-abi loeb paberid; vastus tuleb vestlusse nagu kellegi teise jutt.
@@ -180,7 +185,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       clockEl.textContent = fmtClock(ses.hasInbox ? ses.minute : Math.min(ses.minute, ses.dayLength));
       clockEl.classList.toggle('late', ses.visitsClosed ? ses.minute > ses.dayLength - 30 : ses.minute > ses.visitsEnd - 60);
       clockEl.classList.toggle('overtime', ses.closed && ses.hasInbox);
-      queueEl.textContent = String(ses.visitsClosed ? 0 : queue.length);
+      queueEl.textContent = String(ses.visitsClosed ? 0 : queue.length + ses.walkInsWaiting);
       if (inboxEl) {
         inboxEl.textContent = String(inbox.length);
         inboxEl.parentElement!.toggleAttribute('disabled', !ses.canOpenMessage || !!current || busy);
@@ -195,7 +200,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         vaccinesEl.textContent = String(s.vaccines);
         vaccinesEl.classList.toggle('neg', s.vaccines === 0);
       }
-      crowd.innerHTML = Array.from({ length: Math.min(queue.length, 9) }, (_, i) => `<span class="sil" style="left:${-6 + i * 10}%;height:${54 + ((i * 7) % 3) * 7}%"></span>`).join('');
+      crowd.innerHTML = Array.from({ length: Math.min(queue.length + ses.walkInsWaiting, 9) }, (_, i) => `<span class="sil" style="left:${-6 + i * 10}%;height:${54 + ((i * 7) % 3) * 7}%"></span>`).join('');
       if (!current && !busy) {
         if (ses.walkInWaiting) nextBtn.textContent = t('walkin.next');
           else if (ses.canCallNext) nextBtn.textContent = t('desk.next');
