@@ -531,7 +531,7 @@ export const ui = {
   'twist.ode_haige.badge': 'Maie on haige',
   'twist.ode_haige.log': 'Maie oli haige. Asendusõde agentuurist maksis {fee} €.',
   'twist.kontroll.title': '🕵️ Tervisekassa kontrollija',
-  'twist.kontroll.text': 'Tervisekassa kontrollija istub terve päeva toa nurgas ja teeb märkmeid. Täna maksab iga vastuvõtu viga kohe {fine} € (ka esimesed kaks) ja auditirisk tõuseb {risk}. Päev ilma ühegi veata alandab auditiriski {clean} võrra.',
+  'twist.kontroll.text': 'Tervisekassa kontrollija istub terve päeva toa nurgas ja teeb märkmeid. Täna maksab iga vastuvõtu viga kohe {fine} €, hoiatusi ei ole, ja auditirisk tõuseb {risk}. Päev ilma ühegi veata alandab auditiriski {clean} võrra.',
   'twist.kontroll.badge': 'Kontrollija toas',
   'twist.kontroll.noted': 'Kontrollija nurgas kirjutab midagi üles.',
   'twist.kontroll.dirtyLog': 'Kontrollija pani kirja {n} viga. Auditirisk +{risk}.',

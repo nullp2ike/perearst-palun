@@ -1,6 +1,7 @@
 import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, deskTopSvg, diplomaSvg } from '../art/cabinet';
 import { soundButton } from './sound';
 import { patientSvg } from '../art/patient';
+import { inspectorSvg } from '../art/inspector';
 import { giftArt } from '../art/gifts';
 import { setRinging, sfx } from '../audio';
 import { moodOf, reactionTo } from '../content/moods';
@@ -59,6 +60,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
             <div class="cab-left">${cabinetWindowSvg()}</div>
             <div class="cab-diploma">${diplomaSvg()}</div>
             <div class="cab-door"><div class="crowd"></div>${cabinetDoorSvg()}</div>
+            ${day.twist === 'kontroll' ? `<div class="inspector" aria-hidden="true">${inspectorSvg()}</div>` : ''}
             <div class="portrait fact" data-fact="patient.look" data-label="${esc(t('desk.lookLabel'))}"></div>
           </div>
           <div class="nameplate">${esc(t('desk.free'))}</div>
@@ -305,9 +307,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           sfx('knock');
           say('maie', t(maieLeft ? 'walkin.arrivedAgency' : 'walkin.arrived', { name: ev.patient.name }));
         } else if (ev.kind === 'power') {
-          scene.classList.remove('power-out');
+          // Tuled vilguvad paar korda ja jäävad põlema.
+          // Seina taust (power-out) jääb hämaraks kuni viimase süttimiseni (34 % animatsioonist, style.css).
+          scene.classList.add('power-flicker');
+          setTimeout(() => scene.classList.remove('power-out'), 440);
+          setTimeout(() => scene.classList.remove('power-flicker'), 1400);
           scene.querySelector('.tb-twist')?.remove();
-          sfx('message');
+          sfx('power');
           say('süsteem', t('twist.elekter.back'));
           renderDigilugu();
         } else {
@@ -1067,7 +1073,15 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     }
 
     function citation({ name, reason, fine }: Citation) {
-      if (day.twist === 'kontroll' && fine) say('süsteem', t('twist.kontroll.noted'));
+      if (day.twist === 'kontroll' && fine) {
+        say('süsteem', t('twist.kontroll.noted'));
+        const insp = scene.querySelector<HTMLElement>('.inspector');
+        if (insp) {
+          insp.classList.remove('writing');
+          void insp.offsetWidth;
+          insp.classList.add('writing');
+        }
+      }
       const slip = el(`<div class="citation"><div class="ct-head">${esc(t('desk.citeHead', { kind: fine ? t('desk.citeFine') : t('desk.citeWarning') }))}</div>
         <div class="ct-body">${esc(t('desk.citePatient', { name }))}<br>${esc(reason)}</div>
         <div class="ct-foot">${esc(fine ? t('desk.citeFineAmount', { fine }) : t('desk.citeWarningText'))}</div></div>`);

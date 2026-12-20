@@ -532,7 +532,7 @@ export const ui: Record<keyof typeof source, string> = {
   'twist.ode_haige.badge': 'Maie is off sick',
   'twist.ode_haige.log': 'Maie was off sick. The agency nurse cost €{fee}.',
   'twist.kontroll.title': '🕵️ Health Insurance Fund inspector',
-  'twist.kontroll.text': 'A Health Insurance Fund inspector sits in the corner of your room all day, taking notes. Today every mistake at a visit costs €{fine} straight away (the first two as well) and adds {risk} to the audit risk. A day without a single mistake lowers the audit risk by {clean}.',
+  'twist.kontroll.text': 'A Health Insurance Fund inspector sits in the corner of your room all day, taking notes. Today every mistake at a visit costs €{fine} straight away, with no free warnings, and adds {risk} to the audit risk. A day without a single mistake lowers the audit risk by {clean}.',
   'twist.kontroll.badge': 'Inspector in the room',
   'twist.kontroll.noted': 'The inspector in the corner writes something down.',
   'twist.kontroll.dirtyLog': 'Mistakes the inspector noted: {n}. Audit risk +{risk}.',

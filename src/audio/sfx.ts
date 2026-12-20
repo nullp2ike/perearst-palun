@@ -2,7 +2,7 @@
 import { getBuses } from './engine';
 import { noiseSweep, play, tone } from './synth';
 
-export type Sfx = 'click' | 'stamp' | 'paper' | 'door' | 'knock' | 'message' | 'good' | 'bad' | 'gift' | 'closing' | 'tool' | 'sleep' | 'gavel' | 'whoosh';
+export type Sfx = 'click' | 'stamp' | 'paper' | 'door' | 'knock' | 'message' | 'good' | 'bad' | 'gift' | 'closing' | 'tool' | 'sleep' | 'gavel' | 'whoosh' | 'power';
 
 export function sfx(name: Sfx): void {
   const b = getBuses();
@@ -63,6 +63,12 @@ export function sfx(name: Sfx): void {
       break;
     case 'sleep':
       [79, 76, 72, 67].forEach((m, i) => play(ctx, out, 'bell', t + i * 0.22, m, 0.4, 0.22));
+      break;
+    case 'power':
+      // Elekter tagasi: releeklõpsud tulede vilkumise taktis (style.css power-flicker), siis vaikne 100 Hz sumin.
+      for (const dt of [0.05, 0.23, 0.44]) noiseSweep(ctx, out, t + dt, 2400, 900, 0.03, 0.35);
+      tone(ctx, out, 'sawtooth', t + 0.45, 100, 1.1, 0.035, 100);
+      tone(ctx, out, 'sine', t + 0.45, 200, 1.1, 0.05, 200);
       break;
     case 'gavel':
       play(ctx, out, 'kick', t, 0, 0.2, 1);

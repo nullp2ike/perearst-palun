@@ -61,6 +61,7 @@ describe('erilised päevad', () => {
     // Kell jookseb keskpäevani (laual istuja ootab otsust).
     wait(((TWIST.powerBackAt + 5) / CLOCK_SPEED) * 1000);
     expect($('.desk-scene')!.classList.contains('power-out')).toBe(false);
+    expect($('.desk-scene')!.classList.contains('power-flicker')).toBe(false);
     expect($('.tb-twist')).toBeNull();
     expect($('.dialog')!.textContent).toContain(t('twist.elekter.back'));
     expect($('.dl-q')!.textContent).not.toContain(t('desk.dlPaper', { name: '' }).trim());
@@ -82,6 +83,8 @@ describe('erilised päevad', () => {
     s.day = d.day;
     runDesk(root, s, d, () => 1);
     expect($('.tb-twist')!.textContent).toContain('🕵️');
+    expect($('.window .inspector')).toBeTruthy();
+    expect($('.inspector')!.classList.contains('writing')).toBe(false);
     $('.btn-next')!.click();
     wait(1900);
     const name = $('.nameplate')!.textContent!;
@@ -92,5 +95,36 @@ describe('erilised päevad', () => {
     wait(1700);
     expect($('.citation')?.textContent).toContain(`${TWIST.inspectorFine}`);
     expect($('.dialog')!.textContent).toContain(t('twist.kontroll.noted'));
+    expect($('.inspector')!.classList.contains('writing')).toBe(true);
+  });
+
+  it('kontrollija istub toas ainult kontrollipäeval', () => {
+    for (const d of DAYS.filter((x) => x.twist !== 'kontroll')) {
+      root.innerHTML = '';
+      const s = newGame();
+      s.day = d.day;
+      runDesk(root, s, d, () => 1);
+      expect($('.inspector'), `päev ${d.day}`).toBeNull();
+    }
+  });
+
+  it('elekter tagasi: tuled vilguvad, sein jääb hämaraks viimase süttimiseni', () => {
+    const d = quiet(dayOf('elekter'));
+    const s = newGame();
+    s.day = d.day;
+    runDesk(root, s, d, () => 1);
+    // Kell jõuab keskpäeva: elektri tagasituleku sündmus.
+    const step = 50;
+    let t0 = 0;
+    while (!$('.desk-scene')!.classList.contains('power-flicker') && t0 < ((TWIST.powerBackAt + 30) / CLOCK_SPEED) * 1000) {
+      wait(step);
+      t0 += step;
+    }
+    expect($('.desk-scene')!.classList.contains('power-flicker')).toBe(true);
+    expect($('.desk-scene')!.classList.contains('power-out')).toBe(true);
+    wait(500);
+    expect($('.desk-scene')!.classList.contains('power-out')).toBe(false);
+    wait(1000);
+    expect($('.desk-scene')!.classList.contains('power-flicker')).toBe(false);
   });
 });

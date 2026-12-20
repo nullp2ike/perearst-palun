@@ -1063,8 +1063,27 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .tb-twist { background: #0000002e; border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
 .tb-twist.tw-elekter { color: #ffe08a; }
 .tb-twist.tw-kontroll { background: #c4473a66; }
-.power-out .back-wall, .power-out .desk-top, .power-out .booth { filter: brightness(.72) saturate(.8); transition: filter .8s; }
-.back-wall, .desk-top, .booth { transition: filter .8s; }
+/* Elektrikatkestus: tuba on hämar, aga tekst (dialoog, paberid, templid) jääb heledaks ja loetavaks. */
+.power-out :is(.window, .back-wall, .desk-top, .blotter, .desk-props, .desk-sign) { filter: brightness(.5) saturate(.6); }
+.power-out .desk { background: linear-gradient(90deg, #00000033, transparent 14px), linear-gradient(transparent 118px, #0000001f 138px, transparent 138px), linear-gradient(#6c716d, #717771 138px); }
+.mobile.power-out .desk, .mobile .power-out .desk { background: linear-gradient(transparent 24px, #0000001f 38px, transparent 38px), linear-gradient(#6c716d, #717771 38px); }
+:is(.window, .back-wall, .desk-top, .blotter, .desk-props, .desk-sign) { transition: filter .8s; }
+/* Elekter tagasi: tuled vilguvad paar korda (helis samas taktis releeklõpsud, audio/sfx.ts `power`). */
+.power-flicker :is(.window, .back-wall, .desk-top, .blotter, .desk-props, .desk-sign) { animation: power-flicker 1.3s step-end; }
+@keyframes power-flicker {
+  0% { filter: brightness(.5) saturate(.6); } 4% { filter: brightness(1.15); } 10% { filter: brightness(.5) saturate(.6); }
+  18% { filter: brightness(1.1); } 26% { filter: brightness(.55) saturate(.6); } 34%, 100% { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .power-flicker :is(.window, .back-wall, .desk-top, .blotter, .desk-props, .desk-sign) { animation: none; } }
+/* Tervisekassa kontrollija istub toa nurgas (päev 18), patsiendi taga; vea järel kirjutab. */
+.inspector { position: absolute; left: .5%; bottom: 0; width: 25%; aspect-ratio: 200 / 240; pointer-events: none; }
+.inspector svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mobile .inspector { width: 34%; bottom: 30%; }
+.inspector.writing .insp-pen { animation: insp-write .45s ease-in-out 4; }
+.inspector.writing > svg:first-child { animation: insp-look 1.8s ease-in-out; transform-origin: 50% 100%; }
+@keyframes insp-write { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-7px, 3px); } 50% { transform: translate(-14px, 0); } 75% { transform: translate(-7px, 4px); } }
+@keyframes insp-look { 0%, 100% { transform: none; } 20%, 80% { transform: translateY(3px) rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .inspector.writing .insp-pen, .inspector.writing > svg:first-child { animation: none; } }
 .dl-power { color: #ffcf66; margin-bottom: 8px; }
 .digilugu .dl-paper { font-family: inherit; font-size: 12px; padding: 6px 10px; }
 /* Postkasti või TI-abiga päeval on ülariba täis: erilise päeva märk on ainult ikoon (selgitus oli hommikuses

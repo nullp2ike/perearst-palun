@@ -30,9 +30,9 @@ import type { Twist } from '../content/types';
 
 /** Erilise päeva reeglid kaardi jaoks (numbrid tulevad reeglitest). */
 const TWIST_SUMMARY: Record<Twist, string> = {
-  elekter: `power cut until ${fmtClock(TWIST.powerBackAt)}: the health record is down and each patient's paper file takes ${TWIST.paperCard} min to fetch (no insurance check on paper); the desk is dimmed and a message says when the power is back`,
+  elekter: `power cut until ${fmtClock(TWIST.powerBackAt)}: the health record is down and each patient's paper file takes ${TWIST.paperCard} min to fetch (no insurance check on paper); the room art is dark (dialog, papers and stamps stay bright) and at noon the lights flicker on three times with relay clicks and a hum, and a message says the power is back`,
   ode_haige: `Maie is off sick, an agency nurse covers: no nurse hints, phone interpreter, rescheduling a waiting patient takes ${TWIST.sickRescheduleFactor}× as long, the agency charges ${TWIST.agencyFee} € (own ledger line) and the day adds +${TWIST.sickBurnout} burnout`,
-  kontroll: `Tervisekassa inspector in the room: every visit mistake costs ${TWIST.inspectorFine} € from the first one and adds +${TWIST.inspectorRisk} audit risk; a day without visit mistakes lowers audit risk by ${-TWIST.cleanAudit}`,
+  kontroll: `Tervisekassa inspector in the room: every visit mistake costs ${TWIST.inspectorFine} € from the first one and adds +${TWIST.inspectorRisk} audit risk; a day without visit mistakes lowers audit risk by ${-TWIST.cleanAudit}. She is drawn in the corner of the room behind the patient (grey suit, glasses, clipboard) and writes after each fined mistake`,
 };
 import { simulate, STRATEGIES } from '../sim/simulate';
 import { AUDIT } from '../rules/audit';
