@@ -20,7 +20,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps webkit
+      # --with-deps teeb apt-get update'i; masina Microsofti paketiallikas vastab vahel 403 ja kogu paigaldus kukub.
+      # Brauserid seda ei vaja: allikas eemaldatakse ja muude tõrgete korral proovitakse veel kord.
+      - run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
+          npx playwright install --with-deps webkit || (sleep 30 && npx playwright install --with-deps webkit)
       - run: npm run test:layout
         env:
           LAYOUT_BROWSER: webkit

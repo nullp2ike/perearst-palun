@@ -26,7 +26,11 @@ jobs:
       - run: npm ci
       - run: npm test
       # Paigutuse kontroll päris brauseris: lõigatud või kättesaamatu tekst peatab avaldamise.
-      - run: npx playwright install --with-deps chromium
+      # --with-deps teeb apt-get update'i; masina Microsofti paketiallikas vastab vahel 403 ja kogu paigaldus kukub.
+      # Brauserid seda ei vaja: allikas eemaldatakse ja muude tõrgete korral proovitakse veel kord.
+      - run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
+          npx playwright install --with-deps chromium || (sleep 30 && npx playwright install --with-deps chromium)
       - run: npm run test:layout
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
@@ -44,7 +48,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps webkit
+      # --with-deps teeb apt-get update'i; masina Microsofti paketiallikas vastab vahel 403 ja kogu paigaldus kukub.
+      # Brauserid seda ei vaja: allikas eemaldatakse ja muude tõrgete korral proovitakse veel kord.
+      - run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
+          npx playwright install --with-deps webkit || (sleep 30 && npx playwright install --with-deps webkit)
       - run: npm run test:layout
         env:
           LAYOUT_BROWSER: webkit
