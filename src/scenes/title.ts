@@ -3,6 +3,9 @@ import { suggestCalm } from '../rules/difficulty';
 import { runIntro } from './intro';
 import { runEndingFilm } from './endingFilm';
 import { openSettings } from './sound';
+import { galleryButton } from './gallery';
+import { installButton } from '../install';
+import { collectionCounts } from '../collection';
 import { ENDINGS, endingText } from '../content/endings';
 import { resolveFates } from '../content/fates';
 import type { GameState } from '../state/gameState';
@@ -44,6 +47,9 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
       </div>`);
     root.appendChild(scene);
     scene.querySelector('.lang-slot')!.replaceWith(languageButton());
+    scene.querySelector('.title-opts')!.append(installButton(scene));
+    const gallery = galleryButton(scene);
+    if (gallery) scene.querySelector('.btn-intro')!.after(gallery);
     scene.querySelector('.btn-settings')!.addEventListener('click', () => openSettings(scene));
     growCard(scene, scene.querySelector<HTMLElement>('.title-box')!);
     scene.querySelector('.btn-intro')!.addEventListener('click', () => void runIntro(root));
@@ -171,11 +177,19 @@ function swipeFates(scene: HTMLElement): void {
   show(0);
 }
 
+/** „🏆 Uus lõpp kogus!" / „Uusi saatusi: 3": lõpukaardil, kui mäng lisas lõppude kogusse midagi uut. */
+function foundLine(found: { ending: boolean; fates: number }): string {
+  const n = collectionCounts();
+  const parts = [found.ending ? t('ending.newEnding', { n: n.endings, total: n.endingsTotal }) : '', found.fates ? t('ending.newFates', { n: found.fates }) : ''];
+  return parts.filter(Boolean).join(' ');
+}
+
 /** Lõpuekraan. `days`: päevad, mille hommikust saab uuesti proovida; tagastab valitud päeva (või `undefined`: uus algus). */
 /** Mängija valik lõpus: varasema päeva hommik (soovi korral rahulikus tempos) või `undefined` = uus mäng. */
 export type EndingChoice = { day: number; calm: boolean } | undefined;
 
-export function runEnding(root: HTMLElement, id: string, s: GameState, days: number[] = []): Promise<EndingChoice> {
+/** `found`: mida see lõpp lõppude kogusse lisas (vt collection.ts); `undefined` eelvaates ja testija valikutes. */
+export function runEnding(root: HTMLElement, id: string, s: GameState, days: number[] = [], found?: { ending: boolean; fates: number }): Promise<EndingChoice> {
   // Aeg sai otsa (palju abita jäänud patsiente): pakutakse jätkamist rahulikus tempos.
   const calm = days.length ? suggestCalm(s, id) : undefined;
   const e = ENDINGS[id] ?? ENDINGS.jatkub;
@@ -194,6 +208,7 @@ export function runEnding(root: HTMLElement, id: string, s: GameState, days: num
             <div>${t('ending.listMoney', { list: s.listSize, money: fmtMoney(s.money) })}</div>
             <div>${t('ending.evidenceAllies', { evidence: s.evidence, allies: s.allies })}</div>
           </div>
+          ${found && (found.ending || found.fates) ? `<p class="ending-new">${esc(foundLine(found))}</p>` : ''}
           ${monthHtml(s)}
           ${fates.length ? `<h2 class="fates-title">${esc(t('ending.fatesTitle'))}</h2>
           <div class="fates${fates.length === 1 ? ' single' : ''}">

@@ -1223,3 +1223,33 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 
 /* Jutt tähthaaval (src/typewriter.ts): järjekorras ootav rida ilmub alles oma korral. */
 .typing-wait { display: none !important; }
+
+/* Lõppude kogu (src/scenes/gallery.ts): nimekiri keritakse, pealkiri ja „Sulge" jäävad paigale. */
+.gallery-modal { width: 580px; max-width: 94%; display: flex; flex-direction: column; text-align: center; }
+/* Kindla laiusega aken: ruudustiku veerg on kogu taust, muidu arvutataks max-width aknast endast (ja aken ei mahuks telefoni). */
+.modal-backdrop:has(> .gallery-modal) { grid-template-columns: minmax(0, 1fr); }
+.gallery-modal > h2 { margin: 0 0 4px; }
+.gallery-modal > p { margin: 0 0 6px; }
+.gal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; text-align: left; margin: 4px 0 12px; padding-right: 4px; }
+.gal-body h3 { margin: 12px 0 6px; font-size: 17px; }
+.gal-body h3:first-child { margin-top: 2px; }
+.gal-close { align-self: center; flex: none; }
+.gal-endings { list-style: none; padding: 0; margin: 0 0 6px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.gal-ending { background: var(--beige); border-radius: 8px; padding: 8px 12px; border-left: 6px solid #999; }
+.gal-ending b { display: block; font-size: 15px; }
+.gal-ending small { color: #6b665c; font-size: 13px; }
+.gal-ending.good { border-left-color: #3f8f55; } .gal-ending.bad { border-left-color: var(--red); }
+.gal-ending.locked { border-left-color: #cfc8b6; color: #6b665c; }
+.gal-fates { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.gal-fate { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: start; background: var(--beige); border-radius: 8px; padding: 8px 10px; }
+.gal-face { width: 56px; height: 66px; background: #fff; border-radius: 6px; overflow: hidden; }
+.gal-face svg { width: 100%; height: 100%; display: block; }
+.gal-fate.locked .gal-face { filter: grayscale(1); opacity: .55; }
+.gal-fate-head { display: flex; justify-content: space-between; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
+.gal-dots { display: flex; gap: 5px; }
+.gal-dots i { width: 9px; height: 9px; border-radius: 50%; background: #d8d2c2; }
+.gal-dots i.good { background: #3f8f55; } .gal-dots i.bad { background: var(--red); } .gal-dots i.neutral { background: var(--yellow); }
+.gal-fate p { margin: 5px 0 0; font-size: 14px; line-height: 1.4; padding-left: 8px; border-left: 3px solid #999; }
+.gal-fate p.gal-good { border-left-color: #3f8f55; } .gal-fate p.gal-bad { border-left-color: var(--red); } .gal-fate p.gal-neutral { border-left-color: var(--yellow); }
+.gal-fate p.gal-left { border-left: none; padding-left: 0; color: #6b665c; font-style: italic; }
+.ending-new { font-weight: 600; color: var(--green-d); }

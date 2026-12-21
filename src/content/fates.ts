@@ -4,13 +4,14 @@ import { ARCS } from './arcs';
 import type { Arc, FateOutcome } from './arcs/types';
 
 export type { FateOutcome } from './arcs/types';
-export type Fate = Pick<Arc, 'who' | 'look'> & { outcomes: FateOutcome[] };
+export type Fate = Pick<Arc, 'id' | 'who' | 'look'> & { outcomes: FateOutcome[] };
 
 /** „Mis neist sai?" — kuvatakse lõpus nende kohta, kellega kohtusid. */
 export const FATES: Fate[] = [
-  ...ARCS.map((a) => ({ who: a.who, look: a.look, outcomes: a.fates })),
+  ...ARCS.map((a) => ({ id: a.id, who: a.who, look: a.look, outcomes: a.fates })),
   // Sinu enda laps: päeva 3 kõne lasteaiast.
   {
+    id: 'mia',
     who: t('fate.mia.who'),
     look: { sex: 'N', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#e88aa8' },
     outcomes: [

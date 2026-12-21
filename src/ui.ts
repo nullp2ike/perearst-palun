@@ -227,7 +227,12 @@ export function autoGrow(host: HTMLElement, targets: () => HTMLElement[], fits: 
 /** `autoGrow` ühele keskel olevale kaardile: kaart kasvab, kuni võtab `room` osa ümbrise kõrgusest. */
 export function growCard(host: HTMLElement, card: HTMLElement, room = 0.94, opts: { max?: number; regrow?: boolean } = {}): void {
   // Mõõdud ekraanil (lava on skaleeritud, suhe mitte). Oma kerimisega kaart ei tohi kerima hakata.
-  const fits = () => card.getBoundingClientRect().height <= host.getBoundingClientRect().height * room && card.scrollHeight <= card.clientHeight + 1;
+  // Ka laius: kaart, mille sisu kerib (nt lõppude kogu), mahub alati kõrguselt ega tohi suurenedes üle külgede minna.
+  const fits = () => {
+    const c = card.getBoundingClientRect();
+    const h = host.getBoundingClientRect();
+    return c.height <= h.height * room && c.width <= h.width + 1 && card.scrollHeight <= card.clientHeight + 1;
+  };
   autoGrow(host, () => [card], fits, opts);
 }
 

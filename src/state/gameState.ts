@@ -76,6 +76,8 @@ export interface GameState {
   hearingEnding?: string;
   /** Mäng on läbi ja see lõpp on ekraanil: uuesti laadimine näitab sama lõppu. */
   shownEnding?: string;
+  /** Mäng algas testija valikutest: lõpud ei lähe lõppude kogusse (vt collection.ts), ka hiljem jätkates. */
+  tester?: true;
   /** Arsti välimus (`DOCTOR_LOOKS` indeks), valitud uue mängu alguses. */
   doctor?: number;
   /** Kogu mängu otsused; `prevention` = vaktsineeritud ja nõustatud (kuu näitajad on `month`-is ja algavad uuel kuul nullist). */

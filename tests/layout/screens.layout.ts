@@ -12,6 +12,8 @@ import { chromium, webkit, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { probe } from './probe';
+import { COLLECTIBLE_ENDINGS, fateKey } from '../../src/collection';
+import { FATES } from '../../src/content/fates';
 
 /** Lava kujud. Telefonis on lava 420 lai ja kõrgus tuleb ekraani kujust; nimes on lava kõrgus. */
 const LAYOUTS = [
@@ -310,6 +312,30 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
   await click(page, '.debug-panel summary');
   await page.waitForSelector('.debug-body select');
   yield 'tiitel: testija valikud';
+
+  // Lõppude kogu: kõik saatused avatud (pikimad tekstid), kaks lõppu veel lukus.
+  const collection = { endings: COLLECTIBLE_ENDINGS.slice(2), fates: FATES.flatMap((f) => f.outcomes.map((o) => fateKey(f, o))) };
+  await page.evaluate(`localStorage.setItem('perearst-palun.collection', ${JSON.stringify(JSON.stringify(collection))})`);
+  await page.reload();
+  await page.waitForSelector('.scene.title .btn-gallery');
+  // Brauser pakub paigaldamist (Chrome/Android): tiitlis on siis ka „📲 Paigalda".
+  await page.evaluate(`window.dispatchEvent(Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => {}, userChoice: Promise.resolve({ outcome: 'dismissed' }) }))`);
+  await page.waitForSelector('.btn-install:not(.hidden)');
+  yield 'tiitel: lõppude ja paigaldamise nupuga';
+  // iPhone: nupp avab juhise (esimene klõps kasutab ära brauseri pakkumise).
+  await page.evaluate(`Object.defineProperty(navigator, 'userAgent', { value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', configurable: true })`);
+  await click(page, '.btn-install');
+  await page.waitForFunction(`!document.querySelector('.btn-install').classList.contains('hidden')`);
+  await click(page, '.btn-install');
+  await page.waitForSelector('.install-modal');
+  yield 'tiitel: paigaldamise juhis';
+  await closeModal(page);
+  await click(page, '.btn-gallery');
+  await page.waitForSelector('.gallery-modal');
+  yield 'tiitel: lõpud';
+  await page.evaluate(`document.querySelector('.gal-body').scrollTop = 1e6`);
+  yield 'tiitel: lõpud, nimekirja lõpp';
+  await closeModal(page);
 
   await mount(page, 'lang');
   yield 'keelevalik';

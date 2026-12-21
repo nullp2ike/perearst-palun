@@ -1,6 +1,6 @@
 // Perearst, palun — lihtne võrguühenduseta tugi.
 // Leht: võrk enne, vahemälu varuks. Muud failid (räsiga nimed): vahemälu enne.
-const CACHE = 'perearst-v2';
+const CACHE = 'perearst-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg'];
 
 // Vite annab JS/CSS failidele räsiga nimed — loeme need index.html-ist välja,
@@ -73,12 +73,13 @@ self.addEventListener('fetch', (e) => {
           }
           return res;
         })
-        .catch(() => caches.match('./index.html')),
+        .catch(() => caches.match('./index.html', { ignoreVary: true })),
     );
     return;
   }
+  // ignoreVary: mõni server (nt vite preview) saadab „Vary: Origin" ja siis ei leiaks vahemälu faili võrguta üles.
   e.respondWith(
-    caches.match(req).then(
+    caches.match(req, { ignoreVary: true }).then(
       (hit) =>
         hit ||
         fetch(req).then((res) => {

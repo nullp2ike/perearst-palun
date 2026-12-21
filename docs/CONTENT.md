@@ -49,7 +49,8 @@ New rules appear under „Täna uus" on their day by themselves. If the rule has
 4. Optional: `calls` (with `day` and usually `ifFlag`), `notes` (an evening
    message shown once when a flag is set).
 5. `fates`: ordered outcomes for the end screen; the first whose `when` flags are
-   all set wins.
+   all set wins. The endings gallery remembers a fate by its arc id and `when`
+   flags, so don't rename them once released: players would lose that fate.
 6. Put text in `et.ts` with keys `<id>.d<day>[_variant].<field>`, and register
    the arc in `arcs/index.ts` and `arcs/et.ts`.
 

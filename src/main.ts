@@ -8,6 +8,7 @@ import { runDesk } from './scenes/desk';
 import { runEvening } from './scenes/evening';
 import { runMorning } from './scenes/morning';
 import { runEnding, runTitle } from './scenes/title';
+import { recordEnding } from './collection';
 import { runAudit } from './scenes/audit';
 import { runHearing } from './scenes/hearing';
 import { needsAudit } from './rules/audit';
@@ -20,6 +21,7 @@ import { dayCall, setTestCalls } from './debug/testCall';
 import { dayStyle, initAudio, music, sfx } from './audio';
 import { ENDINGS } from './content/endings';
 import { applyTextSize } from './textSize';
+import { initInstall } from './install';
 
 const DESKTOP = { w: 1280, h: 760 };
 const MOBILE_W = 420;
@@ -58,6 +60,8 @@ const getScale = () => scale;
 
 // Heli: lubatakse esimese puudutusega. Iga nupp teeb vaikse klõpsu (templitel ja vahenditel on oma heli).
 initAudio();
+// Paigalduse pakkumine võib tulla enne tiitlit: kuulame seda kohe.
+initInstall();
 document.addEventListener(
   'click',
   (e) => {
@@ -87,8 +91,11 @@ function withEnding(s: GameState, end: string | undefined): GameState {
   return end ? { ...s, shownEnding: end } : s;
 }
 
-/** `persist: false` (eelvaated) ei kirjuta ega kustuta salvestust. */
-async function play(s: GameState, persist = true) {
+/**
+ * `persist: false` (eelvaated) ei kirjuta ega kustuta salvestust. `collect`: lõpp ja saatused lähevad lõppude
+ * kogusse (ainult päris mängus, mitte eelvaates ega testija valikutega).
+ */
+async function play(s: GameState, persist = true, collect = persist && !s.tester) {
   const store = persist ? save : () => {};
   const forget = persist ? clearSave : () => {};
   /** Lõpp ekraanile; salvestus kustutatakse alles siis, kui mängija on lõpust edasi läinud. */
@@ -96,8 +103,9 @@ async function play(s: GameState, persist = true) {
     store(withEnding(s, end));
     endingMusic(end);
     // Lõpufilm üks kord: uuesti laadides tuleb kohe lõpukaart (filmi saab sealt uuesti vaadata).
+    const found = collect ? recordEnding(end, s.flags) : undefined;
     if (!seen) await runEndingFilm(stage, end, s.flags);
-    const back = await runEnding(stage, end, s, persist ? snapshotDays() : []);
+    const back = await runEnding(stage, end, s, persist ? snapshotDays() : [], found);
     forget();
     // Mängija valis varasema päeva: mäng jätkub selle päeva hommikust.
     const restored = back ? restoreSnapshot(back.day) : null;
@@ -105,7 +113,7 @@ async function play(s: GameState, persist = true) {
     if (restored && back?.calm) restored.difficulty = 'rahulik';
     if (restored) {
       store(restored);
-      return play(restored, persist);
+      return play(restored, persist, collect);
     }
   };
   if (s.shownEnding) return finish(s.shownEnding, true);
@@ -209,7 +217,9 @@ async function playDebug(o: DebugStart) {
   if (o.mode === 'hearing') s.day = DAYS.length + 1;
   const ring = o.mode === 'day' && o.call ? dayCall(DAYS[s.day - 1].calls, o.call) : undefined;
   if (ring) setTestCalls([ring]);
-  await play(s, o.save);
+  // Testija valikutega mängitud lõpud ei lähe lõppude kogusse, ka salvestusest jätkates.
+  s.tester = true;
+  await play(s, o.save, false);
 }
 
 /**
