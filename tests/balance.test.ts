@@ -2,13 +2,15 @@
 // Kui muudad trahve, eelarvet, aega või sisu ja mõni piir murdub, vaata `npm run sim` väljundit.
 // Mängu seeme valib varupatsiendid ja ärajääjad, seepärast kontrollime väiteid mitme seemnega:
 // kindlad tulemused peavad kehtima igal seemnel, juhusest sõltuvad vähemalt antud osal.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ARCS } from '../src/content/arcs';
 import { DAYS } from '../src/content/days';
 import { endingSpread, simulate, simulateHearing, sometimesRight, STRATEGIES, type GameRun, type Strategy } from '../src/sim/simulate';
 import { tallyVote, VOTE, voteEnding } from '../src/rules/vote';
 
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
+// Üks väide mängib kuni 8 seemne × mitu strateegiat läbi: CI masinal võtab see üle 5 s.
+vi.setConfig({ testTimeout: 30_000 });
 const byName = (prefix: string) => STRATEGIES.find((s) => s.name.startsWith(prefix))!;
 
 const runs = new Map<string, GameRun>();
