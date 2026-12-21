@@ -23,5 +23,5 @@ describe('terve mäng', () => {
     const sim = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, fast'))!).state;
     const pick = (g: GameState) => ({ money: g.money, burnout: g.burnout, list: g.listSize, audit: g.auditRisk, budget: g.budget, evidence: g.evidence, allies: g.allies, stats: g.stats, flags: [...g.flags].sort(), vaccines: g.vaccines, waiting: g.vaccineWaiting });
     expect(pick(s)).toEqual(pick(sim));
-  }, 30_000); // 30 päeva läbimäng: CI masinas üle vaikimisi 5 s
+  }, 60_000); // 30 päeva läbimäng: teiste failide kõrval paralleelselt kuni ~35 s
 });

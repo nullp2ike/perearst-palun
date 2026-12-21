@@ -536,7 +536,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .memo { transform: none; padding: 16px 18px; flex: none; }
 
 /* Laud */
-.mobile .desk-scene { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+/* Laud saab vähemalt 280 px (telefon + kaherealine vahendite riba + templid): pika jutu ja lisaküsimustega patsiendi korral
+   jääb puudu kabiinist, mis kerib, mitte lauast, kus telefon muidu vajuks vahendite peale. */
+.mobile .desk-scene { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, auto) minmax(280px, 1fr); }
 .mobile .topbar { grid-column: 1; flex-wrap: wrap; gap: 4px 10px; padding: 6px 8px; font-size: 12px; }
 .mobile .tb-clock { font-size: 20px; padding: 0 8px; }
 .mobile .tb-spacer { display: none; }

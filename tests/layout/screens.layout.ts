@@ -117,6 +117,45 @@ window.__mount = async (kind, n) => {
     setTestCalls(DAYS.flatMap((d) => d.calls), true);
     return void (await m('/src/scenes/desk.ts')).runDesk(stage, await before(2), DAYS[1], scale);
   }
+  if (kind === 'patient') {
+    // Üks patsient tühja laua taga („päev|id|remote"): tingimused maas, ilma ajata tulija on järjekorras, kiri on kohe postkastis.
+    const [d, id, remote] = String(n).split('|');
+    const { allCases } = await m('/src/rules/alternates.ts');
+    const { newGame } = await m('/src/state/gameState.ts');
+    const day = DAYS[Number(d) - 1];
+    const c = { ...allCases(day).find((p) => p.id === id) };
+    for (const k of ['ifFlag', 'ifNotFlag', 'walkIn', 'alternateOf']) delete c[k];
+    if (remote) c.remote = { ...c.remote, atMinute: 0 };
+    else delete c.remote;
+    const s = newGame();
+    s.day = day.day;
+    return void (await m('/src/scenes/desk.ts')).runDesk(stage, s, { ...day, patients: [c], alternates: [], calls: [] }, scale);
+  }
+  if (kind === 'claims') {
+    // Kõik väited järjest (tingimused maas) ja kõik tõendid ning tunnistajad kaustas: kõige pikem kaartide rida.
+    const { CLAIMS } = await m('/src/content/hearing/index.ts');
+    const { EVIDENCE, WITNESSES } = await m('/src/content/hearing/evidence.ts');
+    for (const c of CLAIMS) for (const k of ['ifFlag', 'ifNotFlag', 'orFlag', 'ifAuditRisk']) delete c[k];
+    const s = (await sim('perfect, activist')).hearingState;
+    s.flags.push(...EVIDENCE.map((e) => e.from), ...WITNESSES.map((w) => w.from));
+    s.flags = s.flags.filter((f) => !WITNESSES.some((w) => w.unless === f));
+    return void (await m('/src/scenes/hearing.ts')).runHearing(stage, s);
+  }
+  if (kind === 'findings') {
+    // Auditi leiud antud otsustest („päev|id|liik|remote", komadega): iga patsiendi põhjendus on mõne leiu valik.
+    const { newGame } = await m('/src/state/gameState.ts');
+    const { findCase } = await m('/src/content/days/index.ts');
+    const s = newGame();
+    s.day = 29;
+    s.auditRisk = 100;
+    s.history = String(n).split(',').map((spec) => {
+      const [d, id, kind, remote] = spec.split('|');
+      const c = findCase(id);
+      const stamp = kind === 'kiirabi' ? 'kiirabi' : kind === 'altkaemaks' ? c.correct[0] : ['kinnita', 'saatekiri'].find((x) => !c.correct.includes(x));
+      return { day: Number(d), caseId: id, stamp, correct: kind === 'altkaemaks', overBudget: false, bribe: kind === 'altkaemaks', ...(remote ? { remote: true } : {}) };
+    });
+    return void (await m('/src/scenes/audit.ts')).runAudit(stage, s);
+  }
   throw new Error('tundmatu stseen: ' + kind);
 };
 // Kõned järjekorras, nagu 'calls' neid helistab: päev/number ja kõige pikema vastusega valik (see kontrollitakse).
@@ -126,6 +165,29 @@ window.__calls = async () => {
     id: d.day + '/' + (i + 1),
     longest: c.options.reduce((b, o, j) => (o.reply.length > c.options[b].reply.length ? j : b), 0),
   })));
+};
+// Iga patsient (ka varupatsiendid): kirjana tulija postkastist ja kohale tulles, kui tal on ka jutt.
+window.__patients = async () => {
+  const { DAYS } = await import(new URL('/src/content/days/index.ts', location.href).href);
+  const { allCases } = await import(new URL('/src/rules/alternates.ts', location.href).href);
+  return DAYS.flatMap((d) => allCases(d).flatMap((c) => [
+    ...(c.remote ? [{ spec: d.day + '|' + c.id + '|remote', docs: c.documents.length }] : []),
+    ...(!c.remote || c.lines.length ? [{ spec: d.day + '|' + c.id, docs: c.documents.length }] : []),
+  ]));
+};
+// Auditi leiud: iga otsus, mille audiitor võib üle vaadata. Kirja peale tehtud otsusel on teine põhjendus (läbivaatust polnud).
+window.__findings = async () => {
+  const { DAYS } = await import(new URL('/src/content/days/index.ts', location.href).href);
+  const { allCases } = await import(new URL('/src/rules/alternates.ts', location.href).href);
+  return DAYS.flatMap((d) => allCases(d).flatMap((c) => [
+    d.day + '|' + c.id + '|' + (c.correct.includes('kiirabi') ? 'kiirabi' : 'vale_otsus'),
+    ...(c.remote ? [d.day + '|' + c.id + '|vale_otsus|remote'] : []),
+    ...(c.bribe ? [d.day + '|' + c.id + '|altkaemaks'] : []),
+  ]));
+};
+window.__claims = async () => {
+  const { CLAIMS } = await import(new URL('/src/content/hearing/index.ts', location.href).href);
+  return CLAIMS.map((c) => ({ id: c.id, answers: [...c.refutedBy.map((x) => '[data-ev="' + x + '"]'), ...c.witnesses.map((x) => '[data-w="' + x + '"]')] }));
 };
 window.__endings = async () => Object.keys((await import(new URL('/src/content/endings.ts', location.href).href)).ENDINGS);
 // Lõpufilmide paigutus on kõigil sama (pilt, tekst, punktid, nupp) ja pilti ennast kontroll ei vaata.
@@ -143,6 +205,22 @@ window.__films = async () => {
   return [longest(shots), longest(shots.filter((x) => x.last))];
 };
 `;
+
+/** Sisukontrollis (paberid, väited, leiud) on ekraane sadu: taimerid käivad 50 korda kiiremini ja animatsioonid on kohe läbi. */
+const FAST_JS = `
+(() => {
+  const later = window.setTimeout;
+  window.setTimeout = (f, ms, ...a) => later(f, (Number(ms) || 0) / 50, ...a);
+  const css = '*, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 0s !important; transition-delay: 0s !important; }';
+  document.addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: css })));
+})();
+`;
+
+/** Sisukontroll käib laual ja kõige madalamal telefonil: kõrgemal telefonil on lava sama lai ja ruumi rohkem. */
+const CONTENT_LAYOUTS = (() => {
+  const phones = WALKED.filter((l) => l.w < 760).sort((a, b) => a.h / a.w - b.h / b.w);
+  return [...WALKED.filter((l) => l.w >= 760), ...phones.slice(0, 1)];
+})();
 
 let server: ViteDevServer;
 let browser: Browser;
@@ -342,6 +420,72 @@ async function* walkCalls(page: Page): AsyncGenerator<string> {
   }
 }
 
+/** Iga patsiendi paberid laual (telefonis ka avatud digilugu). `part`/`parts` jagab patsiendid mitme testi vahel. */
+async function* walkPatients(page: Page, phone: boolean, part: number, parts: number): AsyncGenerator<string> {
+  // LAYOUT_PATIENTS="d18-kalev,d24-rasmus" kontrollib ainult neid patsiente (vea uurimiseks).
+  const only = process.env.LAYOUT_PATIENTS?.split(',');
+  const all = ((await page.evaluate('window.__patients()')) as { spec: string; docs: number }[]).filter((p) => !only || only.includes(p.spec.split('|')[1]));
+  for (const p of all.filter((_, i) => i % parts === part)) {
+    await mount(page, 'patient', p.spec);
+    await page.waitForSelector('.desk-scene', { state: 'attached' });
+    await closeModal(page);
+    await click(page, '.btn-next');
+    await page.waitForFunction(
+      `document.querySelectorAll('.desk-surface .doc').length >= ${p.docs} && [...document.querySelectorAll('.stamp')].some((b) => !b.disabled)`,
+      undefined,
+      { timeout: 8000 },
+    );
+    yield `paberid ${p.spec}`;
+    if (phone && (await click(page, '.dl-toggle'))) yield `paberid ${p.spec}: tervise infosüsteem`;
+  }
+}
+
+/** Iga kuulamise väide: kõigepealt ümberlükkamine (kui kaustas on õige kaart), siis teisel ringil vaikimine. */
+async function* walkClaims(page: Page): AsyncGenerator<string> {
+  const claims = (await page.evaluate('window.__claims()')) as { id: string; answers: string[] }[];
+  for (const pass of ['refute', 'silent']) {
+    await mount(page, 'claims');
+    await page.waitForSelector('.hr-intro');
+    await click(page, '.hr-start');
+    await page.waitForSelector('.hr-record');
+    await click(page, '.hr-next');
+    for (const c of claims) {
+      await page.waitForSelector('.hr-speech p');
+      if (pass === 'refute') yield `väide ${c.id}`;
+      const pick = pass === 'refute' ? c.answers.map((a) => `.hr-card${a}:not(:disabled)`).join(', ') : '';
+      if (!pick || !(await click(page, pick))) await click(page, '.hr-silent');
+      await page.waitForSelector('.hr-next:not(.hidden)', { state: 'attached' });
+      yield `väide ${c.id}: ${pass === 'refute' ? 'vastus' : 'vaikimine'}`;
+      await click(page, '.hr-next');
+    }
+    await page.waitForSelector('.hr-vote', { state: 'attached' });
+    if (pass === 'refute') yield 'hääletus';
+  }
+}
+
+/** Iga auditi leid: küsimus koos põhjenduste valikuga; vastus (ja altkäemaksu tagasimakse) igal altkäemaksul. */
+async function* walkFindings(page: Page, part: number, parts: number): AsyncGenerator<string> {
+  const all = ((await page.evaluate('window.__findings()')) as string[]).filter((_, i) => i % parts === part);
+  // Audiitor vaatab korraga kuni neli otsust.
+  for (let i = 0; i < all.length; i += 4) {
+    const chunk = all.slice(i, i + 4);
+    await mount(page, 'findings', chunk.join(','));
+    await page.waitForSelector('.hr-intro');
+    await click(page, '.hr-intro button');
+    for (let k = 0; k < chunk.length; k++) {
+      await page.waitForSelector('.au-options button:not(:disabled)');
+      const spec = (await page.evaluate(`document.querySelector('.hr-speech .hr-who').textContent`)) as string;
+      yield `leid ${spec}`;
+      const bribe = await has(page, '.au-options .au-admit:only-child');
+      await click(page, bribe ? '.au-admit' : '.au-opt');
+      await page.waitForSelector('.hr-next:not(.hidden)', { state: 'attached' });
+      if (bribe || k === 0) yield `leid ${spec}: vastus`;
+      await click(page, '.hr-next');
+    }
+    await page.waitForSelector('.au-summary', { state: 'attached' });
+  }
+}
+
 /** Kontroll ise: meelega katki tehtud paigutus peab vea andma, muidu ei tähenda roheline tulemus midagi. */
 describe('kontroll leiab vead', () => {
   const broken = async (css: string) => {
@@ -500,4 +644,55 @@ describe.concurrent('paigutus: kõik kõned mahuvad', () => {
         expect(screens, 'kontrollitud seisud: iga kõne ja selle vastus').toBe(2 * total);
         expect(problems, `${problems.length} paigutuse viga`).toEqual([]);
       });
+});
+
+/** Avab lehe ja käib `walk` seisud läbi; tagastab lehe vead, paigutuse vead ja kontrollitud seisude arvu. */
+async function checkWalk(layout: (typeof LAYOUTS)[number], lang: string, walk: (page: Page, phone: boolean) => AsyncGenerator<string>) {
+  const phone = layout.w < 760;
+  const ctx = await browser.newContext({ viewport: { width: layout.w, height: layout.h }, hasTouch: phone, isMobile: phone, deviceScaleFactor: 1 });
+  await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', ${JSON.stringify(lang)});`);
+  await ctx.addInitScript(MOUNT_JS);
+  await ctx.addInitScript(FAST_JS);
+  const page = await ctx.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  const problems: string[] = [];
+  let screens = 0;
+  try {
+    await page.goto(base);
+    await page.waitForSelector('.scene.title .btn-new');
+    for await (const screen of walk(page, phone)) {
+      screens++;
+      await settle(page);
+      const found = await page.evaluate(probe, ALLOW);
+      for (const p of found) problems.push(`${screen} · ${p}`);
+      // LAYOUT_SHOTS=kaust salvestab iga vigase seisu pildi (failinimes kuju, keel ja seis).
+      if (found.length && process.env.LAYOUT_SHOTS) await page.screenshot({ path: `${process.env.LAYOUT_SHOTS}/${`${layout.name} ${lang} ${screen}`.replace(/[^\p{L}\d]+/gu, '_')}.png` });
+    }
+  } finally {
+    await ctx.close();
+  }
+  return { errors, problems, screens };
+}
+
+describe.concurrent('paigutus: iga patsiendi paberid, iga väide ja iga auditi leid', () => {
+  const PARTS = 2;
+  for (const layout of CONTENT_LAYOUTS)
+    for (const lang of LANGS) {
+      for (let part = 0; part < PARTS; part++)
+        it(`paberid ${part + 1}/${PARTS}: ${layout.name}, ${lang}`, async () => {
+          const { errors, problems, screens } = await checkWalk(layout, lang, (page, phone) => walkPatients(page, phone, part, PARTS));
+          expect(errors, 'lehel tekkinud vead').toEqual([]);
+          expect(screens, 'kontrollitud patsiendid').toBeGreaterThan(process.env.LAYOUT_PATIENTS ? 0 : 120);
+          expect(problems, `${problems.length} paigutuse viga`).toEqual([]);
+        });
+      it(`väited ja leiud: ${layout.name}, ${lang}`, async () => {
+        const claims = await checkWalk(layout, lang, (page) => walkClaims(page));
+        const findings = await checkWalk(layout, lang, (page) => walkFindings(page, 0, 1));
+        expect([...claims.errors, ...findings.errors], 'lehel tekkinud vead').toEqual([]);
+        expect(claims.screens, 'väited: iga väide, vastus ja vaikimine').toBeGreaterThan(60);
+        expect(findings.screens, 'auditi leiud').toBeGreaterThan(250);
+        expect([...claims.problems, ...findings.problems], `${claims.problems.length + findings.problems.length} paigutuse viga`).toEqual([]);
+      });
+    }
 });

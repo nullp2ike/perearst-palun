@@ -37,7 +37,7 @@ export const d24: Record<keyof typeof source, string> = {
   'd24.rasmus.documents.3.fields.2.value': 'Do not call this redirecting. Use the word “recommendation”.',
   'd24.rasmus.documents.3.fields.3.label': 'After the epidemic',
   'd24.rasmus.documents.3.fields.3.value': 'Win patients back with a “Welcome back!” campaign',
-  'd24.rasmus.documents.3.title': 'MegaClinic · Epidemic plan (internal memo, accidentally printed on the back of the paper given to the patient)',
+  'd24.rasmus.documents.3.title': 'MegaClinic · Epidemic plan (internal memo, printed on the back by mistake)',
   'd24.rasmus.exam.kraadiklaas.result': '38.7 °C',
   'd24.rasmus.exam.stetoskoop.result': 'lungs clear',
   'd24.rasmus.exam.pulsoks.result': 'SpO₂ 97%',
