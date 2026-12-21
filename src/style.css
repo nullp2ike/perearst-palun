@@ -843,6 +843,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 /* Avatud paneel on oma kerimisega leht lava peal (lava on fikseeritud suurusega). */
 .debug-panel[open] { position: absolute; inset: 16px; z-index: 30; background: var(--paper); border-radius: 16px; padding: 18px 24px; overflow-y: auto; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
 .debug-panel[open] summary::after { content: ' ✕'; }
+/* Avatud paneel katab tiitli; kasvatatud (zoom) kaardi sees ulatuks see WebKitis ekraanist laiemaks. */
+.title-box:has(> .debug-panel[open]) { zoom: 1 !important; }
 .debug-body { margin: 8px auto 0; max-width: 620px; }
 .debug-body .dbg-stats, .debug-body .dbg-stats label, .debug-body .dbg-grid > * { min-width: 0; }
 .debug-body input:not([type=checkbox]), .debug-body select { width: 100%; box-sizing: border-box; }
