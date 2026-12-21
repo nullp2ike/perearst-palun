@@ -90,6 +90,26 @@ describe('häältelugeja kuulamisel', () => {
     expect(delta()).toBe(`±0 ${t('hearing.count.none')}`);
   });
 
+  it('vale tunnistaja võtab samuti VOTE.perWrong häält, rida ütleb „Vale tunnistaja" ja hääletus loeb tõendid ja tunnistajad eraldi', () => {
+    const s = state();
+    const start0 = before(s).against;
+    start(s);
+    const ses = new HearingSession(s);
+    const w = ses.availableWitnesses().find((x) => !ses.current!.witnesses.includes(x.id))!;
+    expect(w).toBeDefined();
+    give({ kind: 'witness', id: w.id });
+    expect(count()).toBe(start0 - VOTE.perWrong);
+    expect(delta()).toBe(`−${VOTE.perWrong} ${t('hearing.count.wrongWitness')}`);
+    const ev = ses.evidence.find((e) => !ses.current!.refutedBy.includes(e.id))!;
+    give({ kind: 'evidence', id: ev.id });
+    expect(delta()).toBe(`−${VOTE.perWrong} ${t('hearing.count.wrong')}`);
+    const lines = (wrong: number, wrongWitness: number) => tallyVote(s, { outcomes: [], wrong, wrongWitness }).lines.map((l) => [l.key, l.reason, l.votes]);
+    expect(lines(3, 1)).toContainEqual(['wrongEvidence', t('vote.credibility', { n: 2 }), -2 * VOTE.perWrong]);
+    expect(lines(3, 1)).toContainEqual(['wrongWitness', t('hearing.count.wrongWitness'), -VOTE.perWrong]);
+    expect(lines(3, 2)).toContainEqual(['wrongEvidence', t('hearing.count.wrong'), -VOTE.perWrong]);
+    expect(lines(3, 2)).toContainEqual(['wrongWitness', t('vote.wrongWitness', { n: 2 }), -2 * VOTE.perWrong]);
+  });
+
   it('viimane seis on sama, mis hääletuse tulemus (ka vigade ja vastamata rünnakutega)', () => {
     const s = state();
     start(s);

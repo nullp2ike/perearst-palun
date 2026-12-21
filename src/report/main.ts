@@ -342,7 +342,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Starting votes to keep (party lines)', String(VOTE.baseAgainst)],
       ['MegaKliinik lobbying', `−${VOTE.lobby}, before the first claim`],
       ['MegaKliinik counter-moves', `${CLAIMS.filter((c) => c.counter).length} closing claims for everyone; −${[...new Set(CLAIMS.filter((c) => c.counter).map((c) => c.swing))].join('/')} each if not countered with evidence or a witness`],
-      ['Wrong evidence', `−${VOTE.perWrong} each`],
+      ['Wrong evidence or witness', `−${VOTE.perWrong} each`],
       ['Allies', `+${VOTE.perAlly} each, at most +${VOTE.allyMax}`],
       ['Evidence sent to the press', `+${VOTE.media}; Kertu's second article +${VOTE.media2}`],
       ['Speech prepared', `+${VOTE.speech}`],
@@ -357,7 +357,7 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     ] as [string, string][]],
     ['Live vote count in the hearing', [
       ['Shows', `Votes to keep against votes to lift, a bar with the majority line (${VOTE.majority}) and how many are missing; on screen from the first claim`],
-      ['Changes', 'After each answer, with the reason: a refuted claim, a wrong answer, an attack or counter-move left unanswered'],
+      ['Changes', 'After each answer, with the reason: a refuted claim, wrong evidence or a wrong witness, an attack or counter-move left unanswered'],
       ['Final vote', 'Equals the last count'],
       ...POLL_PLAYERS.map(([label, name]) => [`${label}: votes a flawless hearing would give after day N`, pollByDay(name)] as [string, string]),
     ] as [string, string][]],

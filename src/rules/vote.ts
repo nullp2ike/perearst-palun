@@ -103,7 +103,10 @@ export function tallyVote(s: GameState, h: HearingResult): VoteTally {
       lines.push({ key: `${kind}:${o.claim.id}`, reason: t(o.claim.counter ? 'vote.counterLost' : 'vote.attackLost', { label: o.claim.label }), votes: -o.claim.swing });
     }
   }
-  if (h.wrong) lines.push({ key: 'credibility', reason: t('vote.credibility', { n: h.wrong }), votes: -h.wrong * VOTE.perWrong });
+  const wrongWitness = h.wrongWitness ?? 0;
+  const wrongEvidence = h.wrong - wrongWitness;
+  if (wrongEvidence) lines.push({ key: 'wrongEvidence', reason: wrongEvidence === 1 ? t('hearing.count.wrong') : t('vote.credibility', { n: wrongEvidence }), votes: -wrongEvidence * VOTE.perWrong });
+  if (wrongWitness) lines.push({ key: 'wrongWitness', reason: wrongWitness === 1 ? t('hearing.count.wrongWitness') : t('vote.wrongWitness', { n: wrongWitness }), votes: -wrongWitness * VOTE.perWrong });
   if (s.allies) lines.push({ key: 'allies', reason: t('vote.allies', { n: s.allies }), votes: Math.min(s.allies * VOTE.perAlly, VOTE.allyMax) });
   if (s.flags.includes('toendid_ajakirjanikule')) lines.push({ key: 'media', reason: t('vote.media'), votes: VOTE.media });
   if (s.flags.includes('artikkel_teine')) lines.push({ key: 'media2', reason: t('vote.media2'), votes: VOTE.media2 });

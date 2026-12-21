@@ -15,14 +15,15 @@ const pct = (n: number) => `${((100 * n) / VOTE.seats).toFixed(2)}%`;
 
 /**
  * Mis selle vastusega häältes muutus ja miks: hääletuse ridade vahe enne ja pärast vastust. Ühe vastusega muutub
- * kõige rohkem üks rida (ümber lükatud väide, vastuseta rünnak või vale vastus); ilma muutuseta vastusel on oma lause.
+ * kõige rohkem üks rida (ümber lükatud väide, vastuseta rünnak, vale tõend või vale tunnistaja); ilma muutuseta vastusel on oma lause.
  */
 function changeLine(before: VoteTally, after: VoteTally, held: '' | 'attack' | 'counter'): { votes: number; reason: string } {
   const old = new Map(before.lines.map((l) => [l.key, l.votes]));
   const moved = after.lines.find((l) => l.votes !== (old.get(l.key) ?? 0));
   const votes = after.against - before.against;
   if (!moved) return { votes, reason: t(held === 'counter' ? 'hearing.count.counterHeld' : held === 'attack' ? 'hearing.count.attackHeld' : 'hearing.count.none') };
-  return { votes, reason: moved.key === 'credibility' ? t('hearing.count.wrong') : moved.reason };
+  const reason = moved.key === 'wrongEvidence' ? t('hearing.count.wrong') : moved.key === 'wrongWitness' ? t('hearing.count.wrongWitness') : moved.reason;
+  return { votes, reason };
 }
 
 /** Riigikogu kuulamine ja hääletus. Tagastab lõpu id. */

@@ -7,7 +7,7 @@ export const HEARING_DAY = 30;
 
 export type Answer = { kind: 'evidence'; id: string } | { kind: 'witness'; id: string } | { kind: 'silent' };
 
-/** refuted: tõend/tunnistaja lükkas väite ümber · wrong: vale tõend (väide jääb, usaldusväärsus langeb) · silent: vaikisid. */
+/** refuted: tõend/tunnistaja lükkas väite ümber · wrong: vale tõend või tunnistaja (väide jääb, hääli läheb) · silent: vaikisid. */
 export type Outcome = 'refuted' | 'wrong' | 'silent';
 
 export interface ClaimOutcome {
@@ -19,7 +19,10 @@ export interface ClaimOutcome {
 export interface HearingResult {
   /** Lõplik tulemus iga väite kohta (vale tõendi järel uuesti proovitud väide loeb viimase vastuse järgi). */
   outcomes: ClaimOutcome[];
+  /** Valed vastused kokku (tõendid ja tunnistajad). */
   wrong: number;
+  /** Neist valed tunnistajad (ülejäänud on valed tõendid). */
+  wrongWitness?: number;
 }
 
 /** Väited, mis selle mängija kuulamisel esitatakse. */
@@ -46,6 +49,7 @@ export class HearingSession {
   private readonly outcomes: ClaimOutcome[] = [];
   private i = 0;
   wrong = 0;
+  wrongWitness = 0;
   /** Praeguse väite juures juba valeks osutunud tõendid (ka pärast lehe uuesti laadimist). */
   readonly triedNow = new Set<string>();
 
@@ -63,6 +67,7 @@ export class HearingSession {
       this.outcomes.length = 0;
       this.i = 0;
       this.wrong = 0;
+      this.wrongWitness = 0;
       delete s.hearingAnswers;
     }
   }
@@ -97,6 +102,7 @@ export class HearingSession {
     const res = { claim, answer, outcome };
     if (outcome === 'wrong') {
       this.wrong++;
+      if (answer.kind === 'witness') this.wrongWitness++;
       if (answer.kind === 'evidence') this.triedNow.add(answer.id);
     } else {
       this.triedNow.clear();
@@ -107,6 +113,6 @@ export class HearingSession {
   }
 
   result(): HearingResult {
-    return { outcomes: [...this.outcomes], wrong: this.wrong };
+    return { outcomes: [...this.outcomes], wrong: this.wrong, wrongWitness: this.wrongWitness };
   }
 }
