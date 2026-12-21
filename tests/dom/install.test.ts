@@ -29,12 +29,12 @@ const offer = () => {
 
 describe('paigaldamine', () => {
   it('arvutis ilma brauseri pakkumiseta nuppu pole näha', () => {
-    void runTitle(root());
+    void runTitle(root(), false);
     expect(btn().classList.contains('hidden')).toBe(true);
   });
 
   it('brauseri pakkumine (ka hiljem) toob nupu välja ja nupp avab brauseri akna', async () => {
-    void runTitle(root());
+    void runTitle(root(), false);
     const e = offer();
     expect(e.defaultPrevented).toBe(true);
     expect(btn().classList.contains('hidden')).toBe(false);
@@ -48,7 +48,7 @@ describe('paigaldamine', () => {
 
   it('iPhone\'is näitab nupp juhist', () => {
     setUa('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1');
-    void runTitle(root());
+    void runTitle(root(), false);
     expect(btn().classList.contains('hidden')).toBe(false);
     btn().click();
     const m = root().querySelector('.install-modal')!;
@@ -60,7 +60,7 @@ describe('paigaldamine', () => {
   it('avaekraanilt avatud mängus nuppu pole', () => {
     setUa('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)');
     Object.defineProperty(navigator, 'standalone', { value: true, configurable: true });
-    void runTitle(root());
+    void runTitle(root(), false);
     expect(btn().classList.contains('hidden')).toBe(true);
     delete (navigator as { standalone?: boolean }).standalone;
   });
