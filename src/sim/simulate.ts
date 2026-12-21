@@ -118,6 +118,8 @@ export interface DayStats {
   list: number;
   audit: number;
   budget: number;
+  /** Vabale ajale kutsutud (arst jõudis graafikust ette). */
+  sameDay: number;
   /** Kirjad: vastatud, vastuvõtule kutsutud, pärast kella nelja avatud, vastamata jäänud. */
   answered: number;
   invited: number;
@@ -209,6 +211,8 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     return ok !== undefined;
   };
   for (;;) {
+    // Laud vabanes: kui arst on graafikust ees, kutsub Maie vabale ajale hommikul helistanu (nagu laud).
+    ses.offerFreeSlot();
     const w = ses.walkInWaiting;
     if (w) {
       onEvents(ses.advance(TRIAGE_SEC * deskSpeed));
@@ -268,6 +272,7 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     list: s.listSize,
     audit: s.auditRisk,
     budget: s.budget,
+    sameDay: result.sameDay ?? 0,
     answered: result.answered ?? 0,
     invited: result.invited ?? 0,
     late: result.late ?? 0,

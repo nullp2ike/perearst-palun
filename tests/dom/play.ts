@@ -3,7 +3,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DAYS } from '../../src/content/days';
 import type { DayContent, PatientCase } from '../../src/content/types';
-import { allCases, withAllAlternates } from '../../src/rules/alternates';
+import { allCases, todaysCases, withAllAlternates } from '../../src/rules/alternates';
+import { sameDayPool } from '../../src/rules/sameDay';
+import { FILLER_PREFIX } from '../../src/content/sameDay';
 import type { DayResult, WalkInChoice } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
 import { runEvening } from '../../src/scenes/evening';
@@ -53,12 +55,19 @@ export function answerPhone(day: DayContent): boolean {
   return true;
 }
 
-/** Leiab, kes praegu laua taga istub (nimesildi järgi). */
-export function seated(day: DayContent, seen: Set<PatientCase>, s: GameState): PatientCase {
+/** Päeva vabale ajale tulijad (src/rules/sameDay.ts), nagu laud nad päeva alguses valib. Kutsu enne `runDesk`-i. */
+export function sameDayOf(day: DayContent, s: GameState): PatientCase[] {
+  const today = todaysCases(day, s.seed).filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
+  return sameDayPool(day, { seed: s.seed, flags: [...s.flags], difficulty: s.difficulty }, today);
+}
+
+/** Leiab, kes praegu laua taga istub (nimesildi järgi). `extra`: päeva vabale ajale tulijad. */
+export function seated(day: DayContent, seen: Set<PatientCase>, s: GameState, extra: PatientCase[] = []): PatientCase {
   const plate = $('.nameplate')!.textContent ?? '';
   // Eile uue aja saanud patsient tuleb teiselt päevalt.
   const c =
     allCases(day).find((p) => !seen.has(p) && plate.includes(p.name) && (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag))) ??
+    extra.find((p) => !seen.has(p) && plate.includes(p.name)) ??
     DAYS.flatMap((d) => allCases(d)).find((p) => !seen.has(p) && plate.includes(p.name) && plate.includes(t('reschedule.badge')));
   expect(c, `nimesilt „${plate}" ei vasta ühelegi patsiendile`).toBeTruthy();
   return c!;
@@ -176,6 +185,7 @@ export async function playDesk(
   onNoShow?: () => void,
   triage: (c: PatientCase) => WalkInChoice = () => 'vastu',
 ): Promise<DayResult> {
+  const extra = sameDayOf(day, s);
   const done = runDesk(root, s, day, () => 1);
   const seen = new Set<PatientCase>();
   for (let guard = 0; guard < 60; guard++) {
@@ -198,7 +208,7 @@ export async function playDesk(
     }
     if (!$('.nameplate') || $('.portrait')!.innerHTML === '') continue; // päeva lõpp: kõne või lahkumine
     wait(1800);
-    const c = seated(day, seen, s);
+    const c = seated(day, seen, s, extra);
     seen.add(c);
     const message = !!root.querySelector('.at-computer');
     expect(message, `${c.id}: kiri või visiit`).toBe(!!c.remote && !$('.nameplate')!.textContent!.includes(t('reschedule.badge')));
@@ -255,7 +265,8 @@ export function describeDays(days: DayContent[]) {
         expect(r.citations, 'varupatsientidega veatu mängu korral pole trahve').toEqual([]);
         expect(r.unseen).toBe(0);
       }
-      expect([...visited].sort()).toEqual(allCases(day).map((p) => p.id).sort());
+      // Vabale ajale tulijad (kiire mängija jõuab graafikust ette) on peale päeva enda patsientide.
+      expect([...visited].filter((id) => !id.startsWith(FILLER_PREFIX)).sort()).toEqual(allCases(day).map((p) => p.id).sort());
       // Päev mängitakse läbi mitu korda (iga lipuga); GitHubi masinas võtab päev 5 üle 5 s.
     }, 30_000);
   });

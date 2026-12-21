@@ -141,7 +141,8 @@ window.__mount = async (kind, n) => {
     const { allCases } = await m('/src/rules/alternates.ts');
     const { newGame } = await m('/src/state/gameState.ts');
     const day = DAYS[Number(d) - 1];
-    const c = { ...allCases(day).find((p) => p.id === id) };
+    const { findCase } = await m('/src/content/days/index.ts');
+    const c = { ...(allCases(day).find((p) => p.id === id) ?? findCase(id)) };
     for (const k of ['ifFlag', 'ifNotFlag', 'walkIn', 'alternateOf']) delete c[k];
     if (remote) c.remote = { ...c.remote, atMinute: 0 };
     else delete c.remote;
@@ -184,24 +185,30 @@ window.__calls = async () => {
     longest: c.options.reduce((b, o, j) => (o.reply.length > c.options[b].reply.length ? j : b), 0),
   })));
 };
-// Iga patsient (ka varupatsiendid): kirjana tulija postkastist ja kohale tulles, kui tal on ka jutt.
+// Iga patsient (ka varupatsiendid ja vabale ajale tulijate iga jutt): kirjana tulija postkastist ja kohale tulles, kui tal on ka jutt.
+// Vabale ajale tulijad on päeval 22 (kõige rohkem vahendeid).
+const fillers = async () => {
+  const { DAYS } = await import(new URL('/src/content/days/index.ts', location.href).href);
+  const { fillerSamples } = await import(new URL('/src/content/sameDay.ts', location.href).href);
+  return fillerSamples(DAYS[21]).map((c) => ({ day: 22, c }));
+};
 window.__patients = async () => {
   const { DAYS } = await import(new URL('/src/content/days/index.ts', location.href).href);
   const { allCases } = await import(new URL('/src/rules/alternates.ts', location.href).href);
-  return DAYS.flatMap((d) => allCases(d).flatMap((c) => [
-    ...(c.remote ? [{ spec: d.day + '|' + c.id + '|remote', docs: c.documents.length }] : []),
-    ...(!c.remote || c.lines.length ? [{ spec: d.day + '|' + c.id, docs: c.documents.length }] : []),
-  ]));
+  return [...DAYS.flatMap((d) => allCases(d).map((c) => ({ day: d.day, c }))), ...(await fillers())].flatMap(({ day, c }) => [
+    ...(c.remote ? [{ spec: day + '|' + c.id + '|remote', docs: c.documents.length }] : []),
+    ...(!c.remote || c.lines.length ? [{ spec: day + '|' + c.id, docs: c.documents.length }] : []),
+  ]);
 };
 // Auditi leiud: iga otsus, mille audiitor võib üle vaadata. Kirja peale tehtud otsusel on teine põhjendus (läbivaatust polnud).
 window.__findings = async () => {
   const { DAYS } = await import(new URL('/src/content/days/index.ts', location.href).href);
   const { allCases } = await import(new URL('/src/rules/alternates.ts', location.href).href);
-  return DAYS.flatMap((d) => allCases(d).flatMap((c) => [
-    d.day + '|' + c.id + '|' + (c.correct.includes('kiirabi') ? 'kiirabi' : 'vale_otsus'),
-    ...(c.remote ? [d.day + '|' + c.id + '|vale_otsus|remote'] : []),
-    ...(c.bribe ? [d.day + '|' + c.id + '|altkaemaks'] : []),
-  ]));
+  return [...DAYS.flatMap((d) => allCases(d).map((c) => ({ day: d.day, c }))), ...(await fillers())].flatMap(({ day, c }) => [
+    day + '|' + c.id + '|' + (c.correct.includes('kiirabi') ? 'kiirabi' : 'vale_otsus'),
+    ...(c.remote ? [day + '|' + c.id + '|vale_otsus|remote'] : []),
+    ...(c.bribe ? [day + '|' + c.id + '|altkaemaks'] : []),
+  ]);
 };
 window.__claims = async () => {
   const { CLAIMS } = await import(new URL('/src/content/hearing/index.ts', location.href).href);

@@ -12,6 +12,8 @@ import type { Effects, PatientCase, PhoneCall, Stamp } from '../content/types';
 import { BANKRUPT_BELOW, BASE_FEE, BURNOUT_LIMIT, LIST_LOST_BELOW, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, EVENING_HOURS_BURNOUT, FUND, NURSE, QUALITY } from '../rules/economy';
 import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
 import { CALM_HINT, DIFFICULTY } from '../rules/difficulty';
+import { SAME_DAY } from '../rules/sameDay';
+import { FILLER_NAMES } from '../content/sameDay';
 import { CHECKED, CONDITIONS, HELPLINES } from '../content/mentalHealth';
 import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiRight } from '../rules/ai';
 import { canInvite, EKONSULT_COST, EKONSULT_FROM_DAY, INBOX_CLOCK_SPEED, INBOX_FROM_DAY, LATE_BURNOUT, remoteCorrect, UNANSWERED_PENALTY, ANSWERED_REWARD, VISITS_END, visitsEnd } from '../rules/inbox';
@@ -419,6 +421,12 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Swap', 'each alternate mirrors one side character of the same day: same correct stamp and diagnosis, same rules and tools, a different person and story'],
       ['Pick', 'the save\'s seed picks the original or the alternate, about half the games each, fixed per game, so a reload changes nothing'],
       ['Never swapped', 'story characters, walk-ins, messages, emergencies, bribes, anyone with evidence or flags'],
+    ]],
+    ['Free slots (same-day callers)', [
+      ['When', `the doctor is ahead of schedule: at most ${SAME_DAY.waiting} patient(s) left in the waiting room and enough consulting time for everyone waiting plus one more, at the doctor's own pace today (average minutes per patient so far × ${SAME_DAY.margin}, at least ${SAME_DAY.minutes} game min each). On inbox days ${SAME_DAY.messageMinutes} game min per open message must also fit before 16:00. Nurse Maie then calls in someone who phoned that morning`],
+      ['How many', `up to ${SAME_DAY.max} a day; none on Calm pace or on the short hearing day. A slow doctor gets none`],
+      ['Who', `routine sick-note visits assembled from the save's seed (${FILLER_NAMES.N.length + FILLER_NAMES.M.length} first names, ${FILLER_NAMES.last.length} surnames; no repeats within a game): half genuinely ill (APPROVE, viral infection, list +1), a quarter asking for a relative's note (REFUSE), a quarter with a reason that isn't an illness (REFUSE). Day 1 rules decide them, so they stay valid all month`],
+      ['Left waiting', 'anyone still waiting for a free slot at the end of the day gets a later time from Maie: no citation, not rebooked, no list loss'],
     ]],
     ['Walk-ins', [
       ['When', `from day ${WALK_IN_FROM_DAY}; they reach the waiting room at a set time (${walkIns.length} in the month)`],

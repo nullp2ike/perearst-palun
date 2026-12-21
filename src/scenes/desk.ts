@@ -665,6 +665,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     // ---------- Patsiendi tsükkel ----------
     nextBtn.addEventListener('click', () => {
       if (current || busy) return;
+      if (freeSlot()) return;
       if (ses.walkInWaiting) return triage(ses.walkInWaiting);
       if (!ses.canCallNext && ses.canOpenMessage) return openMessage();
       if (!ses.canCallNext) {
@@ -732,6 +733,17 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       );
     }
 
+    /** Laud vabanes: kui arst on graafikust ees, kutsub Maie vabale ajale hommikul helistanu (src/rules/sameDay.ts). */
+    function freeSlot(): boolean {
+      if (current || busy || finished) return false;
+      const p = ses.offerFreeSlot();
+      if (!p) return false;
+      newTurn();
+      say('maie', t(maieLeft ? 'sameDay.addedAgency' : 'sameDay.added', { name: p.name }));
+      hud();
+      return true;
+    }
+
     /** Kutsutud, aga kedagi ei tule: õde selgitab ja järjekord liigub edasi. */
     function noShow({ patient, reason }: NoShow) {
       busy = true;
@@ -743,7 +755,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       setTimeout(() => {
         say('maie', reason.text);
         busy = false;
-        hud();
+        if (!freeSlot()) hud();
       }, 1200);
     }
 
@@ -1181,7 +1193,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           renderDigilugu();
           if (cite) citation(cite);
           if (condition) infoSlip(condition);
-          hud();
+          if (!freeSlot()) hud();
         }, 450);
       }, 1100 + confessions.length * 1800);
     }

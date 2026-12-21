@@ -180,8 +180,9 @@ describe('auditi tasakaal', () => {
     expect(all.ending).toBe('litsents');
   });
 
+  // Tavalises tempos (30 s patsiendi kohta). Kiire kinnitaja saab vabale ajale lisapatsiente ja trahvid viivad ta enne auditit pankrotti (tests/balance.test.ts).
   it('kõike kinnitav mängija kaotab auditil tegevusloa', () => {
-    const r = simulate(byName('approves everything'));
+    const r = simulate({ ...byName('approves everything'), thinkSec: 30 });
     expect(r.audits.at(-1)?.revoked).toBe(true);
     expect(r.ending).toBe('litsents');
   });

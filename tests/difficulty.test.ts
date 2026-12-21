@@ -50,7 +50,7 @@ describe('aeg sai otsa: lõpus pakutakse rahulikku tempot', () => {
   });
 
   it('ei paku, kui kaotus tuli vigadest, mängija on juba rahulikus tempos või lõpp pole aja tõttu', () => {
-    const wrong = run('80% right, expert');
+    const wrong = run('80% right, follows the AI blindly');
     expect(wrong.ending).toBe('pankrot');
     expect(suggestCalm(wrong.state, wrong.ending)).toBeUndefined();
     const slow = run('perfect, slow').state;

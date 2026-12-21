@@ -18,6 +18,7 @@ import { ANSWERED_REWARD, canInvite, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorr
 import { todaysCases } from './alternates';
 import { hearingIdle } from './forecast';
 import { DIFFICULTY, difficultyOf } from './difficulty';
+import { SAME_DAY, sameDayPool } from './sameDay';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
 export const CLOCK_SPEED = 1.6;
@@ -109,6 +110,9 @@ export interface DayResult {
   unanswered?: number;
   /** Mis mänguminutil arst töölt lahkus (0 = 08:00). Õhtune vaba aeg sõltub sellest. */
   leftAt?: number;
+  /** Vabale ajale kutsutud (arst jõudis graafikust ette) ja neist need, kes jäid päeva lõpuks ootama. */
+  sameDay?: number;
+  sameDayLeft?: number;
 }
 
 export type SessionEvent = { kind: 'closed' } | { kind: 'visitsClosed' } | { kind: 'message'; patient: PatientCase } | { kind: 'ring'; call: PhoneCall } | { kind: 'missed'; call: PhoneCall } | { kind: 'walkin'; patient: PatientCase } | { kind: 'power' };
@@ -201,6 +205,9 @@ export class DaySession {
   private readonly comingMessages: PatientCase[];
   /** Laua taga on kiri: algne juhtum (kutsumise ja vastamata jätmise jaoks). */
   private message: PatientCase | null = null;
+  /** Vaba aega ootavad hommikused helistajad (src/rules/sameDay.ts) ja need, kes on juba ootesaali kutsutud. */
+  private readonly sameDay: PatientCase[];
+  private readonly extras = new Set<string>();
   /** Elektrikatkestuse päeval: selle patsiendi paberkaart on arhiivist toodud. */
   private paperCard = false;
   /** Elekter tuli tagasi (sündmus on antud). */
@@ -242,6 +249,7 @@ export class DaySession {
     this.inbox.push(...messages.filter((p) => !p.remote!.atMinute));
     this.comingWalkIns = today.filter((p) => p.walkIn).sort((a, b) => a.walkIn!.atMinute - b.walkIn!.atMinute);
     this.absent = pickNoShow(s.seed, day.day, booked);
+    this.sameDay = sameDayPool(day, s, today);
     if (back.length) this.result.log.push(t('reschedule.backLog', { n: back.length }));
   }
 
@@ -448,6 +456,11 @@ export class DaySession {
     if (!p) return undefined;
     this.queue.splice(index, 1);
     this.spend(this.rescheduleCost);
+    if (this.extras.has(p.id)) {
+      this.result.sameDayLeft = (this.result.sameDayLeft ?? 0) + 1;
+      this.result.log.push(t('reschedule.log', { name: p.name }));
+      return { patient: p };
+    }
     if (this.isAcute(p)) {
       this.result.unseen++;
       this.s.month.violations++;
@@ -476,6 +489,36 @@ export class DaySession {
     this.s.rebooked.push({ caseId: p.id, since, ...(p.id === this.startedVisit ? { started: true as const } : {}) });
     this.result.rebooked++;
     return false;
+  }
+
+  /**
+   * Arst on graafikust ees: Maie kutsub vabale ajale hommikul helistanu (lisab ta järjekorra lõppu). Ainult siis, kui
+   * ootesaalis on kuni `SAME_DAY.waiting` inimest ja iga ootaja ja uue tulija jaoks jääb vastuvõtuaega arsti tänase tempo järgi (vähemalt `SAME_DAY.minutes`) ja
+   * arvutitöö päeval jõuab ka kirjad enne nelja.
+   * Laud ja simulaator küsivad seda, kui laud vabaneb. Tagastab lisatud patsiendi.
+   */
+  offerFreeSlot(): PatientCase | undefined {
+    if (this.current || this.visitsClosed || this.leftEarly || !this.sameDay.length) return undefined;
+    // Arsti tänane tempo: aeglasem arst ei saa lisapatsienti, kes jääks talle üle kella nelja.
+    if (!this.result.seen) return undefined;
+    const pace = Math.max(SAME_DAY.minutes, (this.minute / this.result.seen) * SAME_DAY.margin);
+    const waiting = this.queue.length + this.waitingWalkIns.length + this.comingWalkIns.length;
+    // Maie kutsub juurde alles siis, kui ootesaal hakkab tühjaks jääma (hommikune kiire algus ei loe).
+    if (waiting > SAME_DAY.waiting) return undefined;
+    const visits = waiting + 1;
+    const messages = this.inbox.length + this.comingMessages.length;
+    const need = pace * visits;
+    if (this.visitsEnd - this.minute < need || this.dayLength - this.minute < need + SAME_DAY.messageMinutes * messages) return undefined;
+    const p = this.sameDay.shift()!;
+    this.queue.push(p);
+    this.extras.add(p.id);
+    this.result.sameDay = (this.result.sameDay ?? 0) + 1;
+    return p;
+  }
+
+  /** Vabale ajale kutsutu (temale ei ole aega lubatud: kui täna ei jõua, leiab Maie talle aja ilma trahvita). */
+  isSameDay(p: PatientCase): boolean {
+    return this.extras.has(p.id);
   }
 
   /**
@@ -939,7 +982,13 @@ export class DaySession {
       this.ringing = null;
     }
     // Ootesaalis jäid ka need ilma ajata tulijad, kelle kohta arst ei jõudnud otsustada.
-    const left = [...this.queue, ...this.waitingWalkIns];
+    // Vabale ajale kutsutud said aja ainult siis, kui see vabaneb: kes täna ei jõudnud, saab Maielt aja hiljemaks.
+    const extras = this.queue.filter((p) => this.extras.has(p.id));
+    if (extras.length) {
+      this.result.sameDayLeft = (this.result.sameDayLeft ?? 0) + extras.length;
+      this.result.log.push(t('sameDay.leftLog', { n: extras.length }));
+    }
+    const left = [...this.queue.filter((p) => !this.extras.has(p.id)), ...this.waitingWalkIns];
     this.queue.length = 0;
     this.waitingWalkIns.length = 0;
     const acute = left.filter((p) => this.isAcute(p));
@@ -953,6 +1002,8 @@ export class DaySession {
     const before = this.result.rebooked;
     for (const p of left) if (!acute.includes(p)) this.postpone(p);
     if (this.result.rebooked > before) this.result.log.push(t('reschedule.closingLog', { n: this.result.rebooked - before }));
+    const fitted = (this.result.sameDay ?? 0) - (this.result.sameDayLeft ?? 0);
+    if (fitted > 0) this.result.log.push(t('sameDay.log', { n: fitted }));
     if (this.result.answeredRight) this.result.log.push(t('inbox.answeredLog', { n: this.result.answeredRight, list: this.result.answeredRight * ANSWERED_REWARD }));
     this.closeInbox();
     this.closeTwist();

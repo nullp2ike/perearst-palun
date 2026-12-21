@@ -131,7 +131,7 @@ The evening settlement lives in `src/rules/evening.ts`. The desk and evening sce
 them, so the game and the simulator always use the same rules. Balance numbers
 (`COST`, `FOLLOWUP_LIMIT`, `DAY_LENGTH`, `CLOCK_SPEED`, `UNSEEN_PENALTY`, `OVER_FUND_SHARE`) are there too.
 
-**Pace** (`src/rules/difficulty.ts`). A new game asks for a pace next to the doctor's look. Calm runs the clock at 0.75× (desk and inbox) and gives three free warnings a day instead of two; Normal is the game as balanced. The inspector day still has no free warnings. Balance content for Normal: Calm only has to be easier. Old saves without the field count as Normal.
+**Pace** (`src/rules/difficulty.ts`). A new game asks for a pace next to the doctor's look. Calm runs the clock at 0.75× (desk and inbox), gives three free warnings a day instead of two and has no same-day callers (`freeSlots`); Normal is the game as balanced. The inspector day still has no free warnings. Balance content for Normal: Calm only has to be easier. Old saves without the field count as Normal.
 
 When a Normal game ends in bankruptcy, a lost list or burnout and patients were left without care at least `CALM_HINT.perDay` (0.8) times a day and 8 times in all (`suggestCalm`; each day's count is in `DayLog.unseen`), the ending card offers to continue from an earlier day on Calm: a checked "Continue on Calm" box above the day buttons. Survivors leave about 0.5 a day, the slow flawless player 1.8, and players who lose through mistakes about 0.2, so they don't get the offer.
 
@@ -175,6 +175,17 @@ From day 8 (`WALK_IN_FROM_DAY` in `src/rules/session.ts`; the rule and memo are 
 - Seeing a non-acute walk-in is allowed: it only costs time. An acute walk-in's `correct` must not be KEELDU.
 - Walk-ins never no-show. Anyone still undecided at the end of the day is handled like any other waiting patient.
 - `npm run sim` has players who see every walk-in and who book every walk-in. `tests/walk-in.test.ts` checks the rules and the content.
+
+## Same-day callers (vabad ajad)
+
+The booked queue is sized for a careful doctor. A quick one used to finish day 1 four hours early, so when the doctor gets ahead of schedule, nurse Maie calls in someone who phoned that morning hoping for a free slot (`src/rules/sameDay.ts`). The desk and the simulator ask `DaySession.offerFreeSlot()` whenever the desk is free.
+
+- **When:** at most `SAME_DAY.waiting` (1) person left in the waiting room (walk-ins still due count), and enough consulting time left for everyone waiting plus the newcomer at the doctor's own pace today: minutes so far per patient seen × `margin` (1.2), at least `minutes` (45) each. On inbox days the open and coming messages must also fit before 16:00 (`messageMinutes`, 25 each), so a same-day caller never pushes the inbox into overtime. Up to `max` (6) a day; none on Calm pace or on a short day (day 30).
+- **Who:** routine sick-note visits that the save's seed assembles from parts (`src/content/sameDay.ts`, text in `src/i18n/{et,en}/content/sameDay.ts`, keys `vaba.*`): half genuinely ill with a cough (APPROVE, „Viirusnakkus": fever or a red throat without coating, clear lungs, so never strep), a quarter asking for a sick note in a relative's name (REFUSE: half say so, half don't and the papers show it), a quarter with a reason that isn't an illness (REFUSE, diagnosis „Terve"). Only day 1 rules decide them, so they stay right on every day; from day 2 the request starts on the visit day like every other. A correct same-day sick note adds 1 to the list (word of mouth, like a message answered remotely).
+- **Names** come from `FILLER_NAMES` (as many women as men): first names and surnames used nowhere else in the content (`tests/sameDay.test.ts` checks). Within a game nobody comes twice, and a first name doesn't repeat until all have been used.
+- **Faces and voices** are random: paleness doesn't depend on being ill, and the mood is the default, so neither gives away the check. Follow-up questions follow from what they said and rotate, so the helpful one isn't always first.
+- **Left waiting** at the end of the day: Maie finds them a later time, with no citation, no rebooking and no list loss (they were never promised today). Rescheduling one from the waiting room is also free.
+- The id (`vaba-<day>-<key>`) rebuilds the same person, so `findCase` and the audit find them. Adding a text variant: add the key in both languages and raise the count in `FILLER_VARIANTS`; the test fails if a key is never used. The layout check walks the longest variant of each opening line on day 22 (`fillerSamples`).
 
 ## Money: no visit fees
 

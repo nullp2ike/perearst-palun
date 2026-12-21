@@ -2,6 +2,7 @@ import { ARCS } from '../arcs';
 import { ALTERNATES } from '../alternates';
 import { allCases } from '../../rules/alternates';
 import { withStartDates } from '../helpers';
+import { fillerCase, parseFillerId } from '../sameDay';
 import type { DayContent, PatientCase } from '../types';
 import { day01 } from './day01';
 import { day02 } from './day02';
@@ -52,6 +53,9 @@ export const DAYS: DayContent[] = RAW.map(withArcs).map((d) => (d.day >= 2 ? wit
 
 /** Juhtum id järgi (nt auditi jaoks salvestatud otsuse juurde). */
 export function findCase(id: string): PatientCase | undefined {
+  // Vabale ajale tulija pannakse id järgi uuesti kokku (src/content/sameDay.ts).
+  const filler = parseFillerId(id);
+  if (filler) return DAYS[filler.day - 1] && fillerCase(DAYS[filler.day - 1], filler.key);
   for (const d of DAYS) {
     const c = allCases(d).find((p) => p.id === id);
     if (c) return c;

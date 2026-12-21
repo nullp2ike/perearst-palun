@@ -57,8 +57,11 @@ describe('tasakaal', () => {
     expect(failing((seed) => play('perfect, careful (30', seed).days.reduce((n, d) => n + d.answered + d.invited, 0) > 20)).toEqual([]);
   });
 
-  it('kõike kinnitav mängija kaotab litsentsi', () => {
-    expect(failing((seed) => play('approves everything', seed).ending === 'litsents')).toEqual([]);
+  // Kiire kinnitaja jõuab graafikust ette ja saab vabale ajale lisapatsiente: trahvid võivad ta viia pankrotti enne
+  // esimest auditit. Tavalises tempos kinnitaja jõuab auditini ja kaotab alati litsentsi.
+  it('kõike kinnitav mängija kaotab kahe päevaga: litsentsi või trahvidest pankroti', () => {
+    expect(failing((seed) => ['litsents', 'pankrot'].includes(play('approves everything', seed).ending) && play('approves everything', seed).days.length <= 2)).toEqual([]);
+    expect(failing((seed) => play('approves everything', seed, { thinkSec: 30 }).ending === 'litsents')).toEqual([]);
   });
 
   it('kõigest keelduv mängija ei jõua lõpuni', () => {
@@ -74,6 +77,16 @@ describe('tasakaal', () => {
       const family = play('perfect, family first', seed);
       return family.ending === 'jatkub' && family.days[2].unseen > 0 && family.state.flags.includes('mia_toodud') && family.state.listSize < play('perfect, careful (30', seed).state.listSize;
     })).toEqual([]);
+  });
+
+  // Vabad ajad (src/rules/sameDay.ts): graafikust ette jõudnud arstile kutsub Maie juurde hommikul helistanu, nii et
+  // ka kiire veatu mängija töötab esimesel päeval peaaegu kella neljani (enne lõpetas ta ~4 tundi varem).
+  it('esimene päev on täis: hoolikas ja kiire veatu mängija töötavad peaaegu kella neljani', () => {
+    const left = (prefix: string, seed: number) => 480 - play(prefix, seed).days[0].endMinute;
+    expect(failing((seed) => left('perfect, careful (30', seed) <= 45)).toEqual([]);
+    expect(failing((seed) => left('perfect, fast', seed) <= 90)).toEqual([]);
+    // Aeglane mängija lisapatsiente ei saa.
+    expect(failing((seed) => play('perfect, slow', seed).days.every((d) => d.sameDay === 0))).toEqual([]);
   });
 
   it('aeglane mängija ei jõua kõigi patsientideni', () => {
