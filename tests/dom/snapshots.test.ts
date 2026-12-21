@@ -39,7 +39,7 @@ describe('päevade hommikused seisud', () => {
     const buttons = root.querySelectorAll<HTMLButtonElement>('.resume-day');
     expect(buttons).toHaveLength(5);
     buttons[2].click();
-    expect(await done).toBe(3);
+    expect(await done).toEqual({ day: 3, calm: false });
   });
 
   it('ilma koopiateta lõpuekraanil päevi ei pakuta', async () => {

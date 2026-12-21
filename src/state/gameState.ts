@@ -41,6 +41,8 @@ export interface DayLog {
   fines: number;
   /** Mitu auditit on seni olnud (kasv näitab, et tol hommikul oli audit). */
   audits: number;
+  /** Patsiendid, kes jäid abita või lahkusid ootamata (vanadel salvestustel puudub). */
+  unseen?: number;
 }
 
 export interface GameState {

@@ -462,6 +462,12 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .ending-resume h2 { margin: 0 0 4px; font-size: 20px; }
 .ending-resume p { margin: 0 0 10px; font-size: 14px; color: #6b6b6b; }
 .resume-days { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+/* Aeg sai otsa: soovitus jätkata rahulikus tempos (märkeruut kehtib päevanuppudele). */
+.resume-calm { text-align: left; background: #fff6dc; border: 1px solid #e3c266; border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; }
+.resume-calm b { display: block; font-size: 15px; }
+.ending-resume .resume-calm p { margin: 4px 0 6px; color: #4a4434; }
+.resume-calm-pick { display: flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.resume-calm-pick input { width: 20px; height: 20px; flex: none; accent-color: var(--green-d); }
 .resume-day { padding: 6px 10px; font-size: 14px; }
 /* „Mis neist sai?": üks tegelane korraga, libistades (vt swipeFates). Järgmine kaart paistab servast. */
 .fates { text-align: left; margin-bottom: 16px; }

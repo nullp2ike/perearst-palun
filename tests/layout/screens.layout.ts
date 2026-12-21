@@ -96,6 +96,11 @@ window.__mount = async (kind, n) => {
     const s = (await sim('80% right, expert', { difficulty: 'rahulik' })).state;
     return void (await m('/src/scenes/title.ts')).runEnding(stage, n, s, [3, 7, 11]);
   }
+  if (kind === 'endingCalm') {
+    // Aeglane veatu mängija läheb pankrotti, sest patsiendid jäid abita: lõpus pakutakse rahulikku tempot.
+    const s = (await sim('perfect, slow')).state;
+    return void (await m('/src/scenes/title.ts')).runEnding(stage, 'pankrot', s, [3, 7, 11]);
+  }
   if (kind === 'endfilm') {
     const [id, flag] = String(n).split(':');
     return void (await m('/src/scenes/endingFilm.ts')).runEndingFilm(stage, id, flag ? [flag] : []);
@@ -283,6 +288,10 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
       yield 'lõpp: viimane tegelane';
     }
   }
+
+  await mount(page, 'endingCalm');
+  await page.waitForSelector('.resume-calm', { state: 'attached' });
+  yield 'lõpp: aeg sai otsa, rahulik tempo';
 
   for (const f of (await page.evaluate('window.__films()')) as { spec: string; i: number }[]) {
     await mount(page, 'endfilm', f.spec);

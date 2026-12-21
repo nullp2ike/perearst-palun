@@ -1,7 +1,7 @@
 // Tempo (rules/difficulty.ts): rahulik kell ja lisahoiatus; tavaline on vaikimisi ja muutmata.
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
-import { DIFFICULTY, difficultyOf } from '../src/rules/difficulty';
+import { CALM_HINT, DIFFICULTY, difficultyOf, suggestCalm, unseenTotal } from '../src/rules/difficulty';
 import { CLOCK_SPEED, DaySession } from '../src/rules/session';
 import { simulate, STRATEGIES } from '../src/sim/simulate';
 import { newGame } from '../src/state/gameState';
@@ -36,5 +36,36 @@ describe('tempo', () => {
   it('vigu tegev mängija maksab rahulikul tempol vähem trahvi', () => {
     const fines = (d?: 'rahulik') => simulate(strategy('coin-flipper'), 1, { difficulty: d, days: 10 }).days.reduce((n, x) => n + (x.fines ?? 0), 0);
     expect(fines('rahulik')).toBeLessThan(fines());
+  });
+});
+
+describe('aeg sai otsa: lõpus pakutakse rahulikku tempot', () => {
+  const run = (prefix: string, difficulty?: 'rahulik' | 'tavaline') => simulate(STRATEGIES.find((x) => x.name.startsWith(prefix))!, 1, { difficulty });
+
+  it('aeglane veatu mängija läheb tavalises tempos pankrotti, sest patsiendid jäid abita; rahulikus jõuab lõpuni', () => {
+    const slow = run('perfect, slow');
+    expect(slow.ending).toBe('pankrot');
+    expect(suggestCalm(slow.state, slow.ending)).toBe(unseenTotal(slow.state));
+    expect(run('perfect, slow', 'rahulik').ending).toBe('jatkub');
+  });
+
+  it('ei paku, kui kaotus tuli vigadest, mängija on juba rahulikus tempos või lõpp pole aja tõttu', () => {
+    const wrong = run('80% right, expert');
+    expect(wrong.ending).toBe('pankrot');
+    expect(suggestCalm(wrong.state, wrong.ending)).toBeUndefined();
+    const slow = run('perfect, slow').state;
+    expect(suggestCalm({ ...slow, difficulty: 'rahulik' }, 'pankrot')).toBeUndefined();
+    expect(suggestCalm(slow, 'litsents')).toBeUndefined();
+    expect(suggestCalm(slow, 'jatkub')).toBeUndefined();
+  });
+
+  it('ellujääjad jäävad piirist allapoole; vanad salvestused ilma loendita ei saa soovitust', () => {
+    for (const st of STRATEGIES.filter((x) => x.name.startsWith('perfect'))) {
+      const r = simulate(st, 1);
+      if (r.ending !== 'jatkub') continue;
+      const log = r.state.log!;
+      expect(unseenTotal(r.state) / log.length, st.name).toBeLessThan(CALM_HINT.perDay);
+    }
+    expect(suggestCalm({ log: [{ day: 1, money: 0, burnout: 0, list: 0, fines: 0, audits: 0 }] }, 'pankrot')).toBeUndefined();
   });
 });

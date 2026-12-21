@@ -98,7 +98,9 @@ async function play(s: GameState, persist = true) {
     const back = await runEnding(stage, end, s, persist ? snapshotDays() : []);
     forget();
     // Mängija valis varasema päeva: mäng jätkub selle päeva hommikust.
-    const restored = back ? restoreSnapshot(back) : null;
+    const restored = back ? restoreSnapshot(back.day) : null;
+    // Aeg sai otsa ja mängija valis rahuliku tempo: sama hommik, aeglasem kell.
+    if (restored && back?.calm) restored.difficulty = 'rahulik';
     if (restored) {
       store(restored);
       return play(restored, persist);

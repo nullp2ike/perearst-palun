@@ -13,3 +13,23 @@ export const DIFFICULTY: Record<Difficulty, { clock: number; freeWarnings: numbe
 };
 
 export const difficultyOf = (s: Pick<GameState, 'difficulty'>): Difficulty => s.difficulty ?? 'tavaline';
+
+/**
+ * Kaotus, mille taga on peamiselt aeg (patsiendid jäid abita või lahkusid ootamata): lõpus pakutakse jätkamist
+ * rahulikus tempos. Ellujääjatel jääb tavalises tempos ~0,5 patsienti päevas abita, aeglasel veatul mängijal ~1,8;
+ * vigade tõttu kaotajatel ~0,2 (neid rahulik tempo ei aita).
+ */
+export const CALM_HINT = { perDay: 0.8, min: 8, endings: ['pankrot', 'nimistu_kadunud', 'labipolemine'] };
+
+/** Abita jäänud patsiendid kogu mängu jooksul (päevade logist). */
+export function unseenTotal(s: Pick<GameState, 'log'>): number {
+  return (s.log ?? []).reduce((n, d) => n + (d.unseen ?? 0), 0);
+}
+
+/** Kas lõpus soovitada rahulikku tempot; tagastab abita jäänud patsientide arvu või `undefined`. */
+export function suggestCalm(s: Pick<GameState, 'log' | 'difficulty'>, ending: string): number | undefined {
+  if (difficultyOf(s) === 'rahulik' || !CALM_HINT.endings.includes(ending)) return undefined;
+  const days = s.log?.length ?? 0;
+  const n = unseenTotal(s);
+  return days && n >= CALM_HINT.min && n / days >= CALM_HINT.perDay ? n : undefined;
+}

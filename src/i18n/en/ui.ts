@@ -102,6 +102,9 @@ export const ui: Record<keyof typeof source, string> = {
   'ending.again': 'Play again',
   'ending.resumeTitle': 'Try again from an earlier day',
   'ending.resumeHint': 'The game resumes on the morning of that day, exactly as it was. You replay the days after it.',
+  'ending.calmTitle': 'You ran out of time',
+  'ending.calmText': 'This month {n} patients went without care or gave up waiting. On Calm the clock at the desk runs slower: the same work, more time to think, and one more warning a day. The rules and the story are the same.',
+  'ending.calmPick': 'Continue on Calm',
   'ending.resumeDay': 'Day {n}',
 
   'morning.paperDate': '{weekday}, {date} · Price €3.90 · Free for subscribers with the MegaClinic Premium package',

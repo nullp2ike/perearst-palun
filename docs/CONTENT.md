@@ -131,6 +131,8 @@ them, so the game and the simulator always use the same rules. Balance numbers
 
 **Pace** (`src/rules/difficulty.ts`). A new game asks for a pace next to the doctor's look. Calm runs the clock at 0.75× (desk and inbox) and gives three free warnings a day instead of two; Normal is the game as balanced. The inspector day still has no free warnings. Balance content for Normal: Calm only has to be easier. Old saves without the field count as Normal.
 
+When a Normal game ends in bankruptcy, a lost list or burnout and patients were left without care at least `CALM_HINT.perDay` (0.8) times a day and 8 times in all (`suggestCalm`; each day's count is in `DayLog.unseen`), the ending card offers to continue from an earlier day on Calm: a checked "Continue on Calm" box above the day buttons. Survivors leave about 0.5 a day, the slow flawless player 1.8, and players who lose through mistakes about 0.2, so they don't get the offer.
+
 **Your month** (`src/rules/month.ts`, `src/scenes/monthChart.ts`). Every evening settlement appends the day's closing money, burnout, list, fines and audit count to `GameState.log`. The ending screen draws them as three small charts on one day axis, with each game-over line, the special days and audit mornings, and the three costliest mistakes (`worstMistakes`: weighed by `onWrong` and `onStamp` effects, story flags and bribes). A case's `wrongReason` is what the player reads there, so it should make sense out of context.
 
 `npm run sim` plays the whole game with scripted players (`src/sim/simulate.ts`):

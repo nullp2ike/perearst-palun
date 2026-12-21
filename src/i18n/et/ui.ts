@@ -101,6 +101,9 @@ export const ui = {
   'ending.again': 'Uuesti',
   'ending.resumeTitle': 'Proovi uuesti varasemast päevast',
   'ending.resumeHint': 'Mäng jätkub selle päeva hommikust, täpselt nagu see siis oli. Hilisemad päevad mängid uuesti.',
+  'ending.calmTitle': 'Aeg sai otsa',
+  'ending.calmText': 'Sel kuul jäi {n} patsienti abita või lahkus ootamata. Rahulikus tempos käib kell laua taga aeglasemalt: sama töö, rohkem aega mõelda, ja päevas on üks hoiatus rohkem. Reeglid ja lugu on samad.',
+  'ending.calmPick': 'Jätka rahulikus tempos',
   'ending.resumeDay': 'Päev {n}',
 
   'morning.paperDate': '{weekday}, {date} · Hind 3,90 € · Tellijatele tasuta MegaKliiniku Premium-paketiga',

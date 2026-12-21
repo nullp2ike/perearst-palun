@@ -5,8 +5,8 @@ import type { DayResult } from './session';
 import type { DecisionRecord, DayLog, GameState } from '../state/gameState';
 
 /** Lisab päeva `s.day` õhtuse lõpuseisu (sama päeva vana kirje asendub, nt päeva uuesti mängides). */
-export function logDay(s: GameState, r: Pick<DayResult, 'fines'>): void {
-  const entry: DayLog = { day: s.day, money: s.money, burnout: s.burnout, list: s.listSize, fines: r.fines, audits: s.audits };
+export function logDay(s: GameState, r: Pick<DayResult, 'fines'> & Partial<Pick<DayResult, 'unseen' | 'left'>>): void {
+  const entry: DayLog = { day: s.day, money: s.money, burnout: s.burnout, list: s.listSize, fines: r.fines, audits: s.audits, unseen: (r.unseen ?? 0) + (r.left ?? 0) };
   s.log = [...(s.log ?? []).filter((x) => x.day < s.day), entry];
 }
 

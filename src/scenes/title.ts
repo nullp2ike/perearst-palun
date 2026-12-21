@@ -1,4 +1,5 @@
 import { patientSvg } from '../art/patient';
+import { suggestCalm } from '../rules/difficulty';
 import { runIntro } from './intro';
 import { runEndingFilm } from './endingFilm';
 import { soundToggles } from './sound';
@@ -176,7 +177,12 @@ function swipeFates(scene: HTMLElement): void {
 }
 
 /** Lõpuekraan. `days`: päevad, mille hommikust saab uuesti proovida; tagastab valitud päeva (või `undefined`: uus algus). */
-export function runEnding(root: HTMLElement, id: string, s: GameState, days: number[] = []): Promise<number | undefined> {
+/** Mängija valik lõpus: varasema päeva hommik (soovi korral rahulikus tempos) või `undefined` = uus mäng. */
+export type EndingChoice = { day: number; calm: boolean } | undefined;
+
+export function runEnding(root: HTMLElement, id: string, s: GameState, days: number[] = []): Promise<EndingChoice> {
+  // Aeg sai otsa (palju abita jäänud patsiente): pakutakse jätkamist rahulikus tempos.
+  const calm = days.length ? suggestCalm(s, id) : undefined;
   const e = ENDINGS[id] ?? ENDINGS.jatkub;
   // Saatused eeldavad, et arst jäi praksisesse: varajase lõpu järel neid ei näidata.
   const fates = e.early ? [] : resolveFates(s.flags);
@@ -207,7 +213,11 @@ export function runEnding(root: HTMLElement, id: string, s: GameState, days: num
               <button type="button" class="btn fates-arrow fates-next" aria-label="${esc(t('ending.fateNext'))}">›</button>
             </div>` : ''}
           </div>` : ''}
-          ${days.length ? `<div class="ending-resume"><h2>${esc(t('ending.resumeTitle'))}</h2><p>${esc(t('ending.resumeHint'))}</p><div class="resume-days">${days.map((d) => `<button class="btn resume-day" data-day="${d}">${esc(t('ending.resumeDay', { n: d }))}</button>`).join('')}</div></div>` : ''}
+          ${days.length ? `<div class="ending-resume"><h2>${esc(t('ending.resumeTitle'))}</h2><p>${esc(t('ending.resumeHint'))}</p>${
+            calm !== undefined
+              ? `<div class="resume-calm"><b>${esc(t('ending.calmTitle'))}</b><p>${esc(t('ending.calmText', { n: calm }))}</p><label class="resume-calm-pick"><input type="checkbox" checked> ${esc(t('ending.calmPick'))}</label></div>`
+              : ''
+          }<div class="resume-days">${days.map((d) => `<button class="btn resume-day" data-day="${d}">${esc(t('ending.resumeDay', { n: d }))}</button>`).join('')}</div></div>` : ''}
           <button class="btn btn-big btn-again">${esc(t('ending.again'))}</button>
           <div><button type="button" class="btn btn-small btn-film">${esc(t('endfilm.replay'))}</button></div>
           <p class="ending-help">${esc(t('mh.endingHelp'))} <a href="https://peaasi.ee/" target="_blank" rel="noopener noreferrer">peaasi.ee</a></p>
@@ -224,8 +234,9 @@ export function runEnding(root: HTMLElement, id: string, s: GameState, days: num
     });
     scene.querySelectorAll<HTMLButtonElement>('.resume-day').forEach((b) =>
       b.addEventListener('click', () => {
+        const pick = scene.querySelector<HTMLInputElement>('.resume-calm-pick input');
         scene.remove();
-        resolve(Number(b.dataset.day));
+        resolve({ day: Number(b.dataset.day), calm: !!pick?.checked });
       }),
     );
   });
