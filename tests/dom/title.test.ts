@@ -47,3 +47,20 @@ describe('uus mäng: arsti välimus', () => {
     expect(doctorLook(99)).toBe(DOCTOR_LOOKS[0]);
   });
 });
+
+describe('tiitli sätted ja keel', () => {
+  it('tiitlis on üks sätete nupp ja üks keelenupp; sätted avavad muusika, efektide ja suure kirja lülitid', () => {
+    document.body.innerHTML = '<div id="stage"></div>';
+    const root = document.getElementById('stage')!;
+    void runTitle(root, false);
+    const opts = root.querySelector('.title-opts')!;
+    expect(opts.querySelectorAll('.snd-t, .lang-pick')).toHaveLength(0);
+    expect(opts.querySelectorAll('.btn-settings')).toHaveLength(1);
+    expect(opts.querySelectorAll('.btn-lang')).toHaveLength(1);
+    click(root, '.btn-settings');
+    const box = root.querySelector('.sound-modal')!;
+    expect([...box.querySelectorAll<HTMLButtonElement>('.snd-t')].map((b) => b.dataset.k)).toEqual(['music', 'sfx', 'text']);
+    click(root, '.snd-close');
+    expect(root.querySelector('.sound-modal')).toBeNull();
+  });
+});

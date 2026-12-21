@@ -2,7 +2,15 @@
 // Keele valik: esimesel käivitusel küsitakse, valik salvestub; teine keel laeb lehe uuesti. Ingliskeelne mäng.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getLocale, hasChosenLocale, setLocale, t } from '../../src/i18n';
-import { languageSwitch, runLanguagePick } from '../../src/scenes/language';
+import { languageButton, runLanguagePick } from '../../src/scenes/language';
+
+/** Tiitli keelenupp avab valiku; vajutab seal keelt `code`. */
+function pickFromTitle(code: string): void {
+  const b = languageButton();
+  root.appendChild(b);
+  b.click();
+  root.querySelector<HTMLButtonElement>(`.lang-modal [data-lang="${code}"]`)!.click();
+}
 import { fmtMoney } from '../../src/ui';
 import { foreignLanguage } from '../../src/content/helpers';
 
@@ -47,10 +55,18 @@ describe('keele valik', () => {
     expect(localStorage.getItem('perearst-palun-lang')).toBe('en');
   });
 
-  it('tiitli lüliti näitab praegust keelt ja vahetab', () => {
-    const sw = languageSwitch();
-    expect(sw.querySelector('[data-lang="et"]')!.getAttribute('aria-pressed')).toBe('true');
-    sw.querySelector<HTMLButtonElement>('[data-lang="en"]')!.click();
+  it('tiitli keelenupp näitab praegust keelt ja avab valiku; sama keel sulgeb akna, teine vahetab', () => {
+    const b = languageButton();
+    root.appendChild(b);
+    expect(b.textContent).toContain('Eesti keel');
+    b.click();
+    const pick = root.querySelector<HTMLElement>('.lang-modal')!;
+    expect([...pick.querySelectorAll<HTMLButtonElement>('.lang-pick')].map((x) => x.dataset.lang)).toEqual(['et', 'en']);
+    expect(pick.querySelector('[data-lang="et"]')!.getAttribute('aria-pressed')).toBe('true');
+    pick.querySelector<HTMLButtonElement>('[data-lang="et"]')!.click();
+    expect(root.querySelector('.lang-modal')).toBeNull();
+    expect(reload).not.toHaveBeenCalled();
+    pickFromTitle('en');
     expect(reload).toHaveBeenCalledOnce();
     expect(getLocale()).toBe('en');
   });
@@ -77,7 +93,7 @@ describe('keel ilma salvestuseta', () => {
     const setItem = vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
       throw new Error('quota');
     });
-    languageSwitch().querySelector<HTMLButtonElement>('[data-lang="en"]')!.click();
+    pickFromTitle('en');
     expect(loc.href).toBe('http://x/perearst-palun/?lang=en');
     expect(reload).not.toHaveBeenCalled();
     setItem.mockRestore();
@@ -88,7 +104,7 @@ describe('?lang aadressis', () => {
   it('salvestatud valik eemaldab ?lang-i, muidu jääks aadressi keel peale', () => {
     const loc = { href: 'http://x/perearst-palun/?lang=en&paev=3', search: '?lang=en&paev=3', reload };
     vi.stubGlobal('location', loc);
-    languageSwitch().querySelector<HTMLButtonElement>('[data-lang="et"]')!.click();
+    pickFromTitle('et');
     expect(localStorage.getItem('perearst-palun-lang')).toBe('et');
     expect(loc.href).toBe('http://x/perearst-palun/?paev=3');
     expect(reload).not.toHaveBeenCalled();

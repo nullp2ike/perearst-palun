@@ -1,4 +1,4 @@
-// Sätted: muusika ja heliefektid eraldi sisse/välja ning suur kiri. Tiitlis nupud otse, mängus 🔊 nupp avab akna.
+// Sätted: muusika ja heliefektid eraldi sisse/välja ning suur kiri. Aken avaneb tiitli sätete nupu ja mängu 🔊 nupuga.
 import { audioSettings, onAudioChange, setAudio, type AudioSettings } from '../audio';
 import { t } from '../i18n';
 import { el, esc, modal } from '../ui';
@@ -43,13 +43,17 @@ export function soundButton(extraClass = '', hooks: { open?: () => void; close?:
   });
   b.addEventListener('click', () => {
     hooks.open?.();
-    const root = (b.closest('.scene') as HTMLElement | null) ?? document.getElementById('stage')!;
-    const m = modal(root, `<h2>${esc(t('sound.title'))}</h2><div class="snd-slot"></div><p class="muted small">${esc(t('sound.note'))}</p><button class="btn btn-big snd-close">${esc(t('sound.close'))}</button>`, 'sound-modal');
-    m.box.querySelector('.snd-slot')!.replaceWith(soundToggles());
-    m.box.querySelector('.snd-close')!.addEventListener('click', () => {
-      m.close();
-      hooks.close?.();
-    });
+    openSettings((b.closest('.scene') as HTMLElement | null) ?? document.getElementById('stage')!, hooks.close);
   });
   return b;
+}
+
+/** Sätete aken: muusika, heliefektid ja suur kiri. */
+export function openSettings(root: HTMLElement, onClose?: () => void): void {
+  const m = modal(root, `<h2>${esc(t('sound.title'))}</h2><div class="snd-slot"></div><p class="muted small">${esc(t('sound.note'))}</p><button class="btn btn-big snd-close">${esc(t('sound.close'))}</button>`, 'sound-modal');
+  m.box.querySelector('.snd-slot')!.replaceWith(soundToggles());
+  m.box.querySelector('.snd-close')!.addEventListener('click', () => {
+    m.close();
+    onClose?.();
+  });
 }

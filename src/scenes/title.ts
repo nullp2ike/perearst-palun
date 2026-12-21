@@ -2,13 +2,13 @@ import { patientSvg } from '../art/patient';
 import { suggestCalm } from '../rules/difficulty';
 import { runIntro } from './intro';
 import { runEndingFilm } from './endingFilm';
-import { soundToggles } from './sound';
+import { openSettings } from './sound';
 import { ENDINGS, endingText } from '../content/endings';
 import { resolveFates } from '../content/fates';
 import type { GameState } from '../state/gameState';
 import { el, esc, fmtMoney, growCard, modal } from '../ui';
 import { t } from '../i18n';
-import { languageSwitch } from './language';
+import { languageButton } from './language';
 import { monthHtml, wireMonth } from './monthChart';
 import type { DebugStart } from '../debug/types';
 import { DOCTOR_LOOKS } from '../content/doctor';
@@ -28,28 +28,22 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
         <div class="title-box">
           <div class="logo">${t('title.logo_html')}</div>
           <p class="tagline">${esc(t('title.tagline'))}</p>
-          <div class="intro">
-            <p>${esc(t('title.intro1'))}</p>
-            <p>${esc(t('title.intro2'))}</p>
-            <p>${esc(t('title.intro3'))}</p>
-            <p>${t('title.intro4_html')}</p>
-          </div>
           <div class="title-btns">
             ${hasSave ? `<button class="btn btn-big btn-cont">${esc(t('title.continue'))}</button>` : ''}
             <button class="btn btn-big btn-new">${esc(t('title.new'))}</button>
           </div>
           <div class="title-opts">
-            <div class="snd-slot"></div>
-            <div class="lang-slot"></div>
             <button type="button" class="btn btn-small btn-intro">${esc(t('intro.replay'))}</button>
+            <button type="button" class="btn btn-small btn-settings" aria-haspopup="dialog">${esc(t('title.settings'))}</button>
+            <div class="lang-slot"></div>
           </div>
           <p class="muted small">${esc(t('title.disclaimer'))}</p>
           <details class="debug-panel"><summary>${esc(t('debug.title'))}</summary><div class="debug-body muted small">${esc(t('debug.loading'))}</div></details>
         </div>
       </div>`);
     root.appendChild(scene);
-    scene.querySelector('.snd-slot')!.replaceWith(soundToggles());
-    scene.querySelector('.lang-slot')!.replaceWith(languageSwitch());
+    scene.querySelector('.lang-slot')!.replaceWith(languageButton());
+    scene.querySelector('.btn-settings')!.addEventListener('click', () => openSettings(scene));
     growCard(scene, scene.querySelector<HTMLElement>('.title-box')!);
     scene.querySelector('.btn-intro')!.addEventListener('click', () => void runIntro(root));
     /**

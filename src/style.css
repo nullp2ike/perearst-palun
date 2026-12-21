@@ -54,18 +54,15 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 /* ---------- Tiitel ---------- */
 .title { display: flex; flex-direction: column; overflow-y: auto; background:
   repeating-linear-gradient(0deg, #6f9a83 0 38px, #688f7a 38px 40px); }
-.title-box { width: 640px; margin: auto; flex-shrink: 0; background: var(--paper); border-radius: 16px; padding: 24px 44px 18px; box-shadow: 0 12px 0 var(--green-d); text-align: center; }
-.logo { font-size: 56px; font-weight: 900; line-height: .95; letter-spacing: -2px; color: var(--green-d); }
+.title-box { width: 640px; margin: auto; flex-shrink: 0; background: var(--paper); border-radius: 16px; padding: 40px 48px 22px; box-shadow: 0 12px 0 var(--green-d); text-align: center; }
+.logo { font-size: 80px; font-weight: 900; line-height: .95; letter-spacing: -2px; color: var(--green-d); }
 .logo span { color: var(--red); font-style: italic; font-weight: 700; }
-.tagline { font-weight: 600; margin: 12px 0 14px; }
-.intro { text-align: left; background: var(--beige); padding: 6px 18px; border-radius: 10px; line-height: 1.4; }
-.intro p { margin: 10px 0; }
-.title-btns { display: flex; gap: 12px; justify-content: center; margin: 18px 0 12px; }
+.tagline { font-weight: 600; font-size: 19px; margin: 18px 0 20px; }
+.title-btns { display: flex; gap: 12px; justify-content: center; margin: 22px 0 22px; }
 /* Heli, keel ja sissejuhatus ühes reas, et kaart mahuks lavale ka pikema (ingliskeelse) tekstiga. */
 .title-opts { display: flex; flex-wrap: wrap; gap: 6px 8px; justify-content: center; align-items: center; }
-.title-opts .snd-toggles, .title-opts .lang-switch { display: contents; }
-.title-opts .btn { font-size: 14px; padding: 6px 12px; }
-.title-box > p.small { margin: 10px 0 0; }
+.title-opts .btn { font-size: 16px; padding: 8px 16px; }
+.title-box > p.small { margin: 18px 0 0; }
 .title .debug-panel:not([open]) { margin-top: 6px; }
 
 /* ---------- Hommik ---------- */
@@ -510,16 +507,12 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .title-box { width: 94%; padding: 16px 16px 12px; }
 .mobile .logo { font-size: 40px; letter-spacing: -1.5px; }
 .mobile .tagline { font-size: 14px; margin: 8px 0 10px; }
-.mobile .intro { font-size: 13px; line-height: 1.35; padding: 8px 12px; }
-.mobile .intro p { margin: 6px 0; }
 .mobile .title-btns { margin: 12px 0 10px; }
 /* Kõrgemal ekraanil on ruumi: tekst ja vahed kasvavad koos lava kõrgusega (cqh = 1% stseeni kõrgusest). */
 @supports (container-type: size) {
   .mobile .title { container-type: size; }
   .mobile .title-box { padding: clamp(16px, 2.6cqh, 24px) 16px clamp(12px, 2cqh, 18px); }
   .mobile .tagline { margin: clamp(8px, 1.5cqh, 14px) 0 clamp(10px, 1.8cqh, 16px); }
-  .mobile .intro { font-size: clamp(13px, 1.65cqh, 14.5px); line-height: 1.4; padding: clamp(8px, 1.4cqh, 12px) clamp(12px, 1.8cqh, 16px); }
-  .mobile .intro p { margin: clamp(6px, 1.1cqh, 10px) 0; }
   .mobile .title-btns { margin: clamp(12px, 2.2cqh, 20px) 0 clamp(10px, 1.6cqh, 14px); }
 }
 .mobile .title-opts { gap: 6px; }
@@ -1091,8 +1084,11 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .lang-head { font-size: 20px; margin: 18px 0 6px; }
 .lang-btns .btn { min-width: 200px; }
 .mobile .lang-btns .btn { min-width: 0; flex: 1; }
-.lang-switch { display: flex; gap: 6px; justify-content: center; margin: 4px 0 8px; }
-.lang-switch .btn[aria-pressed='true'], .lang-btns .btn[aria-pressed='true'] { outline: 2px solid var(--green-d); }
+.lang-btns .btn[aria-pressed='true'] { outline: 2px solid var(--green-d); }
+.lang-modal { text-align: center; }
+.lang-modal .lang-head { margin-top: 4px; }
+.lang-modal .lang-btns { flex-direction: column; align-items: stretch; margin-bottom: 4px; }
+.lang-modal .lang-btns .btn { min-width: 240px; flex: none; }
 
 /* Erilised päevad: hommikune selgitus, ülariba märk, elektrikatkestus laual. */
 .memo-twist { margin: 4px 0 10px; padding: 10px 12px; border-radius: 8px; background: #fff3d6; border: 2px dashed var(--yellow); line-height: 1.4; }

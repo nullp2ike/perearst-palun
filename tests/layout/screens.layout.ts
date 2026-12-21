@@ -298,6 +298,14 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
   await page.waitForSelector('.modal');
   yield 'tiitel: arsti valik';
   await closeModal(page);
+  await click(page, '.btn-settings');
+  await page.waitForSelector('.sound-modal .snd-t');
+  yield 'tiitel: sätted';
+  await click(page, '.snd-close');
+  await click(page, '.btn-lang');
+  await page.waitForSelector('.lang-modal .lang-pick');
+  yield 'tiitel: keele valik';
+  await closeModal(page);
   await click(page, '.debug-panel summary');
   await page.waitForSelector('.debug-body select');
   yield 'tiitel: testija valikud';
@@ -528,7 +536,7 @@ describe('kontroll leiab vead', () => {
   };
 
   sit('ekraanist kõrgem kaart, mida ei saa kerida (nagu ingliskeelne tiitel telefonis oli)', async () => {
-    const found = await broken('.mobile .title { display: grid !important; place-items: center; overflow: visible !important; } .mobile .title-box { zoom: 1.6 !important; }');
+    const found = await broken('.mobile .title { display: grid !important; place-items: center; overflow: visible !important; } .mobile .title-box { zoom: 2.4 !important; }');
     expect(found.some((p) => p.startsWith('clipped:'))).toBe(true);
   });
 
