@@ -88,8 +88,9 @@ diagnoses, ID-code checksum and sex, expired IDs), checks that every branch and
 fate flag can be set by an earlier day, that same-day variants of a character
 exclude each other, that arc flags carry the arc's prefix, and that recurring
 characters stay gender-balanced with at least one child and one teenager.
-`tests/dom/scenes.test.ts` plays the real desk and evening scenes in happy-dom
-(no browser, fake timers). For every day, once with no flags and once per flag that a
+The scene tests in `tests/dom/` play the real desk and evening scenes in happy-dom
+(no browser, fake timers). Their shared helpers are in `tests/dom/play.ts`; the day-by-day run is split across
+`scenes.days1–3.test.ts` and the 30-day playthrough is in `scenes.fullGame.test.ts`, so Vitest runs them in parallel. For every day, once with no flags and once per flag that a
 visit depends on, it seats every patient and uses their tools, asks a helpful follow-up,
 answers the phone and stamps correctly; every discrepancy whose two facts are on screen
 must then show the doctor's question and the patient's confession. A wrong stamp must produce a citation, the evening ledger must react to
