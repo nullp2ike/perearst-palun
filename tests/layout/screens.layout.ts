@@ -308,6 +308,13 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
     await quiet(page);
     yield `laud ${d}: patsient`;
     await closeModal(page);
+    // Madalas telefonis on vahendid sahtlis (nupp on peidus, kui riba on näha).
+    if (phone && (await page.evaluate(`(() => { const b = document.querySelector('.tool-drawer'); return !!b && !!b.offsetParent && !b.disabled; })()`))) {
+      await click(page, '.tool-drawer');
+      await page.waitForSelector('.tools-modal');
+      yield `laud ${d}: vahendite sahtel`;
+      await closeModal(page);
+    }
     if (await click(page, '.btn-rules')) {
       await page.waitForSelector('.modal');
       yield `laud ${d}: käsiraamat`;
@@ -521,7 +528,8 @@ describe('kontroll leiab vead', () => {
   });
 
   it('telefonis jääb avatud digilugu poolikult vahendite peale (nagu alates päevast 21 oli)', async () => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+    // Lava 818: madalamas telefonis on vahendid sahtlis ja riba pole näha.
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true });
     await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', 'et');`);
     await ctx.addInitScript(MOUNT_JS);
     const page = await ctx.newPage();

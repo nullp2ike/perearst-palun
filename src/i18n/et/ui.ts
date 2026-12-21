@@ -212,6 +212,11 @@ export const ui = {
   'desk.dxChartTitle': 'Lihtsustatud diagnostikatabel',
   'desk.close': 'Sulge',
   'desk.toolNothing': 'midagi erilist ei leia.',
+  'desk.toolDrawer': 'Vahendid',
+  'desk.toolsTitle': 'Läbivaatuse vahendid',
+  'desk.toolMinutes': '+{n} min',
+  'desk.toolNew': 'uus',
+  'desk.toolDrawerNote': 'Vahendid on vasakus sahtlis. Uus täna: {tools}.',
   'desk.phoneRinging': 'Telefon heliseb!',
   'desk.callBeforeLeave': 'Enne kui lähete — telefon heliseb.',
   // Patsient ei ilmu kohale (src/rules/noShow.ts)

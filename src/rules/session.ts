@@ -29,6 +29,12 @@ export const COST = { question: 4, tool: 3, rapidTest: 8, evidence: 3, phone: 10
 export const COUNSEL_FEE = 5;
 /** Kiirtestid: võtavad kauem aega ja on negatiivsed, kui juhtum ei ütle teisiti. */
 const RAPID_NEGATIVE: Partial<Record<Tool, { result: string; fact: string }>> = { kiirtest: FLU_NEGATIVE, streptotest: STREP_NEGATIVE };
+/** Nii mitmest vahendist alates on need madalas telefonis sahtlis (riba oleks kaherealine). */
+export const TOOL_DRAWER_FROM = 5;
+/** Mitu mängu-minutit vahend võtab (kiirtest kauem). */
+export function toolMinutes(tool: Tool): number {
+  return RAPID_NEGATIVE[tool] ? COST.rapidTest : COST.tool;
+}
 /** Mitu lisaküsimust võib ühele patsiendile esitada. */
 export const FOLLOWUP_LIMIT = 1;
 /** Kui kaua telefon heliseb, enne kui kõne jääb vastamata (mängu-minutites). */
@@ -517,12 +523,17 @@ export class DaySession {
     this.paperCard = false;
   }
 
+  /** Kas seda vahendit on praegusel patsiendil juba kasutatud. */
+  hasUsedTool(tool: Tool): boolean {
+    return this.usedTools.has(tool);
+  }
+
   /** Uurimisvahend. `undefined`, kui seda vahendit on sellel patsiendil juba kasutatud (või kui laual on kiri). */
   useTool(tool: Tool): { result?: { result: string; fact?: string } } | undefined {
     if (!this.current || this.message || this.usedTools.has(tool)) return undefined;
     this.usedTools.add(tool);
     const negative = RAPID_NEGATIVE[tool];
-    this.spend(negative ? COST.rapidTest : COST.tool);
+    this.spend(toolMinutes(tool));
     const result = this.current.exam?.[tool] ?? negative;
     if (result?.fact) this.learned.add(result.fact);
     return { result };

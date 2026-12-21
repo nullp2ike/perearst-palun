@@ -8,7 +8,7 @@ import { setRinging, sfx } from '../audio';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { CounselTopic, DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
-import { type Citation, COST, COUNSEL_FEE, DaySession, type DayResult, type Gift, OUT_CALL, type OutCallTo } from '../rules/session';
+import { type Citation, COST, COUNSEL_FEE, DaySession, type DayResult, type Gift, OUT_CALL, type OutCallTo, TOOL_DRAWER_FROM, toolMinutes } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
@@ -89,6 +89,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
             ${day.stamps.map((st) => `<button class="stamp stamp-${st}" data-stamp="${st}" disabled>${esc(STAMP_LABEL[st])}</button>`).join('')}
             <button class="btn btn-next">${esc(t('desk.next'))}</button>
             <button class="btn btn-home hidden">${esc(t('inbox.goHome'))}</button>
+            ${day.tools.length >= TOOL_DRAWER_FROM ? `<button class="tool-drawer" disabled>🧰 <span>${esc(t('desk.toolDrawer'))}</span> <b>${day.tools.length}</b></button>` : ''}
           </div>
         </section>
       </div>`);
@@ -126,12 +127,17 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const homeBtn = $<HTMLButtonElement>('.btn-home');
     const remoteBar = $('.remote-bar');
     const toolsBar = $('.tools');
+    // Madalas telefonis on vahendid (alates viiest) vasakus sahtlis: nupp avab nimekirja ja paberitele jääb ruumi.
+    const drawerBtn = scene.querySelector<HTMLButtonElement>('.tool-drawer');
+    const prevTools = DAYS[day.day - 2]?.tools ?? [];
+    const freshTools = day.tools.filter((tl) => !prevTools.includes(tl));
     const inviteBtn = $<HTMLButtonElement>('.btn-invite');
     /** Laual on kiri: läbivaatuse vahendid asenduvad vastuvõtule kutsumisega. */
     function setRemote(on: boolean) {
       scene.classList.toggle('at-computer', on);
       remoteBar.classList.toggle('hidden', !on);
       toolsBar.classList.toggle('hidden', on);
+      if (drawerBtn) drawerBtn.disabled = true;
     }
     inviteBtn.addEventListener('click', () => {
       if (!current || busy || !ses.isMessage) return;
@@ -194,6 +200,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         inboxEl.parentElement!.toggleAttribute('disabled', !ses.canOpenMessage || !!current || busy);
       }
       waitingBtn?.toggleAttribute('disabled', !ses.canReschedule);
+      if (drawerBtn) drawerBtn.disabled = !current || busy || scene.classList.contains('at-computer');
       listEl.textContent = String(s.listSize);
       if (budgetEl) {
         budgetEl.textContent = fmtMoney(s.budget);
@@ -578,6 +585,40 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         useTool(btn.dataset.tool as Tool);
       });
     });
+
+    drawerBtn?.addEventListener('click', () => {
+      if (!current || busy) return;
+      const wasPaused = paused;
+      paused = true;
+      const m = modal(
+        scene,
+        `<div class="tools-sheet"><h2>🧰 ${esc(t('desk.toolsTitle'))}</h2>
+          <div class="ts-list">${day.tools
+            .map((tl) => {
+              const used = ses.hasUsedTool(tl);
+              return `<button class="btn ts-tool${used ? ' used' : ''}" data-tool="${tl}" ${used ? 'disabled' : ''}><span class="ts-icon">${TOOL_LABEL[tl].icon}</span><span class="ts-name">${esc(TOOL_LABEL[tl].name)}${freshTools.includes(tl) ? ` <i class="ts-new">${esc(t('desk.toolNew'))}</i>` : ''}</span><small>${used ? '✓' : esc(t('desk.toolMinutes', { n: toolMinutes(tl) }))}</small></button>`;
+            })
+            .join('')}</div>
+          <button class="btn btn-close">${esc(t('reschedule.close'))}</button></div>`,
+        'rules-modal tools-modal',
+      );
+      const close = () => {
+        paused = wasPaused;
+        m.close();
+      };
+      m.box.querySelectorAll<HTMLButtonElement>('[data-tool]').forEach((b) =>
+        b.addEventListener('click', () => {
+          close();
+          useTool(b.dataset.tool as Tool);
+        }),
+      );
+      m.box.querySelector('.btn-close')!.addEventListener('click', close);
+    });
+    // Esimesel päeval, kui vahendid on sahtlis, ja iga uue vahendi päeval ütleb õde, kus need on.
+    if (drawerBtn && isMobile() && getComputedStyle(drawerBtn).display !== 'none' && freshTools.length) {
+      drawerBtn.classList.add('ping');
+      say('maie', t('desk.toolDrawerNote', { tools: freshTools.map((tl) => TOOL_LABEL[tl].name).join(', ') }));
+    }
 
     function useTool(tool: Tool) {
       const used = ses.useTool(tool);

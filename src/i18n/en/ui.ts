@@ -213,6 +213,11 @@ export const ui: Record<keyof typeof source, string> = {
   'desk.dxChartTitle': 'Simplified diagnosis chart',
   'desk.close': 'Close',
   'desk.toolNothing': 'nothing unusual.',
+  'desk.toolDrawer': 'Tools',
+  'desk.toolsTitle': 'Examination tools',
+  'desk.toolMinutes': '+{n} min',
+  'desk.toolNew': 'new',
+  'desk.toolDrawerNote': 'The tools are in the left-hand drawer. New today: {tools}.',
   'desk.phoneRinging': 'The phone is ringing!',
   'desk.callBeforeLeave': 'Before you go — the phone’s ringing.',
   // Patient doesn’t show up (src/rules/noShow.ts)

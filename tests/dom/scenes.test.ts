@@ -3,7 +3,7 @@
 // Päevade läbimäng on failides scenes.days*.test.ts ja terve mäng scenes.fullGame.test.ts.
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../../src/content/days';
-import type { DayContent, PatientCase } from '../../src/content/types';
+import type { DayContent, PatientCase, Tool } from '../../src/content/types';
 import { voteEnding } from '../../src/rules/vote';
 import type { DayResult } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
@@ -16,6 +16,8 @@ import { simulate, STRATEGIES } from '../../src/sim/simulate';
 import { LATE_BURNOUT, remoteView } from '../../src/rules/inbox';
 import { clearSave, load, newGame, save, SAVE_KEY } from '../../src/state/gameState';
 import { t } from '../../src/i18n';
+import { TOOL_DRAWER_FROM, toolMinutes } from '../../src/rules/session';
+import { TOOL_LABEL } from '../../src/content/reference';
 import { $, dialogText, pickDx, playDesk, resetStage, root, seated, stamp, useStage, wait } from './play';
 
 useStage();
@@ -45,6 +47,68 @@ describe('lauastseen', () => {
     expect(r.seen).toBe(0);
     expect(r.unseen).toBe(waiting);
     expect(s.flags).toContain('mia_toodud');
+  });
+
+  it('vahendite sahtel: nimekiri näitab aega ja uut vahendit, valik teeb läbivaatuse, kasutatud on märgitud', () => {
+    const day = DAYS.find((d) => d.tools.length >= TOOL_DRAWER_FROM)!;
+    const prev = DAYS[day.day - 2].tools;
+    const s = newGame();
+    s.day = day.day;
+    runDesk(root, s, day, () => 1);
+    const drawer = $<HTMLButtonElement>('.tool-drawer')!;
+    expect(drawer.textContent).toContain(String(day.tools.length));
+    expect(drawer.disabled, 'enne patsienti on sahtel kinni').toBe(true);
+    $('.btn-next')!.click();
+    wait(1900);
+    const c = seated(day, new Set(), s);
+    expect(drawer.disabled).toBe(false);
+    drawer.click();
+    const rows = [...root.querySelectorAll<HTMLButtonElement>('.tools-modal [data-tool]')];
+    expect(rows.map((r) => r.dataset.tool)).toEqual(day.tools);
+    for (const r of rows) expect(!!r.querySelector('.ts-new'), `${r.dataset.tool}: uus`).toBe(!prev.includes(r.dataset.tool as Tool));
+    expect(rows[0].textContent).toContain(`+${toolMinutes(day.tools[0])} min`);
+    const before = s.flags.length;
+    rows[0].click();
+    expect($('.tools-modal')).toBeNull();
+    expect(dialogText()).toContain(TOOL_LABEL[day.tools[0]].name);
+    if (c.exam?.[day.tools[0]]) expect(dialogText()).toContain(c.exam[day.tools[0]]!.result);
+    expect(s.flags.length).toBe(before);
+    drawer.click();
+    const again = $<HTMLButtonElement>(`.tools-modal [data-tool="${day.tools[0]}"]`)!;
+    expect(again.disabled).toBe(true);
+    expect(again.textContent).toContain('✓');
+    $<HTMLButtonElement>('.tools-modal .btn-close')!.click();
+    expect($('.modal-backdrop')).toBeNull();
+  });
+
+  it('telefonis ütleb õde uue vahendi päeval, et vahendid on sahtlis; muul päeval mitte', () => {
+    const first = DAYS.find((d) => d.tools.length >= TOOL_DRAWER_FROM)!;
+    const fresh = first.tools.filter((tl) => !DAYS[first.day - 2].tools.includes(tl));
+    const note = t('desk.toolDrawerNote', { tools: fresh.map((tl) => TOOL_LABEL[tl].name).join(', ') });
+    root.classList.add('mobile');
+    const s = newGame();
+    s.day = first.day;
+    runDesk(root, s, first, () => 1);
+    expect(dialogText()).toContain(note);
+    expect($('.tool-drawer')!.classList.contains('ping')).toBe(true);
+
+    resetStage();
+    root.classList.add('mobile');
+    const next = DAYS[first.day];
+    expect(next.tools).toEqual(first.tools);
+    const s2 = newGame();
+    s2.day = next.day;
+    runDesk(root, s2, next, () => 1);
+    expect(dialogText()).not.toContain(t('desk.toolDrawerNote', { tools: '' }).split(':')[0]);
+    expect($('.tool-drawer')!.classList.contains('ping')).toBe(false);
+  });
+
+  it('vähem kui viie vahendiga päeval sahtlit pole', () => {
+    const day = DAYS.find((d) => d.tools.length < TOOL_DRAWER_FROM)!;
+    const s = newGame();
+    s.day = day.day;
+    runDesk(root, s, day, () => 1);
+    expect($('.tool-drawer')).toBeNull();
   });
 
   it('altkäemaksu ei saa võtta pärast templit (patsient on juba lahkumas)', () => {
