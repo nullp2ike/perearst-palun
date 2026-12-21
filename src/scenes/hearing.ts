@@ -1,6 +1,6 @@
 import { patientSvg } from '../art/patient';
-import { sfx } from '../audio';
-import { SPEAKERS, speaker, type Claim } from '../content/hearing';
+import { babble, hush, sfx, voiceFor } from '../audio';
+import { SPEAKERS, speaker, type Claim, type Speaker } from '../content/hearing';
 import { t } from '../i18n';
 import { HearingSession, type Answer } from '../rules/hearing';
 import { recordLines, tallyVote, voteEnding, VOTE, type VoteTally } from '../rules/vote';
@@ -27,6 +27,9 @@ function changeLine(before: VoteTally, after: VoteTally, held: '' | 'attack' | '
 }
 
 /** Riigikogu kuulamine ja hääletus. Tagastab lõpu id. */
+/** Komisjoni liikme hääl: nimest ja välimusest, nagu patsientidel. */
+const voiceOf = (sp: Speaker) => voiceFor(sp.name, sp.look);
+
 export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState) => void = () => {}): Promise<string> {
   const ses = new HearingSession(s);
   return new Promise((resolve) => {
@@ -134,6 +137,8 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       speech.classList.toggle('counter', !!c.counter);
       const banner = c.attack ? `<div class="hr-attack">${esc(t('hearing.attack'))}</div>` : c.counter ? `<div class="hr-counter">${esc(t('hearing.counter'))}</div>` : '';
       speech.innerHTML = `${banner}<div class="hr-who"><b>${esc(sp.name)}</b> · ${esc(sp.role)}</div><p>${esc(c.text)}</p>`;
+      hush();
+      babble(c.text, voiceOf(sp));
       reply.innerHTML = '';
       nextBtn.classList.add('hidden');
       silentBtn.classList.remove('hidden');
@@ -165,6 +170,9 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       const own = res.outcome === 'refuted' && a.kind === 'witness' ? WITNESSES.find((w) => w.id === a.id)?.replyFor?.(c.id, s) : undefined;
       const narrated = own !== undefined || !!c.narrated;
       const said = esc(own ?? (res.outcome === 'refuted' ? c.onRefuted : c.onSilent));
+      hush();
+      // Jutustaja (nt rõdul tõusvad patsiendid) ei räägi; muidu vastab väite esitaja ise.
+      if (!narrated) babble(own ?? (res.outcome === 'refuted' ? c.onRefuted : c.onSilent), voiceOf(sp));
       reply.innerHTML = `<div class="hr-line ${res.outcome}${narrated ? ' narrated' : ''}">${narrated ? said : `<b>${esc(sp.name)}:</b> ${said}`}</div>${countChange(before, kindOf(c))}`;
       renderCards();
       nextBtn.textContent = ses.done ? t('hearing.toVote') : t('hearing.next');
@@ -188,6 +196,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
     nextBtn.addEventListener('click', (e) => !doubled(e) && (ses.done ? showVote() : renderClaim()));
 
     function showVote() {
+      hush();
       // Sama arv, mis häältelugejal viimase vastuse järel.
       const v = tallyVote(s, ses.result());
       sfx('gavel');
@@ -309,6 +318,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       $('.hr-progress').textContent = '';
       speech.classList.remove('attack', 'counter');
       speech.innerHTML = `<div class="hr-who"><b>${esc(chair.name)}</b> · ${esc(chair.role)}</div><p>${esc(t('hearing.record.text'))} ${esc(t('hearing.record.forecast', { n: VOTE.listBase }))}</p>`;
+      babble(t('hearing.record.text'), voiceOf(chair));
       reply.innerHTML = lines.length
         ? `<div class="hr-record">${lines.map((l) => `<div class="hr-delta ${l.votes > 0 ? 'up' : 'down'}"><b>${signed(l.votes)}</b> ${esc(l.reason)}</div>`).join('')}</div>`
         : `<div class="hr-record"><div class="hr-delta">${esc(t('hearing.record.empty'))}</div></div>`;

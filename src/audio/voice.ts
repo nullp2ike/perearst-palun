@@ -3,7 +3,7 @@
 // kaks inimest kõlavad veidi erinevalt. Meeleolu muudab tempot ja kõrgust nagu portreel näol,
 // seega ei anna hääl midagi rohkem ära kui nägu (vt content/moods.ts).
 import type { Look, Mood } from '../content/types';
-import { getBuses, voiceOn } from './engine';
+import { duckMusic, getBuses, releaseMusic, voiceOn } from './engine';
 
 export interface Voice {
   /** Põhitoon hertsides. */
@@ -90,6 +90,10 @@ export function voiceFor(name: string, look?: Pick<Look, 'age' | 'sex'>, mood?: 
   return v;
 }
 
+/** Õde Maie: sama hääl laua taga, telefonis ja kõnedes. Asendusõde (agentuurist) kõlab teisiti. */
+export const MAIE_VOICE = (): Voice => voiceFor('Maie', { age: 'kesk', sex: 'N' });
+export const AGENCY_NURSE_VOICE = (): Voice => voiceFor('Agentuuri õde', { age: 'noor', sex: 'N' });
+
 /** Helistaja eesnimi kõne pealkirjast: „Kertu Ploom, Lõuna Kaja" → Kertu, „Õde Maie (koputab uksele)" → Maie, „Dr Leida (…)" → Leida. */
 export function callerName(caller: string): string {
   const head = caller.split(/[,(·]/)[0].trim().split(/\s+/);
@@ -172,6 +176,7 @@ export function babble(text: string, v: Voice): void {
   const last = sy.at(-1)!;
   const end = t0 + last.at + last.dur + 0.08;
   freeAt = end + 0.12;
+  duckMusic(t0, end);
   const out = ctx.createGain();
   out.gain.value = v.level;
   let dest: AudioNode = b.voice;
@@ -270,6 +275,7 @@ function noiseBuffer(ctx: BaseAudioContext): AudioBuffer {
 export function hush(): void {
   const b = getBuses();
   freeAt = 0;
+  if (active.size) releaseMusic();
   for (const g of active) {
     if (b) g.gain.setTargetAtTime(0, b.ctx.currentTime, 0.02);
     setTimeout(() => g.disconnect(), 120);

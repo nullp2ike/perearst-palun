@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { babble, callerName, hush, MAX_SYLLABLES, syllables, voiceFor } from '../src/audio/voice';
+import { AGENCY_NURSE_VOICE, babble, callerName, hush, MAIE_VOICE, MAX_SYLLABLES, syllables, voiceFor } from '../src/audio/voice';
+import { SPEAKERS } from '../src/content/hearing';
 import { DAYS } from '../src/content/days/index';
 import { moodOf } from '../src/content/moods';
 
@@ -48,6 +49,13 @@ describe('patsientide hääled', () => {
     const s = syllables('Tere, doktor.', v);
     // Koma järel on paus.
     expect(s[2].at - s[1].at).toBeGreaterThan(s[1].dur * 1.5);
+  });
+
+  it('Maie, asendusõde ja kuulamise kõnelejad räägivad igaüks oma häälega', () => {
+    expect(MAIE_VOICE()).toEqual(voiceFor('Maie', { age: 'kesk', sex: 'N' }));
+    expect(AGENCY_NURSE_VOICE()).not.toEqual(MAIE_VOICE());
+    const keys = SPEAKERS.map((sp) => JSON.stringify(voiceFor(sp.name, sp.look)));
+    expect(new Set(keys).size).toBe(SPEAKERS.length);
   });
 
   it('helistaja hääl tuleb eesnimest', () => {

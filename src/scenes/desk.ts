@@ -4,7 +4,8 @@ import { soundButton } from './sound';
 import { patientSvg } from '../art/patient';
 import { inspectorSvg } from '../art/inspector';
 import { giftArt } from '../art/gifts';
-import { babble, callerName, hush, setRinging, sfx, voiceFor } from '../audio';
+import { AGENCY_NURSE_VOICE, babble, callerName, getBuses, hush, MAIE_VOICE, setRinging, sfx, voiceFor, voiceOn, type Voice } from '../audio';
+import { Typewriter, typingAllowed } from '../typewriter';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { CounselTopic, DayContent, Diagnosis, Document, Mood, PatientCase, Stamp, Tool } from '../content/types';
@@ -238,6 +239,15 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const cap = turnTop && dialog.contains(turnTop) ? topIn(turnTop) - 6 : bottom;
       dialog.scrollTop = Math.max(dialog.scrollTop, Math.min(bottom, cap));
     }
+    /** Rääkijate jutt tähthaaval; puudutus või klahv näitab kogu jutu kohe. */
+    const speech = new Typewriter();
+    scene.addEventListener('pointerdown', () => speech.finish(), true);
+    scene.addEventListener('keydown', () => speech.finish(), true);
+    /** Jutt katkeb (patsient lahkub, päev lõpeb): hääl vaikib, pooleli read on kohe täies pikkuses. */
+    const stopTalk = () => {
+      speech.finish();
+      hush();
+    };
     function say(who: 'arst' | 'patsient' | 'süsteem' | 'maie', text: string, fact?: string, factLabel?: string, speaker?: string, translation?: string) {
       const label = speaker && speaker[0].toUpperCase() + speaker.slice(1);
       const name = label ?? { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: maieLeft ? t('desk.agencyNurse') : t('desk.nurse') }[who];
@@ -256,8 +266,16 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const ask = dialog.querySelector<HTMLElement>('.btn-translate');
       if (ask) dialog.appendChild(ask);
       reveal(ask ?? line);
-      // Patsient (või saatja) räägib oma häälega: pobin teksti täishäälikute järgi.
-      if (who === 'patsient' && current) babble(text, speaker ? voiceFor(speaker) : voiceFor(current.name, current.look, talkMood ?? moodOf(current)));
+      // Patsient (või saatja) ja õde räägivad oma häälega: pobin teksti täishäälikute järgi.
+      const voice: Voice | undefined =
+        who === 'patsient' && current ? (speaker ? voiceFor(speaker) : voiceFor(current.name, current.look, talkMood ?? moodOf(current)))
+        : who === 'maie' ? (maieLeft ? AGENCY_NURSE_VOICE() : MAIE_VOICE())
+        : undefined;
+      if (!voice) return;
+      // Kui hääled kõlavad, ilmub rääkija jutt tähthaaval ja hääl algab koos reaga; read tulevad järjest.
+      if (!typingAllowed(voiceOn() && !!getBuses())) return babble(text, voice);
+      const follow = () => reveal(dialog.querySelector<HTMLElement>('.btn-translate') ?? line);
+      speech.add(line, { skip: 'b, .tr', onStart: () => babble(text, voice), onStep: follow, onDone: follow });
     }
 
     /** Tõlkeabi: seni näeb mängija võõrkeelset juttu ainult originaalis. */
@@ -717,7 +735,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     /** Kutsutud, aga kedagi ei tule: õde selgitab ja järjekord liigub edasi. */
     function noShow({ patient, reason }: NoShow) {
       busy = true;
-      hush();
+      stopTalk();
       dialog.innerHTML = '';
       nameplate.textContent = t('noshow.nameplate', { name: patient.name });
       say('süsteem', t('noshow.nobody', { name: patient.name }));
@@ -734,7 +752,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (missing) return noShow(missing);
       const arrival = ses.next()!;
       current = arrival.patient;
-      hush();
+      stopTalk();
       talkMood = undefined;
       setRemote(false);
       followBox.classList.add('hidden');
@@ -1118,7 +1136,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const wasMessage = ses.isMessage;
       sfx('stamp');
       // Pooleli jutt katkeb: patsient vastab otsusele oma reaktsiooniga.
-      hush();
+      stopTalk();
       talkMood = reactionTo(stamp, c);
       const { overBudget, ownCost, vaccine, citation: cite, invited, condition, confessions = [] } = ses.decide(stamp, dx);
       if (invited) flash(scene, t('inbox.invited'), 'neutral');
@@ -1209,7 +1227,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     function finish() {
       finished = true;
       setRinging(false);
-      hush();
+      stopTalk();
       cancelAnimationFrame(raf);
       window.removeEventListener('stage-resize', onStageResize);
       const result = ses.finish();

@@ -70,6 +70,8 @@ export interface Buses {
   music: GainNode;
   sfx: GainNode;
   voice: GainNode;
+  /** Muusika vaigistus jutu ajaks (vt `duckMusic`): muusika → duck → väljund. Sätete valjus jääb `music` kanalile. */
+  duck: GainNode;
   /** Muusika kaja (pehmendab sünteesitud pille). */
   reverb: GainNode;
 }
@@ -85,6 +87,36 @@ function applyLevels(): void {
   buses.music.gain.setTargetAtTime(gain('music') * sceneLevel, now, 0.3);
   buses.sfx.gain.setTargetAtTime(gain('sfx'), now, 0.05);
   buses.voice.gain.setTargetAtTime(gain('voice'), now, 0.05);
+}
+
+/** Kui palju muusika jutu ajal vaikseks jääb (1 = üldse mitte). */
+export const DUCK = 0.5;
+let duckFrom = 0;
+let duckUntil = 0;
+
+/**
+ * Muusika vaibub, kui keegi räägib ajal `from`…`until` (AudioContexti ajas), ja tõuseb pärast vaikselt tagasi.
+ * Järjest räägitud lausete vahel muusika üles ei hüppa: pikendame sama vaibumist.
+ */
+export function duckMusic(from: number, until: number): void {
+  if (!buses) return;
+  const g = buses.duck.gain;
+  const now = buses.ctx.currentTime;
+  // Uus jutuplokk, kui eelmine lõppes ammu; muidu sama ploki pikendus.
+  if (from > duckUntil + 0.6 || duckUntil < now) duckFrom = from;
+  duckUntil = Math.max(duckUntil, until);
+  g.cancelScheduledValues(now);
+  g.setTargetAtTime(DUCK, Math.max(now, duckFrom - 0.05), 0.06);
+  g.setTargetAtTime(1, duckUntil, 0.35);
+}
+
+/** Jutt katkes: muusika tõuseb kohe tagasi. */
+export function releaseMusic(): void {
+  if (!buses) return;
+  const now = buses.ctx.currentTime;
+  duckUntil = 0;
+  buses.duck.gain.cancelScheduledValues(now);
+  buses.duck.gain.setTargetAtTime(1, now, 0.2);
 }
 
 export function setSceneLevel(level: number): void {
@@ -117,7 +149,9 @@ function create(): Buses | null {
   const voice = ctx.createGain();
   sfx.gain.value = 0;
   voice.gain.value = 0;
-  music.connect(comp);
+  const duck = ctx.createGain();
+  music.connect(duck);
+  duck.connect(comp);
   sfx.connect(comp);
   voice.connect(comp);
   const conv = ctx.createConvolver();
@@ -126,7 +160,7 @@ function create(): Buses | null {
   reverb.gain.value = 0.28;
   reverb.connect(conv);
   conv.connect(music);
-  buses = { ctx, music, sfx, voice, reverb };
+  buses = { ctx, music, sfx, voice, duck, reverb };
   applyLevels();
   return buses;
 }

@@ -1220,3 +1220,6 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
   .mobile.big-text .doc-plain .doc-title { font-size: 10px; }
   .mobile.big-text .doc-plain .df-l { font-size: 9px; }
 }
+
+/* Jutt tähthaaval (src/typewriter.ts): järjekorras ootav rida ilmub alles oma korral. */
+.typing-wait { display: none !important; }
