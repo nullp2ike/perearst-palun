@@ -57,6 +57,7 @@ export const ui = {
   'debug.hint': 'Mängustiil mängib valitud päevani kõik eelnevad päevad läbi; siis saad seisu muuta ja jätkata.',
   'debug.presetAll': '⭐ Kõik tõendid ja tunnistajad',
   'debug.reset': '↺ Vaikimisi',
+  'debug.screen': '📐 Ekraani mõõtmine',
   'debug.ended': '⚠ Selle mängustiiliga lõppes mäng päeval {day}: „{ending}". Testmäng jätkub sellest seisust.',
   'debug.hearingHave': 'Kuulamisel: {ev}/{evAll} tõendit, {wi}/{wiAll} tunnistajat, {claims} väidet, algseis {votes} häält.',
   'debug.mode': 'Alusta',

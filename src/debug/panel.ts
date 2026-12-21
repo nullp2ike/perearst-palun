@@ -26,6 +26,7 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
     <div class="dbg-presets">
       <button type="button" class="btn btn-small dbg-preset">${esc(t('debug.presetAll'))}</button>
       <button type="button" class="btn btn-small dbg-reset">${esc(t('debug.reset'))}</button>
+      <button type="button" class="btn btn-small dbg-screen">${esc(t('debug.screen'))}</button>
     </div>
     <div class="dbg-grid">
       <label>${esc(t('debug.mode'))}
@@ -143,6 +144,7 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
   body.addEventListener('change', refresh);
   refresh();
 
+  body.querySelector('.dbg-screen')!.addEventListener('click', () => void import('./screen').then((m) => m.openScreenCheck()));
   body.querySelector('.dbg-preset')!.addEventListener('click', () => fill(allEvidencePreset()));
   body.querySelector('.dbg-reset')!.addEventListener('click', () => {
     localStorage.removeItem(LAST_KEY);

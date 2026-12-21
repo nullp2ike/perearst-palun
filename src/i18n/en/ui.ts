@@ -58,6 +58,7 @@ export const ui: Record<keyof typeof source, string> = {
   'debug.hint': 'The play style plays through every day before the chosen one; then you can change the state and carry on.',
   'debug.presetAll': '⭐ All evidence and witnesses',
   'debug.reset': '↺ Defaults',
+  'debug.screen': '📐 Screen check',
   'debug.ended': '⚠ With this play style the game ended on day {day}: “{ending}”. The test game carries on from that state.',
   'debug.hearingHave': 'At the hearing: {ev}/{evAll} documents, {wi}/{wiAll} witnesses, {claims} claims, starting at {votes} votes.',
   'debug.mode': 'Start',
