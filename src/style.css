@@ -16,9 +16,12 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #1f2622; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-/* iOS 26 Safari hägustab lehe ülaserva oleku riba all. Kitsas fikseeritud riba ülaservas paneb Safari kasutama
-   selle värvi (nagu fikseeritud päis) ja ülariba jääb teravaks. */
-#safe-top { display: none; position: fixed; top: 0; left: 0; right: 0; height: 2px; background: #557a66; z-index: 5; pointer-events: none; }
+/* iOS 26 hägustab kõike, mis jääb kella ja aku ikoonide (oleku riba) alla, nii Safaris kui avaekraanilt avatud mängus.
+   Lava jääb sellest alast välja (main.ts `fit` loeb ala kõrguse #safe-probe'ist) ja ala katab ühevärviline riba stseeni
+   värvis: hägustada pole midagi. Kus ala pole (Android, arvuti), jääb 2 px riba, mille värvi Safari kasutab. */
+:root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+#safe-probe { position: fixed; top: 0; left: 0; width: 0; height: 0; padding: var(--safe-top) 0 var(--safe-bottom); visibility: hidden; pointer-events: none; }
+#safe-top { display: none; position: fixed; top: 0; left: 0; right: 0; height: max(2px, var(--safe-top)); background: #557a66; z-index: 5; pointer-events: none; }
 @media (orientation: portrait) and (max-width: 900px) { #safe-top { display: block; } }
 /* Riba värv käib stseeniga kaasas, muidu jääb tumeda õhtu kohale roheline triip. */
 body:has(.scene.title) #safe-top { background: #6f9a83; }

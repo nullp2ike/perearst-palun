@@ -34,7 +34,10 @@ let scale = 1;
 /** Püstine telefon → kitsas „mobile" lava; muidu laud 1280×760. */
 function fit() {
   const vw = window.innerWidth;
-  const vh = window.innerHeight;
+  // iPhone: oleku riba (kell, aku) ja koduriba alune ala jääb lavast välja (vt #safe-top style.css-is).
+  const safe = getComputedStyle(document.getElementById('safe-probe')!);
+  const top = parseFloat(safe.paddingTop) || 0;
+  const vh = window.innerHeight - top - (parseFloat(safe.paddingBottom) || 0);
   // Kitsas ja püstine ekraan (telefon, ka tahvel püsti) saab püstise lava; laiad ekraanid laua.
   const mobile = (vw < 760 && vh >= vw) || vh > vw * 1.15;
   const changed = stage.classList.contains('mobile') !== mobile;
@@ -48,6 +51,7 @@ function fit() {
   stage.style.width = `${w}px`;
   stage.style.height = `${h}px`;
   scale = Math.min(vw / w, vh / h);
+  stage.style.top = `${top + vh / 2}px`;
   stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
   // Lava kuju muutus (aken kitsamaks, tahvel pööratud): laud paigutab paberid ümber.
   window.dispatchEvent(new CustomEvent('stage-resize', { detail: { layoutChanged: changed } }));
