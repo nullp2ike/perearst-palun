@@ -140,7 +140,9 @@ and difficulty should rise later, so judge balance per phase, not by whether pla
 how many endings each player reaches over 300 runs, and how the characters' stories end.
 Add a player to `STRATEGIES` to test a new idea.
 
-To play from a given day, open the game with `?paev=N` (e.g. `?paev=8`): it starts from the simulated "perfect, activist" state after days 1…N−1 and never writes or clears the save.
+To play from a given day, open the game with `?paev=N` (e.g. `?paev=8`): it starts from the simulated "perfect, activist" state after days 1…N−1 and never writes or clears the save. Add `&kone=K` to ring that day's K-th call (in `day.calls` order, from 1) as soon as the desk opens, whatever its time or flag conditions (`src/debug/testCall.ts`). The tester options on the title screen have the same choice for the chosen day.
+
+The layout checks ring every call in the game, one after another, in every screen shape and both languages, and check the call and its longest reply (`walkCalls` in `tests/layout/screens.layout.ts`). Their answers have no effect there (`ringTestCalls(calls, true)`). A new call needs nothing extra.
 
 For more control, open **🛠 Testija valikud** under "Uus mäng" on the title screen (`src/debug/`, loaded only when opened). It starts from any day, from the hearing, or from any ending. You can pick which simulator strategy and seed play the earlier days, force a morning audit, override money, burnout, audit risk, list size, fund, evidence, allies and vaccines, and add or remove flags (suggestions list every flag the content uses). Test games are not saved unless "Salvesta mäng" is ticked. The last choices are remembered in the browser.
 

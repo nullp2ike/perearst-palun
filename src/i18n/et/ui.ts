@@ -43,6 +43,8 @@ export const ui = {
   'debug.mode.hearing': 'kuulamisest',
   'debug.mode.ending': 'lõpust',
   'debug.day': 'Päev',
+  'debug.call': 'Päeva kõne heliseb kohe',
+  'debug.callNone': '— kõned tulevad oma ajal —',
   'debug.ending': 'Lõpp',
   'debug.strategy': 'Eelnevate päevade mängustiil',
   'debug.seed': 'Seeme',

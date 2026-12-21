@@ -776,6 +776,23 @@ export class DaySession {
     return reply;
   }
 
+  /**
+   * Testimiseks (vt debug/testCall.ts): need kõned helisevad kohe järjest, kellaajast ja tingimustest hoolimata.
+   * `harmless`: vastustel pole mõju (ei raha, lippe, lõppu ega lahkumist), tekst ja vastused on samad.
+   */
+  ringTestCalls(calls: PhoneCall[], harmless = false): void {
+    const copies = calls.map((c) => ({
+      ...c,
+      atMinute: 0,
+      ifFlag: undefined,
+      ifNotFlag: undefined,
+      ifIdle: undefined,
+      ...(harmless ? { options: c.options.map((o) => ({ label: o.label, reply: o.reply })), ignore: { note: c.ignore.note } } : {}),
+    }));
+    const rest = this.calls.filter((c) => !calls.includes(c));
+    this.calls.splice(0, this.calls.length, ...copies, ...rest);
+  }
+
   /** Võtab heliseva telefoni vastu (laud peatab kella, kuni mängija valib vastuse). */
   pickUp(): PhoneCall | undefined {
     const call = this.ringing?.call;

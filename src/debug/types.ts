@@ -18,6 +18,8 @@ export interface DebugStart {
   /** Mäng salvestatakse (asendab olemasoleva salvestuse) — „Jätka" töötab ka pärast lehe uuesti laadimist. */
   save: boolean;
   ending?: string;
+  /** Päeva kõne (alates 1-st), mis heliseb kohe laua avamisel; puudub = kõned tulevad oma ajal. */
+  call?: number;
   /** Näitajad, mis kirjutatakse üle (tühi = simulatsiooni väärtus). */
   set: Partial<Record<DebugStat, number>>;
   addFlags: string[];

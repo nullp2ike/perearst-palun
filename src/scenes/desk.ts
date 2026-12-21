@@ -1,4 +1,5 @@
 import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, deskTopSvg, diplomaSvg } from '../art/cabinet';
+import { takeTestCalls } from '../debug/testCall';
 import { soundButton } from './sound';
 import { patientSvg } from '../art/patient';
 import { inspectorSvg } from '../art/inspector';
@@ -30,6 +31,8 @@ let rulebookFilter = 'tana';
 export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getScale: () => number): Promise<DayResult> {
   return new Promise((resolve) => {
     const ses = new DaySession(s, day);
+    const test = takeTestCalls();
+    if (test) ses.ringTestCalls(test.calls, test.harmless);
     const { queue, inbox } = ses;
     let paused = false;
     let current: PatientCase | null = null;

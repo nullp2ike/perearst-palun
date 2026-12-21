@@ -44,6 +44,8 @@ export const ui: Record<keyof typeof source, string> = {
   'debug.mode.hearing': 'from the hearing',
   'debug.mode.ending': 'from the ending',
   'debug.day': 'Day',
+  'debug.call': 'Ring a call straight away',
+  'debug.callNone': '— calls come at their own time —',
   'debug.ending': 'Ending',
   'debug.strategy': 'Play style for earlier days',
   'debug.seed': 'Seed',

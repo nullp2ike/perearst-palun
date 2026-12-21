@@ -31,6 +31,9 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
       <label data-for="day ending">${esc(t('debug.day'))}
         <select data-k="day">${DAYS.map((d) => `<option value="${d.day}" ${d.day === (last.day ?? 1) ? 'selected' : ''}>${d.day} · ${esc(d.weekday)} ${d.date.slice(8, 10)}.${d.date.slice(5, 7)}.</option>`).join('')}</select>
       </label>
+      <label data-for="day" class="dbg-wide">${esc(t('debug.call'))}
+        <select data-k="call"></select>
+      </label>
       <label data-for="ending">${esc(t('debug.ending'))}
         <select data-k="ending">${Object.entries(ENDINGS).map(([id, e]) => `<option value="${id}" ${id === last.ending ? 'selected' : ''}>${esc(e.title)} (${id})</option>`).join('')}</select>
       </label>
@@ -63,6 +66,16 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
   };
   q('mode').addEventListener('change', sync);
   sync();
+  // Kõnede valik sõltub päevast: kellaaeg · helistaja · teema.
+  const fillCalls = (keep?: number) => {
+    const d = DAYS[Number(q<HTMLSelectElement>('day').value) - 1];
+    const clock = (m: number) => `${String(8 + Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    q<HTMLSelectElement>('call').innerHTML =
+      `<option value="">${esc(t('debug.callNone'))}</option>` +
+      d.calls.map((c, i) => `<option value="${i + 1}" ${keep === i + 1 ? 'selected' : ''}>${clock(c.atMinute)} · ${esc(c.caller)} · ${esc(c.topic.length > 60 ? `${c.topic.slice(0, 59)}…` : c.topic)}</option>`).join('');
+  };
+  fillCalls(last.call);
+  q('day').addEventListener('change', () => fillCalls());
 
   body.querySelector('.btn-debug-start')!.addEventListener('click', () => {
     const set: DebugStart['set'] = {};
@@ -74,6 +87,7 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
       mode: q<HTMLSelectElement>('mode').value as DebugMode,
       day: Number(q<HTMLSelectElement>('day').value),
       ending: q<HTMLSelectElement>('ending').value,
+      call: Number(q<HTMLSelectElement>('call').value) || undefined,
       strategy: q<HTMLSelectElement>('strategy').value,
       seed: Number(q<HTMLInputElement>('seed').value) || 1,
       audit: q<HTMLInputElement>('audit').checked,

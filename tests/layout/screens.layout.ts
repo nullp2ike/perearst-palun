@@ -106,7 +106,21 @@ window.__mount = async (kind, n) => {
     s.auditRisk = Math.max(s.auditRisk, 50);
     return void (await m('/src/scenes/audit.ts')).runAudit(stage, s);
   }
+  if (kind === 'calls') {
+    // Kõik mängu kõned helisevad üksteise järel (vastustel pole mõju), laud on lihtsa päeva oma.
+    const { setTestCalls } = await m('/src/debug/testCall.ts');
+    setTestCalls(DAYS.flatMap((d) => d.calls), true);
+    return void (await m('/src/scenes/desk.ts')).runDesk(stage, await before(2), DAYS[1], scale);
+  }
   throw new Error('tundmatu stseen: ' + kind);
+};
+// Kõned järjekorras, nagu 'calls' neid helistab: päev/number ja kõige pikema vastusega valik (see kontrollitakse).
+window.__calls = async () => {
+  const { DAYS } = await import(new URL('/src/content/days/index.ts', location.href).href);
+  return DAYS.flatMap((d) => d.calls.map((c, i) => ({
+    id: d.day + '/' + (i + 1),
+    longest: c.options.reduce((b, o, j) => (o.reply.length > c.options[b].reply.length ? j : b), 0),
+  })));
 };
 window.__endings = async () => Object.keys((await import(new URL('/src/content/endings.ts', location.href).href)).ENDINGS);
 // Lõpufilmide paigutus on kõigil sama (pilt, tekst, punktid, nupp) ja pilti ennast kontroll ei vaata.
@@ -301,6 +315,24 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
   if (await click(page, '.au-opt, .au-admit')) yield 'audit: vastus';
 }
 
+/** Kõik sissetulevad kõned: kõne ise vastusevalikutega ja kõige pikem vastus koos „Pane toru ära" nupuga. */
+async function* walkCalls(page: Page): AsyncGenerator<string> {
+  const calls = (await page.evaluate('window.__calls()')) as { id: string; longest: number }[];
+  await mount(page, 'calls');
+  await page.waitForSelector('.desk-scene', { state: 'attached' });
+  for (const c of calls) {
+    await page.waitForSelector('.phone.ringing', { state: 'attached', timeout: 8000 });
+    await click(page, '.phone');
+    await page.waitForSelector('.modal .call-opts [data-i]', { state: 'attached' });
+    yield `kõne ${c.id}`;
+    await click(page, `.modal .call-opts [data-i="${c.longest}"]`);
+    await page.waitForSelector('.modal .call-reply', { state: 'attached' });
+    yield `kõne ${c.id}: vastus`;
+    await click(page, '.modal .btn-hang');
+    await page.waitForFunction(`!document.querySelector('.modal-backdrop')`, null, { timeout: 5000 });
+  }
+}
+
 /** Kontroll ise: meelega katki tehtud paigutus peab vea andma, muidu ei tähenda roheline tulemus midagi. */
 describe('kontroll leiab vead', () => {
   const broken = async (css: string) => {
@@ -424,6 +456,39 @@ describe.concurrent('paigutus: miski ei jää lõigatuks ega kättesaamatuks', (
         }
         expect(errors, 'lehel tekkinud vead').toEqual([]);
         expect(screens, 'läbi käidud ekraanid').toBeGreaterThan(50);
+        expect(problems, `${problems.length} paigutuse viga`).toEqual([]);
+      });
+});
+
+describe.concurrent('paigutus: kõik kõned mahuvad', () => {
+  for (const layout of WALKED)
+    for (const lang of LANGS)
+      it(`kõned: ${layout.name}, ${lang}`, async () => {
+        const phone = layout.w < 760;
+        const ctx = await browser.newContext({ viewport: { width: layout.w, height: layout.h }, hasTouch: phone, isMobile: phone, deviceScaleFactor: 1 });
+        await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', ${JSON.stringify(lang)});`);
+        await ctx.addInitScript(MOUNT_JS);
+        const page = await ctx.newPage();
+        const errors: string[] = [];
+        page.on('pageerror', (e) => errors.push(e.message));
+        const problems: string[] = [];
+        let screens = 0;
+        let total = 0;
+        try {
+          await page.goto(base);
+          await page.waitForSelector('.scene.title .btn-new');
+          total = ((await page.evaluate('window.__calls()')) as unknown[]).length;
+          for await (const screen of walkCalls(page)) {
+            screens++;
+            await settle(page);
+            for (const p of await page.evaluate(probe, ALLOW)) problems.push(`${screen} · ${p}`);
+          }
+        } finally {
+          await ctx.close();
+        }
+        expect(errors, 'lehel tekkinud vead').toEqual([]);
+        expect(total, 'mängu kõned').toBeGreaterThan(40);
+        expect(screens, 'kontrollitud seisud: iga kõne ja selle vastus').toBe(2 * total);
         expect(problems, `${problems.length} paigutuse viga`).toEqual([]);
       });
 });

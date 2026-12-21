@@ -16,6 +16,7 @@ import { clearSave, clearSnapshots, load, newGame, randomSeed, restoreSnapshot, 
 import { hasChosenLocale, localeTag, t } from './i18n';
 import { runLanguagePick } from './scenes/language';
 import type { DebugStart } from './debug/types';
+import { dayCall, setTestCalls } from './debug/testCall';
 import { dayStyle, initAudio, music, sfx } from './audio';
 import { ENDINGS } from './content/endings';
 
@@ -173,8 +174,13 @@ async function previewAudit() {
   history.replaceState(null, '', location.pathname);
 }
 
-/** `?paev=N`: hoolika mängija simuleeritud seis päevade 1…N−1 järel, mäng jätkub päevast N. Salvestust ei puututa. */
-async function previewDay(n: number) {
+/**
+ * `?paev=N`: hoolika mängija simuleeritud seis päevade 1…N−1 järel, mäng jätkub päevast N. Salvestust ei puututa.
+ * `&kone=K`: päeva K-s kõne heliseb kohe laua avamisel (kellaajast ja tingimustest hoolimata).
+ */
+async function previewDay(n: number, call?: number) {
+  const ring = call !== undefined ? dayCall(DAYS[n - 1].calls, call) : undefined;
+  if (ring) setTestCalls([ring]);
   const { simulate, STRATEGIES } = await import('./sim/simulate');
   const s = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, activist'))!, 1, { days: n - 1 }).state;
   s.day = n;
@@ -197,6 +203,8 @@ async function playDebug(o: DebugStart) {
     return runEnding(stage, o.ending ?? 'jatkub', s);
   }
   if (o.mode === 'hearing') s.day = DAYS.length + 1;
+  const ring = o.mode === 'day' && o.call ? dayCall(DAYS[s.day - 1].calls, o.call) : undefined;
+  if (ring) setTestCalls([ring]);
   await play(s, o.save);
 }
 
@@ -219,7 +227,7 @@ async function main() {
   if (params.has('kuulamine')) await previewHearing();
   if (params.has('audit')) await previewAudit();
   const day = Number(params.get('paev'));
-  if (day >= 1 && day <= DAYS.length) await previewDay(day);
+  if (day >= 1 && day <= DAYS.length) await previewDay(day, params.has('kone') ? Number(params.get('kone')) : undefined);
   // Esimesel käivitusel küsitakse keelt (vahetus laeb lehe uuesti, siis seda enam ei küsita).
   if (!hasChosenLocale()) await runLanguagePick(stage);
   for (;;) {
