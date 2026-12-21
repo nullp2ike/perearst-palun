@@ -22,6 +22,7 @@ import { type RuleTopic, TOPIC_ORDER, topicLabel, topicsOf } from '../content/ru
 import type { GameState } from '../state/gameState';
 import { bringToFront, clockWords, el, esc, fmtClock, fmtMoney, fmtDate, isMobile, makeDraggable, modal, SIDEWAYS_QUERY } from '../ui';
 import { t } from '../i18n';
+import { bigText } from '../textSize';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
 
@@ -941,8 +942,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       // Telefonis on parema veeru kohal telefon ja digiloo nupp (vt docSpot).
       const minTop = isMobile() && node.offsetLeft > surface.clientWidth / 2 - 10 ? 56 : 4;
       // Väga madal laud (320 px telefon): paber, mis riba kohale ei mahu, läheb tihedamaks (silt ja väärtus ühel real).
-      node.classList.remove('doc-tight');
+      node.classList.remove('doc-tight', 'doc-plain');
       if (node.offsetHeight > limit - minTop) node.classList.add('doc-tight');
+      // Suur kiri: paber, mis ka tihedana ei mahu, saab tavalise suurusega kirja (vt style.css „Suur kiri").
+      if (node.offsetHeight > limit - minTop && bigText()) node.classList.add('doc-plain');
       if (node.offsetTop + node.offsetHeight > limit) node.style.top = `${Math.max(minTop, Math.floor(limit - node.offsetHeight))}px`;
     }
 

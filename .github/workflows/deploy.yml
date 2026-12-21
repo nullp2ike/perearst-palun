@@ -25,22 +25,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      # Paigutuse kontroll päris brauseris: lõigatud või kättesaamatu tekst peatab avaldamise.
-      # --with-deps teeb apt-get update'i; masina Microsofti paketiallikas vastab vahel 403 ja kogu paigaldus kukub.
-      # Brauserid seda ei vaja: allikas eemaldatakse ja muude tõrgete korral proovitakse veel kord.
-      - run: |
-          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
-          npx playwright install --with-deps chromium || (sleep 30 && npx playwright install --with-deps chromium)
-      - run: npm run test:layout
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
-  # Sama kontroll Safari mootoriga (iPhone'i brauser), ehitusega samal ajal: kolm telefoni kuju mõlemas keeles.
-  # Kõik kujud WebKitis: töövoog „Layout checks in WebKit" (checks.yml).
-  webkit:
+  # Paigutuse kontroll päris brauseris: lõigatud või kättesaamatu tekst peatab avaldamise. Ehitusega samal ajal ja
+  # neljas masinas: Chromium kõigi kujudega ja WebKit (iPhone'i brauser) kolme telefoni kujuga, kumbki kaheks jagatud
+  # (LAYOUT_SHARD). Kõik kujud WebKitis: töövoog „Layout checks in WebKit" (checks.yml).
+  layout:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        shard: ["1/2", "2/2"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -52,14 +51,15 @@ jobs:
       # Brauserid seda ei vaja: allikas eemaldatakse ja muude tõrgete korral proovitakse veel kord.
       - run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
-          npx playwright install --with-deps webkit || (sleep 30 && npx playwright install --with-deps webkit)
+          npx playwright install --with-deps ${{ matrix.browser }} || (sleep 30 && npx playwright install --with-deps ${{ matrix.browser }})
       - run: npm run test:layout
         env:
-          LAYOUT_BROWSER: webkit
-          LAYOUT_ONLY: "715,747,909"
+          LAYOUT_BROWSER: ${{ matrix.browser }}
+          LAYOUT_SHARD: ${{ matrix.shard }}
+          LAYOUT_ONLY: ${{ matrix.browser == 'webkit' && '715,747,909' || '' }}
 
   deploy:
-    needs: [build, webkit]
+    needs: [build, layout]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

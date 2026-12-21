@@ -1,29 +1,34 @@
-// Heli sätted: muusika ja heliefektid eraldi sisse/välja. Tiitlis nupud otse, mängus 🔊 nupp avab akna.
+// Sätted: muusika ja heliefektid eraldi sisse/välja ning suur kiri. Tiitlis nupud otse, mängus 🔊 nupp avab akna.
 import { audioSettings, onAudioChange, setAudio, type AudioSettings } from '../audio';
 import { t } from '../i18n';
 import { el, esc, modal } from '../ui';
+import { bigText, onTextChange, setBigText } from '../textSize';
 
 const KEYS: (keyof AudioSettings)[] = ['music', 'sfx'];
 
-/** Kaks lülitit (muusika, efektid). Uuenevad ka siis, kui sätet muudetakse mujal. */
+/** Kolm lülitit (muusika, efektid, suur kiri). Uuenevad ka siis, kui sätet muudetakse mujal. */
 export function soundToggles(): HTMLElement {
-  const box = el(`<div class="snd-toggles">${KEYS.map((k) => `<button type="button" class="btn snd-t" data-k="${k}"></button>`).join('')}</div>`);
-  const render = (s: AudioSettings) =>
+  const box = el(`<div class="snd-toggles">${KEYS.map((k) => `<button type="button" class="btn snd-t" data-k="${k}"></button>`).join('')}<button type="button" class="btn snd-t" data-k="text"></button></div>`);
+  const label = (k: string) => t(k === 'music' ? 'sound.music' : k === 'sfx' ? 'sound.sfx' : 'sound.text');
+  const render = () =>
     box.querySelectorAll<HTMLButtonElement>('.snd-t').forEach((b) => {
-      const on = s[b.dataset.k as keyof AudioSettings];
+      const k = b.dataset.k!;
+      const on = k === 'text' ? bigText() : audioSettings()[k as keyof AudioSettings];
       b.setAttribute('aria-pressed', String(on));
       b.classList.toggle('off', !on);
-      b.textContent = `${t(b.dataset.k === 'music' ? 'sound.music' : 'sound.sfx')}: ${t(on ? 'sound.on' : 'sound.off')}`;
+      b.textContent = `${label(k)}: ${t(on ? 'sound.on' : 'sound.off')}`;
     });
-  render(audioSettings());
+  render();
   box.querySelectorAll<HTMLButtonElement>('.snd-t').forEach((b) =>
     b.addEventListener('click', () => {
-      const k = b.dataset.k as keyof AudioSettings;
-      setAudio({ [k]: !audioSettings()[k] });
+      const k = b.dataset.k!;
+      if (k === 'text') return setBigText(!bigText());
+      setAudio({ [k]: !audioSettings()[k as keyof AudioSettings] });
     }),
   );
   // Kui lülitid on lehelt kadunud, loobuvad nad järgmise muutuse peale kuulamisest.
-  const off = onAudioChange((st) => (box.isConnected ? render(st) : off()));
+  const offAudio = onAudioChange(() => (box.isConnected ? render() : offAudio()));
+  const offText = onTextChange(() => (box.isConnected ? render() : offText()));
   return box;
 }
 

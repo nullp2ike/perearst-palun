@@ -1166,3 +1166,37 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mc-num { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: #fff; font-style: normal; font-weight: 800; font-size: 11px; margin-top: 1px; }
 .burn-next { font-size: .9em; opacity: .85; white-space: nowrap; }
 .hr-line.narrated { font-style: italic; }
+
+/* ---------- Suur kiri (sätetes) ----------
+   Kaardid ja aknad kasvavad zoom'iga (ui.ts, TEXT_ZOOM). Laual on jutt, lisaküsimused, digilugu ja paberid suurema
+   kirjaga: telefonis umbes 2 px rohkem kui sama kõrgusega telefonis muidu, paber kõrge telefoni laiusega. */
+.big-text .dialog { font-size: 16px; }
+.big-text .nameplate { font-size: 15px; }
+.big-text .fu { font-size: 15px; }
+.big-text .digilugu { font-size: 14px; }
+.big-text .doc { width: 228px; font-size: 14px; }
+.big-text .doc-title { font-size: 13.5px; }
+.big-text .df-l { font-size: 11.5px; }
+.mobile.big-text .dialog { font-size: 15px; }
+.mobile.big-text .nameplate { font-size: 14px; }
+.mobile.big-text .fu { font-size: 13px; }
+.mobile.big-text .digilugu { font-size: 15px; }
+.mobile.big-text .doc { width: 200px; font-size: 13px; }
+.mobile.big-text .doc-id { width: 204px; }
+.mobile.big-text .doc-title { font-size: 11.5px; }
+.mobile.big-text .df-l { font-size: 10.5px; }
+.mobile.big-text .doc.doc-plain { font-size: 11px; }
+.mobile.big-text .doc-plain .doc-title { font-size: 10px; }
+.mobile.big-text .doc-plain .df-l { font-size: 9px; }
+@supports (container-type: size) {
+  .mobile.big-text .dialog { font-size: clamp(15px, calc(9.2px + .86cqh), 17.5px); }
+  .mobile.big-text .nameplate { font-size: clamp(14px, calc(8.2px + .86cqh), 16px); }
+  .mobile.big-text .fu { font-size: clamp(13px, calc(7.2px + .86cqh), 15px); }
+  .mobile.big-text .digilugu { font-size: clamp(15px, calc(9.2px + .86cqh), 17px); }
+  .mobile.big-text .doc { font-size: clamp(13px, calc(6.2px + 1cqh), 15px); }
+  .mobile.big-text .doc-title { font-size: clamp(11.5px, calc(6.1px + .8cqh), 13px); }
+  .mobile.big-text .df-l { font-size: clamp(10.5px, calc(5.1px + .8cqh), 12px); }
+  .mobile.big-text .doc.doc-plain { font-size: clamp(11px, calc(4.2px + 1cqh), 13px); }
+  .mobile.big-text .doc-plain .doc-title { font-size: 10px; }
+  .mobile.big-text .doc-plain .df-l { font-size: 9px; }
+}

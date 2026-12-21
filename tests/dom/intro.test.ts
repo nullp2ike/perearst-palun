@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runIntro } from '../../src/scenes/intro';
 import { soundToggles } from '../../src/scenes/sound';
 import { audioSettings, setAudio } from '../../src/audio';
+import { bigText, setBigText } from '../../src/textSize';
 
 let root: HTMLElement;
 beforeEach(() => {
@@ -60,5 +61,23 @@ describe('heli lülitid', () => {
     expect(JSON.parse(localStorage.getItem('perearst-palun.audio')!)).toEqual({ music: false, sfx: true });
     setAudio({ music: true });
     expect(music.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('suur kiri lülitub, jääb meelde ja paneb lavale klassi', () => {
+    setBigText(false);
+    const box = soundToggles();
+    root.appendChild(box);
+    expect(box.querySelectorAll('.snd-t').length).toBe(3);
+    const text = box.querySelector<HTMLButtonElement>('[data-k="text"]')!;
+    expect(text.textContent).toContain('väljas');
+    text.click();
+    expect(bigText()).toBe(true);
+    expect(root.classList.contains('big-text')).toBe(true);
+    expect(localStorage.getItem('perearst-palun-text')).toBe('1');
+    expect(text.textContent).toContain('sees');
+    expect(text.getAttribute('aria-pressed')).toBe('true');
+    text.click();
+    expect(root.classList.contains('big-text')).toBe(false);
+    expect(localStorage.getItem('perearst-palun-text')).toBeNull();
   });
 });

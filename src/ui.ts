@@ -1,4 +1,5 @@
 import { getLocale, t } from './i18n';
+import { textZoom } from './textSize';
 
 export function esc(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -156,15 +157,20 @@ const ZOOM_MAX = 1.4;
 
 /**
  * Suurendab elemente (CSS zoom: tekst kasvab ja murdub uuesti, laius jääb ümbrise järgi) nii palju, kui `fits`
- * lubab. Kui sisu ei mahu ka tavasuuruses, jääb tavasuurus (ja ümbris keritakse).
+ * lubab, alates `min`-ist (suur kiri). Kui sisu ei mahu ka tavasuuruses, jääb tavasuurus (ja ümbris keritakse).
  */
-function growToFit(targets: HTMLElement[], fits: () => boolean, max: number): void {
+function growToFit(targets: HTMLElement[], fits: () => boolean, max: number, min = 1): void {
   const set = (z: number) => targets.forEach((c) => (c.style.zoom = z === 1 ? '' : String(z)));
-  set(1);
-  if (!fits()) return;
+  set(min);
+  if (!fits()) {
+    // Suur kiri, aga nii suurelt ei mahu: nii suur, kui mahub (tavasuurusest väiksemaks ei lähe).
+    for (let z = min; z > 1 && !fits(); set(z)) z = Math.max(1, Math.round((z - 0.03) * 100) / 100);
+    return;
+  }
+  if (max <= min) return;
   set(max);
   if (fits()) return;
-  let lo = 1;
+  let lo = min;
   let hi = max;
   for (let i = 0; i < 6; i++) {
     const mid = (lo + hi) / 2;
@@ -174,19 +180,25 @@ function growToFit(targets: HTMLElement[], fits: () => boolean, max: number): vo
   }
   // Ridade murdumine ei kasva suurendusega päris ühtlaselt: kontrolli üle ja astu vajadusel alla.
   let z = Math.floor(lo * 100) / 100;
-  for (set(z); z > 1 && !fits(); set(z)) z = Math.max(1, Math.round((z - 0.02) * 100) / 100);
+  for (set(z); z > min && !fits(); set(z)) z = Math.max(min, Math.round((z - 0.02) * 100) / 100);
 }
 
 /**
- * Telefonis: kui `host`-is on ruumi üle, on `targets` suuremad ja tekst loetavam. Mõõdetakse uuesti, kui lava kuju
+ * Telefonis: kui `host`-is on ruumi üle, on `targets` suuremad ja tekst loetavam (suure kirjaga vähemalt `TEXT_ZOOM`, ka laual). Mõõdetakse uuesti, kui lava kuju
  * muutub. Sisu muutudes mõõdetakse uuesti ainult siis, kui see enam ära ei mahu (muidu hüppaks tekst iga
  * valikuga); `regrow` mõõdab iga muutuse järel täiesti uuesti (stseenid, kus iga samm on uus sisu). Laual ei tee
  * midagi: seal on lava kindla suurusega.
  */
 export function autoGrow(host: HTMLElement, targets: () => HTMLElement[], fits: () => boolean, opts: { max?: number; regrow?: boolean } = {}): void {
   const fit = () => {
-    if (!isMobile()) return targets().forEach((c) => (c.style.zoom = ''));
-    if (host.clientHeight) growToFit(targets(), fits, opts.max ?? ZOOM_MAX);
+    const base = textZoom();
+    // Laual on lava kindla suurusega: kaart kasvab ainult suure kirja korral.
+    if (!isMobile()) {
+      if (base === 1) return targets().forEach((c) => (c.style.zoom = ''));
+      if (host.clientHeight) growToFit(targets(), fits, base, base);
+      return;
+    }
+    if (host.clientHeight) growToFit(targets(), fits, Math.max(base, opts.max ?? ZOOM_MAX), base);
   };
   let queued = false;
   let full = false;

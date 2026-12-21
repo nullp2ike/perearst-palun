@@ -19,6 +19,7 @@ import type { DebugStart } from './debug/types';
 import { dayCall, setTestCalls } from './debug/testCall';
 import { dayStyle, initAudio, music, sfx } from './audio';
 import { ENDINGS } from './content/endings';
+import { applyTextSize } from './textSize';
 
 const DESKTOP = { w: 1280, h: 760 };
 const MOBILE_W = 420;
@@ -52,6 +53,7 @@ function fit() {
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', fit);
 fit();
+applyTextSize();
 const getScale = () => scale;
 
 // Heli: lubatakse esimese puudutusega. Iga nupp teeb vaikse klõpsu (templitel ja vahenditel on oma heli).
