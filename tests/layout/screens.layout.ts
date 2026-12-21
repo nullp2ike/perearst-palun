@@ -56,6 +56,7 @@ const EVENING_DAYS = [1, 5, 15, 22, 25];
 const ALLOW: { sel: string; kind: string; by?: string; why: string }[] = [
   { sel: '.pg-track', kind: 'sideways', why: 'telefoni lehed käivad külgsuunas (scroll-snap)' },
   { sel: '.fates-track', kind: 'sideways', why: 'lõpu tegelased käivad ükshaaval, libistades (scroll-snap)' },
+  { sel: '.hr-sheets', kind: 'sideways', why: 'kuulamise reeglite lehed käivad külgsuunas (scroll-snap)' },
   { sel: '.rb-chips', kind: 'sideways', why: 'käsiraamatu filtrid on keritav rida, noolega "veel"' },
   { sel: '.rb-chips', kind: 'overlap covered', by: '.rb-more', why: 'nool "veel" on keritava filtririba serva peal' },
   { sel: '.title', kind: 'overlap covered', by: '.debug-panel', why: 'testija valikud avanevad tiitli peale' },
@@ -411,6 +412,11 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
   await mount(page, 'hearing');
   await page.waitForSelector('.hr-intro');
   yield 'kuulamine: sissejuhatus';
+  for (const n of [2, 3]) {
+    await click(page, '.hr-sheet-next');
+    await page.waitForTimeout(600);
+    yield `kuulamine: reeglite leht ${n}`;
+  }
   await click(page, '.hr-start');
   await page.waitForSelector('.hr-record');
   yield 'kuulamine: praktika tulemused';

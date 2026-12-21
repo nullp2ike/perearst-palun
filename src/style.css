@@ -739,9 +739,22 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .hr-intro { position: absolute; inset: 0; background: #0008; display: flex; align-items: center; justify-content: center; z-index: 5; }
 .hr-intro .card { width: 620px; max-height: 96%; box-sizing: border-box; padding: 22px 28px; display: flex; flex-direction: column; align-items: flex-start; }
 .hr-intro .card > * { flex: none; max-width: 100%; }
-.hr-intro .card > .hr-rules-body { flex: 1 1 auto; min-height: 0; align-self: stretch; overflow-y: auto; padding-bottom: 16px; }
+.hr-intro .card > .hr-sheets { flex: 1 1 auto; min-height: 0; align-self: stretch; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; grid-template-rows: minmax(0, 1fr); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.hr-sheets::-webkit-scrollbar { display: none; }
+.hr-sheets:focus-visible { outline: 2px solid var(--green-d); outline-offset: 2px; border-radius: 6px; }
+.hr-sheet { scroll-snap-align: start; overflow-y: auto; min-height: 0; padding: 0 2px 2px; box-sizing: border-box; }
+.hr-sheet > :first-child { margin-top: 4px; }
+.hr-intro .card > .hr-sheet-nav { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 10px; min-height: 54px; }
+.hr-sheet-nav > .hr-start { margin: 0; flex: 0 1 auto; min-width: 0; white-space: nowrap; font-size: 18px; padding: 10px 18px; }
+.hr-intro .card > .hr-sheet-nav:last-child { margin-bottom: 0; }
+.hr-sheet-nav .invisible { visibility: hidden; }
+.hr-sheet-back { min-width: 44px; }
+.hr-intro .card > .hr-sheet-dots { align-self: center; display: flex; gap: 8px; margin-top: 12px; }
+.hr-sheet-dots i { width: 9px; height: 9px; border-radius: 50%; background: #cfc8b6; }
+.hr-sheet-dots i.on { background: var(--green-d); }
+.hr-rules-intro { color: #4a463f; }
+.hr-sheet .hr-have { margin: 2px 0 10px; }
 /* Kui tekst ei mahu, hajub see nupu kohal: märk, et alla saab kerida. Lõpuni keritult katab hajutus ainult tühja serva. */
-.hr-rules-body::after { content: ''; position: sticky; bottom: -16px; display: block; height: 20px; margin: -4px 0 -16px; background: linear-gradient(#faf6ea00, var(--paper)); pointer-events: none; }
 .hr-intro h2 { margin: 2px 0 8px; }
 .hr-intro p { line-height: 1.5; font-size: 15px; margin: 0 0 10px; }
 /* Reeglid enne kuulamist (vt rulesCard). */

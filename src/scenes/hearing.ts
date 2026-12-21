@@ -218,34 +218,81 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       const swings = ses.claims.filter((c) => !c.attack && !c.counter).map((c) => c.swing);
       const counters = ses.claims.filter((c) => c.counter).map((c) => c.swing);
       const rule = (html: string, cls = '') => `<li class="${cls}">${html}</li>`;
+      // Kolm lehte (kerivad küljele nagu lõpuekraani tegelased): kuidas vastata, mis võtab hääli, hääletus.
+      const sheets = [
+        `${first ? `<p class="hr-rules-intro">${esc(t('hearing.intro'))}</p>` : ''}
+         <h3 class="hr-rules-title">${esc(t('hearing.rulesTitle'))}</h3>
+         <p class="hr-rules-lead">${esc(t('hearing.rule.lead'))}</p>
+         <ul class="hr-rules">
+           ${rule(t('hearing.rule.evidence_html'))}
+           ${rule(t('hearing.rule.witness_html'))}
+           ${rule(t('hearing.rule.silent_html'))}
+         </ul>`,
+        `<h3 class="hr-rules-title">${esc(t('hearing.sheet.costs'))}</h3>
+         <ul class="hr-rules">
+           ${rule(t('hearing.rule.wrong_html', { n: VOTE.perWrong }), 'hr-rule-wrong')}
+           ${rule(t('hearing.rule.attack_html'), 'hr-rule-attack')}
+           ${counters.length ? rule(t('hearing.rule.counter_html', { n: counters.length, max: Math.max(...counters) }), 'hr-rule-counter') : ''}
+         </ul>`,
+        `<h3 class="hr-rules-title">${esc(t('hearing.sheet.vote'))}</h3>
+         <div class="hr-have">${esc(t('hearing.have', { claims: ses.claims.length, evidence: ses.evidence.length, witnesses: ses.availableWitnesses().length }))}</div>
+         <p class="hr-rules-vote">${t('hearing.rule.vote_html', { seats: VOTE.seats, majority: VOTE.majority, base: VOTE.baseAgainst, lobby: VOTE.lobby, min: Math.min(...swings), max: Math.max(...swings) })} ${esc(t('hearing.rule.count'))}</p>`,
+      ];
       const intro = el(`<div class="hr-intro"><div class="card">
           <div class="hr-kicker">${esc(t('hearing.kicker'))}</div>
           <h2>${esc(t('hearing.title'))}</h2>
-          <div class="hr-rules-body">
-          ${first ? `<p>${esc(t('hearing.intro'))}</p>` : ''}
-          <h3 class="hr-rules-title">${esc(t('hearing.rulesTitle'))}</h3>
-          <p class="hr-rules-lead">${esc(t('hearing.rule.lead'))}</p>
-          <ul class="hr-rules">
-            ${rule(t('hearing.rule.evidence_html'))}
-            ${rule(t('hearing.rule.witness_html'))}
-            ${rule(t('hearing.rule.silent_html'))}
-            ${rule(t('hearing.rule.wrong_html', { n: VOTE.perWrong }), 'hr-rule-wrong')}
-            ${rule(t('hearing.rule.attack_html'), 'hr-rule-attack')}
-            ${counters.length ? rule(t('hearing.rule.counter_html', { n: counters.length, max: Math.max(...counters) }), 'hr-rule-counter') : ''}
-          </ul>
-          <p class="hr-rules-vote">${t('hearing.rule.vote_html', { seats: VOTE.seats, majority: VOTE.majority, base: VOTE.baseAgainst, lobby: VOTE.lobby, min: Math.min(...swings), max: Math.max(...swings) })} ${esc(t('hearing.rule.count'))}</p>
-          <div class="hr-have">${esc(t('hearing.have', { claims: ses.claims.length, evidence: ses.evidence.length, witnesses: ses.availableWitnesses().length }))}</div>
+          <div class="hr-sheets" tabindex="0" aria-roledescription="${esc(t('hearing.sheet.role'))}">
+            ${sheets.map((h, i) => `<section class="hr-sheet" aria-label="${i + 1}/${sheets.length}">${h}</section>`).join('')}
+          </div>
+          <div class="hr-sheet-dots" aria-hidden="true">${sheets.map(() => '<i></i>').join('')}</div>
+          <div class="hr-sheet-nav">
+            <button type="button" class="btn btn-small hr-sheet-back" aria-label="${esc(t('hearing.sheet.back'))}">←</button>
+            <button type="button" class="btn btn-small hr-sheet-next">${esc(t('hearing.sheet.next'))}</button>
           </div>
           <button class="btn btn-big hr-start">${esc(t(first ? 'hearing.start' : 'hearing.rulesBack'))}</button>
         </div></div>`);
       scene.appendChild(intro);
       growCard(intro, intro.querySelector<HTMLElement>('.card')!, 0.94);
+      const track = intro.querySelector<HTMLElement>('.hr-sheets')!;
+      const back = intro.querySelector<HTMLButtonElement>('.hr-sheet-back')!;
+      const next = intro.querySelector<HTMLButtonElement>('.hr-sheet-next')!;
+      const dots = [...intro.querySelectorAll<HTMLElement>('.hr-sheet-dots i')];
       const start = intro.querySelector<HTMLButtonElement>('.hr-start')!;
+      // Esimesel korral on „Alusta kuulamist" viimasel lehel „Edasi" asemel (kaart ei muuda kõrgust); „Reeglid" nupust
+      // avatuna on „Tagasi kuulamisele" kõigil lehtedel all.
+      if (first) intro.querySelector('.hr-sheet-nav')!.appendChild(start);
+      let page = 0;
+      const show = (i: number) => {
+        page = Math.max(0, Math.min(sheets.length - 1, i));
+        const last = page === sheets.length - 1;
+        back.classList.toggle('invisible', page === 0);
+        dots.forEach((d, k) => d.classList.toggle('on', k === page));
+        if (first) {
+          next.classList.toggle('hidden', last);
+          start.classList.toggle('hidden', !last);
+        } else next.classList.toggle('invisible', last);
+      };
+      const go = (i: number) => {
+        show(i);
+        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        track.scrollTo({ left: page * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+        if (page === sheets.length - 1 && first) start.focus({ preventScroll: true });
+      };
+      track.addEventListener('scroll', () => {
+        if (track.clientWidth) show(Math.round(track.scrollLeft / track.clientWidth));
+      });
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') go(page + 1);
+        else if (e.key === 'ArrowLeft') go(page - 1);
+      });
+      back.addEventListener('click', () => go(page - 1));
+      next.addEventListener('click', () => go(page + 1));
+      show(0);
       start.addEventListener('click', () => {
         intro.remove();
         close();
       });
-      if (!first) start.focus({ preventScroll: true });
+      (first ? next : start).focus({ preventScroll: true });
     }
 
     $('.hr-help').addEventListener('click', () => {

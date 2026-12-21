@@ -541,6 +541,32 @@ describe('kuulamise reeglid', () => {
     expect($('.hr-start')!.textContent).toBe('Alusta kuulamist');
   });
 
+  it('reeglid on kolmel lehel; alustamisnupp tuleb esimesel korral alles viimasel lehel', () => {
+    start();
+    const card = $('.hr-intro .card')!;
+    expect(card.querySelectorAll('.hr-sheet').length).toBe(3);
+    const on = () => [...card.querySelectorAll('.hr-sheet-dots i')].findIndex((d) => d.classList.contains('on'));
+    const next = card.querySelector<HTMLButtonElement>('.hr-sheet-next')!;
+    const back = card.querySelector<HTMLButtonElement>('.hr-sheet-back')!;
+    const startBtn = card.querySelector<HTMLButtonElement>('.hr-start')!;
+    expect(on()).toBe(0);
+    expect(back.classList.contains('invisible')).toBe(true);
+    expect(startBtn.classList.contains('hidden')).toBe(true);
+    next.click();
+    expect(on()).toBe(1);
+    expect(back.classList.contains('invisible')).toBe(false);
+    expect(startBtn.classList.contains('hidden')).toBe(true);
+    next.click();
+    expect(on()).toBe(2);
+    expect(next.classList.contains('hidden')).toBe(true);
+    expect(startBtn.classList.contains('hidden')).toBe(false);
+    back.click();
+    expect(on()).toBe(1);
+    expect(startBtn.classList.contains('hidden')).toBe(true);
+    // Iga leht on oma pealkirjaga, hääletuse arvud on viimasel.
+    expect(card.querySelectorAll('.hr-sheet')[2].querySelector('.hr-rules-vote')).not.toBeNull();
+  });
+
   it('„Reeglid" avab kaardi kuulamise ajal uuesti ega muuda kuulamise seisu', () => {
     const s = start();
     $<HTMLButtonElement>('.hr-start')!.click();
@@ -551,6 +577,8 @@ describe('kuulamise reeglid', () => {
     $<HTMLButtonElement>('.hr-help')!.click();
     expect(root.querySelectorAll('.hr-intro').length).toBe(1);
     expect($('.hr-intro .hr-start')!.textContent).toBe('Tagasi kuulamisele');
+    // Uuesti avades saab kohe tagasi, ilma lehti läbi käimata.
+    expect($('.hr-intro .hr-start')!.classList.contains('hidden')).toBe(false);
     expect($('.hr-intro .hr-rules')).not.toBeNull();
     $<HTMLButtonElement>('.hr-intro .hr-start')!.click();
     expect($('.hr-intro')).toBeNull();
