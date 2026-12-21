@@ -59,7 +59,7 @@ describe('tiitli sätted ja keel', () => {
     expect(opts.querySelectorAll('.btn-lang')).toHaveLength(1);
     click(root, '.btn-settings');
     const box = root.querySelector('.sound-modal')!;
-    expect([...box.querySelectorAll<HTMLButtonElement>('.snd-t')].map((b) => b.dataset.k)).toEqual(['music', 'sfx', 'text']);
+    expect([...box.querySelectorAll<HTMLButtonElement>('.snd-t')].map((b) => b.dataset.k)).toEqual(['music', 'sfx', 'voice', 'text']);
     click(root, '.snd-close');
     expect(root.querySelector('.sound-modal')).toBeNull();
   });

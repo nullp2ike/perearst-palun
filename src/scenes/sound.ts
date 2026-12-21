@@ -1,15 +1,15 @@
-// Sätted: muusika ja heliefektid eraldi sisse/välja ning suur kiri. Aken avaneb tiitli sätete nupu ja mängu 🔊 nupuga.
+// Sätted: muusika, heliefektid ja patsientide hääled eraldi sisse/välja ning suur kiri. Aken avaneb tiitli sätete nupu ja mängu 🔊 nupuga.
 import { audioSettings, onAudioChange, setAudio, type AudioSettings } from '../audio';
 import { t } from '../i18n';
 import { el, esc, modal } from '../ui';
 import { bigText, onTextChange, setBigText } from '../textSize';
 
-const KEYS: (keyof AudioSettings)[] = ['music', 'sfx'];
+const KEYS: (keyof AudioSettings)[] = ['music', 'sfx', 'voice'];
 
-/** Kolm lülitit (muusika, efektid, suur kiri). Uuenevad ka siis, kui sätet muudetakse mujal. */
+/** Neli lülitit (muusika, efektid, patsientide hääled, suur kiri). Uuenevad ka siis, kui sätet muudetakse mujal. */
 export function soundToggles(): HTMLElement {
   const box = el(`<div class="snd-toggles">${KEYS.map((k) => `<button type="button" class="btn snd-t" data-k="${k}"></button>`).join('')}<button type="button" class="btn snd-t" data-k="text"></button></div>`);
-  const label = (k: string) => t(k === 'music' ? 'sound.music' : k === 'sfx' ? 'sound.sfx' : 'sound.text');
+  const label = (k: string) => t(k === 'music' ? 'sound.music' : k === 'sfx' ? 'sound.sfx' : k === 'voice' ? 'sound.voice' : 'sound.text');
   const render = () =>
     box.querySelectorAll<HTMLButtonElement>('.snd-t').forEach((b) => {
       const k = b.dataset.k!;
@@ -32,7 +32,7 @@ export function soundToggles(): HTMLElement {
   return box;
 }
 
-const icon = (s: AudioSettings) => (s.music || s.sfx ? '🔊' : '🔇');
+const icon = (s: AudioSettings) => (s.music || s.sfx || s.voice ? '🔊' : '🔇');
 
 /** Väike 🔊 nupp mängu ülaribasse: avab heli sätted. */
 export function soundButton(extraClass = '', hooks: { open?: () => void; close?: () => void } = {}): HTMLButtonElement {

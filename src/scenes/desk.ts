@@ -4,10 +4,10 @@ import { soundButton } from './sound';
 import { patientSvg } from '../art/patient';
 import { inspectorSvg } from '../art/inspector';
 import { giftArt } from '../art/gifts';
-import { setRinging, sfx } from '../audio';
+import { babble, callerName, hush, setRinging, sfx, voiceFor } from '../audio';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
-import type { CounselTopic, DayContent, Diagnosis, Document, PatientCase, Stamp, Tool } from '../content/types';
+import type { CounselTopic, DayContent, Diagnosis, Document, Mood, PatientCase, Stamp, Tool } from '../content/types';
 import { type Citation, COST, COUNSEL_FEE, DaySession, type DayResult, type Gift, OUT_CALL, type OutCallTo, TOOL_DRAWER_FROM, toolMinutes } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
@@ -227,6 +227,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     /** Praeguse jutuvooru esimene rida (uus patsient, arsti küsimus, vastus templile): see jääb nähtavale ülaserva. */
     let turnTop: HTMLElement | null = null;
     let lastWho: string | null = null;
+    /** Patsiendi meeleolu jutu ajal: saabudes nagu portreel, pärast otsust reaktsioon otsusele. */
+    let talkMood: Mood | undefined;
     const newTurn = () => (turnTop = null);
     /** Elemendi ülaserv vestlusakna sisu suhtes (aken on `position: relative`; ei sõltu lava skaalast ega kerimisest). */
     const topIn = (x: HTMLElement) => x.offsetTop;
@@ -254,6 +256,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const ask = dialog.querySelector<HTMLElement>('.btn-translate');
       if (ask) dialog.appendChild(ask);
       reveal(ask ?? line);
+      // Patsient (või saatja) räägib oma häälega: pobin teksti täishäälikute järgi.
+      if (who === 'patsient' && current) babble(text, speaker ? voiceFor(speaker) : voiceFor(current.name, current.look, talkMood ?? moodOf(current)));
     }
 
     /** Tõlkeabi: seni näeb mängija võõrkeelset juttu ainult originaalis. */
@@ -363,13 +367,19 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
          <div class="call-opts">${call.options.map((o, i) => `<button class="btn" data-i="${i}">${esc(o.label)}</button>`).join('')}</div></div>`,
         'phone-modal',
       );
+      // Hääl tuleb helistaja eesnimest („Kai (kodu)", „Kertu Ploom, Lõuna Kaja" → Kai, Kertu): sama inimene kõlab igal kõnel samamoodi.
+      const callerVoice = { ...voiceFor(callerName(call.caller)), phone: true };
+      babble(call.text, callerVoice);
       m.box.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) =>
         b.addEventListener('click', () => {
           const i = Number(b.dataset.i);
           const o = call.options[i];
           const box = m.box.querySelector('.call-opts')!;
           box.innerHTML = `<p class="call-reply">${esc(o.reply)}</p><button class="btn btn-hang">${esc(t('desk.hangUp'))}</button>`;
+          hush();
+          babble(o.reply, callerVoice);
           box.querySelector('.btn-hang')!.addEventListener('click', () => {
+            hush();
             m.close();
             paused = false;
             ses.answer(call, i);
@@ -399,6 +409,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const m = modal(scene, `<div class="call"><div class="call-head">☎ ${esc(t('outcall.title'))}</div><div class="out-body">${list()}</div></div>`, 'phone-modal');
       const body = m.box.querySelector<HTMLElement>('.out-body')!;
       const close = () => {
+        hush();
         m.close();
         paused = wasPaused;
       };
@@ -406,6 +417,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         const reply = ses.callOut(to, p);
         if (reply === undefined) return close();
         spent();
+        const voice = p ? voiceFor(p.name, p.look) : to === 'mia' ? voiceFor('Mia', { age: 'laps', sex: 'N' }) : to === 'maie' ? voiceFor('Maie', { age: 'kesk', sex: 'N' }) : voiceFor('Kai');
+        babble(reply, { ...voice, phone: true });
         body.innerHTML = `<p class="call-reply">${esc(reply)}</p><div class="call-opts"><button class="btn btn-hang">${esc(t('desk.hangUp'))}</button></div>`;
         body.querySelector('.btn-hang')!.addEventListener('click', close);
       };
@@ -704,6 +717,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     /** Kutsutud, aga kedagi ei tule: õde selgitab ja järjekord liigub edasi. */
     function noShow({ patient, reason }: NoShow) {
       busy = true;
+      hush();
       dialog.innerHTML = '';
       nameplate.textContent = t('noshow.nameplate', { name: patient.name });
       say('süsteem', t('noshow.nobody', { name: patient.name }));
@@ -720,6 +734,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (missing) return noShow(missing);
       const arrival = ses.next()!;
       current = arrival.patient;
+      hush();
+      talkMood = undefined;
       setRemote(false);
       followBox.classList.add('hidden');
       vacBox.classList.add('hidden');
@@ -1101,6 +1117,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       stampBtns.forEach((x) => (x.disabled = true));
       const wasMessage = ses.isMessage;
       sfx('stamp');
+      // Pooleli jutt katkeb: patsient vastab otsusele oma reaktsiooniga.
+      hush();
+      talkMood = reactionTo(stamp, c);
       const { overBudget, ownCost, vaccine, citation: cite, invited, condition, confessions = [] } = ses.decide(stamp, dx);
       if (invited) flash(scene, t('inbox.invited'), 'neutral');
       if (overBudget) flash(scene, t('desk.overBudget', { n: ownCost }), 'neutral');
@@ -1190,6 +1209,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     function finish() {
       finished = true;
       setRinging(false);
+      hush();
       cancelAnimationFrame(raf);
       window.removeEventListener('stage-resize', onStageResize);
       const result = ses.finish();

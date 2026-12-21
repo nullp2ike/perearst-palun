@@ -18,6 +18,7 @@ export const ui = {
   'sound.button': 'Heli ja kirja sätted',
   'sound.music': '🎵 Muusika',
   'sound.sfx': '🔊 Heliefektid',
+  'sound.voice': '🗨 Patsientide hääled',
   'sound.text': '🔠 Suur kiri',
   'sound.on': 'sees',
   'sound.off': 'väljas',

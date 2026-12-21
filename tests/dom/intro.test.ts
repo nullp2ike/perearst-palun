@@ -49,25 +49,31 @@ describe('sissejuhatus', () => {
 });
 
 describe('heli lülitid', () => {
-  it('muusika ja efektid lülituvad eraldi ja jäävad meelde', () => {
-    setAudio({ music: true, sfx: true });
+  it('muusika, efektid ja hääled lülituvad eraldi ja jäävad meelde', () => {
+    setAudio({ music: true, sfx: true, voice: true });
     const box = soundToggles();
     root.appendChild(box);
     const music = box.querySelector<HTMLButtonElement>('[data-k="music"]')!;
     expect(music.textContent).toContain('sees');
     music.click();
-    expect(audioSettings()).toEqual({ music: false, sfx: true });
+    expect(audioSettings()).toEqual({ music: false, sfx: true, voice: true });
     expect(music.textContent).toContain('väljas');
-    expect(JSON.parse(localStorage.getItem('perearst-palun.audio')!)).toEqual({ music: false, sfx: true });
+    expect(JSON.parse(localStorage.getItem('perearst-palun.audio')!)).toEqual({ music: false, sfx: true, voice: true });
     setAudio({ music: true });
     expect(music.getAttribute('aria-pressed')).toBe('true');
+    const voice = box.querySelector<HTMLButtonElement>('[data-k="voice"]')!;
+    expect(voice.textContent).toBe('🗨 Patsientide hääled: sees');
+    voice.click();
+    expect(audioSettings().voice).toBe(false);
+    expect(audioSettings().sfx).toBe(true);
+    setAudio({ voice: true });
   });
 
   it('suur kiri lülitub, jääb meelde ja paneb lavale klassi', () => {
     setBigText(false);
     const box = soundToggles();
     root.appendChild(box);
-    expect(box.querySelectorAll('.snd-t').length).toBe(3);
+    expect(box.querySelectorAll('.snd-t').length).toBe(4);
     const text = box.querySelector<HTMLButtonElement>('[data-k="text"]')!;
     expect(text.textContent).toContain('väljas');
     text.click();

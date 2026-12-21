@@ -19,6 +19,7 @@ export const ui: Record<keyof typeof source, string> = {
   'sound.button': 'Sound and text settings',
   'sound.music': '🎵 Music',
   'sound.sfx': '🔊 Sound effects',
+  'sound.voice': '🗨 Patient voices',
   'sound.text': '🔠 Large text',
   'sound.on': 'on',
   'sound.off': 'off',

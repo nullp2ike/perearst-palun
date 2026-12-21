@@ -5,17 +5,19 @@
 export interface AudioSettings {
   music: boolean;
   sfx: boolean;
+  /** Patsientide pobin (vt voice.ts). */
+  voice: boolean;
 }
 
 const KEY = 'perearst-palun.audio';
 /** Muusika on vaikne taust (mängija loeb palju teksti), efektid veidi valjemad. */
-export const LEVEL = { music: 0.32, sfx: 0.55 };
+export const LEVEL = { music: 0.32, sfx: 0.55, voice: 0.4 };
 
 function loadSettings(): AudioSettings {
   try {
-    return { music: true, sfx: true, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+    return { music: true, sfx: true, voice: true, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
   } catch {
-    return { music: true, sfx: true };
+    return { music: true, sfx: true, voice: true };
   }
 }
 
@@ -23,6 +25,7 @@ let settings: AudioSettings = loadSettings();
 const listeners = new Set<(s: AudioSettings) => void>();
 
 export const audioSettings = (): AudioSettings => ({ ...settings });
+export const voiceOn = (): boolean => settings.voice;
 
 export function setAudio(patch: Partial<AudioSettings>): void {
   settings = { ...settings, ...patch };
@@ -45,6 +48,7 @@ export interface Buses {
   ctx: AudioContext;
   music: GainNode;
   sfx: GainNode;
+  voice: GainNode;
   /** Muusika kaja (pehmendab sünteesitud pille). */
   reverb: GainNode;
 }
@@ -58,6 +62,7 @@ function applyLevels(): void {
   const now = buses.ctx.currentTime;
   buses.music.gain.setTargetAtTime(settings.music ? LEVEL.music * sceneLevel : 0, now, 0.3);
   buses.sfx.gain.setTargetAtTime(settings.sfx ? LEVEL.sfx : 0, now, 0.05);
+  buses.voice.gain.setTargetAtTime(settings.voice ? LEVEL.voice : 0, now, 0.05);
 }
 
 export function setSceneLevel(level: number): void {
@@ -87,16 +92,19 @@ function create(): Buses | null {
   const music = ctx.createGain();
   const sfx = ctx.createGain();
   music.gain.value = 0;
+  const voice = ctx.createGain();
   sfx.gain.value = 0;
+  voice.gain.value = 0;
   music.connect(comp);
   sfx.connect(comp);
+  voice.connect(comp);
   const conv = ctx.createConvolver();
   conv.buffer = impulse(ctx, 2.2);
   const reverb = ctx.createGain();
   reverb.gain.value = 0.28;
   reverb.connect(conv);
   conv.connect(music);
-  buses = { ctx, music, sfx, reverb };
+  buses = { ctx, music, sfx, voice, reverb };
   applyLevels();
   return buses;
 }
