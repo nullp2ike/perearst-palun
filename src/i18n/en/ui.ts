@@ -23,6 +23,8 @@ export const ui: Record<keyof typeof source, string> = {
   'sound.text': '🔠 Large text',
   'sound.on': 'on',
   'sound.off': 'off',
+  'sound.percent': '{n}%',
+  'sound.voiceSample': 'Hello, doctor! How are you keeping?',
   'sound.close': 'Close',
   'sound.note': 'The music and sounds were made for this game and are synthesised in your browser.',
   'app.rotate': '📱 Turn your phone upright',

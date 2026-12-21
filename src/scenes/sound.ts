@@ -1,38 +1,55 @@
-// Sätted: muusika, heliefektid ja patsientide hääled eraldi sisse/välja ning suur kiri. Aken avaneb tiitli sätete nupu ja mängu 🔊 nupuga.
-import { audioSettings, onAudioChange, setAudio, type AudioSettings } from '../audio';
+// Sätted: muusika, heliefektide ja patsientide häälte valjus eraldi (liugurid) ning suur kiri.
+// Aken avaneb tiitli sätete nupu ja mängu 🔊 nupuga.
+import { audioSettings, babble, onAudioChange, setAudio, sfx, voiceFor, type AudioChannel, type AudioSettings } from '../audio';
 import { t } from '../i18n';
 import { el, esc, modal } from '../ui';
 import { bigText, onTextChange, setBigText } from '../textSize';
 
-const KEYS: (keyof AudioSettings)[] = ['music', 'sfx', 'voice'];
+const CHANNELS: AudioChannel[] = ['music', 'sfx', 'voice'];
+const LABEL = { music: 'sound.music', sfx: 'sound.sfx', voice: 'sound.voice' } as const;
+const pct = (v: number) => Math.round(v * 100);
+const valueText = (v: number) => (pct(v) === 0 ? t('sound.off') : t('sound.percent', { n: pct(v) }));
 
-/** Neli lülitit (muusika, efektid, patsientide hääled, suur kiri). Uuenevad ka siis, kui sätet muudetakse mujal. */
-export function soundToggles(): HTMLElement {
-  const box = el(`<div class="snd-toggles">${KEYS.map((k) => `<button type="button" class="btn snd-t" data-k="${k}"></button>`).join('')}<button type="button" class="btn snd-t" data-k="text"></button></div>`);
-  const label = (k: string) => t(k === 'music' ? 'sound.music' : k === 'sfx' ? 'sound.sfx' : k === 'voice' ? 'sound.voice' : 'sound.text');
-  const render = () =>
-    box.querySelectorAll<HTMLButtonElement>('.snd-t').forEach((b) => {
-      const k = b.dataset.k!;
-      const on = k === 'text' ? bigText() : audioSettings()[k as keyof AudioSettings];
-      b.setAttribute('aria-pressed', String(on));
-      b.classList.toggle('off', !on);
-      b.textContent = `${label(k)}: ${t(on ? 'sound.on' : 'sound.off')}`;
+/** Kolm valjuse liugurit (0 % = väljas) ja suure kirja lüliti. Uuenevad ka siis, kui sätet muudetakse mujal. */
+export function soundControls(): HTMLElement {
+  const box = el(`<div class="snd-controls">${CHANNELS.map(
+    (k) => `<label class="snd-row" data-k="${k}"><span class="snd-name">${esc(t(LABEL[k]))}</span><output class="snd-val"></output><input type="range" class="snd-vol" min="0" max="100" step="5"></label>`,
+  ).join('')}<button type="button" class="btn snd-t" data-k="text"></button></div>`);
+  const text = box.querySelector<HTMLButtonElement>('.snd-t')!;
+  const render = () => {
+    const s = audioSettings();
+    box.querySelectorAll<HTMLElement>('.snd-row').forEach((row) => {
+      const v = s[row.dataset.k as AudioChannel];
+      const input = row.querySelector<HTMLInputElement>('.snd-vol')!;
+      if (Number(input.value) !== pct(v)) input.value = String(pct(v));
+      input.setAttribute('aria-valuetext', valueText(v));
+      row.querySelector('.snd-val')!.textContent = valueText(v);
+      row.classList.toggle('off', pct(v) === 0);
     });
+    const on = bigText();
+    text.setAttribute('aria-pressed', String(on));
+    text.classList.toggle('off', !on);
+    text.textContent = `${t('sound.text')}: ${t(on ? 'sound.on' : 'sound.off')}`;
+  };
   render();
-  box.querySelectorAll<HTMLButtonElement>('.snd-t').forEach((b) =>
-    b.addEventListener('click', () => {
-      const k = b.dataset.k!;
-      if (k === 'text') return setBigText(!bigText());
-      setAudio({ [k]: !audioSettings()[k as keyof AudioSettings] });
-    }),
-  );
-  // Kui lülitid on lehelt kadunud, loobuvad nad järgmise muutuse peale kuulamisest.
+  box.querySelectorAll<HTMLElement>('.snd-row').forEach((row) => {
+    const k = row.dataset.k as AudioChannel;
+    const input = row.querySelector<HTMLInputElement>('.snd-vol')!;
+    input.addEventListener('input', () => setAudio({ [k]: Number(input.value) / 100 }));
+    // Liuguri lahti laskmisel kõlab näide, et mängija kuuleks uut valjust (muusika kõlab niigi).
+    input.addEventListener('change', () => {
+      if (k === 'sfx') sfx('good');
+      if (k === 'voice') babble(t('sound.voiceSample'), voiceFor('Hilda Tamm', { age: 'vana', sex: 'N' }, 'roomus'));
+    });
+  });
+  text.addEventListener('click', () => setBigText(!bigText()));
+  // Kui liugurid on lehelt kadunud, loobuvad nad järgmise muutuse peale kuulamisest.
   const offAudio = onAudioChange(() => (box.isConnected ? render() : offAudio()));
   const offText = onTextChange(() => (box.isConnected ? render() : offText()));
   return box;
 }
 
-const icon = (s: AudioSettings) => (s.music || s.sfx || s.voice ? '🔊' : '🔇');
+const icon = (s: AudioSettings) => (CHANNELS.some((k) => s[k] > 0) ? '🔊' : '🔇');
 
 /** Väike 🔊 nupp mängu ülaribasse: avab heli sätted. */
 export function soundButton(extraClass = '', hooks: { open?: () => void; close?: () => void } = {}): HTMLButtonElement {
@@ -51,7 +68,7 @@ export function soundButton(extraClass = '', hooks: { open?: () => void; close?:
 /** Sätete aken: muusika, heliefektid ja suur kiri. */
 export function openSettings(root: HTMLElement, onClose?: () => void): void {
   const m = modal(root, `<h2>${esc(t('sound.title'))}</h2><div class="snd-slot"></div><p class="muted small">${esc(t('sound.note'))}</p><button class="btn btn-big snd-close">${esc(t('sound.close'))}</button>`, 'sound-modal');
-  m.box.querySelector('.snd-slot')!.replaceWith(soundToggles());
+  m.box.querySelector('.snd-slot')!.replaceWith(soundControls());
   m.box.querySelector('.snd-close')!.addEventListener('click', () => {
     m.close();
     onClose?.();

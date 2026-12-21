@@ -888,12 +888,15 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .fam-gifts .gift-total { margin-top: 4px; font-weight: 700; color: var(--green-d); font-size: 13px; }
 
 /* ---------- Heli sätted ---------- */
-.snd-toggles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0 4px; }
-.snd-t { font-size: 14px; padding: 6px 12px; }
+.snd-controls { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 4px; text-align: left; }
+.snd-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name val" "vol vol"; gap: 2px 10px; align-items: center; }
+.snd-name { grid-area: name; font-weight: 600; font-size: 16px; }
+.snd-val { grid-area: val; font-size: 15px; color: #5a554c; font-variant-numeric: tabular-nums; text-align: right; }
+.snd-vol { grid-area: vol; width: 100%; min-height: 32px; margin: 0; accent-color: var(--green-d); cursor: pointer; }
+.snd-row.off .snd-name, .snd-row.off .snd-val { opacity: .6; }
+.snd-t { font-size: 16px; padding: 10px; margin-top: 4px; }
 .snd-t.off { opacity: .6; }
 .sound-modal { max-width: 380px; text-align: center; }
-.sound-modal .snd-toggles { flex-direction: column; }
-.sound-modal .snd-t { font-size: 16px; padding: 10px; }
 .btn-sound-inline { float: right; font-size: 16px; padding: 2px 8px; }
 .mobile .topbar .btn-sound { font-size: 17px; padding: 4px 10px; }
 

@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
-// Sissejuhatus: kuus kaadrit, puudutus viib edasi, „Jäta vahele" ja „Alusta" lõpetavad. Heli lülitid salvestuvad.
+// Sissejuhatus: kuus kaadrit, puudutus viib edasi, „Jäta vahele" ja „Alusta" lõpetavad. Heli sätted salvestuvad.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runIntro } from '../../src/scenes/intro';
-import { soundToggles } from '../../src/scenes/sound';
-import { audioSettings, setAudio } from '../../src/audio';
+import { soundControls } from '../../src/scenes/sound';
+import { audioSettings, DEFAULT_VOLUME, setAudio } from '../../src/audio';
+import { parseSettings } from '../../src/audio/engine';
 import { bigText, setBigText } from '../../src/textSize';
 
 let root: HTMLElement;
@@ -48,32 +49,50 @@ describe('sissejuhatus', () => {
   });
 });
 
-describe('heli lülitid', () => {
-  it('muusika, efektid ja hääled lülituvad eraldi ja jäävad meelde', () => {
-    setAudio({ music: true, sfx: true, voice: true });
-    const box = soundToggles();
+describe('heli sätted', () => {
+  const slide = (box: HTMLElement, k: string, n: number) => {
+    const input = box.querySelector<HTMLInputElement>(`[data-k="${k}"] .snd-vol`)!;
+    input.value = String(n);
+    input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new Event('change'));
+  };
+
+  it('muusika, efektide ja häälte valjus on eraldi liuguritel ja jääb meelde', () => {
+    setAudio({ music: 0.7, sfx: 0.7, voice: 0.7 });
+    const box = soundControls();
     root.appendChild(box);
-    const music = box.querySelector<HTMLButtonElement>('[data-k="music"]')!;
-    expect(music.textContent).toContain('sees');
-    music.click();
-    expect(audioSettings()).toEqual({ music: false, sfx: true, voice: true });
-    expect(music.textContent).toContain('väljas');
-    expect(JSON.parse(localStorage.getItem('perearst-palun.audio')!)).toEqual({ music: false, sfx: true, voice: true });
-    setAudio({ music: true });
-    expect(music.getAttribute('aria-pressed')).toBe('true');
-    const voice = box.querySelector<HTMLButtonElement>('[data-k="voice"]')!;
-    expect(voice.textContent).toBe('🗨 Patsientide hääled: sees');
-    voice.click();
-    expect(audioSettings().voice).toBe(false);
-    expect(audioSettings().sfx).toBe(true);
-    setAudio({ voice: true });
+    const val = (k: string) => box.querySelector(`[data-k="${k}"] .snd-val`)!.textContent;
+    expect(val('music')).toBe('70 %');
+    slide(box, 'music', 30);
+    expect(audioSettings()).toEqual({ music: 0.3, sfx: 0.7, voice: 0.7 });
+    expect(val('music')).toBe('30 %');
+    expect(JSON.parse(localStorage.getItem('perearst-palun.audio')!)).toEqual({ music: 0.3, sfx: 0.7, voice: 0.7 });
+    slide(box, 'sfx', 100);
+    expect(audioSettings().sfx).toBe(1);
+    // 0 % on väljas.
+    slide(box, 'voice', 0);
+    expect(audioSettings().voice).toBe(0);
+    expect(val('voice')).toBe('väljas');
+    expect(box.querySelector('[data-k="voice"]')!.classList.contains('off')).toBe(true);
+    expect(box.querySelector('[data-k="voice"] .snd-vol')!.getAttribute('aria-valuetext')).toBe('väljas');
+    // Mujal muudetud säte jõuab liugurile.
+    setAudio({ voice: 0.5 });
+    expect(box.querySelector<HTMLInputElement>('[data-k="voice"] .snd-vol')!.value).toBe('50');
+    setAudio({ music: 0.7, sfx: 0.7, voice: 0.7 });
+  });
+
+  it('vanad sisse/välja sätted loetakse valjuseks', () => {
+    expect(parseSettings('{"music":false,"sfx":true}')).toEqual({ music: 0, sfx: DEFAULT_VOLUME, voice: DEFAULT_VOLUME });
+    expect(parseSettings('{"music":2,"sfx":-1,"voice":0.4}')).toEqual({ music: 1, sfx: 0, voice: 0.4 });
+    expect(parseSettings('katki')).toEqual({ music: DEFAULT_VOLUME, sfx: DEFAULT_VOLUME, voice: DEFAULT_VOLUME });
+    expect(parseSettings(null)).toEqual({ music: DEFAULT_VOLUME, sfx: DEFAULT_VOLUME, voice: DEFAULT_VOLUME });
   });
 
   it('suur kiri lülitub, jääb meelde ja paneb lavale klassi', () => {
     setBigText(false);
-    const box = soundToggles();
+    const box = soundControls();
     root.appendChild(box);
-    expect(box.querySelectorAll('.snd-t').length).toBe(4);
+    expect(box.querySelectorAll('.snd-vol').length).toBe(3);
     const text = box.querySelector<HTMLButtonElement>('[data-k="text"]')!;
     expect(text.textContent).toContain('väljas');
     text.click();

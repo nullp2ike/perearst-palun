@@ -2,22 +2,43 @@
 // Kõik helid sünteesitakse brauseris (vt synth.ts): helifaile pole, litsentsiküsimusi pole.
 // Brauserid lubavad heli alles pärast esimest puudutust või klahvivajutust: kuni selleni on kõik vaikne.
 
+/** Valjus 0…1 (0 = väljas). Sätete aknas liugur 0–100 %. */
 export interface AudioSettings {
-  music: boolean;
-  sfx: boolean;
+  music: number;
+  sfx: number;
   /** Patsientide pobin (vt voice.ts). */
-  voice: boolean;
+  voice: number;
 }
+export type AudioChannel = keyof AudioSettings;
 
 const KEY = 'perearst-palun.audio';
-/** Muusika on vaikne taust (mängija loeb palju teksti), efektid veidi valjemad. */
+/** Kanalite valjus vaikimisi liuguri asendis. Muusika on vaikne taust (mängija loeb palju teksti), efektid veidi valjemad. */
 export const LEVEL = { music: 0.32, sfx: 0.55, voice: 0.4 };
+/** Liuguri vaikimisi asend: 70 %, et heli saaks ka valjemaks keerata (100 % = 1,43 × LEVEL). */
+export const DEFAULT_VOLUME = 0.7;
+const DEFAULTS: AudioSettings = { music: DEFAULT_VOLUME, sfx: DEFAULT_VOLUME, voice: DEFAULT_VOLUME };
+
+/** Loeb salvestatud sätted. Vanemad versioonid salvestasid sisse/välja (true/false): sees = vaikimisi valjus. */
+export function parseSettings(raw: string | null): AudioSettings {
+  const out = { ...DEFAULTS };
+  try {
+    const saved = JSON.parse(raw ?? '{}') as Record<string, unknown>;
+    for (const k of Object.keys(DEFAULTS) as AudioChannel[]) {
+      const v = saved[k];
+      if (v === false) out[k] = 0;
+      else if (typeof v === 'number' && Number.isFinite(v)) out[k] = Math.min(1, Math.max(0, v));
+    }
+  } catch {
+    /* rikutud sätted: vaikimisi */
+  }
+  return out;
+}
 
 function loadSettings(): AudioSettings {
   try {
-    return { music: true, sfx: true, voice: true, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+    return parseSettings(localStorage.getItem(KEY));
   } catch {
-    return { music: true, sfx: true, voice: true };
+    return { ...DEFAULTS };
   }
 }
 
@@ -25,7 +46,7 @@ let settings: AudioSettings = loadSettings();
 const listeners = new Set<(s: AudioSettings) => void>();
 
 export const audioSettings = (): AudioSettings => ({ ...settings });
-export const voiceOn = (): boolean => settings.voice;
+export const voiceOn = (): boolean => settings.voice > 0;
 
 export function setAudio(patch: Partial<AudioSettings>): void {
   settings = { ...settings, ...patch };
@@ -60,9 +81,10 @@ let sceneLevel = 1;
 function applyLevels(): void {
   if (!buses) return;
   const now = buses.ctx.currentTime;
-  buses.music.gain.setTargetAtTime(settings.music ? LEVEL.music * sceneLevel : 0, now, 0.3);
-  buses.sfx.gain.setTargetAtTime(settings.sfx ? LEVEL.sfx : 0, now, 0.05);
-  buses.voice.gain.setTargetAtTime(settings.voice ? LEVEL.voice : 0, now, 0.05);
+  const gain = (k: AudioChannel) => (LEVEL[k] * settings[k]) / DEFAULT_VOLUME;
+  buses.music.gain.setTargetAtTime(gain('music') * sceneLevel, now, 0.3);
+  buses.sfx.gain.setTargetAtTime(gain('sfx'), now, 0.05);
+  buses.voice.gain.setTargetAtTime(gain('voice'), now, 0.05);
 }
 
 export function setSceneLevel(level: number): void {

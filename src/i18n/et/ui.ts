@@ -22,6 +22,8 @@ export const ui = {
   'sound.text': '🔠 Suur kiri',
   'sound.on': 'sees',
   'sound.off': 'väljas',
+  'sound.percent': '{n} %',
+  'sound.voiceSample': 'Tere, doktor! Kuidas teil läheb?',
   'sound.close': 'Sulge',
   'sound.note': 'Muusika ja helid on mängu jaoks loodud ja sünteesitakse brauseris.',
   'app.rotate': '📱 Pööra telefon püsti',

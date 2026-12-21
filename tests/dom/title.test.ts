@@ -54,12 +54,13 @@ describe('tiitli sätted ja keel', () => {
     const root = document.getElementById('stage')!;
     void runTitle(root, false);
     const opts = root.querySelector('.title-opts')!;
-    expect(opts.querySelectorAll('.snd-t, .lang-pick')).toHaveLength(0);
+    expect(opts.querySelectorAll('.snd-t, .snd-vol, .lang-pick')).toHaveLength(0);
     expect(opts.querySelectorAll('.btn-settings')).toHaveLength(1);
     expect(opts.querySelectorAll('.btn-lang')).toHaveLength(1);
     click(root, '.btn-settings');
     const box = root.querySelector('.sound-modal')!;
-    expect([...box.querySelectorAll<HTMLButtonElement>('.snd-t')].map((b) => b.dataset.k)).toEqual(['music', 'sfx', 'voice', 'text']);
+    expect([...box.querySelectorAll<HTMLElement>('.snd-row')].map((b) => b.dataset.k)).toEqual(['music', 'sfx', 'voice']);
+    expect(box.querySelector<HTMLElement>('.snd-t')!.dataset.k).toBe('text');
     click(root, '.snd-close');
     expect(root.querySelector('.sound-modal')).toBeNull();
   });
