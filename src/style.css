@@ -57,7 +57,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .title-box { width: 640px; margin: auto; flex-shrink: 0; background: var(--paper); border-radius: 16px; padding: 40px 48px 22px; box-shadow: 0 12px 0 var(--green-d); text-align: center; }
 .logo { font-size: 80px; font-weight: 900; line-height: .95; letter-spacing: -2px; color: var(--green-d); }
 .logo span { color: var(--red); font-style: italic; font-weight: 700; }
-.tagline { font-weight: 600; font-size: 19px; margin: 18px 0 20px; }
+.tagline { font-weight: 600; font-size: 19px; margin: 18px 0 6px; }
+.credit { margin: 0 0 20px; font-size: 15px; font-style: italic; color: #6b665c; }
 .title-btns { display: flex; gap: 12px; justify-content: center; margin: 22px 0 22px; }
 /* Heli, keel ja sissejuhatus ühes reas, et kaart mahuks lavale ka pikema (ingliskeelse) tekstiga. */
 .title-opts { display: flex; flex-wrap: wrap; gap: 6px 8px; justify-content: center; align-items: center; }
@@ -506,13 +507,15 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .title { -webkit-overflow-scrolling: touch; padding: 10px 0 16px; box-sizing: border-box; }
 .mobile .title-box { width: 94%; padding: 16px 16px 12px; }
 .mobile .logo { font-size: 40px; letter-spacing: -1.5px; }
-.mobile .tagline { font-size: 14px; margin: 8px 0 10px; }
+.mobile .tagline { font-size: 14px; margin: 8px 0 4px; }
+.mobile .credit { font-size: 13px; margin: 0 0 10px; }
 .mobile .title-btns { margin: 12px 0 10px; }
 /* Kõrgemal ekraanil on ruumi: tekst ja vahed kasvavad koos lava kõrgusega (cqh = 1% stseeni kõrgusest). */
 @supports (container-type: size) {
   .mobile .title { container-type: size; }
   .mobile .title-box { padding: clamp(16px, 2.6cqh, 24px) 16px clamp(12px, 2cqh, 18px); }
-  .mobile .tagline { margin: clamp(8px, 1.5cqh, 14px) 0 clamp(10px, 1.8cqh, 16px); }
+  .mobile .tagline { margin: clamp(8px, 1.5cqh, 14px) 0 4px; }
+  .mobile .credit { margin: 0 0 clamp(10px, 1.8cqh, 16px); }
   .mobile .title-btns { margin: clamp(12px, 2.2cqh, 20px) 0 clamp(10px, 1.6cqh, 14px); }
 }
 .mobile .title-opts { gap: 6px; }

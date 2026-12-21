@@ -27,6 +27,7 @@ export const ui = {
 
   'title.logo_html': 'PEREARST,<br><span>palun</span>',
   'title.settings': '⚙ Sätted',
+  'title.credit': 'Johanna ja Risko Ruusi mäng',
   'title.tagline': 'Videomäng väikesest perearstipraksisest suures süsteemis.',
   'title.continue': 'Jätka',
   'title.new': 'Uus mäng',

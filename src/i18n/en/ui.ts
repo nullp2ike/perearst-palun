@@ -28,6 +28,7 @@ export const ui: Record<keyof typeof source, string> = {
 
   'title.logo_html': 'FAMILY DOCTOR,<br><span>please</span>',
   'title.settings': '⚙ Settings',
+  'title.credit': 'A game by Johanna and Risko Ruus',
   'title.tagline': 'A video game about a small family practice in a big system.',
   'title.continue': 'Continue',
   'title.new': 'New game',
