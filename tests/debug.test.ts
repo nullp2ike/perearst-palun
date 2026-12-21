@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildDebugState, DEFAULT_STRATEGY, knownFlags, strategyNames } from '../src/debug/build';
+import { allEvidencePreset, buildDebugState, DEBUG_DEFAULTS, DEFAULT_STRATEGY, knownFlags, previewDebug, strategyNames } from '../src/debug/build';
+import { EVIDENCE, WITNESSES } from '../src/content/hearing/evidence';
 import type { DebugStart } from '../src/debug/types';
 import { AUDIT, needsAudit } from '../src/rules/audit';
 import { HearingSession } from '../src/rules/hearing';
@@ -71,5 +72,28 @@ describe('testija valikud', () => {
     expect(state.day).toBe(30);
     expect(state.pendingEnding).toBeUndefined();
     if (ended) expect(ended.day).toBeLessThan(29);
+  });
+});
+
+describe('testija eelseaded ja hoiatus', () => {
+  it('„Kõik tõendid ja tunnistajad" annab kuulamisel kõik tõendid ja kõik tunnistajad', () => {
+    const o = allEvidencePreset();
+    expect(o.mode).toBe('hearing');
+    expect(o.strategy).toBe(DEFAULT_STRATEGY);
+    expect(o.addFlags.length).toBeGreaterThan(0);
+    const p = previewDebug(o);
+    expect(p.ended).toBeUndefined();
+    expect(p.hearing).toMatchObject({ evidence: EVIDENCE.length, witnesses: WITNESSES.length });
+  });
+
+  it('vaikimisi: päev 1, vaikimisi mängustiil, muutusteta', () => {
+    expect(DEBUG_DEFAULTS).toMatchObject({ mode: 'day', day: 1, strategy: DEFAULT_STRATEGY, seed: 1, audit: false, save: false, set: {}, addFlags: [], removeFlags: [] });
+  });
+
+  it('hoiatus: mängustiil, mis läheb enne kuulamist pankrotti, annab lõpu päeva ja nime', () => {
+    const p = previewDebug(opts({ mode: 'hearing', strategy: '80% right, expert with AI' }));
+    expect(p.ended).toMatchObject({ ending: 'pankrot' });
+    expect(p.ended!.day).toBeLessThan(30);
+    expect(previewDebug(opts({ mode: 'hearing' })).ended).toBeUndefined();
   });
 });

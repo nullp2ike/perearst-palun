@@ -3,6 +3,8 @@ import { DAYS } from '../content/days';
 import { CLAIMS } from '../content/hearing';
 import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
 import { AUDIT } from '../rules/audit';
+import { claimsFor, heldEvidence, heldWitnesses } from '../rules/hearing';
+import { tallyVote } from '../rules/vote';
 import { FLAG_NOTES } from '../rules/evening';
 import { simulate, STRATEGIES } from '../sim/simulate';
 import type { GameState } from '../state/gameState';
@@ -59,3 +61,32 @@ export function buildDebugState(o: DebugStart): { state: GameState; ended?: { da
   if (o.audit) s.auditRisk = Math.max(s.auditRisk, AUDIT.threshold);
   return { state: s, ended };
 }
+
+/** Mis selle valikuga tuleb: kas simulatsioon jõudis enne alguspäeva lõpuni, ja kuulamisel tõendid, tunnistajad, väited ja algseis. */
+export interface DebugPreview {
+  ended?: { day: number; ending: string };
+  hearing?: { evidence: number; witnesses: number; claims: number; votes: number };
+}
+
+export function previewDebug(o: DebugStart): DebugPreview {
+  const { state: s, ended } = buildDebugState(o);
+  if (o.mode !== 'hearing') return { ended };
+  const votes = tallyVote(s, { outcomes: [], wrong: 0 }).against;
+  return { ended, hearing: { evidence: heldEvidence(s).length, witnesses: heldWitnesses(s).length, claims: claimsFor(s).length, votes } };
+}
+
+/**
+ * Eelseade „Kõik tõendid ja tunnistajad": vaikimisi mängustiil kuulamiseni ja lipud tõenditele ning tunnistajatele, mida
+ * see ise ei kogu (mõni tuleb loo teisest harust, mida ükski mäng korraga ei näe).
+ */
+export function allEvidencePreset(): DebugStart {
+  const base: DebugStart = { kind: 'debug', mode: 'hearing', day: DAYS.length, strategy: DEFAULT_STRATEGY, seed: 1, audit: false, save: false, set: {}, addFlags: [], removeFlags: [] };
+  const s = buildDebugState(base).state;
+  const have = new Set(s.flags);
+  const addFlags = [...EVIDENCE.map((e) => e.from), ...WITNESSES.filter((w) => !w.need).map((w) => w.from)].filter((f) => !have.has(f));
+  const removeFlags = WITNESSES.flatMap((w) => (w.unless && have.has(w.unless) ? [w.unless] : []));
+  return { ...base, addFlags: [...new Set(addFlags)], removeFlags };
+}
+
+/** Puhas vorm: päev 1, vaikimisi mängustiil, seeme 1, muutusteta. */
+export const DEBUG_DEFAULTS: DebugStart = { kind: 'debug', mode: 'day', day: 1, strategy: DEFAULT_STRATEGY, seed: 1, audit: false, save: false, set: {}, addFlags: [], removeFlags: [] };

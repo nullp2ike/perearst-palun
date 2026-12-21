@@ -2,7 +2,8 @@ import { ENDINGS } from '../content/endings';
 import { DAYS } from '../content/days';
 import { t } from '../i18n';
 import { esc } from '../ui';
-import { DEFAULT_STRATEGY, knownFlags, strategyNames } from './build';
+import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
+import { allEvidencePreset, DEBUG_DEFAULTS, DEFAULT_STRATEGY, knownFlags, previewDebug, strategyNames } from './build';
 import { DEBUG_STATS, type DebugMode, type DebugStart, type DebugStat } from './types';
 
 const LAST_KEY = 'perearst-palun-debug';
@@ -22,6 +23,10 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
   const statLabel = (k: DebugStat) => t(`debug.stat.${k}` as Parameters<typeof t>[0]);
   body.innerHTML = `
     <p class="muted small">${esc(t('debug.hint'))}</p>
+    <div class="dbg-presets">
+      <button type="button" class="btn btn-small dbg-preset">${esc(t('debug.presetAll'))}</button>
+      <button type="button" class="btn btn-small dbg-reset">${esc(t('debug.reset'))}</button>
+    </div>
     <div class="dbg-grid">
       <label>${esc(t('debug.mode'))}
         <select data-k="mode">
@@ -51,6 +56,7 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
     <datalist id="dbg-flags">${flags.map((f) => `<option value="${esc(f)}">`).join('')}</datalist>
     <p class="muted small">${esc(t('debug.flagCount', { n: flags.length }))}</p>
     <label class="dbg-check"><input type="checkbox" data-k="save" ${last.save ? 'checked' : ''}> ${esc(t('debug.save'))}</label>
+    <p class="dbg-preview small" aria-live="polite"></p>
     <div class="title-btns"><button class="btn btn-big btn-debug-start">${esc(t('debug.start'))}</button></div>`;
 
   const q = <T extends HTMLElement>(k: string) => body.querySelector<T>(`[data-k="${k}"]`)!;
@@ -59,6 +65,10 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
       .value.split(/[\s,]+/)
       .map((x) => x.trim())
       .filter(Boolean);
+  // Eelmised valikud ka otse väärtusena (mõni brauser ei võta valikuloendis `selected`-it arvesse).
+  q<HTMLSelectElement>('mode').value = mode;
+  q<HTMLSelectElement>('day').value = String(last.day ?? 1);
+  if (strategyNames().includes(strategy)) q<HTMLSelectElement>('strategy').value = strategy;
   // Näita ainult valitud režiimi välju.
   const sync = () => {
     const m = q<HTMLSelectElement>('mode').value;
@@ -77,12 +87,13 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
   fillCalls(last.call);
   q('day').addEventListener('change', () => fillCalls());
 
-  body.querySelector('.btn-debug-start')!.addEventListener('click', () => {
+  /** Vormi praegune seis. */
+  const read = (): DebugStart => {
     const set: DebugStart['set'] = {};
     body.querySelectorAll<HTMLInputElement>('[data-stat]').forEach((i) => {
       if (i.value.trim() !== '') set[i.dataset.stat as DebugStat] = Number(i.value);
     });
-    const o: DebugStart = {
+    return {
       kind: 'debug',
       mode: q<HTMLSelectElement>('mode').value as DebugMode,
       day: Number(q<HTMLSelectElement>('day').value),
@@ -96,6 +107,50 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
       addFlags: list('addFlags'),
       removeFlags: list('removeFlags'),
     };
+  };
+  /** Paneb vormi väljad (eelseade ja vaikimisi). */
+  const fill = (o: DebugStart) => {
+    q<HTMLSelectElement>('mode').value = o.mode;
+    q<HTMLSelectElement>('day').value = String(o.day);
+    fillCalls(o.call);
+    q<HTMLSelectElement>('strategy').value = o.strategy;
+    q<HTMLInputElement>('seed').value = String(o.seed);
+    q<HTMLInputElement>('audit').checked = o.audit;
+    q<HTMLInputElement>('save').checked = o.save;
+    body.querySelectorAll<HTMLInputElement>('[data-stat]').forEach((i) => (i.value = String(o.set[i.dataset.stat as DebugStat] ?? '')));
+    q<HTMLInputElement>('addFlags').value = o.addFlags.join(', ');
+    q<HTMLInputElement>('removeFlags').value = o.removeFlags.join(', ');
+    sync();
+    refresh();
+  };
+
+  // Mis selle valikuga tuleb: hoiatus, kui mängustiil jõudis enne alguspäeva lõpuni, ja kuulamise tõendid ning tunnistajad.
+  const preview = body.querySelector<HTMLElement>('.dbg-preview')!;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const refresh = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const o = read();
+      if (o.mode === 'ending') return void (preview.innerHTML = '');
+      const p = previewDebug(o);
+      const lines: string[] = [];
+      if (p.ended) lines.push(`<span class="dbg-warn">${esc(t('debug.ended', { day: p.ended.day, ending: ENDINGS[p.ended.ending]?.title ?? p.ended.ending }))}</span>`);
+      if (p.hearing) lines.push(esc(t('debug.hearingHave', { ev: p.hearing.evidence, evAll: EVIDENCE.length, wi: p.hearing.witnesses, wiAll: WITNESSES.length, claims: p.hearing.claims, votes: p.hearing.votes })));
+      preview.innerHTML = lines.join('<br>');
+    }, 150);
+  };
+  body.addEventListener('input', refresh);
+  body.addEventListener('change', refresh);
+  refresh();
+
+  body.querySelector('.dbg-preset')!.addEventListener('click', () => fill(allEvidencePreset()));
+  body.querySelector('.dbg-reset')!.addEventListener('click', () => {
+    localStorage.removeItem(LAST_KEY);
+    fill(DEBUG_DEFAULTS);
+  });
+
+  body.querySelector('.btn-debug-start')!.addEventListener('click', () => {
+    const o = read();
     localStorage.setItem(LAST_KEY, JSON.stringify(o));
     start(o);
   });

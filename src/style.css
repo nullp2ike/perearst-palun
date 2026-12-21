@@ -858,6 +858,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .debug-body .dbg-check { flex-direction: row; align-items: center; gap: 6px; margin-top: 6px; }
 .debug-body .dbg-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 4px; border: 1px solid rgba(0,0,0,.15); border-radius: 8px; }
 .debug-body .hidden { display: none; }
+.debug-body .dbg-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.debug-body .dbg-preview { margin: 10px 0 0; min-height: 1.4em; line-height: 1.45; }
+.debug-body .dbg-warn { color: var(--red); font-weight: 600; }
 .mobile .debug-body .dbg-stats { grid-template-columns: 1fr 1fr; }
 /* Õhtu, kodu kaardil: täna vastu võetud kingid ja kuidas need stressi mõjutasid. */
 .fam-gifts { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #0002; }
