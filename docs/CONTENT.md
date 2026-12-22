@@ -201,6 +201,10 @@ From day 8 (`WALK_IN_FROM_DAY` in `src/rules/session.ts`; the rule and memo are 
 
 Tapping the silent phone lists who can be called today (`DaySession.contacts`). Maie is always there; Kai is on odd days and Mia on even days, with a new line each time (`outcall.kaiOk.N`, `outcall.miaOk.N`); a patient helped today can be called back. On even days there is one more person from `EXTRA_CALLS` in `src/content/outcalls.ts` (texts `eri.<id>.*` in `content/outcalls.ts`): two answers, each with its own minutes and effect, neither better in every way. The save's seed sets the order and nobody repeats in a game.
 
+### Dates to remember (kuupäevakõned)
+
+`src/content/dateCalls.ts` holds calls that only count on one day: a birthday, a result someone wants to hear from a person, a first day back at work. The evening of day `hint` mentions the date (`kp.<id>.hint`), and from the next morning the number is on the phone. The phone never says what the call is for or that today is the day: remembering is the player's skill. Calling early costs 2 minutes and changes nothing (`.early` must not repeat the date), the right day has the full effect (`.day`), one or two days late a smaller one (`.late`), and after that a forgotten call comes back as an evening note (`.missed`). `ifFlag` ties a call to an earlier decision. `tests/dateCalls.test.ts` checks that the weekday in the hint matches the calendar: update it when you move a call.
+
 ## Investments (praksis)
 
 In the evening the player can spend savings on the practice: four purchases, one an evening, no returns. There are no home purchases (removed; an old save gets their price back, `refundRemoved`). Rules and numbers are in `src/rules/investments.ts`, texts are `inv.<id>.*` in `ui.ts` (name, desc, pro, con, night).

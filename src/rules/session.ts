@@ -2,6 +2,7 @@
 import { perksOf, type Perks } from './doctors';
 import { sumOf } from './investments';
 import { homeContacts, kaiLine, maieExtra, miaLine, patientLine, todaysExtraCall, type ExtraCall } from '../content/outcalls';
+import { DATE_CALL_IDS, dateCallTalk, dateCallWho, openDateCalls, type DateCallId } from '../content/dateCalls';
 import type { ConditionId } from '../content/mentalHealth';
 import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply, RefusalReason } from '../content/types';
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
@@ -140,7 +141,10 @@ export const isUnclear = (c?: PatientCase | null): boolean => !!c?.followUps?.so
 /** Atsi repliik pärast otsust (`twist.resident.<väärtus>`). */
 export type ResidentReaction = 'agreeRight' | 'overruled' | 'caught' | 'followed';
 
-export type OutCallTo = 'maie' | 'kai' | 'mia' | 'patsient' | 'eri';
+export type OutCallTo = 'maie' | 'kai' | 'mia' | 'patsient' | 'eri' | `kp:${DateCallId}`;
+
+/** Kuupäevakõne kontakt (`kp:<id>`, vt content/dateCalls.ts). */
+export const dateCallOf = (to: OutCallTo): DateCallId | undefined => (to.startsWith('kp:') ? (to.slice(3) as DateCallId) : undefined);
 
 /** Arsti enda kõned: aeg mänguminutites ja mõju. Kodune kõne aitab vähe, aga pere mure teeb rohkem halba. */
 export const OUT_CALL = { nurseCost: 2, homeCost: 6, patientCost: 6, homeRelief: -1, homeWorry: 1, patientList: 1 };
@@ -930,6 +934,8 @@ export class DaySession {
   callable(to: OutCallTo): boolean {
     if (!this.canCallOut || this.calledOut.has(to)) return false;
     if (to === 'eri') return !!this.extraCall;
+    const date = dateCallOf(to);
+    if (date) return openDateCalls(this.day.day, this.s).includes(date);
     return to !== 'patsient' || this.seenToday.length > 0;
   }
 
@@ -938,15 +944,21 @@ export class DaySession {
     return todaysExtraCall(this.day.day, this.s.seed);
   }
 
+  /** Kuupäevakõnede numbrid täna: ka see, kellega on täna juba räägitud. */
+  private get dateCalls(): DateCallId[] {
+    const open = openDateCalls(this.day.day, this.s);
+    return DATE_CALL_IDS.filter((id) => open.includes(id) || this.calledOut.has(`kp:${id}`));
+  }
+
   /** Kellele telefon täna helistada pakub. */
   get contacts(): OutCallTo[] {
-    return ['maie', ...homeContacts(this.day.day, this.s.family), ...(this.extraCall ? (['eri'] as const) : []), ...(this.seenToday.length ? (['patsient'] as const) : [])];
+    return ['maie', ...homeContacts(this.day.day, this.s.family), ...(this.extraCall ? (['eri'] as const) : []), ...this.dateCalls.map((id) => `kp:${id}` as const), ...(this.seenToday.length ? (['patsient'] as const) : [])];
   }
 
   /**
    * Arsti enda kõne. Maie ütleb, mis ootesaalis toimub; Kai ja Mia toovad natuke rahu (kui kodus on mure, teeb see
    * hoopis rohkem muret); täna käinud patsient on üllatunud ja räägib sellest teistelegi (nimistu +1);
-   * lisakõnes (`eri`) on teine argument valitud vastuse number.
+   * lisakõnes (`eri`) on teine argument valitud vastuse number; kuupäevakõne (`kp:…`) loeb ainult õigel päeval.
    * Tagastab vastuse teksti.
    */
   callOut(to: OutCallTo, arg?: PatientCase | number): string | undefined {
@@ -956,6 +968,7 @@ export class DaySession {
     const extra = to === 'eri' && typeof arg === 'number' ? this.extraCall?.options[arg] : undefined;
     if (to === 'eri' && !extra) return undefined;
     this.calledOut.add(to);
+    const date = dateCallOf(to);
     const f = this.s.family;
     let reply: string;
     let label: string;
@@ -984,6 +997,12 @@ export class DaySession {
       label = this.extraCall!.who;
       applyEffects(this.s, extra.effects);
       this.spend(extra.min);
+    } else if (date) {
+      const talk = dateCallTalk(date, this.day.day);
+      reply = talk.reply;
+      label = dateCallWho(date);
+      applyEffects(this.s, talk.effects);
+      this.spend(talk.min);
     } else {
       const p = patient!;
       reply = patientLine(this.day.day, p.name.split(' ')[0]);

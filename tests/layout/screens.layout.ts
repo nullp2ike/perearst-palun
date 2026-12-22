@@ -465,6 +465,13 @@ async function* walkDesk(page: Page, phone: boolean, days: number[]): AsyncGener
         yield `laud ${d}: lisakõne vastus`;
         await click(page, '.btn-hang');
       }
+      // Kuupäevakõne: pärast lisakõnet on telefon kinni, ava uuesti.
+      if (await has(page, '.phone')) {
+        await closeModal(page);
+        await click(page, '.phone');
+        await page.waitForTimeout(150);
+      }
+      if (await click(page, '.out-pick[data-to^="kp:"]:not(:disabled)')) yield `laud ${d}: kuupäevakõne`;
       await closeModal(page);
     }
     if (await click(page, '.stamp:not(:disabled)')) {

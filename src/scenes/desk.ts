@@ -12,7 +12,8 @@ import type { CounselTopic, DayContent, Diagnosis, RefusalReason, Document, Mood
 import { DayRecorder, openDay, replay } from '../rules/midday';
 import { onLeave } from '../leave';
 import { THINK_MINUTES } from '../rules/maie';
-import { type Citation, COST, COUNSEL_FEE, type DaySession, type DayResult, type Gift, OUT_CALL, type OutCallTo, TOOL_DRAWER_FROM } from '../rules/session';
+import { type Citation, COST, COUNSEL_FEE, type DaySession, type DayResult, type Gift, OUT_CALL, dateCallOf, type OutCallTo, TOOL_DRAWER_FROM } from '../rules/session';
+import { DATE_CALL_COST, DATE_CALL_IDS, dateCall, dateCallWho } from '../content/dateCalls';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
@@ -551,11 +552,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         { to: 'mia', label: t('outcall.mia'), min: OUT_CALL.homeCost },
         { to: 'patsient', label: t('outcall.patient'), min: OUT_CALL.patientCost },
         ...(extra ? [{ to: 'eri' as const, label: extra.who, min: Math.min(...extra.options.map((o) => o.min)) }] : []),
+        ...DATE_CALL_IDS.map((id) => ({ to: `kp:${id}` as const, label: dateCallWho(id), min: DATE_CALL_COST.early })),
       ];
       const contacts = ses.contacts.map((to) => all.find((c) => c.to === to)!);
       const list = () =>
         `<div class="call-opts out-list">${contacts
-          .map((c) => `<button class="btn out-pick" data-to="${c.to}" ${ses.callable(c.to) ? '' : 'disabled'}>${esc(c.label)} <small>· ${esc(ses.callable(c.to) ? t(c.to === 'eri' ? 'outcall.costFrom' : 'outcall.cost', { min: c.min }) : t('outcall.done'))}</small></button>`)
+          .map((c) => `<button class="btn out-pick" data-to="${c.to}" ${ses.callable(c.to) ? '' : 'disabled'}>${esc(c.label)} <small>· ${esc(ses.callable(c.to) ? t(c.to === 'eri' || dateCallOf(c.to) ? 'outcall.costFrom' : 'outcall.cost', { min: c.min }) : t('outcall.done'))}</small></button>`)
           .join('')}<button class="btn btn-out-cancel">${esc(t('outcall.cancel'))}</button></div>`;
       const m = modal(scene, `<div class="call"><div class="call-head">☎ ${esc(t('outcall.title'))}</div><div class="out-body">${list()}</div></div>`, 'phone-modal');
       const body = m.box.querySelector<HTMLElement>('.out-body')!;
@@ -567,7 +569,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const talk = (to: OutCallTo, p?: PatientCase | number) => {
         const reply = callOut(to, p);
         if (reply === undefined) return close();
-        const voice = to === 'eri' ? voiceFor(extra!.who) : typeof p === 'object' ? voiceFor(p.name, p.look) : to === 'mia' ? voiceFor('Mia', { age: 'laps', sex: 'N' }) : to === 'maie' ? voiceFor('Maie', { age: 'kesk', sex: 'N' }) : voiceFor('Kai');
+        const date = dateCallOf(to);
+        const voice = date ? voiceFor(dateCallWho(date), dateCall(date).voice) : to === 'eri' ? voiceFor(extra!.who) : typeof p === 'object' ? voiceFor(p.name, p.look) : to === 'mia' ? voiceFor('Mia', { age: 'laps', sex: 'N' }) : to === 'maie' ? voiceFor('Maie', { age: 'kesk', sex: 'N' }) : voiceFor('Kai');
         babble(reply, { ...voice, phone: true });
         body.innerHTML = `<p class="call-reply">${esc(reply)}</p><div class="call-opts"><button class="btn btn-hang">${esc(t('desk.hangUp'))}</button></div>`;
         body.querySelector('.btn-hang')!.addEventListener('click', close);

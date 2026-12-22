@@ -3,6 +3,7 @@ import { logDay } from './month';
 import { ARCS } from '../content/arcs';
 import { DILEMMA_NOTES } from '../content/dilemmas';
 import { DAYS } from '../content/days';
+import { dateCallNotes } from '../content/dateCalls';
 import type { DayContent, ResistanceAction } from '../content/types';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
@@ -17,7 +18,7 @@ export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_k
 /** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
 const NOTES: { flag: string; from?: number; text: () => string }[] = [...DILEMMA_NOTES, ...FLAG_NOTES.map((flag) => ({ flag, text: () => t(`flagNote.${flag}`) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
 
-/** Uued õhtused märkmed (iga märge tuleb üks kord). Märgib need teatatuks. */
+/** Uued õhtused märkmed (iga märge tuleb üks kord). Märgib need teatatuks. Kuupäevakõnede vihjed käivad siit samuti. */
 export function takeEveningNotes(s: GameState): string[] {
   const out: string[] = [];
   for (const { flag, from, text } of NOTES) {
@@ -26,7 +27,7 @@ export function takeEveningNotes(s: GameState): string[] {
       s.flags.push(`teatatud:${flag}`);
     }
   }
-  return out;
+  return [...out, ...dateCallNotes(s)];
 }
 
 export interface Ledger {

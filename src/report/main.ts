@@ -3,6 +3,7 @@ import { GUIDES, guidesFor, nhsFor } from '../content/guides';
 import { LAW_EN, nhsLink } from '../content/englishLinks';
 import { allCases } from '../rules/alternates';
 import { EXTRA_CALL_IDS, extraCall } from '../content/outcalls';
+import { DATE_CALL_COST, DATE_CALL_IDS, DATE_CALL_LATE, dateCall, dateCallWho } from '../content/dateCalls';
 import { t } from '../i18n';
 import { INVESTMENT_IDS, INVESTMENTS, LAST_INVEST_DAY } from '../rules/investments';
 import { EXTRA_MESSAGES, messagesPerDay } from '../content/messages';
@@ -468,6 +469,10 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
     ['Doctor\'s own calls: someone else', [
       ['When', 'every even day one more person can be called, in an order of its own in each game; nobody comes twice. The player picks one of two answers'],
       ...EXTRA_CALL_IDS.map((id) => { const c = extraCall(id); return [c.who, c.options.map((o) => `${o.label} (${o.min} min${Object.entries(o.effects).map(([k, v]) => `, ${k} ${Number(v) > 0 ? '+' : ''}${v}`).join('')})`).join(' / ')] as [string, string]; }),
+    ]],
+    ['Doctor\'s own calls: dates to remember', [
+      ['When', `someone mentions a date in the evening. From the next day their number is on the phone, with no reminder and no label. The call only counts on the right day; up to ${DATE_CALL_LATE} days later it helps less, before that nothing happens (${DATE_CALL_COST.early} min). A forgotten call comes back as an evening note`],
+      ...DATE_CALL_IDS.map((id) => { const c = dateCall(id); const fx = (e: object = {}) => Object.entries(e).map(([k, v]) => `${k} ${Number(v) > 0 ? '+' : ''}${v}`).join(', '); return [dateCallWho(id), `hint on day ${c.hint}, call on day ${c.day}${c.ifFlag ? ` (only with ${c.ifFlag})` : ''}. On the day: ${fx(c.effects)}; late: ${fx(c.late)}. ${t(`kp.${id}.hint`)} → ${t(`kp.${id}.day`)}`] as [string, string]; }),
     ]],
     ['Investments in the practice', [
       ['When', `in the evening, from day ${Math.min(...INVESTMENT_IDS.map((id) => INVESTMENTS[id].from))} to day ${LAST_INVEST_DAY}: one purchase an evening from the savings. The card shows every one still missing, with how many euros are short or the day it opens. Not possible if the closing balance would go below 0 € or the evening has too few free hours. It works from the next day and can't be sold`],

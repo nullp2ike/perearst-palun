@@ -45,6 +45,8 @@ function playRandomly(ses: DaySession, day: DayContent, seed: number, check: () 
       if (ses.canReschedule && !rnd(9)) ses.reschedule(rnd(ses.queue.length));
       if (!rnd(6)) ses.callOut('eri', rnd(2));
       if (!rnd(6)) ses.callOut((['maie', 'kai', 'mia'] as const)[rnd(3)]);
+      const date = ses.contacts.find((c) => c.startsWith('kp:') && ses.callable(c));
+      if (date && !rnd(6)) ses.callOut(date);
       if (ses.seenToday.length && !rnd(4)) ses.callOut('patsient', ses.seenToday[rnd(ses.seenToday.length)]);
       if (ses.walkInWaiting) ses.triage(rnd(2) ? 'vastu' : 'aeg');
       else if (ses.canOpenMessage && !rnd(2)) ses.openMessage(rnd(ses.inbox.length));
