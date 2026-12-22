@@ -6,7 +6,6 @@ import { makeIdCode } from '../../rules/idCode';
 import type { Look, PatientCase } from '../types';
 
 const MERILIN: Look = { sex: 'N', age: 'noor', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#6b8f71', pale: true };
-const KRISTO: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#9c4a3c', pale: true };
 const HELGI: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#7b6d8d', glasses: true };
 const SILVIA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#a3573a' };
 const ARDO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'kiilas', shirt: '#2e4057', pale: true };
@@ -49,36 +48,6 @@ export const MID: Record<number, PatientCase[]> = {
       wrongReason: t('a11.merilin.wrongReason'),
       onWrong: { auditRisk: 8 },
       reply: { keeldu: t('a11.merilin.reply.keeldu'), kinnita: t('a11.merilin.reply.kinnita') },
-    },
-  ],
-  12: [
-    {
-      id: 'alt12-kristo',
-      alternateOf: 'd12-katre',
-      name: 'Ranno Kesküla',
-      look: KRISTO,
-      wants: t('a12.kristo.wants'),
-      lines: [{ text: t('a12.kristo.lines.0.text') }, { text: t('a12.kristo.lines.1.text') }],
-      documents: [
-        idCard({ name: 'Ranno Kesküla', sex: 'M', born: '1990-11-02', expires: '02.11.2029', photo: photoOf(KRISTO) }),
-        sickNote('Ranno Kesküla', t('a12.kristo.documents.1.reason'), 5),
-      ],
-      exam: {
-        kraadiklaas: { result: t('a12.kristo.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('a12.kristo.exam.stetoskoop.result') },
-        vererohk: { result: t('a12.kristo.exam.vererohk.result') },
-        spaatel: { result: t('a12.kristo.exam.spaatel.result') },
-      },
-      correct: ['kinnita'],
-      diagnosis: 'viirus',
-      followUps: [
-        { question: t('a12.kristo.followUps.0.question'), answer: t('a12.kristo.followUps.0.answer'), value: 'abi' },
-        { question: t('a12.kristo.followUps.1.question'), answer: t('a12.kristo.followUps.1.answer'), value: 'tühi' },
-        { question: t('a12.kristo.followUps.2.question'), answer: t('a12.kristo.followUps.2.answer'), value: 'halb', effects: { listSize: -5 } },
-      ],
-      wrongReason: t('a12.kristo.wrongReason'),
-      onWrong: { listSize: -5, burnout: 3 },
-      reply: { kinnita: t('a12.kristo.reply.kinnita'), keeldu: t('a12.kristo.reply.keeldu') },
     },
   ],
   13: [

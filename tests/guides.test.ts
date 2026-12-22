@@ -12,7 +12,7 @@ describe('ravijuhendid', () => {
   it('iga link on ravijuhend.ee https-aadress ja igal juhendil on mängus patsient', () => {
     const used = new Set(all.flatMap((c) => guidesFor(c).map((g) => g.id)));
     for (const g of Object.values(GUIDES)) {
-      expect(g.url).toMatch(/^https:\/\/ravijuhend\.ee\/(tervishoiu|patsiendi)varav\/juhendid(-gp)?\/\d+\/[a-z0-9-]+$/);
+      expect(g.url).toMatch(/^https:\/\/(ravijuhend\.ee\/(tervishoiu|patsiendi)varav\/juhendid(-gp)?\/\d+|tervisekassa\.ee\/blogi)\/[a-z0-9-]+$/);
       expect(used, g.id).toContain(g.id);
     }
     expect(new Set(Object.values(GUIDES).map((g) => g.url)).size).toBe(Object.keys(GUIDES).length);
@@ -40,6 +40,7 @@ describe('uued haigused: sama kaebus, erinev otsus', () => {
   it.each([
     ['d16-helin', 'kinnita'], ['d16-arvi', 'saatekiri'], ['d15-ragnar', 'keeldu'], ['d29-tarvo', 'kiirabi'], ['d15-kaie', 'keeldu'], ['d19-viljar', 'kinnita'],
     ['d18-emma', 'keeldu'], ['d20-joonas', 'kinnita'], ['d11-silver', 'keeldu'], ['d24-sigrid', 'kiirabi'], ['d12-andres', 'kinnita'],
+    ['d12-leili', 'kinnita'], ['d16-ahti', 'keeldu'], ['d17-koit', 'saatekiri'], ['d23-onne', 'saatekiri'], ['d23-ervin', 'kiirabi'], ['d27-mairi', 'kinnita'], ['d28-harri', 'kiirabi'], ['d27-meinhard', 'keeldu'],
     ['d10-moonika', 'keeldu'], ['d18-enno', 'kiirabi'], ['d18-alar', 'kiirabi'], ['d20-rita', 'kinnita'], ['d24-helmut', 'kinnita'], ['d22-urmet', 'keeldu'], ['d25-evely', 'kinnita'],
     ['d7-meeli', 'keeldu'], ['d10-ylar', 'kinnita'],
   ] as const)('%s → %s', (id, stamp) => {

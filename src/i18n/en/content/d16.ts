@@ -218,4 +218,12 @@ export const d16: Record<keyof typeof source, string> = {
   'd16.arvi.reply.kinnita': 'Thank you. I’ll go and show my neighbour.',
   'd16.arvi.reply.keeldu': 'Then I’ll ask my neighbour. She’s got a tablet left.',
   'd16.rules.4': 'Bladder infection (stinging, peeing often): for a woman aged 18–65 who isn’t pregnant, symptoms are enough → APPROVE. A man, a pregnant woman or anyone over 65 → a urine test first: REFERRAL.',
+  'd16.ahti.wants': 'a blood thinner',
+  'd16.ahti.remote': 'Hello! After my third energy drink my smartwatch said I might have atrial fibrillation. I had an ECG with the nurse and the result is in my health record. I read on a forum that you have to start a blood thinner right away. Please send the prescription. The watch is waiting for an answer too. Ahti Lubi',
+  'd16.ahti.wrongReason': 'The ECG is normal, the stroke risk is 0 points and the watch panicked after energy drinks: a blood thinner would only add a risk of bleeding → REFUSE.',
+  'd16.ahti.lines.0.text': 'Hello. I wrote about my smartwatch’s warning. The watch has got nervous twice more since.',
+  'd16.ahti.lines.1.text': 'The ECG result’s in my health record. Can I have the blood thinner?',
+  'd16.ahti.reply.keeldu': 'Got it. No more energy drinks. The watch has just told me I’m calm.',
+  'd16.ahti.reply.kinnita': 'Great! The watch sends you a heart.',
+  'd16.ahti.digilugu.0': 'ECG (Nurse Maie): regular sinus rhythm, 74 beats a minute. Stroke risk score CHA₂DS₂-VA 0 points (age 34, no other illnesses)',
 };

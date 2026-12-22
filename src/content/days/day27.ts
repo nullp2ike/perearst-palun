@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, sickNote } from '../helpers';
+import { idCard, photoOf, rxRequest, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D26 } from './day26';
 
@@ -8,6 +8,7 @@ export const RULES_D27 = [
   ...RULES_D26,
   t('d27.rules.1'),
   t('d27.rules.2'),
+  t('d27.rules.3'),
 ];
 
 const SANDER: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#fdcb6e' };
@@ -19,6 +20,8 @@ const EGLE: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, h
 const ALEKS: Look = { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.must, hairStyle: 'salk', shirt: '#2d3436', pale: true };
 const ANNIKA: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#fab1a0', pale: true };
 const JOOSEP: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#8d6e63', glasses: true };
+
+const MAIRI: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#d35400' };
 
 export const day27: DayContent = {
   day: 27,
@@ -176,35 +179,32 @@ export const day27: DayContent = {
       reply: { kinnita: t('d27.gretel.reply.kinnita'), keeldu: t('d27.gretel.reply.keeldu') },
     },
     {
-      id: 'd27-tonis',
-      name: 'Tõnis Raud',
-      look: TONIS,
-      wants: t('d27.tonis.wants'),
+      id: 'd27-mairi',
+      name: 'Mairi Kiviselg',
+      look: MAIRI,
+      wants: t('d27.mairi.wants'),
       lines: [
-        { text: t('d27.tonis.lines.0.text') },
-        { text: t('d27.tonis.lines.1.text') },
+        { text: t('d27.mairi.lines.0.text') },
+        { text: t('d27.mairi.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Tõnis Raud', sex: 'M', born: '1972-01-17', expires: '06.07.2029', photo: photoOf(TONIS) }),
-        { kind: 'muu', title: t('d27.tonis.documents.1.title'), fields: [{ label: t('d27.tonis.documents.1.fields.0.label'), value: t('d27.tonis.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d27.tonis.documents.1.fields.1.label'), value: t('d27.tonis.documents.1.fields.1.value'), fact: 'estq.dep' }, { label: t('d27.tonis.documents.1.fields.2.label'), value: t('d27.tonis.documents.1.fields.2.value') }, { label: t('d27.tonis.documents.1.fields.3.label'), value: t('d27.tonis.documents.1.fields.3.value'), fact: 'estq.kurn' }, { label: t('d27.tonis.documents.1.fields.4.label'), value: t('d27.tonis.documents.1.fields.4.value'), fact: 'estq.suits' }] },
-        sickNote('Tõnis Raud', t('d27.tonis.documents.2.reason'), 14),
+        idCard({ name: 'Mairi Kiviselg', sex: 'N', born: '1988-12-12', expires: '02.10.2031', photo: photoOf(MAIRI) }),
+        rxRequest('Mairi Kiviselg', t('d27.mairi.drug'), t('d27.mairi.reason')),
       ],
       exam: {
-        vererohk: { result: t('d27.tonis.exam.vererohk.result') },
-        kraadiklaas: { result: t('d27.tonis.exam.kraadiklaas.result') },
-        pulsoks: { result: t('d27.tonis.exam.pulsoks.result') },
+        kraadiklaas: { result: t('d27.mairi.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d27.mairi.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d27.mairi.exam.stetoskoop.result') },
       },
       correct: ['kinnita'],
-      diagnosis: 'kurnatus',
       followUps: [
-        { question: t('d27.tonis.followUps.0.question'), answer: t('d27.tonis.followUps.0.answer'), value: 'abi' },
-        { question: t('d27.tonis.followUps.1.question'), answer: t('d27.tonis.followUps.1.answer'), value: 'abi' },
-        { question: t('d27.tonis.followUps.2.question'), answer: t('d27.tonis.followUps.2.answer'), value: 'tühi' },
+        { question: t('d27.mairi.followUps.0.question'), answer: t('d27.mairi.followUps.0.answer'), value: 'abi', key: true },
+        { question: t('d27.mairi.followUps.1.question'), answer: t('d27.mairi.followUps.1.answer'), value: 'abi', key: true },
+        { question: t('d27.mairi.followUps.2.question'), answer: t('d27.mairi.followUps.2.answer'), value: 'tühi' },
       ],
-      condition: 'labipolemine',
-      wrongReason: t('d27.tonis.wrongReason'),
-      onWrong: { listSize: -8, burnout: 4 },
-      reply: { kinnita: t('d27.tonis.reply.kinnita'), keeldu: t('d27.tonis.reply.keeldu') },
+      wrongReason: t('d27.mairi.wrongReason'),
+      onWrong: { listSize: -5, burnout: 4 },
+      reply: { kinnita: t('d27.mairi.reply.kinnita'), keeldu: t('d27.mairi.reply.keeldu') },
     },
     {
       id: 'd27-egle',
@@ -335,6 +335,64 @@ export const day27: DayContent = {
       wrongReason: t('d27.joosep.wrongReason'),
       onWrong: { listSize: -5, burnout: 3 },
       reply: { saatekiri: t('d27.joosep.reply.saatekiri'), kinnita: t('d27.joosep.reply.kinnita'), keeldu: t('d27.joosep.reply.keeldu') },
+    },
+    {
+      id: 'd27-meinhard',
+      name: 'Meinhard Randoja',
+      look: { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#af601a', glasses: true },
+      wants: t('d27.meinhard.wants'),
+      remote: { text: t('d27.meinhard.remote') },
+      lines: [{ text: t('d27.meinhard.lines.0.text') }, { text: t('d27.meinhard.lines.1.text') }],
+      documents: [
+        {
+          kind: 'muu', title: t('d27.meinhard.photo.title'), fields: [
+            { label: t('d27.meinhard.photo.0.label'), value: t('d27.meinhard.photo.0.value'), fact: 'foto.koht' },
+            { label: t('d27.meinhard.photo.1.label'), value: t('d27.meinhard.photo.1.value'), fact: 'foto.nahk' },
+          ],
+        },
+      ],
+      digilugu: [
+        { date: '2022-05-19', text: t('d27.meinhard.digilugu.0'), fact: 'dl.teetanus' },
+      ],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d27.meinhard.wrongReason'),
+      onWrong: { auditRisk: 6 },
+      reply: { keeldu: t('d27.meinhard.reply.keeldu'), kinnita: t('d27.meinhard.reply.kinnita') },
+    },
+  ],
+  // Päris patsiendid, kes ootavad oma aega: mängu nad praegu ei tule, aga neid saab siit tagasi võtta.
+  reserve: [
+    {
+      id: 'd27-tonis',
+      name: 'Tõnis Raud',
+      look: TONIS,
+      wants: t('d27.tonis.wants'),
+      lines: [
+        { text: t('d27.tonis.lines.0.text') },
+        { text: t('d27.tonis.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Tõnis Raud', sex: 'M', born: '1972-01-17', expires: '06.07.2029', photo: photoOf(TONIS) }),
+        { kind: 'muu', title: t('d27.tonis.documents.1.title'), fields: [{ label: t('d27.tonis.documents.1.fields.0.label'), value: t('d27.tonis.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d27.tonis.documents.1.fields.1.label'), value: t('d27.tonis.documents.1.fields.1.value'), fact: 'estq.dep' }, { label: t('d27.tonis.documents.1.fields.2.label'), value: t('d27.tonis.documents.1.fields.2.value') }, { label: t('d27.tonis.documents.1.fields.3.label'), value: t('d27.tonis.documents.1.fields.3.value'), fact: 'estq.kurn' }, { label: t('d27.tonis.documents.1.fields.4.label'), value: t('d27.tonis.documents.1.fields.4.value'), fact: 'estq.suits' }] },
+        sickNote('Tõnis Raud', t('d27.tonis.documents.2.reason'), 14),
+      ],
+      exam: {
+        vererohk: { result: t('d27.tonis.exam.vererohk.result') },
+        kraadiklaas: { result: t('d27.tonis.exam.kraadiklaas.result') },
+        pulsoks: { result: t('d27.tonis.exam.pulsoks.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'kurnatus',
+      followUps: [
+        { question: t('d27.tonis.followUps.0.question'), answer: t('d27.tonis.followUps.0.answer'), value: 'abi' },
+        { question: t('d27.tonis.followUps.1.question'), answer: t('d27.tonis.followUps.1.answer'), value: 'abi' },
+        { question: t('d27.tonis.followUps.2.question'), answer: t('d27.tonis.followUps.2.answer'), value: 'tühi' },
+      ],
+      condition: 'labipolemine',
+      wrongReason: t('d27.tonis.wrongReason'),
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { kinnita: t('d27.tonis.reply.kinnita'), keeldu: t('d27.tonis.reply.keeldu') },
     },
   ],
   calls: [

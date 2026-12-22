@@ -25,6 +25,10 @@ const PATHS = {
   liiges: 'tervishoiuvarav/juhendid/180/poletikulise-liigeshaigusega-patsiendi-kasitlus-esmatasandil',
   taastus: 'tervishoiuvarav/juhendid-gp/44/sudamehaige-kompleksne-taastusravi',
   alkohol: 'tervishoiuvarav/juhendid/149/alkoholitarvitamise-hairega-patsiendi-kasitlus',
+  virvendus: 'tervishoiuvarav/juhendid/263/kodade-virvendusarutmia-ravi-ja-kasitlusjuhend-ajakohastatud',
+  sydapuudu: 'tervishoiuvarav/juhendid-gp/18/kroonilise-sudamepuudulikkusega-taiskasvanud-patsiendi-kasitlus-esmatasandil',
+  // Ägeda insuldi kinnitatud juhendit ravijuhend.ee-s ei ole: Tervisekassa enda leht.
+  insult: 'https://tervisekassa.ee/blogi/insult-nouab-kiirreageerimist',
   sepsis: 'patsiendivarav/juhendid/264/sepsise-veremurgistuse-ohumargid',
 } as const;
 
@@ -36,7 +40,7 @@ export interface Guide {
 }
 
 export const GUIDES = Object.fromEntries(
-  (Object.keys(PATHS) as GuideId[]).map((id) => [id, { id, label: t(`guide.${id}` as TKey), url: `https://ravijuhend.ee/${PATHS[id]}` }]),
+  (Object.keys(PATHS) as GuideId[]).map((id) => [id, { id, label: t(`guide.${id}` as TKey), url: PATHS[id].startsWith('https://') ? PATHS[id] : `https://ravijuhend.ee/${PATHS[id]}` }]),
 ) as Record<GuideId, Guide>;
 
 /** Juhend, mis sobib igale selle diagnoosiga patsiendile. Teistel diagnoosidel kinnitatud juhendit ei ole. */
@@ -54,23 +58,23 @@ export const CASE_GUIDES: Record<string, GuideId[]> = {
   'd9-andres': ['diabeet'], 'd9-salme': ['rohk'], 'd9-urmas': ['taastus'],
   'd10-moonika': ['migreen'], 'd10-ylar': ['kontroll'], 'd10-hilda': ['taastus'],
   'd11-aime': ['rohk'], 'd11-allan': ['kontroll'], 'd11-jyri': ['viirus'], 'd11-silver': ['koht'], 'alt11-merilin': ['viirus'],
-  'd12-andres': ['diabeet'], 'd12-kaja': ['diabeet'], 'd12-siim': ['astma'],
+  'd12-leili': ['virvendus'], 'd12-andres': ['diabeet'], 'd12-kaja': ['diabeet'], 'd12-siim': ['astma'],
   'd13-leo': ['rohk'], 'd13-viive': ['nahk'],
   'd14-milvi': ['rohk'], 'd14-raido': ['sunnimark'],
   'd15-ragnar': ['selg'], 'd15-kaie': ['rohk'], 'd15-triin': ['astma'],
-  'd16-arvi': ['hingamis'], 'd16-helin': ['hingamis'], 'd16-kerli': ['viirus'], 'd16-peep': ['viirus'], 'd16-rando': ['viirus'], 'alt16-ardo': ['viirus'],
-  'd17-kristiina': ['hingamis'], 'd17-maret': ['astma'], 'd17-raido': ['sunnimark'], 'd17-sulev': ['nahk'], 'alt17-elif': ['hingamis'],
+  'd16-ahti': ['virvendus'], 'd16-arvi': ['hingamis'], 'd16-helin': ['hingamis'], 'd16-kerli': ['viirus'], 'd16-peep': ['viirus'], 'd16-rando': ['viirus'], 'alt16-ardo': ['viirus'],
+  'd17-koit': ['uni'], 'd17-kristiina': ['hingamis'], 'd17-maret': ['astma'], 'd17-raido': ['sunnimark'], 'd17-sulev': ['nahk'], 'alt17-elif': ['hingamis'],
   'd18-alar': ['liiges'], 'd18-enno': ['migreen'], 'd18-emma': ['hingamis'], 'd18-kalev': ['alkohol'],
   'd19-aare': ['uni'], 'd19-elmar': ['diabeet'], 'd19-heldur': ['rohk'], 'd19-irja': ['uni'], 'd19-tonu': ['uni'], 'd19-viljar': ['rohk'],
   'd20-rita': ['nahk'], 'd20-eve': ['viirus'], 'd20-joonas': ['hingamis'], 'd20-lotte': ['sepsis'],
   'd21-enn': ['kok', 'viirus'], 'd21-liisi': ['selg'], 'd21-margus': ['viirus'], 'd21-toomas': ['viirus'], 'alt21-annely': ['viirus'],
   'd22-urmet': ['hingamis'], 'd22-malle': ['viirus'],
-  'd23-maret': ['astma', 'viirus'], 'd23-piia': ['viirus'], 'd23-siim': ['viirus'], 'alt23-joosep': ['viirus'],
+  'd23-ervin': ['sydapuudu'], 'd23-onne': ['sydapuudu'], 'd23-maret': ['astma', 'viirus'], 'd23-piia': ['viirus'], 'd23-siim': ['viirus'], 'alt23-joosep': ['viirus'],
   'd24-helmut': ['nahk'], 'd24-sigrid': ['koht'], 'd24-ylo': ['rohk'],
   'd25-evely': ['hingamis'], 'd25-lembit': ['uni'],
   'd26-aita': ['liiges'], 'd26-urmas': ['taastus'],
-  'd27-anneli': ['koht'], 'd27-raimo': ['nahk'], 'd27-sander': ['koht'],
-  'd28-endel': ['selg'], 'd28-helmi': ['malu'], 'd28-tiia': ['kaal'], 'd28-toivo': ['selg'], 'd28-valter': ['viirus'], 'alt28-heino': ['selg'],
+  'd27-meinhard': ['nahk'], 'd27-mairi': ['nahk'], 'd27-anneli': ['koht'], 'd27-raimo': ['nahk'], 'd27-sander': ['koht'],
+  'd28-harri': ['insult'], 'd28-endel': ['selg'], 'd28-helmi': ['malu'], 'd28-tiia': ['kaal'], 'd28-toivo': ['selg'], 'd28-valter': ['viirus'], 'alt28-heino': ['selg'],
   'd29-janar': ['sunnimark'], 'd29-tarvo': ['selg'],
   'd30-edgar': ['selg'], 'd30-raivo': ['rohk'],
 };

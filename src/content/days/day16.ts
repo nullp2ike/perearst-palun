@@ -312,6 +312,23 @@ export const day16: DayContent = {
       onWrong: { listSize: -2 },
       reply: { saatekiri: t('d16.ines.reply.saatekiri'), ekonsult: t('d16.ines.reply.ekonsult'), keeldu: t('d16.ines.reply.keeldu') },
     },
+    {
+      id: 'd16-ahti',
+      name: 'Ahti Lubi',
+      look: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#2ecc71', beard: true },
+      wants: t('d16.ahti.wants'),
+      remote: { text: t('d16.ahti.remote') },
+      lines: [{ text: t('d16.ahti.lines.0.text') }, { text: t('d16.ahti.lines.1.text') }],
+      documents: [],
+      digilugu: [
+        { date: '2027-01-08', text: t('d16.ahti.digilugu.0'), fact: 'dl.ekg' },
+      ],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d16.ahti.wrongReason'),
+      onWrong: { listSize: -4, auditRisk: 6 },
+      reply: { keeldu: t('d16.ahti.reply.keeldu'), kinnita: t('d16.ahti.reply.kinnita') },
+    },
   ],
   calls: [
     {

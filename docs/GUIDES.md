@@ -6,7 +6,7 @@ Links to individual guides may change when a guide is updated (the number in the
 
 ## In the game
 
-`src/content/guides.ts` links patients to their guides; the story map lists who has which. All twelve problems below are now in the game:
+`src/content/guides.ts` links patients to their guides; the story map lists who has which. These problems are now in the game:
 
 | Problem | Patients |
 |---|---|
@@ -22,6 +22,14 @@ Links to individual guides may change when a guide is updated (the number in the
 | Migraine or a dangerous headache | Moonika (day 10, REFUSE the scan), Enno (day 18 message, AMBULANCE) |
 | Swollen joints | Alar (day 18, AMBULANCE: one hot joint with fever), Aita (day 26 message, E-CONSULT) |
 | Health check at 40–65 | Meeli (day 7 message, SCORE2 3%, REFUSE), Ülar (day 10 message, SCORE2 17%, APPROVE) |
+| Irregular heartbeat (atrial fibrillation) | Leili (day 12, ECG and 3 risk points, APPROVE), Ahti (day 16 message, normal ECG, REFUSE) |
+| Heart failure | Õnne (day 23, REFERRAL for NT-proBNP), Ervin (day 23 message, 4 kg in two days, AMBULANCE) |
+| Sleep apnoea | Koit (day 17, wants sleeping pills, REFERRAL for a sleep study) |
+| Animal bite | Mairi (day 27, deep cat bite on the hand, APPROVE), Meinhard (day 27 message, skin not broken, REFUSE) |
+| Shingles (no approved guide) | Veiko (day 19, within 72 hours, APPROVE), Elfriide (day 21 message, near the eye, REFERRAL) |
+| Dizziness (no approved guide; stroke links to Tervisekassa) | Vilma (day 8, positional, REFUSE the scan), Harri (day 28, stroke, AMBULANCE) |
+
+Ideas for later: uncontrolled asthma, COPD, osteoporosis, help to quit smoking, contraceptive pill, low iron.
 
 ## New patients worth adding
 

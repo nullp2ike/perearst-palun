@@ -374,6 +374,8 @@ export interface DayContent {
    * otsustab, kumb tuleb (vt `src/rules/alternates.ts`).
    */
   alternates?: PatientCase[];
+  /** Valmis patsiendid, kes praegu mängu ei tule (nt asendatud uuega). Tagasi võtmiseks tõsta juhtum `patients` alla. */
+  reserve?: PatientCase[];
   /** Eriline päev: elektrikatkestus, õde haige või Tervisekassa kontrollija toas (reeglid: `src/rules/twist.ts`). */
   twist?: Twist;
 }

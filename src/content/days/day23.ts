@@ -1,7 +1,7 @@
 import { t } from '../../i18n';
 import { FLU_NEGATIVE, FLU_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, sickNote } from '../helpers';
+import { idCard, photoOf, rxRequest, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D22 } from './day22';
 
@@ -9,6 +9,7 @@ export const RULES_D23 = [
   ...RULES_D22,
   t('d23.rules.1'),
   t('d23.rules.2'),
+  t('d23.rules.3'),
 ];
 
 const JAAN: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#fd79a8', pale: true };
@@ -17,6 +18,8 @@ const HENDRIK: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.must,
 const SIIM: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#556b2f', pale: true, beard: true };
 const ERE: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#16a085', pale: true };
 const OLEV: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'kiilas', shirt: '#3d3d3d', pale: true };
+
+const ONNE: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#2980b9' };
 
 export const day23: DayContent = {
   day: 23,
@@ -175,37 +178,35 @@ export const day23: DayContent = {
       reply: { kinnita: t('d23.siim.reply.kinnita'), keeldu: t('d23.siim.reply.keeldu') },
     },
     {
-      id: 'd23-ere',
-      name: 'Ere Laas',
-      look: ERE,
-      wants: t('d23.ere.wants'),
+      id: 'd23-onne',
+      name: 'Õnne Viirmaa',
+      look: ONNE,
+      wants: t('d23.onne.wants'),
       lines: [
-        { text: t('d23.ere.lines.0.text') },
-        { text: t('d23.ere.lines.1.text'), fact: 'ere.tagasi', factLabel: t('d23.ere.lines.1.factLabel') },
+        { text: t('d23.onne.lines.0.text') },
+        { text: t('d23.onne.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Ere Laas', sex: 'N', born: '1974-07-07', expires: '28.01.2030', photo: photoOf(ERE) }),
-        sickNote('Ere Laas', t('d23.ere.documents.1.reason'), 5),
-      ],
-      digilugu: [
-        { date: '2027-01-08', text: t('d23.ere.digilugu.0.text') },
-        { date: '2027-01-13', text: t('d23.ere.digilugu.1.text') },
+        idCard({ name: 'Õnne Viirmaa', sex: 'N', born: '1953-06-25', expires: '18.07.2030', photo: photoOf(ONNE) }),
+        rxRequest('Õnne Viirmaa', t('d23.onne.drug'), t('d23.onne.reason')),
       ],
       exam: {
-        kraadiklaas: { result: t('d23.ere.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d23.ere.exam.stetoskoop.result'), fact: 'exam.kopsud' },
-        pulsoks: { result: t('d23.ere.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kraadiklaas: { result: t('d23.onne.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d23.onne.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d23.onne.exam.stetoskoop.result') },
+        pulsoks: { result: t('d23.onne.exam.pulsoks.result'), fact: 'exam.spo2' },
       },
       correct: ['saatekiri'],
-      diagnosis: 'kopsupoletik',
+      referral: 'uuring',
+      diagnosis: 'pohjus_tundmatu',
       followUps: [
-        { question: t('d23.ere.followUps.0.question'), answer: t('d23.ere.followUps.0.answer'), value: 'abi' },
-        { question: t('d23.ere.followUps.1.question'), answer: t('d23.ere.followUps.1.answer'), value: 'abi' },
-        { question: t('d23.ere.followUps.2.question'), answer: t('d23.ere.followUps.2.answer'), value: 'tühi' },
+        { question: t('d23.onne.followUps.0.question'), answer: t('d23.onne.followUps.0.answer'), value: 'abi', key: true },
+        { question: t('d23.onne.followUps.1.question'), answer: t('d23.onne.followUps.1.answer'), value: 'abi', key: true },
+        { question: t('d23.onne.followUps.2.question'), answer: t('d23.onne.followUps.2.answer'), value: 'tühi' },
       ],
-      wrongReason: t('d23.ere.wrongReason'),
-      onWrong: { listSize: -10, burnout: 5 },
-      reply: { saatekiri: t('d23.ere.reply.saatekiri'), kinnita: t('d23.ere.reply.kinnita') },
+      wrongReason: t('d23.onne.wrongReason'),
+      onWrong: { listSize: -8, burnout: 5 },
+      reply: { saatekiri: t('d23.onne.reply.saatekiri'), kinnita: t('d23.onne.reply.kinnita'), keeldu: t('d23.onne.reply.keeldu') },
     },
     {
       id: 'd23-olev',
@@ -237,6 +238,58 @@ export const day23: DayContent = {
       wrongReason: t('d23.olev.wrongReason'),
       onWrong: { listSize: -15, burnout: 8 },
       reply: { kiirabi: t('d23.olev.reply.kiirabi'), kinnita: t('d23.olev.reply.kinnita') },
+    },
+    {
+      id: 'd23-ervin',
+      name: 'Ervin Haljas',
+      look: { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#5d6d7e', pale: true },
+      wants: t('d23.ervin.wants'),
+      remote: { text: t('d23.ervin.remote'), atMinute: 60 },
+      lines: [],
+      documents: [],
+      digilugu: [
+        { date: '2022-09-14', text: t('d23.ervin.digilugu.0'), fact: 'dl.sp' },
+      ],
+      correct: ['kiirabi'],
+      wrongReason: t('d23.ervin.wrongReason'),
+      onWrong: { listSize: -15, burnout: 10, auditRisk: 8 },
+      reply: { kiirabi: t('d23.ervin.reply.kiirabi'), kinnita: t('d23.ervin.reply.kinnita'), keeldu: t('d23.ervin.reply.keeldu') },
+    },
+  ],
+  // Päris patsiendid, kes ootavad oma aega: mängu nad praegu ei tule, aga neid saab siit tagasi võtta.
+  reserve: [
+    {
+      id: 'd23-ere',
+      name: 'Ere Laas',
+      look: ERE,
+      wants: t('d23.ere.wants'),
+      lines: [
+        { text: t('d23.ere.lines.0.text') },
+        { text: t('d23.ere.lines.1.text'), fact: 'ere.tagasi', factLabel: t('d23.ere.lines.1.factLabel') },
+      ],
+      documents: [
+        idCard({ name: 'Ere Laas', sex: 'N', born: '1974-07-07', expires: '28.01.2030', photo: photoOf(ERE) }),
+        sickNote('Ere Laas', t('d23.ere.documents.1.reason'), 5),
+      ],
+      digilugu: [
+        { date: '2027-01-08', text: t('d23.ere.digilugu.0.text') },
+        { date: '2027-01-13', text: t('d23.ere.digilugu.1.text') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d23.ere.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d23.ere.exam.stetoskoop.result'), fact: 'exam.kopsud' },
+        pulsoks: { result: t('d23.ere.exam.pulsoks.result'), fact: 'exam.spo2' },
+      },
+      correct: ['saatekiri'],
+      diagnosis: 'kopsupoletik',
+      followUps: [
+        { question: t('d23.ere.followUps.0.question'), answer: t('d23.ere.followUps.0.answer'), value: 'abi' },
+        { question: t('d23.ere.followUps.1.question'), answer: t('d23.ere.followUps.1.answer'), value: 'abi' },
+        { question: t('d23.ere.followUps.2.question'), answer: t('d23.ere.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d23.ere.wrongReason'),
+      onWrong: { listSize: -10, burnout: 5 },
+      reply: { saatekiri: t('d23.ere.reply.saatekiri'), kinnita: t('d23.ere.reply.kinnita') },
     },
   ],
   calls: [

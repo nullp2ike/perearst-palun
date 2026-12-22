@@ -217,4 +217,12 @@ export const d16 = {
   'd16.arvi.reply.kinnita': 'Aitäh. Lähen näitan naabrinaisele.',
   'd16.arvi.reply.keeldu': 'Siis küsin naabrinaiselt. Tal jäi üks tablett üle.',
   'd16.rules.4': 'Põiepõletik (kipitus, sage urineerimine): 18–65-aastasel naisel, kes pole rase, piisab kaebusest → KINNITA. Mees, rase või üle 65-aastane → enne uriinianalüüs: SAATEKIRI.',
+  'd16.ahti.wants': 'verevedeldaja',
+  'd16.ahti.remote': 'Tere! Nutikell ütles kolmanda energiajoogi järel, et mul võib olla virvendusarütmia. Käisin õe juures EKG-d tegemas, vastus on digiloos. Lugesin foorumist, et nüüd peab kohe verevedeldajat võtma. Kirjutage palun retsept. Kell ootab ka vastust. Ahti Lubi',
+  'd16.ahti.wrongReason': 'EKG on korras, insuldirisk on 0 punkti ja kell läks ärevaks energiajoogi järel: verevedeldaja tooks ainult verejooksu ohu → KEELDU.',
+  'd16.ahti.lines.0.text': 'Tere. Kirjutasin nutikella hoiatusest. Kell on vahepeal veel kaks korda ärevaks läinud.',
+  'd16.ahti.lines.1.text': 'EKG vastus on digiloos. Kas saan verevedeldaja?',
+  'd16.ahti.reply.keeldu': 'Selge. Jätan energiajoogi ära. Kell teatas just, et olen rahulik.',
+  'd16.ahti.reply.kinnita': 'Super! Kell saatis teile südame.',
+  'd16.ahti.digilugu.0': 'EKG (õde Maie): rütm korrapärane, siinusrütm 74 korda minutis. Insuldiriski skoor CHA₂DS₂-VA 0 punkti (34 a, muid haigusi pole)',
 };

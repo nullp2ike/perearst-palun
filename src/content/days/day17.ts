@@ -1,7 +1,7 @@
 import { t } from '../../i18n';
 import { STREP_NEGATIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, sickNote } from '../helpers';
+import { idCard, photoOf, rxRequest, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D16 } from './day16';
 import { NURSE } from '../../rules/economy';
@@ -11,6 +11,7 @@ export const RULES_D17 = [
   ...RULES_D16,
   t('d17.rules.1'),
   t('d17.rules.2'),
+  t('d17.rules.3'),
 ];
 
 const UKU: Look = { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#00cec9', pale: true };
@@ -19,6 +20,8 @@ const SADE: Look = { sex: 'N', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, h
 const KRISTIINA: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#a29bfe', pale: true };
 const YLLE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#81ecec', pale: true };
 const MERILIN: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#d98c3a', pale: true };
+
+const KOIT: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#34495e', beard: true };
 
 export const day17: DayContent = {
   day: 17,
@@ -49,6 +52,36 @@ export const day17: DayContent = {
   diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu', 'ennetus', 'angiin'],
   budget: true,
   patients: [
+    {
+      id: 'd17-koit',
+      name: 'Koit Reiman',
+      look: KOIT,
+      wants: t('d17.koit.wants'),
+      lines: [
+        { text: t('d17.koit.lines.0.text') },
+        { text: t('d17.koit.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Koit Reiman', sex: 'M', born: '1974-07-29', expires: '21.05.2029', photo: photoOf(KOIT) }),
+        rxRequest('Koit Reiman', t('d17.koit.drug'), t('d17.koit.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d17.koit.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d17.koit.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d17.koit.exam.stetoskoop.result') },
+      },
+      correct: ['saatekiri'],
+      referral: 'eriarst',
+      diagnosis: 'pohjus_tundmatu',
+      followUps: [
+        { question: t('d17.koit.followUps.0.question'), answer: t('d17.koit.followUps.0.answer'), value: 'abi', key: true },
+        { question: t('d17.koit.followUps.1.question'), answer: t('d17.koit.followUps.1.answer'), value: 'abi', key: true },
+        { question: t('d17.koit.followUps.2.question'), answer: t('d17.koit.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d17.koit.wrongReason'),
+      onWrong: { listSize: -6, burnout: 4 },
+      reply: { saatekiri: t('d17.koit.reply.saatekiri'), kinnita: t('d17.koit.reply.kinnita'), keeldu: t('d17.koit.reply.keeldu') },
+    },
     {
       id: 'd17-uku',
       name: 'Uku Pärtel',
@@ -177,36 +210,6 @@ export const day17: DayContent = {
       reply: { kinnita: t('d17.kristiina.reply.kinnita'), keeldu: t('d17.kristiina.reply.keeldu') },
     },
     {
-      id: 'd17-ylle',
-      name: 'Ülle Raidma',
-      look: YLLE,
-      wants: t('d17.ylle.wants'),
-      lines: [
-        { text: t('d17.ylle.lines.0.text') },
-        { text: t('d17.ylle.lines.1.text') },
-      ],
-      documents: [
-        idCard({ name: 'Ülle Raidma', sex: 'N', born: '1969-09-02', expires: '18.06.2029', photo: photoOf(YLLE) }),
-        sickNote('Ülle Raidma', t('d17.ylle.documents.1.reason'), 5),
-      ],
-      exam: {
-        kraadiklaas: { result: t('d17.ylle.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d17.ylle.exam.stetoskoop.result') },
-        spaatel: { result: t('d17.ylle.exam.spaatel.result'), fact: 'exam.kurk' },
-        vererohk: { result: t('d17.ylle.exam.vererohk.result') },
-      },
-      correct: ['keeldu'],
-      diagnosis: 'terve',
-      followUps: [
-        { question: t('d17.ylle.followUps.0.question'), answer: t('d17.ylle.followUps.0.answer'), value: 'abi', key: true },
-        { question: t('d17.ylle.followUps.1.question'), answer: t('d17.ylle.followUps.1.answer'), value: 'abi', key: true },
-        { question: t('d17.ylle.followUps.2.question'), answer: t('d17.ylle.followUps.2.answer'), value: 'tühi' },
-      ],
-      wrongReason: t('d17.ylle.wrongReason'),
-      onWrong: { auditRisk: 8 },
-      reply: { kinnita: t('d17.ylle.reply.kinnita'), keeldu: t('d17.ylle.reply.keeldu') },
-    },
-    {
       id: 'd17-merilin',
       name: 'Merilin Tuisk',
       look: MERILIN,
@@ -270,6 +273,39 @@ export const day17: DayContent = {
       wrongReason: t('d17.sulev.wrongReason'),
       onWrong: { auditRisk: 5, listSize: -2 },
       reply: { keeldu: t('d17.sulev.reply.keeldu'), kinnita: t('d17.sulev.reply.kinnita') },
+    },
+  ],
+  // Päris patsiendid, kes ootavad oma aega: mängu nad praegu ei tule, aga neid saab siit tagasi võtta.
+  reserve: [
+    {
+      id: 'd17-ylle',
+      name: 'Ülle Raidma',
+      look: YLLE,
+      wants: t('d17.ylle.wants'),
+      lines: [
+        { text: t('d17.ylle.lines.0.text') },
+        { text: t('d17.ylle.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Ülle Raidma', sex: 'N', born: '1969-09-02', expires: '18.06.2029', photo: photoOf(YLLE) }),
+        sickNote('Ülle Raidma', t('d17.ylle.documents.1.reason'), 5),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d17.ylle.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d17.ylle.exam.stetoskoop.result') },
+        spaatel: { result: t('d17.ylle.exam.spaatel.result'), fact: 'exam.kurk' },
+        vererohk: { result: t('d17.ylle.exam.vererohk.result') },
+      },
+      correct: ['keeldu'],
+      diagnosis: 'terve',
+      followUps: [
+        { question: t('d17.ylle.followUps.0.question'), answer: t('d17.ylle.followUps.0.answer'), value: 'abi', key: true },
+        { question: t('d17.ylle.followUps.1.question'), answer: t('d17.ylle.followUps.1.answer'), value: 'abi', key: true },
+        { question: t('d17.ylle.followUps.2.question'), answer: t('d17.ylle.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d17.ylle.wrongReason'),
+      onWrong: { auditRisk: 8 },
+      reply: { kinnita: t('d17.ylle.reply.kinnita'), keeldu: t('d17.ylle.reply.keeldu') },
     },
   ],
   calls: [

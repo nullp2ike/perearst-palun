@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, rxRenewal, sickNote } from '../helpers';
+import { idCard, photoOf, referralRequest, rxRenewal, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { makeIdCode } from '../../rules/idCode';
 import { RULES_D7 } from './day07';
@@ -11,6 +11,7 @@ export const RULES_D8 = [
   t('d8.rules.2'),
   t('d8.rules.3'),
   t('d8.rules.4'),
+  t('d8.rules.5'),
 ];
 
 const DANIEL: Look = { sex: 'M', age: 'noor', skin: SKIN.tume, hair: HAIR.must, hairStyle: 'luhike', shirt: '#3f7f5f', glasses: true, pale: true };
@@ -21,6 +22,8 @@ const GERDA: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.mus
 const KRISTO: Look = { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#4169a1', pale: true };
 const PILLE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#c71585' };
 const ROBIN: Look = { sex: 'M', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#3d7fc4', pale: true };
+
+const VILMA: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'nutt', shirt: '#8e44ad' };
 
 export const day08: DayContent = {
   day: 8,
@@ -112,6 +115,36 @@ export const day08: DayContent = {
       reply: { keeldu: t('d8.priit.reply.keeldu') },
     },
     {
+      id: 'd8-vilma',
+      name: 'Vilma Hallikas',
+      look: VILMA,
+      wants: t('d8.vilma.wants'),
+      lines: [
+        { text: t('d8.vilma.lines.0.text') },
+        { text: t('d8.vilma.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Vilma Hallikas', sex: 'N', born: '1966-11-03', expires: '14.02.2031', photo: photoOf(VILMA) }),
+        referralRequest('Vilma Hallikas', t('d8.vilma.ref'), t('d8.vilma.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d8.vilma.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d8.vilma.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d8.vilma.exam.stetoskoop.result') },
+        nagemine: { result: t('d8.vilma.exam.nagemine.result') },
+      },
+      correct: ['keeldu'],
+      referral: 'uuring',
+      followUps: [
+        { question: t('d8.vilma.followUps.0.question'), answer: t('d8.vilma.followUps.0.answer'), value: 'abi', key: true },
+        { question: t('d8.vilma.followUps.1.question'), answer: t('d8.vilma.followUps.1.answer'), value: 'abi', key: true },
+        { question: t('d8.vilma.followUps.2.question'), answer: t('d8.vilma.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d8.vilma.wrongReason'),
+      onWrong: { listSize: -3, burnout: 2 },
+      reply: { saatekiri: t('d8.vilma.reply.saatekiri'), keeldu: t('d8.vilma.reply.keeldu') },
+    },
+    {
       id: 'd8-daniel',
       name: 'Daniel Okafor',
       look: DANIEL,
@@ -200,36 +233,6 @@ export const day08: DayContent = {
       reply: { keeldu: t('d8.gerda.reply.keeldu') },
     },
     {
-      id: 'd8-kristo',
-      name: 'Kristo Vaher',
-      look: KRISTO,
-      wants: t('d8.kristo.wants'),
-      lines: [
-        { text: t('d8.kristo.lines.0.text') },
-        { text: t('d8.kristo.lines.1.text') },
-      ],
-      documents: [
-        idCard({ name: 'Kristo Vaher', sex: 'M', born: '1997-08-03', expires: '15.12.2030', photo: photoOf(KRISTO) }),
-        sickNote('Kristo Vaher', t('d8.kristo.documents.1.reason'), 5),
-      ],
-      exam: {
-        kraadiklaas: { result: t('d8.kristo.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d8.kristo.exam.stetoskoop.result') },
-        vererohk: { result: t('d8.kristo.exam.vererohk.result') },
-        spaatel: { result: t('d8.kristo.exam.spaatel.result') },
-      },
-      correct: ['kinnita'],
-      diagnosis: 'viirus',
-      followUps: [
-        { question: t('d8.kristo.followUps.0.question'), answer: t('d8.kristo.followUps.0.answer'), value: 'abi' },
-        { question: t('d8.kristo.followUps.1.question'), answer: t('d8.kristo.followUps.1.answer'), value: 'abi' },
-        { question: t('d8.kristo.followUps.2.question'), answer: t('d8.kristo.followUps.2.answer'), value: 'abi' },
-      ],
-      wrongReason: t('d8.kristo.wrongReason'),
-      onWrong: { listSize: -5, burnout: 3 },
-      reply: { kinnita: t('d8.kristo.reply.kinnita'), keeldu: t('d8.kristo.reply.keeldu') },
-    },
-    {
       id: 'd8-pille',
       name: 'Pille Raja',
       look: PILLE,
@@ -290,6 +293,39 @@ export const day08: DayContent = {
       wrongReason: t('d8.robin.wrongReason'),
       onWrong: { listSize: -5, burnout: 2 },
       reply: { kinnita: t('d8.robin.reply.kinnita'), keeldu: t('d8.robin.reply.keeldu') },
+    },
+  ],
+  // Päris patsiendid, kes ootavad oma aega: mängu nad praegu ei tule, aga neid saab siit tagasi võtta.
+  reserve: [
+    {
+      id: 'd8-kristo',
+      name: 'Kristo Vaher',
+      look: KRISTO,
+      wants: t('d8.kristo.wants'),
+      lines: [
+        { text: t('d8.kristo.lines.0.text') },
+        { text: t('d8.kristo.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Kristo Vaher', sex: 'M', born: '1997-08-03', expires: '15.12.2030', photo: photoOf(KRISTO) }),
+        sickNote('Kristo Vaher', t('d8.kristo.documents.1.reason'), 5),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d8.kristo.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d8.kristo.exam.stetoskoop.result') },
+        vererohk: { result: t('d8.kristo.exam.vererohk.result') },
+        spaatel: { result: t('d8.kristo.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'viirus',
+      followUps: [
+        { question: t('d8.kristo.followUps.0.question'), answer: t('d8.kristo.followUps.0.answer'), value: 'abi' },
+        { question: t('d8.kristo.followUps.1.question'), answer: t('d8.kristo.followUps.1.answer'), value: 'abi' },
+        { question: t('d8.kristo.followUps.2.question'), answer: t('d8.kristo.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d8.kristo.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { kinnita: t('d8.kristo.reply.kinnita'), keeldu: t('d8.kristo.reply.keeldu') },
     },
   ],
   calls: [

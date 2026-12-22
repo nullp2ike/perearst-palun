@@ -36,7 +36,7 @@ describe('streptotest', () => {
   });
 
   it('angiin on õige ainult pärast testi', () => {
-    for (const id of ['d16-tiina', 'd17-lisete', 'd19-merle']) {
+    for (const id of ['d16-tiina', 'd17-lisete', 'd20-mattias']) {
       expect(visit(id, true, 'kinnita', 'angiin').correct, id).toBe(true);
       const guess = visit(id, false, 'kinnita', 'angiin');
       expect(guess.correct, id).toBe(false);

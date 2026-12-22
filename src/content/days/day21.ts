@@ -348,6 +348,29 @@ export const day21: DayContent = {
       onWrong: { listSize: -15, burnout: 8 },
       reply: { kiirabi: t('d21.aavo.reply.kiirabi'), kinnita: t('d21.aavo.reply.kinnita'), keeldu: t('d21.aavo.reply.keeldu') },
     },
+    {
+      id: 'd21-elfriide',
+      name: 'Elfriide Kuningas',
+      look: { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#9b59b6' },
+      wants: t('d21.elfriide.wants'),
+      remote: { text: t('d21.elfriide.remote') },
+      lines: [{ text: t('d21.elfriide.lines.0.text') }, { text: t('d21.elfriide.lines.1.text') }],
+      documents: [
+        {
+          kind: 'muu', title: t('d21.elfriide.photo.title'), fields: [
+            { label: t('d21.elfriide.photo.0.label'), value: t('d21.elfriide.photo.0.value'), fact: 'foto.koht' },
+            { label: t('d21.elfriide.photo.1.label'), value: t('d21.elfriide.photo.1.value'), fact: 'foto.kuju' },
+            { label: t('d21.elfriide.photo.2.label'), value: t('d21.elfriide.photo.2.value'), fact: 'foto.silm' },
+          ],
+        },
+      ],
+      correct: ['saatekiri'],
+      referral: 'eriarst',
+      acute: false,
+      wrongReason: t('d21.elfriide.wrongReason'),
+      onWrong: { listSize: -8, burnout: 6 },
+      reply: { saatekiri: t('d21.elfriide.reply.saatekiri'), kinnita: t('d21.elfriide.reply.kinnita'), keeldu: t('d21.elfriide.reply.keeldu') },
+    },
   ],
   calls: [
     {

@@ -33,6 +33,16 @@ describe('vaba aega ootavad patsiendid', () => {
     }
   });
 
+  it('varusse pandud patsiendid on alles, aga mängu ei tule', () => {
+    const reserve = DAYS.flatMap((d) => d.reserve ?? []);
+    const inGame = new Set(DAYS.flatMap((d) => allCases(d).map((c) => c.id)));
+    expect(reserve.length).toBeGreaterThan(0);
+    for (const c of reserve) {
+      expect(inGame.has(c.id), c.id).toBe(false);
+      expect(STANDBY.has(c.id), c.id).toBe(false);
+    }
+  });
+
   it('keda ei jõutud kutsuda, ei jää vastu võtmata ega tule karistusega tagasi', () => {
     const day = DAYS[5];
     const s = newGame(0);

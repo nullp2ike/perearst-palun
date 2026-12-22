@@ -8,6 +8,7 @@ import { RULES_D18 } from './day18';
 export const RULES_D19 = [
   ...RULES_D18,
   t('d19.rules.1'),
+  t('d19.rules.2'),
 ];
 
 const JAVIER: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'salk', shirt: '#d9822b', beard: true };
@@ -21,6 +22,8 @@ const MERLE: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.pru
 const KASPAR: Look = { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.must, hairStyle: 'luhike', shirt: '#c0392b', pale: true };
 
 const VILJAR: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#b8860b' };
+
+const VEIKO: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'luhike', shirt: '#16a085' };
 
 export const day19: DayContent = {
   day: 19,
@@ -249,39 +252,33 @@ export const day19: DayContent = {
       reply: { kiirabi: t('d19.kuldar.reply.kiirabi'), kinnita: t('d19.kuldar.reply.kinnita'), keeldu: t('d19.kuldar.reply.keeldu') },
     },
     {
-      id: 'd19-merle',
-      name: 'Merle Vaik',
-      look: MERLE,
-      wants: t('d19.merle.wants'),
+      id: 'd19-veiko',
+      name: 'Veiko Kirsipuu',
+      look: VEIKO,
+      wants: t('d19.veiko.wants'),
       lines: [
-        { text: t('d19.merle.lines.0.text') },
-        { text: t('d19.merle.lines.1.text') },
+        { text: t('d19.veiko.lines.0.text') },
+        { text: t('d19.veiko.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Merle Vaik', sex: 'N', born: '1994-06-30', expires: '17.02.2031', photo: photoOf(MERLE) }),
-        sickNote('Merle Vaik', t('d19.merle.documents.1.reason'), 5),
-        { kind: 'retsept', title: t('d19.merle.documents.2.title'), fields: [{ label: t('d19.merle.documents.2.fields.0.label'), value: t('d19.merle.documents.2.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d19.merle.documents.2.fields.1.label'), value: t('d19.merle.documents.2.fields.1.value'), fact: 'retsept.ravim' }, { label: t('d19.merle.documents.2.fields.2.label'), value: t('d19.merle.documents.2.fields.2.value') }] },
-      ],
-      digilugu: [
-        { date: '2026-03-04', text: t('d19.merle.digilugu.0.text') },
+        idCard({ name: 'Veiko Kirsipuu', sex: 'M', born: '1969-02-08', expires: '30.11.2030', photo: photoOf(VEIKO) }),
+        rxRequest('Veiko Kirsipuu', t('d19.veiko.drug'), t('d19.veiko.reason')),
       ],
       exam: {
-        kraadiklaas: { result: t('d19.merle.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d19.merle.exam.stetoskoop.result') },
-        spaatel: { result: t('d19.merle.exam.spaatel.result'), fact: 'exam.kurk' },
-        streptotest: STREP_POSITIVE,
+        kraadiklaas: { result: t('d19.veiko.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d19.veiko.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d19.veiko.exam.stetoskoop.result') },
+        spaatel: { result: t('d19.veiko.exam.spaatel.result'), fact: 'exam.kurk' },
       },
       correct: ['kinnita'],
-      auditTool: 'spaatel',
-      diagnosis: 'angiin',
       followUps: [
-        { question: t('d19.merle.followUps.0.question'), answer: t('d19.merle.followUps.0.answer'), value: 'abi' },
-        { question: t('d19.merle.followUps.1.question'), answer: t('d19.merle.followUps.1.answer'), value: 'abi' },
-        { question: t('d19.merle.followUps.2.question'), answer: t('d19.merle.followUps.2.answer'), value: 'abi' },
+        { question: t('d19.veiko.followUps.0.question'), answer: t('d19.veiko.followUps.0.answer'), value: 'abi', key: true },
+        { question: t('d19.veiko.followUps.1.question'), answer: t('d19.veiko.followUps.1.answer'), value: 'abi', key: true },
+        { question: t('d19.veiko.followUps.2.question'), answer: t('d19.veiko.followUps.2.answer'), value: 'tühi' },
       ],
-      wrongReason: t('d19.merle.wrongReason'),
-      onWrong: { listSize: -8, burnout: 3 },
-      reply: { kinnita: t('d19.merle.reply.kinnita'), keeldu: t('d19.merle.reply.keeldu') },
+      wrongReason: t('d19.veiko.wrongReason'),
+      onWrong: { listSize: -6, burnout: 3 },
+      reply: { kinnita: t('d19.veiko.reply.kinnita'), keeldu: t('d19.veiko.reply.keeldu') },
     },
     {
       id: 'd19-kaspar',
@@ -357,6 +354,44 @@ export const day19: DayContent = {
       onCorrect: { listSize: 3 },
       onWrong: { listSize: -8, burnout: 4 },
       reply: { kinnita: t('d19.viljar.reply.kinnita'), keeldu: t('d19.viljar.reply.keeldu'), kiirabi: t('d19.viljar.reply.kiirabi') },
+    },
+  ],
+  // Päris patsiendid, kes ootavad oma aega: mängu nad praegu ei tule, aga neid saab siit tagasi võtta.
+  reserve: [
+    {
+      id: 'd19-merle',
+      name: 'Merle Vaik',
+      look: MERLE,
+      wants: t('d19.merle.wants'),
+      lines: [
+        { text: t('d19.merle.lines.0.text') },
+        { text: t('d19.merle.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Merle Vaik', sex: 'N', born: '1994-06-30', expires: '17.02.2031', photo: photoOf(MERLE) }),
+        sickNote('Merle Vaik', t('d19.merle.documents.1.reason'), 5),
+        { kind: 'retsept', title: t('d19.merle.documents.2.title'), fields: [{ label: t('d19.merle.documents.2.fields.0.label'), value: t('d19.merle.documents.2.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d19.merle.documents.2.fields.1.label'), value: t('d19.merle.documents.2.fields.1.value'), fact: 'retsept.ravim' }, { label: t('d19.merle.documents.2.fields.2.label'), value: t('d19.merle.documents.2.fields.2.value') }] },
+      ],
+      digilugu: [
+        { date: '2026-03-04', text: t('d19.merle.digilugu.0.text') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d19.merle.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d19.merle.exam.stetoskoop.result') },
+        spaatel: { result: t('d19.merle.exam.spaatel.result'), fact: 'exam.kurk' },
+        streptotest: STREP_POSITIVE,
+      },
+      correct: ['kinnita'],
+      auditTool: 'spaatel',
+      diagnosis: 'angiin',
+      followUps: [
+        { question: t('d19.merle.followUps.0.question'), answer: t('d19.merle.followUps.0.answer'), value: 'abi' },
+        { question: t('d19.merle.followUps.1.question'), answer: t('d19.merle.followUps.1.answer'), value: 'abi' },
+        { question: t('d19.merle.followUps.2.question'), answer: t('d19.merle.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d19.merle.wrongReason'),
+      onWrong: { listSize: -8, burnout: 3 },
+      reply: { kinnita: t('d19.merle.reply.kinnita'), keeldu: t('d19.merle.reply.keeldu') },
     },
   ],
   calls: [
