@@ -10,6 +10,7 @@ export const RULES_D7 = [
   t('d7.rules.2'),
   t('d7.rules.3'),
   t('d7.rules.4'),
+  t('d7.rules.5'),
 ];
 
 const HEINO: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#3e5f8a', glasses: true };
@@ -275,6 +276,23 @@ export const day07: DayContent = {
       wrongReason: t('d7.asko.wrongReason'),
       onWrong: { auditRisk: 10 },
       reply: { keeldu: t('d7.asko.reply.keeldu') },
+    },
+    {
+      id: 'd7-meeli',
+      name: 'Meeli Kõrve',
+      look: { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#7f8fa6' },
+      wants: t('d7.meeli.wants'),
+      remote: { text: t('d7.meeli.remote') },
+      lines: [{ text: t('d7.meeli.lines.0.text') }, { text: t('d7.meeli.lines.1.text') }],
+      documents: [],
+      digilugu: [
+        { date: '2026-12-17', text: t('d7.meeli.digilugu.0'), fact: 'dl.score2' },
+      ],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d7.meeli.wrongReason'),
+      onWrong: { auditRisk: 5 },
+      reply: { keeldu: t('d7.meeli.reply.keeldu'), kinnita: t('d7.meeli.reply.kinnita') },
     },
   ],
   calls: [

@@ -280,6 +280,7 @@ export const ui = {
   'guide.kaal': 'Ülekaal',
   'guide.sunnimark': 'Sünnimärgid ja nahamoodustised',
   'guide.kontroll': 'Tervisekontroll 40–65-aastasele',
+  'guide.liiges': 'Paistes liigesed',
   'guide.taastus': 'Taastumine pärast südamehaigust',
   'guide.alkohol': 'Alkoholisõltuvus',
   'guide.sepsis': 'Veremürgistuse ohumärgid (patsiendile)',

@@ -11,15 +11,21 @@ Links to individual guides may change when a guide is updated (the number in the
 | Problem | Patients |
 |---|---|
 | Bladder infection | Helin (day 16, APPROVE), Arvi (day 16, REFERRAL) |
-| Low back pain | Ragnar (day 13, REFUSE the MRI), Tarvo (day 29, AMBULANCE) |
+| Low back pain | Ragnar (day 15, REFUSE the MRI), Tarvo (day 29, AMBULANCE) |
 | High blood pressure | Kaie (day 15, measure at home first), Viljar (day 19, treat at once) |
 | Type 2 diabetes | Andres (day 12 message, only if he got the blood test on day 9) |
 | Child's earache | Emma (day 18, wait), Joonas (day 20, antibiotic: the ear is discharging) |
 | Vomiting and diarrhoea | Silver (day 11, REFUSE), Sigrid (day 24, AMBULANCE) |
+| Blocked nose or sinus infection | Urmet (day 22, REFUSE), Evely (day 25, APPROVE: worse after day 5, fever, one-sided pain) |
+| Erysipelas | Helmut (day 24, APPROVE) |
+| Tick bite with a red ring | Rita (day 20 message with a photo, APPROVE without a blood test) |
+| Migraine or a dangerous headache | Moonika (day 10, REFUSE the scan), Enno (day 18 message, AMBULANCE) |
+| Swollen joints | Alar (day 18, AMBULANCE: one hot joint with fever), Aita (day 26 message, E-CONSULT) |
+| Health check at 40–65 | Meeli (day 7 message, SCORE2 3%, REFUSE), Ülar (day 10 message, SCORE2 17%, APPROVE) |
 
 ## New patients worth adding
 
-Numbers 1–6 are done, 7–12 are still ideas.
+All twelve are done.
 
 "Guide says" is taken from the guide. "In the game" is only an idea. The order is our own judgement: how common it is, and how well it makes a decision.
 

@@ -161,7 +161,7 @@ export function applyRest(s: GameState, date: string, next: string | undefined):
  * `perList` patsiendi kohta `base` eurot (mängu mõõtkavas, et röntgenid oleksid valik).
  * Jaanuarist kaetakse fondist ka e-konsultatsioonid, seepärast on uue kuu osa suurem kui detsembri 180 €.
  */
-export const FUND = { base: 300, perList: 1400 };
+export const FUND = { base: 380, perList: 1400 };
 
 /** Kuu uuringufond selle nimistu jaoks (ümardatud 10 euroni). */
 export function monthlyFund(listSize: number): number {

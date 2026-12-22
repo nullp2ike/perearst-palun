@@ -1,19 +1,20 @@
 import { t } from '../../i18n';
 import { FLU_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, sickNote } from '../helpers';
+import { idCard, photoOf, rxRequest, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D21 } from './day21';
 
 export const RULES_D22 = [
   ...RULES_D21,
   t('d22.rules.1'),
+  t('d22.rules.2'),
 ];
 
 const VALDO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#34495e', pale: true };
 const ANU: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#e17055', pale: true };
 const REIN: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#7f8c8d', glasses: true, pale: true };
-const LAURA: Look = { sex: 'N', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#ffeaa7', pale: true };
+const URMET: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#f39c12' };
 const GERT: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#00cec9' };
 const MATI: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#6d214f' };
 const MALLE: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#8e44ad', pale: true };
@@ -142,35 +143,33 @@ export const day22: DayContent = {
       reply: { kinnita: t('d22.rein.reply.kinnita'), keeldu: t('d22.rein.reply.keeldu') },
     },
     {
-      id: 'd22-laura',
-      name: 'Laura Pärn',
-      look: LAURA,
-      companion: t('d22.laura.companion'),
-      wants: t('d22.laura.wants'),
+      id: 'd22-urmet',
+      name: 'Urmet Lääne',
+      look: URMET,
+      wants: t('d22.urmet.wants'),
       lines: [
-        { text: t('d22.laura.lines.0.text') },
-        { text: t('d22.laura.lines.1.text'), byPatient: true },
+        { text: t('d22.urmet.lines.0.text') },
+        { text: t('d22.urmet.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Laura Pärn', sex: 'N', born: '2018-09-30', expires: '30.09.2028', photo: photoOf(LAURA) }),
-        { kind: 'avaldus', title: t('d22.laura.documents.1.title'), fields: [{ label: t('d22.laura.documents.1.fields.0.label'), value: t('d22.laura.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d22.laura.documents.1.fields.1.label'), value: t('d22.laura.documents.1.fields.1.value'), fact: 'avaldus.taotleja' }, { label: t('d22.laura.documents.1.fields.2.label'), value: t('d22.laura.documents.1.fields.2.value') }] },
+        idCard({ name: 'Urmet Lääne', sex: 'M', born: '1989-09-30', expires: '30.09.2031', photo: photoOf(URMET) }),
+        rxRequest('Urmet Lääne', t('d22.urmet.drug'), t('d22.urmet.reason')),
       ],
       exam: {
-        kraadiklaas: { result: t('d22.laura.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d22.laura.exam.stetoskoop.result') },
-        pulsoks: { result: t('d22.laura.exam.pulsoks.result'), fact: 'exam.spo2' },
-        kiirtest: FLU_POSITIVE,
+        kraadiklaas: { result: t('d22.urmet.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d22.urmet.exam.stetoskoop.result') },
+        spaatel: { result: t('d22.urmet.exam.spaatel.result'), fact: 'exam.kurk' },
+        pulsoks: { result: t('d22.urmet.exam.pulsoks.result'), fact: 'exam.spo2' },
       },
-      correct: ['kinnita'],
-      diagnosis: 'viirus',
+      correct: ['keeldu'],
       followUps: [
-        { question: t('d22.laura.followUps.0.question'), answer: t('d22.laura.followUps.0.answer'), value: 'abi' },
-        { question: t('d22.laura.followUps.1.question'), answer: t('d22.laura.followUps.1.answer'), value: 'abi' },
-        { question: t('d22.laura.followUps.2.question'), answer: t('d22.laura.followUps.2.answer'), value: 'abi', byPatient: true },
+        { question: t('d22.urmet.followUps.0.question'), answer: t('d22.urmet.followUps.0.answer'), value: 'abi' },
+        { question: t('d22.urmet.followUps.1.question'), answer: t('d22.urmet.followUps.1.answer'), value: 'abi' },
+        { question: t('d22.urmet.followUps.2.question'), answer: t('d22.urmet.followUps.2.answer'), value: 'tühi' },
       ],
-      wrongReason: t('d22.laura.wrongReason'),
-      onWrong: { listSize: -8, burnout: 3 },
-      reply: { kinnita: t('d22.laura.reply.kinnita'), keeldu: t('d22.laura.reply.keeldu') },
+      wrongReason: t('d22.urmet.wrongReason'),
+      onWrong: { auditRisk: 6 },
+      reply: { kinnita: t('d22.urmet.reply.kinnita'), keeldu: t('d22.urmet.reply.keeldu') },
     },
     {
       id: 'd22-gert',

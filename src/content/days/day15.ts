@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, rxRenewal, rxRequest, sickNote } from '../helpers';
+import { idCard, photoOf, rxRenewal, rxRequest, sickNote, referralRequest } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { makeIdCode } from '../../rules/idCode';
 import { RULES_D14 } from './day14';
@@ -20,6 +20,8 @@ const MALLE: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, h
 const EGLE: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'pikk', shirt: '#78e08f', pale: true };
 
 const KAIE: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#7d5ba6', glasses: true };
+
+const RAGNAR: Look = { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#1abc9c' };
 
 export const day15: DayContent = {
   day: 15,
@@ -83,6 +85,63 @@ export const day15: DayContent = {
       wrongReason: t('d15.ilse.wrongReason'),
       onWrong: { listSize: -5, burnout: 2 },
       reply: { kinnita: t('d15.ilse.reply.kinnita'), keeldu: t('d15.ilse.reply.keeldu') },
+    },
+    {
+      id: 'd15-ragnar',
+      name: 'Ragnar Toome',
+      look: RAGNAR,
+      wants: t('d15.ragnar.wants'),
+      lines: [
+        { text: t('d15.ragnar.lines.0.text') },
+        { text: t('d15.ragnar.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Ragnar Toome', sex: 'M', born: '1981-02-09', expires: '07.03.2031', photo: photoOf(RAGNAR) }),
+        referralRequest('Ragnar Toome', t('d15.ragnar.ref'), t('d15.ragnar.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d15.ragnar.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d15.ragnar.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d15.ragnar.exam.stetoskoop.result') },
+      },
+      correct: ['keeldu'],
+      referral: 'uuring',
+      followUps: [
+        { question: t('d15.ragnar.followUps.0.question'), answer: t('d15.ragnar.followUps.0.answer'), value: 'abi' },
+        { question: t('d15.ragnar.followUps.1.question'), answer: t('d15.ragnar.followUps.1.answer'), value: 'tühi' },
+        { question: t('d15.ragnar.followUps.2.question'), answer: t('d15.ragnar.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d15.ragnar.wrongReason'),
+      onWrong: { listSize: -3, burnout: 2 },
+      reply: { saatekiri: t('d15.ragnar.reply.saatekiri'), keeldu: t('d15.ragnar.reply.keeldu') },
+    },
+    {
+      id: 'd15-kaie',
+      name: 'Kaie Toomsalu',
+      look: KAIE,
+      wants: t('d15.kaie.wants'),
+      lines: [
+        { text: t('d15.kaie.lines.0.text') },
+        { text: t('d15.kaie.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Kaie Toomsalu', sex: 'N', born: '1978-05-17', expires: '11.10.2030', photo: photoOf(KAIE) }),
+        rxRequest('Kaie Toomsalu', t('d15.kaie.drug'), t('d15.kaie.reason')),
+      ],
+      exam: {
+        vererohk: { result: t('d15.kaie.exam.vererohk.result'), fact: 'exam.rr' },
+        kraadiklaas: { result: t('d15.kaie.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d15.kaie.exam.stetoskoop.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d15.kaie.followUps.0.question'), answer: t('d15.kaie.followUps.0.answer'), value: 'abi' },
+        { question: t('d15.kaie.followUps.1.question'), answer: t('d15.kaie.followUps.1.answer'), value: 'abi' },
+        { question: t('d15.kaie.followUps.2.question'), answer: t('d15.kaie.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d15.kaie.wrongReason'),
+      onWrong: { auditRisk: 6 },
+      reply: { kinnita: t('d15.kaie.reply.kinnita'), keeldu: t('d15.kaie.reply.keeldu') },
     },
     {
       id: 'd15-aivar',
@@ -258,34 +317,6 @@ export const day15: DayContent = {
       wrongReason: t('d15.eda.wrongReason'),
       onWrong: { listSize: -3 },
       reply: { kinnita: t('d15.eda.reply.kinnita'), keeldu: t('d15.eda.reply.keeldu'), saatekiri: t('d15.eda.reply.saatekiri') },
-    },
-    {
-      id: 'd15-kaie',
-      name: 'Kaie Toomsalu',
-      look: KAIE,
-      wants: t('d15.kaie.wants'),
-      lines: [
-        { text: t('d15.kaie.lines.0.text') },
-        { text: t('d15.kaie.lines.1.text') },
-      ],
-      documents: [
-        idCard({ name: 'Kaie Toomsalu', sex: 'N', born: '1978-05-17', expires: '11.10.2030', photo: photoOf(KAIE) }),
-        rxRequest('Kaie Toomsalu', t('d15.kaie.drug'), t('d15.kaie.reason')),
-      ],
-      exam: {
-        vererohk: { result: t('d15.kaie.exam.vererohk.result'), fact: 'exam.rr' },
-        kraadiklaas: { result: t('d15.kaie.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d15.kaie.exam.stetoskoop.result') },
-      },
-      correct: ['keeldu'],
-      followUps: [
-        { question: t('d15.kaie.followUps.0.question'), answer: t('d15.kaie.followUps.0.answer'), value: 'abi' },
-        { question: t('d15.kaie.followUps.1.question'), answer: t('d15.kaie.followUps.1.answer'), value: 'abi' },
-        { question: t('d15.kaie.followUps.2.question'), answer: t('d15.kaie.followUps.2.answer'), value: 'tühi' },
-      ],
-      wrongReason: t('d15.kaie.wrongReason'),
-      onWrong: { auditRisk: 6 },
-      reply: { kinnita: t('d15.kaie.reply.kinnita'), keeldu: t('d15.kaie.reply.keeldu') },
     },
   ],
   calls: [

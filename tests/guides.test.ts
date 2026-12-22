@@ -30,7 +30,7 @@ describe('ravijuhendid', () => {
 
   it('kokkuvõte: ainult selle päeva otsused, igaüks üks kord, pooleli jäänud visiit ei loe', () => {
     const h = (day: number, caseId: string, x: Partial<DecisionRecord> = {}): DecisionRecord => ({ day, caseId, stamp: 'keeldu', correct: true, overBudget: false, bribe: false, ...x });
-    const history = [h(13, 'd13-ragnar'), h(16, 'd16-helin'), h(16, 'd16-arvi'), h(16, 'd16-kerli', { interrupted: true })];
+    const history = [h(15, 'd15-ragnar'), h(16, 'd16-helin'), h(16, 'd16-arvi'), h(16, 'd16-kerli', { interrupted: true })];
     expect(guidesMet(history, findCase, 16).map((x) => [x.guide.id, x.names])).toEqual([['hingamis', ['Helin', 'Arvi']]]);
     expect(guidesMet(history, findCase).map((x) => x.guide.id)).toEqual(['selg', 'hingamis']);
   });
@@ -38,8 +38,10 @@ describe('ravijuhendid', () => {
 
 describe('uued haigused: sama kaebus, erinev otsus', () => {
   it.each([
-    ['d16-helin', 'kinnita'], ['d16-arvi', 'saatekiri'], ['d13-ragnar', 'keeldu'], ['d29-tarvo', 'kiirabi'], ['d15-kaie', 'keeldu'], ['d19-viljar', 'kinnita'],
+    ['d16-helin', 'kinnita'], ['d16-arvi', 'saatekiri'], ['d15-ragnar', 'keeldu'], ['d29-tarvo', 'kiirabi'], ['d15-kaie', 'keeldu'], ['d19-viljar', 'kinnita'],
     ['d18-emma', 'keeldu'], ['d20-joonas', 'kinnita'], ['d11-silver', 'keeldu'], ['d24-sigrid', 'kiirabi'], ['d12-andres', 'kinnita'],
+    ['d10-moonika', 'keeldu'], ['d18-enno', 'kiirabi'], ['d18-alar', 'kiirabi'], ['d20-rita', 'kinnita'], ['d24-helmut', 'kinnita'], ['d22-urmet', 'keeldu'], ['d25-evely', 'kinnita'],
+    ['d7-meeli', 'keeldu'], ['d10-ylar', 'kinnita'],
   ] as const)('%s → %s', (id, stamp) => {
     const c = findCase(id)!;
     for (const x of ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'] as const) expect(evaluate(c, { stamp: x, diagnosis: c.diagnosis }, true).correct, x).toBe(x === stamp);

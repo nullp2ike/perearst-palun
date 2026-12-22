@@ -281,6 +281,7 @@ export const ui: Record<keyof typeof source, string> = {
   'guide.kaal': 'Being overweight',
   'guide.sunnimark': 'Moles and skin growths',
   'guide.kontroll': 'Health check at 40–65',
+  'guide.liiges': 'Swollen joints',
   'guide.taastus': 'Recovering from heart disease',
   'guide.alkohol': 'Alcohol dependence',
   'guide.sepsis': 'Warning signs of sepsis (for patients)',

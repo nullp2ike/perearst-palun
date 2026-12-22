@@ -172,4 +172,13 @@ export const d7 = {
   'd7.resistance.blogi.label': 'Kirjuta blogisse MegaKliiniku selfie-tõenditest',
   'd7.resistance.blogi.desc': '„Kass oli prillidega." Lugejad jagavad, teised arstid lisavad omi lugusid.',
   'd7.eveningNote': 'Õde Maie: „Doktor Kuusk ütles alati: juhi tõend on lubadus kõigile, kes sellel teel vastu tulevad. Ta ei andnud seda kunagi kiirustades."',
+  'd7.meeli.wants': 'kolesteroolirohi',
+  'd7.meeli.remote': 'Tere! Käisin tervisekontrollis ja kolesterool oli natuke punane. Abikaasa sõber võtab selle vastu rohtu ja on väga rahul. Palun mulle ka. Meeli Kõrve',
+  'd7.meeli.wrongReason': 'SCORE2 risk 3% on alla 5%: kolesteroolirohtu pole vaja, piisab liikumisest ja toidust → KEELDU.',
+  'd7.meeli.lines.0.text': 'Tere. Kirjale vastust ei tulnud, tulin ise. Kolesterool on natuke punane ja tahan rohtu.',
+  'd7.meeli.lines.1.text': 'Muidu olen terve. Käin kepikõndi tegemas, kepid on ka punased.',
+  'd7.meeli.reply.keeldu': 'Kolm protsenti? Nii vähe ei ole mul ammu milleski olnud. Lähen kõndima.',
+  'd7.meeli.reply.kinnita': 'Aitäh! Nüüd on meil abikaasa sõbraga, millest rääkida.',
+  'd7.meeli.digilugu.0': 'Tervisekontroll (52 a): vererõhk 122/76, ei suitseta, üldkolesterool 5,6 mmol/l. SCORE2: südamehaiguse risk 10 aasta jooksul 3%',
+  'd7.rules.5': 'Tervisekontroll 50–65-aastasele: digiloos on SCORE2, südamehaiguse risk 10 aasta jooksul. Alla 5% → kolesteroolirohtu ei anta: KEELDU. 10% või üle → ravi: KINNITA.',
 };

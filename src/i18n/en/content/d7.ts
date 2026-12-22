@@ -173,4 +173,13 @@ export const d7: Record<keyof typeof source, string> = {
   'd7.resistance.blogi.label': 'Blog about MegaClinic’s selfie certificates',
   'd7.resistance.blogi.desc': '“The cat was wearing glasses.” Readers share it; other doctors add their own stories.',
   'd7.eveningNote': 'Nurse Maie: “Dr Kuusk always said a driver’s certificate is a promise to everyone coming the other way down that road. Never once signed one in a hurry.”',
+  'd7.meeli.wants': 'cholesterol tablets',
+  'd7.meeli.remote': 'Hello! I had a health check and my cholesterol was slightly in the red. My husband’s friend takes tablets for his and is very pleased with them. Some for me too, please. Meeli Kõrve',
+  'd7.meeli.wrongReason': 'A SCORE2 risk of 3% is below 5%: no cholesterol tablets needed, exercise and diet are enough → REFUSE.',
+  'd7.meeli.lines.0.text': 'Hello. Nobody answered my message, so here I am. My cholesterol’s slightly in the red and I want tablets.',
+  'd7.meeli.lines.1.text': 'I’m fine otherwise. I go Nordic walking. My poles are red too.',
+  'd7.meeli.reply.keeldu': 'Three per cent? I haven’t scored that low in years. I’m off for a walk.',
+  'd7.meeli.reply.kinnita': 'Thank you! Now my husband’s friend and I have something to talk about.',
+  'd7.meeli.digilugu.0': 'Health check (age 52): blood pressure 122/76, non-smoker, total cholesterol 5.6 mmol/L. SCORE2: 10-year risk of heart disease 3%',
+  'd7.rules.5': 'Health check at 50–65: the health record shows SCORE2, the 10-year risk of heart disease. Below 5% → no cholesterol tablets: REFUSE. 10% or more → treatment: APPROVE.',
 };

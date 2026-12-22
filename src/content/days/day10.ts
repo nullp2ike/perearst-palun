@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, megaNote, photoOf, sickNote } from '../helpers';
+import { idCard, megaNote, photoOf, referralRequest, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { makeIdCode } from '../../rules/idCode';
 import { RULES_D9 } from './day09';
@@ -10,6 +10,7 @@ export const RULES_D10 = [
   t('d10.rules.1'),
   t('d10.rules.2'),
   t('d10.rules.3'),
+  t('d10.rules.4'),
 ];
 
 const TONIS: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#1f3b4d' };
@@ -20,6 +21,8 @@ const OTT: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, h
 const EHA: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#6d597a', pale: true };
 
 const URVE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#8e7cc3', pale: true };
+
+const MOONIKA: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'pikk', shirt: '#6a89cc' };
 
 export const day10: DayContent = {
   day: 10,
@@ -161,6 +164,36 @@ export const day10: DayContent = {
       reply: { keeldu: t('d10.riina.reply.keeldu') },
     },
     {
+      id: 'd10-moonika',
+      name: 'Moonika Raudsik',
+      look: MOONIKA,
+      wants: t('d10.moonika.wants'),
+      lines: [
+        { text: t('d10.moonika.lines.0.text') },
+        { text: t('d10.moonika.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Moonika Raudsik', sex: 'N', born: '1988-02-19', expires: '04.06.2030', photo: photoOf(MOONIKA) }),
+        referralRequest('Moonika Raudsik', t('d10.moonika.ref'), t('d10.moonika.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d10.moonika.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d10.moonika.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d10.moonika.exam.stetoskoop.result') },
+        nagemine: { result: t('d10.moonika.exam.nagemine.result') },
+      },
+      correct: ['keeldu'],
+      referral: 'uuring',
+      followUps: [
+        { question: t('d10.moonika.followUps.0.question'), answer: t('d10.moonika.followUps.0.answer'), value: 'abi' },
+        { question: t('d10.moonika.followUps.1.question'), answer: t('d10.moonika.followUps.1.answer'), value: 'abi' },
+        { question: t('d10.moonika.followUps.2.question'), answer: t('d10.moonika.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d10.moonika.wrongReason'),
+      onWrong: { listSize: -3, burnout: 2 },
+      reply: { saatekiri: t('d10.moonika.reply.saatekiri'), keeldu: t('d10.moonika.reply.keeldu') },
+    },
+    {
       id: 'd10-ott',
       name: 'Ott Laan',
       look: OTT,
@@ -257,6 +290,23 @@ export const day10: DayContent = {
       wrongReason: t('d10.urve.wrongReason'),
       onWrong: { listSize: -5 },
       reply: { kinnita: t('d10.urve.reply.kinnita'), keeldu: t('d10.urve.reply.keeldu') },
+    },
+    {
+      id: 'd10-ylar',
+      name: 'Ülar Nõmmik',
+      look: { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#6b5b4b', beard: true },
+      wants: t('d10.ylar.wants'),
+      remote: { text: t('d10.ylar.remote') },
+      lines: [{ text: t('d10.ylar.lines.0.text') }, { text: t('d10.ylar.lines.1.text') }],
+      documents: [],
+      digilugu: [
+        { date: '2026-12-22', text: t('d10.ylar.digilugu.0'), fact: 'dl.score2' },
+      ],
+      correct: ['kinnita'],
+      acute: false,
+      wrongReason: t('d10.ylar.wrongReason'),
+      onWrong: { listSize: -4, burnout: 3 },
+      reply: { kinnita: t('d10.ylar.reply.kinnita'), keeldu: t('d10.ylar.reply.keeldu') },
     },
   ],
   calls: [

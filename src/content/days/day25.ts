@@ -1,7 +1,7 @@
 import { t } from '../../i18n';
 import { FLU_NEGATIVE, FLU_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, rxRenewal, sickNote, referralRequest } from '../helpers';
+import { idCard, photoOf, referralRequest, rxRenewal, rxRequest, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D24 } from './day24';
 
@@ -19,6 +19,8 @@ const KRISTJAN: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.
 const KALJU: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#7f8c8d', pale: true, glasses: true };
 const LEMBIT: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e0218a' };
 const ELVI: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#4f7a5a', glasses: true };
+
+const EVELY: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#e67e22', pale: true };
 
 export const day25: DayContent = {
   day: 25,
@@ -191,6 +193,35 @@ export const day25: DayContent = {
       wrongReason: t('d25.raissa.wrongReason'),
       onWrong: { listSize: -20, burnout: 10 },
       reply: { kiirabi: t('d25.raissa.reply.kiirabi'), keeldu: t('d25.raissa.reply.keeldu'), kinnita: t('d25.raissa.reply.kinnita') },
+    },
+    {
+      id: 'd25-evely',
+      name: 'Evely Tomson',
+      look: EVELY,
+      wants: t('d25.evely.wants'),
+      lines: [
+        { text: t('d25.evely.lines.0.text') },
+        { text: t('d25.evely.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Evely Tomson', sex: 'N', born: '1990-10-12', expires: '17.03.2031', photo: photoOf(EVELY) }),
+        rxRequest('Evely Tomson', t('d25.evely.drug'), t('d25.evely.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d25.evely.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d25.evely.exam.stetoskoop.result') },
+        spaatel: { result: t('d25.evely.exam.spaatel.result'), fact: 'exam.kurk' },
+        pulsoks: { result: t('d25.evely.exam.pulsoks.result'), fact: 'exam.spo2' },
+      },
+      correct: ['kinnita'],
+      followUps: [
+        { question: t('d25.evely.followUps.0.question'), answer: t('d25.evely.followUps.0.answer'), value: 'abi' },
+        { question: t('d25.evely.followUps.1.question'), answer: t('d25.evely.followUps.1.answer'), value: 'abi' },
+        { question: t('d25.evely.followUps.2.question'), answer: t('d25.evely.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d25.evely.wrongReason'),
+      onWrong: { listSize: -6, burnout: 3 },
+      reply: { kinnita: t('d25.evely.reply.kinnita'), keeldu: t('d25.evely.reply.keeldu') },
     },
     {
       id: 'd25-kristjan',

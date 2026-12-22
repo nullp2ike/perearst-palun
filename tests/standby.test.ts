@@ -20,9 +20,13 @@ describe('vaba aega ootavad patsiendid', () => {
   });
 
   it('nende puudumisest ei sõltu lugu ega kellegi elu', () => {
+    const sure = DAYS.flatMap((d) => d.patients).filter((p) => !isStandby(p) && !p.ifFlag);
+    const booked = new Set(sure.flatMap((p) => p.documents.flatMap((d) => d.evidenceId ?? [])));
     for (const { c } of cases) {
       expect(c.correct, c.id).not.toContain('kiirabi');
       expect(c.diagnosis, c.id).not.toBe('kopsupoletik');
+      // Kuulamisel vajalik tõend peab olema ka mõnel kindla ajaga patsiendil, et see jõuaks rahuliku mängijani.
+      for (const id of c.documents.flatMap((d) => d.evidenceId ?? [])) expect(booked.has(id), `${c.id}: ${id}`).toBe(true);
       expect([c.ifFlag, c.ifNotFlag, c.walkIn, c.remote].filter(Boolean), c.id).toEqual([]);
       // Andrese lipp toob ainult tema enda analüüsi vastuse (d12-andres): kui ta ei jõudnud arstile, siis seda kirja pole.
       if (c.id !== 'd9-andres') expect(JSON.stringify([c.onCorrect, c.onWrong]), c.id).not.toMatch(/flag/i);

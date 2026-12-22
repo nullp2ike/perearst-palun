@@ -8,6 +8,7 @@ import { RULES_D19 } from './day19';
 export const RULES_D20 = [
   ...RULES_D19,
   t('d20.rules.1'),
+  t('d20.rules.2'),
 ];
 
 const AINO: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#fdcb6e' };
@@ -139,6 +140,36 @@ export const day20: DayContent = {
       onCorrect: { listSize: -1 },
       onWrong: { auditRisk: 8 },
       reply: { kinnita: t('d20.priidu.reply.kinnita'), keeldu: t('d20.priidu.reply.keeldu') },
+    },
+    {
+      id: 'd20-joonas',
+      name: 'Joonas Pärtel',
+      look: JOONAS,
+      companion: t('d20.joonas.companion'),
+      wants: t('d20.joonas.wants'),
+      lines: [
+        { text: t('d20.joonas.lines.0.text') },
+        { text: t('d20.joonas.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Joonas Pärtel', sex: 'M', born: '2022-08-21', expires: '14.09.2031', photo: photoOf(JOONAS) }),
+        rxRequest('Joonas Pärtel', t('d20.joonas.drug'), t('d20.joonas.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d20.joonas.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        spaatel: { result: t('d20.joonas.exam.spaatel.result'), fact: 'exam.kurk' },
+        stetoskoop: { result: t('d20.joonas.exam.stetoskoop.result') },
+      },
+      correct: ['kinnita'],
+      followUps: [
+        { question: t('d20.joonas.followUps.0.question'), answer: t('d20.joonas.followUps.0.answer'), value: 'tühi' },
+        { question: t('d20.joonas.followUps.1.question'), answer: t('d20.joonas.followUps.1.answer'), value: 'abi', key: true },
+        { question: t('d20.joonas.followUps.2.question'), answer: t('d20.joonas.followUps.2.answer'), value: 'abi', key: true },
+      ],
+      wrongReason: t('d20.joonas.wrongReason'),
+      onCorrect: { listSize: 3 },
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { kinnita: t('d20.joonas.reply.kinnita'), keeldu: t('d20.joonas.reply.keeldu') },
     },
     {
       id: 'd20-raul',
@@ -291,34 +322,26 @@ export const day20: DayContent = {
       reply: { kiirabi: t('d20.lotte.reply.kiirabi'), kinnita: t('d20.lotte.reply.kinnita'), keeldu: t('d20.lotte.reply.keeldu') },
     },
     {
-      id: 'd20-joonas',
-      name: 'Joonas Pärtel',
-      look: JOONAS,
-      companion: t('d20.joonas.companion'),
-      wants: t('d20.joonas.wants'),
-      lines: [
-        { text: t('d20.joonas.lines.0.text') },
-        { text: t('d20.joonas.lines.1.text') },
-      ],
+      id: 'd20-rita',
+      name: 'Rita Kuresoo',
+      look: { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#2e8b57' },
+      wants: t('d20.rita.wants'),
+      remote: { text: t('d20.rita.remote') },
+      lines: [{ text: t('d20.rita.lines.0.text') }, { text: t('d20.rita.lines.1.text') }],
       documents: [
-        idCard({ name: 'Joonas Pärtel', sex: 'M', born: '2022-08-21', expires: '14.09.2031', photo: photoOf(JOONAS) }),
-        rxRequest('Joonas Pärtel', t('d20.joonas.drug'), t('d20.joonas.reason')),
+        {
+          kind: 'muu', title: t('d20.rita.photo.title'), fields: [
+            { label: t('d20.rita.photo.0.label'), value: t('d20.rita.photo.0.value'), fact: 'foto.koht' },
+            { label: t('d20.rita.photo.1.label'), value: t('d20.rita.photo.1.value'), fact: 'foto.suurus' },
+            { label: t('d20.rita.photo.2.label'), value: t('d20.rita.photo.2.value'), fact: 'foto.kuju' },
+          ],
+        },
       ],
-      exam: {
-        kraadiklaas: { result: t('d20.joonas.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        spaatel: { result: t('d20.joonas.exam.spaatel.result'), fact: 'exam.kurk' },
-        stetoskoop: { result: t('d20.joonas.exam.stetoskoop.result') },
-      },
       correct: ['kinnita'],
-      followUps: [
-        { question: t('d20.joonas.followUps.0.question'), answer: t('d20.joonas.followUps.0.answer'), value: 'tühi' },
-        { question: t('d20.joonas.followUps.1.question'), answer: t('d20.joonas.followUps.1.answer'), value: 'abi', key: true },
-        { question: t('d20.joonas.followUps.2.question'), answer: t('d20.joonas.followUps.2.answer'), value: 'abi', key: true },
-      ],
-      wrongReason: t('d20.joonas.wrongReason'),
-      onCorrect: { listSize: 3 },
-      onWrong: { listSize: -8, burnout: 4 },
-      reply: { kinnita: t('d20.joonas.reply.kinnita'), keeldu: t('d20.joonas.reply.keeldu') },
+      acute: false,
+      wrongReason: t('d20.rita.wrongReason'),
+      onWrong: { listSize: -4, burnout: 3 },
+      reply: { kinnita: t('d20.rita.reply.kinnita'), saatekiri: t('d20.rita.reply.saatekiri'), keeldu: t('d20.rita.reply.keeldu') },
     },
   ],
   calls: [

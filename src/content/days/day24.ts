@@ -1,7 +1,7 @@
 import { t } from '../../i18n';
 import { FLU_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, rxRenewal, sickNote } from '../helpers';
+import { idCard, photoOf, rxRenewal, sickNote, rxRequest } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D23 } from './day23';
 
@@ -18,6 +18,8 @@ const KAIDO: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, 
 const HELVE: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#fdcb6e', glasses: true };
 const ANDRES: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'salk', shirt: '#556b2f' };
 const SIGRID: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#00b894', pale: true };
+
+const HELMUT: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#546e7a', glasses: true };
 
 export const day24: DayContent = {
   day: 24,
@@ -205,6 +207,35 @@ export const day24: DayContent = {
       onCorrect: { listSize: 1 },
       onWrong: { listSize: -5 },
       reply: { kinnita: t('d24.helve.reply.kinnita'), keeldu: t('d24.helve.reply.keeldu') },
+    },
+    {
+      id: 'd24-helmut',
+      name: 'Helmut Reinsalu',
+      look: HELMUT,
+      wants: t('d24.helmut.wants'),
+      lines: [
+        { text: t('d24.helmut.lines.0.text') },
+        { text: t('d24.helmut.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Helmut Reinsalu', sex: 'M', born: '1955-03-21', expires: '08.08.2029', photo: photoOf(HELMUT) }),
+        rxRequest('Helmut Reinsalu', t('d24.helmut.drug'), t('d24.helmut.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d24.helmut.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d24.helmut.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d24.helmut.exam.stetoskoop.result') },
+        pulsoks: { result: t('d24.helmut.exam.pulsoks.result'), fact: 'exam.spo2' },
+      },
+      correct: ['kinnita'],
+      followUps: [
+        { question: t('d24.helmut.followUps.0.question'), answer: t('d24.helmut.followUps.0.answer'), value: 'abi' },
+        { question: t('d24.helmut.followUps.1.question'), answer: t('d24.helmut.followUps.1.answer'), value: 'abi' },
+        { question: t('d24.helmut.followUps.2.question'), answer: t('d24.helmut.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d24.helmut.wrongReason'),
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { kinnita: t('d24.helmut.reply.kinnita'), keeldu: t('d24.helmut.reply.keeldu'), kiirabi: t('d24.helmut.reply.kiirabi') },
     },
     {
       id: 'd24-andres',

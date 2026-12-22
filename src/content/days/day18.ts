@@ -9,6 +9,7 @@ export const RULES_D18 = [
   t('d18.rules.1'),
   t('d18.rules.2'),
   t('d18.rules.3'),
+  t('d18.rules.4'),
 ];
 
 const HALYNA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'pikk', shirt: '#4f7cac', pale: true };
@@ -17,6 +18,8 @@ const KALEV: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun,
 const HANNES: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#4b5d67', glasses: true };
 const REET: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'nutt', shirt: '#2d3436' };
 const EMMA: Look = { sex: 'N', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#e84393' };
+
+const ALAR: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#78909c', pale: true };
 
 export const day18: DayContent = {
   day: 18,
@@ -83,6 +86,36 @@ export const day18: DayContent = {
       reply: { kinnita: t('d18.arvo.reply.kinnita'), keeldu: t('d18.arvo.reply.keeldu') },
     },
     {
+      id: 'd18-alar',
+      name: 'Alar Pihel',
+      look: ALAR,
+      wants: t('d18.alar.wants'),
+      lines: [
+        { text: t('d18.alar.lines.0.text') },
+        { text: t('d18.alar.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Alar Pihel', sex: 'M', born: '1959-05-08', expires: '12.12.2030', photo: photoOf(ALAR) }),
+        rxRequest('Alar Pihel', t('d18.alar.drug'), t('d18.alar.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d18.alar.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d18.alar.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d18.alar.exam.stetoskoop.result') },
+        spaatel: { result: t('d18.alar.exam.spaatel.result'), fact: 'exam.kurk' },
+      },
+      correct: ['kiirabi'],
+      diagnosis: 'pohjus_tundmatu',
+      followUps: [
+        { question: t('d18.alar.followUps.0.question'), answer: t('d18.alar.followUps.0.answer'), value: 'abi' },
+        { question: t('d18.alar.followUps.1.question'), answer: t('d18.alar.followUps.1.answer'), value: 'abi' },
+        { question: t('d18.alar.followUps.2.question'), answer: t('d18.alar.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d18.alar.wrongReason'),
+      onWrong: { listSize: -10, burnout: 8 },
+      reply: { kiirabi: t('d18.alar.reply.kiirabi'), kinnita: t('d18.alar.reply.kinnita'), keeldu: t('d18.alar.reply.keeldu') },
+    },
+    {
       id: 'd18-kalev',
       name: 'Kalev Kivistik',
       look: KALEV,
@@ -130,6 +163,35 @@ export const day18: DayContent = {
         ],
       },
       reply: { keeldu: t('d18.kalev.reply.keeldu') },
+    },
+    {
+      id: 'd18-emma',
+      name: 'Emma Randmaa',
+      look: EMMA,
+      companion: t('d18.emma.companion'),
+      wants: t('d18.emma.wants'),
+      lines: [
+        { text: t('d18.emma.lines.0.text') },
+        { text: t('d18.emma.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Emma Randmaa', sex: 'N', born: '2021-11-05', expires: '23.03.2030', photo: photoOf(EMMA) }),
+        rxRequest('Emma Randmaa', t('d18.emma.drug'), t('d18.emma.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d18.emma.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        spaatel: { result: t('d18.emma.exam.spaatel.result'), fact: 'exam.kurk' },
+        stetoskoop: { result: t('d18.emma.exam.stetoskoop.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d18.emma.followUps.0.question'), answer: t('d18.emma.followUps.0.answer'), value: 'abi', key: true },
+        { question: t('d18.emma.followUps.1.question'), answer: t('d18.emma.followUps.1.answer'), value: 'tühi' },
+        { question: t('d18.emma.followUps.2.question'), answer: t('d18.emma.followUps.2.answer'), value: 'abi', key: true },
+      ],
+      wrongReason: t('d18.emma.wrongReason'),
+      onWrong: { auditRisk: 6 },
+      reply: { kinnita: t('d18.emma.reply.kinnita'), keeldu: t('d18.emma.reply.keeldu') },
     },
     {
       id: 'd18-halyna',
@@ -235,33 +297,17 @@ export const day18: DayContent = {
       reply: { kinnita: t('d18.reet.reply.kinnita'), keeldu: t('d18.reet.reply.keeldu') },
     },
     {
-      id: 'd18-emma',
-      name: 'Emma Randmaa',
-      look: EMMA,
-      companion: t('d18.emma.companion'),
-      wants: t('d18.emma.wants'),
-      lines: [
-        { text: t('d18.emma.lines.0.text') },
-        { text: t('d18.emma.lines.1.text') },
-      ],
-      documents: [
-        idCard({ name: 'Emma Randmaa', sex: 'N', born: '2021-11-05', expires: '23.03.2030', photo: photoOf(EMMA) }),
-        rxRequest('Emma Randmaa', t('d18.emma.drug'), t('d18.emma.reason')),
-      ],
-      exam: {
-        kraadiklaas: { result: t('d18.emma.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        spaatel: { result: t('d18.emma.exam.spaatel.result'), fact: 'exam.kurk' },
-        stetoskoop: { result: t('d18.emma.exam.stetoskoop.result') },
-      },
-      correct: ['keeldu'],
-      followUps: [
-        { question: t('d18.emma.followUps.0.question'), answer: t('d18.emma.followUps.0.answer'), value: 'abi', key: true },
-        { question: t('d18.emma.followUps.1.question'), answer: t('d18.emma.followUps.1.answer'), value: 'tühi' },
-        { question: t('d18.emma.followUps.2.question'), answer: t('d18.emma.followUps.2.answer'), value: 'abi', key: true },
-      ],
-      wrongReason: t('d18.emma.wrongReason'),
-      onWrong: { auditRisk: 6 },
-      reply: { kinnita: t('d18.emma.reply.kinnita'), keeldu: t('d18.emma.reply.keeldu') },
+      id: 'd18-enno',
+      name: 'Enno Rohtla',
+      look: { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#4a6572', pale: true },
+      wants: t('d18.enno.wants'),
+      remote: { text: t('d18.enno.remote'), atMinute: 60 },
+      lines: [],
+      documents: [],
+      correct: ['kiirabi'],
+      wrongReason: t('d18.enno.wrongReason'),
+      onWrong: { listSize: -15, burnout: 10, auditRisk: 8 },
+      reply: { kiirabi: t('d18.enno.reply.kiirabi'), kinnita: t('d18.enno.reply.kinnita'), keeldu: t('d18.enno.reply.keeldu') },
     },
   ],
   calls: [

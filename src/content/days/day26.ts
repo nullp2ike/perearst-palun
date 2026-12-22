@@ -246,6 +246,25 @@ export const day26: DayContent = {
       onWrong: { listSize: -4, burnout: 2 },
       reply: { kinnita: t('d26.eerik.reply.kinnita'), saatekiri: t('d26.eerik.reply.saatekiri'), kiirabi: t('d26.eerik.reply.kiirabi'), keeldu: t('d26.eerik.reply.keeldu') },
     },
+    {
+      id: 'd26-aita',
+      name: 'Aita Veski',
+      look: { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#a29bfe', glasses: true },
+      wants: t('d26.aita.wants'),
+      remote: { text: t('d26.aita.remote') },
+      lines: [{ text: t('d26.aita.lines.0.text') }, { text: t('d26.aita.lines.1.text') }],
+      documents: [],
+      digilugu: [
+        { date: '2027-01-18', text: t('d26.aita.digilugu.0'), fact: 'dl.liigesed' },
+        { date: '2027-01-22', text: t('d26.aita.digilugu.1'), fact: 'dl.rf' },
+      ],
+      correct: ['ekonsult'],
+      referral: 'eriarst',
+      acute: false,
+      wrongReason: t('d26.aita.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { ekonsult: t('d26.aita.reply.ekonsult'), saatekiri: t('d26.aita.reply.saatekiri'), keeldu: t('d26.aita.reply.keeldu') },
+    },
   ],
   calls: [
     {
