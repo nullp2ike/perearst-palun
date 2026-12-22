@@ -12,7 +12,7 @@ import type { CounselTopic, DayContent, Diagnosis, RefusalReason, Document, Mood
 import { DayRecorder, openDay, replay } from '../rules/midday';
 import { onLeave } from '../leave';
 import { COFFEE, THINK_MINUTES } from '../rules/maie';
-import { type Citation, COST, COUNSEL_FEE, type DaySession, type DayResult, type Gift, OUT_CALL, type OutCallTo, TOOL_DRAWER_FROM, toolMinutes } from '../rules/session';
+import { type Citation, COST, COUNSEL_FEE, type DaySession, type DayResult, type Gift, OUT_CALL, type OutCallTo, TOOL_DRAWER_FROM } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
@@ -91,7 +91,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="desk-top" aria-hidden="true">${deskTopSvg()}</div>
           <div class="blotter" aria-hidden="true">${blotterSvg()}</div>
           <div class="desk-props" aria-hidden="true">${deskPropsSvg(ses.maie >= 2)}</div>
-          <div class="desk-sign" aria-hidden="true"><span>${esc(t('desk.deskSign'))}</span></div>
+          <div class="desk-sign" aria-hidden="true"><span>${esc(s.doctorName ? t('doctor.dr', { name: s.doctorName }) : t('desk.deskSign'))}</span></div>
           ${day.digilugu ? '' : '<div class="monitor monitor-off" aria-hidden="true"></div>'}
           <div class="desk-surface"></div>
           <div class="phone" role="button" tabindex="0" aria-label="${esc(t('desk.phone'))}" title="${esc(t('desk.phone'))}">${deskPhoneSvg()}</div>
@@ -298,6 +298,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     /** Tõlkeabi: seni näeb mängija võõrkeelset juttu ainult originaalis. */
     function offerTranslation() {
       const by = ses.translator;
+      // Arst räägib seda keelt ise: tõlge on kohe näha ja aega ei kulu.
+      if (by === 'ise') {
+        if (!dialog.classList.contains('translated')) say('süsteem', t('desk.translated.ise'));
+        dialog.classList.add('translated');
+        return;
+      }
       if (!by || !ses.canTranslate) return;
       const b = el(`<button class="btn btn-translate">🗣 ${esc(t(`desk.translate.${by === 'puudub' ? 'telefon' : by}`, { min: ses.translateCost }))}</button>`);
       b.addEventListener('click', () => {
@@ -749,7 +755,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="ts-list">${day.tools
             .map((tl) => {
               const used = ses.hasUsedTool(tl);
-              return `<button class="btn ts-tool${used ? ' used' : ''}" data-tool="${tl}" ${used ? 'disabled' : ''}><span class="ts-icon">${TOOL_LABEL[tl].icon}</span><span class="ts-name">${esc(TOOL_LABEL[tl].name)}${freshTools.includes(tl) ? ` <i class="ts-new">${esc(t('desk.toolNew'))}</i>` : ''}</span><small>${used ? '✓' : esc(t('desk.toolMinutes', { n: toolMinutes(tl) }))}</small></button>`;
+              return `<button class="btn ts-tool${used ? ' used' : ''}" data-tool="${tl}" ${used ? 'disabled' : ''}><span class="ts-icon">${TOOL_LABEL[tl].icon}</span><span class="ts-name">${esc(TOOL_LABEL[tl].name)}${freshTools.includes(tl) ? ` <i class="ts-new">${esc(t('desk.toolNew'))}</i>` : ''}</span><small>${used ? '✓' : esc(t('desk.toolMinutes', { n: ses.toolMinutes(tl) }))}</small></button>`;
             })
             .join('')}</div>
           <button class="btn btn-close">${esc(t('reschedule.close'))}</button></div>`,
@@ -977,8 +983,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const fus = current?.followUps ?? [];
       followBox.classList.toggle('hidden', !ses.canAskFollowUp);
       if (!fus.length) return (followBox.innerHTML = '');
-      followBox.innerHTML = `<div class="fu-head">${esc(t('desk.followUpHead', { min: COST.followUp }))}</div>${fus
-        .map((f, i) => `<button class="btn fu" data-i="${i}">${esc(f.question)}</button>`)
+      const left = ses.followUpsLeft;
+      followBox.innerHTML = `<div class="fu-head">${esc(ses.perks.followUps > 1 ? t('desk.followUpHeadMany', { n: left, min: ses.perks.followUpMinutes }) : t('desk.followUpHead', { min: ses.perks.followUpMinutes }))}</div>${fus
+        .map((f, i) => (ses.hasAsked(i) ? '' : `<button class="btn fu" data-i="${i}">${esc(f.question)}</button>`))
         .join('')}`;
       followBox.querySelectorAll<HTMLButtonElement>('.fu').forEach((b) =>
         b.addEventListener('click', () => {
@@ -1446,7 +1453,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (!remarked && current && !ses.isMessage) remarkOnGift();
       return;
     }
-    say('maie', day.day === 1 ? t('desk.welcome') : ses.maie ? t(`maie.morning.${ses.maie}`) : t('desk.morning'));
+    say('maie', day.day === 1 ? (s.doctorName ? t('desk.welcomeName', { name: s.doctorName }) : t('desk.welcome')) : ses.maie ? t(`maie.morning.${ses.maie}`) : t('desk.morning'));
     if (ses.newHelp) say('maie', t(`maie.new.${ses.newHelp}`));
     const back = queue.filter((p) => ses.waitedDays(p) > 0).length;
     if (back) say('maie', t('reschedule.backLog', { n: back }));

@@ -18,6 +18,8 @@ export interface DebugStart {
   /** Mäng salvestatakse (asendab olemasoleva salvestuse) — „Jätka" töötab ka pärast lehe uuesti laadimist. */
   save: boolean;
   ending?: string;
+  /** Arst (rules/doctors.ts), ka lukus olev; puudub = ilma tugevuste ja nõrkusteta. */
+  doctor?: string;
   /** Päeva kõne (alates 1-st), mis heliseb kohe laua avamisel; puudub = kõned tulevad oma ajal. */
   call?: number;
   /** Näitajad, mis kirjutatakse üle (tühi = simulatsiooni väärtus). */

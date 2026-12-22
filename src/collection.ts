@@ -4,6 +4,9 @@
 import { ENDINGS } from './content/endings';
 import { FATES, resolveFates, type Fate, type FateOutcome } from './content/fates';
 
+import { DOCTORS } from './content/doctor';
+import { ACCURATE, type DoctorId } from './rules/doctors';
+
 const KEY = 'perearst-palun.collection';
 
 export interface Collection {
@@ -11,6 +14,8 @@ export interface Collection {
   endings: string[];
   /** Nähtud saatused: `fateKey`. */
   fates: string[];
+  /** Mõni mäng jõudis kuu lõpuni ja vähemalt `ACCURATE` otsustest olid õiged. */
+  accurate?: true;
 }
 
 /** Lõpud, mida kogus loetakse. `jatkub` on ainult lühema demo lõpp (päris mängus järgneb kuulamine). */
@@ -25,21 +30,43 @@ export function loadCollection(): Collection {
     return {
       endings: Array.isArray(raw.endings) ? raw.endings.filter((x) => typeof x === 'string') : [],
       fates: Array.isArray(raw.fates) ? raw.fates.filter((x) => typeof x === 'string') : [],
+      ...(raw.accurate === true ? { accurate: true as const } : {}),
     };
   } catch {
     return { endings: [], fates: [] };
   }
 }
 
+/** Valitavad arstid. Enamik tingimusi loetakse nähtud lõppudest, nii et ka varem mängitud mängud avavad neid. */
+export function unlockedDoctors(c = loadCollection()): DoctorId[] {
+  const seen = c.endings.map((id) => ENDINGS[id]).filter(Boolean);
+  const open: Partial<Record<DoctorId, boolean>> = {
+    keeled: seen.length > 0,
+    valve: seen.some((e) => !e.early),
+    audiitor: !!c.accurate,
+    kohalik: seen.some((e) => e.good),
+  };
+  return DOCTORS.filter((d) => !d.unlock || open[d.id]).map((d) => d.id);
+}
+
+/** Mida lõpp kogusse lisas; `doctors` puudub, kui ühtegi arsti ei avanenud. */
+export interface Found {
+  ending: boolean;
+  fates: number;
+  doctors?: DoctorId[];
+}
+
 /** Mäng jõudis lõppu `id`: lõpp ja (kui arst jäi praksisesse) tegelaste saatused lähevad kogusse. Tagastab uued. */
-export function recordEnding(id: string, flags: string[]): { ending: boolean; fates: number } {
+export function recordEnding(id: string, flags: string[], stats?: { correct: number; seen: number }): Found {
   const c = loadCollection();
+  const before = unlockedDoctors(c);
   const e = ENDINGS[id];
   const newEnding = !!e && COLLECTIBLE_ENDINGS.includes(id) && !c.endings.includes(id);
   if (newEnding) c.endings.push(id);
   let fates = 0;
   // Varajase lõpu järel saatusi ei näidata (vt runEnding): neid ei loeta ka kogusse.
   if (e && !e.early) {
+    if (stats?.seen && stats.correct / stats.seen >= ACCURATE) c.accurate = true;
     for (const { fate, outcome } of resolveFates(flags)) {
       const k = fateKey(fate, outcome);
       if (!c.fates.includes(k)) {
@@ -53,7 +80,8 @@ export function recordEnding(id: string, flags: string[]): { ending: boolean; fa
   } catch {
     /* privaatrežiim: kogu kehtib selle seansi lõpuni */
   }
-  return { ending: newEnding, fates };
+  const doctors = unlockedDoctors(c).filter((d) => !before.includes(d));
+  return { ending: newEnding, fates, ...(doctors.length ? { doctors } : {}) };
 }
 
 /** Kogu suurus tiitli nupule ja aknale. */

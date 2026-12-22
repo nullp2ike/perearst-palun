@@ -96,7 +96,7 @@ export interface Discrepancy {
 }
 
 /**
- * Lisaküsimus, mille arst võib patsiendile esitada. Mängija valib kolmest ühe (vt FOLLOWUP_LIMIT);
+ * Lisaküsimus, mille arst võib patsiendile esitada. Mängija valib kolmest ühe (vt rules/doctors.ts `followUps`);
  * see võtab aega ja vastus võib aidata, olla tühi või tuua halbu tagajärgi.
  */
 export interface FollowUp {

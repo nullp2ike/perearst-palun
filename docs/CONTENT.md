@@ -358,6 +358,12 @@ On about one day in five (never days 1–2), one patient is called but doesn't t
 - Only side characters can miss: no recurring patients, flags, gifts, evidence, allies or KIIRABI cases (`canMiss`). A one-off patient whose visit matters to the story needs one of these.
 - The pick depends on the game's `seed`, so reloading doesn't change it. Seed 0 (the default in tests) turns no-shows off.
 
+## Doctors
+- Six doctors, each with one strength and one weakness. Numbers: `PERKS` in `src/rules/doctors.ts`; pictures and default names: `src/content/doctor.ts`; texts: `doctor.<id>.*` in `src/i18n/{et,en}/ui.ts`. Keep the numbers in the texts equal to `PERKS` (`tests/doctors.test.ts` checks it).
+- Two are open from the start. The rest unlock from endings the browser remembers (`unlockedDoctors` in `src/collection.ts`).
+- The texts never give the doctor's gender. The player can change the name, so always print it through `esc()`.
+- A save without `persona` (older saves, most tests) has no strengths or weaknesses: `BASE`.
+
 ## Shuffled patients (alternates)
 Every day from day 2 except day 14 has one or two alternate patients, so a replay meets different people. The game's `seed` picks, per day, either the original side character or its alternate (about half the games each); seed 0, the default in tests, always plays the original day. The code is in `src/rules/alternates.ts`, the patients in `src/content/alternates/` (`early.ts`, `mid.ts`, `late.ts`, and `foreign.ts` for other languages) with texts in `src/i18n/{et,en}/content/alt*.ts`.
 - An alternate sets `alternateOf` to the id of one side character of the same day and mirrors it: the same correct stamps, diagnosis, referral kind and condition, the same day's rules and only that day's tools, a similar `onWrong`. Only the person and the story change.

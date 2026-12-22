@@ -101,7 +101,7 @@ window.__mount = async (kind, n) => {
     const { simulate, STRATEGIES } = await m('/src/sim/simulate.ts');
     return simulate(STRATEGIES.find((x) => x.name.startsWith(name)), 1, opts);
   };
-  const before = async (day) => { const s = (await sim('perfect, activist', { days: day - 1 })).state; s.day = day; return s; };
+  const before = async (day) => { const s = (await sim('perfect, activist', { days: day - 1 })).state; s.day = day; s.persona = 'kuulaja'; s.doctorName = 'Maximiliane von Õunapuu'; return s; };
   const scale = () => stage.getBoundingClientRect().width / stage.offsetWidth;
   if (kind === 'lang') return void (await m('/src/scenes/language.ts')).runLanguagePick(stage);
   if (kind === 'intro') return void (await m('/src/scenes/intro.ts')).runIntro(stage);
@@ -112,6 +112,8 @@ window.__mount = async (kind, n) => {
     // Raske õhtu: vead trahvidega, kingid, sündmused, külm ja näljane pere. Nii on kõik kaardid pikimad.
     s.family = { hungry: 2, cold: 1, childSick: true };
     s.burnout = 85;
+    // Pikima tugevuse ja nõrkusega arst.
+    s.persona = 'kohalik';
     // Kuulamise vahekokkuvõtte õhtul pikim Maie lause („kaugel"): liitlasi ega tõendeid pole.
     if (n === 25) { s.flags = []; s.allies = 0; }
     const long = DAYS[n - 1].patients.slice(0, 3);
@@ -336,6 +338,10 @@ async function* walkStart(page: Page): AsyncGenerator<string> {
   await click(page, '.btn-new');
   await page.waitForSelector('.modal');
   yield 'tiitel: arsti valik';
+  for (const id of ['audiitor', 'kohalik']) {
+    await click(page, `.look-pick[data-doctor="${id}"]`);
+    yield `tiitel: lukus arst ${id}`;
+  }
   await closeModal(page);
   await click(page, '.btn-settings');
   await page.waitForSelector('.sound-modal .snd-t');

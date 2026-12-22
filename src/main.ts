@@ -11,6 +11,7 @@ import { runEnding, runTitle } from './scenes/title';
 import { recordEnding } from './collection';
 import { runAudit } from './scenes/audit';
 import { runHearing } from './scenes/hearing';
+import { withDoctor } from './rules/doctors';
 import { needsAudit } from './rules/audit';
 import { HEARING_DAY } from './rules/hearing';
 import { clearSave, clearSnapshots, load, newGame, randomSeed, restoreSnapshot, save, saveSnapshot, snapshotDays, type GameState } from './state/gameState';
@@ -113,7 +114,7 @@ async function play(s: GameState, persist = true, collect = persist && !s.tester
     store(withEnding(s, end));
     endingMusic(end);
     // Lõpufilm üks kord: uuesti laadides tuleb kohe lõpukaart (filmi saab sealt uuesti vaadata).
-    const found = collect ? recordEnding(end, s.flags) : undefined;
+    const found = collect ? recordEnding(end, s.flags, s.stats) : undefined;
     if (!seen) await runEndingFilm(stage, end, s.flags);
     const back = await runEnding(stage, end, s, persist ? snapshotDays() : [], found);
     forget();
@@ -272,7 +273,7 @@ async function main() {
       // Uue mängu alguses: lühike film, mis seab loo üles (saab vahele jätta).
       await runIntro(stage);
     }
-    await play(choice === 'continue' && saved ? saved : { ...newGame(randomSeed()), ...(choice === 'continue' ? {} : { doctor: choice.doctor, difficulty: choice.difficulty }) });
+    await play(choice === 'continue' && saved ? saved : choice === 'continue' ? newGame(randomSeed()) : { ...withDoctor(newGame(randomSeed()), choice.doctor, choice.name), difficulty: choice.difficulty });
   }
 }
 

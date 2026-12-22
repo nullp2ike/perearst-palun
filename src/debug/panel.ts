@@ -1,5 +1,6 @@
 import { ENDINGS } from '../content/endings';
 import { DAYS } from '../content/days';
+import { DOCTORS } from '../content/doctor';
 import { t } from '../i18n';
 import { esc } from '../ui';
 import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
@@ -45,6 +46,9 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
       </label>
       <label class="dbg-wide">${esc(t('debug.strategy'))}
         <select data-k="strategy">${strategyNames().map((n) => `<option ${n === strategy ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+      </label>
+      <label class="dbg-wide">${esc(t('debug.doctor'))}
+        <select data-k="doctor"><option value="">${esc(t('debug.doctorNone'))}</option>${DOCTORS.map((d) => `<option value="${d.id}" ${d.id === last.doctor ? 'selected' : ''}>${esc(d.name)} · ${esc(d.title)}</option>`).join('')}</select>
       </label>
       <label>${esc(t('debug.seed'))}<input type="number" data-k="seed" min="1" value="${last.seed ?? 1}"></label>
       <label data-for="day" class="dbg-check"><input type="checkbox" data-k="audit" ${last.audit ? 'checked' : ''}> ${esc(t('debug.audit'))}</label>
@@ -101,6 +105,7 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
       ending: q<HTMLSelectElement>('ending').value,
       call: Number(q<HTMLSelectElement>('call').value) || undefined,
       strategy: q<HTMLSelectElement>('strategy').value,
+      doctor: q<HTMLSelectElement>('doctor').value || undefined,
       seed: Number(q<HTMLInputElement>('seed').value) || 1,
       audit: q<HTMLInputElement>('audit').checked,
       save: q<HTMLInputElement>('save').checked,
@@ -115,6 +120,7 @@ export function renderDebugPanel(body: HTMLElement, start: (o: DebugStart) => vo
     q<HTMLSelectElement>('day').value = String(o.day);
     fillCalls(o.call);
     q<HTMLSelectElement>('strategy').value = o.strategy;
+    q<HTMLSelectElement>('doctor').value = o.doctor ?? '';
     q<HTMLInputElement>('seed').value = String(o.seed);
     q<HTMLInputElement>('audit').checked = o.audit;
     q<HTMLInputElement>('save').checked = o.save;

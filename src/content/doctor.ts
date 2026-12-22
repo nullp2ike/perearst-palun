@@ -1,9 +1,11 @@
 import { HAIR, SKIN } from '../art/patient';
+import { DOCTOR_IDS, type DoctorId } from '../rules/doctors';
+import { t } from '../i18n';
 import type { Look } from './types';
 
 /**
- * Arsti välimused, millest mängija valib uue mängu alguses (`GameState.doctor`). Mängu tekst ei ütle arsti sugu;
- * valik muudab ainult pilti (õhtul kodus, pusaga). Esimene on vaikimisi (ka vanad salvestused ja testija mängud).
+ * Arstide välimused samas järjekorras kui `DOCTOR_IDS` (`GameState.doctor`): pilt õhtul kodus, pusaga. Mängu tekst
+ * ei ütle arsti sugu. Esimene on vaikimisi (ka vanad salvestused ja testija mängud).
  */
 export const DOCTOR_LOOKS: Look[] = [
   { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#4f7a8c', outfit: 'kodu' },
@@ -13,6 +15,41 @@ export const DOCTOR_LOOKS: Look[] = [
   { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'nutt', shirt: '#7a6a4f', outfit: 'kodu', glasses: true },
   { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'kiilas', shirt: '#4f6b7a', outfit: 'kodu', glasses: true },
 ];
+
+export interface DoctorInfo {
+  id: DoctorId;
+  look: Look;
+  name: string;
+  title: string;
+  bio: string;
+  perk: string;
+  con: string;
+  /** Kuidas arst avaneb; puudub = kohe valitav. */
+  unlock?: string;
+}
+
+/** Vaikimisi nimed on mõlemas keeles samad; mängija võib nime muuta. */
+const NAMES: Record<DoctorId, string> = { kuulaja: 'Karin Luik', kiire: 'Markus Toots', keeled: 'Eliise Haab', valve: 'Henrik Vaarik', audiitor: 'Nora Kaljula', kohalik: 'Jürgen Tiik' };
+
+const UNLOCK: Partial<Record<DoctorId, string>> = {
+  keeled: t('doctor.keeled.unlock'),
+  valve: t('doctor.valve.unlock'),
+  audiitor: t('doctor.audiitor.unlock'),
+  kohalik: t('doctor.kohalik.unlock'),
+};
+
+export const DOCTORS: DoctorInfo[] = DOCTOR_IDS.map((id, i) => ({
+  id,
+  look: DOCTOR_LOOKS[i],
+  name: NAMES[id],
+  title: t(`doctor.${id}.title`),
+  bio: t(`doctor.${id}.bio`),
+  perk: t(`doctor.${id}.perk`),
+  con: t(`doctor.${id}.con`),
+  unlock: UNLOCK[id],
+}));
+
+export const doctorInfo = (id: DoctorId): DoctorInfo | undefined => DOCTORS.find((d) => d.id === id);
 
 export const doctorLook = (i: number | undefined): Look => DOCTOR_LOOKS[i ?? 0] ?? DOCTOR_LOOKS[0];
 

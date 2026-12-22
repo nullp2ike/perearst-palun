@@ -2,7 +2,7 @@ import { DAYS } from '../content/days';
 import type { DayContent, Mood, ResistanceAction } from '../content/types';
 import { settingsButton } from './sound';
 import { familySvg } from '../art/family';
-import { childLook, doctorLook, partnerLook } from '../content/doctor';
+import { childLook, doctorInfo, doctorLook, partnerLook } from '../content/doctor';
 import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
 import { actionsCost, actionsHours, closingBalance, eveningHours, isPaid, ledger, restFrom, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult, Gift } from '../rules/session';
@@ -83,6 +83,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const outlook = hearingOutlook(day.day, s);
     const marked = actions.some(countsAtHearing);
 
+    const who = s.persona && doctorInfo(s.persona);
     const scene = el(`
       <div class="scene evening">
         <div class="ledger">
@@ -96,6 +97,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           <div class="family card">
             <h3>${esc(t('evening.home'))}</h3>
             <div class="fam-row"><div class="fam-face"></div><div class="fam-status"></div></div>
+            ${who ? `<div class="fam-doctor"><b>${esc(t('doctor.dr', { name: s.doctorName ?? who.name }))}</b> · ${esc(who.title)}<small>➕ ${esc(who.perk)}</small><small>➖ ${esc(who.con)}</small></div>` : ''}
             ${r.gifts?.length ? giftsAtHome(r.gifts) : ''}
           </div>
           <div class="resist card">

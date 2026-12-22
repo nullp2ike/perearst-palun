@@ -1,4 +1,5 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
+import { perksOf, type Perks } from './doctors';
 import type { ConditionId } from '../content/mentalHealth';
 import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply, RefusalReason } from '../content/types';
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
@@ -27,7 +28,7 @@ export const CLOCK_SPEED = 1.6;
 /** Tööpäeva pikkus mängu-minutites (08:00–16:00). */
 export const DAY_LENGTH = 480;
 /** Tegevuste hind mängu-minutites. */
-export const COST = { question: 4, tool: 3, rapidTest: 8, evidence: 3, phone: 10, followUp: 6, translate: 4, translatePhone: 7, triage: 3, persuade: 5, counsel: 8, ai: 2 };
+export const COST = { question: 4, tool: 3, rapidTest: 8, evidence: 3, phone: 10, translate: 4, translatePhone: 7, triage: 3, persuade: 5, counsel: 8, ai: 2 };
 /** Tervisekassa tasu eluviisi lühinõustamise eest (päris tasu on suurem; teenus on perearstil 2022. aastast). */
 export const COUNSEL_FEE = 5;
 /** Kiirtestid: võtavad kauem aega ja on negatiivsed, kui juhtum ei ütle teisiti. */
@@ -38,8 +39,6 @@ export const TOOL_DRAWER_FROM = 5;
 export function toolMinutes(tool: Tool): number {
   return RAPID_NEGATIVE[tool] ? COST.rapidTest : COST.tool;
 }
-/** Mitu lisaküsimust võib ühele patsiendile esitada. */
-export const FOLLOWUP_LIMIT = 1;
 /** Kui kaua telefon heliseb, enne kui kõne jääb vastamata (mängu-minutites). */
 export const RING_MINUTES = 40;
 /** Äge patsient, kes jäi päeva lõpuks abita (või kellele anti ägeda murega uus aeg): läheb mujale. */
@@ -53,7 +52,7 @@ export const OVER_FUND_SHARE = 0.25;
 export const REFUSAL_RISK = 2;
 
 /** Kes tõlgib: Maie oskab vene keelt, inglise keelt oskab ta lapselaps, asendusõe ajal aitab tõlketelefon. */
-export type Translator = 'maie' | 'lapselaps' | 'telefon' | 'puudub';
+export type Translator = 'maie' | 'lapselaps' | 'telefon' | 'puudub' | 'ise';
 
 export interface Citation {
   name: string;
@@ -182,7 +181,8 @@ export class DaySession {
   /** Faktid, mille arst sai sellel visiidil uuringu või lisaküsimusega (paberid ja jutt on nähtavad niikuinii). */
   private readonly learned = new Set<string>();
   private readonly usedTools = new Set<Tool>();
-  private asked = 0;
+  private readonly asked = new Set<number>();
+  readonly perks: Perks;
   private translated = false;
   /** Vaktsiini on sellele patsiendile juba pakutud. */
   private persuaded = false;
@@ -228,6 +228,7 @@ export class DaySession {
     readonly s: GameState,
     readonly day: DayContent,
   ) {
+    this.perks = perksOf(s);
     this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)) && (!c.ifIdle || hearingIdle(s)) && s.trust >= (c.minTrust ?? 0) && s.trust < (c.belowTrust ?? Infinity));
     this.maie = this.nurseAway ? 0 : maieLevel(s);
     if (this.maie > (s.maieLevel ?? 0)) this.newHelp = s.maieLevel = this.maie;
@@ -432,7 +433,7 @@ export class DaySession {
     // Kirja vale vastus on rikkumine, aga trahvi ei too: trahv käib vastuvõtul tehtud vigade kohta.
     const inspector = this.day.twist === 'kontroll' && !message;
     const counted = this.result.citations.filter((x) => !this.messageCitations.has(x)).length;
-    const free = DIFFICULTY[difficultyOf(this.s)].freeWarnings;
+    const free = DIFFICULTY[difficultyOf(this.s)].freeWarnings + this.perks.warnings;
     const fine = message ? 0 : inspector ? TWIST.inspectorFine : citationFine(counted, free);
     if (inspector) applyEffects(this.s, { auditRisk: TWIST.inspectorRisk });
     const citation: Citation = { name, reason, fine, topics };
@@ -559,6 +560,7 @@ export class DaySession {
     // Selle järgi ei tule sama nimega inimene vabale ajale (src/rules/sameDay.ts).
     if (!this.s.flags.includes(seenKey)) this.s.flags.push(seenKey);
     applyEffects(this.s, p.onArrive);
+    if (this.perks.smallTalk) this.spend(this.perks.smallTalk);
     return { patient: p };
   }
 
@@ -572,7 +574,7 @@ export class DaySession {
     this.aiAsked = false;
     this.learned.clear();
     this.usedTools.clear();
-    this.asked = 0;
+    this.asked.clear();
     this.translated = false;
     this.paperCard = false;
   }
@@ -628,10 +630,15 @@ export class DaySession {
     return secondLook(this.current!, this.day, this.usedTools);
   }
 
+  /** Mitu minutit see uuring sellel arstil võtab. */
+  toolMinutes(tool: Tool): number {
+    return Math.ceil(toolMinutes(tool) * this.perks.tools);
+  }
+
   /** Uurimisvahend. `undefined`, kui seda vahendit on sellel patsiendil juba kasutatud (või kui laual on kiri). */
   useTool(tool: Tool): { result?: { result: string; fact?: string } } | undefined {
     if (!this.current || this.message || this.usedTools.has(tool)) return undefined;
-    this.spend(toolMinutes(tool));
+    this.spend(this.toolMinutes(tool));
     return { result: this.examine(tool) };
   }
 
@@ -707,6 +714,7 @@ export class DaySession {
   get translator(): Translator | undefined {
     const lang = foreignLanguage(this.current);
     if (!lang) return undefined;
+    if (this.perks.languages && (lang === 'vene' || lang === 'inglise' || lang === 'soome')) return 'ise';
     if (NO_INTERPRETER.includes(lang)) return 'puudub';
     if (this.nurseAway) return 'telefon';
     if (lang === 'vene' || lang === 'soome') return 'maie';
@@ -719,7 +727,7 @@ export class DaySession {
 
   /** Võõrkeelse patsiendi juttu saab veel tõlkida lasta. */
   get canTranslate(): boolean {
-    return !!this.translator && !this.translated;
+    return !!this.translator && this.translator !== 'ise' && !this.translated;
   }
 
   /** Tõlge kehtib kogu visiidi: ka hilisemad vastused tulevad koos tõlkega. */
@@ -731,17 +739,26 @@ export class DaySession {
   }
 
   get canAskFollowUp(): boolean {
-    return !!this.current?.followUps?.length && this.asked < FOLLOWUP_LIMIT;
+    return !!this.current?.followUps?.length && this.asked.size < this.perks.followUps;
+  }
+
+  /** Mitu küsimust sellelt patsiendilt veel küsida saab. */
+  get followUpsLeft(): number {
+    return this.perks.followUps - this.asked.size;
+  }
+
+  hasAsked(i: number): boolean {
+    return this.asked.has(i);
   }
 
   askFollowUp(i: number): FollowUp | undefined {
-    if (!this.canAskFollowUp) return undefined;
+    if (!this.canAskFollowUp || this.asked.has(i)) return undefined;
     const f = this.current!.followUps![i];
     if (!f) return undefined;
-    this.asked++;
+    this.asked.add(i);
     if (f.fact) this.learned.add(f.fact);
     applyEffects(this.s, f.effects);
-    this.spend(COST.followUp);
+    this.spend(this.perks.followUpMinutes);
     return f;
   }
 

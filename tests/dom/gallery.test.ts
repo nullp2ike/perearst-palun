@@ -17,7 +17,7 @@ const click = (sel: string) => root().querySelector<HTMLButtonElement>(sel)!.dis
 describe('lõppude kogu', () => {
   it('lõpp ja selle saatused lähevad kogusse üks kord', () => {
     expect(collectionCounts()).toMatchObject({ endings: 0, fates: 0, endingsTotal: COLLECTIBLE_ENDINGS.length });
-    expect(recordEnding('piirang_jaab', ['mia_toodud'])).toEqual({ ending: true, fates: 1 });
+    expect(recordEnding('piirang_jaab', ['mia_toodud'])).toEqual({ ending: true, fates: 1, doctors: ['keeled', 'valve', 'kohalik'] });
     expect(loadCollection()).toEqual({ endings: ['piirang_jaab'], fates: ['mia:mia_toodud'] });
     // Sama lõpp uuesti: midagi uut ei tule.
     expect(recordEnding('piirang_jaab', ['mia_toodud'])).toEqual({ ending: false, fates: 0 });
@@ -28,7 +28,7 @@ describe('lõppude kogu', () => {
 
   it('varajane lõpp ei ava saatusi; demo lõppu „jatkub" ei loeta', () => {
     expect(ENDINGS.pankrot.early).toBe(true);
-    expect(recordEnding('pankrot', ['mia_toodud'])).toEqual({ ending: true, fates: 0 });
+    expect(recordEnding('pankrot', ['mia_toodud'])).toEqual({ ending: true, fates: 0, doctors: ['keeled'] });
     expect(COLLECTIBLE_ENDINGS).not.toContain('jatkub');
     expect(recordEnding('jatkub', [])).toEqual({ ending: false, fates: 0 });
     expect(recordEnding('olematu', [])).toEqual({ ending: false, fates: 0 });
@@ -77,7 +77,7 @@ describe('tiitli „🏆 Lõpud" aken', () => {
     s.flags = ['mia_toodud'];
     const found = recordEnding('piirang_jaab', s.flags);
     void runEnding(root(), 'piirang_jaab', s, [], found);
-    expect(root().querySelector('.ending-new')!.textContent).toBe(`🏆 Uus lõpp! Leitud lõppe: 1/${COLLECTIBLE_ENDINGS.length}. Uusi saatusi: 1.`);
+    expect(root().querySelector('.ending-new')!.textContent).toBe(`🏆 Uus lõpp! Leitud lõppe: 1/${COLLECTIBLE_ENDINGS.length}. Uusi saatusi: 1. 🔓 Uus arst: Eliise Haab. 🔓 Uus arst: Henrik Vaarik. 🔓 Uus arst: Jürgen Tiik.`);
     document.body.innerHTML = '<div id="stage"></div>';
     void runEnding(root(), 'piirang_jaab', s, [], recordEnding('piirang_jaab', s.flags));
     expect(root().querySelector('.ending-new')).toBeNull();

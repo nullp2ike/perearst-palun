@@ -2,7 +2,7 @@ import { ARCS } from '../content/arcs';
 import { DAYS } from '../content/days';
 import { CLAIMS } from '../content/hearing';
 import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
-import { AUDIT } from '../rules/audit';
+import { DOCTOR_IDS, perksOf } from '../rules/doctors';
 import { claimsFor, heldEvidence, heldWitnesses } from '../rules/hearing';
 import { tallyVote } from '../rules/vote';
 import { FLAG_NOTES } from '../rules/evening';
@@ -45,7 +45,7 @@ export function buildDebugState(o: DebugStart): { state: GameState; ended?: { da
   const st = STRATEGIES.find((x) => x.name === o.strategy) ?? STRATEGIES.find((x) => x.name === DEFAULT_STRATEGY)!;
   const day = Math.max(1, Math.min(DAYS.length, Math.round(o.day) || 1));
   const days = o.mode === 'hearing' ? DAYS.length : day - 1;
-  const run = simulate(st, o.seed || 1, { days });
+  const run = simulate(st, o.seed || 1, { days, doctor: DOCTOR_IDS.find((id) => id === o.doctor) });
   const s = o.mode === 'hearing' ? run.hearingState : run.state;
   const ended = run.ending !== 'jatkub' && run.days.length < days ? { day: run.days.length, ending: run.ending } : undefined;
   // Testija tahab mängida edasi: simulatsiooni lõpp ei lõpeta testimängu.
@@ -58,7 +58,7 @@ export function buildDebugState(o: DebugStart): { state: GameState; ended?: { da
   s.day = o.mode === 'hearing' ? DAYS.length : day;
   for (const [k, v] of Object.entries(o.set)) if (typeof v === 'number' && Number.isFinite(v)) (s as unknown as Record<string, number>)[k] = v;
   s.flags = [...new Set([...s.flags.filter((f) => !o.removeFlags.includes(f)), ...o.addFlags])];
-  if (o.audit) s.auditRisk = Math.max(s.auditRisk, AUDIT.threshold);
+  if (o.audit) s.auditRisk = Math.max(s.auditRisk, perksOf(s).auditAt);
   return { state: s, ended };
 }
 

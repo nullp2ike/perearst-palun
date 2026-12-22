@@ -1,3 +1,4 @@
+import { perksOf, type DoctorId } from '../rules/doctors';
 import type { Answer } from '../rules/hearing';
 import type { Diagnosis, Effects, Stamp, RefusalReason } from '../content/types';
 import type { ConditionId } from '../content/mentalHealth';
@@ -83,6 +84,10 @@ export interface GameState {
   tester?: true;
   /** Arsti välimus (`DOCTOR_LOOKS` indeks), valitud uue mängu alguses. */
   doctor?: number;
+  /** Valitud arst: tugevus ja nõrkus (vt rules/doctors.ts); vanadel salvestustel puudub. */
+  persona?: DoctorId;
+  /** Arsti nimi (mängija võib seda muuta). */
+  doctorName?: string;
   /** Kogu mängu otsused; `prevention` = vaktsineeritud ja nõustatud (kuu näitajad on `month`-is ja algavad uuel kuul nullist). */
   stats: { correct: number; wrong: number; seen: number; prevention?: number };
   /** Kõik otsused (auditi jaoks). */
@@ -167,7 +172,7 @@ export function newGame(seed = 0): GameState {
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
-export const addTrust = (s: GameState, n: number) => void (s.trust = clamp(s.trust + n, 0, 100));
+export const addTrust = (s: GameState, n: number) => void (s.trust = clamp(s.trust + (n > 0 ? n * perksOf(s).trustGain : n), 0, 100));
 
 /** Uuele arstile annab Maie võimaluse. */
 export const TRUST_START = 10;

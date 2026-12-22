@@ -5,7 +5,7 @@ import { runEndingFilm } from './endingFilm';
 import { openSettings } from './sound';
 import { galleryButton } from './gallery';
 import { installButton } from '../install';
-import { collectionCounts } from '../collection';
+import { collectionCounts, unlockedDoctors, type Found } from '../collection';
 import { ENDINGS, endingText } from '../content/endings';
 import { resolveFates } from '../content/fates';
 import type { GameState } from '../state/gameState';
@@ -14,13 +14,16 @@ import { t } from '../i18n';
 import { languageButton } from './language';
 import { monthHtml, wireMonth } from './monthChart';
 import type { DebugStart } from '../debug/types';
-import { DOCTOR_LOOKS } from '../content/doctor';
+import { doctorInfo, DOCTORS } from '../content/doctor';
+import type { DoctorId } from '../rules/doctors';
 import type { Difficulty } from '../rules/difficulty';
 
-/** Uus mäng valitud välimusega (`DOCTOR_LOOKS` indeks). */
+/** Uus mäng valitud arstiga. */
 export interface NewGame {
   kind: 'new';
-  doctor: number;
+  doctor: DoctorId;
+  /** Arsti nimi: vaikimisi või mängija oma. */
+  name: string;
   difficulty: Difficulty;
 }
 
@@ -54,19 +57,25 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
     growCard(scene, scene.querySelector<HTMLElement>('.title-box')!);
     scene.querySelector('.btn-intro')!.addEventListener('click', () => void runIntro(root));
     /**
-     * Uue mängu alguses valib mängija tempo (rules/difficulty.ts) ja selle, milline arst välja näeb (pilt õhtul kodus).
-     * Välimuse valik alustab mängu. „Tagasi" jääb tiitlisse.
+     * Uue mängu alguses valib mängija tempo (rules/difficulty.ts) ja arsti (rules/doctors.ts): tugevus, nõrkus ja nimi.
+     * Lukus arstid on siluetina näha ja ütlevad, kuidas nad avanevad. „Tagasi" jääb tiitlisse.
      */
     const start = () => {
       let difficulty: Difficulty = 'tavaline';
       const pace = (d: Difficulty) =>
         `<button type="button" class="btn pace-pick" data-pace="${d}" aria-pressed="${d === difficulty}"><b>${esc(t(`title.pace.${d}`))}</b><small>${esc(t(`title.pace.${d}Desc`))}</small></button>`;
+      const open = unlockedDoctors();
       const m = modal(
         scene,
         `<h2 class="look-head">${esc(t('title.paceTitle'))}</h2>
          <div class="pace-grid" role="group" aria-label="${esc(t('title.paceTitle'))}">${pace('rahulik')}${pace('tavaline')}</div>
-         <h2 class="look-head">${esc(t('title.lookTitle'))}</h2><p class="muted small">${esc(t('title.lookHint'))}</p>
-         <div class="look-grid">${DOCTOR_LOOKS.map((l, i) => `<button class="btn look-pick" data-look="${i}" aria-label="${esc(t('title.lookOption', { n: i + 1 }))}">${patientSvg(l)}</button>`).join('')}</div>
+         <h2 class="look-head">${esc(t('title.lookTitle'))}</h2>
+         <div class="look-grid" role="group" aria-label="${esc(t('title.lookTitle'))}">${DOCTORS.map((d) => {
+           const locked = !open.includes(d.id);
+           return `<button type="button" class="btn look-pick${locked ? ' locked' : ''}" data-doctor="${d.id}" aria-pressed="false" aria-label="${esc(locked ? t('title.lookLocked', { title: d.title }) : `${d.name}, ${d.title}`)}">${patientSvg(d.look)}<span>${locked ? '🔒' : esc(d.name.split(' ')[0])}</span></button>`;
+         }).join('')}</div>
+         <div class="look-info" aria-live="polite"></div>
+         <button type="button" class="btn btn-big look-start">${esc(t('title.lookStart'))}</button>
          <button class="btn btn-small look-back">${esc(t('title.lookBack'))}</button>`,
         'look-modal',
       );
@@ -77,12 +86,31 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
           paces.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         }),
       );
-      m.box.querySelectorAll<HTMLButtonElement>('.look-pick').forEach((b) =>
-        b.addEventListener('click', () => {
-          scene.remove();
-          resolve({ kind: 'new', doctor: Number(b.dataset.look), difficulty });
-        }),
-      );
+      const info = m.box.querySelector<HTMLElement>('.look-info')!;
+      const go = m.box.querySelector<HTMLButtonElement>('.look-start')!;
+      const picks = [...m.box.querySelectorAll<HTMLButtonElement>('.look-pick')];
+      /** Mängija pandud nimed: arsti vahetades ja tagasi tulles jäävad alles. */
+      const names = new Map<DoctorId, string>();
+      let doctor = DOCTORS[0];
+      const show = (id: DoctorId) => {
+        doctor = doctorInfo(id)!;
+        const locked = !open.includes(id);
+        picks.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.doctor === id)));
+        go.disabled = locked;
+        info.innerHTML = `${
+          locked
+            ? `<p class="look-unlock">🔒 ${esc(doctor.unlock!)}</p>`
+            : `<label class="look-name">${esc(t('title.lookName'))} <input type="text" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(names.get(id) ?? doctor.name)}"></label>`
+        }<p><b>${esc(doctor.title)}.</b> ${esc(doctor.bio)}</p><p class="look-perk">➕ ${esc(doctor.perk)}</p><p class="look-con">➖ ${esc(doctor.con)}</p>`;
+        info.querySelector('input')?.addEventListener('input', (e) => names.set(id, (e.target as HTMLInputElement).value));
+      };
+      picks.forEach((b) => b.addEventListener('click', () => show(b.dataset.doctor as DoctorId)));
+      show(doctor.id);
+      go.addEventListener('click', () => {
+        const name = names.get(doctor.id)?.trim().replace(/\s+/g, ' ').replace(/^dr\.? /i, '') || doctor.name;
+        scene.remove();
+        resolve({ kind: 'new', doctor: doctor.id, name, difficulty });
+      });
       m.box.querySelector('.look-back')!.addEventListener('click', m.close);
     };
     // Topeltklõpsu teine klõps (nt lõpuekraani „Mängi uuesti" järelt) ei tohi vajutada „Uus mäng".
@@ -178,9 +206,9 @@ function swipeFates(scene: HTMLElement): void {
 }
 
 /** „🏆 Uus lõpp kogus!" / „Uusi saatusi: 3": lõpukaardil, kui mäng lisas lõppude kogusse midagi uut. */
-function foundLine(found: { ending: boolean; fates: number }): string {
+function foundLine(found: Found): string {
   const n = collectionCounts();
-  const parts = [found.ending ? t('ending.newEnding', { n: n.endings, total: n.endingsTotal }) : '', found.fates ? t('ending.newFates', { n: found.fates }) : ''];
+  const parts = [found.ending ? t('ending.newEnding', { n: n.endings, total: n.endingsTotal }) : '', found.fates ? t('ending.newFates', { n: found.fates }) : '', ...(found.doctors ?? []).map((id) => t('ending.newDoctor', { name: doctorInfo(id)!.name }))];
   return parts.filter(Boolean).join(' ');
 }
 
@@ -189,7 +217,7 @@ function foundLine(found: { ending: boolean; fates: number }): string {
 export type EndingChoice = { day: number; calm: boolean } | undefined;
 
 /** `found`: mida see lõpp lõppude kogusse lisas (vt collection.ts); `undefined` eelvaates ja testija valikutes. */
-export function runEnding(root: HTMLElement, id: string, s: GameState, days: number[] = [], found?: { ending: boolean; fates: number }): Promise<EndingChoice> {
+export function runEnding(root: HTMLElement, id: string, s: GameState, days: number[] = [], found?: Found): Promise<EndingChoice> {
   // Aeg sai otsa (palju abita jäänud patsiente): pakutakse jätkamist rahulikus tempos.
   const calm = days.length ? suggestCalm(s, id) : undefined;
   const e = ENDINGS[id] ?? ENDINGS.jatkub;
@@ -208,7 +236,7 @@ export function runEnding(root: HTMLElement, id: string, s: GameState, days: num
             <div>${t('ending.listMoney', { list: s.listSize, money: fmtMoney(s.money) })}</div>
             <div>${t('ending.evidenceAllies', { evidence: s.evidence, allies: s.allies })}</div>
           </div>
-          ${found && (found.ending || found.fates) ? `<p class="ending-new">${esc(foundLine(found))}</p>` : ''}
+          ${found && (found.ending || found.fates || found.doctors) ? `<p class="ending-new">${esc(foundLine(found))}</p>` : ''}
           ${monthHtml(s)}
           ${fates.length ? `<h2 class="fates-title">${esc(t('ending.fatesTitle'))}</h2>
           <div class="fates${fates.length === 1 ? ' single' : ''}">

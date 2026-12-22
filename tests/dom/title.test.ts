@@ -1,32 +1,75 @@
 // @vitest-environment happy-dom
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { runTitle } from '../../src/scenes/title';
-import { DOCTOR_LOOKS, doctorLook } from '../../src/content/doctor';
+import { recordEnding } from '../../src/collection';
+import { doctorInfo, DOCTORS, DOCTOR_LOOKS, doctorLook } from '../../src/content/doctor';
 
 const click = (root: HTMLElement, sel: string) => root.querySelector<HTMLButtonElement>(sel)!.dispatchEvent(new MouseEvent('click', { detail: 1 }));
 
-describe('uus mäng: arsti välimus', () => {
-  it('„Uus mäng" küsib välimust; valik tuleb mängu kaasa', async () => {
-    document.body.innerHTML = '<div id="stage"></div>';
-    const root = document.getElementById('stage')!;
-    const done = runTitle(root, false);
-    click(root, '.btn-new');
-    expect(root.querySelectorAll('.look-pick')).toHaveLength(DOCTOR_LOOKS.length);
-    click(root, '.look-pick[data-look="3"]');
-    expect(await done).toEqual({ kind: 'new', doctor: 3, difficulty: 'tavaline' });
+const open = () => {
+  document.body.innerHTML = '<div id="stage"></div>';
+  const root = document.getElementById('stage')!;
+  const done = runTitle(root, false);
+  click(root, '.btn-new');
+  return { root, done };
+};
+const locked = (root: HTMLElement) => [...root.querySelectorAll<HTMLElement>('.look-pick.locked')].map((b) => b.dataset.doctor);
+
+describe('uus mäng: arst', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('alguses on valida kaks arsti; lukus arst ütleb, kuidas ta avaneb, ja temaga alustada ei saa', async () => {
+    const { root, done } = open();
+    expect(root.querySelectorAll('.look-pick')).toHaveLength(DOCTORS.length);
+    expect(locked(root)).toEqual(['keeled', 'valve', 'audiitor', 'kohalik']);
+    click(root, '.look-pick[data-doctor="kohalik"]');
+    expect(root.querySelector('.look-info')!.textContent).toContain(doctorInfo('kohalik')!.unlock);
+    expect(root.querySelector('.look-name')).toBeNull();
+    expect(root.querySelector<HTMLButtonElement>('.look-start')!.disabled).toBe(true);
+    click(root, '.look-pick[data-doctor="kiire"]');
+    expect(root.querySelector('.look-info')!.textContent).toContain(doctorInfo('kiire')!.perk);
+    click(root, '.look-start');
+    expect(await done).toEqual({ kind: 'new', doctor: 'kiire', name: 'Markus Toots', difficulty: 'tavaline' });
+  });
+
+  it('nime saab muuta; tühi nimi jätab vaikimisi nime ja teise arsti vaatamine nime ei kustuta', async () => {
+    const type = (root: HTMLElement, v: string) => {
+      const i = root.querySelector<HTMLInputElement>('.look-name input')!;
+      i.value = v;
+      i.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    const a = open();
+    type(a.root, '  dr. Mari   <b>Maasikas</b> ');
+    click(a.root, '.look-pick[data-doctor="kiire"]');
+    click(a.root, '.look-pick[data-doctor="kuulaja"]');
+    expect(a.root.querySelector('.look-info b b')).toBeNull();
+    click(a.root, '.look-start');
+    expect((await a.done) as object).toMatchObject({ doctor: 'kuulaja', name: 'Mari <b>Maasikas</b>' });
+    const b = open();
+    type(b.root, '   ');
+    click(b.root, '.look-start');
+    expect((await b.done) as object).toMatchObject({ name: 'Karin Luik' });
+  });
+
+  it('arstid avanevad mängude lõppudest, ka enne uuendust mängitud mängudest', () => {
+    expect(recordEnding('pankrot', [], { correct: 100, seen: 100 }).doctors).toEqual(['keeled']);
+    expect(recordEnding('piirang_kaob', [], { correct: 89, seen: 100 }).doctors).toEqual(['valve']);
+    expect(recordEnding('piirang_kaob', [], { correct: 90, seen: 100 }).doctors).toEqual(['audiitor']);
+    expect(recordEnding('piirang_jaab', [], { correct: 90, seen: 100 }).doctors).toEqual(['kohalik']);
+    expect(recordEnding('piirang_jaab', [], { correct: 90, seen: 100 }).doctors).toBeUndefined();
+    expect(locked(open().root)).toEqual([]);
+    localStorage.setItem('perearst-palun.collection', JSON.stringify({ endings: ['piirang_jaab'], fates: [] }));
+    expect(locked(open().root)).toEqual(['audiitor']);
   });
 
   it('tempo valik tuleb mängu kaasa', async () => {
-    document.body.innerHTML = '<div id="stage"></div>';
-    const root = document.getElementById('stage')!;
-    const done = runTitle(root, false);
-    click(root, '.btn-new');
+    const { root, done } = open();
     expect(root.querySelector('.pace-pick[data-pace="tavaline"]')!.getAttribute('aria-pressed')).toBe('true');
     click(root, '.pace-pick[data-pace="rahulik"]');
     expect(root.querySelector('.pace-pick[data-pace="rahulik"]')!.getAttribute('aria-pressed')).toBe('true');
     expect(root.querySelector('.pace-pick[data-pace="tavaline"]')!.getAttribute('aria-pressed')).toBe('false');
-    click(root, '.look-pick[data-look="0"]');
-    expect(await done).toEqual({ kind: 'new', doctor: 0, difficulty: 'rahulik' });
+    click(root, '.look-start');
+    expect((await done) as object).toMatchObject({ doctor: 'kuulaja', difficulty: 'rahulik' });
   });
 
   it('„Tagasi" jätab tiitlisse; salvestuse korral küsitakse enne kinnitust', () => {

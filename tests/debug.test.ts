@@ -1,8 +1,9 @@
+import { BASE } from '../src/rules/doctors';
 import { describe, expect, it } from 'vitest';
 import { allEvidencePreset, buildDebugState, DEBUG_DEFAULTS, DEFAULT_STRATEGY, knownFlags, previewDebug, strategyNames } from '../src/debug/build';
 import { EVIDENCE, WITNESSES } from '../src/content/hearing/evidence';
 import type { DebugStart } from '../src/debug/types';
-import { AUDIT, needsAudit } from '../src/rules/audit';
+import { needsAudit } from '../src/rules/audit';
 import { HearingSession } from '../src/rules/hearing';
 
 const opts = (o: Partial<DebugStart> = {}): DebugStart => ({
@@ -55,7 +56,7 @@ describe('testija valikud', () => {
 
   it('audit hommikul tõstab riski piirini', () => {
     const { state } = buildDebugState(opts({ day: 5, audit: true }));
-    expect(state.auditRisk).toBeGreaterThanOrEqual(AUDIT.threshold);
+    expect(state.auditRisk).toBeGreaterThanOrEqual(BASE.auditAt);
     expect(needsAudit(state)).toBe(true);
   });
 

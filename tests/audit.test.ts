@@ -1,3 +1,4 @@
+import { BASE } from '../src/rules/doctors';
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import type { PatientCase } from '../src/content/types';
@@ -20,8 +21,8 @@ function stateWith(records: Partial<DecisionRecord>[], risk = 95): GameState {
 
 describe('Tervisekassa audit', () => {
   it('tuleb ainult siis, kui risk ületab piiri', () => {
-    expect(needsAudit({ ...newGame(), auditRisk: AUDIT.threshold - 1 })).toBe(false);
-    expect(needsAudit({ ...newGame(), auditRisk: AUDIT.threshold })).toBe(true);
+    expect(needsAudit({ ...newGame(), auditRisk: BASE.auditAt - 1 })).toBe(false);
+    expect(needsAudit({ ...newGame(), auditRisk: BASE.auditAt })).toBe(true);
   });
 
   it('vaatab üle ainult kulutusi: vale keeldumine pole leid, vale kinnitus on', () => {

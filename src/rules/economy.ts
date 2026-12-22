@@ -1,3 +1,4 @@
+import { perksOf } from './doctors';
 import { emptyMonth, type GameState, type MonthStats } from '../state/gameState';
 import { localeTag, t } from '../i18n';
 
@@ -85,6 +86,8 @@ export function dailyExpenses(s: GameState): LedgerLine[] {
     { id: 'kute', label: t('ledger.heating'), amount: -10, optional: true },
     { id: 'toit', label: t('ledger.food'), amount: -12, optional: true },
   ];
+  const { studyLoan } = perksOf(s);
+  if (studyLoan) lines.splice(3, 0, { id: 'oppelaen', label: t('ledger.studyLoan'), amount: -studyLoan });
   if (s.family.childSick) lines.push({ id: 'rohud', label: t('ledger.childMeds'), amount: -15, optional: true });
   return lines;
 }
@@ -126,7 +129,7 @@ export function applyFamily(s: GameState, ch: EveningChoice): string[] {
     }
   }
   // Iga tööpäev väsitab; ilma Maieta veel rohkem.
-  s.burnout = Math.min(100, s.burnout + 4 + (s.flags.includes('maie_lahkus') && !s.flags.includes('maie_tagasi') ? NURSE.agencyBurnout : 0));
+  s.burnout = Math.min(100, s.burnout + perksOf(s).dailyBurnout + (s.flags.includes('maie_lahkus') && !s.flags.includes('maie_tagasi') ? NURSE.agencyBurnout : 0));
   return notes;
 }
 
@@ -180,7 +183,8 @@ export const ALLY_SAVE_MAX = 5;
 export function poachingLoss(s: GameState, base: number | undefined, unseen: number): number {
   if (!base) return 0;
   const evening = s.flags.includes('ohtune_vastuvott') ? EVENING_HOURS_SAVE : 0;
-  return Math.max(0, base + unseen * POACH_PER_UNSEEN - evening - Math.min(s.allies, ALLY_SAVE_MAX));
+  const loss = Math.max(0, base + unseen * POACH_PER_UNSEEN - evening - Math.min(s.allies, ALLY_SAVE_MAX));
+  return Math.ceil(loss * perksOf(s).poaching);
 }
 
 /** Rakendab ülemeelitamise. Tagastab öise teate või undefined. */

@@ -1,5 +1,6 @@
 // Mängu simulaator: mängib kõik päevad läbi ilma kasutajaliideseta, samade reeglitega nagu laud.
 // Kasutus: `npm run sim` (tabelid) ja tests/balance.test.ts (tasakaalu piirid).
+import { withDoctor, type DoctorId } from '../rules/doctors';
 import { refusalChoices, refusalReasons } from '../content/refusals';
 import { hash } from '../rules/hash';
 import { FLU_NEGATIVE } from '../content/reference';
@@ -191,6 +192,8 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     }
     const fu = c.followUps?.length ? st.followUp(c.followUps, r) : undefined;
     if (fu !== undefined) ses.askFollowUp(fu);
+    // Kuulaja küsib teise küsimuse, kui esimene ei andnud midagi (järgmise, mida pole veel küsitud).
+    if (fu !== undefined && ses.canAskFollowUp && c.followUps![fu].value !== 'abi') ses.askFollowUp((fu + 1) % c.followUps!.length);
     const vo = c.hesitant && !message ? st.persuade?.(c.hesitant, r) : undefined;
     if (vo !== undefined) ses.persuade(vo);
     if (c.bribe && (st.bribes === true || (Array.isArray(st.bribes) && st.bribes.includes(c.id)))) ses.takeBribe();
@@ -314,8 +317,9 @@ export function remainingCalls(ses: DaySession, onEvents: (e: SessionEvent[]) =>
   }
 }
 
-export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean; days?: number; difficulty?: Difficulty } = {}): GameRun {
-  const s: GameState = { ...newGame(seed), ...(opts.difficulty ? { difficulty: opts.difficulty } : {}) };
+export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean; days?: number; difficulty?: Difficulty; doctor?: DoctorId } = {}): GameRun {
+  const start = newGame(seed);
+  const s: GameState = { ...(opts.doctor ? withDoctor(start, opts.doctor) : start), ...(opts.difficulty ? { difficulty: opts.difficulty } : {}) };
   const r = rng(seed);
   const days: DayStats[] = [];
   const audits: AuditResult[] = [];

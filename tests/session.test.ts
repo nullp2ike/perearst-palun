@@ -1,6 +1,7 @@
+import { BASE } from '../src/rules/doctors';
 import { describe, expect, it } from 'vitest';
 import type { DayContent, PatientCase, PhoneCall } from '../src/content/types';
-import { COST, DAY_LENGTH, DaySession, FOLLOWUP_LIMIT, OVER_FUND_SHARE, RING_MINUTES, UNSEEN_PENALTY } from '../src/rules/session';
+import { COST, DAY_LENGTH, DaySession, OVER_FUND_SHARE, RING_MINUTES, UNSEEN_PENALTY } from '../src/rules/session';
 import { newGame } from '../src/state/gameState';
 
 const LOOK = { sex: 'N', age: 'kesk', skin: '#fff', hair: '#000', hairStyle: 'nutt', shirt: '#000' } as const;
@@ -38,8 +39,8 @@ describe('tööpäev (DaySession)', () => {
     ses.next();
     expect(ses.askFollowUp(0)).toBe(fus[0]);
     expect(s.listSize).toBe(1395);
-    expect(ses.minute).toBe(COST.followUp);
-    if (FOLLOWUP_LIMIT === 1) expect(ses.askFollowUp(2)).toBeUndefined();
+    expect(ses.minute).toBe(BASE.followUpMinutes);
+    expect(ses.askFollowUp(2)).toBeUndefined();
   });
 
   it('vahend loeb ainult esimesel korral', () => {

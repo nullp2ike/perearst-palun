@@ -79,7 +79,7 @@ export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, 
     await page.goto(base);
     await drive(page, '.title .btn-new', ['.lang-pick']);
     expect(await has(page, '.btn-cont'), 'salvestust veel pole').toBe(false);
-    await drive(page, '.scene.morning', ['.in-skip', '.look-pick', '.btn-new']);
+    await drive(page, '.scene.morning', ['.in-skip', '.look-start', '.btn-new']);
     await drive(page, '.desk-scene', NEXT_DAY);
     expect((await saved(page))?.day).toBe(1);
     await reload(page);

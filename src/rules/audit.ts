@@ -1,3 +1,4 @@
+import { perksOf } from './doctors';
 import { DAYS, findCase } from '../content/days';
 import { TOOL_LABEL } from '../content/reference';
 import type { PatientCase, Tool } from '../content/types';
@@ -9,8 +10,6 @@ import { allCases } from './alternates';
 
 /** Tervisekassa auditi numbrid (tasakaalustamiseks siin). */
 export const AUDIT = {
-  /** Audit tuleb järgmisel hommikul, kui õhtune auditirisk on vähemalt nii suur. */
-  threshold: 50,
   /** Pärast auditit langeb risk sellele tasemele. */
   resetTo: 20,
   /** Mitu otsust audiitor üle vaatab, sõltuvalt riskist: [risk vähemalt, leide]. */
@@ -62,7 +61,7 @@ export interface AuditResult {
 }
 
 export function needsAudit(s: GameState): boolean {
-  return s.auditRisk >= AUDIT.threshold;
+  return s.auditRisk >= perksOf(s).auditAt;
 }
 
 const PRIORITY: Record<FindingKind, number> = { altkaemaks: 3, kiirabi: 2, vale_otsus: 1 };
