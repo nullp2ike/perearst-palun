@@ -15,7 +15,7 @@ export const ui = {
   'endfilm.replay': '▶ Vaata lõpufilmi',
   'endfilm.label': 'Lõpufilm',
   'sound.title': 'Sätted',
-  'sound.button': 'Heli ja kirja sätted',
+  'sound.button': 'Sätted ja väljumine',
   'sound.music': '🎵 Muusika',
   'sound.sfx': '🔊 Heliefektid',
   'sound.voice': '🗨 Patsientide hääled',
@@ -26,6 +26,11 @@ export const ui = {
   'sound.voiceSample': 'Tere, doktor! Kuidas teil läheb?',
   'sound.close': 'Sulge',
   'sound.note': 'Muusika ja helid on mängu jaoks loodud ja sünteesitakse brauseris.',
+  'exit.save': '💾 Salvesta ja välju',
+  'exit.desk': 'Jätkad sellest päevast. Kui patsient on pooleli, tuleb ta uuesti sisse.',
+  'exit.evening': 'Jätkad sellest õhtust. Õhtused valikud teed uuesti.',
+  'exit.plain': 'Välju',
+  'exit.notSaved': 'Seda testimängu ei salvestata.',
   'app.rotate': '📱 Pööra telefon püsti',
 
   'title.logo_html': 'PEREARST,<br><span>palun</span>',
@@ -423,6 +428,7 @@ export const ui = {
   'desk.unseenReason': 'Äge mure jäi päeva lõpuks vastu võtmata. Ootejärjekorra nõue: äge haigestumine samal päeval.',
   'desk.welcome': 'Tere tulemast, doktor. Ootesaal on täis. Vajutage „Järgmine!", kui olete valmis.',
   'desk.morning': 'Hommikust. Rahvas juba ootab.',
+  'desk.resumed': 'Jätkame sealt, kus pooleli jäi. Kell on {time}.',
 
   'eval.untestedFlu': 'Gripi diagnoos vajab positiivset kiirtesti. {reason}',
   'eval.untestedStrep': 'Angiini diagnoos vajab positiivset streptotesti. {reason}',

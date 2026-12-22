@@ -1,6 +1,6 @@
 import { DAYS } from '../content/days';
 import type { DayContent, Mood, ResistanceAction } from '../content/types';
-import { soundButton } from './sound';
+import { settingsButton } from './sound';
 import { familySvg } from '../art/family';
 import { childLook, doctorLook, partnerLook } from '../content/doctor';
 import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
@@ -113,7 +113,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
         </div>
       </div>`);
     root.appendChild(scene);
-    scene.querySelector('.ledger h2')!.append(soundButton('btn-sound-inline'));
+    scene.querySelector('.ledger h2')!.append(settingsButton(t('exit.evening'), 'btn-gear-inline'));
 
     const linesEl = scene.querySelector('.ledger-lines')!;
     const totalEl = scene.querySelector('.ledger-total')!;

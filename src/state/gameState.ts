@@ -2,6 +2,7 @@ import type { Answer } from '../rules/hearing';
 import type { Diagnosis, Effects, Stamp } from '../content/types';
 import type { ConditionId } from '../content/mentalHealth';
 import type { Difficulty } from '../rules/difficulty';
+import type { Midday } from '../rules/midday';
 import type { DayResult } from '../rules/session';
 
 export interface FamilyState {
@@ -98,6 +99,8 @@ export interface GameState {
   log?: DayLog[];
   /** Laua päev on läbi, õhtu on pooleli: päeva tulemus (lehe uuesti laadimine näitab sama õhtut). */
   pendingEvening?: DayResult;
+  /** Vastuvõtt on pooleli: seis on päeva alguse oma ja siin on senised tegevused (vt rules/midday.ts). */
+  midday?: Midday;
   /** Päevad, mille hommikul oli Tervisekassa audit (ka mängu lõpetanud audit); vanadel salvestustel puudub. */
   auditDays?: number[];
   /** Pooleli auditi senised vastused (salvestatakse kohe, et lehe uuesti laadimine ei laseks vastust muuta). */

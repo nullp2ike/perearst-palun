@@ -16,7 +16,7 @@ export const ui: Record<keyof typeof source, string> = {
   'endfilm.replay': '▶ Watch the ending film',
   'endfilm.label': 'Ending film',
   'sound.title': 'Settings',
-  'sound.button': 'Sound and text settings',
+  'sound.button': 'Settings and exit',
   'sound.music': '🎵 Music',
   'sound.sfx': '🔊 Sound effects',
   'sound.voice': '🗨 Patient voices',
@@ -27,6 +27,11 @@ export const ui: Record<keyof typeof source, string> = {
   'sound.voiceSample': 'Hello, doctor! How are you keeping?',
   'sound.close': 'Close',
   'sound.note': 'The music and sounds were made for this game and are synthesised in your browser.',
+  'exit.save': '💾 Save and exit',
+  'exit.desk': 'You’ll carry on from this day. A patient you haven’t decided on will come in again.',
+  'exit.evening': 'You’ll carry on from this evening. You’ll make the evening choices again.',
+  'exit.plain': 'Exit',
+  'exit.notSaved': 'This test game isn’t saved.',
   'app.rotate': '📱 Turn your phone upright',
 
   'title.logo_html': 'FAMILY DOCTOR,<br><span>please</span>',
@@ -424,6 +429,7 @@ export const ui: Record<keyof typeof source, string> = {
   'desk.unseenReason': 'A patient with an acute problem was not seen by the end of the day. Waiting-time rule: acute illness must be seen the same day.',
   'desk.welcome': 'Welcome, Doctor. The waiting room is full. Press “Next!” when you’re ready.',
   'desk.morning': 'Morning. People are already waiting.',
+  'desk.resumed': 'We’re picking up where we left off. It’s {time}.',
 
   'eval.untestedFlu': 'A flu diagnosis needs a positive rapid test. {reason}',
   'eval.untestedStrep': 'A strep throat diagnosis needs a positive strep test. {reason}',

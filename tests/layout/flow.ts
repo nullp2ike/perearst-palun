@@ -32,7 +32,7 @@ async function drive(page: Page, goal: string, buttons: string[]): Promise<void>
 const NEXT_DAY = ['.btn-pg-next', '.btn-open'];
 const SLEEP = ['.night button', '.btn-pg-next', '.btn-sleep'];
 /** Lükkab iga patsiendi tagasi: otsuste õigsus ei loe, tähtis on, et päev jõuab lõpuni. */
-const WORK = ['.modal [data-c]', '.btn-walkin-close', '.dx-pick', '.stamp-keeldu', '.btn-next'];
+const WORK = ['.btn-hang', '.call-opts [data-i]', '.phone.ringing', '.modal [data-c]', '.btn-walkin-close', '.dx-pick', '.stamp-keeldu', '.btn-next'];
 const AUDIT = ['.hr-intro button', '.au-continue', '.hr-next', '.au-opt', '.au-admit'];
 const FILM = ['.in-skip', '.end-film .btn'];
 
@@ -75,7 +75,7 @@ export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, 
       }
     });
 
-  flow('uus mäng: keel → tiitel → arst → film → hommik → laud; uuesti laadides jätkub sama päev', async (page, base) => {
+  flow('uus mäng: keel → tiitel → arst → film → hommik → laud; uuesti laadides jätkub sama vastuvõtt', async (page, base) => {
     await page.goto(base);
     await drive(page, '.title .btn-new', ['.lang-pick']);
     expect(await has(page, '.btn-cont'), 'salvestust veel pole').toBe(false);
@@ -83,13 +83,37 @@ export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, 
     await drive(page, '.desk-scene', NEXT_DAY);
     expect((await saved(page))?.day).toBe(1);
     await reload(page);
-    await page.waitForSelector('.scene.morning');
+    await page.waitForSelector('.desk-scene');
     expect((await saved(page))?.day).toBe(1);
   });
 
-  flow('laud → õhtu → järgmine hommik; õhtul uuesti laadides ei mängita päeva uuesti', async (page, base) => {
+  flow('laud → sätted → „Salvesta ja välju" → tiitel → „Jätka": sama järjekord ja kell; pooleli patsient tuleb uuesti', async (page, base) => {
     await resumeAt(page, base, 0, {});
     await drive(page, '.desk-scene', NEXT_DAY);
+    const queue = () => page.evaluate(`Number(document.querySelector('.tb-queue').textContent)`) as Promise<number>;
+    const clock = () => page.evaluate(`document.querySelector('.tb-clock').textContent`) as Promise<string>;
+    // Üks patsient otsustatud, teine laua taga pooleli.
+    await drive(page, '.stamp:not(:disabled)', ['.btn-next']);
+    await drive(page, '.btn-next:not(:disabled)', ['.stamp-keeldu']);
+    const [left, time] = [await queue(), await clock()];
+    await drive(page, '.stamp:not(:disabled)', ['.btn-next']);
+    expect(await queue()).toBe(left - 1);
+    await page.click('.btn-gear');
+    await page.click('.btn-exit');
+    await page.waitForSelector('.title .btn-cont');
+    await page.click('.title .btn-cont');
+    await page.waitForSelector('.desk-scene');
+    expect(await queue()).toBe(left);
+    const minutes = (x: string) => Number(x.slice(0, 2)) * 60 + Number(x.slice(3));
+    expect(minutes(await clock()) - minutes(time), 'kell jätkub samast kohast').toBeLessThan(15);
+    expect(minutes(await clock())).toBeGreaterThanOrEqual(minutes(time));
+    await drive(page, '.stamp:not(:disabled)', ['.btn-next']);
+  });
+
+  flow('laud → õhtu → järgmine hommik; õhtul uuesti laadides ei mängita päeva uuesti', async (page, base) => {
+    // Vastuvõtt on poolelt läbi: kell on just neli saanud.
+    await resumeAt(page, base, 0, { midday: { actions: [['advance', 481]] } });
+    await page.waitForSelector('.desk-scene');
     await drive(page, '.scene.evening', WORK);
     await reload(page);
     await page.waitForSelector('.scene.evening');

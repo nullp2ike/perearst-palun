@@ -22,6 +22,7 @@ import { dayStyle, initAudio, music, sfx } from './audio';
 import { ENDINGS } from './content/endings';
 import { applyTextSize } from './textSize';
 import { initInstall, isIos, standalone } from './install';
+import { setGameSaved } from './leave';
 
 const DESKTOP = { w: 1280, h: 760 };
 const MOBILE_W = 420;
@@ -104,6 +105,7 @@ function withEnding(s: GameState, end: string | undefined): GameState {
  * kogusse (ainult päris mängus, mitte eelvaates ega testija valikutega).
  */
 async function play(s: GameState, persist = true, collect = persist && !s.tester) {
+  setGameSaved(persist);
   const store = persist ? save : () => {};
   const forget = persist ? clearSave : () => {};
   /** Lõpp ekraanile; salvestus kustutatakse alles siis, kui mängija on lõpust edasi läinud. */
@@ -131,16 +133,19 @@ async function play(s: GameState, persist = true, collect = persist && !s.tester
     let result = s.pendingEvening;
     delete s.pendingEvening;
     if (!result) {
-      if (persist) saveSnapshot(s);
-      // Päeva algus salvestatakse kohe: ka esimesel päeval saab pärast lehe uuesti laadimist jätkata.
-      store(s);
-      // Igal päeval oma lugu (stiil loo etapi järgi); laua taga vaiksemalt, et tekst jääks põhiliseks.
-      music(dayStyle(day.day), day.day, 0.85);
-      await runMorning(stage, day);
-      const audited = await auditIfNeeded(s, store);
-      if (audited) return finish(audited);
+      // Pooleli vastuvõtt (`midday`) jätkub otse laua tagant: hommik ja audit on juba olnud.
+      if (!s.midday) {
+        if (persist) saveSnapshot(s);
+        // Päeva algus salvestatakse kohe: ka esimesel päeval saab pärast lehe uuesti laadimist jätkata.
+        store(s);
+        // Igal päeval oma lugu (stiil loo etapi järgi); laua taga vaiksemalt, et tekst jääks põhiliseks.
+        music(dayStyle(day.day), day.day, 0.85);
+        await runMorning(stage, day);
+        const audited = await auditIfNeeded(s, store);
+        if (audited) return finish(audited);
+      }
       music(dayStyle(day.day), day.day, 0.6);
-      result = await runDesk(stage, s, day, getScale);
+      result = await runDesk(stage, s, day, getScale, persist ? store : undefined);
       // Päev on läbi: õhtuekraanil lehe uuesti laadimine näitab sama õhtut, mitte sama päeva uuesti.
       store({ ...s, pendingEvening: result });
     }

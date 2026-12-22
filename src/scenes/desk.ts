@@ -1,6 +1,6 @@
 import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, deskTopSvg, diplomaSvg } from '../art/cabinet';
 import { takeTestCalls } from '../debug/testCall';
-import { soundButton } from './sound';
+import { settingsButton } from './sound';
 import { patientSvg } from '../art/patient';
 import { inspectorSvg } from '../art/inspector';
 import { giftArt } from '../art/gifts';
@@ -9,7 +9,9 @@ import { Typewriter, typingAllowed } from '../typewriter';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { CounselTopic, DayContent, Diagnosis, Document, Mood, PatientCase, Stamp, Tool } from '../content/types';
-import { type Citation, COST, COUNSEL_FEE, DaySession, type DayResult, type Gift, OUT_CALL, type OutCallTo, TOOL_DRAWER_FROM, toolMinutes } from '../rules/session';
+import { DayRecorder, openDay } from '../rules/midday';
+import { onLeave } from '../leave';
+import { type Citation, COST, COUNSEL_FEE, type DaySession, type DayResult, type Gift, OUT_CALL, type OutCallTo, TOOL_DRAWER_FROM, toolMinutes } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
@@ -30,11 +32,15 @@ import { openConditionCard } from './infoCard';
 /** Käsiraamatu viimane filter: jääb meelde päevast päeva (mängu sees). */
 let rulebookFilter = 'tana';
 
-export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getScale: () => number): Promise<DayResult> {
+export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getScale: () => number, store?: (s: GameState) => void): Promise<DayResult> {
   return new Promise((resolve) => {
-    const ses = new DaySession(s, day);
+    const { ses, start, done, resumed } = openDay(s, day);
     const test = takeTestCalls();
     if (test) ses.ringTestCalls(test.calls, test.harmless);
+    // Pooleli päev salvestatakse iga otsuse järel ja lahkudes (testkõnedega päeva ei saa korrata).
+    const keep = () => store?.({ ...start, midday: recorder!.save() });
+    const recorder = store && !test ? new DayRecorder(ses, done, () => keep()) : undefined;
+    const stopKeeping = recorder ? onLeave(keep) : () => {};
     const { queue, inbox } = ses;
     let paused = false;
     let current: PatientCase | null = null;
@@ -478,10 +484,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       say('maie', t(maieLeft ? 'desk.leftEarlyAgency' : 'desk.leftEarly'));
     }
 
-    // Heli sätted: kell seisab, kuni aken on lahti.
+    // Sätted: kell seisab, kuni aken on lahti.
     let pausedBeforeSound = false;
     $('.btn-rules').after(
-      soundButton('', {
+      settingsButton(t('exit.desk'), '', {
         open: () => {
           pausedBeforeSound = paused;
           paused = true;
@@ -1242,12 +1248,19 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       stopTalk();
       cancelAnimationFrame(raf);
       window.removeEventListener('stage-resize', onStageResize);
+      stopKeeping();
       const result = ses.finish();
       scene.remove();
       resolve(result);
     }
 
     hud();
+    if (resumed) {
+      // Pooleli jäänud päev: hommikust juttu ei korrata, helisev telefon heliseb edasi.
+      say('maie', t('desk.resumed', { time: fmtClock(ses.minute) }));
+      if (ses.ringing) phone.classList.add('ringing');
+      return;
+    }
     say('maie', day.day === 1 ? t('desk.welcome') : t('desk.morning'));
     const back = queue.filter((p) => ses.waitedDays(p) > 0).length;
     if (back) say('maie', t('reschedule.backLog', { n: back }));

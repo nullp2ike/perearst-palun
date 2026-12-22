@@ -1,6 +1,7 @@
 // Sätted: muusika, heliefektide ja patsientide häälte valjus eraldi (liugurid) ning suur kiri.
-// Aken avaneb tiitli sätete nupu ja mängu 🔊 nupuga.
-import { audioSettings, babble, onAudioChange, setAudio, sfx, voiceFor, type AudioChannel, type AudioSettings } from '../audio';
+// Aken avaneb tiitli sätete nupu ja mängu ⚙️ nupuga; mängus on seal ka „Salvesta ja välju".
+import { audioSettings, babble, onAudioChange, setAudio, sfx, voiceFor, type AudioChannel } from '../audio';
+import { gameSaved, leaveGame } from '../leave';
 import { t } from '../i18n';
 import { el, esc, modal } from '../ui';
 import { bigText, onTextChange, setBigText } from '../textSize';
@@ -49,26 +50,22 @@ export function soundControls(): HTMLElement {
   return box;
 }
 
-const icon = (s: AudioSettings) => (CHANNELS.some((k) => s[k] > 0) ? '🔊' : '🔇');
-
-/** Väike 🔊 nupp mängu ülaribasse: avab heli sätted. */
-export function soundButton(extraClass = '', hooks: { open?: () => void; close?: () => void } = {}): HTMLButtonElement {
-  const b = el(`<button type="button" class="btn btn-sound ${extraClass}" title="${esc(t('sound.button'))}" aria-label="${esc(t('sound.button'))}">${icon(audioSettings())}</button>`) as HTMLButtonElement;
-  const off = onAudioChange((s) => {
-    if (!b.isConnected) return off();
-    b.textContent = icon(s);
-  });
+/** Väike ⚙️ nupp mängus: avab sätted koos väljumisega. `exitNote`: kust mäng pärast väljumist jätkub. */
+export function settingsButton(exitNote: string, extraClass = '', hooks: { open?: () => void; close?: () => void } = {}): HTMLButtonElement {
+  const b = el(`<button type="button" class="btn btn-gear ${extraClass}" title="${esc(t('sound.button'))}" aria-label="${esc(t('sound.button'))}">⚙️</button>`) as HTMLButtonElement;
   b.addEventListener('click', () => {
     hooks.open?.();
-    openSettings((b.closest('.scene') as HTMLElement | null) ?? document.getElementById('stage')!, hooks.close);
+    openSettings((b.closest('.scene') as HTMLElement | null) ?? document.getElementById('stage')!, { onClose: hooks.close, exitNote });
   });
   return b;
 }
 
-/** Sätete aken: muusika, heliefektid ja suur kiri. */
-export function openSettings(root: HTMLElement, onClose?: () => void): void {
-  const m = modal(root, `<h2>${esc(t('sound.title'))}</h2><div class="snd-slot"></div><p class="muted small">${esc(t('sound.note'))}</p><button class="btn btn-big snd-close">${esc(t('sound.close'))}</button>`, 'sound-modal');
+/** Sätete aken: muusika, heliefektid ja suur kiri; mängu ajal (`exitNote`) ka „Salvesta ja välju". */
+export function openSettings(root: HTMLElement, { onClose, exitNote }: { onClose?: () => void; exitNote?: string } = {}): void {
+  const exit = exitNote === undefined ? '' : `<div class="snd-exit"><button type="button" class="btn btn-exit">${esc(t(gameSaved() ? 'exit.save' : 'exit.plain'))}</button><p class="muted small">${esc(gameSaved() ? exitNote : t('exit.notSaved'))}</p></div>`;
+  const m = modal(root, `<h2>${esc(t('sound.title'))}</h2><div class="snd-slot"></div>${exit || `<p class="muted small">${esc(t('sound.note'))}</p>`}<button class="btn btn-big snd-close">${esc(t('sound.close'))}</button>`, 'sound-modal');
   m.box.querySelector('.snd-slot')!.replaceWith(soundControls());
+  m.box.querySelector('.btn-exit')?.addEventListener('click', leaveGame);
   m.box.querySelector('.snd-close')!.addEventListener('click', () => {
     m.close();
     onClose?.();

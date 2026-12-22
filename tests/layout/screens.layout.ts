@@ -384,6 +384,11 @@ async function* walkDesk(page: Page, phone: boolean, days: number[]): AsyncGener
       yield `laud ${d}: käsiraamat`;
       await closeModal(page);
     }
+    if (d === DESK_DAYS[0] && (await click(page, '.btn-gear'))) {
+      await page.waitForSelector('.sound-modal .btn-exit');
+      yield `laud ${d}: sätted ja väljumine`;
+      await closeModal(page);
+    }
     if (await click(page, '.btn-waiting')) {
       await page.waitForSelector('.modal');
       yield `laud ${d}: ooteruum`;
@@ -485,7 +490,7 @@ async function* walkEnd(page: Page): AsyncGenerator<string> {
 const DESK_HALF = Math.ceil(DESK_DAYS.length / 2);
 const WALKS: { name: string; min: number; cost: number; walk: (page: Page, phone: boolean) => AsyncGenerator<string> }[] = [
   { name: 'avaekraan ja hommikud', min: 17, cost: 15, walk: walkStart },
-  { name: 'laud 1/2', min: 29, cost: 30, walk: (page, phone) => walkDesk(page, phone, DESK_DAYS.slice(0, DESK_HALF)) },
+  { name: 'laud 1/2', min: 30, cost: 30, walk: (page, phone) => walkDesk(page, phone, DESK_DAYS.slice(0, DESK_HALF)) },
   { name: 'laud 2/2', min: 24, cost: 30, walk: (page, phone) => walkDesk(page, phone, DESK_DAYS.slice(DESK_HALF)) },
   { name: 'õhtud, lõpud, kuulamine ja audit', min: 32, cost: 40, walk: walkEnd },
 ];
