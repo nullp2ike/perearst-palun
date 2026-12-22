@@ -15,7 +15,7 @@ const R: Record<string, RuleTopic[]> = {
   'd4.rules.1': ['sk'], 'd4.rules.2': ['sk'], 'd4.rules.3': ['sk'], 'd4.rules.4': ['sk', 'dok'],
   'd5.rules.1': ['kiir'], 'd5.rules.2': ['kiir'], 'd5.rules.3': ['rx', 'dx'], 'd5.rules.4': ['kiir'],
   'd6.rules.1': ['kord'], 'd6.rules.2': ['kord'], 'd6.rules.3': ['dx', 'kord'], 'd6.rules.4': ['kord'], 'd6.rules.5': ['kord'], 'd6.rules.6': ['kord', 'kiir'],
-  'd7.rules.1': ['toend'], 'd7.rules.2': ['toend'], 'd7.rules.3': ['toend'],
+  'd7.rules.1': ['toend'], 'd7.rules.2': ['toend'], 'd7.rules.3': ['toend'], 'd7.rules.4': ['dx', 'kiir'],
   'd8.rules.1': ['rx', 'dok'], 'd8.rules.2': ['rx', 'dok'], 'd8.rules.3': ['kord', 'kiir'], 'd8.rules.4': ['kord'],
   'd9.rules.1': ['kiir'], 'd9.rules.2': ['kiir'],
   'd10.rules.1': ['dok'], 'd10.rules.2': ['dok'], 'd10.rules.3': ['ennetus'],

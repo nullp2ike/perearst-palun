@@ -1,4 +1,5 @@
 // Story map: an overview of the game's content, generated from the same data the game uses.
+import { allCases } from '../rules/alternates';
 import { EXTRA_CALL_IDS, extraCall } from '../content/outcalls';
 import { t } from '../i18n';
 import { INVESTMENT_IDS, INVESTMENTS, LAST_INVEST_DAY } from '../rules/investments';
@@ -32,7 +33,7 @@ import { EVENING, FLAG_NOTES } from '../rules/evening';
 import { COFFEE_TALKS } from '../content/maie';
 import { COFFEE, NURSE_TOOLS, THINK_MINUTES, TRUST, TRUST_EARLY, TRUST_LOW } from '../rules/maie';
 import { TRUST_START } from '../state/gameState';
-import { CLOCK_SPEED, COST, COUNSEL_FEE, OUT_CALL, DAY_LENGTH, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
+import { isUnclear, CLOCK_SPEED, COST, COUNSEL_FEE, OUT_CALL, DAY_LENGTH, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
 import { newGame } from '../state/gameState';
 import { CLAIMS, speaker } from '../content/hearing';
 import { EVIDENCE, PATIENTS_NEEDED, WITNESSES } from '../content/hearing/evidence';
@@ -446,6 +447,10 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ...DOCTORS.map((d) => [`${d.name}, ${d.title}`, `+ ${d.perk} − ${d.con} ${d.unlock ? `🔒 ${d.unlock}` : 'Open from the start.'}`] as [string, string]),
       ['Unlocking', 'read from the endings the browser remembers, so earlier games count too; only the 90% condition needs a new game. Tester games unlock nothing, but the tester panel can start with any doctor'],
       ['Old saves', 'continue without a strength or weakness'],
+    ]],
+    ['Unclear patients', [
+      ['What', 'what they say, their papers and the examination leave it open; two of the three answers settle it. All three questions can be asked, each at the usual time cost'],
+      ...DAYS.flatMap((d) => allCases(d).filter(isUnclear).map((c) => [`Day ${d.day}, ${c.name}`, `„${c.lines[0].text}" → ${c.followUps!.filter((f) => f.key).map((f) => `${f.question} ${f.answer}`).join(' / ')} → ${c.correct.join(' / ')}`] as [string, string])),
     ]],
     ['Doctor\'s own calls: someone else', [
       ['When', 'every even day one more person can be called, in an order of its own in each game; nobody comes twice. The player picks one of two answers'],

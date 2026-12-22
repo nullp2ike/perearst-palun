@@ -9,6 +9,7 @@ export const RULES_D7 = [
   t('d7.rules.1'),
   t('d7.rules.2'),
   t('d7.rules.3'),
+  t('d7.rules.4'),
 ];
 
 const HEINO: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#3e5f8a', glasses: true };
@@ -198,16 +199,16 @@ export const day07: DayContent = {
         vererohk: { result: t('d7.toivo.exam.vererohk.result') },
         spaatel: { result: t('d7.toivo.exam.spaatel.result') },
       },
-      correct: ['kinnita'],
-      diagnosis: 'viirus',
+      correct: ['kiirabi'],
+      diagnosis: 'infarkt',
       followUps: [
-        { question: t('d7.toivo.followUps.0.question'), answer: t('d7.toivo.followUps.0.answer'), value: 'abi' },
-        { question: t('d7.toivo.followUps.1.question'), answer: t('d7.toivo.followUps.1.answer'), value: 'tühi' },
-        { question: t('d7.toivo.followUps.2.question'), answer: t('d7.toivo.followUps.2.answer'), value: 'tühi' },
+        { question: t('d7.toivo.followUps.0.question'), answer: t('d7.toivo.followUps.0.answer'), value: 'tühi' },
+        { question: t('d7.toivo.followUps.1.question'), answer: t('d7.toivo.followUps.1.answer'), value: 'abi', key: true },
+        { question: t('d7.toivo.followUps.2.question'), answer: t('d7.toivo.followUps.2.answer'), value: 'abi', key: true },
       ],
       wrongReason: t('d7.toivo.wrongReason'),
-      onWrong: { listSize: -5, burnout: 3 },
-      reply: { kinnita: t('d7.toivo.reply.kinnita'), keeldu: t('d7.toivo.reply.keeldu') },
+      onWrong: { listSize: -10, burnout: 8 },
+      reply: { kiirabi: t('d7.toivo.reply.kiirabi'), kinnita: t('d7.toivo.reply.kinnita'), keeldu: t('d7.toivo.reply.keeldu') },
     },
     {
       id: 'd7-lea',

@@ -2,6 +2,7 @@
 // Lõpuekraani kuu graafik (scenes/monthChart.ts).
 import { describe, expect, it } from 'vitest';
 import { runEnding } from '../../src/scenes/title';
+import { fmtMoney } from '../../src/ui';
 import { simulate, STRATEGIES } from '../../src/sim/simulate';
 
 const state = () => simulate(STRATEGIES.find((x) => x.name.startsWith('80% right, expert'))!, 1, { difficulty: 'rahulik' }).state;
@@ -17,7 +18,7 @@ describe('kuu graafik lõpuekraanil', () => {
     expect(root.querySelectorAll('.mc-worst li')).toHaveLength(3);
     expect(root.querySelectorAll('.mc-num-dot')).toHaveLength(3);
     expect(root.querySelectorAll('.mc-band-twist').length).toBe(3 * 3);
-    expect(root.querySelector('.mc-row[data-key="money"] .mc-head b')!.textContent).toContain(String(s.money));
+    expect(root.querySelector('.mc-row[data-key="money"] .mc-head b')!.textContent).toContain(fmtMoney(s.money));
   });
 
   it('nooleklahvid näitavad päeva numbreid', () => {

@@ -109,6 +109,11 @@ export interface FollowUp {
   factLabel?: string;
   /** Vastab patsient ise, mitte saatja. */
   byPatient?: boolean;
+  /**
+   * Otsus selgub alles sellest vastusest: jutt, paberid ja läbivaatus jätavad asja lahtiseks. Sellise patsiendi
+   * (`isUnclear`) käest saab küsida kõiki küsimusi, et õige küsimus ei oleks loterii.
+   */
+  key?: true;
   /** Mõju, kui küsimus esitatakse (nt solvunud patsient). */
   effects?: Effects;
   /** Ainult arendajale (lugude kaart, testid): kas vastus aitab otsust teha. Mängijale ei näidata. */

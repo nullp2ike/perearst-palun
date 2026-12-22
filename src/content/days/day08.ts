@@ -252,8 +252,8 @@ export const day08: DayContent = {
       diagnosis: 'terve',
       followUps: [
         { question: t('d8.pille.followUps.0.question'), answer: t('d8.pille.followUps.0.answer'), value: 'tühi' },
-        { question: t('d8.pille.followUps.1.question'), answer: t('d8.pille.followUps.1.answer'), value: 'tühi' },
-        { question: t('d8.pille.followUps.2.question'), answer: t('d8.pille.followUps.2.answer'), value: 'halb', effects: { burnout: 2 } },
+        { question: t('d8.pille.followUps.1.question'), answer: t('d8.pille.followUps.1.answer'), value: 'abi', key: true },
+        { question: t('d8.pille.followUps.2.question'), answer: t('d8.pille.followUps.2.answer'), value: 'abi', key: true },
       ],
       wrongReason: t('d8.pille.wrongReason'),
       onWrong: { auditRisk: 8 },

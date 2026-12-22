@@ -130,6 +130,9 @@ export type WalkInChoice = 'vastu' | 'aeg';
 
 
 /** Kellele arst saab ise helistada (kui telefon ei helise). */
+/** Juhtum, mille otsus selgub alles küsides. */
+export const isUnclear = (c?: PatientCase | null): boolean => !!c?.followUps?.some((f) => f.key);
+
 export type OutCallTo = 'maie' | 'kai' | 'mia' | 'patsient' | 'eri';
 
 /** Arsti enda kõned: aeg mänguminutites ja mõju. Kodune kõne aitab vähe, aga pere mure teeb rohkem halba. */
@@ -774,12 +777,13 @@ export class DaySession {
   }
 
   get canAskFollowUp(): boolean {
-    return !!this.current?.followUps?.length && this.asked.size < this.perks.followUps;
+    return !!this.current?.followUps?.length && this.followUpsLeft > 0;
   }
 
-  /** Mitu küsimust sellelt patsiendilt veel küsida saab. */
+  /** Mitu küsimust sellelt patsiendilt veel küsida saab. Ebamäärase juhtumi puhul kõiki (vt FollowUp.key). */
   get followUpsLeft(): number {
-    return this.perks.followUps - this.asked.size;
+    const max = isUnclear(this.current) ? Math.max(this.perks.followUps, this.current!.followUps!.length) : this.perks.followUps;
+    return max - this.asked.size;
   }
 
   hasAsked(i: number): boolean {

@@ -9,7 +9,7 @@ import { allCases, todaysCases, withAllAlternates } from '../../src/rules/altern
 import { sameDayPool } from '../../src/rules/sameDay';
 import { dailyMessages, extraMessages } from '../../src/content/messages';
 import { FILLER_PREFIX } from '../../src/content/sameDay';
-import type { DayResult, WalkInChoice } from '../../src/rules/session';
+import { isUnclear, type DayResult, type WalkInChoice } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
 import { runEvening } from '../../src/scenes/evening';
 import { bestPersuasion, prudentCall } from '../../src/sim/simulate';
@@ -117,7 +117,8 @@ export function askBestFollowUp(c: PatientCase) {
   if (i < 0) return;
   buttons[i].click();
   expect(dialogText()).toContain(c.followUps![i].answer);
-  expect($('.followups')!.classList.contains('hidden'), 'pärast küsimust peidetakse ülejäänud').toBe(true);
+  // Ebamäärase juhtumi puhul saab küsida edasi, muidu ühe küsimuse.
+  expect($('.followups')!.classList.contains('hidden'), 'pärast küsimust peidetakse ülejäänud').toBe(!isUnclear(c));
 }
 
 /** Templi järel küsib laud diagnoosi ainult haige inimese otsusel (mitte keeldumisel, e-konsultatsioonil ega paberil). */

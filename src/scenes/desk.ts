@@ -996,7 +996,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       followBox.classList.toggle('hidden', !ses.canAskFollowUp);
       if (!fus.length) return (followBox.innerHTML = '');
       const left = ses.followUpsLeft;
-      followBox.innerHTML = `<div class="fu-head">${esc(ses.perks.followUps > 1 ? t('desk.followUpHeadMany', { n: left, min: ses.perks.followUpMinutes }) : t('desk.followUpHead', { min: ses.perks.followUpMinutes }))}</div>${fus
+      followBox.innerHTML = `<div class="fu-head">${esc(ses.perks.followUps > 1 || fus.some((_, i) => ses.hasAsked(i)) ? t('desk.followUpHeadMany', { n: left, min: ses.perks.followUpMinutes }) : t('desk.followUpHead', { min: ses.perks.followUpMinutes }))}</div>${fus
         .map((f, i) => (ses.hasAsked(i) ? '' : `<button class="btn fu" data-i="${i}">${esc(f.question)}</button>`))
         .join('')}`;
       followBox.querySelectorAll<HTMLButtonElement>('.fu').forEach((b) =>
