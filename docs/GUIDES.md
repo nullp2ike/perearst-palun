@@ -6,7 +6,7 @@ Links to individual guides may change when a guide is updated (the number in the
 
 ## In the game
 
-`src/content/guides.ts` links patients to their guides; the story map lists who has which. The first six problems below are now in the game:
+`src/content/guides.ts` links patients to their guides; the story map lists who has which. All twelve problems below are now in the game:
 
 | Problem | Patients |
 |---|---|
