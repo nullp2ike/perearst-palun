@@ -305,7 +305,7 @@ export const day24: DayContent = {
       topic: t('d24.calls.0.topic'),
       text: t('d24.calls.0.text'),
       options: [
-        { label: t('d24.calls.0.options.0.label'), reply: t('d24.calls.0.options.0.reply'), effects: { flag: 'kart_keeldutud', burnout: 2 } },
+        { label: t('d24.calls.0.options.0.label'), reply: t('d24.calls.0.options.0.reply'), effects: { flag: 'kart_keeldutud', burnout: 2 }, promise: 'agedad' },
         { label: t('d24.calls.0.options.1.label'), reply: t('d24.calls.0.options.1.reply'), effects: { flag: 'kart_keeldutud', burnout: 1 } },
         { label: t('d24.calls.0.options.2.label'), reply: t('d24.calls.0.options.2.reply'), effects: { flag: 'kart_ymbrik', money: 60, auditRisk: 20 } },
       ],

@@ -9,7 +9,8 @@ import { resolveFates } from '../content/fates';
 import type { Diagnosis, FollowUp, Hesitancy, PatientCase, PhoneCall, ResistanceAction, Stamp, RefusalReason } from '../content/types';
 import { checkEnding, type EveningChoice } from '../rules/economy';
 import { INVESTMENTS, investmentOffers, type InvestmentId } from '../rules/investments';
-import { availableActions, closingBalance, eveningHours, ledger, settleEvening, takeEveningNotes } from '../rules/evening';
+import { promisePending } from '../rules/promises';
+import { actionsHours, availableActions, closingBalance, eveningHours, fitActions, ledger, settleEvening, takeEveningNotes } from '../rules/evening';
 import { applyAudit, AuditSession, needsAudit, type AuditResult } from '../rules/audit';
 import { HearingSession, type Answer, type HearingResult } from '../rules/hearing';
 import { tallyVote, voteEnding, type VoteTally } from '../rules/vote';
@@ -53,6 +54,8 @@ export interface Strategy {
   /** Mida õhtul praksisele osta; `money`: säästud pärast tänast arveldust. */
   invest?: (offers: InvestmentId[], s: GameState, money: number) => InvestmentId | undefined;
   resistance?: (actions: ResistanceAction[], s: GameState, hours: number) => string[];
+  /** `false`: jätab ka telefonis lubatud õhtused asjad tegemata (vaikimisi teeb need esimesena ära). */
+  keepsPromises?: false;
   /** Kuidas auditil vastata (vaikimisi `honest`). */
   audit?: AuditPolicy;
   /** Ilma ajata tulija: võtta vahele või anda aeg (vaikimisi reegli järgi: äge → vahele, muu → aeg). */
@@ -286,7 +289,13 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
   takeEveningNotes(s);
   const choice = st.evening(s);
   const buy = st.invest?.(investmentOffers(s), s, closingBalance(s, ledger(s, result, day), choice, 0));
-  settleEvening(s, day, result, choice, new Set(st.resistance?.(availableActions(day, s), s, eveningHours(day, s, result).total - (buy ? INVESTMENTS[buy].hours : 0)) ?? []), buy);
+  // Kes midagi lubas, teeb selle õhtul esimesena ära; muu mahub ülejäänud tundidesse.
+  const actions = availableActions(day, s);
+  const hours = eveningHours(day, s, result).total - (buy ? INVESTMENTS[buy].hours : 0);
+  const promised = fitActions(actions, new Set(actions.filter((a) => st.keepsPromises !== false && a.keeps && promisePending(s, a.keeps)).map((a) => a.id)), hours);
+  const chosen = new Set(promised.map((a) => a.id));
+  const rest = actions.filter((a) => !chosen.has(a.id));
+  settleEvening(s, day, result, choice, new Set([...chosen, ...(st.resistance?.(rest, s, hours - actionsHours(promised, chosen)) ?? [])]), buy);
   return {
     day: day.day,
     seen: result.seen,

@@ -3,6 +3,8 @@ import { GUIDES, guidesFor, nhsFor } from '../content/guides';
 import { LAW_EN, nhsLink } from '../content/englishLinks';
 import { allCases } from '../rules/alternates';
 import { EXTRA_CALL_IDS, extraCall } from '../content/outcalls';
+import { PROMISE_IDS, promiseRule, type PromiseId } from '../content/promises';
+import { PROMISE_GRACE } from '../rules/promises';
 import { DATE_CALL_COST, DATE_CALL_IDS, DATE_CALL_LATE, dateCall, dateCallWho } from '../content/dateCalls';
 import { t } from '../i18n';
 import { INVESTMENT_IDS, INVESTMENTS, LAST_INVEST_DAY } from '../rules/investments';
@@ -99,6 +101,12 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
   const mhCases = cases.filter((x) => x.c.condition);
   const aiWrong = aiCases.filter((x) => !aiRight(x.c));
   const vaccineAsks = cases.filter((x) => x.c.vaccine);
+  /** Kellele ja mis sõnadega lubadus anti. */
+  const promiseSource = (id: PromiseId): string => {
+    const all = [...DAYS.flatMap((d) => d.calls).map((c) => ({ who: c.caller, options: c.options })), ...EXTRA_CALL_IDS.map(extraCall)];
+    const c = all.find((x) => x.options.some((o) => o.promise === id))!;
+    return `${c.who}, „${c.options.find((o) => o.promise === id)!.label}"`;
+  };
   const calls: { day: number; call: PhoneCall; arc?: Arc }[] = DAYS.flatMap((d) =>
     d.calls.map((call) => ({ day: d.day, call, arc: ARCS.find((a) => a.calls?.includes(call as never)) })),
   );
@@ -473,6 +481,16 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
     ['Doctor\'s own calls: dates to remember', [
       ['When', `someone mentions a date in the evening. From the next day their number is on the phone, with no reminder and no label. The call only counts on the right day; up to ${DATE_CALL_LATE} days later it helps less, before that nothing happens (${DATE_CALL_COST.early} min). A forgotten call comes back as an evening note`],
       ...DATE_CALL_IDS.map((id) => { const c = dateCall(id); const fx = (e: object = {}) => Object.entries(e).map(([k, v]) => `${k} ${Number(v) > 0 ? '+' : ''}${v}`).join(', '); return [dateCallWho(id), `hint on day ${c.hint}, call on day ${c.day}${c.ifFlag ? ` (only with ${c.ifFlag})` : ''}. On the day: ${fx(c.effects)}; late: ${fx(c.late)}. ${t(`kp.${id}.hint`)} → ${t(`kp.${id}.day`)}`] as [string, string]; }),
+    ]],
+    ['Promises', [
+      ['What', `some answers on the phone are promises. Every one is checked, and that evening or night someone says whether it was kept (🤝) or broken (💔). Being up to ${PROMISE_GRACE} min late still counts as on time. The simulated players do the promised evening actions first`],
+      ...PROMISE_IDS.map((id) => {
+        const r = promiseRule(id);
+        const c = r.check;
+        const how = { leftBy: `leave work by ${fmtClock('minute' in c ? c.minute : 0)}`, sickNotes: `no wrongly approved sick note from day ${'from' in c ? c.from : 0}`, acute: 'nobody acutely ill left without help that day', call: 'answer the promised call', evidence: 'at least 1 piece of evidence', free: 'at least 1 evening hour left free', action: `choose the evening action marked 🤝${r.action ? ` (from day ${r.action.from}, ${r.action.hours} h)` : ''}` }[c.kind];
+        const fx = (e: object) => Object.entries(e).map(([k, v]) => `${k} ${Number(v) > 0 ? '+' : ''}${v}`).join(', ') || 'no extra effect';
+        return [r.by ? `By day ${r.by}: ${promiseSource(id)}` : `Same day: ${promiseSource(id)}`, `${how}. Kept: ${fx(r.kept)}. ${t(`promise.${id}.peetud`)} Broken: ${fx(r.broken)}. ${t(`promise.${id}.murtud`)}`] as [string, string];
+      }),
     ]],
     ['Investments in the practice', [
       ['When', `in the evening, from day ${Math.min(...INVESTMENT_IDS.map((id) => INVESTMENTS[id].from))} to day ${LAST_INVEST_DAY}: one purchase an evening from the savings. The card shows every one still missing, with how many euros are short or the day it opens. Not possible if the closing balance would go below 0 € or the evening has too few free hours. It works from the next day and can't be sold`],

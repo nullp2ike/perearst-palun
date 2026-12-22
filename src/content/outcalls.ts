@@ -3,25 +3,28 @@
 import { t } from '../i18n';
 import { hash } from '../rules/hash';
 import type { GameState } from '../state/gameState';
+import type { PromiseId } from './promises';
 import type { Effects } from './types';
 
 export interface ExtraOption {
   min: number;
   effects: Effects;
+  /** Vastus on lubadus: suurem osa mõjust selgub õhtul (content/promises.ts). */
+  promise?: PromiseId;
 }
 
 /** Iga kõne kaks vastust: aeg ja mõju. */
 export const EXTRA_CALLS = {
-  ema: [{ min: 12, effects: { burnout: -4 } }, { min: 4, effects: { burnout: -1 } }],
+  ema: [{ min: 12, effects: { burnout: -4 } }, { min: 4, effects: {}, promise: 'ema' }],
   apteek: [{ min: 10, effects: { budget: 12 } }, { min: 4, effects: { burnout: -1 } }],
   omanik: [{ min: 6, effects: { money: 12, burnout: 2 } }, { min: 10, effects: { trust: 1, listSize: 3 } }],
   kursakaaslane: [{ min: 12, effects: { burnout: -4 } }, { min: 8, effects: { auditRisk: -3 } }],
   labor: [{ min: 5, effects: { budget: 12, burnout: 2 } }, { min: 8, effects: { listSize: 3 } }],
-  raamatukogu: [{ min: 8, effects: { listSize: 7, burnout: 3 } }, { min: 4, effects: { listSize: 2 } }],
+  raamatukogu: [{ min: 8, effects: {}, promise: 'raamatukogu' }, { min: 4, effects: { listSize: 2 } }],
   raadio: [{ min: 10, effects: { listSize: 7, burnout: 3 } }, { min: 4, effects: { burnout: -2 } }],
-  juuksur: [{ min: 4, effects: { burnout: -5, money: -15 } }, { min: 4, effects: { burnout: -1 } }],
+  juuksur: [{ min: 4, effects: {}, promise: 'juuksur' }, { min: 4, effects: { burnout: -1 } }],
   itabi: [{ min: 12, effects: { auditRisk: -4 } }, { min: 4, effects: { burnout: -1 } }],
-  lasteaed: [{ min: 4, effects: { burnout: -3, money: -12 } }, { min: 4, effects: { burnout: 1 } }],
+  lasteaed: [{ min: 4, effects: { burnout: -3, money: -12 } }, { min: 4, effects: {}, promise: 'kringel' }],
   pank: [{ min: 12, effects: { money: 15, burnout: 3 } }, { min: 4, effects: { burnout: -2 } }],
   postkontor: [{ min: 4, effects: { budget: 12, trust: -1 } }, { min: 4, effects: { budget: 12, money: -8 } }],
   valenumber: [{ min: 4, effects: { trust: 1, burnout: -1, money: -10 } }, { min: 8, effects: { listSize: 4 } }],
@@ -35,7 +38,7 @@ export interface ExtraCall {
   id: ExtraCallId;
   who: string;
   text: string;
-  options: { label: string; reply: string; min: number; effects: Effects }[];
+  options: { label: string; reply: string; min: number; effects: Effects; promise?: PromiseId }[];
 }
 
 export const extraCall = (id: ExtraCallId): ExtraCall => ({
@@ -49,6 +52,9 @@ export const extraCall = (id: ExtraCallId): ExtraCall => ({
 export function todaysExtraCall(day: number, seed = 0): ExtraCall | undefined {
   if (day % 2) return undefined;
   const order = [...EXTRA_CALL_IDS].sort((a, b) => hash(`eri:${seed}:${a}`) - hash(`eri:${seed}:${b}`));
+  // Viimasel päeval lubadusi ei anta: pärastlõunal on kuulamine, õhtu tuleb alles pärast seda.
+  const calm = order.filter((id) => !EXTRA_CALLS[id].some((o: ExtraOption) => o.promise)).at(-1)!;
+  order.push(...order.splice(order.indexOf(calm), 1));
   return extraCall(order[(day / 2 - 1) % order.length]);
 }
 

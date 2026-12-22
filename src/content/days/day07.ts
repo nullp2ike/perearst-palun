@@ -303,7 +303,7 @@ export const day07: DayContent = {
       topic: t('d7.calls.0.topic'),
       text: t('d7.calls.0.text'),
       options: [
-        { label: t('d7.calls.0.options.0.label'), reply: t('d7.calls.0.options.0.reply'), effects: { burnout: 4, listSize: 5 } },
+        { label: t('d7.calls.0.options.0.label'), reply: t('d7.calls.0.options.0.reply'), effects: { burnout: 4, listSize: 5 }, promise: 'leida_puhad' },
         { label: t('d7.calls.0.options.1.label'), reply: t('d7.calls.0.options.1.reply') },
       ],
       ignore: { note: t('d7.calls.0.ignore.note') },

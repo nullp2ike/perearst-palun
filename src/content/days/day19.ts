@@ -402,7 +402,7 @@ export const day19: DayContent = {
       topic: t('d19.calls.0.topic'),
       text: t('d19.calls.0.text'),
       options: [
-        { label: t('d19.calls.0.options.0.label'), reply: t('d19.calls.0.options.0.reply'), effects: { flag: 'triin_kaitse', allies: 1, burnout: 3 } },
+        { label: t('d19.calls.0.options.0.label'), reply: t('d19.calls.0.options.0.reply'), effects: { flag: 'triin_kaitse', allies: 1, burnout: 3 }, promise: 'triin_abi' },
         { label: t('d19.calls.0.options.1.label'), reply: t('d19.calls.0.options.1.reply'), effects: { burnout: 2 } },
       ],
       ignore: { note: t('d19.calls.0.ignore.note'), effects: { burnout: 3 } },

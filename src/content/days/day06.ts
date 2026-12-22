@@ -290,7 +290,7 @@ export const day06: DayContent = {
       topic: t('d6.calls.0.topic'),
       text: t('d6.calls.0.text'),
       options: [
-        { label: t('d6.calls.0.options.0.label'), reply: t('d6.calls.0.options.0.reply'), effects: { auditRisk: -5, burnout: 3 } },
+        { label: t('d6.calls.0.options.0.label'), reply: t('d6.calls.0.options.0.reply'), effects: { auditRisk: -5, burnout: 3 }, promise: 'tk_enam' },
         { label: t('d6.calls.0.options.1.label'), reply: t('d6.calls.0.options.1.reply'), effects: { auditRisk: 15 } },
       ],
       ignore: { note: t('d6.calls.0.ignore.note'), effects: { auditRisk: 10 } },

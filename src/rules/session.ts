@@ -1,6 +1,7 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
 import { perksOf, type Perks } from './doctors';
 import { sumOf } from './investments';
+import { fulfilPromise, makePromise, settlePromises } from './promises';
 import { homeContacts, kaiLine, maieExtra, miaLine, patientLine, todaysExtraCall, type ExtraCall } from '../content/outcalls';
 import { DATE_CALL_IDS, dateCallTalk, dateCallWho, openDateCalls, type DateCallId } from '../content/dateCalls';
 import type { ConditionId } from '../content/mentalHealth';
@@ -191,6 +192,8 @@ export class DaySession {
   readonly calls: PhoneCall[];
   readonly result: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 0, log: [] };
   /** Uue ajaga tagasi tulnud patsiendid: juhtumi id → esimene ootepäev ja kas mure oli äge tema esimesel päeval. */
+  /** Millal lõppes viimane töö (otsus või kõne): selle järgi arvestatakse, millal arst koju sai. */
+  private workedUntil = 0;
   private readonly waiting = new Map<string, { since: number; acute: boolean }>();
   private readonly doneCalls = new Set<PhoneCall>();
   /** Kellele arst täna ise helistas (igaühele üks kord päevas; patsiendile üks kõne päevas). */
@@ -996,6 +999,7 @@ export class DaySession {
       reply = extra.reply;
       label = this.extraCall!.who;
       applyEffects(this.s, extra.effects);
+      makePromise(this.s, extra.promise);
       this.spend(extra.min);
     } else if (date) {
       const talk = dateCallTalk(date, this.day.day);
@@ -1041,11 +1045,14 @@ export class DaySession {
   answer(call: PhoneCall, optionIndex: number): PhoneOption {
     const o = call.options[optionIndex];
     applyEffects(this.s, o.effects);
+    makePromise(this.s, o.promise);
+    fulfilPromise(this.s, call.keeps);
     // Kulleriga tulnud doosid: Maie kutsub ootenimekirja kohe kohale.
     this.courierServed = o.effects?.vaccines ? serveWaiting(this.s) : [];
     if (this.courierServed.length) this.result.log.push(t('vaccine.courierLog', { names: this.courierServed.join(', ') }));
     if (o.ending) this.s.pendingEnding = o.ending;
     this.spend(call.cost ?? COST.phone);
+    this.workedUntil = this.minute;
     // Õhtul peab aru saama, millele vastati: kõne sisu ja sinu vastus (ilma vastuse enda jutumärkideta).
     this.result.log.push(t('call.log', { topic: call.topic, answer: o.label.replace(/^[„“]|["”]$/g, '') }));
     if (o.endsDay) this.leaveEarly();
@@ -1136,6 +1143,7 @@ export class DaySession {
       applyEffects(this.s, { flag: AI_BLIND_FLAG });
       this.result.log.push(t('ai.followedLog', { name: c.name }));
     }
+    this.workedUntil = this.minute;
     this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, ...(stamp === 'keeldu' && refusal ? { refusal } : {}), correct: verdict.correct, overBudget, bribe: this.bribed, ...(message ? { remote: true as const } : {}), ...(verdict.untested ? { untested: true as const } : {}), ...(this.waitlist ? { emptyCabinet: true as const } : {}) });
     this.bribed = false;
     const resident = proposal && this.judgeResident(c, proposal.stamp, stamp, verdict.correct);
@@ -1225,7 +1233,9 @@ export class DaySession {
     this.closeInbox();
     this.closeTwist();
     if (!this.nurseAway) addTrust(this.s, this.result.unseen ? Math.max(TRUST.unseenMax, TRUST.unseen * this.result.unseen) : this.result.rebooked ? 0 : TRUST.cleanDay);
-    this.result.leftAt = this.minute;
+    // Pärast tööaega loeb ainult töö: tühja laua taga oodatud minutid ei tee arsti hilinejaks.
+    this.result.leftAt = Math.min(this.minute, Math.max(this.dayLength, this.workedUntil));
+    this.result.log.unshift(...settlePromises(this.s, { at: 'closing', leftAt: this.result.leftAt, unseen: this.result.unseen }));
     return this.result;
   }
 

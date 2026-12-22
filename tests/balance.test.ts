@@ -139,7 +139,7 @@ describe('Riigikogu hääletus', () => {
   // Võiduteid on mitu: kaks kolmest (töö laua taga, tõendid, õhtud kuulamisele) võidab, üksi mitte.
   it('veatu töö ja kopeeritud tõendid ilma õhtuteta võidavad napilt; kaks valet vastust kaotavad', () => {
     expect(failing((seed) => {
-      const s = play('perfect, careful (30', seed, { evidence: true }).hearingState;
+      const s = play('perfect, careful (30', seed, { evidence: true, keepsPromises: false }).hearingState;
       const run = simulateHearing(s, 'best');
       return run.vote.kept && run.vote.against <= VOTE.majority + 4 && !tallyVote(s, { ...run.hearing, wrong: 2 }).kept;
     })).toEqual([]);

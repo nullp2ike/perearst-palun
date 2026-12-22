@@ -260,7 +260,7 @@ export const day13: DayContent = {
       text: t('d13.calls.0.text'),
       options: [
         { label: t('d13.calls.0.options.0.label'), reply: t('d13.calls.0.options.0.reply'), effects: { burnout: -2 } },
-        { label: t('d13.calls.0.options.1.label'), reply: t('d13.calls.0.options.1.reply') },
+        { label: t('d13.calls.0.options.1.label'), reply: t('d13.calls.0.options.1.reply'), promise: 'mia_roosa' },
       ],
       ignore: { note: t('d13.calls.0.ignore.note') },
       cost: 5,
@@ -277,6 +277,7 @@ export const day13: DayContent = {
     },
     {
       id: 'd13-kirjad',
+      keeps: 'leida_kiri',
       hours: 1,
       label: t('d13.resistance.kirjad.label'),
       desc: t('d13.resistance.kirjad.desc'),

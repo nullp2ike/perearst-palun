@@ -261,6 +261,8 @@ export async function playDesk(
 
 export async function playEvening(s: GameState, day: DayContent, r: DayResult) {
   const done = runEvening(root, s, day, r);
+  // Nagu simulaator: lubatud õhtused asjad tehakse ära.
+  root.querySelectorAll('.ra-promise').forEach((tag) => tag.closest<HTMLButtonElement>('.ra:not(:disabled)')?.click());
   $('.btn-sleep')!.click();
   root.querySelector<HTMLButtonElement>('.night-box button')?.click();
   await done;

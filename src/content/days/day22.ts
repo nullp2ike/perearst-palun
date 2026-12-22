@@ -339,7 +339,7 @@ export const day22: DayContent = {
       topic: t('d22.calls.0.topic'),
       text: t('d22.calls.0.text'),
       options: [
-        { label: t('d22.calls.0.options.0.label'), reply: t('d22.calls.0.options.0.reply'), effects: { flag: 'kiirabi_tanab', burnout: 3, listSize: 5 } },
+        { label: t('d22.calls.0.options.0.label'), reply: t('d22.calls.0.options.0.reply'), promise: 'riskiryhm' },
         { label: t('d22.calls.0.options.1.label'), reply: t('d22.calls.0.options.1.reply') },
       ],
       ignore: { note: t('d22.calls.0.ignore.note') },

@@ -205,6 +205,18 @@ Tapping the silent phone lists who can be called today (`DaySession.contacts`). 
 
 `src/content/dateCalls.ts` holds calls that only count on one day: a birthday, a result someone wants to hear from a person, a first day back at work. The evening of day `hint` mentions the date (`kp.<id>.hint`), and from the next morning the number is on the phone. The phone never says what the call is for or that today is the day: remembering is the player's skill. Calling early costs 2 minutes and changes nothing (`.early` must not repeat the date), the right day has the full effect (`.day`), one or two days late a smaller one (`.late`), and after that a forgotten call comes back as an evening note (`.missed`). `ifFlag` ties a call to an earlier decision. `tests/dateCalls.test.ts` checks that the weekday in the hint matches the calendar: update it when you move a call.
 
+### Promises (lubadused)
+
+When an answer on the phone says the doctor will do something later, it is a promise: give the option `promise: '<id>'` and add the id to `PROMISES` in `src/content/promises.ts`. No promise may stay without a check and an answer. Each has a deadline (`by`, or the same day), a check, and an effect and a text for both results: `promise.<id>.peetud` and `promise.<id>.murtud` in `content/promises.ts`. The text reminds the player what was promised, because the game gives no other reminder.
+
+- Checked when the day ends: `leftBy` (left work by that minute), `acute` (nobody acutely ill left without help), `sickNotes` (no wrongly approved sick note since day `from`), `call` (answered the call that has `keeps: '<id>'`).
+- Checked at bedtime: `free` (at least one evening hour left unused), `evidence` (has any), `action` (chose the evening action that has `keeps: '<id>'`). A promise with its own `action` adds that action to the evening list until the deadline, tagged 🤝.
+- A broken promise costs more than an honest no would have.
+- Don't let the reply on the phone tell how it went: that comes in the evening.
+- If the call itself already leads to a later call or note either way (Mia's party, Maie's salary, the weekly hard choices), it needs no promise.
+
+Leaving time counts work only: waiting at an empty desk after 16:00 doesn't make the doctor late.
+
 ## Investments (praksis)
 
 In the evening the player can spend savings on the practice: four purchases, one an evening, no returns. There are no home purchases (removed; an old save gets their price back, `refundRemoved`). Rules and numbers are in `src/rules/investments.ts`, texts are `inv.<id>.*` in `ui.ts` (name, desc, pro, con, night).

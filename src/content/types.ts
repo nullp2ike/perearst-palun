@@ -1,3 +1,4 @@
+import type { PromiseId } from './promises';
 import type { Sex } from '../rules/idCode';
 import type { ConditionId } from './mentalHealth';
 
@@ -308,9 +309,13 @@ export interface PhoneOption {
   ending?: string; // käivitab lõpu õhtul
   /** Arst lahkub: vastuvõtt suletakse kohe, ootajad (ka laua taga istuja) jäävad vastu võtmata, ülejäänud kõned vastamata. */
   endsDay?: boolean;
+  /** Vastus on lubadus: selle täitmist kontrollitakse ja õhtul keegi mainib seda (content/promises.ts). */
+  promise?: PromiseId;
 }
 
 export interface PhoneCall {
+  /** Sellele kõnele vastamine täidab varasema lubaduse. */
+  keeps?: PromiseId;
   /** Nädala raske valik (content/dilemmas.ts): ükski vastus pole vale ja aken ütleb seda. */
   dilemma?: true;
   atMinute: number; // päeva minut (0 = 08:00)
@@ -397,4 +402,6 @@ export interface ResistanceAction {
   ifFlag?: string;
   /** …ja kui tõendeid on vähemalt nii palju. */
   minEvidence?: number;
+  /** Tegevus täidab varasema lubaduse. */
+  keeps?: PromiseId;
 }

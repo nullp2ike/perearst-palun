@@ -139,7 +139,7 @@ export const d5 = {
   'd5.calls.0.ignore.note': 'MegaKliiniku juhatuse esimees helistas. Sa ei vastanud. Õhtul tuli e-kiri: „Pakkumine kehtib esmaspäevani."',
   'd5.calls.1.caller': 'Dr. Leida Tamm (naabervalla perearst)',
   'd5.calls.1.topic': 'Dr. Leida Tamm kutsus sind laupäeval Võrru perearstide kokkusaamisele.',
-  'd5.calls.1.text': 'Tere, kolleeg. Ma kuulsin, et sulle helistati. Mulle ka. Ja veel neljale arstile meie maakonnas. Me peame kokku hoidma. Laupäeval on kokkusaamine Võrus. Tuled?',
+  'd5.calls.1.text': 'Tere, kolleeg. Ma kuulsin, et sulle helistati. Mulle ka. Ja veel neljale arstile meie maakonnas. Me peame kokku hoidma. Pühapäeval on kokkusaamine Võrus. Tuled?',
   'd5.calls.1.options.0.label': 'Tulen. Võtan tõendid kaasa.',
   'd5.calls.1.options.0.reply': 'Väga hea. Ära räägi telefonis liiga palju. Iial ei tea.',
   'd5.calls.1.options.1.label': 'Mul pole praegu aega.',

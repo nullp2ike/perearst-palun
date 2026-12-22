@@ -314,6 +314,7 @@ export const day05: DayContent = {
   calls: [
     {
       atMinute: 260,
+      keeps: 'juhatus',
       caller: t('d5.calls.0.caller'),
       topic: t('d5.calls.0.topic'),
       text: t('d5.calls.0.text'),
@@ -331,7 +332,7 @@ export const day05: DayContent = {
       topic: t('d5.calls.1.topic'),
       text: t('d5.calls.1.text'),
       options: [
-        { label: t('d5.calls.1.options.0.label'), reply: t('d5.calls.1.options.0.reply'), effects: { allies: 1, flag: 'leida_liitlane' } },
+        { label: t('d5.calls.1.options.0.label'), reply: t('d5.calls.1.options.0.reply'), effects: { allies: 1, flag: 'leida_liitlane' }, promise: 'leida_toendid' },
         { label: t('d5.calls.1.options.1.label'), reply: t('d5.calls.1.options.1.reply') },
       ],
       ignore: { note: t('d5.calls.1.ignore.note') },

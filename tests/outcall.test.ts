@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import { DaySession, OUT_CALL } from '../src/rules/session';
 import { newGame } from '../src/state/gameState';
-import { EXTRA_CALL_IDS, EXTRA_CALLS, homeContacts, HOME_LINES, kaiLine, miaLine, todaysExtraCall } from '../src/content/outcalls';
+import { EXTRA_CALL_IDS, EXTRA_CALLS, homeContacts, HOME_LINES, kaiLine, miaLine, todaysExtraCall, type ExtraOption } from '../src/content/outcalls';
+import { promiseRule } from '../src/content/promises';
 import { INBOX_FROM_DAY } from '../src/rules/inbox';
 
 const fresh = () => {
@@ -113,8 +114,10 @@ describe('arsti enda kõned', () => {
     const score = (o: { min: number; effects: { money?: number; listSize?: number; budget?: number; trust?: number; burnout?: number; auditRisk?: number } }) => [
       o.effects.money ?? 0, o.effects.listSize ?? 0, o.effects.budget ?? 0, o.effects.trust ?? 0, -(o.effects.burnout ?? 0), -(o.effects.auditRisk ?? 0), -o.min,
     ];
+    // Lubaduse mõju tuleb õhtul, kui seda peetakse.
+    const whole = (o: ExtraOption) => ({ ...o, effects: { ...o.effects, ...(o.promise ? promiseRule(o.promise).kept : {}) } });
     for (const id of EXTRA_CALL_IDS) {
-      const [a, b] = EXTRA_CALLS[id].map(score);
+      const [a, b] = (EXTRA_CALLS[id] as readonly ExtraOption[]).map(whole).map(score);
       expect(a.some((x, i) => x > b[i]), `${id}: esimene`).toBe(true);
       expect(b.some((x, i) => x > a[i]), `${id}: teine`).toBe(true);
     }

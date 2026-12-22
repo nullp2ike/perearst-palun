@@ -172,7 +172,7 @@ export const day02: DayContent = {
       caller: t('d2.calls.1.caller'),
       topic: t('d2.calls.1.topic'),
       text: t('d2.calls.1.text'),
-      options: [{ label: t('d2.calls.1.options.0.label'), reply: t('d2.calls.1.options.0.reply') }],
+      options: [{ label: t('d2.calls.1.options.0.label'), reply: t('d2.calls.1.options.0.reply'), promise: 'tk_lehed' }],
       ignore: { note: t('d2.calls.1.ignore.note'), effects: { auditRisk: 5 } },
       cost: 5,
     },

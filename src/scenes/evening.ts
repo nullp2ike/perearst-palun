@@ -5,6 +5,8 @@ import { settingsButton } from './sound';
 import { familySvg } from '../art/family';
 import { childLook, doctorInfo, doctorLook, partnerLook } from '../content/doctor';
 import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
+import { promiseRule } from '../content/promises';
+import { promisePending } from '../rules/promises';
 import { actionsCost, actionsHours, closingBalance, eveningHours, isPaid, ledger, restFrom, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult, Gift } from '../rules/session';
 import { giftArt } from '../art/gifts';
@@ -38,8 +40,9 @@ const signed = (n: number) => (n > 0 ? `+${n}` : `−${-n}`);
 
 /** Mida tegevus näitajatele teeb (lugu edasi viivad lipud jäävad varjatuks). */
 const FX = { allies: 'evening.fx.allies', evidence: 'evening.fx.evidence', listSize: 'evening.fx.listSize', burnout: 'evening.fx.burnout', auditRisk: 'evening.fx.auditRisk' } as const;
-function actionTags(a: ResistanceAction): string {
+function actionTags(a: ResistanceAction, s: GameState): string {
   const tags = [`<span class="ra-tag ra-time">${esc(a.hours ? t('evening.hoursTag', { n: a.hours }) : t('evening.moneyOnly'))}</span>`];
+  if (a.keeps && promisePending(s, a.keeps)) tags.push(`<span class="ra-tag ra-promise">${esc(t(promiseRule(a.keeps).by! > s.day ? 'promise.tag' : 'promise.tagLast'))}</span>`);
   if (countsAtHearing(a)) tags.push(`<span class="ra-tag ra-hearing">${esc(t('evening.hearingTag'))}</span>`);
   if (a.cost) tags.push(`<span class="ra-tag ra-cost">${esc(fmtMoney(-a.cost))}</span>`);
   for (const k of Object.keys(FX) as (keyof typeof FX)[]) {
@@ -128,7 +131,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
             <h3>${esc(t(lastDay ? 'evening.lastAfterWork' : 'evening.afterWork'))}</h3>
             <p class="aw-intro">${esc(t(lastDay ? 'evening.lastHomeAt' : 'evening.homeAt', { time: fmtClock(hours.leftAt), n: hours.total }))}${hours.late ? ` <span class="aw-why">${esc(t('evening.lateHours', { n: hours.late }))}</span>` : ''}${hours.clinic ? ` <span class="aw-why">${esc(t('evening.clinicHours', { n: hours.clinic }))}</span>` : ''}</p>
             ${outlook ? `<p class="aw-outlook ${outlook}">${esc(t(`evening.outlook.${outlook}`))}</p>` : ''}
-            ${actions.length ? `<p class="aw-hint">${esc(t('evening.chooseHint'))}${marked ? ` ${esc(t('evening.hearingLegend'))}` : ''}</p><div class="aw-meter"></div><div class="res-actions">${actions.map((a) => `<button type="button" class="ra" data-a="${a.id}" aria-pressed="false"><b>${esc(a.label)}</b><small>${esc(a.desc)}</small>${actionTags(a)}</button>`).join('')}</div>` : `<p class="muted">${esc(t(lastDay ? 'evening.lastNoActions' : 'evening.noActions'))}</p>`}
+            ${actions.length ? `<p class="aw-hint">${esc(t('evening.chooseHint'))}${marked ? ` ${esc(t('evening.hearingLegend'))}` : ''}</p><div class="aw-meter"></div><div class="res-actions">${actions.map((a) => `<button type="button" class="ra" data-a="${a.id}" aria-pressed="false"><b>${esc(a.label)}</b><small>${esc(a.desc)}</small>${actionTags(a, s)}</button>`).join('')}</div>` : `<p class="muted">${esc(t(lastDay ? 'evening.lastNoActions' : 'evening.noActions'))}</p>`}
             <div class="aw-rest"></div>
             <div class="res-stats"></div>
           </div>
