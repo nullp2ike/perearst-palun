@@ -105,7 +105,7 @@ export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, 
       })`) as Promise<{ kes: string; jutt: string[]; paberid: string[]; ootab: string; kell: number }>;
     await page.waitForTimeout(2500); // kõik read ja paberid on kohal
     await page.evaluate(`{ document.querySelector('.followups .fu')?.click(); document.querySelector('.tool').click(); document.querySelector('.phone').click(); }`);
-    await page.click('.out-pick[data-to="kai"]');
+    await page.click('.out-pick[data-to="mia"]'); // päev 4: paarispäeval on kodus telefoni juures Mia
     await page.click('.btn-hang');
     await page.click('.btn-gear');
     const { kell, ...before } = await view();
