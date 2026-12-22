@@ -4,6 +4,8 @@ import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D15 } from './day15';
+import { NURSE } from '../../rules/economy';
+import { TRUST_EARLY } from '../../rules/maie';
 
 export const RULES_D16 = [
   ...RULES_D15,
@@ -301,6 +303,20 @@ export const day16: DayContent = {
         { label: t('d16.calls.1.options.1.label'), reply: t('d16.calls.1.options.1.reply'), effects: { burnout: -2 } },
       ],
       ignore: { note: t('d16.calls.1.ignore.note') },
+      cost: 6,
+    },
+    {
+      // Kui Maie arsti usaldab, räägib ta pakkumisest enne kui otsustab ja küsib vähem. Muidu tuleb jutt homme (päev 17).
+      minTrust: TRUST_EARLY,
+      atMinute: 330,
+      caller: t('d16.calls.maie.caller'),
+      topic: t('d16.calls.maie.topic'),
+      text: t('d16.calls.maie.text'),
+      options: [
+        { label: t('d16.calls.maie.options.0.label'), reply: t('d16.calls.maie.options.0.reply'), effects: { flag: 'maie_palk', nurseWage: NURSE.raisedFriend, burnout: -4, trust: 6 } },
+        { label: t('d16.calls.maie.options.1.label'), reply: t('d16.calls.maie.options.1.reply') },
+      ],
+      ignore: { note: t('d16.calls.maie.ignore.note') },
       cost: 6,
     },
   ],

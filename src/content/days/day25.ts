@@ -57,6 +57,7 @@ export const day25: DayContent = {
       name: 'Vello Rätsep',
       look: VELLO,
       wants: t('d25.vello.wants'),
+      maieHint: t('maie.hint.d25-vello'),
       lines: [
         { text: t('d25.vello.lines.0.text'), fact: 'vello.soov', factLabel: t('d25.vello.lines.0.factLabel') },
         { text: t('d25.vello.lines.1.text') },

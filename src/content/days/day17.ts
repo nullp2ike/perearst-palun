@@ -4,6 +4,8 @@ import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D16 } from './day16';
+import { NURSE } from '../../rules/economy';
+import { TRUST_LOW } from '../../rules/maie';
 
 export const RULES_D17 = [
   ...RULES_D16,
@@ -53,6 +55,7 @@ export const day17: DayContent = {
       look: UKU,
       companion: t('d17.uku.companion'),
       wants: t('d17.uku.wants'),
+      maieHint: t('maie.hint.d17-uku'),
       lines: [
         { text: t('d17.uku.lines.0.text'), fact: 'ema.vanus', factLabel: t('d17.uku.lines.0.factLabel') },
         { text: t('d17.uku.lines.1.text') },
@@ -271,13 +274,31 @@ export const day17: DayContent = {
   ],
   calls: [
     {
+      // Kui usaldus on suur, räägiti see läbi juba eile (päev 16).
+      ifNotFlag: 'maie_palk',
+      minTrust: TRUST_LOW,
       atMinute: 300,
       caller: t('d17.calls.0.caller'),
       topic: t('d17.calls.0.topic'),
       text: t('d17.calls.0.text'),
       options: [
-        { label: t('d17.calls.0.options.0.label'), reply: t('d17.calls.0.options.0.reply'), effects: { flag: 'maie_palk', burnout: -3 } },
+        { label: t('d17.calls.0.options.0.label'), reply: t('d17.calls.0.options.0.reply'), effects: { flag: 'maie_palk', burnout: -3, trust: 6 } },
         { label: t('d17.calls.0.options.1.label'), reply: t('d17.calls.0.options.1.reply'), effects: { flag: 'maie_lahkus', burnout: 8 } },
+      ],
+      ignore: { note: t('d17.calls.0.ignore.note'), effects: { flag: 'maie_lahkus', burnout: 10 } },
+      cost: 10,
+    },
+    {
+      // Võõraks jäänud arstile: jääb ainult peaaegu MegaKliiniku palgaga.
+      ifNotFlag: 'maie_palk',
+      belowTrust: TRUST_LOW,
+      atMinute: 300,
+      caller: t('d17.calls.0.caller'),
+      topic: t('d17.calls.0.topic'),
+      text: t('d17.calls.1.text'),
+      options: [
+        { label: t('d17.calls.1.options.0.label'), reply: t('d17.calls.1.options.0.reply'), effects: { flag: 'maie_palk', nurseWage: NURSE.raisedStranger, trust: 6 } },
+        { label: t('d17.calls.1.options.1.label'), reply: t('d17.calls.1.options.1.reply'), effects: { flag: 'maie_lahkus', burnout: 8 } },
       ],
       ignore: { note: t('d17.calls.0.ignore.note'), effects: { flag: 'maie_lahkus', burnout: 10 } },
       cost: 10,
@@ -297,7 +318,7 @@ export const day17: DayContent = {
       label: t('d17.resistance.tort.label'),
       desc: t('d17.resistance.tort.desc'),
       cost: 12,
-      effects: { burnout: -4 },
+      effects: { burnout: -4, trust: 4 },
       ifFlag: 'maie_palk',
     },
   ],

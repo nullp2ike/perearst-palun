@@ -19,7 +19,7 @@ export interface Midday {
 /** Kõik tegevused, mis päeva seisu muudavad (peale `finish`-i). Uus muutev meetod `DaySession`-is lisa siia. */
 export const DAY_ACTIONS = [
   'advance', 'openMessage', 'triage', 'reschedule', 'offerFreeSlot', 'takeNoShow', 'next', 'useTool', 'fetchPaperCard', 'translate',
-  'askFollowUp', 'askAi', 'persuade', 'takeBribe', 'giftRemark', 'collectEvidence', 'callOut', 'pickUp', 'answer', 'decide',
+  'askFollowUp', 'askAi', 'persuade', 'takeBribe', 'giftRemark', 'drinkCoffee', 'nurseMeasure', 'askMaie', 'collectEvidence', 'callOut', 'pickUp', 'answer', 'decide',
 ] as const;
 type ActionName = (typeof DAY_ACTIONS)[number];
 type Methods = Record<ActionName, (...args: unknown[]) => unknown>;

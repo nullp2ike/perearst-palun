@@ -112,6 +112,7 @@ export const day15: DayContent = {
       name: 'Sten Kõiv',
       look: STEN,
       wants: t('d15.sten.wants'),
+      maieHint: t('maie.hint.d15-sten'),
       lines: [
         { text: t('d15.sten.lines.0.text') },
         { text: t('d15.sten.lines.1.text') },

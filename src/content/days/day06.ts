@@ -312,7 +312,7 @@ export const day06: DayContent = {
       label: t('d6.resistance.maie.label'),
       desc: t('d6.resistance.maie.desc'),
       cost: 30,
-      effects: { burnout: -6 },
+      effects: { burnout: -6, trust: 5 },
     },
     {
       id: 'd6-selts',

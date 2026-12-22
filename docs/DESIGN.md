@@ -74,6 +74,9 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 - **„Oligarh"**: never seen in person until the end; shows up only in the newspaper, on the phone, as a portrait in the Riigikogu.
 - **Recurring patients (5–8 in the slice)**: the grandmother with a heart problem, the builder needing sick notes, a former doctor turned drug-seeker, the village gossip (spreads your reputation), the journalist (media arc), an Oligarch's spy patient.
 
+## Trust with Nurse Maie
+The doctor can get closer to Maie by having coffee with her, remembering what she said and respecting her work. Trust is hidden. It pays back in limited help (hints, one free measurement a day, one "what do you think?" a day) and an easier day 17. Coffee costs real clock time, and her help points, never decides, so hard days stay hard. Rules: docs/CONTENT.md "Nurse Maie: trust".
+
 ## Meta-game: GP resistance (evening board)
 The evening card is called **Pärast tööd**. Leaving at 16:00 gives 4 free hours; every started hour of overtime takes one away (minimum 1), and the evening clinic takes 2 on Tuesdays and Thursdays. Each action costs 0–3 hours, so you cannot do everything: choose between the fight, the family and rest. Unused hours lower burnout.
 - **Allies network**: call other independent GPs; each one needs a favor (cover a shift → burnout).

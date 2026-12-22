@@ -244,6 +244,7 @@ export const day07: DayContent = {
       name: 'Asko Rand',
       look: ASKO,
       wants: t('d7.asko.wants'),
+      maieHint: t('maie.hint.d7-asko'),
       lines: [
         { text: t('d7.asko.lines.0.text') },
         { text: t('d7.asko.lines.1.text'), fact: 'asko.tervis', factLabel: t('d7.asko.lines.1.factLabel') },

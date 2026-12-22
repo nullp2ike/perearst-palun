@@ -91,6 +91,14 @@ export interface GameState {
   bribeWarned?: boolean;
   /** Mängu seeme juhuslikele sündmustele (src/rules/noShow.ts). 0: juhuslikke sündmusi pole. */
   seed: number;
+  /** Usaldus õde Maiega 0..100 (vt rules/maie.ts); mängijale numbrit ei näidata. */
+  trust: number;
+  /** Kohvijutud Maiega: mis päeval ta rääkis ja kas seda on hiljem meenutatud. */
+  coffee: Record<string, { day: number; recalled?: true }>;
+  /** Kõrgeim usalduse tase, mille abi Maie on juba pakkunud. */
+  maieLevel?: number;
+  /** Maie palk pärast palgatõusu (vaikimisi `NURSE.raised`). */
+  nurseWage?: number;
   /** Uue mängu alguses valitud tempo (vt rules/difficulty.ts); puudub = tavaline. */
   difficulty?: Difficulty;
   /** Vaimse tervise teatmik: haigused, mida mängija on vastuvõtul kohanud (vt content/mentalHealth.ts). */
@@ -149,11 +157,20 @@ export function newGame(seed = 0): GameState {
     stats: { correct: 0, wrong: 0, seen: 0 },
     history: [],
     audits: 0,
+    trust: TRUST_START,
+    coffee: {},
     seed,
   };
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+
+export const addTrust = (s: GameState, n: number) => void (s.trust = clamp(s.trust + n, 0, 100));
+
+/** Uuele arstile annab Maie võimaluse. */
+export const TRUST_START = 10;
+/** Usaldus mängus, mis algas enne selle lisamist: nagu tavaline töö ilma kohvijuttudeta. */
+const oldTrust = (day: number) => Math.min(30, TRUST_START + day - 1);
 
 export function applyEffects(s: GameState, e: Effects | undefined): void {
   if (!e) return;
@@ -164,6 +181,8 @@ export function applyEffects(s: GameState, e: Effects | undefined): void {
   if (e.evidence) s.evidence += e.evidence;
   if (e.allies) s.allies += e.allies;
   if (e.budget) s.budget += e.budget;
+  if (e.trust) addTrust(s, e.trust);
+  if (e.nurseWage) s.nurseWage = e.nurseWage;
   if (e.vaccines) s.vaccines = Math.max(0, s.vaccines + e.vaccines);
   if (e.childSick) s.family.childSick = true;
   if (e.flag && !s.flags.includes(e.flag)) s.flags.push(e.flag);
@@ -201,6 +220,7 @@ export function load(): GameState | null {
     ) as Partial<GameState>;
     if (!Number.isInteger(saved.day) || saved.day! < 1) return null;
     const s = { ...base, ...saved, family: { ...base.family, ...saved.family }, month: { ...base.month, ...saved.month }, stats: { ...base.stats, ...saved.stats } };
+    if (saved.trust === undefined) s.trust = oldTrust(s.day);
     // Seemneta salvestus saab seemne kohe: muidu loosiks iga uus laadimine juhuslikud sündmused uuesti.
     if (saved.seed === undefined) save(s);
     return s;
@@ -261,7 +281,9 @@ export function restoreSnapshot(day: number): GameState | null {
   const snap = all[day];
   if (!snap) return null;
   writeSnaps(Object.fromEntries(Object.entries(all).filter(([d]) => Number(d) <= day)));
-  return { ...newGame(randomSeed()), ...structuredClone(snap) };
+  const s = { ...newGame(randomSeed()), ...structuredClone(snap) };
+  if (snap.trust === undefined) s.trust = oldTrust(day);
+  return s;
 }
 
 export function clearSnapshots(): void {

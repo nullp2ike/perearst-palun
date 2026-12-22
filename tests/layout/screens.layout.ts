@@ -15,6 +15,7 @@ import { flowTests } from './flow';
 import { probe } from './probe';
 import { COLLECTIBLE_ENDINGS, fateKey } from '../../src/collection';
 import { FATES } from '../../src/content/fates';
+import { COFFEE_TALKS } from '../../src/content/maie';
 
 /** Lava kujud. Telefonis on lava 420 lai ja kõrgus tuleb ekraani kujust; nimes on lava kõrgus. */
 const LAYOUTS = [
@@ -155,6 +156,19 @@ window.__mount = async (kind, n) => {
     const s = newGame();
     s.day = day.day;
     return void (await m('/src/scenes/desk.ts')).runDesk(stage, s, { ...day, patients: [c], alternates: [], calls: [] }, scale);
+  }
+  if (kind === 'coffee' || kind === 'maie') {
+    // Kohvijutt number n (paaris: Maie räägib, paaritu: meenutamine) või Maie abi suure usaldusega päeval n.
+    const { newGame } = await m('/src/state/gameState.ts');
+    const { COFFEE_TALKS } = await m('/src/content/maie/index.ts');
+    const s = newGame(1);
+    s.day = kind === 'maie' ? n : 30;
+    s.trust = 100;
+    const at = kind === 'coffee' ? Math.floor(n / 2) : COFFEE_TALKS.length;
+    s.coffee = Object.fromEntries(COFFEE_TALKS.slice(0, at).map((x) => [x.id, { day: 1, recalled: true }]));
+    if (kind === 'coffee' && n % 2) s.coffee[COFFEE_TALKS[at].id] = { day: 1 };
+    const day = DAYS[s.day - 1];
+    return void (await m('/src/scenes/desk.ts')).runDesk(stage, s, { ...day, calls: [], twist: undefined }, scale);
   }
   if (kind === 'claims') {
     // Kõik väited järjest (tingimused maas) ja kõik tõendid ning tunnistajad kaustas: kõige pikem kaartide rida.
@@ -420,6 +434,31 @@ async function* walkDesk(page: Page, phone: boolean, days: number[]): AsyncGener
   }
 }
 
+/** Õde Maie: iga kohvijutt mõlemas osas (vastus: kõige pikem) ja tema abi patsiendi juures. */
+async function* walkMaie(page: Page): AsyncGenerator<string> {
+  for (let n = 0; n < 2 * COFFEE_TALKS.length; n++) {
+    await mount(page, 'coffee', n);
+    await page.waitForSelector('.btn-maie[data-kind="coffee"]');
+    if (!n) yield 'kohvipausi nupp';
+    await click(page, '.btn-maie');
+    const talk = COFFEE_TALKS[Math.floor(n / 2)];
+    yield `kohv: ${talk.id} ${n % 2 ? 'meenutamine' : 'jutt'}`;
+    const replies = (n % 2 ? talk.recall : talk.tell).options.map((o) => o.reply.length);
+    await click(page, `.coffee [data-i="${replies.indexOf(Math.max(...replies))}"]`);
+    yield `kohv: ${talk.id} ${n % 2 ? 'meenutamine' : 'jutt'}, vastus`;
+  }
+  // Kõige rohkem mõõtmisi, mida Maie teha oskab.
+  await mount(page, 'maie', 27);
+  await click(page, '.btn-next');
+  await page.waitForSelector('.btn-maie[data-kind="help"]');
+  await page.waitForTimeout(900);
+  yield 'Maie abi: nupp';
+  await click(page, '.btn-maie');
+  yield 'Maie abi: valik';
+  await click(page, '.btn-think');
+  yield 'Maie abi: arvamus';
+}
+
 /** Õhtud, lõpud, lõpufilmid, kuulamine ja audit. */
 async function* walkEnd(page: Page): AsyncGenerator<string> {
   for (const d of EVENING_DAYS) {
@@ -492,6 +531,7 @@ const WALKS: { name: string; min: number; cost: number; walk: (page: Page, phone
   { name: 'avaekraan ja hommikud', min: 17, cost: 15, walk: walkStart },
   { name: 'laud 1/2', min: 30, cost: 30, walk: (page, phone) => walkDesk(page, phone, DESK_DAYS.slice(0, DESK_HALF)) },
   { name: 'laud 2/2', min: 24, cost: 30, walk: (page, phone) => walkDesk(page, phone, DESK_DAYS.slice(DESK_HALF)) },
+  { name: 'õde Maie', min: 36, cost: 12, walk: walkMaie },
   { name: 'õhtud, lõpud, kuulamine ja audit', min: 32, cost: 40, walk: walkEnd },
 ];
 

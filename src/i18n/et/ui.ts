@@ -84,6 +84,7 @@ export const ui = {
   'debug.stat.budget': 'Uuringufond (€)',
   'debug.stat.evidence': 'Tõendid',
   'debug.stat.allies': 'Liitlased',
+  'debug.stat.trust': 'Usaldus Maiega (0–100)',
   'debug.stat.vaccines': 'Vaktsiinid',
   'debug.addFlags': 'Lisa lipud (komaga eraldatud)',
   'debug.removeFlags': 'Eemalda lipud',

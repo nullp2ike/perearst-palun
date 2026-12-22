@@ -54,6 +54,7 @@ export const day27: DayContent = {
       name: 'Sander Mägi',
       look: SANDER,
       wants: t('d27.sander.wants'),
+      maieHint: t('maie.hint.d27-sander'),
       lines: [
         { text: t('d27.sander.lines.0.text'), fact: 'sander.terve', factLabel: t('d27.sander.lines.0.factLabel') },
         { text: t('d27.sander.lines.1.text') },

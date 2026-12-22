@@ -4,7 +4,7 @@ import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
 import { foreignLanguage } from '../content/helpers';
 import { t } from '../i18n';
-import { addPrevention, applyEffects, type GameState } from '../state/gameState';
+import { addPrevention, addTrust, applyEffects, type GameState } from '../state/gameState';
 import { DAYS } from '../content/days';
 import { NO_SHOW, pickNoShow, type NoShow } from './noShow';
 import { deliver, serveWaiting, vaccineCase, type Delivery } from './vaccine';
@@ -19,6 +19,7 @@ import { todaysCases } from './alternates';
 import { hearingIdle } from './forecast';
 import { DIFFICULTY, difficultyOf } from './difficulty';
 import { SAME_DAY, sameDayPool } from './sameDay';
+import { answerCoffee, COFFEE, maieLevel, NURSE_TOOLS, secondLook, THINK_MINUTES, todaysCoffee, TRUST, type Coffee, type MaieLevel } from './maie';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
 export const CLOCK_SPEED = 1.6;
@@ -210,6 +211,12 @@ export class DaySession {
   private readonly extras = new Set<string>();
   /** Elektrikatkestuse päeval: selle patsiendi paberkaart on arhiivist toodud. */
   private paperCard = false;
+  /** Maie usalduse tase täna (hommikul; 0, kui teda pole tööl) ja tase, mille abi ta täna esimest korda pakub. */
+  readonly maie: MaieLevel;
+  readonly newHelp?: MaieLevel;
+  private hadCoffee = false;
+  private measured = false;
+  private thought = false;
   /** Elekter tuli tagasi (sündmus on antud). */
   private powerBack = false;
 
@@ -217,7 +224,9 @@ export class DaySession {
     readonly s: GameState,
     readonly day: DayContent,
   ) {
-    this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)) && (!c.ifIdle || hearingIdle(s)));
+    this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)) && (!c.ifIdle || hearingIdle(s)) && s.trust >= (c.minTrust ?? 0) && s.trust < (c.belowTrust ?? Infinity));
+    this.maie = this.nurseAway ? 0 : maieLevel(s);
+    if (this.maie > (s.maieLevel ?? 0)) this.newHelp = s.maieLevel = this.maie;
     this.result.startMoney = s.money;
     // Hommikune auditi trahv: õhtu algsaldo näitab raha enne trahvi ja trahv on eraldi real.
     if (s.auditFine) this.result.auditFine = s.auditFine;
@@ -571,15 +580,64 @@ export class DaySession {
     return this.usedTools.has(tool);
   }
 
+  /** Kohvipaus Maiega: kord päevas vastuvõtu ajal, kui laud on vaba ja tal on midagi rääkida. */
+  get coffee(): Coffee | undefined {
+    if (this.current || this.hadCoffee || this.visitsClosed || this.nurseAway) return undefined;
+    return todaysCoffee(this.s, this.day.day);
+  }
+
+  /** Arsti vastus kohvipausil. Tagastab Maie vastuse. */
+  drinkCoffee(i: number): string | undefined {
+    const c = this.coffee;
+    if (!c?.part.options[i]) return undefined;
+    this.hadCoffee = true;
+    this.spend(COFFEE.minutes);
+    this.result.log.push(t('maie.coffeeLog'));
+    return answerCoffee(this.s, this.day.day, c, i);
+  }
+
+  /** Mida Maie enne praegust patsienti märkas (kolleegist alates). */
+  get maieHint(): string | undefined {
+    return this.maie >= 1 ? this.current?.maieHint : undefined;
+  }
+
+  /** Mõõtmised, mille Maie saab praeguse patsiendi eest ära teha (partnerist alates, kord päevas). */
+  get nurseTools(): Tool[] {
+    if (this.maie < 2 || this.measured || !this.current || this.message) return [];
+    return this.day.tools.filter((x) => NURSE_TOOLS.includes(x) && !this.usedTools.has(x));
+  }
+
+  /** Maie mõõdab ise: sama tulemus, aga arsti aega ei kulu. */
+  nurseMeasure(tool: Tool): { result?: { result: string; fact?: string } } | undefined {
+    if (!this.nurseTools.includes(tool)) return undefined;
+    this.measured = true;
+    return { result: this.examine(tool) };
+  }
+
+  /** Sõber: „Maie, mis sa arvad?" (kord päevas, mitte kirja kohta). */
+  get canAskMaie(): boolean {
+    return this.maie >= 3 && !this.thought && !!this.current && !this.message;
+  }
+
+  askMaie(): string | undefined {
+    if (!this.canAskMaie) return undefined;
+    this.thought = true;
+    this.spend(THINK_MINUTES);
+    return secondLook(this.current!, this.day, this.usedTools);
+  }
+
   /** Uurimisvahend. `undefined`, kui seda vahendit on sellel patsiendil juba kasutatud (või kui laual on kiri). */
   useTool(tool: Tool): { result?: { result: string; fact?: string } } | undefined {
     if (!this.current || this.message || this.usedTools.has(tool)) return undefined;
-    this.usedTools.add(tool);
-    const negative = RAPID_NEGATIVE[tool];
     this.spend(toolMinutes(tool));
-    const result = this.current.exam?.[tool] ?? negative;
+    return { result: this.examine(tool) };
+  }
+
+  private examine(tool: Tool): { result: string; fact?: string } | undefined {
+    this.usedTools.add(tool);
+    const result = this.current!.exam?.[tool] ?? RAPID_NEGATIVE[tool];
     if (result?.fact) this.learned.add(result.fact);
-    return { result };
+    return result;
   }
 
   /**
@@ -744,7 +802,10 @@ export class DaySession {
     const { risk, habit } = b.small ? { risk: b.accept.auditRisk ?? 0, habit: 0 } : bribeRisk(this.s, b.accept.auditRisk ?? 0);
     const effects = habit ? { ...b.accept, auditRisk: risk } : b.accept;
     applyEffects(this.s, effects);
-    if (!b.small) this.bribed = true;
+    if (!b.small) {
+      this.bribed = true;
+      if (!this.nurseAway) addTrust(this.s, TRUST.bribe);
+    }
     const gift: Gift = { item: b.item, icon: b.icon ?? '🎁', from: c.name, small: !!b.small, effects, remark: b.remark, ...(habit ? { habit } : {}) };
     (this.result.gifts ??= []).push(gift);
     return gift;
@@ -945,6 +1006,7 @@ export class DaySession {
       this.s.stats.correct++;
       this.s.month.correct++;
     } else this.s.stats.wrong++;
+    if (verdict.correct && !message && !this.nurseAway && (c.maieNote || (this.maie >= 1 && c.maieHint))) addTrust(this.s, TRUST.heeded);
     const citation = verdict.correct ? undefined : this.cite(c.name, verdict.reason ?? t('desk.violation'), !!message, caseTopics(c, stamp));
     // Vaimse tervise teatmik: pärast otsust (mitte enne, see reedaks vastuse) saab haiguse kohta lugeda.
     const condition = c.condition;
@@ -1007,6 +1069,7 @@ export class DaySession {
     if (this.result.answeredRight) this.result.log.push(t('inbox.answeredLog', { n: this.result.answeredRight, list: this.result.answeredRight * ANSWERED_REWARD }));
     this.closeInbox();
     this.closeTwist();
+    if (!this.nurseAway) addTrust(this.s, this.result.unseen ? Math.max(TRUST.unseenMax, TRUST.unseen * this.result.unseen) : this.result.rebooked ? 0 : TRUST.cleanDay);
     this.result.leftAt = this.minute;
     return this.result;
   }

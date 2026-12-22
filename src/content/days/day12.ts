@@ -92,6 +92,7 @@ export const day12: DayContent = {
       name: 'Rein Saarmets',
       look: REIN,
       wants: t('d12.rein.wants'),
+      maieHint: t('maie.hint.d12-rein'),
       lines: [
         { text: t('d12.rein.lines.0.text'), fact: 'rein.vanus', factLabel: t('d12.rein.lines.0.factLabel') },
         { text: t('d12.rein.lines.1.text') },

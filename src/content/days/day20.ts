@@ -143,6 +143,7 @@ export const day20: DayContent = {
       name: 'Raul Tamm',
       look: RAUL,
       wants: t('d20.raul.wants'),
+      maieHint: t('maie.hint.d20-raul'),
       lines: [
         { text: t('d20.raul.lines.0.text') },
         { text: t('d20.raul.lines.1.text'), fact: 'raul.krambid', factLabel: t('d20.raul.lines.1.factLabel') },

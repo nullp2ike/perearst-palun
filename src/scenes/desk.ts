@@ -11,6 +11,7 @@ import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK
 import type { CounselTopic, DayContent, Diagnosis, Document, Mood, PatientCase, Stamp, Tool } from '../content/types';
 import { DayRecorder, openDay, replay } from '../rules/midday';
 import { onLeave } from '../leave';
+import { COFFEE, THINK_MINUTES } from '../rules/maie';
 import { type Citation, COST, COUNSEL_FEE, type DaySession, type DayResult, type Gift, OUT_CALL, type OutCallTo, TOOL_DRAWER_FROM, toolMinutes } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
@@ -88,7 +89,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="back-wall" aria-hidden="true">${backWallSvg()}</div>
           <div class="desk-top" aria-hidden="true">${deskTopSvg()}</div>
           <div class="blotter" aria-hidden="true">${blotterSvg()}</div>
-          <div class="desk-props" aria-hidden="true">${deskPropsSvg()}</div>
+          <div class="desk-props" aria-hidden="true">${deskPropsSvg(ses.maie >= 2)}</div>
           <div class="desk-sign" aria-hidden="true"><span>${esc(t('desk.deskSign'))}</span></div>
           ${day.digilugu ? '' : '<div class="monitor monitor-off" aria-hidden="true"></div>'}
           <div class="desk-surface"></div>
@@ -212,6 +213,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         inboxEl.textContent = String(inbox.length);
         inboxEl.parentElement!.toggleAttribute('disabled', !ses.canOpenMessage || !!current || busy);
       }
+      maieButton();
       waitingBtn?.toggleAttribute('disabled', !ses.canReschedule);
       if (drawerBtn) drawerBtn.disabled = !current || busy || scene.classList.contains('at-computer');
       listEl.textContent = String(s.listSize);
@@ -275,8 +277,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       lastWho = who;
       // Tõlkenupp püsib vestluse lõpus, kuni seda on vaja; ka see peab paistma.
       const ask = dialog.querySelector<HTMLElement>('.btn-translate');
+      const maie = dialog.querySelector<HTMLElement>('.btn-maie');
+      if (maie) dialog.appendChild(maie);
       if (ask) dialog.appendChild(ask);
-      reveal(ask ?? line);
+      reveal(ask ?? maie ?? line);
       // Patsient (või saatja) ja õde räägivad oma häälega: pobin teksti täishäälikute järgi.
       const voice: Voice | undefined =
         who === 'patsient' && current ? (speaker ? voiceFor(speaker) : voiceFor(current.name, current.look, talkMood ?? moodOf(current)))
@@ -285,7 +289,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (!voice || restoring) return;
       // Kui hääled kõlavad, ilmub rääkija jutt tähthaaval ja hääl algab koos reaga; read tulevad järjest.
       if (!typingAllowed(voiceOn() && !!getBuses())) return babble(text, voice);
-      const follow = () => reveal(dialog.querySelector<HTMLElement>('.btn-translate') ?? line);
+      const follow = () => reveal(dialog.querySelector<HTMLElement>('.btn-translate') ?? dialog.querySelector<HTMLElement>('.btn-maie') ?? line);
       speech.add(line, { skip: 'b, .tr', onStart: () => babble(text, voice), onStep: follow, onDone: follow });
     }
 
@@ -307,6 +311,96 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       });
       dialog.appendChild(b);
       reveal(b);
+    }
+
+    // ---------- Maie ----------
+    /** Üks nupp vestluse lõpus: vaba laua ajal kohvipaus, patsiendi ajal Maie abi (ainult siis, kui seda on). */
+    function maieButton() {
+      const old = dialog.querySelector<HTMLElement>('.btn-maie');
+      const want = busy || finished || ses.ringing ? '' : !current ? (ses.coffee ? 'coffee' : '') : ses.nurseTools.length || ses.canAskMaie ? 'help' : '';
+      // Kõne või hetkeks kinnine laud ei vii patsiendi ajal nuppu ära (vestlus ei hüpleks).
+      if ((old?.dataset.kind ?? '') === want || (old && current && !want && ses.ringing)) return;
+      old?.remove();
+      if (!want) return;
+      const b = el(`<button class="btn btn-maie" data-kind="${want}">${want === 'coffee' ? `☕ ${esc(t('maie.coffee', { min: COFFEE.minutes }))}` : `👩‍⚕️ ${esc(t('maie.help'))}`}</button>`);
+      b.addEventListener('click', want === 'coffee' ? coffeeBreak : askForHelp);
+      dialog.insertBefore(b, dialog.querySelector('.btn-translate'));
+      if (!dialog.querySelector('.btn-translate')) reveal(b);
+    }
+
+    /** Kohvipaus: Maie räägib, arst vastab. Kell seisab valiku ajal; paus ise võtab mänguaega. */
+    function coffeeBreak() {
+      const c = ses.coffee;
+      if (current || busy || !c) return;
+      const wasPaused = paused;
+      paused = true;
+      const m = modal(
+        scene,
+        `<div class="call coffee"><div class="call-head">☕ ${esc(t('maie.coffeeHead'))}</div>
+         <p class="call-text">${esc(c.part.text)}</p>
+         <div class="call-opts">${c.part.options.map((o, i) => `<button class="btn" data-i="${i}">${esc(o.text)}</button>`).join('')}<button class="btn btn-small btn-coffee-later">${esc(t('maie.coffeeLater'))}</button></div></div>`,
+        'phone-modal coffee-modal',
+      );
+      if (!c.recall) babble(c.part.text, MAIE_VOICE());
+      const close = () => {
+        hush();
+        m.close();
+        paused = wasPaused;
+      };
+      m.box.querySelector('.btn-coffee-later')!.addEventListener('click', close);
+      m.box.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) =>
+        b.addEventListener('click', () => {
+          hush();
+          const reply = drinkCoffee(Number(b.dataset.i));
+          if (reply === undefined) return close();
+          const box = m.box.querySelector('.call-opts')!;
+          box.innerHTML = `<p class="call-reply">${esc(reply)}</p><button class="btn btn-coffee-back">${esc(t('maie.coffeeBack'))}</button>`;
+          box.querySelector('.btn-coffee-back')!.addEventListener('click', close);
+        }),
+      );
+    }
+    function drinkCoffee(i: number): string | undefined {
+      const reply = ses.drinkCoffee(i);
+      if (reply === undefined) return undefined;
+      say('süsteem', `☕ ${reply}`);
+      spent();
+      return reply;
+    }
+
+    /** Maie abi praeguse patsiendi juures: üks mõõtmine või tema arvamus. */
+    function askForHelp() {
+      if (!current || busy) return;
+      const wasPaused = paused;
+      paused = true;
+      const tools = ses.nurseTools;
+      const m = modal(
+        scene,
+        `<div class="call maie-help"><div class="call-head">👩‍⚕️ ${esc(t('maie.helpHead'))}</div>
+         ${tools.length ? `<p class="call-text">${esc(t('maie.helpMeasure'))}</p>` : ''}
+         <div class="call-opts">${tools.map((x) => `<button class="btn" data-measure="${x}">${TOOL_LABEL[x].icon} ${esc(TOOL_LABEL[x].name)}</button>`).join('')}${ses.canAskMaie ? `<button class="btn btn-think">💬 ${esc(t('maie.helpThink', { min: THINK_MINUTES }))}</button>` : ''}<button class="btn btn-small btn-help-close">${esc(t('maie.helpClose'))}</button></div></div>`,
+        'phone-modal maie-modal',
+      );
+      const close = () => {
+        m.close();
+        paused = wasPaused;
+      };
+      m.box.querySelector('.btn-help-close')!.addEventListener('click', close);
+      m.box.querySelector('.btn-think')?.addEventListener('click', () => {
+        close();
+        askMaie();
+      });
+      m.box.querySelectorAll<HTMLButtonElement>('[data-measure]').forEach((b) =>
+        b.addEventListener('click', () => {
+          close();
+          useTool(b.dataset.measure as Tool, true);
+        }),
+      );
+    }
+    function askMaie() {
+      const text = ses.askMaie();
+      if (!text) return;
+      say('maie', text);
+      spent();
     }
 
     /** Pärast sessiooni tegevust (mis võttis aega): uuenda kella jm. */
@@ -671,13 +765,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       say('maie', t('desk.toolDrawerNote', { tools: freshTools.map((tl) => TOOL_LABEL[tl].name).join(', ') }));
     }
 
-    function useTool(tool: Tool) {
-      const used = ses.useTool(tool);
+    function useTool(tool: Tool, byMaie = false) {
+      const used = byMaie ? ses.nurseMeasure(tool) : ses.useTool(tool);
       if (!used) return;
       sfx('tool');
       const r = used.result;
       const tl = TOOL_LABEL[tool];
-      say('süsteem', `${tl.icon} ${tl.name}: ${r ? r.result : t('desk.toolNothing')}`, r?.fact, r ? `${tl.name}: ${r.result}` : undefined);
+      say('süsteem', `${tl.icon} ${byMaie ? t('maie.measured', { tool: tl.name }) : tl.name}: ${r ? r.result : t('desk.toolNothing')}`, r?.fact, r ? `${tl.name}: ${r.result}` : undefined);
       spent();
     }
 
@@ -808,6 +902,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         if (!live() || !current) return;
         if (rebooked && !maieLeft) say('maie', t('reschedule.maieNote'));
         if (current.maieNote && !maieLeft) say('maie', current.maieNote);
+        if (ses.maieHint) say('maie', ses.maieHint);
         current.lines.forEach((l, i) =>
           later(() => live() && current && say('patsient', l.text, l.fact, l.factLabel, current.companion && !l.byPatient ? current.companion : undefined, l.translation), 350 * i),
         );
@@ -1292,6 +1387,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           remarkOnGift();
         } else if (name === 'askFollowUp') press(followBox, `[data-i="${a}"]`);
         else if (name === 'useTool') useTool(a as Tool);
+        else if (name === 'nurseMeasure') useTool(a as Tool, true);
+        else if (name === 'askMaie') askMaie();
+        else if (name === 'drinkCoffee') drinkCoffee(a as number);
         else if (name === 'translate') press(dialog, '.btn-translate');
         else if (name === 'askAi') aiBtn?.click();
         else if (name === 'fetchPaperCard') press(dlBody, '.dl-paper');
@@ -1326,7 +1424,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (!remarked && current && !ses.isMessage) remarkOnGift();
       return;
     }
-    say('maie', day.day === 1 ? t('desk.welcome') : t('desk.morning'));
+    say('maie', day.day === 1 ? t('desk.welcome') : ses.maie ? t(`maie.morning.${ses.maie}`) : t('desk.morning'));
+    if (ses.newHelp) say('maie', t(`maie.new.${ses.newHelp}`));
     const back = queue.filter((p) => ses.waitedDays(p) > 0).length;
     if (back) say('maie', t('reschedule.backLog', { n: back }));
     const dv = ses.delivery;

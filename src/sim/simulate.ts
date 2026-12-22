@@ -62,6 +62,8 @@ export interface Strategy {
   inbox?: 'solve' | 'invite' | 'ignore';
   /** Mitu kirja on mängija nõus pärast kella nelja veel avama (vaikimisi kõik). */
   lateMessages?: number;
+  /** Kohvipausid Maiega: `friend` kuulab ja mäletab (ja kasutab tema mõõtmist), `cold` lükkab ta kõrvale. Vaikimisi pause ei tee. */
+  maie?: 'friend' | 'cold';
 }
 
 /**
@@ -172,7 +174,10 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
       ses.translate();
       // Elektrikatkestus: hoolikas arst toob paberkaardi, kui patsiendil on haiguslugu.
       if (c.digilugu?.length) ses.fetchPaperCard();
-      if (!message) for (const tool of day.tools) if (c.exam?.[tool] && (tool !== 'kiirtest' || needsFluTest(c))) ses.useTool(tool);
+      // Maie teeb ära ühe mõõtmise, mida arst nagunii vajaks.
+      const byMaie = st.maie === 'friend' ? ses.nurseTools.find((x) => c.exam?.[x] && (x !== 'kiirtest' || needsFluTest(c))) : undefined;
+      if (byMaie) ses.nurseMeasure(byMaie);
+      if (!message) for (const tool of day.tools) if (c.exam?.[tool] && tool !== byMaie && (tool !== 'kiirtest' || needsFluTest(c))) ses.useTool(tool);
     }
     const fu = c.followUps?.length ? st.followUp(c.followUps, r) : undefined;
     if (fu !== undefined) ses.askFollowUp(fu);
@@ -235,6 +240,11 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
       const at = [ses.nextWalkInAt, ses.nextMessageAt].filter((x): x is number => x !== undefined).sort((a, b) => a - b)[0];
       if (at === undefined || (st.inbox === 'ignore' && ses.nextWalkInAt === undefined) || (ses.queue.length && !ses.visitsClosed)) break;
       onEvents(ses.advance(Math.max(1, at - ses.minute)));
+      continue;
+    }
+    if (st.maie && ses.coffee) {
+      ses.drinkCoffee(ses.coffee.part.options.findIndex((o) => o.result === (st.maie === 'friend' ? 'hea' : 'halb')));
+      onEvents(ses.advance(0));
       continue;
     }
     const later = st.reschedule?.(ses);
@@ -444,6 +454,8 @@ export const STRATEGIES: Strategy[] = [
     resistance: activistEvening,
     call: activistCall,
   },
+  { ...CAREFUL, name: 'perfect, friends with Maie', maie: 'friend' },
+  { ...CAREFUL, name: 'perfect, cold to Maie', maie: 'cold' },
   { ...CAREFUL, name: 'perfect, sees every walk-in', walkIn: () => 'vastu' },
   { ...CAREFUL, name: 'perfect, books every walk-in', walkIn: () => 'aeg' },
   { ...CAREFUL, name: 'perfect, careful, reschedules when behind', reschedule: rescheduleWhenBehind(45) },

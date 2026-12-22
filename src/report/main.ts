@@ -20,6 +20,9 @@ import { canInvite, EKONSULT_COST, EKONSULT_FROM_DAY, INBOX_CLOCK_SPEED, INBOX_F
 import { giftArt } from '../art/gifts';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, RESCHEDULE_FROM_DAY, WAITED_TOO_LONG } from '../rules/reschedule';
 import { EVENING, FLAG_NOTES } from '../rules/evening';
+import { COFFEE_TALKS } from '../content/maie';
+import { COFFEE, NURSE_TOOLS, THINK_MINUTES, TRUST, TRUST_EARLY, TRUST_LOW } from '../rules/maie';
+import { TRUST_START } from '../state/gameState';
 import { CLOCK_SPEED, COST, COUNSEL_FEE, OUT_CALL, DAY_LENGTH, FOLLOWUP_LIMIT, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
 import { newGame } from '../state/gameState';
 import { CLAIMS, speaker } from '../content/hearing';
@@ -116,9 +119,10 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
     const body = arc ? `<span class="pre">${esc(arc.id)}_</span>${esc(fl.slice(arc.id.length + 1))}` : esc(fl);
     return `<span class="fl ${kind}" title="${esc(fl)}">${body}</span>`;
   };
+  const plus = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n)}`;
   const fx = (e?: Effects) => {
     if (!e) return '';
-    const names: Record<string, string> = { money: '€', burnout: 'burnout', listSize: 'list', auditRisk: 'audit', evidence: 'evidence', allies: 'allies', budget: 'budget' };
+    const names: Record<string, string> = { money: '€', burnout: 'burnout', listSize: 'list', auditRisk: 'audit', evidence: 'evidence', allies: 'allies', budget: 'budget', trust: 'Maie trust', nurseWage: 'Maie wage' };
     return Object.entries(e)
       .filter(([k]) => k !== 'flag')
       .map(([k, v]) => k === 'childSick' ? '<span class="neg">Mia ill</span>' : `<span class="${(k === 'burnout' || k === 'auditRisk') === (Number(v) > 0) ? 'neg' : 'pos'}">${esc(names[k] ?? k)} ${Number(v) > 0 ? '+' : '−'}${Math.abs(Number(v))}</span>`)
@@ -475,6 +479,17 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
       ['Simulator', 'an 80%-right player who checks the AI (uses only suggestions that pass their own exam) survives more often than without it; one who follows it blindly much less often'],
       ['MegaKliinik', 'MegaDoc TI with an unqualified "health assistant" (Tanel Lindmäe, 2-week course) who confirms its decisions without a doctor: his arc, two hearing documents and a witness'],
       ...aiWrong.map(({ day, c }) => [`D${day} wrong`, `${c.name}: suggests ${STAMP_LABEL[c.ai!.stamp]}, right is ${c.correct.map((x) => STAMP_LABEL[x]).join(' / ')}`] as [string, string]),
+    ]],
+    ['Trust with Nurse Maie', [
+      ['What', `hidden number 0–100 (starts at ${TRUST_START}), never shown as a meter: the player sees it in her morning greeting, a biscuit by the cup and the help she offers. Nothing when she is away (day 14, or after she leaves)`],
+      ['Coffee break', `once a day while the desk is free, ${COFFEE.minutes} game min. ${COFFEE_TALKS.length} talks in two parts: she tells something; from ${COFFEE.recallAfter} days later the doctor can show they remembered`],
+      ['Replies', `telling: good ${plus(TRUST.tell.hea)}, neutral ${plus(TRUST.tell.neutraalne)}, brushed off ${plus(TRUST.tell.halb)} · remembering: right ${plus(TRUST.recall.hea)}, neutral ${plus(TRUST.recall.neutraalne)}, mixed up ${plus(TRUST.recall.halb)}`],
+      ['Work', `right decision on a patient she warned about ${plus(TRUST.heeded)} · nobody left waiting ${plus(TRUST.cleanDay)} · each acute patient left without help ${plus(TRUST.unseen)} (at most ${plus(TRUST.unseenMax)} a day) · bribe ${plus(TRUST.bribe)} · some calls and evening actions`],
+      [`Colleague (${TRUST.levels[0]}+)`, `tells what she noticed in the waiting room about ${cases.filter((x) => x.c.maieHint).length} patients: true, never the answer`],
+      [`Partner (${TRUST.levels[1]}+)`, `once a day measures one thing herself, no time cost: ${NURSE_TOOLS.map((x) => TOOL_LABEL[x].name).join(', ')}`],
+      [`Friend (${TRUST.levels[2]}+)`, `once a day „Maie, mis sa arvad?" (${THINK_MINUTES} min): points to the paper, record, exam or question worth a second look, or to the rules`],
+      ['MegaKliinik\'s offer', `trust ${TRUST_EARLY}+: she tells a day early (day 16) and stays for ${NURSE.raisedFriend} € a day · otherwise day 17: ${NURSE.raised} € · below ${TRUST_LOW}: ${NURSE.raisedStranger} €. Refusing on day 17 or ignoring her loses her (and her help)`],
+      ...COFFEE_TALKS.map((x) => [`Talk: ${x.id} (day ${x.from}+${x.recallFrom ? `, recall ${x.recallFrom}+` : ''})`, `${x.tell.text} → ${x.recall.options.find((o) => o.result === 'hea')!.text}`] as [string, string]),
     ]],
     ['Mental health (📘 Teatmik)', [
       ['When', 'from day 26 (memo and rules): EST-Q, sick leave for depression or burnout, emergency for suicidal thoughts or psychosis, and a free referral to a mental health nurse or psychologist when no sick leave is needed'],

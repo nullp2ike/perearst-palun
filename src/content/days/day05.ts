@@ -54,6 +54,7 @@ export const day05: DayContent = {
       name: 'Mart Õunap',
       look: MART,
       wants: t('d5.mart.wants'),
+      maieHint: t('maie.hint.d5-mart'),
       lines: [
         { text: t('d5.mart.lines.0.text'), fact: 'mart.suda', factLabel: t('d5.mart.lines.0.factLabel') },
         { text: t('d5.mart.lines.1.text') },

@@ -56,6 +56,7 @@ export const day11: DayContent = {
       name: 'Allan Rebane',
       look: ALLAN,
       wants: t('d11.allan.wants'),
+      maieHint: t('maie.hint.d11-allan'),
       lines: [
         { text: t('d11.allan.lines.0.text') },
         { text: t('d11.allan.lines.1.text') },

@@ -114,6 +114,7 @@ export const day23: DayContent = {
       name: 'Hendrik Valk',
       look: HENDRIK,
       wants: t('d23.hendrik.wants'),
+      maieHint: t('maie.hint.d23-hendrik'),
       lines: [
         { text: t('d23.hendrik.lines.0.text'), fact: 'hendrik.algus', factLabel: t('d23.hendrik.lines.0.factLabel') },
         { text: t('d23.hendrik.lines.1.text') },

@@ -10,6 +10,7 @@ src/content/
                              evening notes and end-screen fates
   arcs/<id>/et.ts            that character's Estonian text
   arcs/index.ts, arcs/et.ts  registries (add new arcs to both)
+  maie/index.ts, et.ts, en.ts  coffee talks, hints and help texts for Nurse Maie
   helpers.ts                 idCard, sickNote, rxRenewal, referralRequest, megaNote, photoOf
 ```
 
@@ -356,8 +357,16 @@ Every day from day 2 except day 14 has one alternate patient, so a replay meets 
 - Ids are `alt<day>-<name>`, text keys `a<day>.<name>.*`. Names must not repeat any patient or arc character, and avoid a surname that a recurring family already uses. Keep men and women balanced.
 - Code that needs every case a day can show (lookups, the audit's distractors, tests) uses `allCases(day)`; the session queue uses `todaysCases(day, seed)`. `tests/alternates.test.ts` checks the rules above; the per-day scene test plays every alternate.
 
-## Nurse Maie (from day 17)
-On day 17 MegaKliinik offers Maie a job. Matching the offer sets `maie_palk`: her salary rises from 25 € to 35 € a day. Letting her go, or ignoring the knock, sets `maie_lahkus`: an agency nurse costs 30 € a day, adds +2 burnout every workday and never comments on patients (`maieNote` is hidden). The amounts are `NURSE` in `src/rules/economy.ts`.
+## Nurse Maie: trust
+`GameState.trust` (0–100, starts at `TRUST_START`) is hidden. All numbers are in `src/rules/maie.ts`. Never show it as a meter: it shows in her morning greeting, the biscuit by the cup and the help she offers.
+- **Coffee talks** (`src/content/maie/`): once a day while the desk is free, 10 game minutes. Each talk has a `tell` and, a few days later, a `recall` part. Each part has three replies: `hea`, `neutraalne`, `halb`. The good reply is listening (or remembering the exact detail), not flattery. Vary the order. The `recall` text must not repeat the detail the player should remember.
+- **Hints** (`maieHint` on a case): what she saw in the waiting room, from level 1. True, but not the check or the stamp. Do not use it together with `maieNote`, which everyone hears.
+- **Help**: level 2 measures one thing a day for free, level 3 answers "Maie, what do you think?" once a day. `secondLook` derives that from the case's discrepancies, so new cases need nothing extra.
+- **Losing trust**: brushing her off, bribes, acute patients left without help. Use `effects.trust` for calls and evening actions.
+- Nobody has to drink coffee: a good doctor who never does still keeps her on the normal terms (`tests/maie.test.ts`).
+
+## Nurse Maie: MegaKliinik's offer (days 16–17)
+On day 17 MegaKliinik offers Maie a job. With high trust she tells the doctor on day 16 and stays for 30 € a day; with very low trust she asks for 45 € (`effects.nurseWage`). Matching the offer always sets `maie_palk`: normally her salary rises from 25 € to 35 € a day. Letting her go, or ignoring the knock, sets `maie_lahkus`: an agency nurse costs 30 € a day, adds +2 burnout every workday and never comments on patients (`maieNote` is hidden). The amounts are `NURSE` in `src/rules/economy.ts`.
 
 Paid services: a health certificate (the gun-licence certificate from day 18) earns 15 € through `onCorrect: { money: 15 }` when the decision is right.
 

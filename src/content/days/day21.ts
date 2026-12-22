@@ -156,6 +156,7 @@ export const day21: DayContent = {
       name: 'Liisi Sooväli',
       look: LIISI,
       wants: t('d21.liisi.wants'),
+      maieHint: t('maie.hint.d21-liisi'),
       lines: [
         { text: t('d21.liisi.lines.0.text') },
         { text: t('d21.liisi.lines.1.text'), fact: 'jutt.selg', factLabel: t('d21.liisi.lines.1.factLabel') },

@@ -85,6 +85,7 @@ export const ui: Record<keyof typeof source, string> = {
   'debug.stat.budget': 'Test budget (€)',
   'debug.stat.evidence': 'Evidence',
   'debug.stat.allies': 'Allies',
+  'debug.stat.trust': 'Trust with Maie (0–100)',
   'debug.stat.vaccines': 'Vaccines',
   'debug.addFlags': 'Add flags (comma-separated)',
   'debug.removeFlags': 'Remove flags',

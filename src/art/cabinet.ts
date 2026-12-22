@@ -122,7 +122,8 @@ export function deskPhoneSvg(): string {
 }
 
 /** Lauakraam külgvaates: kohvitass ja pliiatsitops. viewBox 0 0 120 70. */
-export function deskPropsSvg(): string {
+/** `biscuit`: Maie on tassi kõrvale küpsise pannud (vt rules/maie.ts). */
+export function deskPropsSvg(biscuit = false): string {
   return svg(
     '0 0 120 70',
     `<ellipse cx="28" cy="66" rx="24" ry="3.5" fill="#0000002e"/>
@@ -139,7 +140,11 @@ export function deskPropsSvg(): string {
     <path d="M88 34 L86 14" stroke="#2c2a26" stroke-width="3" stroke-linecap="round"/>
     <path d="M78 30 H110 V62 Q110 66 106 66 H82 Q78 66 78 62 Z" fill="#5b6f7c"/>
     <path d="M78 30 H110 V35 H78 Z" fill="#4a5c68"/>
-    <path d="M102 34 V62" stroke="#ffffff" stroke-width="3" opacity=".25"/>`,
+    <path d="M102 34 V62" stroke="#ffffff" stroke-width="3" opacity=".25"/>${
+      biscuit
+        ? '<ellipse cx="62" cy="66" rx="13" ry="3.2" fill="#dfe6ea"/><ellipse cx="62" cy="65" rx="10" ry="2" fill="#c3ced4"/><ellipse cx="62" cy="61" rx="8.5" ry="4" fill="#c98d45"/><ellipse cx="62" cy="59.6" rx="8.5" ry="3.8" fill="#e0ac63"/><circle cx="59" cy="59" r="1" fill="#6b4020"/><circle cx="64" cy="60.4" r="1" fill="#6b4020"/><circle cx="65" cy="58" r="1" fill="#6b4020"/>'
+        : ''
+    }`,
   );
 }
 

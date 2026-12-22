@@ -177,6 +177,7 @@ export const day22: DayContent = {
       name: 'Gert Lepp',
       look: GERT,
       wants: t('d22.gert.wants'),
+      maieHint: t('maie.hint.d22-gert'),
       lines: [
         { text: t('d22.gert.lines.0.text'), fact: 'gert.hasti', factLabel: t('d22.gert.lines.0.factLabel') },
         { text: t('d22.gert.lines.1.text') },

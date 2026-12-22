@@ -41,6 +41,10 @@ export interface Effects {
   budget?: number;
   /** Tasuta gripivaktsiini doosid kapis. */
   vaccines?: number;
+  /** Usaldus õde Maiega (peidus, vt rules/maie.ts). */
+  trust?: number;
+  /** Maie uus päevapalk (€), kui ta jääb (lipp `maie_palk`). */
+  nurseWage?: number;
   /** Laps jääb haigeks (kodukaart, rohtude rida õhtul). */
   childSick?: true;
   flag?: string;
@@ -244,6 +248,10 @@ export interface PatientCase {
   onArrive?: Effects;
   /** Maie kommentaar korduva patsiendi saabumisel. */
   maieNote?: string;
+  /**
+   * Mida Maie ootesaalis märkas: ütleb enne patsienti, kui ta arsti usaldab (vt rules/maie.ts). Tõsi, aga mitte vastus.
+   */
+  maieHint?: string;
   /** Korduv tegelane (sama nimi eri päevadel). */
   recurring?: boolean;
   /** Varupatsient: tuleb mõnes mängus selle sama päeva juhtumi (id) asemel. */
@@ -308,6 +316,9 @@ export interface PhoneCall {
   ifNotFlag?: string;
   /** Kõne tuleb ainult siis, kui kuulamiseks pole veel midagi kogutud (vt `hearingIdle` failis rules/forecast.ts). */
   ifIdle?: boolean;
+  /** Kõne tuleb ainult siis, kui Maie usaldus on hommikul vähemalt / alla selle (vt rules/maie.ts). */
+  minTrust?: number;
+  belowTrust?: number;
 }
 
 export interface Newspaper {

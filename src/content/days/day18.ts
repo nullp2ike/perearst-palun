@@ -86,6 +86,7 @@ export const day18: DayContent = {
       name: 'Kalev Kivistik',
       look: KALEV,
       wants: t('d18.kalev.wants'),
+      maieHint: t('maie.hint.d18-kalev'),
       lines: [
         { text: t('d18.kalev.lines.0.text'), fact: 'kalev.terve', factLabel: t('d18.kalev.lines.0.factLabel') },
         { text: t('d18.kalev.lines.1.text') },

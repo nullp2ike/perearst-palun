@@ -67,13 +67,13 @@ export function isMonthEnd(date: string, next: string | undefined): boolean {
   return !next || next.slice(0, 7) !== date.slice(0, 7);
 }
 
-/** Õe palk: Maie tavapalk, tõstetud palk (kui jäi) või agentuuri õde (kui lahkus). */
-export const NURSE = { base: 25, raised: 35, agency: 30, agencyBurnout: 2 };
+/** Õe palk: Maie tavapalk, tõstetud palk (kui jäi: usaldusega vähem, ilma selleta rohkem) või agentuuri õde (kui lahkus). */
+export const NURSE = { base: 25, raised: 35, raisedFriend: 30, raisedStranger: 45, agency: 30, agencyBurnout: 2 };
 
 function nurseLine(s: GameState): LedgerLine {
   if (s.flags.includes('maie_tagasi')) return { id: 'ode', label: t('ledger.nurseRaised'), amount: -NURSE.raised };
   if (s.flags.includes('maie_lahkus')) return { id: 'ode', label: t('ledger.nurseAgency'), amount: -NURSE.agency };
-  if (s.flags.includes('maie_palk')) return { id: 'ode', label: t('ledger.nurseRaised'), amount: -NURSE.raised };
+  if (s.flags.includes('maie_palk')) return { id: 'ode', label: t('ledger.nurseRaised'), amount: -(s.nurseWage ?? NURSE.raised) };
   return { id: 'ode', label: t('ledger.nurse'), amount: -NURSE.base };
 }
 
