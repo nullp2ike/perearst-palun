@@ -6,6 +6,10 @@ name: Layout checks in WebKit
 # gh api -X POST repos/{owner}/{repo}/actions/workflows/checks.yml/dispatches -f ref=<haru>
 on:
   workflow_dispatch:
+    inputs:
+      shard:
+        description: 'Üks osa, nagu avaldamisel (nt 6/10): käib läbi kuues masinas korraga, et juhuslik viga välja tuleks. Tühi: kõik üks kord.'
+        default: ''
 
 permissions:
   contents: read
@@ -13,6 +17,10 @@ permissions:
 jobs:
   webkit:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        run: ${{ fromJSON(inputs.shard && '[1,2,3,4,5,6]' || '[1]') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -28,3 +36,5 @@ jobs:
       - run: npm run test:layout
         env:
           LAYOUT_BROWSER: webkit
+          LAYOUT_SHARD: ${{ inputs.shard }}
+          LAYOUT_ONLY: ${{ inputs.shard && '715,747,909' || '' }}
