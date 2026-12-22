@@ -130,6 +130,8 @@ export function patientSvg(l: Look, opts: { mood?: Mood; animate?: boolean } = {
       front = `<path d="M41 106 Q37 78 51 64 Q53 84 49 104 Z M159 106 Q163 78 149 64 Q147 84 151 104 Z" ${H}/><path d="M72 50 Q86 40 104 42" stroke="#ffffff" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/>`;
       break;
     case 'salk':
+      // Juuste sisserv ja pea ei puutu oimul kokku: tume juuksealus täidab prao.
+      if (grown) back = `<path d="M41 98 Q32 42 78 30 Q132 14 154 44 Q166 62 159 98 Z" fill="${hairLo}"/>`;
       front = grown
         ? `<path d="M41 98 Q32 42 78 30 Q132 14 154 44 Q166 62 159 98 Q156 74 146 64 Q114 70 84 54 Q58 60 50 74 Q44 84 41 98 Z" ${H}/>${shine('M62 46 Q88 30 120 36 M94 48 Q120 56 142 52')}`
         : `<path d="M${100 - rx - 2} 98 Q32 30 100 30 Q168 30 ${102 + rx} 98 Q158 70 148 62 L142 78 L130 58 L120 74 L108 56 L96 72 L86 56 L76 74 L64 60 Q50 72 ${100 - rx - 2} 98 Z" ${H}/><path d="M98 32 Q94 16 108 12 Q102 22 110 30" ${H}/>${shine('M60 52 Q76 40 96 38 M116 40 Q136 44 148 58')}`;
@@ -141,6 +143,7 @@ export function patientSvg(l: Look, opts: { mood?: Mood; animate?: boolean } = {
         front = `<path d="M100 28 Q166 28 168 94 Q172 126 160 142 Q150 144 151 126 Q156 96 144 74 Q112 72 84 52 Q70 72 54 80 Q45 100 49 126 Q50 144 40 142 Q28 126 32 94 Q34 28 100 28 Z" ${H}/>${shine('M54 66 Q68 44 98 38 M98 46 Q126 62 150 64')}`;
         break;
       }
+      back = `<path d="M40 98 Q36 34 100 32 Q164 34 160 98 Z" fill="${hairLo}"/>`;
       front = `<path d="M40 98 Q36 34 100 32 Q164 34 160 98 Q157 68 148 60 Q130 48 100 52 Q70 48 54 60 Q43 70 40 98 Z" ${H}/>${shine('M62 46 Q84 36 108 38 M120 40 Q140 44 150 54')}`;
   }
   if (l.hat) {
@@ -163,7 +166,7 @@ export function patientSvg(l: Look, opts: { mood?: Mood; animate?: boolean } = {
   const earrings = !male && grown && !l.hat && l.hairStyle !== 'pikk' && l.hairStyle !== 'luhike' ? `<circle cx="${97 - rx}" cy="117" r="3.6" fill="${url('pl')}"/><circle cx="${103 + rx}" cy="117" r="3.6" fill="${url('pl')}"/>` : '';
   const cheeks = `<g opacity="${f.cheek}"><g${f.cheek >= 0.5 ? anim('pulse') : ''}><ellipse cx="62" cy="122" rx="22" ry="17" fill="${url('bl')}"/><ellipse cx="138" cy="122" rx="22" ry="17" fill="${url('bl')}"/></g></g>`;
   const beard = l.beard && grown
-    ? `<path d="M41 104 Q42 172 100 178 Q158 172 159 104 Q153 130 134 131 Q117 124 100 130 Q83 124 66 131 Q47 130 41 104 Z" ${H}/><path d="M86 139 Q100 ${opts.mood === 'roomus' ? 160 : 150} 114 139 Q100 133 86 139 Z" fill="${mix(skin, '#b5605c', 0.35)}"/>${shine('M58 144 Q70 162 90 168')}`
+    ? `<path d="M41 104 Q42 172 100 178 Q158 172 159 104 Q153 130 134 131 Q117 124 100 130 Q83 124 66 131 Q47 130 41 104 Z" ${H}/>${shine('M58 144 Q70 162 90 168')}`
     : '';
 
   const erx = child ? 9 : 7.8;
@@ -185,7 +188,9 @@ export function patientSvg(l: Look, opts: { mood?: Mood; animate?: boolean } = {
     : '';
   const nose = `<path d="${child ? 'M96 119 Q100 123 104 119' : 'M98 104 Q96.5 114 94 120 Q97 124 101 122 Q104 124 107 120'}" stroke="${skinDeep}" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M103 106 Q105 113 106 117" stroke="#fff" stroke-width="2.4" fill="none" opacity=".35" stroke-linecap="round"/>`;
-  const mouth = `<path transform="translate(0 -8)" d="${f.mouth}" stroke="${lip}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+  // Habeme sees on sama suujoon mis teistel (veidi jämedam ja madalamal, et vuntsid jääksid peale); tumedal habemel hele, et paistaks.
+  const lipColor = !beard ? lip : old || l.hair === HAIR.blond || l.hair === HAIR.hall ? '#9a5650' : mix(skin, '#c0605c', 0.5);
+  const mouth = `<path transform="translate(0 ${beard ? -5 : -8})" d="${f.mouth}" stroke="${lipColor}" stroke-width="${beard ? 4.4 : 3.4}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   const sweat = l.pale
     ? `<g${anim('drip')}><path d="M148 ${l.hat ? 84 : 66} q7 11 0 17 q-7 -6 0 -17" fill="#a9d6f2"/></g><path d="M55 ${l.hat ? 86 : 76} q5 8 0 12 q-5 -4 0 -12" fill="#a9d6f2"/>`
     : '';

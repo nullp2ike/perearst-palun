@@ -99,7 +99,7 @@ describe('tasakaal', () => {
     const [high, mid, low] = [survive(0.9), survive(0.8), survive(0.6)];
     expect(high).toBeGreaterThan(mid);
     expect(mid).toBeGreaterThan(low);
-  });
+  }, 60_000); // 600 mängu
 
   // Esimesed päevad on meelega leebed: täismäng on pikem ja raskus kasvab hiljem.
   // Siin kontrollime ainult, et ka hooletu mängija tunneb tagajärgi.
