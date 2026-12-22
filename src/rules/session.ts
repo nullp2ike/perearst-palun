@@ -251,6 +251,7 @@ export class DaySession {
     this.absent = pickNoShow(s.seed, day.day, booked);
     this.sameDay = sameDayPool(day, s, today);
     if (back.length) this.result.log.push(t('reschedule.backLog', { n: back.length }));
+    this.hadInbox = this.visitsEnd < this.dayLength || messages.length > 0;
   }
 
   /** Kell liigub edasi (reaalajas või simulaatoris). Tagastab sündmused: uksed kinni, telefon heliseb, kõne jäi vastamata. */
@@ -266,11 +267,10 @@ export class DaySession {
 
   /** Kas tänasel päeval on arvutitöö (vastuvõtt lõpeb enne nelja või tuleb kirju). */
   get hasInbox(): boolean {
-    // Kui päeval oli arvutitööd, jääb see nii ka pärast viimast kirja (kell ei hüppa ületunnist tagasi).
-    if (!this.hadInbox) this.hadInbox = this.visitsEnd < this.dayLength || this.inbox.length + this.comingMessages.length > 0;
+    // Otsustatakse hommikul: jääb nii ka pärast viimast kirja (kell ei hüppa ületunnist tagasi) ja päeva jätkates.
     return this.hadInbox;
   }
-  private hadInbox = false;
+  private readonly hadInbox: boolean;
 
   /** Arst on arvutis: kiri laual või vastuvõtt on läbi (ka siis, kui ootesaal tühjenes varem). */
   get atComputer(): boolean {

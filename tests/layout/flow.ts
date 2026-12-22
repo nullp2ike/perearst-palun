@@ -87,27 +87,38 @@ export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, 
     expect((await saved(page))?.day).toBe(1);
   });
 
-  flow('laud → sätted → „Salvesta ja välju" → tiitel → „Jätka": sama järjekord ja kell; pooleli patsient tuleb uuesti', async (page, base) => {
-    await resumeAt(page, base, 0, {});
+  flow('laud → sätted → „Salvesta ja välju" → tiitel → „Jätka": pooleli patsient, küsimus, uuring, kõne ja kell on alles', async (page, base) => {
+    await resumeAt(page, base, 3, {});
     await drive(page, '.desk-scene', NEXT_DAY);
-    const queue = () => page.evaluate(`Number(document.querySelector('.tb-queue').textContent)`) as Promise<number>;
-    const clock = () => page.evaluate(`document.querySelector('.tb-clock').textContent`) as Promise<string>;
     // Üks patsient otsustatud, teine laua taga pooleli.
     await drive(page, '.stamp:not(:disabled)', ['.btn-next']);
     await drive(page, '.btn-next:not(:disabled)', ['.stamp-keeldu']);
-    const [left, time] = [await queue(), await clock()];
     await drive(page, '.stamp:not(:disabled)', ['.btn-next']);
-    expect(await queue()).toBe(left - 1);
+    await page.waitForSelector('.doc');
+    const view = () =>
+      page.evaluate(`({
+        kes: document.querySelector('.nameplate').textContent,
+        jutt: [...document.querySelectorAll('.dialog .line')].map((x) => x.textContent),
+        paberid: [...document.querySelectorAll('.doc-title')].map((x) => x.textContent),
+        ootab: document.querySelector('.tb-queue').textContent,
+        kell: document.querySelector('.tb-clock').textContent.split(':').reduce((h, m) => h * 60 + Number(m), 0),
+      })`) as Promise<{ kes: string; jutt: string[]; paberid: string[]; ootab: string; kell: number }>;
+    await page.waitForTimeout(2500); // kõik read ja paberid on kohal
+    await page.evaluate(`{ document.querySelector('.followups .fu')?.click(); document.querySelector('.tool').click(); document.querySelector('.phone').click(); }`);
+    await page.click('.out-pick[data-to="kai"]');
+    await page.click('.btn-hang');
     await page.click('.btn-gear');
+    const { kell, ...before } = await view();
+    expect(before.jutt.some((x) => x.includes('☎'))).toBe(true);
     await page.click('.btn-exit');
     await page.waitForSelector('.title .btn-cont');
     await page.click('.title .btn-cont');
-    await page.waitForSelector('.desk-scene');
-    expect(await queue()).toBe(left);
-    const minutes = (x: string) => Number(x.slice(0, 2)) * 60 + Number(x.slice(3));
-    expect(minutes(await clock()) - minutes(time), 'kell jätkub samast kohast').toBeLessThan(15);
-    expect(minutes(await clock())).toBeGreaterThanOrEqual(minutes(time));
-    await drive(page, '.stamp:not(:disabled)', ['.btn-next']);
+    await page.waitForSelector('.desk-scene .doc');
+    const { kell: now, ...after } = await view();
+    expect(after).toEqual(before);
+    expect(now - kell, 'kell jätkub samast hetkest').toBeGreaterThanOrEqual(0);
+    expect(now - kell, 'kell jätkub samast hetkest').toBeLessThan(5);
+    await drive(page, '.btn-next:not(:disabled)', ['.stamp-keeldu']);
   });
 
   flow('laud → õhtu → järgmine hommik; õhtul uuesti laadides ei mängita päeva uuesti', async (page, base) => {

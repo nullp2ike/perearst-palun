@@ -5,7 +5,8 @@ import { DaySession } from './session';
 /**
  * Päeva keskel salvestamine. `DaySession` sõltub ainult päeva alguse seisust ja arsti tegevustest (juhust päeva sees pole),
  * seepärast salvestatakse päeva alguse seis ja tegevuste nimekiri ning jätkates korratakse tegevused järjest üle.
- * Salvestada saab ainult hetke, mil laua taga ei istu kedagi: pooleli patsient tuleb jätkates uuesti sisse.
+ * Pooleli patsient jääb laua taha: tema visiidi tegevused (`tail`) kordab laud ise, et ka jutt ja paberid oleksid alles.
+ * Ainult pooleli vastuvõetud kõne ei salvestu: jätkates heliseb telefon uuesti.
  */
 export type DayAction = [name: string, ...args: (string | number | null)[]];
 
@@ -24,12 +25,12 @@ type ActionName = (typeof DAY_ACTIONS)[number];
 type Methods = Record<ActionName, (...args: unknown[]) => unknown>;
 
 const digest = (ses: DaySession): string =>
-  JSON.stringify([ses.s.money, ses.s.burnout, ses.s.listSize, ses.s.auditRisk, ses.s.budget, ses.s.flags.length, ses.result.seen, ses.result.fines, ses.queue.map((p) => p.id), ses.inbox.map((p) => p.id)]);
+  JSON.stringify([ses.s.money, ses.s.burnout, ses.s.listSize, ses.s.auditRisk, ses.s.budget, ses.s.flags.length, ses.result.seen, ses.result.fines, ses.queue.map((p) => p.id), ses.inbox.map((p) => p.id), ...(ses.current ? [ses.current.id] : [])]);
 
 /** Jätab meelde päeva tegevused. `onSave` kutsutakse iga kord, kui salvestatav seis muutus (mitte iga kella liikumisega). */
 export class DayRecorder {
   private readonly actions: DayAction[];
-  /** Mitu esimest tegevust läheb salvestusse: viimane hetk, mil laud oli vaba. */
+  /** Mitu esimest tegevust läheb salvestusse: kõik peale pooleli kõne. */
   private safe: number;
   private check: string;
   /** Viimane tegevus on ainult kella liikumine: järgmine kella liikumine läheb sama kirje sisse. */
@@ -64,6 +65,8 @@ export class DayRecorder {
   }
 
   private note(name: ActionName, action: DayAction, out: unknown): void {
+    // Kedagi ei tulnud: selle järgi otsitakse hiljem pooleli visiidi algust.
+    if ((name === 'next' || name === 'openMessage') && !out) return;
     // Kell salvestatakse kellaajana, mitte vahena: sajad väikesed liitmised annaksid teise ümardusvea.
     const quiet = name === 'advance' && !(out as unknown[]).length;
     if (name === 'advance') action = ['advance', this.ses.minute];
@@ -72,7 +75,7 @@ export class DayRecorder {
     this.ticking = quiet;
     if (name === 'pickUp') this.onPhone = !!out;
     if (name === 'answer') this.onPhone = false;
-    if (this.ses.current || this.onPhone) return;
+    if (this.onPhone) return;
     this.safe = this.actions.length;
     if (quiet) return;
     this.check = digest(this.ses);
@@ -80,7 +83,18 @@ export class DayRecorder {
   }
 }
 
-function replay(ses: DaySession, actions: DayAction[]): void {
+/** Mitmendast tegevusest algab see, mis on laual veel näha: pooleli visiit või viimase otsuse järgne aeg. */
+function visibleFrom(ses: DaySession, actions: DayAction[]): number {
+  let last = actions.length - 1;
+  while (last >= 0 && !['next', 'openMessage', 'decide'].includes(actions[last][0])) last--;
+  if (last < 0) return 0;
+  if (ses.current) return last;
+  // Arst lahkus kõne peale keset visiiti: seda visiiti enam ei näidata.
+  return actions[last][0] === 'decide' ? last + 1 : actions.length;
+}
+
+/** Kordab tegevused järjest üle (ilma lauata). */
+export function replay(ses: DaySession, actions: DayAction[]): void {
   const methods = ses as unknown as Methods;
   let call: PhoneCall | undefined;
   for (const [name, ...args] of actions) {
@@ -97,22 +111,26 @@ function replay(ses: DaySession, actions: DayAction[]): void {
 
 /**
  * Alustab päeva või jätkab seda `s.midday` järgi. Kui salvestus enam ei klapi (mängu uus versioon), algab päev hommikust.
- * `start` on päeva alguse seis, mille juurde tegevused salvestada.
+ * `start` on päeva alguse seis, mille juurde tegevused salvestada. `tail`: viimased tegevused, mis on `ses`-is veel tegemata
+ * ja mille laud teeb ise läbi, et need oleksid ka näha.
  */
-export function openDay(s: GameState, day: DayContent): { ses: DaySession; start: GameState; done: DayAction[]; resumed: boolean } {
+export function openDay(s: GameState, day: DayContent): { ses: DaySession; start: GameState; done: DayAction[]; tail: DayAction[]; resumed: boolean } {
   const { midday, ...rest } = s;
   delete s.midday;
   const start = structuredClone(rest) as GameState;
   if (midday) {
     try {
-      const ses = new DaySession(s, day);
-      replay(ses, midday.actions);
-      if (!ses.current && (midday.check === undefined || midday.check === digest(ses))) return { ses, start, done: midday.actions, resumed: true };
+      const probe = new DaySession(structuredClone(start), day);
+      replay(probe, midday.actions);
+      if (midday.check === undefined || midday.check === digest(probe)) {
+        const from = visibleFrom(probe, midday.actions);
+        const ses = new DaySession(s, day);
+        replay(ses, midday.actions.slice(0, from));
+        return { ses, start, done: midday.actions, tail: midday.actions.slice(from), resumed: true };
+      }
     } catch {
       // Tegevus ei sobi enam selle päeva sisuga.
     }
-    for (const k of Object.keys(s)) delete (s as unknown as Record<string, unknown>)[k];
-    Object.assign(s, structuredClone(start));
   }
-  return { ses: new DaySession(s, day), start, done: [], resumed: false };
+  return { ses: new DaySession(s, day), start, done: [], tail: [], resumed: false };
 }

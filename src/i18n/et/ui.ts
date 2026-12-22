@@ -27,7 +27,7 @@ export const ui = {
   'sound.close': 'Sulge',
   'sound.note': 'Muusika ja helid on mängu jaoks loodud ja sünteesitakse brauseris.',
   'exit.save': '💾 Salvesta ja välju',
-  'exit.desk': 'Jätkad sellest päevast. Kui patsient on pooleli, tuleb ta uuesti sisse.',
+  'exit.desk': 'Jätkad täpselt sealt, kus pooleli jäi.',
   'exit.evening': 'Jätkad sellest õhtust. Õhtused valikud teed uuesti.',
   'exit.plain': 'Välju',
   'exit.notSaved': 'Seda testimängu ei salvestata.',

@@ -28,7 +28,7 @@ export const ui: Record<keyof typeof source, string> = {
   'sound.close': 'Close',
   'sound.note': 'The music and sounds were made for this game and are synthesised in your browser.',
   'exit.save': '💾 Save and exit',
-  'exit.desk': 'You’ll carry on from this day. A patient you haven’t decided on will come in again.',
+  'exit.desk': 'You’ll carry on exactly where you left off.',
   'exit.evening': 'You’ll carry on from this evening. You’ll make the evening choices again.',
   'exit.plain': 'Exit',
   'exit.notSaved': 'This test game isn’t saved.',

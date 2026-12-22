@@ -4,12 +4,12 @@ import { settingsButton } from './sound';
 import { patientSvg } from '../art/patient';
 import { inspectorSvg } from '../art/inspector';
 import { giftArt } from '../art/gifts';
-import { AGENCY_NURSE_VOICE, babble, callerName, getBuses, hush, MAIE_VOICE, setRinging, sfx, voiceFor, voiceOn, type Voice } from '../audio';
+import { AGENCY_NURSE_VOICE, babble, callerName, getBuses, hush, MAIE_VOICE, setRinging, sfx as playSfx, voiceFor, voiceOn, type Voice } from '../audio';
 import { Typewriter, typingAllowed } from '../typewriter';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { CounselTopic, DayContent, Diagnosis, Document, Mood, PatientCase, Stamp, Tool } from '../content/types';
-import { DayRecorder, openDay } from '../rules/midday';
+import { DayRecorder, openDay, replay } from '../rules/midday';
 import { onLeave } from '../leave';
 import { type Citation, COST, COUNSEL_FEE, type DaySession, type DayResult, type Gift, OUT_CALL, type OutCallTo, TOOL_DRAWER_FROM, toolMinutes } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
@@ -34,13 +34,18 @@ let rulebookFilter = 'tana';
 
 export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getScale: () => number, store?: (s: GameState) => void): Promise<DayResult> {
   return new Promise((resolve) => {
-    const { ses, start, done, resumed } = openDay(s, day);
+    const { ses, start, done, tail, resumed } = openDay(s, day);
     const test = takeTestCalls();
     if (test) ses.ringTestCalls(test.calls, test.harmless);
     // Pooleli päev salvestatakse iga otsuse järel ja lahkudes (testkõnedega päeva ei saa korrata).
     const keep = () => store?.({ ...start, midday: recorder!.save() });
-    const recorder = store && !test ? new DayRecorder(ses, done, () => keep()) : undefined;
-    const stopKeeping = recorder ? onLeave(keep) : () => {};
+    let recorder: DayRecorder | undefined;
+    let stopKeeping = () => {};
+    /** Pooleli päeva taastamine: samad sammud mis mängides, aga kohe, vaikselt ja ilma välgatusteta. */
+    let restoring = false;
+    const later = (f: () => void, ms: number) => void (restoring ? f() : setTimeout(f, ms));
+    const sfx: typeof playSfx = (...args) => (restoring ? undefined : playSfx(...args));
+    const flash: typeof showFlash = (...args) => (restoring ? undefined : showFlash(...args));
     const { queue, inbox } = ses;
     let paused = false;
     let current: PatientCase | null = null;
@@ -277,7 +282,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         who === 'patsient' && current ? (speaker ? voiceFor(speaker) : voiceFor(current.name, current.look, talkMood ?? moodOf(current)))
         : who === 'maie' ? (maieLeft ? AGENCY_NURSE_VOICE() : MAIE_VOICE())
         : undefined;
-      if (!voice) return;
+      if (!voice || restoring) return;
       // Kui hääled kõlavad, ilmub rääkija jutt tähthaaval ja hääl algab koos reaga; read tulevad järjest.
       if (!typingAllowed(voiceOn() && !!getBuses())) return babble(text, voice);
       const follow = () => reveal(dialog.querySelector<HTMLElement>('.btn-translate') ?? line);
@@ -415,6 +420,15 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       );
     });
 
+    /** Arsti enda kõne. Vastus jääb ka vestlusse, et seda saaks pärast toru ärapanekut (ja jätkates) lugeda. */
+    function callOut(to: OutCallTo, p?: PatientCase): string | undefined {
+      const reply = ses.callOut(to, p);
+      if (reply === undefined) return undefined;
+      say('süsteem', `☎ ${reply}`);
+      spent();
+      return reply;
+    }
+
     /** Telefon ei helise: arst helistab ise (õele, koju või täna käinud patsiendile). Kell seisab valiku ajal. */
     function dialOut() {
       const wasPaused = paused;
@@ -438,9 +452,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         paused = wasPaused;
       };
       const talk = (to: OutCallTo, p?: PatientCase) => {
-        const reply = ses.callOut(to, p);
+        const reply = callOut(to, p);
         if (reply === undefined) return close();
-        spent();
         const voice = p ? voiceFor(p.name, p.look) : to === 'mia' ? voiceFor('Mia', { age: 'laps', sex: 'N' }) : to === 'maie' ? voiceFor('Maie', { age: 'kesk', sex: 'N' }) : voiceFor('Kai');
         babble(reply, { ...voice, phone: true });
         body.innerHTML = `<p class="call-reply">${esc(reply)}</p><div class="call-opts"><button class="btn btn-hang">${esc(t('desk.hangUp'))}</button></div>`;
@@ -778,7 +791,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       aiReady(false);
       busy = true;
       sfx('door');
-      setTimeout(() => sfx('paper'), 450);
+      later(() => sfx('paper'), 450);
       portrait.innerHTML = patientSvg(current.look, { mood: moodOf(current), animate: true });
       portrait.classList.remove('leave');
       portrait.classList.add('enter');
@@ -791,19 +804,18 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       clearSlips();
       const visit = ++visitSeq;
       const live = () => visit === visitSeq && !!current;
-      setTimeout(() => {
+      later(() => {
         if (!live() || !current) return;
         if (rebooked && !maieLeft) say('maie', t('reschedule.maieNote'));
         if (current.maieNote && !maieLeft) say('maie', current.maieNote);
         current.lines.forEach((l, i) =>
-          setTimeout(() => live() && current && say('patsient', l.text, l.fact, l.factLabel, current.companion && !l.byPatient ? current.companion : undefined, l.translation), 350 * i),
+          later(() => live() && current && say('patsient', l.text, l.fact, l.factLabel, current.companion && !l.byPatient ? current.companion : undefined, l.translation), 350 * i),
         );
         offerTranslation();
         // Kui laual on kink, mainib patsient seda oma jutu lõpus.
-        const remark = ses.giftRemark();
-        if (remark) setTimeout(() => live() && current && say('patsient', remark), 350 * current.lines.length);
-        current.documents.forEach((d, i) => setTimeout(() => live() && placeDoc(d, i), 250 + i * 220));
-        if (current.bribe) setTimeout(() => live() && current?.bribe && placeBribe(current), 900);
+        if (!restoring) remarkOnGift(live);
+        current.documents.forEach((d, i) => later(() => live() && placeDoc(d, i), 250 + i * 220));
+        if (current.bribe) later(() => live() && current?.bribe && placeBribe(current), 900);
         renderDigilugu();
         renderFollowUps();
         renderVaccineOffer();
@@ -812,6 +824,11 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         stampBtns.forEach((b) => (b.disabled = false));
         hud();
       }, 500);
+    }
+
+    function remarkOnGift(live = () => true) {
+      const remark = ses.giftRemark();
+      if (remark && current) later(() => live() && current && say('patsient', remark), 350 * current.lines.length);
     }
 
     // ---------- Arvutitöö: kiri ----------
@@ -840,9 +857,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       clearSlips();
       const visit = ++visitSeq;
       const live = () => visit === visitSeq && !!current;
-      setTimeout(() => {
+      later(() => {
         if (!live() || !current) return;
-        current.documents.forEach((d, i) => setTimeout(() => live() && placeDoc(d, i), 100 + i * 180));
+        current.documents.forEach((d, i) => later(() => live() && placeDoc(d, i), 100 + i * 180));
         renderDigilugu();
         renderFollowUps();
         aiReady(ses.canAskAi);
@@ -1038,7 +1055,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
               }</div>`,
           )
           .join('')}</div>
-        ${d.evidence ? (ses.hasEvidence(d.evidenceId) ? `<button class="btn btn-evidence" disabled>${esc(t('desk.alreadyCopied'))}</button>` : `<button class="btn btn-evidence">${esc(t('desk.copyEvidence'))}</button>`) : ''}
+        ${d.evidence ? (ses.hasEvidence(d.evidenceId) ? `<button class="btn btn-evidence" data-doc="${esc(d.title)}" disabled>${esc(t('desk.alreadyCopied'))}</button>` : `<button class="btn btn-evidence" data-doc="${esc(d.title)}">${esc(t('desk.copyEvidence'))}</button>`) : ''}
       </div>`);
       const spot = docSpot(i);
       node.style.left = `${spot.left}px`;
@@ -1254,11 +1271,59 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       resolve(result);
     }
 
+    /** Teeb pooleli visiidi tegevused laua nuppudega uuesti läbi: jutt, paberid ja tulemused on nagu enne lahkumist. */
+    function restore() {
+      restoring = true;
+      if (day.twist === 'elekter' && !ses.powerOut) twistBadge?.remove();
+      ses.result.gifts?.forEach(placeGift);
+      say('maie', t('desk.resumed', { time: fmtClock(ses.minute) }));
+      const press = (box: ParentNode | null, sel: string) => box?.querySelector<HTMLButtonElement>(sel)?.click();
+      let remarked = false;
+      for (const [i, action] of tail.entries()) {
+        const [name, a, b] = action;
+        if (name === 'advance') {
+          ses.minute = a as number;
+          handle(ses.advance(0));
+        } else if (name === 'next') callNext();
+        else if (name === 'openMessage') openMessage((a as number) ?? 0);
+        else if (name === 'offerFreeSlot') freeSlot();
+        else if (name === 'giftRemark') {
+          remarked = true;
+          remarkOnGift();
+        } else if (name === 'askFollowUp') press(followBox, `[data-i="${a}"]`);
+        else if (name === 'useTool') useTool(a as Tool);
+        else if (name === 'translate') press(dialog, '.btn-translate');
+        else if (name === 'askAi') aiBtn?.click();
+        else if (name === 'fetchPaperCard') press(dlBody, '.dl-paper');
+        else if (name === 'takeBribe') press(surface, '.btn-take');
+        else if (name === 'collectEvidence') [...surface.querySelectorAll<HTMLButtonElement>('.btn-evidence')].find((x) => x.dataset.doc === a)?.click();
+        else if (name === 'persuade') {
+          press(vacBox, '.btn-offer');
+          press(vacBox, `.vo[data-i="${a}"]`);
+        } else if (name === 'callOut') callOut(a as OutCallTo, typeof b === 'number' ? ses.seenToday[b] : undefined);
+        else if (name === 'pickUp') {
+          const call = ses.pickUp();
+          if (!call) continue;
+          ses.answer(call, tail[i + 1][1] as number);
+          if (ses.courierServed.length) say('maie', t('vaccine.courier', { n: ses.courierServed.length }));
+        } else if (name !== 'answer') replay(ses, [action]);
+      }
+      phone.classList.toggle('ringing', !!ses.ringing);
+      dlToggle?.classList.remove('ping');
+      restoring = false;
+      hud();
+      return remarked;
+    }
+
+    const remarked = resumed && restore();
+    if (store && !test) {
+      recorder = new DayRecorder(ses, done, keep);
+      stopKeeping = onLeave(keep);
+    }
     hud();
     if (resumed) {
-      // Pooleli jäänud päev: hommikust juttu ei korrata, helisev telefon heliseb edasi.
-      say('maie', t('desk.resumed', { time: fmtClock(ses.minute) }));
-      if (ses.ringing) phone.classList.add('ringing');
+      // Salvestati enne, kui patsient jõudis rääkima hakata.
+      if (!remarked && current && !ses.isMessage) remarkOnGift();
       return;
     }
     say('maie', day.day === 1 ? t('desk.welcome') : t('desk.morning'));
@@ -1270,8 +1335,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
   });
 }
 
-function flash(root: HTMLElement, text: string, kind: 'good' | 'neutral' | 'bad') {
-  if (kind !== 'neutral') sfx(kind);
+function showFlash(root: HTMLElement, text: string, kind: 'good' | 'neutral' | 'bad') {
+  if (kind !== 'neutral') playSfx(kind);
   const n = el(`<div class="flash flash-${kind}">${esc(text)}</div>`);
   root.appendChild(n);
   setTimeout(() => n.remove(), 1600);
