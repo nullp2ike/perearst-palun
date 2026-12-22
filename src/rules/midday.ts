@@ -58,7 +58,7 @@ export class DayRecorder {
   }
 
   private encode(name: ActionName, args: unknown[]): DayAction {
-    if (name === 'callOut') return [name, args[0] as string, args[1] ? this.ses.seenToday.indexOf(args[1] as DaySession['seenToday'][number]) : null];
+    if (name === 'callOut') return [name, args[0] as string, typeof args[1] === 'number' ? args[1] : args[1] ? this.ses.seenToday.indexOf(args[1] as DaySession['seenToday'][number]) : null];
     // Kõne ise on viimase `pickUp`-i tulemus.
     if (name === 'answer') return [name, args[1] as number];
     return [name, ...args.map((a) => (a as string | number | undefined) ?? null)];
@@ -104,7 +104,7 @@ export function replay(ses: DaySession, actions: DayAction[]): void {
       ses.advance(0);
     } else if (name === 'pickUp') call = ses.pickUp();
     else if (name === 'answer') ses.answer(call!, args[0] as number);
-    else if (name === 'callOut') methods.callOut(args[0], args[1] === null ? undefined : ses.seenToday[args[1] as number]);
+    else if (name === 'callOut') methods.callOut(args[0], args[1] === null ? undefined : args[0] === 'eri' ? args[1] : ses.seenToday[args[1] as number]);
     else methods[name as ActionName](...args.map((a) => a ?? undefined));
   }
 }

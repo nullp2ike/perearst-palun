@@ -1,0 +1,70 @@
+// Arsti enda kõned: kellele saab täna helistada ja mida öeldakse. Kai ja Mia vahetuvad päeviti (iga kord uus jutt),
+// paarispäevadel saab helistada veel kellelegi, kellega tuleb midagi otsustada. Tekstid: src/i18n/*/content/outcalls.ts.
+import { t } from '../i18n';
+import { hash } from '../rules/hash';
+import type { GameState } from '../state/gameState';
+import type { Effects } from './types';
+
+export interface ExtraOption {
+  min: number;
+  effects: Effects;
+}
+
+/** Iga kõne kaks vastust: aeg ja mõju. */
+export const EXTRA_CALLS = {
+  ema: [{ min: 12, effects: { burnout: -4 } }, { min: 4, effects: { burnout: -1 } }],
+  apteek: [{ min: 10, effects: { budget: 12 } }, { min: 4, effects: { burnout: -1 } }],
+  omanik: [{ min: 6, effects: { money: 12, burnout: 2 } }, { min: 10, effects: { trust: 1, listSize: 3 } }],
+  kursakaaslane: [{ min: 12, effects: { burnout: -4 } }, { min: 8, effects: { auditRisk: -3 } }],
+  labor: [{ min: 5, effects: { budget: 12, burnout: 2 } }, { min: 8, effects: { listSize: 3 } }],
+  raamatukogu: [{ min: 8, effects: { listSize: 7, burnout: 3 } }, { min: 4, effects: { listSize: 2 } }],
+  raadio: [{ min: 10, effects: { listSize: 7, burnout: 3 } }, { min: 4, effects: { burnout: -2 } }],
+  juuksur: [{ min: 4, effects: { burnout: -5, money: -15 } }, { min: 4, effects: { burnout: -1 } }],
+  itabi: [{ min: 12, effects: { auditRisk: -4 } }, { min: 4, effects: { burnout: -1 } }],
+  lasteaed: [{ min: 4, effects: { burnout: -3, money: -12 } }, { min: 4, effects: { burnout: 1 } }],
+  pank: [{ min: 12, effects: { money: 15, burnout: 3 } }, { min: 4, effects: { burnout: -2 } }],
+  postkontor: [{ min: 4, effects: { budget: 12, trust: -1 } }, { min: 4, effects: { budget: 12, money: -8 } }],
+  valenumber: [{ min: 4, effects: { trust: 1, burnout: -1, money: -10 } }, { min: 8, effects: { listSize: 4 } }],
+  kooliode: [{ min: 12, effects: { listSize: 6 } }, { min: 6, effects: { money: 12, burnout: 3 } }],
+  koristaja: [{ min: 12, effects: { auditRisk: -4 } }, { min: 4, effects: { auditRisk: 3, burnout: -2 } }],
+} as const satisfies Record<string, readonly [ExtraOption, ExtraOption]>;
+export type ExtraCallId = keyof typeof EXTRA_CALLS;
+export const EXTRA_CALL_IDS = Object.keys(EXTRA_CALLS) as ExtraCallId[];
+
+export interface ExtraCall {
+  id: ExtraCallId;
+  who: string;
+  text: string;
+  options: { label: string; reply: string; min: number; effects: Effects }[];
+}
+
+export const extraCall = (id: ExtraCallId): ExtraCall => ({
+  id,
+  who: t(`eri.${id}.who`),
+  text: t(`eri.${id}.text`),
+  options: ([0, 1] as const).map((i) => ({ ...EXTRA_CALLS[id][i], label: t(`eri.${id}.${i}.label`), reply: t(`eri.${id}.${i}.reply`) })),
+});
+
+/** Paarispäevade lisakõne: igas mängus oma järjekord, mängu jooksul ei kordu keegi. */
+export function todaysExtraCall(day: number, seed = 0): ExtraCall | undefined {
+  if (day % 2) return undefined;
+  const order = [...EXTRA_CALL_IDS].sort((a, b) => hash(`eri:${seed}:${a}`) - hash(`eri:${seed}:${b}`));
+  return extraCall(order[(day / 2 - 1) % order.length]);
+}
+
+/** Kes on täna kodus telefoni juures: paarituil päevil Kai, paarispäevil Mia; kui kodus on mure, siis ka see, kelle mure on. */
+export function homeContacts(day: number, f: GameState['family']): ('kai' | 'mia')[] {
+  const kai = day % 2 === 1 || f.cold > 0 || f.hungry > 0;
+  const mia = day % 2 === 0 || !!f.childSick;
+  return [...(kai ? (['kai'] as const) : []), ...(mia ? (['mia'] as const) : [])];
+}
+
+export const HOME_LINES = 15;
+const homeLine = (day: number) => Math.floor((day - 1) / 2) % HOME_LINES;
+export const kaiLine = (day: number): string => t(`outcall.kaiOk.${homeLine(day)}` as 'outcall.kaiOk.0');
+export const miaLine = (day: number): string => t(`outcall.miaOk.${homeLine(day)}` as 'outcall.miaOk.0');
+export const MAIE_EXTRAS = 10;
+export const maieExtra = (day: number): string => t(`outcall.maieExtra.${(day - 1) % MAIE_EXTRAS}` as 'outcall.maieExtra.0');
+export const PATIENT_LINES = 8;
+export const patientLine = (day: number, name: string): string =>
+  t(`outcall.patientReply.${(day - 1) % PATIENT_LINES}` as 'outcall.patientReply.0', { name });

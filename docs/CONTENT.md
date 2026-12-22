@@ -185,6 +185,10 @@ From day 8 (`WALK_IN_FROM_DAY` in `src/rules/session.ts`; the rule and memo are 
 - Walk-ins never no-show. Anyone still undecided at the end of the day is handled like any other waiting patient.
 - `npm run sim` has players who see every walk-in and who book every walk-in. `tests/walk-in.test.ts` checks the rules and the content.
 
+## The doctor's own calls
+
+Tapping the silent phone lists who can be called today (`DaySession.contacts`). Maie is always there; Kai is on odd days and Mia on even days, with a new line each time (`outcall.kaiOk.N`, `outcall.miaOk.N`); a patient helped today can be called back. On even days there is one more person from `EXTRA_CALLS` in `src/content/outcalls.ts` (texts `eri.<id>.*` in `content/outcalls.ts`): two answers, each with its own minutes and effect, neither better in every way. The save's seed sets the order and nobody repeats in a game.
+
 ## Investments (praksis ja kodu)
 
 In the evening the player can spend savings on the practice or the home: four of each, one purchase an evening, no returns. Rules and numbers are in `src/rules/investments.ts`, texts are `inv.<id>.*` in `ui.ts` (name, desc, pro, con, night).

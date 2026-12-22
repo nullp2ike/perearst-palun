@@ -24,7 +24,7 @@ const view = (ses: DaySession) =>
     s: ses.s, minute: ses.minute, closed: ses.closed, visitsClosed: ses.visitsClosed, result: ses.result, ringing: ses.ringing && { id: ses.ringing.call.caller, until: ses.ringing.until },
     queue: ses.queue.map((p) => p.id), inbox: ses.inbox.map((p) => p.id), seen: ses.seenToday.map((p) => p.id), walkIns: ses.walkInsWaiting, nextMessage: ses.nextMessageAt, nextWalkIn: ses.nextWalkInAt,
     current: ses.current?.id, message: ses.isMessage, hasInbox: ses.hasInbox, tools: (['vererohk', 'kraadiklaas', 'stetoskoop'] as Tool[]).map((x) => ses.hasUsedTool(x)), can: [ses.canAskFollowUp, ses.canAskAi, ses.canPersuade, ses.canTranslate, ses.canFetchPaperCard],
-    pending: ses.nextPendingCall()?.caller, out: (['maie', 'kai', 'mia'] as const).map((x) => ses.callable(x)),
+    pending: ses.nextPendingCall()?.caller, out: (['maie', 'kai', 'mia', 'eri'] as const).map((x) => ses.callable(x)),
   });
 
 /** Juhuslik arst: teeb laua taga kõike, mida nupud lubavad. `check` kutsutakse nii vaba laua kui ka pooleli visiidi ajal. */
@@ -43,6 +43,7 @@ function playRandomly(ses: DaySession, day: DayContent, seed: number, check: () 
     if (!ses.current) {
       check();
       if (ses.canReschedule && !rnd(9)) ses.reschedule(rnd(ses.queue.length));
+      if (!rnd(6)) ses.callOut('eri', rnd(2));
       if (!rnd(6)) ses.callOut((['maie', 'kai', 'mia'] as const)[rnd(3)]);
       if (ses.seenToday.length && !rnd(4)) ses.callOut('patsient', ses.seenToday[rnd(ses.seenToday.length)]);
       if (ses.walkInWaiting) ses.triage(rnd(2) ? 'vastu' : 'aeg');

@@ -1,6 +1,7 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
 import { perksOf, type Perks } from './doctors';
 import { sumOf } from './investments';
+import { homeContacts, kaiLine, maieExtra, miaLine, patientLine, todaysExtraCall, type ExtraCall } from '../content/outcalls';
 import type { ConditionId } from '../content/mentalHealth';
 import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply, RefusalReason } from '../content/types';
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
@@ -129,7 +130,7 @@ export type WalkInChoice = 'vastu' | 'aeg';
 
 
 /** Kellele arst saab ise helistada (kui telefon ei helise). */
-export type OutCallTo = 'maie' | 'kai' | 'mia' | 'patsient';
+export type OutCallTo = 'maie' | 'kai' | 'mia' | 'patsient' | 'eri';
 
 /** Arsti enda kõned: aeg mänguminutites ja mõju. Kodune kõne aitab vähe, aga pere mure teeb rohkem halba. */
 export const OUT_CALL = { nurseCost: 2, homeCost: 6, patientCost: 6, homeRelief: -1, homeWorry: 1, patientList: 1 };
@@ -903,17 +904,32 @@ export class DaySession {
   /** Kas sellele saab praegu helistada (igaühele üks kord päevas; patsiendile, kui täna keegi käis). */
   callable(to: OutCallTo): boolean {
     if (!this.canCallOut || this.calledOut.has(to)) return false;
+    if (to === 'eri') return !!this.extraCall;
     return to !== 'patsient' || this.seenToday.length > 0;
+  }
+
+  /** Tänane lisakõne (paarispäevadel): keegi, kellega tuleb midagi otsustada. */
+  get extraCall(): ExtraCall | undefined {
+    return todaysExtraCall(this.day.day, this.s.seed);
+  }
+
+  /** Kellele telefon täna helistada pakub. */
+  get contacts(): OutCallTo[] {
+    return ['maie', ...homeContacts(this.day.day, this.s.family), ...(this.extraCall ? (['eri'] as const) : []), ...(this.seenToday.length ? (['patsient'] as const) : [])];
   }
 
   /**
    * Arsti enda kõne. Maie ütleb, mis ootesaalis toimub; Kai ja Mia toovad natuke rahu (kui kodus on mure, teeb see
-   * hoopis rohkem muret); täna käinud patsient on üllatunud ja räägib sellest teistelegi (nimistu +1).
+   * hoopis rohkem muret); täna käinud patsient on üllatunud ja räägib sellest teistelegi (nimistu +1);
+   * lisakõnes (`eri`) on teine argument valitud vastuse number.
    * Tagastab vastuse teksti.
    */
-  callOut(to: OutCallTo, patient?: PatientCase): string | undefined {
+  callOut(to: OutCallTo, arg?: PatientCase | number): string | undefined {
     if (!this.callable(to)) return undefined;
+    const patient = typeof arg === 'object' ? arg : undefined;
     if (to === 'patsient' && (!patient || !this.seenToday.includes(patient))) return undefined;
+    const extra = to === 'eri' && typeof arg === 'number' ? this.extraCall?.options[arg] : undefined;
+    if (to === 'eri' && !extra) return undefined;
     this.calledOut.add(to);
     const f = this.s.family;
     let reply: string;
@@ -924,23 +940,28 @@ export class DaySession {
       const key = this.nurseAway
         ? this.hasInbox ? 'outcall.agencyReply' : 'outcall.agencyReplyNoMail'
         : this.hasInbox ? 'outcall.maieReply' : 'outcall.maieReplyNoMail';
-      reply = t(key, { n, mail: this.inbox.length });
+      reply = t(key, { n, mail: this.inbox.length, extra: maieExtra(this.day.day) });
       label = t(this.nurseAway ? 'desk.agencyNurse' : 'desk.nurse');
       this.spend(OUT_CALL.nurseCost);
     } else if (to === 'kai') {
       const worry = f.hungry > 0 || f.cold > 0;
-      reply = t(worry ? (f.cold > 0 ? 'outcall.kaiCold' : 'outcall.kaiHungry') : 'outcall.kaiOk');
+      reply = worry ? t(f.cold > 0 ? 'outcall.kaiCold' : 'outcall.kaiHungry') : kaiLine(this.day.day);
       label = t('outcall.kai');
       applyEffects(this.s, { burnout: worry ? OUT_CALL.homeWorry : OUT_CALL.homeRelief });
       this.spend(OUT_CALL.homeCost);
     } else if (to === 'mia') {
-      reply = t(f.childSick ? 'outcall.miaSick' : 'outcall.miaOk');
+      reply = f.childSick ? t('outcall.miaSick') : miaLine(this.day.day);
       label = t('outcall.mia');
       applyEffects(this.s, { burnout: f.childSick ? OUT_CALL.homeWorry : OUT_CALL.homeRelief });
       this.spend(OUT_CALL.homeCost);
+    } else if (extra) {
+      reply = extra.reply;
+      label = this.extraCall!.who;
+      applyEffects(this.s, extra.effects);
+      this.spend(extra.min);
     } else {
       const p = patient!;
-      reply = t('outcall.patientReply', { name: p.name.split(' ')[0] });
+      reply = patientLine(this.day.day, p.name.split(' ')[0]);
       label = p.name;
       applyEffects(this.s, { listSize: OUT_CALL.patientList });
       this.spend(OUT_CALL.patientCost);

@@ -529,10 +529,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     });
 
     /** Arsti enda kõne. Vastus jääb ka vestlusse, et seda saaks pärast toru ärapanekut (ja jätkates) lugeda. */
-    function callOut(to: OutCallTo, p?: PatientCase): string | undefined {
+    function callOut(to: OutCallTo, p?: PatientCase | number): string | undefined {
       const reply = ses.callOut(to, p);
       if (reply === undefined) return undefined;
-      say('süsteem', `☎ ${reply}`);
+      say('süsteem', `☎ ${to === 'eri' ? `${ses.extraCall!.who}: ` : ''}${reply}`);
       spent();
       return reply;
     }
@@ -541,16 +541,18 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     function dialOut() {
       const wasPaused = paused;
       paused = true;
-      const contacts: { to: OutCallTo; label: string; min: number }[] = [
+      const extra = ses.extraCall;
+      const all: { to: OutCallTo; label: string; min: number }[] = [
         { to: 'maie', label: t(maieLeft ? 'desk.agencyNurse' : 'desk.nurse'), min: OUT_CALL.nurseCost },
         { to: 'kai', label: t('outcall.kai'), min: OUT_CALL.homeCost },
         { to: 'mia', label: t('outcall.mia'), min: OUT_CALL.homeCost },
         { to: 'patsient', label: t('outcall.patient'), min: OUT_CALL.patientCost },
+        ...(extra ? [{ to: 'eri' as const, label: extra.who, min: Math.min(...extra.options.map((o) => o.min)) }] : []),
       ];
+      const contacts = ses.contacts.map((to) => all.find((c) => c.to === to)!);
       const list = () =>
         `<div class="call-opts out-list">${contacts
-          .filter((c) => c.to !== 'patsient' || ses.seenToday.length)
-          .map((c) => `<button class="btn out-pick" data-to="${c.to}" ${ses.callable(c.to) ? '' : 'disabled'}>${esc(c.label)} <small>· ${esc(ses.callable(c.to) ? t('outcall.cost', { min: c.min }) : t('outcall.done'))}</small></button>`)
+          .map((c) => `<button class="btn out-pick" data-to="${c.to}" ${ses.callable(c.to) ? '' : 'disabled'}>${esc(c.label)} <small>· ${esc(ses.callable(c.to) ? t(c.to === 'eri' ? 'outcall.costFrom' : 'outcall.cost', { min: c.min }) : t('outcall.done'))}</small></button>`)
           .join('')}<button class="btn btn-out-cancel">${esc(t('outcall.cancel'))}</button></div>`;
       const m = modal(scene, `<div class="call"><div class="call-head">☎ ${esc(t('outcall.title'))}</div><div class="out-body">${list()}</div></div>`, 'phone-modal');
       const body = m.box.querySelector<HTMLElement>('.out-body')!;
@@ -559,10 +561,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         m.close();
         paused = wasPaused;
       };
-      const talk = (to: OutCallTo, p?: PatientCase) => {
+      const talk = (to: OutCallTo, p?: PatientCase | number) => {
         const reply = callOut(to, p);
         if (reply === undefined) return close();
-        const voice = p ? voiceFor(p.name, p.look) : to === 'mia' ? voiceFor('Mia', { age: 'laps', sex: 'N' }) : to === 'maie' ? voiceFor('Maie', { age: 'kesk', sex: 'N' }) : voiceFor('Kai');
+        const voice = to === 'eri' ? voiceFor(extra!.who) : typeof p === 'object' ? voiceFor(p.name, p.look) : to === 'mia' ? voiceFor('Mia', { age: 'laps', sex: 'N' }) : to === 'maie' ? voiceFor('Maie', { age: 'kesk', sex: 'N' }) : voiceFor('Kai');
         babble(reply, { ...voice, phone: true });
         body.innerHTML = `<p class="call-reply">${esc(reply)}</p><div class="call-opts"><button class="btn btn-hang">${esc(t('desk.hangUp'))}</button></div>`;
         body.querySelector('.btn-hang')!.addEventListener('click', close);
@@ -572,6 +574,16 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         body.querySelectorAll<HTMLButtonElement>('.out-pick').forEach((b) =>
           b.addEventListener('click', () => {
             const to = b.dataset.to as OutCallTo;
+            if (to === 'eri') {
+              // Toru on võetud: siit tagasi ei saa, tuleb midagi vastata.
+              m.box.querySelector('.call-head')!.textContent = `☎ ${extra!.who}`;
+              babble(extra!.text, { ...voiceFor(extra!.who), phone: true });
+              body.innerHTML = `<p class="call-text">${esc(extra!.text)}</p><div class="call-opts">${extra!.options
+                .map((o, i) => `<button class="btn out-answer" data-i="${i}">${esc(o.label)} <small>· ${esc(t('outcall.cost', { min: o.min }))}</small></button>`)
+                .join('')}</div>`;
+              body.querySelectorAll<HTMLButtonElement>('.out-answer').forEach((x) => x.addEventListener('click', (e) => e.detail > 1 || talk('eri', Number(x.dataset.i))));
+              return;
+            }
             if (to !== 'patsient') return talk(to);
             body.innerHTML = `<p class="call-text">${esc(t('outcall.pickPatient'))}</p><div class="call-opts">${ses.seenToday
               .map((p, i) => `<button class="btn out-patient" data-i="${i}">${esc(p.name)} <small>· ${esc(p.wants)}</small></button>`)
@@ -1427,7 +1439,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         else if (name === 'persuade') {
           press(vacBox, '.btn-offer');
           press(vacBox, `.vo[data-i="${a}"]`);
-        } else if (name === 'callOut') callOut(a as OutCallTo, typeof b === 'number' ? ses.seenToday[b] : undefined);
+        } else if (name === 'callOut') callOut(a as OutCallTo, typeof b !== 'number' ? undefined : a === 'eri' ? b : ses.seenToday[b]);
         else if (name === 'pickUp') {
           const call = ses.pickUp();
           if (!call) continue;

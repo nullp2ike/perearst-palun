@@ -42,8 +42,9 @@ import { altLate } from './content/altLate';
 import { altForeign } from './content/altForeign';
 import { sameDay } from './content/sameDay';
 import { messages } from './content/messages';
+import { outcalls } from './content/outcalls';
 import { ui } from './ui';
 import { art } from './art';
 
 /** English. Every Estonian key must be here too (`Translations`). */
-export const en: Translations = { ...ui, ...art, ...ref, ...mh, ...endings, ...arcsEn, ...maieEn, ...hearingEn, ...auditEn, ...d1, ...d2, ...d3, ...d4, ...d5, ...d6, ...d7, ...d8, ...d9, ...d10, ...d11, ...d12, ...d13, ...d14, ...d15, ...d16, ...d17, ...d18, ...d19, ...d20, ...d21, ...d22, ...d23, ...d24, ...d25, ...d26, ...d27, ...d28, ...d29, ...d30, ...altEarly, ...altMid, ...altLate, ...altForeign, ...sameDay, ...messages };
+export const en: Translations = { ...ui, ...art, ...ref, ...mh, ...endings, ...arcsEn, ...maieEn, ...hearingEn, ...auditEn, ...d1, ...d2, ...d3, ...d4, ...d5, ...d6, ...d7, ...d8, ...d9, ...d10, ...d11, ...d12, ...d13, ...d14, ...d15, ...d16, ...d17, ...d18, ...d19, ...d20, ...d21, ...d22, ...d23, ...d24, ...d25, ...d26, ...d27, ...d28, ...d29, ...d30, ...altEarly, ...altMid, ...altLate, ...altForeign, ...sameDay, ...messages, ...outcalls };
