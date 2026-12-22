@@ -27,13 +27,6 @@ describe('tööpäev (DaySession)', () => {
     expect(ses.calls).toHaveLength(0);
   });
 
-  it('korduv tegelane on teisel korral tuttav', () => {
-    const s = newGame();
-    const p = patient({ recurring: true });
-    expect(new DaySession(s, day({ patients: [p] })).next()!.returning).toBe(false);
-    expect(new DaySession(s, day({ patients: [p] })).next()!.returning).toBe(true);
-  });
-
   it('lisaküsimus: piiratud arv, võtab aega ja rakendab mõju', () => {
     const s = newGame();
     const fus = [

@@ -87,16 +87,18 @@ describe('vabale ajale tulijad: reeglid', () => {
     s.day = day.day;
     const ses = new DaySession(s, day);
     const added: PatientCase[] = [];
+    const offers: number[] = [];
     for (let guard = 0; guard < 40; guard++) {
-      const p = ses.offerFreeSlot();
-      if (p) added.push(p);
+      const now = ses.offerFreeSlot();
+      offers.push(now.length);
+      added.push(...now);
       if (!ses.canCallNext) break;
       if (ses.takeNoShow()) continue;
       const { patient } = ses.next()!;
       ses.advance(perPatient);
       ses.decide(patient.correct[0], patient.diagnosis);
     }
-    return { s, ses, added };
+    return { s, ses, added, offers };
   }
 
   it('kiire arst saab vabale ajale lisapatsiente, aeglane mitte', () => {
@@ -115,7 +117,23 @@ describe('vabale ajale tulijad: reeglid', () => {
     ses.advance(5);
     ses.decide(patient.correct[0]);
     expect(ses.queue.length).toBeGreaterThan(SAME_DAY.waiting);
-    expect(ses.offerFreeSlot()).toBeUndefined();
+    expect(ses.offerFreeSlot()).toEqual([]);
+  });
+
+  it('kui aega on palju, kutsub Maie korraga mitu, aga mitte rohkem kui mahub', () => {
+    expect(Math.max(...playDay(DAYS[0], 20).offers)).toBeGreaterThan(1);
+    for (const day of WORK_DAYS)
+      for (const per of [10, 30, 50]) {
+        const ses = new DaySession(Object.assign(newGame(1), { day: day.day }), { ...day, patients: day.patients.slice(0, 1).map((p) => ({ ...p, walkIn: undefined, remote: undefined })), alternates: [], calls: [] });
+        if (!ses.canCallNext || ses.takeNoShow()) continue;
+        ses.next();
+        ses.advance(per);
+        ses.decide('keeldu');
+        const at = ses.minute;
+        const added = ses.offerFreeSlot().length;
+        expect(at + added * Math.max(SAME_DAY.minutes, at * SAME_DAY.margin)).toBeLessThanOrEqual(ses.visitsEnd);
+        expect(added).toBeLessThanOrEqual(SAME_DAY.max);
+      }
   });
 
   it('päeva lõpuks ootama jäänud vabale ajale kutsutu ei too trahvi ega uut aega', () => {

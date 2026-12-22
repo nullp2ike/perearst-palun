@@ -122,14 +122,6 @@ describe('vigade otsingu parandused', () => {
     expect(s.month.prevention).toBe(1);
   });
 
-  it('korduv tegelane on tuttav juba esimesel tagasitulekul', () => {
-    const back = all.find(({ p }) => p.recurring && all.some((x) => x.p.name === p.name && !x.p.recurring && x.day.day < all.find((y) => y.p === p)!.day.day))!;
-    const first = all.find((x) => x.p.name === back.p.name && !x.p.recurring)!;
-    const s = newGame(0);
-    seatOnly(s, first.p.id);
-    expect(seatOnly(s, back.p.id).arrival.returning).toBe(true);
-  });
-
   it('kõne peale lahkudes ei korra laua taga olnud patsient homme saabumise mõju ega kinki', () => {
     const day = DAYS.find((d) => d.calls?.some((c) => c.options.some((o) => o.endsDay)) && d.day >= 4)!;
     const call = day.calls!.find((c) => c.options.some((o) => o.endsDay))!;

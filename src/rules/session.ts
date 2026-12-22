@@ -501,28 +501,27 @@ export class DaySession {
   }
 
   /**
-   * Arst on graafikust ees: Maie kutsub vabale ajale hommikul helistanu (lisab ta järjekorra lõppu). Ainult siis, kui
-   * ootesaalis on kuni `SAME_DAY.waiting` inimest ja iga ootaja ja uue tulija jaoks jääb vastuvõtuaega arsti tänase tempo järgi (vähemalt `SAME_DAY.minutes`) ja
+   * Arst on graafikust ees: Maie kutsub vabale ajale korraga nii mitu hommikul helistanut, kui aega jätkub (järjekorra lõppu).
+   * Ainult siis, kui ootesaalis on kuni `SAME_DAY.waiting` inimest ja iga ootaja ja uue tulija jaoks jääb vastuvõtuaega arsti tänase tempo järgi (vähemalt `SAME_DAY.minutes`) ja
    * arvutitöö päeval jõuab ka kirjad enne nelja.
-   * Laud ja simulaator küsivad seda, kui laud vabaneb. Tagastab lisatud patsiendi.
+   * Laud ja simulaator küsivad seda, kui laud vabaneb. Tagastab lisatud patsiendid.
    */
-  offerFreeSlot(): PatientCase | undefined {
-    if (this.current || this.visitsClosed || this.leftEarly || !this.sameDay.length) return undefined;
+  offerFreeSlot(): PatientCase[] {
+    if (this.current || this.visitsClosed || this.leftEarly || !this.sameDay.length) return [];
     // Arsti tänane tempo: aeglasem arst ei saa lisapatsienti, kes jääks talle üle kella nelja.
-    if (!this.result.seen) return undefined;
+    if (!this.result.seen) return [];
     const pace = Math.max(SAME_DAY.minutes, (this.minute / this.result.seen) * SAME_DAY.margin);
     const waiting = this.queue.length + this.waitingWalkIns.length + this.comingWalkIns.length;
     // Maie kutsub juurde alles siis, kui ootesaal hakkab tühjaks jääma (hommikune kiire algus ei loe).
-    if (waiting > SAME_DAY.waiting) return undefined;
-    const visits = waiting + 1;
+    if (waiting > SAME_DAY.waiting) return [];
     const messages = this.inbox.length + this.comingMessages.length;
-    const need = pace * visits;
-    if (this.visitsEnd - this.minute < need || this.dayLength - this.minute < need + SAME_DAY.messageMinutes * messages) return undefined;
-    const p = this.sameDay.shift()!;
-    this.queue.push(p);
-    this.extras.add(p.id);
-    this.result.sameDay = (this.result.sameDay ?? 0) + 1;
-    return p;
+    const time = Math.min(this.visitsEnd - this.minute, this.dayLength - this.minute - SAME_DAY.messageMinutes * messages);
+    const added = this.sameDay.splice(0, Math.max(0, Math.floor(time / pace) - waiting));
+    if (!added.length) return [];
+    this.queue.push(...added);
+    for (const p of added) this.extras.add(p.id);
+    this.result.sameDay = (this.result.sameDay ?? 0) + added.length;
+    return added;
   }
 
   /** Vabale ajale kutsutu (temale ei ole aega lubatud: kui täna ei jõua, leiab Maie talle aja ilma trahvita). */
@@ -544,8 +543,8 @@ export class DaySession {
     return a;
   }
 
-  /** Kutsub järgmise patsiendi. `returning`: korduv tegelane, keda mängija on varem näinud. */
-  next(): { patient: PatientCase; returning: boolean } | undefined {
+  /** Kutsub järgmise patsiendi. Et ta on varem käinud, peab mängija ise mäletama: laud seda ei ütle. */
+  next(): { patient: PatientCase } | undefined {
     if (!this.canCallNext) return undefined;
     // Tühja kapi korral on vaktsiinile tulnud riskirühma patsiendi õige otsus ootenimekiri.
     const booked = this.queue.shift()!;
@@ -553,11 +552,10 @@ export class DaySession {
     this.resetDesk(p);
     this.waitlist = p !== booked;
     const seenKey = `nahtud:${p.name}`;
-    const returning = !!p.recurring && this.s.flags.includes(seenKey);
-    // Esimene visiit jätab jälje alati: korduvad visiidid (`recurring`) tunnevad patsiendi siis ära.
+    // Selle järgi ei tule sama nimega inimene vabale ajale (src/rules/sameDay.ts).
     if (!this.s.flags.includes(seenKey)) this.s.flags.push(seenKey);
     applyEffects(this.s, p.onArrive);
-    return { patient: p, returning };
+    return { patient: p };
   }
 
   /** Uus patsient või kiri laual: eelmise visiidi olek maha. */

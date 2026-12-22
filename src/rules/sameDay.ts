@@ -1,4 +1,4 @@
-// Vabad ajad: kui arst jõuab graafikust ette, kutsub Maie sisse hommikul helistanu, kes ootas vaba aega.
+// Vabad ajad: kui arst jõuab graafikust ette, kutsub Maie korraga sisse nii mitu vaba aega ootavat hommikul helistanut, kui mahub.
 // Päeva koormus kasvab nii mängija tempoga: kiire arst saab rohkem patsiente, aeglane ei saa ühtegi lisa.
 // Tulijad on src/content/sameDay.ts; laud ja simulaator küsivad `DaySession.offerFreeSlot()` iga patsiendi järel.
 import { fillerCase } from '../content/sameDay';

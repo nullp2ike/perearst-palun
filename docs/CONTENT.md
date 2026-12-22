@@ -45,7 +45,7 @@ New rules appear under „Täna uus" on their day by themselves. If the rule has
    A discrepancy is confessed only after the right decision, and only if the
    doctor saw both facts (an exam fact needs that tool, a follow-up fact needs
    that question), so `onFound` rewards checking and deciding well.
-   Set `recurring: true` so returning visits get the „🔁 Tuttav" badge.
+   Set `recurring: true` on returning visits (they are never no-shows). The desk does not say that a patient has been before: remembering is the player's skill.
    A `bribe` also needs `icon` (an emoji: the gift stays on the desk for the rest of the day once accepted) and `remark` (what the next ordinary patient says on seeing it; written by someone who doesn't know who brought it). `tests/gifts.test.ts` checks both.
 4. Optional: `calls` (with `day` and usually `ifFlag`), `notes` (an evening
    message shown once when a flag is set).
@@ -179,9 +179,9 @@ From day 8 (`WALK_IN_FROM_DAY` in `src/rules/session.ts`; the rule and memo are 
 
 ## Same-day callers (vabad ajad)
 
-The booked queue is sized for a careful doctor. A quick one used to finish day 1 four hours early, so when the doctor gets ahead of schedule, nurse Maie calls in someone who phoned that morning hoping for a free slot (`src/rules/sameDay.ts`). The desk and the simulator ask `DaySession.offerFreeSlot()` whenever the desk is free.
+The booked queue is sized for a careful doctor. A quick one used to finish day 1 four hours early, so when the doctor gets ahead of schedule, nurse Maie calls in as many people as fit, all at once, from those who phoned that morning hoping for a free slot (`src/rules/sameDay.ts`). The desk and the simulator ask `DaySession.offerFreeSlot()` whenever the desk is free.
 
-- **When:** at most `SAME_DAY.waiting` (1) person left in the waiting room (walk-ins still due count), and enough consulting time left for everyone waiting plus the newcomer at the doctor's own pace today: minutes so far per patient seen × `margin` (1.2), at least `minutes` (45) each. On inbox days the open and coming messages must also fit before 16:00 (`messageMinutes`, 25 each), so a same-day caller never pushes the inbox into overtime. Up to `max` (6) a day; none on Calm pace or on a short day (day 30).
+- **When:** at most `SAME_DAY.waiting` (1) person left in the waiting room (walk-ins still due count), and enough consulting time left for everyone waiting plus each newcomer at the doctor's own pace today: minutes so far per patient seen × `margin` (1.2), at least `minutes` (45) each. On inbox days the open and coming messages must also fit before 16:00 (`messageMinutes`, 25 each), so a same-day caller never pushes the inbox into overtime. Up to `max` (6) a day; none on Calm pace or on a short day (day 30).
 - **Who:** routine sick-note visits that the save's seed assembles from parts (`src/content/sameDay.ts`, text in `src/i18n/{et,en}/content/sameDay.ts`, keys `vaba.*`): half genuinely ill with a cough (APPROVE, „Viirusnakkus": fever or a red throat without coating, clear lungs, so never strep), a quarter asking for a sick note in a relative's name (REFUSE: half say so, half don't and the papers show it), a quarter with a reason that isn't an illness (REFUSE, diagnosis „Terve"). Only day 1 rules decide them, so they stay right on every day; from day 2 the request starts on the visit day like every other. A correct same-day sick note adds 1 to the list (word of mouth, like a message answered remotely).
 - **Names** come from `FILLER_NAMES` (as many women as men): first names and surnames used nowhere else in the content (`tests/sameDay.test.ts` checks). Within a game nobody comes twice, and a first name doesn't repeat until all have been used.
 - **Faces and voices** are random: paleness doesn't depend on being ill, and the mood is the default, so neither gives away the check. Follow-up questions follow from what they said and rotate, so the helpful one isn't always first.

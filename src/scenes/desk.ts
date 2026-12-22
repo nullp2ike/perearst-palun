@@ -846,13 +846,14 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       );
     }
 
-    /** Laud vabanes: kui arst on graafikust ees, kutsub Maie vabale ajale hommikul helistanu (src/rules/sameDay.ts). */
+    /** Laud vabanes: kui arst on graafikust ees, kutsub Maie vabale ajale hommikul helistanuid (src/rules/sameDay.ts). */
     function freeSlot(): boolean {
       if (current || busy || finished) return false;
-      const p = ses.offerFreeSlot();
-      if (!p) return false;
+      const added = ses.offerFreeSlot();
+      if (!added.length) return false;
+      const key = added.length > 1 ? (maieLeft ? 'sameDay.addedManyAgency' : 'sameDay.addedMany') : maieLeft ? 'sameDay.addedAgency' : 'sameDay.added';
       newTurn();
-      say('maie', t(maieLeft ? 'sameDay.addedAgency' : 'sameDay.added', { name: p.name }));
+      say('maie', t(key, { name: added[0].name, n: added.length }));
       hud();
       return true;
     }
@@ -889,9 +890,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       portrait.innerHTML = patientSvg(current.look, { mood: moodOf(current), animate: true });
       portrait.classList.remove('leave');
       portrait.classList.add('enter');
-      const { returning } = arrival;
       const rebooked = ses.waitedDays(current) > 0;
-      nameplate.innerHTML = `${current.walkIn ? `<span class="badge-walkin">${esc(t('walkin.badge'))}</span> ` : ''}${rebooked ? `<span class="badge-walkin">${esc(t('reschedule.badge'))}</span> ` : ''}${returning ? `<span class="badge-return">${esc(t('desk.returning'))}</span> ` : ''}${esc(current.companion ? t('desk.withCompanion', { name: current.name, companion: current.companion, wants: current.wants }) : t('desk.wants', { name: current.name, wants: current.wants }))}${foreignLanguage(current) ? ` <span class="badge-lang">${esc(t(`desk.lang.${current.language!}`))}</span>` : ''}`;
+      nameplate.innerHTML = `${current.walkIn ? `<span class="badge-walkin">${esc(t('walkin.badge'))}</span> ` : ''}${rebooked ? `<span class="badge-walkin">${esc(t('reschedule.badge'))}</span> ` : ''}${esc(current.companion ? t('desk.withCompanion', { name: current.name, companion: current.companion, wants: current.wants }) : t('desk.wants', { name: current.name, wants: current.wants }))}${foreignLanguage(current) ? ` <span class="badge-lang">${esc(t(`desk.lang.${current.language!}`))}</span>` : ''}`;
       dialog.innerHTML = '';
       dialog.classList.remove('translated');
       hud();

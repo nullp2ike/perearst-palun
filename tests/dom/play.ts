@@ -210,6 +210,8 @@ export async function playDesk(
     wait(1800);
     const c = seated(day, seen, s, extra);
     seen.add(c);
+    // Et patsient on varem käinud, peab mängija ise mäletama.
+    expect($('.nameplate .badge-return'), `${c.id}: sildita`).toBeNull();
     const message = !!root.querySelector('.at-computer');
     expect(message, `${c.id}: kiri või visiit`).toBe(!!c.remote && !$('.nameplate')!.textContent!.includes(t('reschedule.badge')));
     translate(c);
