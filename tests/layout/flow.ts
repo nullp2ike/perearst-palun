@@ -92,7 +92,7 @@ export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, 
     await drive(page, '.desk-scene', NEXT_DAY);
     // Üks patsient otsustatud, teine laua taga pooleli.
     await drive(page, '.stamp:not(:disabled)', ['.btn-next']);
-    await drive(page, '.btn-next:not(:disabled)', ['.stamp-keeldu']);
+    await drive(page, '.btn-next:not(:disabled)', ['.dx-pick', '.stamp-keeldu']);
     await drive(page, '.stamp:not(:disabled)', ['.btn-next']);
     await page.waitForSelector('.doc');
     const view = () =>
@@ -118,7 +118,7 @@ export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, 
     expect(after).toEqual(before);
     expect(now - kell, 'kell jätkub samast hetkest').toBeGreaterThanOrEqual(0);
     expect(now - kell, 'kell jätkub samast hetkest').toBeLessThan(5);
-    await drive(page, '.btn-next:not(:disabled)', ['.stamp-keeldu']);
+    await drive(page, '.btn-next:not(:disabled)', ['.dx-pick', '.stamp-keeldu']);
   });
 
   flow('laud → õhtu → järgmine hommik; õhtul uuesti laadides ei mängita päeva uuesti', async (page, base) => {

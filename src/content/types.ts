@@ -30,6 +30,9 @@ export type Mood = 'rahulik' | 'roomus' | 'haige' | 'arev' | 'vihane' | 'kurb';
 /** Keel, mida patsient räägib, kui see pole eesti keel. */
 export type Language = 'vene' | 'inglise' | 'ukraina' | 'soome' | 'lati' | 'turgi' | 'prantsuse' | 'hispaania' | 'urdu' | 'bengali' | 'vietnami';
 
+/** Miks arst keeldus (vt content/refusals.ts). */
+export type RefusalReason = 'terve' | 'paberid' | 'tingimus' | 'ohtlik' | 'teine' | 'tolk';
+
 /** Effektid ressurssidele (deltad). */
 export interface Effects {
   money?: number;
@@ -227,6 +230,8 @@ export interface PatientCase {
   followUps?: FollowUp[];
   /** Õiged otsused: suvaline neist on õige. */
   correct: Stamp[];
+  /** Keeldumise õiged põhjused, kui juhtumit pole loendis `REFUSALS` (vabale ajale tulijad). */
+  refusal?: RefusalReason[];
   /** Kui nõutakse diagnoosi (päev 3+). */
   diagnosis?: Diagnosis;
   /** Läbivaatus, mis otsust auditil toetab (kui automaatne valik ei sobi, nt tulemusel pole fakti). */

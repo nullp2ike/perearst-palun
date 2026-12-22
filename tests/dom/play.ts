@@ -3,6 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DAYS } from '../../src/content/days';
 import type { DayContent, PatientCase } from '../../src/content/types';
+import { refusalChoices, refusalReasons } from '../../src/content/refusals';
 import { NO_INTERPRETER } from '../../src/content/helpers';
 import { allCases, todaysCases, withAllAlternates } from '../../src/rules/alternates';
 import { sameDayPool } from '../../src/rules/sameDay';
@@ -116,6 +117,15 @@ export function askBestFollowUp(c: PatientCase) {
 
 /** Templi järel küsib laud diagnoosi ainult haige inimese otsusel (mitte keeldumisel, e-konsultatsioonil ega paberil). */
 export function pickDx(day: DayContent, c: PatientCase, choice: string) {
+  if (choice === 'keeldu') {
+    // Põhjust küsitakse iga keeldumise järel, välja arvatud vaktsiini ootenimekiri.
+    const reasons = [...root.querySelectorAll<HTMLButtonElement>('.dx-refusal .dx-pick')];
+    if (c.vaccine && !reasons.length) return;
+    expect(reasons.map((b) => b.dataset.dx), `${c.id}: keeldumise põhjused`).toEqual(refusalChoices(day.day));
+    const right = refusalReasons(c)[0] ?? 'terve';
+    reasons.find((b) => b.dataset.dx === right)!.click();
+    return;
+  }
   const picker = $('.dx-modal');
   const needed = !!(day.diagnosis && c.diagnosis && choice !== 'keeldu' && choice !== 'ekonsult');
   expect(!!picker, `${c.id}: diagnoosi valik pärast templit ${choice}`).toBe(needed);

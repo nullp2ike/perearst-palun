@@ -1,4 +1,6 @@
 // Story map: an overview of the game's content, generated from the same data the game uses.
+import { REFUSAL_FROM_DAY, REFUSAL_LABEL, refusalReasons, REFUSALS } from '../content/refusals';
+import { REFUSAL_RISK } from '../rules/session';
 import { fmtClock } from '../ui';
 import './report.css';
 import { patientSvg } from '../art/patient';
@@ -54,6 +56,9 @@ const TOPIC: Record<CounselTopic, string> = { vaktsiin: 'flu vaccine', suitsetam
   /** Phone layout: label each cell with its column header. */
   const labelCells = (table: HTMLElement) =>
     table.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => ((td as HTMLElement).dataset.l = table.querySelectorAll('th')[i]?.textContent ?? '')));
+
+/** Õiged keeldumispõhjused (esimene on peamine). */
+const refusalNote = (c: PatientCase) => (c.correct.includes('keeldu') ? `<small>why: ${refusalReasons(c).map((r) => esc(REFUSAL_LABEL[r])).join(' / ')}</small>` : '');
 
 const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English', ukraina: 'Ukrainian', soome: 'Finnish', lati: 'Latvian', turgi: 'Turkish', prantsuse: 'French', hispaania: 'Spanish', urdu: 'Urdu (no interpreter)', bengali: 'Bengali (no interpreter)', vietnami: 'Vietnamese (no interpreter)' };
 
@@ -176,7 +181,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       <div class="vh">${face(c)}<div><b>${esc(c.id)}</b>${c.companion ? `<small>with ${esc(c.companion)}</small>` : ''}${c.language ? `<small>speaks ${LANGUAGE[c.language]}</small>` : ''}</div></div>
       ${cond}
       <p class="want">${esc(c.wants)}</p>
-      <div class="correct">${c.correct.map(stampChip).join('')}${c.diagnosis ? `<span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</div>
+      <div class="correct">${c.correct.map(stampChip).join('')}${c.diagnosis ? `<span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}${refusalNote(c)}</div>
       ${outcomes(c)}
       ${fuList(c)}
     </article>`;
@@ -284,7 +289,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       c.exam ? Object.keys(c.exam).map((t) => TOOL_LABEL[t as keyof typeof TOOL_LABEL].icon).join('') : '',
       c.bribe ? 'bribe' : '',
     ].filter(Boolean).join(' · ');
-    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}${replaces ? ' 🔀' : ''}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}${c.language ? `, speaks ${LANGUAGE[c.language]}` : ''}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.correct.includes('saatekiri') ? `<small>${{ uuring: 'test, from the fund', eriarst: 'specialist, free', vaimne: 'mental health nurse / psychologist, free' }[referralKind(c)]}</small>` : ''}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}</td><td>${checks}</td><td>${fuList(c)}</td><td>${note}</td><td>${outcomes(c)}</td></tr>`;
+    return `<tr class="${cond ? 'iff' : ''}"><td>D${day} · ${slot}${replaces ? ' 🔀' : ''}</td><td><div class="pc">${face(c)}<div><b>${esc(c.name)}</b><small>${sexLabel[c.look.sex]}, ${ageLabel[c.look.age]}${c.language ? `, speaks ${LANGUAGE[c.language]}` : ''}</small></div></div></td><td>${arc ? esc(arc.who) : ''}</td><td>${esc(c.wants)}</td><td>${c.correct.map(stampChip).join('')}${c.correct.includes('saatekiri') ? `<small>${{ uuring: 'test, from the fund', eriarst: 'specialist, free', vaimne: 'mental health nurse / psychologist, free' }[referralKind(c)]}</small>` : ''}${c.diagnosis ? `<br><span class="dx">${esc(DIAGNOSIS_LABEL[c.diagnosis])}</span>` : ''}${refusalNote(c)}</td><td>${checks}</td><td>${fuList(c)}</td><td>${note}</td><td>${outcomes(c)}</td></tr>`;
   };
   const renderCases = () => {
     const day = ($('fDay') as HTMLSelectElement).value;
@@ -421,6 +426,12 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['Fixed per game', 'picked from the save\'s seed, so a reload changes nothing'],
       ...REASONS.filter((x) => x.effects).map((x) => [Object.entries(x.effects!).map(([k, v]) => `${k === 'listSize' ? 'List' : 'Burnout'} ${Number(v) < 0 ? '−' : '+'}${Math.abs(Number(v))}`).join(', '), `„${x.text}"`] as [string, string]),
       ['No effect', `${REASONS.filter((x) => !x.effects).length} other reasons`],
+    ]],
+    ['Reasons for refusing', [
+      ['When', 'after every REFUSE, right or wrong (asking only after a right one would give the answer away). Not asked when an entitled patient goes on the vaccine waiting list'],
+      ['Choices', (Object.keys(REFUSAL_FROM_DAY) as (keyof typeof REFUSAL_FROM_DAY)[]).map((r) => `${REFUSAL_LABEL[r]} (from day ${REFUSAL_FROM_DAY[r]})`).join(' · ')],
+      ['Wrong reason', `the refusal still counts as correct, no fine, audit risk +${REFUSAL_RISK}; the evening events explain the right reason`],
+      ['Several right answers', `${Object.values(REFUSALS).filter((x) => x.length > 1).length} of ${Object.keys(REFUSALS).length} refusals accept more than one reason`],
     ]],
     ['Shuffled patients', [
       ['What', `${altCases.length} alternate patients, one or two on each day from day 2 except day ${DAYS.find((d) => d.day > 1 && !d.alternates?.length)?.day ?? '—'} (no side characters there)`],

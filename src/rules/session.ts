@@ -1,7 +1,8 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
 import type { ConditionId } from '../content/mentalHealth';
-import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply } from '../content/types';
+import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply, RefusalReason } from '../content/types';
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
+import { REFUSAL_LABEL, refusalReasons } from '../content/refusals';
 import { foreignLanguage, NO_INTERPRETER } from '../content/helpers';
 import { t } from '../i18n';
 import { addPrevention, addTrust, applyEffects, type GameState } from '../state/gameState';
@@ -47,6 +48,9 @@ export const UNSEEN_PENALTY = -10;
 export const WALK_IN_FROM_DAY = 8;
 /** Uuring üle uuringufondi: Tervisekassa maksab väiksema koefitsiendiga, ülejäänu (see osa) maksab praksis ise. Päris koefitsienti allikad ei nimeta; veerand hoiab tasakaalu nagu enne. */
 export const OVER_FUND_SHARE = 0.25;
+
+/** Õige keeldumine, aga vale põhjus: trahvi pole, aga audiitor loeb pabereid. */
+export const REFUSAL_RISK = 2;
 
 /** Kes tõlgib: Maie oskab vene keelt, inglise keelt oskab ta lapselaps, asendusõe ajal aitab tõlketelefon. */
 export type Translator = 'maie' | 'lapselaps' | 'telefon' | 'puudub';
@@ -959,7 +963,12 @@ export class DaySession {
   }
 
   /** Templi löömine: hinnang, mõjud, tasu, uuringufond ja trahv. */
-  decide(stamp: Stamp, diagnosis?: Diagnosis): DecideResult {
+  /** Kas KEELDU vajab põhjust. Tühja kapi ajal läheb riskirühma patsient ootenimekirja: see pole keeldumine. */
+  get needsRefusal(): boolean {
+    return !this.waitlist;
+  }
+
+  decide(stamp: Stamp, diagnosis?: Diagnosis, refusal?: RefusalReason): DecideResult {
     const c = this.current;
     if (!c) throw new Error('decide(): laua taga pole kedagi (arst võis kõne peale lahkuda)');
     const message = this.message;
@@ -968,6 +977,12 @@ export class DaySession {
     if (message && stamp === 'vastuvott' && canInvite(message)) return this.invite(message);
     const verdict = evaluate(c, { stamp, diagnosis, tools: [...this.usedTools] }, this.day.diagnosis);
     verdict.effects.forEach((fx) => applyEffects(this.s, fx));
+    // Põhjuseta otsus (vana salvestus) jääb kontrollimata.
+    const reasons = stamp === 'keeldu' && verdict.correct && refusal && this.needsRefusal ? refusalReasons(c) : [];
+    if (reasons.length && !reasons.includes(refusal!)) {
+      applyEffects(this.s, { auditRisk: REFUSAL_RISK });
+      this.result.log.push(t('refusal.wrongLog', { name: c.name, picked: REFUSAL_LABEL[refusal!], right: REFUSAL_LABEL[reasons[0]], risk: REFUSAL_RISK }));
+    }
     if (message) this.result.answered = (this.result.answered ?? 0) + 1;
     if (message && verdict.correct) {
       this.result.answeredRight = (this.result.answeredRight ?? 0) + 1;
@@ -998,7 +1013,7 @@ export class DaySession {
       applyEffects(this.s, { flag: AI_BLIND_FLAG });
       this.result.log.push(t('ai.followedLog', { name: c.name }));
     }
-    this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, correct: verdict.correct, overBudget, bribe: this.bribed, ...(message ? { remote: true as const } : {}), ...(verdict.untested ? { untested: true as const } : {}), ...(this.waitlist ? { emptyCabinet: true as const } : {}) });
+    this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, ...(stamp === 'keeldu' && refusal ? { refusal } : {}), correct: verdict.correct, overBudget, bribe: this.bribed, ...(message ? { remote: true as const } : {}), ...(verdict.untested ? { untested: true as const } : {}), ...(this.waitlist ? { emptyCabinet: true as const } : {}) });
     this.bribed = false;
     // Tagasi helistada saab ainult neile, keda aidati: keeldutud, kiirabiga saadetud või valesti otsustatud patsient ei täna.
     if (!message && verdict.correct && stamp !== 'keeldu' && stamp !== 'kiirabi') this.seenToday.push(c);

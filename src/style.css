@@ -299,6 +299,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .dx-head { font-weight: 800; font-size: 18px; margin-bottom: 12px; }
 .dx-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
 .dx-pick { text-align: left; }
+.dx-pick small { display: block; font-weight: 400; font-size: 12px; margin-top: 2px; }
 .shake { animation: shake .4s; outline: 3px solid var(--red); }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 

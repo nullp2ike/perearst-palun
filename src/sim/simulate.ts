@@ -1,9 +1,11 @@
 // Mängu simulaator: mängib kõik päevad läbi ilma kasutajaliideseta, samade reeglitega nagu laud.
 // Kasutus: `npm run sim` (tabelid) ja tests/balance.test.ts (tasakaalu piirid).
+import { refusalChoices, refusalReasons } from '../content/refusals';
+import { hash } from '../rules/hash';
 import { FLU_NEGATIVE } from '../content/reference';
 import { DAYS } from '../content/days';
 import { resolveFates } from '../content/fates';
-import type { Diagnosis, FollowUp, Hesitancy, PatientCase, PhoneCall, ResistanceAction, Stamp } from '../content/types';
+import type { Diagnosis, FollowUp, Hesitancy, PatientCase, PhoneCall, ResistanceAction, Stamp, RefusalReason } from '../content/types';
 import { checkEnding, type EveningChoice } from '../rules/economy';
 import { availableActions, eveningHours, settleEvening, takeEveningNotes } from '../rules/evening';
 import { applyAudit, AuditSession, needsAudit, type AuditResult } from '../rules/audit';
@@ -33,6 +35,8 @@ export interface Strategy {
   thinkSec: number;
   stamp: (c: PatientCase, day: number, rng: Rng) => Stamp;
   diagnosis: (c: PatientCase, rng: Rng) => Diagnosis | undefined;
+  /** Keeldumise põhjus (vaikimisi õige). */
+  refusal?: (c: PatientCase, day: number) => RefusalReason;
   /** Kasutab tõlget ja uurimisvahendeid. */
   checks: boolean;
   followUp: (fus: FollowUp[], rng: Rng) => number | undefined;
@@ -91,6 +95,9 @@ export const rightTriage = (c: PatientCase): WalkInChoice => (c.walkIn?.sameDay 
 export type AuditPolicy = 'honest' | 'admit' | 'lie';
 
 /** Mängib Tervisekassa auditi läbi ja rakendab tulemuse. */
+/** Õige keeldumispõhjus; vale keeldumise juures loeb arst patsiendi terveks. */
+export const rightRefusal = (c: PatientCase): RefusalReason => refusalReasons(c)[0] ?? 'terve';
+
 export function simulateAudit(s: GameState, policy: AuditPolicy = 'honest'): AuditResult {
   const ses = new AuditSession(s);
   while (!ses.done) {
@@ -203,7 +210,8 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     }
     if (!ses.current) return undefined;
     const speed = ses.clockSpeed;
-    const { verdict, confessions = [] } = ses.decide(stamp, dx);
+    const refusal = stamp === 'keeldu' && ses.needsRefusal ? (st.refusal ?? rightRefusal)(c, day.day) : undefined;
+    const { verdict, confessions = [] } = ses.decide(stamp, dx, refusal);
     // Laua animatsioonid (saabumine ~0,5 s, tempel ja lahkumine 1,55 s, iga tunnistus 1,8 s) võtavad ka mänguaega.
     onEvents(ses.advance((ANIMATION_SEC + confessions.length * CONFESSION_SEC) * speed));
     return verdict.correct;
@@ -430,6 +438,8 @@ export function sometimesRight(accuracy: number, thinkSec = 25): Strategy {
     stamp: (c, day, r) => (r() < accuracy ? right(c) : anyStamp(day, r)),
     walkIn: (c, r) => (r() < accuracy ? rightTriage(c) : r() < 0.5 ? 'vastu' : 'aeg'),
     diagnosis: (c, r) => (r() < accuracy ? c.diagnosis : 'viirus'),
+    // Põhjus sõltub ainult juhtumist: eraldi juhuarv muudaks kõiki järgmisi otsuseid.
+    refusal: (c, day) => (hash(`${c.id}:pohjus`) % 100 < accuracy * 100 ? rightRefusal(c) : refusalChoices(day)[hash(`${c.id}:vale`) % refusalChoices(day).length]),
     followUp: (fus, r) => Math.floor(r() * fus.length),
     persuade: (h, r) => (r() < accuracy ? bestPersuasion(h) : Math.floor(r() * h.options.length)),
   };

@@ -442,6 +442,11 @@ async function* walkDesk(page: Page, phone: boolean, days: number[]): AsyncGener
       yield `laud ${d}: tempel`;
       await closeModal(page);
     }
+    if (await click(page, '.stamp-keeldu:not(:disabled)')) {
+      await page.waitForSelector('.dx-refusal');
+      yield `laud ${d}: keeldumise põhjus`;
+      await closeModal(page);
+    }
   }
 }
 
@@ -776,6 +781,7 @@ describe('patsiendi sisenemine', () => {
       // Esimene patsient saadetakse ära: portree lahkub (.leave) ja tühjeneb.
       await page.waitForFunction(`[...document.querySelectorAll('.stamp')].some((s) => !s.disabled)`);
       expect(await click(page, '.stamp-keeldu')).toBe(true);
+      expect(await click(page, '.dx-pick')).toBe(true);
       await page.waitForFunction(`document.querySelector('.portrait.leave') && !document.querySelector('.portrait svg')`, null, { timeout: 15000 });
       await page.waitForFunction(`!document.querySelector('.btn-next').disabled`);
       expect(await click(page, '.btn-next')).toBe(true);

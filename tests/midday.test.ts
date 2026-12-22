@@ -1,5 +1,6 @@
 // Päeva keskel salvestamine (src/rules/midday.ts): tegevuste kordamine annab täpselt sama seisu.
 import { describe, expect, it } from 'vitest';
+import { refusalChoices } from '../src/content/refusals';
 import { DAYS } from '../src/content/days';
 import type { DayContent, Tool } from '../src/content/types';
 import { DAY_ACTIONS, DayRecorder, openDay, replay, type Midday } from '../src/rules/midday';
@@ -64,7 +65,8 @@ function playRandomly(ses: DaySession, day: DayContent, seed: number, check: () 
     if (!ses.current) continue;
     tick();
     if (!ses.current) continue; // lahkus kõne peale
-    ses.decide(day.stamps[rnd(day.stamps.length)]);
+    const reasons = refusalChoices(day.day);
+    ses.decide(day.stamps[rnd(day.stamps.length)], undefined, reasons[rnd(reasons.length)]);
     ses.offerFreeSlot();
   }
 }

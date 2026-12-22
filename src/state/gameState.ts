@@ -1,5 +1,5 @@
 import type { Answer } from '../rules/hearing';
-import type { Diagnosis, Effects, Stamp } from '../content/types';
+import type { Diagnosis, Effects, Stamp, RefusalReason } from '../content/types';
 import type { ConditionId } from '../content/mentalHealth';
 import type { Difficulty } from '../rules/difficulty';
 import type { Midday } from '../rules/midday';
@@ -17,6 +17,8 @@ export interface DecisionRecord {
   caseId: string;
   stamp: Stamp;
   diagnosis?: Diagnosis;
+  /** KEELDU põhjus, mille arst märkis (vanadel salvestustel puudub). */
+  refusal?: RefusalReason;
   correct: boolean;
   overBudget: boolean;
   bribe: boolean;

@@ -16,7 +16,7 @@ export const d1: Record<keyof typeof source, string> = {
   'd1.memoTitle': 'Health Insurance Fund · Notice to the new family doctor',
   'd1.memo.0': 'Congratulations on winning the competition for the practice! Your patient list has been confirmed. Today, on your first day of appointments, you will process sick notes only: for patients who are ill themselves, or for carers of an ill family member.',
   'd1.memo.1': 'Check the photo and the name on the ID card.',
-  'd1.memo.2': 'Compare what the patient tells you with the paperwork. If the story and the papers don’t match, you have grounds to refuse.',
+  'd1.memo.2': 'Compare what the patient tells you with the paperwork. If the story and the papers don’t match, you have grounds to refuse. When you refuse, record the reason: a wrong one brings no fine, but auditors read the papers.',
   'd1.memo.3': 'Your first mistakes each day earn a warning; after that, a fine.',
   'd1.memo.5': 'Money: the Health Insurance Fund pays a capitation fee for each patient on your list, plus a base fee. There is no fee per visit. At the end of the month comes the quality bonus: the fewer mistakes, the bigger it is.',
   'd1.memo.4': 'If you wish, you may ask the patient one follow-up question. It takes time, and not every question is a good question.',

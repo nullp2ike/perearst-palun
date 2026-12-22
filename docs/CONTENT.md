@@ -23,6 +23,12 @@ omitted = end of the day), plus arc calls for that day.
 Add a `PatientCase` to the day's `patients` and its text to
 `src/i18n/et/content/d<N>.ts`. Use `t('d<N>.<name>.…')` for every visible string.
 
+### Reasons for refusing
+After every REFUSE stamp the player picks a reason (`src/content/refusals.ts`). It is asked after wrong refusals too, so the question never gives the answer away.
+- Every case where `keeldu` is correct needs an entry in `REFUSALS`: the main reason first, then any other reason a careful doctor could defend. Be generous: if two reasons fit, list both. `tests/refusals.test.ts` checks that none is missing.
+- Reasons join with their rules (`REFUSAL_FROM_DAY`): two on day 1, four from day 2, another doctor's list on day 11, an interpreter on day 16. A case may only use reasons its day offers.
+- A right refusal with the wrong reason is still correct: no fine, but audit risk rises by `REFUSAL_RISK` and the evening explains the right one.
+
 ## Adding a rule
 
 Add it to the day's `RULES_D<N>` and its text to `src/i18n/et/content/d<N>.ts`. Then give its key one or more topics in

@@ -8,7 +8,7 @@ import { AGENCY_NURSE_VOICE, babble, callerName, getBuses, hush, MAIE_VOICE, set
 import { Typewriter, typingAllowed } from '../typewriter';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
-import type { CounselTopic, DayContent, Diagnosis, Document, Mood, PatientCase, Stamp, Tool } from '../content/types';
+import type { CounselTopic, DayContent, Diagnosis, RefusalReason, Document, Mood, PatientCase, Stamp, Tool } from '../content/types';
 import { DayRecorder, openDay, replay } from '../rules/midday';
 import { onLeave } from '../leave';
 import { COFFEE, THINK_MINUTES } from '../rules/maie';
@@ -21,6 +21,7 @@ import { AI_FEE, AI_FROM_DAY } from '../rules/ai';
 import { TWIST, TWIST_ICON } from '../rules/twist';
 import { realLifeFor } from '../content/realLife';
 import { DAYS } from '../content/days';
+import { REFUSAL_LABEL, refusalChoices } from '../content/refusals';
 import { foreignLanguage, LANG_CODE, NO_INTERPRETER, RTL } from '../content/helpers';
 import { type RuleTopic, TOPIC_ORDER, topicLabel, topicsOf } from '../content/ruleTopics';
 import type { GameState } from '../state/gameState';
@@ -1233,24 +1234,23 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       b.addEventListener('click', () => {
         if (!current || busy) return;
         const stamp = b.dataset.stamp as Stamp;
-        // Haige inimese otsus vajab diagnoosi: see valitakse pärast templit. Keeldumine, e-konsultatsioon ja paber ei vaja.
+        if (stamp === 'keeldu' && ses.needsRefusal) return pickRefusal();
+        // Haige inimese otsus vajab diagnoosi: see valitakse pärast templit. E-konsultatsioon ja paber ei vaja.
         if (day.diagnosis && current.diagnosis && stamp !== 'keeldu' && stamp !== 'ekonsult') return pickDx(stamp);
         decide(stamp);
       }),
     );
 
-    /** Diagnoosi valik templi järel. „Tagasi" jätab otsuse tegemata. Kell seisab, kuni aken on lahti. */
-    function pickDx(stamp: Stamp) {
+    /** Valik templi järel. „Tagasi" jätab otsuse tegemata. Kell seisab, kuni aken on lahti. */
+    function pickAfter(head: string, options: string, cls: string, pick: (id: string) => void) {
       const wasPaused = paused;
       paused = true;
-      // „Terve (simulant)" ei sobi kinnitava otsuse juurde: terve inimese õige otsus on KEELDU, mis diagnoosi ei küsi.
-      const list = (day.diagnoses ?? (Object.keys(DIAGNOSIS_LABEL) as Diagnosis[])).filter((d) => d !== 'terve');
       const m = modal(
         scene,
-        `<div class="dx-head">${esc(t('desk.dxHead', { stamp: STAMP_LABEL[stamp] }))}</div>
-         <div class="dx-list">${list.map((d) => `<button class="btn dx-pick" data-dx="${d}">${esc(DIAGNOSIS_LABEL[d])}</button>`).join('')}</div>
+        `<div class="dx-head">${head}</div>
+         <div class="dx-list">${options}</div>
          <button class="btn btn-small dx-back">${esc(t('desk.dxBack'))}</button>`,
-        'dx-modal',
+        `dx-modal ${cls}`,
       );
       const close = () => {
         m.close();
@@ -1259,13 +1259,28 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       m.box.querySelectorAll<HTMLButtonElement>('.dx-pick').forEach((b) =>
         b.addEventListener('click', () => {
           close();
-          if (current && !busy) decide(stamp, b.dataset.dx as Diagnosis);
+          if (current && !busy) pick(b.dataset.dx!);
         }),
       );
       m.box.querySelector('.dx-back')!.addEventListener('click', close);
     }
 
-    function decide(stamp: Stamp, dx?: Diagnosis) {
+    function pickDx(stamp: Stamp) {
+      // „Terve (simulant)" ei sobi kinnitava otsuse juurde: terve inimese õige otsus on KEELDU, mis diagnoosi ei küsi.
+      const list = (day.diagnoses ?? (Object.keys(DIAGNOSIS_LABEL) as Diagnosis[])).filter((d) => d !== 'terve');
+      const options = list.map((d) => `<button class="btn dx-pick" data-dx="${d}">${esc(DIAGNOSIS_LABEL[d])}</button>`).join('');
+      pickAfter(esc(t('desk.dxHead', { stamp: STAMP_LABEL[stamp] })), options, 'dx-diagnosis', (d) => decide(stamp, d as Diagnosis));
+    }
+
+    /** Küsitakse iga keeldumise järel, ka vale: muidu reedaks küsimus, kas otsus oli õige. */
+    function pickRefusal() {
+      const options = refusalChoices(day.day)
+        .map((r) => `<button class="btn dx-pick" data-dx="${r}"><b>${esc(REFUSAL_LABEL[r])}</b><small>${esc(t(`refusal.${r}.hint`))}</small></button>`)
+        .join('');
+      pickAfter(esc(t('refusal.head', { stamp: STAMP_LABEL.keeldu })), options, 'dx-refusal', (r) => decide('keeldu', undefined, r as RefusalReason));
+    }
+
+    function decide(stamp: Stamp, dx?: Diagnosis, refusal?: RefusalReason) {
       const c = current!;
       visitSeq++; // patsient lahkub: tema hilinenud read ja paberid ei tule enam
       busy = true;
@@ -1275,7 +1290,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       // Pooleli jutt katkeb: patsient vastab otsusele oma reaktsiooniga.
       stopTalk();
       talkMood = reactionTo(stamp, c);
-      const { overBudget, ownCost, vaccine, citation: cite, invited, condition, confessions = [] } = ses.decide(stamp, dx);
+      const { overBudget, ownCost, vaccine, citation: cite, invited, condition, confessions = [] } = ses.decide(stamp, dx, refusal);
       if (invited) flash(scene, t('inbox.invited'), 'neutral');
       if (overBudget) flash(scene, t('desk.overBudget', { n: ownCost }), 'neutral');
       if (vaccine === 'wasted') flash(scene, t('vaccine.wasted'), 'bad');
