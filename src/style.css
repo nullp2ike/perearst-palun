@@ -16,38 +16,33 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #1f2622; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-/* iOS 26 hägustab kõike, mis jääb kella ja aku ikoonide (oleku riba) alla, nii Safaris kui avaekraanilt avatud mängus.
-   Lava jääb sellest alast välja (main.ts `fit` loeb ala kõrguse #safe-probe'ist) ja ala katab ühevärviline riba stseeni
-   värvis: hägustada pole midagi. Kus ala pole (Android, arvuti), jääb 2 px riba, mille värvi Safari kasutab. */
-:root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+/* iOS 26+ hägustab avaekraanilt avatud mängus kella ja aku ikoonide (oleku riba) aluse ala ja veel ~38 px sellest
+   allapoole. Hägu kaob ainult siis, kui lehe ülaservas on kõige peal ühevärviline `position: fixed` riba, mis on vähemalt
+   90% laiune ja üle 10 px kõrge; siis värvib iOS oleku riba sama värviga. Seepärast on riba iPhone'i mängus 12 px
+   (html.ios-app, main.ts) ja lava algab selle alt; mujal piisab 2 px-st, mille värvi Safari kasutab.
+   Ära lisa viewport-fit=cover: iOS lõikab siis lehe alt oleku riba jagu (62 px) ära. */
+:root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); --edge: #557a66; --edge-bottom: #7f5636; }
 #safe-probe { position: fixed; top: 0; left: 0; width: 0; height: 0; padding: var(--safe-top) 0 var(--safe-bottom); visibility: hidden; pointer-events: none; }
-#safe-top { display: none; position: fixed; top: 0; left: 0; right: 0; height: max(2px, var(--safe-top)); background: #557a66; z-index: 5; pointer-events: none; }
-@media (orientation: portrait) and (max-width: 900px) { #safe-top { display: block; } }
-/* Riba värv käib stseeniga kaasas, muidu jääb tumeda õhtu kohale roheline triip. */
-body:has(.scene.title) #safe-top { background: #6f9a83; }
-body:has(.scene.morning) #safe-top { background: #b8875a; }
-body:has(.scene.evening) #safe-top { background: #2d3b45; }
-body:has(.scene.night) #safe-top { background: #141c22; }
-body:has(.scene.hearing) #safe-top { background: #34495e; }
-body:has(.scene.audit) #safe-top { background: #4a4f57; }
-body:has(.scene.ending) #safe-top { background: #2a2a2a; }
-body:has(.scene.ending.good) #safe-top { background: #3f5c4c; }
-body:has(.scene.intro-film) #safe-top { background: #11161a; }
-/* Telefoni alumine serv: avaekraanilt avatud mängus joonistab iPhone lehte ka koduriba alla ja akna alumisest servast
-   allapoole (window.innerHeight on ekraanist lühem). See ala saab stseeni alumise serva värvi, mitte tumedat riba. */
+#safe-top { display: none; position: fixed; top: 0; left: 0; right: 0; height: max(2px, var(--safe-top)); background-color: var(--edge); z-index: 2147483647; }
 @media (orientation: portrait) and (max-width: 900px) {
+  :root.ios-app { --safe-top: 12px; }
+  #safe-top { display: block; }
+  /* Lavast üle jääv ala (väga lühike või pikk ekraan) on stseeni alumise serva värvi, mitte tume. */
+  html { background: var(--edge-bottom); }
   body { background: transparent; }
-  html:has(.scene.title) { background: #6f9a83; }
-  html:has(.scene.morning) { background: #b8875a; }
-  html:has(.scene.desk-scene) { background: #7f5636; }
-  html:has(.scene.evening) { background: #2d3b45; }
-  html:has(.scene.night) { background: #141c22; }
-  html:has(.scene.hearing) { background: #22303d; }
-  html:has(.scene.audit) { background: #2c3036; }
-  html:has(.scene.ending) { background: #2a2a2a; }
-  html:has(.scene.ending.good) { background: #4c705d; }
-  html:has(.scene.intro-film) { background: #11161a; }
 }
+/* Servade värvid käivad stseeniga kaasas, muidu jääb tumeda õhtu kohale roheline triip. */
+:root:has(.scene.title) { --edge: #6f9a83; --edge-bottom: #6f9a83; }
+:root:has(.scene.morning) { --edge: #b8875a; --edge-bottom: #b8875a; }
+:root:has(.scene.evening) { --edge: #2d3b45; --edge-bottom: #2d3b45; }
+:root:has(.scene.night) { --edge: #141c22; --edge-bottom: #141c22; }
+:root:has(.scene.hearing) { --edge: #34495e; --edge-bottom: #22303d; }
+:root:has(.scene.audit) { --edge: #4a4f57; --edge-bottom: #2c3036; }
+:root:has(.scene.ending) { --edge: #2a2a2a; --edge-bottom: #2a2a2a; }
+:root:has(.scene.ending.good) { --edge: #4c705d; --edge-bottom: #4c705d; }
+:root:has(.scene.intro-film) { --edge: #11161a; --edge-bottom: #11161a; }
+/* Avatud aken tumendab lava (.modal-backdrop #0006): riba tumeneb sama palju. */
+body:has(.modal-backdrop) #safe-top { background-color: color-mix(in srgb, var(--edge), #000 40%); }
 #stage {
   position: absolute; left: 50%; top: 50%; width: 1280px; height: 760px;
   transform-origin: center; background: var(--green); overflow: hidden;

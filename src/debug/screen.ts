@@ -25,7 +25,12 @@ function numbers(): string {
   const stage = document.getElementById('stage')?.getBoundingClientRect();
   const meta = document.querySelector<HTMLMetaElement>(META)?.content ?? '';
   const bar = document.querySelector<HTMLMetaElement>('meta[name="apple-mobile-web-app-status-bar-style"]')?.content ?? '';
+  const strip = document.getElementById('safe-top');
+  const stripCss = strip && getComputedStyle(strip);
+  const build = document.querySelector<HTMLScriptElement>('script[type="module"][src]')?.src.split('/').pop() ?? '–';
   return [
+    `versioon ${build}`,
+    `riba ${strip?.offsetHeight ?? '–'} px ${stripCss?.backgroundColor ?? '–'}  ios-app ${document.documentElement.classList.contains('ios-app')}`,
     `screen ${screen.width}×${screen.height}  dpr ${devicePixelRatio}`,
     `inner ${innerWidth}×${innerHeight}  outer ${outerWidth}×${outerHeight}`,
     `docEl.client ${document.documentElement.clientWidth}×${document.documentElement.clientHeight}`,
@@ -46,7 +51,7 @@ export function openScreenCheck(): void {
   const tall = Math.max(screen.height, screen.width, innerHeight) + 100;
   const box = document.createElement('div');
   box.className = 'scr-check';
-  box.style.cssText = `position:fixed;left:0;top:0;width:100%;height:${tall}px;z-index:2147483647;pointer-events:none;font:11px/1.3 ui-monospace,Menlo,monospace;color:#000`;
+  box.style.cssText = `position:fixed;left:0;top:0;width:100%;height:${tall}px;z-index:2147483646;pointer-events:none;font:11px/1.3 ui-monospace,Menlo,monospace;color:#000`;
   // Joonlaud: iga 10 px kriips, iga 50 px number, värviribad vaheldumisi, et ekraanipildil oleks näha täpne koht.
   let ruler = '';
   for (let y = 0; y < tall; y += 10) {

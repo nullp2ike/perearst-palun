@@ -555,6 +555,49 @@ async function* walkFindings(page: Page, part: number, parts: number): AsyncGene
   }
 }
 
+/**
+ * iPhone'i avaekraanilt avatud mäng: iOS jätab ülaosa hägustamata ainult siis, kui ülaservas on kõige peal ühevärviline
+ * fikseeritud riba, üle 10 px kõrge ja vähemalt 90% laiune (vt #safe-top style.css-is).
+ */
+describe('iPhone avaekraanilt', () => {
+  const strip = (page: Page) =>
+    page.evaluate(() => {
+      const el = document.elementFromPoint(innerWidth / 2, 4) as HTMLElement;
+      const cs = getComputedStyle(el);
+      const stage = document.getElementById('stage')!.getBoundingClientRect();
+      return {
+        id: el.id,
+        position: cs.position,
+        solid: cs.backgroundColor !== 'transparent' && !/^rgba\(.*, 0(\.\d+)?\)$/.test(cs.backgroundColor) && cs.opacity === '1',
+        wide: el.offsetWidth >= innerWidth * 0.9,
+        tall: el.offsetHeight,
+        gap: Math.round(stage.top) - el.offsetHeight,
+        below: Math.round(innerHeight - stage.bottom),
+        cover: document.querySelector<HTMLMetaElement>('meta[name="viewport"]')!.content.includes('viewport-fit'),
+      };
+    });
+  const good = { id: 'safe-top', position: 'fixed', solid: true, wide: true, tall: 12, gap: 0, below: 0, cover: false };
+
+  sit('ülaserva riba on kõige peal ja lava täidab ülejäänud ekraani, ka avatud aknaga', async () => {
+    const ctx = await browser.newContext({ viewport: { width: 402, height: 812 }, hasTouch: true, isMobile: true });
+    await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', 'et');
+      Object.defineProperty(navigator, 'standalone', { value: true, configurable: true });
+      Object.defineProperty(navigator, 'userAgent', { value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X)', configurable: true });`);
+    const page = await ctx.newPage();
+    try {
+      await page.goto(base);
+      await page.waitForSelector('.scene.title .btn-new');
+      await settle(page);
+      expect(await strip(page)).toEqual(good);
+      await page.click('.btn-settings');
+      await page.waitForSelector('.modal-backdrop');
+      expect(await strip(page), 'avatud aknaga').toEqual(good);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 /** Kontroll ise: meelega katki tehtud paigutus peab vea andma, muidu ei tähenda roheline tulemus midagi. */
 describe('kontroll leiab vead', () => {
   const broken = async (css: string) => {
