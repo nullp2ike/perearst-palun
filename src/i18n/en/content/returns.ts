@@ -22,7 +22,7 @@ export const returns: Record<keyof typeof source, string> = {
 
   'jalg.moonika.wants': 'neurosurgeon referral',
   'jalg.moonika.line.0': 'Hello. My head’s been scanned. There is a brain in there, so my sister owes me five euros.',
-  'jalg.moonika.line.1': 'But there was some kind of cyst in the picture! My sister googled all night and now we want a neurosurgeon. I only wanted to sleep.',
+  'jalg.moonika.line.1': 'But the scan found a cyst. I need to see a neurosurgeon before it makes itself at home in there.',
   'jalg.moonika.paper': 'Neurosurgeon',
   'jalg.moonika.reason': 'Cyst in the head',
   'jalg.moonika.record': 'Head MRI: no other cause for the migraine found. Incidental finding: 4 mm pineal cyst, benign, no treatment or follow-up needed',

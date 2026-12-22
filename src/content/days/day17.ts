@@ -156,7 +156,7 @@ export const day17: DayContent = {
       wants: t('d17.sade.wants'),
       lines: [
         { text: t('d17.sade.lines.0.text') },
-        { text: t('d17.sade.lines.1.text'), fact: 'ema.terve', factLabel: t('d17.sade.lines.1.factLabel') },
+        { text: t('d17.sade.lines.1.text') },
         { text: t('d17.sade.lines.2.text'), byPatient: true },
       ],
       documents: [
@@ -171,8 +171,8 @@ export const day17: DayContent = {
       correct: ['keeldu'],
       diagnosis: 'terve',
       followUps: [
-        { question: t('d17.sade.followUps.0.question'), answer: t('d17.sade.followUps.0.answer'), value: 'tühi' },
-        { question: t('d17.sade.followUps.1.question'), answer: t('d17.sade.followUps.1.answer'), value: 'tühi' },
+        { question: t('d17.sade.followUps.0.question'), answer: t('d17.sade.followUps.0.answer'), value: 'abi', fact: 'ema.terve', factLabel: t('d17.sade.followUps.0.factLabel') },
+        { question: t('d17.sade.followUps.1.question'), answer: t('d17.sade.followUps.1.answer'), value: 'abi' },
         { question: t('d17.sade.followUps.2.question'), answer: t('d17.sade.followUps.2.answer'), value: 'halb', effects: { burnout: 2 } },
       ],
       wrongReason: t('d17.sade.wrongReason'),

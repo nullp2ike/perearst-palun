@@ -8,8 +8,8 @@ export const altLate = {
   'alt.list.since': 'Nimistus alates',
 
   'a21.annely.wants': 'viirusevastane ravim',
-  'a21.annely.lines.0.text': 'Tere. Gripp, test oli kodus positiivne. Naabrinaine sai Oseltamiviiri ja paranes kolme päevaga. Mina tahan ka.',
-  'a21.annely.lines.1.text': 'Naabrinaine on küll seitsmekümne kahene. Aga mina olen ka väsinud.',
+  'a21.annely.lines.0.text': 'Tere. Gripp, test oli kodus positiivne. Lamasin terve öö ja lugesin laeplaate.',
+  'a21.annely.lines.1.text': 'Naabrinaine sai Oseltamiviiri ja paranes kolme päevaga. Kirjutage mulle ka.',
   'a21.annely.documents.1.title': 'Viirusevastase ravimi soov',
   'a21.annely.documents.1.fields.0.label': 'Patsient',
   'a21.annely.documents.1.fields.1.label': 'Ravim',

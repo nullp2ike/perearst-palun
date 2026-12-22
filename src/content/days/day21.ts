@@ -113,7 +113,7 @@ export const day21: DayContent = {
       correct: ['keeldu'],
       followUps: [
         { question: t('d21.margus.followUps.0.question'), answer: t('d21.margus.followUps.0.answer'), value: 'tühi' },
-        { question: t('d21.margus.followUps.1.question'), answer: t('d21.margus.followUps.1.answer'), value: 'tühi' },
+        { question: t('d21.margus.followUps.1.question'), answer: t('d21.margus.followUps.1.answer'), value: 'abi' },
         { question: t('d21.margus.followUps.2.question'), answer: t('d21.margus.followUps.2.answer'), value: 'tühi' },
       ],
       wrongReason: t('d21.margus.wrongReason'),
@@ -194,7 +194,7 @@ export const day21: DayContent = {
       wants: t('d21.enn.wants'),
       lines: [
         { text: t('d21.enn.lines.0.text') },
-        { text: t('d21.enn.lines.1.text'), fact: 'enn.algus', factLabel: t('d21.enn.lines.1.factLabel') },
+        { text: t('d21.enn.lines.1.text') },
       ],
       documents: [
         idCard({ name: 'Enn Raudsepp', sex: 'M', born: '1968-04-29', expires: '19.11.2029', photo: photoOf(ENN) }),
@@ -213,7 +213,7 @@ export const day21: DayContent = {
       correct: ['keeldu'],
       followUps: [
         { question: t('d21.enn.followUps.0.question'), answer: t('d21.enn.followUps.0.answer'), value: 'abi' },
-        { question: t('d21.enn.followUps.1.question'), answer: t('d21.enn.followUps.1.answer'), value: 'abi' },
+        { question: t('d21.enn.followUps.1.question'), answer: t('d21.enn.followUps.1.answer'), value: 'abi', fact: 'enn.algus', factLabel: t('d21.enn.followUps.1.factLabel') },
         { question: t('d21.enn.followUps.2.question'), answer: t('d21.enn.followUps.2.answer'), value: 'tühi' },
       ],
       ai: { text: t('d21.enn.ai'), stamp: 'keeldu' },
@@ -307,7 +307,7 @@ export const day21: DayContent = {
       correct: ['keeldu'],
       diagnosis: 'terve',
       followUps: [
-        { question: t('d21.kirke.followUps.0.question'), answer: t('d21.kirke.followUps.0.answer'), value: 'tühi' },
+        { question: t('d21.kirke.followUps.0.question'), answer: t('d21.kirke.followUps.0.answer'), value: 'abi' },
         { question: t('d21.kirke.followUps.1.question'), answer: t('d21.kirke.followUps.1.answer'), value: 'tühi' },
         { question: t('d21.kirke.followUps.2.question'), answer: t('d21.kirke.followUps.2.answer'), value: 'tühi' },
       ],

@@ -285,9 +285,9 @@ export const day12: DayContent = {
       },
       correct: ['keeldu'],
       followUps: [
-        { question: t('d12.tarmo.followUps.0.question'), answer: t('d12.tarmo.followUps.0.answer'), value: 'tühi' },
+        { question: t('d12.tarmo.followUps.0.question'), answer: t('d12.tarmo.followUps.0.answer'), value: 'abi' },
         { question: t('d12.tarmo.followUps.1.question'), answer: t('d12.tarmo.followUps.1.answer'), value: 'tühi' },
-        { question: t('d12.tarmo.followUps.2.question'), answer: t('d12.tarmo.followUps.2.answer'), value: 'tühi' },
+        { question: t('d12.tarmo.followUps.2.question'), answer: t('d12.tarmo.followUps.2.answer'), value: 'abi' },
       ],
       wrongReason: t('d12.tarmo.wrongReason'),
       onWrong: { auditRisk: 6 },

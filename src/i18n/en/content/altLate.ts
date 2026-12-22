@@ -9,8 +9,8 @@ export const altLate: Record<keyof typeof source, string> = {
   'alt.list.since': 'On list since',
 
   'a21.annely.wants': 'antiviral medicine',
-  'a21.annely.lines.0.text': 'Hello. Flu — the home test was positive. My neighbour got Oseltamivir and was better in three days. I want some too.',
-  'a21.annely.lines.1.text': 'Admittedly my neighbour is seventy-two. But I’m tired too.',
+  'a21.annely.lines.0.text': 'Hello. Flu — the home test was positive. I lay awake all night counting the ceiling tiles.',
+  'a21.annely.lines.1.text': 'My neighbour got Oseltamivir and was better in three days. I’d like some too.',
   'a21.annely.documents.1.title': 'Antiviral request',
   'a21.annely.documents.1.fields.0.label': 'Patient',
   'a21.annely.documents.1.fields.1.label': 'Drug',

@@ -21,7 +21,7 @@ export const returns = {
 
   'jalg.moonika.wants': 'saatekiri neurokirurgile',
   'jalg.moonika.line.0': 'Tere. Pea sai pildistatud. Aju on olemas, õde võlgneb mulle viis eurot.',
-  'jalg.moonika.line.1': 'Aga pildil oli mingi tsüst! Õde guugeldas terve öö ja nüüd tahame neurokirurgi. Mina tahtsin ainult magada.',
+  'jalg.moonika.line.1': 'Aga pildil leiti tsüst. Mul on vaja neurokirurgi juurde, enne kui see seal ennast sisse seab.',
   'jalg.moonika.paper': 'Neurokirurg',
   'jalg.moonika.reason': 'Tsüst peas',
   'jalg.moonika.record': 'Pea MRT: migreenil muud põhjust ei leitud. Juhuleid: 4 mm käbikeha tsüst, healoomuline, ravi ega jälgimist ei vaja',

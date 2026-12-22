@@ -229,7 +229,7 @@ export const day20: DayContent = {
       },
       correct: ['keeldu'],
       followUps: [
-        { question: t('d20.eve.followUps.0.question'), answer: t('d20.eve.followUps.0.answer'), value: 'tühi' },
+        { question: t('d20.eve.followUps.0.question'), answer: t('d20.eve.followUps.0.answer'), value: 'abi' },
         { question: t('d20.eve.followUps.1.question'), answer: t('d20.eve.followUps.1.answer'), value: 'tühi' },
         { question: t('d20.eve.followUps.2.question'), answer: t('d20.eve.followUps.2.answer'), value: 'tühi' },
       ],

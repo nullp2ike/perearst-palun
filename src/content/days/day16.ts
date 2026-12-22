@@ -137,7 +137,7 @@ export const day16: DayContent = {
       },
       correct: ['keeldu'],
       followUps: [
-        { question: t('d16.peep.followUps.0.question'), answer: t('d16.peep.followUps.0.answer'), value: 'tühi' },
+        { question: t('d16.peep.followUps.0.question'), answer: t('d16.peep.followUps.0.answer'), value: 'abi' },
         { question: t('d16.peep.followUps.1.question'), answer: t('d16.peep.followUps.1.answer'), value: 'tühi' },
         { question: t('d16.peep.followUps.2.question'), answer: t('d16.peep.followUps.2.answer'), value: 'tühi' },
       ],
@@ -288,7 +288,7 @@ export const day16: DayContent = {
       correct: ['keeldu'],
       diagnosis: 'terve',
       followUps: [
-        { question: t('d16.signe.followUps.0.question'), answer: t('d16.signe.followUps.0.answer'), value: 'tühi' },
+        { question: t('d16.signe.followUps.0.question'), answer: t('d16.signe.followUps.0.answer'), value: 'abi' },
         { question: t('d16.signe.followUps.1.question'), answer: t('d16.signe.followUps.1.answer'), value: 'tühi' },
         { question: t('d16.signe.followUps.2.question'), answer: t('d16.signe.followUps.2.answer'), value: 'tühi' },
       ],

@@ -231,7 +231,7 @@ export const day22: DayContent = {
       correct: ['keeldu'],
       diagnosis: 'terve',
       followUps: [
-        { question: t('d22.mati.followUps.0.question'), answer: t('d22.mati.followUps.0.answer'), value: 'tühi' },
+        { question: t('d22.mati.followUps.0.question'), answer: t('d22.mati.followUps.0.answer'), value: 'abi' },
         { question: t('d22.mati.followUps.1.question'), answer: t('d22.mati.followUps.1.answer'), value: 'tühi' },
         { question: t('d22.mati.followUps.2.question'), answer: t('d22.mati.followUps.2.answer'), value: 'tühi' },
       ],
@@ -245,12 +245,12 @@ export const day22: DayContent = {
       look: MALLE,
       wants: t('d22.malle.wants'),
       lines: [
-        { text: t('d22.malle.lines.0.text'), fact: 'malle.algus', factLabel: t('d22.malle.lines.0.factLabel') },
+        { text: t('d22.malle.lines.0.text') },
         { text: t('d22.malle.lines.1.text') },
       ],
       documents: [
         idCard({ name: 'Malle Kuusemets', sex: 'N', born: '1959-08-25', expires: '05.03.2029', photo: photoOf(MALLE) }),
-        { kind: 'retsept', title: t('d22.malle.documents.1.title'), fields: [{ label: t('d22.malle.documents.1.fields.0.label'), value: t('d22.malle.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d22.malle.documents.1.fields.1.label'), value: t('d22.malle.documents.1.fields.1.value'), fact: 'retsept.ravim' }, { label: t('d22.malle.documents.1.fields.2.label'), value: t('d22.malle.documents.1.fields.2.value') }] },
+        { kind: 'retsept', title: t('d22.malle.documents.1.title'), fields: [{ label: t('d22.malle.documents.1.fields.0.label'), value: t('d22.malle.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d22.malle.documents.1.fields.1.label'), value: t('d22.malle.documents.1.fields.1.value'), fact: 'retsept.ravim' }, { label: t('d22.malle.documents.1.fields.2.label'), value: t('d22.malle.documents.1.fields.2.value'), fact: 'malle.algus' }] },
       ],
       exam: {
         kraadiklaas: { result: t('d22.malle.exam.kraadiklaas.result'), fact: 'exam.temp' },
