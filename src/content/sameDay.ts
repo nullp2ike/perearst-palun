@@ -5,6 +5,7 @@
 import { HAIR, SKIN } from '../art/patient';
 import { t, type TKey } from '../i18n';
 import { hash } from '../rules/hash';
+import { ECHO_VARIANTS, echoSuffix, type Echo } from './echo';
 import type { Sex } from '../rules/idCode';
 import { idCard, photoOf, sickNote, startField } from './helpers';
 import type { DayContent, Effects, FollowUp, Look, PatientCase } from './types';
@@ -77,7 +78,8 @@ export function personOf(pick: (what: string, n: number) => number, sex: Sex): {
 }
 
 /** Üks vabale ajale tulija. Sama päev ja võti annavad alati sama inimese (audit leiab ta id järgi üles). */
-export function fillerCase(day: DayContent, key: string): PatientCase {
+export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; who: PatientCase }): PatientCase {
+  if (back) return returningCase(day, key, back.echo, back.who);
   const pick = (what: string, n: number) => mix(hash(`${day.day}:${key}:${what}`)) % n;
   const kind = KINDS[pick('kind', KINDS.length)];
   const sex: Sex = pick('sex', 2) ? 'M' : 'N';
@@ -152,6 +154,34 @@ export function fillerCase(day: DayContent, key: string): PatientCase {
     wrongReason: t('vaba.pole.wrong', { reason }),
     onWrong: { auditRisk: 5 },
     reply: { keeldu: t('vaba.pole.reply.keeldu'), kinnita: t('vaba.pole.reply.kinnita') },
+  };
+}
+
+/**
+ * Tuttav patsient uue murega: sama nimi, nägu, ID-kaart ja digilugu, jutt nagu vabale ajale tulijal ja mälestus eelmisest
+ * korrast. Kord on ta päriselt haige, kord mitte, ükskõik mida ta arstist arvab.
+ */
+function returningCase(day: DayContent, key: string, echo: Echo, who: PatientCase): PatientCase {
+  const pick = (what: string, n: number) => mix(hash(`${day.day}:${key}:${echo.caseId}:${what}`)) % n;
+  const kind = pick('kind', 2) ? 'haige' : 'pole';
+  // Sama liiki vabale ajale tulija annab jutu, taotluse ja uuringud.
+  let base = fillerCase(day, `${key}.0`);
+  for (let i = 1; base.discrepancies || (base.correct[0] === 'kinnita') !== (kind === 'haige'); i++) base = fillerCase(day, `${key}.${pick('nihe', 50)}.${i}`);
+  const note = base.documents[1];
+  const cold = echo.mood === 'keeldus' || echo.mood === 'eksis';
+  return {
+    ...base,
+    id: fillerId(day.day, key) + echoSuffix(echo),
+    name: who.name,
+    look: { ...who.look, pale: pick('pale', 10) < 3 },
+    lines: [base.lines[0], { text: t(`kaja.${echo.mood}.${pick('rida', ECHO_VARIANTS.rida)}` as TKey) }],
+    documents: [who.documents[0], { ...note, fields: note.fields.map((f) => (f.fact === 'avaldus.nimi' ? { ...f, value: who.name } : f)) }],
+    // Ilma faktita: vanad sissekanded ei otsusta seekord midagi.
+    ...(who.digilugu ? { digilugu: who.digilugu.map(({ date, text }) => ({ date, text })) } : {}),
+    // Pettunud patsiendi saab õige otsusega tagasi võita, teist korda eksides läheb ta päriselt.
+    onCorrect: { listSize: cold ? 3 : 1 },
+    onWrong: { ...base.onWrong, ...(kind === 'haige' ? { listSize: echo.mood === 'eksis' ? -10 : -5 } : {}) },
+    reply: { kinnita: t(`kaja.${echo.mood}.kinnita` as TKey), keeldu: t(`kaja.${echo.mood}.keeldu` as TKey) },
   };
 }
 

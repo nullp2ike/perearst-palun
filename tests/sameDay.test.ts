@@ -169,8 +169,8 @@ describe('vabale ajale tulijad: reeglid', () => {
 
   it('sama mängu jooksul ei tule sama inimene kaks korda ega kanna päris patsiendi nime', () => {
     const r = simulate({ ...STRATEGIES.find((x) => x.name.startsWith('perfect, fast'))!, thinkSec: 5 }, 3);
-    const names = r.state.history.filter((h) => h.caseId.startsWith(FILLER_PREFIX)).map((h) => findCase(h.caseId)!.name);
-    expect(names.length).toBeGreaterThan(60);
+    const names = r.state.history.filter((h) => h.caseId.startsWith(FILLER_PREFIX) && !h.caseId.includes('~')).map((h) => findCase(h.caseId)!.name);
+    expect(names.length).toBeGreaterThan(45);
     expect(new Set(names).size).toBe(names.length);
   });
 });

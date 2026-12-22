@@ -208,6 +208,14 @@ In the evening the player can spend savings on the practice or the home: four of
 - A purchase must leave the closing balance at 0 € or more and fit into the free hours it needs that evening. Tomorrow's upkeep is the player's risk: buying everything at once goes bankrupt.
 - `Strategy.invest` lets the simulator buy. The balance tests' players buy nothing, so the game must stay winnable without investments.
 
+## Patients who remember (kaja)
+
+- **Mistakes come back** (`src/content/returns.ts`, text `jalg.*` in `src/i18n/{et,en}/content/returns.ts`): after the listed wrong stamp the patient returns a few days later with a new complaint. `withReturns` adds the flag to the first visit's stamp and the second visit (`d<day>-<key>-tagasi`, `ifFlag`) to its day. The papers must show what is wrong without knowing about the first visit. Add the return to `CASE_GUIDES`, and to `REFUSALS` if the answer is REFUSE.
+- **Familiar faces and word of mouth** (`src/content/echo.ts`, chosen by `src/rules/echo.ts`, text `kaja.*`): on even days an everyday patient returns with a new sick-note request; on odd days a PADI writer has heard of you from someone you have seen. The mood comes from the earlier stamp and must never hint at today's right answer. Lines can't mention the earlier illness, because any everyday patient may say them, and `{name}` is always in the nominative.
+- **Workload stays level:** on the `ECHO.booked` days the returning patient takes the booked slot of the patient named there, who waits for a free slot.
+- **No label anywhere** says that a patient has been before; remembering is the player's job.
+- The id ends in `~<mood>~<earlier case id>`, so `findCase`, the audit and saves rebuild the same person. `tests/echo.test.ts` checks all this.
+
 ## Same-day callers (vabad ajad)
 
 The booked queue is sized for a careful doctor. A quick one used to finish day 1 four hours early, so when the doctor gets ahead of schedule, nurse Maie calls in as many people as fit, all at once, from those who phoned that morning hoping for a free slot (`src/rules/sameDay.ts`). The desk and the simulator ask `DaySession.offerFreeSlot()` whenever the desk is free.

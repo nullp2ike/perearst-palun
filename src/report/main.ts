@@ -16,7 +16,7 @@ import './report.css';
 import { patientSvg } from '../art/patient';
 import { ARCS } from '../content/arcs';
 import type { Arc } from '../content/arcs/types';
-import { DAYS } from '../content/days';
+import { caseDay, DAYS, findCase } from '../content/days';
 import { ENDINGS } from '../content/endings';
 import { endingFilm } from '../scenes/endingFilm';
 import { DIAGNOSIS_LABEL, STAMP_LABEL, TOOL_LABEL } from '../content/reference';
@@ -24,6 +24,8 @@ import type { Effects, Language, PatientCase, PhoneCall, Stamp } from '../conten
 import { BANKRUPT_BELOW, BASE_FEE, BURNOUT_LIMIT, LIST_LOST_BELOW, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, EVENING_HOURS_BURNOUT, FUND, NURSE, QUALITY } from '../rules/economy';
 import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
 import { CALM_HINT, DIFFICULTY } from '../rules/difficulty';
+import { ECHO } from '../rules/echo';
+import { RETURNS } from '../content/returns';
 import { SAME_DAY } from '../rules/sameDay';
 import { FILLER_NAMES } from '../content/sameDay';
 import { CHECKED, CONDITIONS, HELPLINES } from '../content/mentalHealth';
@@ -474,6 +476,12 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['Swap', 'each alternate mirrors one side character of the same day: same correct stamp and diagnosis, same rules and tools, a different person and story'],
       ['Pick', 'the save\'s seed picks the original or the alternate, about half the games each, fixed per game, so a reload changes nothing'],
       ['Never swapped', 'story characters, walk-ins, messages, bribes, emergencies (except with another emergency), anyone with evidence or flags'],
+    ]],
+    ['Patients who remember you', [
+      ['Mistakes come back', RETURNS.map((r) => `${findCase(r.of)!.name}: D${caseDay(r.of)} ${r.after.map((s) => STAMP_LABEL[s]).join(' or ')} → D${r.day} ${STAMP_LABEL[r.correct]}`).join('; ')],
+      ['Familiar faces', `on even days one everyday patient seen at least ${ECHO.after} days ago returns with a new sick-note request, half the time genuinely ill. They mention last time: helped, rightly refused, wrongly refused or let off too easily (their mood says nothing about today's right answer). They get the first free slot, or a booked one on days ${Object.keys(ECHO.booked).join(', ')}, when one ordinary patient waits for a free slot instead. A right decision for someone who left disappointed: +3 patients; refusing an ill patient a second time: −10.`],
+      ['Word of mouth', 'on odd days one PADI writer has heard about you from a patient you have seen: praise, a warning, or a tip that you sign anything.'],
+      ['No label', 'neither Maie nor the desk says that someone has been before: remembering is up to the player.'],
     ]],
     ['Free slots (same-day callers)', [
       ['When', `the doctor is ahead of schedule: at most ${SAME_DAY.waiting} patient(s) left in the waiting room and enough consulting time for everyone waiting plus each newcomer, at the doctor's own pace today (average minutes per patient so far × ${SAME_DAY.margin}, at least ${SAME_DAY.minutes} game min each). On inbox days ${SAME_DAY.messageMinutes} game min per open message must also fit before 16:00. Nurse Maie then calls in, all at once, as many of those who phoned that morning as fit`],

@@ -227,6 +227,7 @@ const fillers = async () => {
   const { DAYS } = await import(new URL('/src/content/days/index.ts', location.href).href);
   const { fillerSamples } = await import(new URL('/src/content/sameDay.ts', location.href).href);
   const { messageSamples } = await import(new URL('/src/content/messages.ts', location.href).href);
+  const { echoSamples } = await import(new URL('/src/rules/echo.ts', location.href).href);
   // Igapäevastest kirjadest iga liigi pikim näide.
   const longest = new Map();
   for (const m of messageSamples(DAYS, 12)) {
@@ -234,7 +235,7 @@ const fillers = async () => {
     const size = (x) => x.c.remote.text.length;
     if (!longest.has(key) || size(longest.get(key)) < size(m)) longest.set(key, m);
   }
-  return [...fillerSamples(DAYS[21]).map((c) => ({ day: 22, c })), ...longest.values()];
+  return [...fillerSamples(DAYS[21]).map((c) => ({ day: 22, c })), ...echoSamples(DAYS[21]).map((c) => ({ day: 22, c })), ...longest.values()];
 };
 window.__patients = async () => {
   const { DAYS } = await import(new URL('/src/content/days/index.ts', location.href).href);

@@ -32,7 +32,7 @@ const textOf = (k: MessageKind) => (k === 'tugevOk' ? 'tugev' : k === 'volitusOk
 
 export const MESSAGE_PREFIX = 'kiri-';
 export function parseMessageId(id: string): { day: number; seed: number; index: number } | undefined {
-  const m = /^kiri-(\d+)-(\d+)-(\d+)$/.exec(id);
+  const m = /^kiri-(\d+)-(\d+)-(\d+)(?:~.+)?$/.exec(id);
   return m ? { day: Number(m[1]), seed: Number(m[2]), index: Number(m[3]) } : undefined;
 }
 

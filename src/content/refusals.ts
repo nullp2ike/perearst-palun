@@ -19,6 +19,8 @@ export const refusalChoices = (day: number): RefusalReason[] => (Object.keys(REF
 /** Iga juhtum, mille õige otsus on (või võib olla) KEELDU. Esimene põhjus on peamine, ka teised loetakse õigeks. */
 export const REFUSALS: Record<string, RefusalReason[]> = {
   'd1-rasmus': ['terve'],
+  'd13-moonika-tagasi': ['tingimus', 'terve'],
+  'd25-urmet-tagasi': ['ohtlik', 'tingimus', 'terve'],
   'd1-kadri': ['paberid'],
   'd1-peeter': ['paberid'],
   'd2-marko': ['terve'],

@@ -19,10 +19,11 @@ import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
 import { TWIST } from './twist';
 import { bribeRisk } from './audit';
 import { isStandby, MIN_BOOKED } from '../content/standby';
-import { dailyMessages, extraMessages, isExtraMessage } from '../content/messages';
+import { extraMessages, isExtraMessage } from '../content/messages';
 import { ANSWERED_REWARD, canInvite, EXTRA_MESSAGE_TIME, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
 import { todaysCases } from './alternates';
 import { hearingIdle } from './forecast';
+import { ECHO, returningCaller, todaysMessages } from './echo';
 import { DIFFICULTY, difficultyOf } from './difficulty';
 import { SAME_DAY, sameDayPool } from './sameDay';
 import { answerCoffee, COFFEE, maieLevel, NURSE_TOOLS, secondLook, THINK_MINUTES, todaysCoffee, TRUST, type Coffee, type MaieLevel } from './maie';
@@ -250,7 +251,7 @@ export class DaySession {
     if (this.delivery?.sick) this.result.log.push(t('vaccine.sickLog', { name: this.delivery.sick }));
     if (this.delivery) this.result.log.push(t('vaccine.deliveryLog', { n: this.delivery.doses, served: this.delivery.served.length }));
     // Kõrvaltegelaste asemel võivad tulla varupatsiendid (seemne järgi, iga mäng isemoodi).
-    const today = [...todaysCases(day, s.seed), ...dailyMessages(day, s.seed)].filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
+    const today = [...todaysCases(day, s.seed), ...todaysMessages(day, s)].filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
     // Eile uue aja saanud tulevad hommikul esimesena.
     // Kui sama inimese uus visiit on täna niikuinii järjekorras (või kirjana postkastis), loobub ta vanast ootamisest:
     // muidu tuleks ta täna kaks korda.
@@ -266,17 +267,21 @@ export class DaySession {
     }
     for (const b of back) this.waiting.set(b.patient.id, { since: b.since, acute: isAcute(b.original, DAYS.find((d) => d.day === b.since)?.date ?? day.date) });
     const visits = today.filter((p) => !p.walkIn && !p.remote);
+    // Tuttav, kes eelmist korda mäletab: mõnel päeval kindla ajaga, muidu esimesele vabale ajale (rahulikus tempos ka).
+    const known = returningCaller(day, s, [...today, ...back.map((b) => b.patient)]);
+    const swap = known && ECHO.booked[day.day];
     // Tavalised kõrvaltegelased ootavad vaba aega: Maie kutsub nad sisse, kui arst jõuab (src/content/standby.ts).
-    const standby = visits.filter((p) => !isStandby(p)).length >= MIN_BOOKED ? visits.filter(isStandby) : [];
+    const waits = (p: PatientCase) => isStandby(p) || (!!swap && (p.alternateOf ?? p.id) === swap);
+    const standby = visits.filter((p) => !isStandby(p)).length >= MIN_BOOKED ? visits.filter(waits) : [];
     const booked = visits.filter((p) => !standby.includes(p));
-    this.queue = [...back.map((b) => b.patient), ...booked];
+    this.queue = [...back.map((b) => b.patient), ...booked.slice(0, 2), ...(swap ? [known!] : []), ...booked.slice(2)];
     const messages = today.filter((p) => p.remote).sort((a, b) => (a.remote!.atMinute ?? 0) - (b.remote!.atMinute ?? 0));
     this.comingMessages = messages.filter((p) => (p.remote!.atMinute ?? 0) > 0);
     this.inbox.push(...messages.filter((p) => !p.remote!.atMinute));
     this.comingWalkIns = today.filter((p) => p.walkIn).sort((a, b) => a.walkIn!.atMinute - b.walkIn!.atMinute);
     this.extraMessages = DIFFICULTY[difficultyOf(s)].freeSlots ? extraMessages(day, s.seed) : [];
     this.absent = pickNoShow(s.seed, day.day, booked);
-    this.sameDay = [...standby, ...sameDayPool(day, s, today)];
+    this.sameDay = [...(known && !swap ? [known] : []), ...standby, ...sameDayPool(day, s, today)];
     if (back.length) this.result.log.push(t('reschedule.backLog', { n: back.length }));
     this.hadInbox = this.visitsEnd < this.dayLength || messages.length > 0;
   }

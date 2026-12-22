@@ -89,6 +89,7 @@ export const CASE_GUIDES: Record<string, GuideId[]> = {
   'd21-enn': ['kok', 'viirus'], 'd21-margus': ['viirus'], 'd21-toomas': ['viirus'], 'alt21-annely': ['viirus'], 'd21-elfriide': ['ohatis'], 'd21-uno': ['raud'], 'd21-madli': ['raud'],
   'd22-liivika': ['luud'], 'd22-viivi': ['luud'], 'd22-urmet': ['hingamis'], 'd22-malle': ['viirus'],
   'd23-ervin': ['sydapuudu'], 'd23-onne': ['sydapuudu'], 'd23-maret': ['astma', 'viirus'], 'd23-piia': ['viirus'], 'd23-siim': ['viirus'], 'alt23-joosep': ['viirus'], 'd23-jaanika': ['pillid'], 'd23-birgit': ['pillid'], 'd23-jaan': ['ving'],
+  'd13-moonika-tagasi': ['migreen'], 'd15-silver-tagasi': ['koht'], 'd19-tiina-tagasi': ['hingamis'], 'd20-koit-tagasi': ['uni'], 'd24-uno-tagasi': ['raud'], 'd25-urmet-tagasi': ['hingamis'], 'd27-helmut-tagasi': ['sepsis'],
   'd24-helmut': ['nahk'], 'd24-sigrid': ['koht'], 'd24-ylo': ['rohk'], 'alt24-kart': ['juhiluba'], 'd24-andres': ['relvaluba'],
   'd25-olavi': ['kok'], 'd25-evely': ['hingamis'], 'd25-lembit': ['uni'],
   'd26-aita': ['liiges'], 'd26-urmas': ['taastus'],

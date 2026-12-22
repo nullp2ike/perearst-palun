@@ -7,7 +7,8 @@ import { refusalChoices, refusalReasons } from '../../src/content/refusals';
 import { NO_INTERPRETER } from '../../src/content/helpers';
 import { allCases, todaysCases, withAllAlternates } from '../../src/rules/alternates';
 import { sameDayPool } from '../../src/rules/sameDay';
-import { dailyMessages, extraMessages } from '../../src/content/messages';
+import { extraMessages } from '../../src/content/messages';
+import { returningCaller, todaysMessages } from '../../src/rules/echo';
 import { FILLER_PREFIX } from '../../src/content/sameDay';
 import { isUnclear, type DayResult, type WalkInChoice } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
@@ -61,12 +62,13 @@ export function answerPhone(day: DayContent): boolean {
 /** Päeva vabale ajale tulijad (src/rules/sameDay.ts), nagu laud nad päeva alguses valib. Kutsu enne `runDesk`-i. */
 export function sameDayOf(day: DayContent, s: GameState): PatientCase[] {
   const today = todaysCases(day, s.seed).filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
-  const messages = [...dailyMessages(day, s.seed), ...extraMessages(day, s.seed)];
-  return [...messages, ...sameDayPool(day, { seed: s.seed, flags: [...s.flags], difficulty: s.difficulty }, [...today, ...dailyMessages(day, s.seed)])];
+  const messages = [...todaysMessages(day, s), ...extraMessages(day, s.seed)];
+  const known = returningCaller(day, s, today);
+  return [...messages, ...(known ? [known] : []), ...sameDayPool(day, { seed: s.seed, flags: [...s.flags], difficulty: s.difficulty }, [...today, ...todaysMessages(day, s)])];
 }
 
 /** Eilsed kirjasaatjad, kes kutsuti vastuvõtule: algsed juhtumid. */
-const rebookedMessages = (s: GameState) => DAYS.flatMap((d) => [...dailyMessages(d, s.seed), ...extraMessages(d, s.seed)]);
+const rebookedMessages = (s: GameState) => DAYS.flatMap((d) => [...todaysMessages(d, s), ...extraMessages(d, s.seed)]);
 
 /** Leiab, kes praegu laua taga istub (nimesildi järgi). `extra`: päeva vabale ajale tulijad. */
 export function seated(day: DayContent, seen: Set<PatientCase>, s: GameState, extra: PatientCase[] = []): PatientCase {
