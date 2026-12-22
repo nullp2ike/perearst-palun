@@ -28,7 +28,7 @@ export const en: Record<keyof typeof source, string> = {
   'maret.d23.wants': 'antiviral medicine',
   'maret.d23.lines.0': 'Hello. The fever came on last night, and then the cough during the night. The inhaler isn’t helping much.',
   'maret.d23.lines.1': 'Everyone on the bus was coughing. Now I’m the one coughing.',
-  'maret.d23.doc.title': 'Antiviral medicine request',
+  'maret.d23.doc.title': 'Antiviral request',
   'maret.d23.doc.drug': 'Oseltamivir 75 mg',
   'maret.d23.doc.reasonLabel': 'Reason',
   'maret.d23.doc.reason': 'Flu',

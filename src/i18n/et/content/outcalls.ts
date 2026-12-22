@@ -127,7 +127,7 @@ export const outcalls = {
   'eri.valenumber.1.label': 'Jah. Kas teil on perearst?',
   'eri.valenumber.1.reply': 'Ei olnud. Nüüd on. Terve köök tuleb kaasa.',
   'eri.kooliode.who': 'Kooliõde',
-  'eri.kooliode.text': '„Teises klassis on täid. Nad on seal õnnelikud. Lapsevanemad ei ole. Kuidas me seda teeme?"',
+  'eri.kooliode.text': '„Teises klassis on täid. Nad on seal õnnelikud. Lapsevanemad ei ole. Mis me ette võtame?"',
   'eri.kooliode.0.label': 'Kirjutan vanematele ühise kirja',
   'eri.kooliode.0.reply': 'Kiri on rahulik ja selge. Kõik loevad seda ja sügavad pead.',
   'eri.kooliode.1.label': 'Las helistavad mulle ükshaaval',

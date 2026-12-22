@@ -41,5 +41,5 @@ export const et = {
   'audit.revokedAgency': '„Ma pean selle edasi saatma. Teie tegevusluba peatatakse uurimise ajaks." Asendusõde vaatab kella.',
   'audit.continue': 'Tööpäeva juurde',
   'audit.revokedContinue': 'Edasi',
-  'audit.none': '„Huvitav — midagi kahtlast ei leia. Võib-olla oli see lihtsalt kõnede pärast." Kaja lahkub.',
+  'audit.none': '„Huvitav — midagi kahtlast ei leia. Võib-olla tuli see risk lihtsalt telefonikõnedest." Kaja lahkub.',
 };

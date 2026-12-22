@@ -50,7 +50,7 @@ export const returns: Record<keyof typeof source, string> = {
   'jalg.silver.exam.vererohk': '116/74 mmHg',
   'jalg.silver.exam.spaatel': 'throat normal',
   'jalg.silver.fu.0.q': 'Is there any blood in your stool now?',
-  'jalg.silver.fu.0.a': 'A little. And this time I’m not proud of checking.',
+  'jalg.silver.fu.0.a': 'A little. And this time I don’t sound proud of it.',
   'jalg.silver.fu.1.q': 'Are you keeping fluids down?',
   'jalg.silver.fu.1.a': 'I am. Tea is the only one that’s stayed with me.',
   'jalg.silver.fu.2.q': 'What does your wife think?',

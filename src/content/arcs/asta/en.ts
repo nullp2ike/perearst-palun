@@ -53,7 +53,7 @@ export const en: Record<keyof typeof source, string> = {
   'asta.d8.exam.vererohk.result': '138/84 mmHg',
   'asta.d8.followUps.0.question': 'How did the cows manage while you were ill?',
   'asta.d8.followUps.0.answer': 'The cows managed better than I did. So did the neighbour. She says my cows have better manners than hers.',
-  'asta.d8.followUps.1.question': 'Has the cough gone completely?',
+  'asta.d8.followUps.1.question': 'Has the sniffle gone completely?',
   'asta.d8.followUps.1.answer': 'Completely. Just a bit in the morning when I go into the cowshed. But that’s the cowshed’s fault.',
   'asta.d8.followUps.2.question': 'Do you take your blood pressure pills every day?',
   'asta.d8.followUps.2.answer': 'Every day. There’s a reminder on the cowshed door. The cows keep an eye on me.',

@@ -40,7 +40,7 @@ export const d25: Record<keyof typeof source, string> = {
   'd25.vello.followUps.1.answer': 'No. Just the wife.',
   'd25.vello.followUps.2.question': 'Have you been vaccinated before?',
   'd25.vello.followUps.2.answer': 'Never. This was going to be my first time.',
-  'd25.vello.wrongReason': 'Vello has a fever of 38.3 °C — no vaccines for the sick. He should come back when he’s well.',
+  'd25.vello.wrongReason': 'Vello has a fever of 38.3 °C — no vaccine while he’s ill. He should come back when he’s well.',
   'd25.vello.reply.keeldu': 'Right. I’ll come back when I’m well. The wife won’t believe I even came.',
   'd25.tiiu.wants': 'flu vaccine',
   'd25.tiiu.lines.0.text': 'Hello! I’ve stayed healthy through the whole epidemic. I want to keep it that way.',

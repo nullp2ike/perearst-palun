@@ -37,7 +37,7 @@ export const et = {
   'leo.d21.exam.vererohk': '134/80 mmHg',
   'leo.d21.followUps.0.question': 'Millal täpselt palavik algas?',
   'leo.d21.followUps.0.answer': 'Eile kella ühe paiku. Supp jäi pooleli.',
-  'leo.d21.followUps.1.question': 'Kas hingamine on raske?',
+  'leo.d21.followUps.1.question': 'Kas hingata on raske?',
   'leo.d21.followUps.1.answer': 'Ei. Ainult kõik muu on raske.',
   'leo.d21.followUps.2.question': 'Kas naine on ka haige?',
   'leo.d21.followUps.2.answer': 'Veel mitte. Ta magab teises toas ja ütleb, et see on minu süü.',

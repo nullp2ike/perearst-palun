@@ -54,7 +54,7 @@ export const et = {
   'oliver.d27.followUps.0.question': 'Kas teil on olnud kõhulahtisust või oksendamist?',
   'oliver.d27.followUps.0.answer': 'Ei. Ainult siis, kui ema graafikut ette loeb, hakkab kõht keerama. Aga see on närvidest.',
   'oliver.d27.followUps.1.question': 'Kas kätel on haavu?',
-  'oliver.d27.followUps.1.answer': 'Ei. Vaadake. Ma isegi lõikasin küüned.',
+  'oliver.d27.followUps.1.answer': 'Ei. Vaadake. Lõikasin isegi küüned ära.',
   'oliver.d27.followUps.2.question': 'Kuidas müüriga läks?',
   'oliver.d27.followUps.2.answer': 'Sirge sai. Ma ei ütle seda kellelegi. Aga teile ütlen.',
   'oliver.d27.wrongReason': 'Kõik tingimused täidetud — toidukäitleja tõend oli õigustatud.',

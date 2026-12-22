@@ -132,7 +132,7 @@ export const d13 = {
   'd13.viive.wrongReason': 'Puugid, laienev punane rõngas ja kuid kestev liigesevalu: puukborrelioosi kahtlus. Vaja on vereanalüüsi → SAATEKIRI (Põhjus teadmata).',
   'd13.viive.reply.kinnita': 'Aitäh. Puhkan. Ja vaatan, kes neist homme valutab.',
   'd13.viive.reply.keeldu': 'Siis lähen üle tee. Seal vähemalt loositakse midagi.',
-  'd13.viive.reply.saatekiri': 'Puuk? Oktoobrist? Ja ma süüdistasin ilma.',
+  'd13.viive.reply.saatekiri': 'Puuk? Oktoobrist? Ja mina ajasin kõik ilma kaela.',
   'd13.calls.0.caller': 'Kai (kodu)',
   'd13.calls.0.topic': 'Kai küsis, mida öelda Miale, kes tahab üle tee roosasse MegaKliinikusse minna.',
   'd13.calls.0.text': 'Mia tahab teada, miks üle tee on roosa maja ja kas me ka sinna läheme. Seal antakse õhupalle.',

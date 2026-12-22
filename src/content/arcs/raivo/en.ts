@@ -29,7 +29,7 @@ export const en: Record<keyof typeof source, string> = {
   'raivo.d9.exam.vererohk.result': '196/118 mmHg',
   'raivo.d9.exam.nagemine.result': '0.4 — blurred',
   'raivo.d9.exam.kraadiklaas.result': '36.8 °C',
-  'raivo.d9.exam.stetoskoop.result': 'heart fast, regular',
+  'raivo.d9.exam.stetoskoop.result': 'heart fast, regular rhythm',
   'raivo.d9.followUps.0.question': 'Have you been taking anything for your blood pressure?',
   'raivo.d9.followUps.0.answer': 'No. Haven’t had the time. I’ve changed three hundred tyres.',
   'raivo.d9.followUps.1.question': 'Did the headache come on suddenly?',

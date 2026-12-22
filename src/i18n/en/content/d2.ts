@@ -2,7 +2,7 @@
 import type { d2 as source } from '../../et/content/d2';
 export const d2: Record<keyof typeof source, string> = {
   'd2.rules.1': 'Renew a prescription only if the health record shows the same drug was prescribed before.',
-  'd2.rules.2': 'Opioid painkillers (Tramadol, Oxycodone) are not renewed if the last prescription was less than 30 days ago.',
+  'd2.rules.2': 'Opioid painkillers (tramadol, oxycodone) are not renewed if the last prescription was less than 30 days ago.',
   'd2.rules.3': 'The patient’s story must match what you see and what the health record says. If it doesn’t, ask about it.',
   'd2.rules.4': 'Several sick notes in one month are not forbidden, but they are a warning sign. If the story doesn’t match the health record and there’s no illness to be seen → REFUSE.',
   'd2.rules.5': 'A sick note may not start before the day of the visit. The doctor only certifies an illness they have diagnosed themselves — no backdated notes.',

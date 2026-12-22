@@ -1,6 +1,6 @@
 export const et = {
   'maie.filtrid.tell.text': 'Filtrid on alumises sahtlis. Mina joon musta, ilma suhkruta. 1998. aastal sai suhkur otsa ja tollane doktor lubas homme uue tuua. Ma ootan siiani.',
-  'maie.filtrid.tell.hea': 'Ma võin homme suhkru tuua. 28 aastat hiljem.',
+  'maie.filtrid.tell.hea': 'Ma võin homme suhkrut tuua. 28 aastat hiljem.',
   'maie.filtrid.tell.heaReply': '„Ärge tooge. Ma olen harjunud." Maie naeratab tassi sisse.',
   'maie.filtrid.tell.neutraalne': 'Selge. Alumine sahtel.',
   'maie.filtrid.tell.neutraalneReply': '„Alumine," ütleb Maie. „Ülemises on paelad. Keegi ei tea, milleks."',
@@ -93,7 +93,7 @@ export const et = {
   'maie.kaardid.tell.hea': 'Ma mäletan oma esimest viga ka. Eriti öösel.',
   'maie.kaardid.tell.heaReply': 'Maie noogutab kaua. „Kes ei mäleta, selle arsti juurde mina ei läheks."',
   'maie.kaardid.tell.neutraalne': 'Hea, et midagi ei juhtunud.',
-  'maie.kaardid.tell.neutraalneReply': '„Hea küll," ütleb Maie. „Sellepärast ma loengi."',
+  'maie.kaardid.tell.neutraalneReply': '„Hea jah," ütleb Maie. „Sellepärast ma loengi."',
   'maie.kaardid.tell.halb': 'Selliseid vigu ei tohi teha.',
   'maie.kaardid.tell.halbReply': '„Ei tohi," ütleb Maie. Ülejäänud kohvi ajal räägib ta ilmast.',
   'maie.kaardid.recall.text': 'Laual on kõrvuti kaks kartoteegikaarti. Mõlemal on sama perekonnanimi.',

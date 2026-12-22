@@ -70,7 +70,7 @@ export const et = {
   'katlin.fate1': 'Kätlini postitus #tänudoktor läks viraalseks. Oligarhi ajaleht kirjutas: „Väikepraksise arst jagab haiguslehti nagu festivali käepaelu." Tervisekassa helistas.',
   'katlin.fate2': 'Seekord oli Kätlin päriselt haige ja sa ei mõõtnud. Ta põdes viiruse läbi tööl ja nakatas pool kontorit. Tüdruk, kes karjus „hunt!" — ja seekord hunt tuligi.',
   'katlin.fate3': 'Kätlin oli päriselt haige ja sa mõõtsid, selle asemel et teda mineviku pärast hukka mõista. Ta ei ole sulle enam kordagi valetanud.',
-  'katlin.fate4': 'Teine leht jäi saamata. Kätlin kustutas oma #tänudoktor postituse. Peaaegu.',
+  'katlin.fate4': 'Teine leht jäi saamata. Kätlin kustutas oma #tänudoktor-postituse. Peaaegu.',
   'katlin.fate5': 'Kätlin läks Riiga ilma leheta ja võttis puhkusepäeva. See oli algusest peale täiesti võimalik.',
   'katlin.fate6': 'Kätlin käis Riias kontserdil, sinu allkirjaga haiguslehe ajal.',
   'katlin.note_paljastatud': 'Maie: „#tänudoktor. Uskumatu. Ma printisin selle postituse välja — kunagi võib vaja minna."',

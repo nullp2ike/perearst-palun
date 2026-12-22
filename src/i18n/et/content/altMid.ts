@@ -71,7 +71,7 @@ export const altMid = {
   'a15.silvia.documents.1.fields.4.label': 'Uus perearst',
   'a15.silvia.documents.1.fields.4.value': 'MegaKliinik AS, filiaal',
   'a15.silvia.followUps.0.question': 'Kas te ise tahate MegaKliinikusse minna?',
-  'a15.silvia.followUps.0.answer': 'Mina? Ei tea. Poeg ütles, et seal on kiirem. Kuhu mul kiiret on, lehmad ootavad nii kui nii.',
+  'a15.silvia.followUps.0.answer': 'Mina? Ei tea. Poeg ütles, et seal on kiirem. Kuhu mul kiire on, lehmad ootavad nii kui nii.',
   'a15.silvia.followUps.1.question': 'Kas poeg elab teiega koos?',
   'a15.silvia.followUps.1.answer': 'Ei, Tallinnas. Ta käis jõulude ajal ja korraldas kõik ära. Ka minu külmkapi.',
   'a15.silvia.followUps.2.question': 'Kuidas lehmad talve üle elavad?',
@@ -187,5 +187,5 @@ export const altMid = {
   'a20.kermo.followUps.2.question': 'Kas te käsi pesete?',
   'a20.kermo.followUps.2.answer': 'Vabandust? Ma olen täiskasvanud inimene. Ma kirjutan teie kohta arvustuse. Ühe tärniga.',
   'a20.kermo.wrongReason': 'Tervele inimesele ei kirjutata antibiootikumi igaks juhuks — ka mitte reisiks.',
-  'a20.kermo.reply.keeldu': 'Hea küll. Võtan kaasa seebi. Ja ainult pudelivett. Ja kartulikrõpse.',
+  'a20.kermo.reply.keeldu': 'Hea küll. Võtan seebi kaasa. Joon ainult pudelivett. Ja söön kartulikrõpse.',
 };

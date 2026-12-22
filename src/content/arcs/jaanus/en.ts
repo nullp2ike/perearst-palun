@@ -81,7 +81,7 @@ export const en: Record<keyof typeof source, string> = {
   'jaanus.fate2': 'Jaanus got two notes in a row and kept his job. The building firm’s boss started wondering why their workers were off sick so much more than anyone else’s.',
   'jaanus.fate3': 'Jaanus’s mother recovered and Jaanus kept his job. He didn’t get a second note from you, and didn’t hold it against you either. In spring he fixed your practice’s roof for free.',
   'jaanus.fate4': 'Jaanus gave the MegaPharmacy internal memo to a journalist. He got fired again. Now he works for the local builders’ co-op and says hello to you in the street.',
-  'jaanus.fate6': 'Jaanus spent a week on the scaffolding with a fever and infected half the crew. The MegaPharmacy memo stayed in his jacket pocket and went through the washing machine.',
+  'jaanus.fate6': 'Jaanus spent a week lifting boxes with a fever and infected the whole warehouse shift. The MegaPharmacy memo stayed in his jacket pocket and went through the washing machine.',
   'jaanus.fate5': 'Jaanus lost his job and went to work on building sites in Finland. His mother was left alone in the village.',
   'jaanus.d6.maie': 'Jaanus Põder again. The parcel is the same shape as last time. And the same smell.',
   'jaanus.d6.wants': 'carer’s leave note (7 days)',

@@ -73,7 +73,7 @@ export const en: Record<keyof typeof source, string> = {
   'tanel.call_d27.caller': 'Tanel Lindmäe',
   'tanel.call_d27.topic': 'Tanel asked whether he could speak at the hearing about how MegaDoc really works.',
   'tanel.call_d27.text': 'Hello, it’s Tanel. I’m at home. I read the work instructions again and wrote down how MegaDoc really works. On Friday there’s the hearing at Toompea, in parliament. Could I speak there? Or is that a stupid idea?',
-  'tanel.call_d27.opt0_label': '“Speak up. You know how it works in there.”',
+  'tanel.call_d27.opt0_label': '“Go and speak. You know how it works in there.”',
   'tanel.call_d27.opt0_reply': 'All right. I’ll bring the work instructions. And my list of approved decisions. I’m scared, but it’s the right kind of scared.',
   'tanel.call_d27.opt1_label': '“Don’t sign anything. Get a lawyer first.”',
   'tanel.call_d27.opt1_reply': 'A lawyer… Yes. They’ve already sent me some confidentiality agreement. I won’t sign it.',

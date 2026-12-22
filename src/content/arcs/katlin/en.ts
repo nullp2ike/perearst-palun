@@ -74,5 +74,5 @@ export const en: Record<keyof typeof source, string> = {
   'katlin.fate4': 'No second sick note. Kätlin deleted her #thanksdoc post. Almost.',
   'katlin.fate5': 'Kätlin went to Riga without a sick note and took a day off. Which had been perfectly possible all along.',
   'katlin.fate6': 'Kätlin went to a concert in Riga while on a sick note with your signature on it.',
-  'katlin.note_paljastatud': 'Maie: “#thanksdoc. Unbelievable. I’ve had that post printed out — it might come in handy one day.”',
+  'katlin.note_paljastatud': 'Maie: “#thanksdoc. Unbelievable. I’ve printed that post out — it might come in handy one day.”',
 };

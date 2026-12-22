@@ -100,7 +100,7 @@ export const messages = {
   'kiri.kiirabi.5': 'Tere. Kõrge palavik, kael on kange ja jalgadele tulid tumedad täpid. Vajutasin klaasiga peale, ei kao. Kas see on allergia? {name}',
   'kiri.kiirabi.5.wants': 'allergiarohi',
   'kiri.kiirabi.wrongHeart': 'Suruv valu rinnus, mis kiirgub kätte, on infarkti kahtlus: kiirabi kohe, ka kirja peale.',
-  'kiri.kiirabi.wrongBreath': 'Hingeldus rahulolekus on eluohtlik: kiirabi kohe, ka kirja peale.',
+  'kiri.kiirabi.wrongBreath': 'Hingeldus rahuolekus on eluohtlik: kiirabi kohe, ka kirja peale.',
   'kiri.kiirabi.wrongRash': 'Lööve, mis vajutades ei kao, koos palaviku ja kange kaelaga võib olla meningokokk: kiirabi kohe.',
   'kiri.kiirabi.ok': 'Kiirabi? Kas tõesti… Hea küll. Teen ukse lahti ja ootan.',
   'kiri.kiirabi.bad': 'Selge, aitäh. Heidan siis natuke pikali.',

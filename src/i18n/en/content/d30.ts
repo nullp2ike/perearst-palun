@@ -12,7 +12,7 @@ export const d30: Record<keyof typeof source, string> = {
   'd30.newspaper.side.2': 'The ministry: “We are neutral.” The ministry’s adviser will sit next to MegaClinic at the hearing.',
   'd30.newspaper.side.3': 'Weather: clear, cold and windy. On Toompea, all three at once.',
   'd30.memoTitle': 'The last morning before the hearing',
-  'd30.memo.0': 'Consulting hours are morning only today. The waiting room is quiet — many people came only to wish you luck.',
+  'd30.memo.0': 'Consulting hours are in the morning only today. The waiting room is quiet — many people came only to wish you luck.',
   'd30.memo.1': 'All earlier rules still apply.',
   'd30.memo.2': 'At 12:00, lock the door. At 13:00, you speak.',
   'd30.aili.wants': 'sick note',

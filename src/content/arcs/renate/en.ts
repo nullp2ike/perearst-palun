@@ -10,7 +10,7 @@ export const en: Record<keyof typeof source, string> = {
   'renate.d2.dl1': 'Visit: vaccination (travel)',
   'renate.d2.q1': 'The note would start on 7 December. I didn’t see you ill then.',
   'renate.d2.a1': 'But I was ill! Honestly! …In Tenerife. The flight got cancelled and I got a bit ill there. A bit.',
-  'renate.d2.wrong': 'A sick note was backdated — for last week, when the doctor never saw the illness.',
+  'renate.d2.wrong': 'A sick note was backdated — for last week, for an illness the doctor never saw.',
   'renate.d2.followUps.0.question': 'How high was your fever?',
   'renate.d2.followUps.0.answer': 'High. I didn’t have a thermometer to hand, but I could feel it. I spent almost the whole day lying down.',
   'renate.d2.followUps.1.question': 'Could I take a closer look at that wristband?',

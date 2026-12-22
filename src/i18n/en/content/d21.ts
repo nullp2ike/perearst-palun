@@ -2,7 +2,7 @@
 // Day 21: one-off patients, memo, newspaper, calls.
 import type { d21 as source } from '../../et/content/d21';
 export const d21: Record<keyof typeof source, string> = {
-  'd21.rules.1': 'Flu antiviral (Oseltamivir) for the risk group only: aged 65 or over, pregnant, or chronic heart/lung disease in the health record.',
+  'd21.rules.1': 'Flu antiviral (oseltamivir) for the risk group only: aged 65 or over, pregnant, or chronic heart/lung disease in the health record.',
   'd21.rules.2': 'And only if the illness started within the last 48 hours. Otherwise → REFUSE.',
   'd21.rules.3': 'Diagnosis “Flu” and an antiviral only if the flu rapid test is positive. Negative → no antiviral. For a sick note, the diagnosis “Viral infection” is enough.',
   'd21.weekday': 'Monday',
@@ -248,7 +248,7 @@ export const d21: Record<keyof typeof source, string> = {
   'd21.uno.followUps.0.question': 'How’s your stomach been?',
   'd21.uno.followUps.0.answer': 'Regular as clockwork. Lately it comes out black as tar. I blamed blueberries. I haven’t eaten any blueberries.',
   'd21.uno.followUps.1.question': 'Do your trousers still fit?',
-  'd21.uno.followUps.1.answer': 'Two notches tighter. My wife’s jealous. I do nothing and the weight drops off.',
+  'd21.uno.followUps.1.answer': 'My belt’s two notches tighter. My wife’s jealous: I do nothing and the weight drops off.',
   'd21.uno.followUps.2.question': 'What did you do in the metal industry?',
   'd21.uno.followUps.2.answer': 'Screws. About eight million in forty years. There isn’t one in the house.',
   'd21.uno.wrongReason': 'In a man over 50, low iron nearly always means bleeding somewhere. Find the cause first: REFERRAL for stomach and bowel tests. Iron tablets alone would hide it.',

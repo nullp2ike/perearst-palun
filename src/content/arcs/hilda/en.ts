@@ -77,7 +77,7 @@ export const en: Record<keyof typeof source, string> = {
   'hilda.d5_hadaolukord.wrong': 'CHEST PAIN + LEFT ARM + SWEATY AND PALE = HEART ATTACK. The patient needed an ambulance.',
   'hilda.d5_hadaolukord.reply_kiirabi': 'An ambulance…? For me? Oh, what a lot of fuss… Thank you, dear.',
   'hilda.d5_hadaolukord.reply_kinnita': 'Thank you. I’ll… go now. And lie down.',
-  'hilda.d5_hadaolukord.followUps.0.question': 'Did Helju come with you?',
+  'hilda.d5_hadaolukord.followUps.0.question': 'Is Helju waiting for you?',
   'hilda.d5_hadaolukord.followUps.0.answer': 'Helju’s sitting in the waiting room reading your magazines. She says they’re from 2019.',
   'hilda.d5_hadaolukord.followUps.1.question': 'When did this pain start?',
   'hilda.d5_hadaolukord.followUps.1.answer': 'Half an hour ago… or an hour. I was sitting in front of the TV and suddenly it was like someone sat down on my chest.',

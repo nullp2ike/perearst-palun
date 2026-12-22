@@ -47,5 +47,5 @@ export const et = {
   'maret.fate.vaktsineeritud': 'Maret Kukk ei jäänud talvel haigeks, kuigi bussis köhisid kõik. Ta hoiab eestikeelset infolehte käekotis ja näitab seda igaühele, kes vaktsiini kardab.',
   'maret.fate.ravita': 'Maret põdes grippi ilma rohuta ja astma läks nii hulluks, et ta oli kaks nädalat haiglas. Nüüd kannab ta bussis maski ega usu enam kedagi.',
   'maret.fate.solvunud': 'Maret ei tulnud enam vaktsiinijutuga sinu juurde. Ta ütles sõbrannadele, et arst ei viitsinud talle midagi seletada.',
-  'maret.fate.haige': 'Maret põdes grippi rohuga läbi. Astma pidas vastu. Sügisel küsis ta ise vaktsiini: „Eestikeelse pakendiga, kui saab."',
+  'maret.fate.haige': 'Maret põdes gripi rohuga läbi. Astma pidas vastu. Sügisel küsis ta ise vaktsiini: „Eestikeelse pakendiga, kui saab."',
 };

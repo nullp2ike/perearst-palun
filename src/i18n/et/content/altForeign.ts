@@ -266,7 +266,7 @@ export const altForeign = {
   'a30.halyna.followUps.0.translation': 'Ei. Ma tahan ainult magada.',
   'a30.halyna.followUps.1.question': 'Kas teil on kellegagi rääkida?',
   'a30.halyna.followUps.1.answer': 'Сестра. Вона телефонує щовечора і каже: лягай.',
-  'a30.halyna.followUps.1.translation': 'Õde. Ta helistab igal õhtul ja ütleb: heida pikali.',
+  'a30.halyna.followUps.1.translation': 'Õde. Ta helistab igal õhtul ja ütleb: mine magama.',
   'a30.halyna.followUps.2.question': 'Kus te koristate?',
   'a30.halyna.followUps.2.answer': 'У школі, в офісі й у МегаКлініці. Там багато плакатів про здоровий сон.',
   'a30.halyna.followUps.2.translation': 'Koolis, kontoris ja MegaKliinikus. Seal on palju plakateid tervislikust unest.',

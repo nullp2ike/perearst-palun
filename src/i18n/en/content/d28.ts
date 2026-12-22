@@ -39,7 +39,7 @@ export const d28: Record<keyof typeof source, string> = {
   'd28.tiia.counsel.2.reply': 'Yes. I know.',
   'd28.tiia.wrongReason': 'No diabetes in the health record (glucose borderline). Subsidised Ozempic is a diabetes medicine — it isn’t prescribed for weight loss.',
   'd28.tiia.reply.keeldu': 'Then I’ll buy it online. …Fine, I won’t. It does make my neighbour nauseous.',
-  'd28.tiia.reply.kinnita': 'Thank you! I’ll tell my neighbour you have a heart.',
+  'd28.tiia.reply.kinnita': 'Thank you! I’ll tell my neighbour your heart’s in the right place.',
   'd28.memoTitle': 'State Agency of Medicines · Drug interactions',
   'd28.memo.0': 'Patients come in with a MegaApp “recommendation” for a new medicine. The app can’t see the health record. You can.',
   'd28.memo.1': 'Blood thinner (warfarin) + anti-inflammatory painkiller → risk of bleeding → REFUSE.',
