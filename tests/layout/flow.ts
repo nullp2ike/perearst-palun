@@ -1,0 +1,150 @@
+/**
+ * Üleminekud stseenist stseeni päris brauseris: `play` src/main.ts-is koos salvestamise ja jätkamisega. Stseenide sisu
+ * katavad teised testid. Iga test alustab otse kontrollitava ülemineku eest: seis pannakse salvestusse ja mängija vajutab
+ * „Jätka", eelnevaid päevi läbi ei mängita. Uus üleminek → uus lühike test siia.
+ */
+import { expect } from 'vitest';
+import type { Page } from 'playwright';
+
+type Open = () => Promise<{ page: Page; base: string }>;
+
+const SAVE = 'perearst-palun-save-v2';
+/** Tühi päev õhtu jaoks (DayResult). */
+const EVENING = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 8, log: [], leftAt: 480 };
+
+/** Vajutab lehel `buttons` hulgast esimest nähtavat lubatud nuppu, kuni ilmub `goal`. */
+async function drive(page: Page, goal: string, buttons: string[]): Promise<void> {
+  const step = `(() => {
+    if (document.querySelector(${JSON.stringify(goal)})) return true;
+    for (const sel of ${JSON.stringify(buttons)})
+      for (const b of document.querySelectorAll(sel))
+        if (!b.disabled && b.checkVisibility()) { b.click(); return false; }
+    return false;
+  })()`;
+  try {
+    await page.waitForFunction(step, undefined, { timeout: 45_000, polling: 40 });
+  } catch {
+    const now = await page.evaluate(`[...document.querySelectorAll('#stage > *')].map((x) => x.className).join(' | ')`);
+    throw new Error(`„${goal}" ei ilmunud; laval on: ${now}`);
+  }
+}
+
+const NEXT_DAY = ['.btn-pg-next', '.btn-open'];
+const SLEEP = ['.night button', '.btn-pg-next', '.btn-sleep'];
+/** Lükkab iga patsiendi tagasi: otsuste õigsus ei loe, tähtis on, et päev jõuab lõpuni. */
+const WORK = ['.modal [data-c]', '.btn-walkin-close', '.dx-pick', '.stamp-keeldu', '.btn-next'];
+const AUDIT = ['.hr-intro button', '.au-continue', '.hr-next', '.au-opt', '.au-admit'];
+const FILM = ['.in-skip', '.end-film .btn'];
+
+const saved = (page: Page) => page.evaluate(`JSON.parse(localStorage.getItem('${SAVE}'))`) as Promise<{ day: number; auditRisk: number; shownEnding?: string } | null>;
+const has = (page: Page, sel: string) => page.evaluate(`!!document.querySelector(${JSON.stringify(sel)})`) as Promise<boolean>;
+
+/** Hoolika mängija seis pärast `days` päeva, muudetud väljadega `patch`, salvestusse; siis „Jätka". */
+async function resumeAt(page: Page, base: string, days: number, patch: Record<string, unknown>): Promise<void> {
+  await page.goto(base);
+  await page.evaluate(
+    `(async () => {
+      localStorage.clear();
+      localStorage.setItem('perearst-palun-lang', 'et');
+      const { simulate, STRATEGIES } = await import(new URL('/src/sim/simulate.ts', location.href).href);
+      const s = simulate(STRATEGIES.find((x) => x.name.startsWith('perfect, activist')), 1, { days: ${days} }).state;
+      localStorage.setItem('${SAVE}', JSON.stringify({ ...s, day: ${days} + 1, ...${JSON.stringify(patch)} }));
+    })()`,
+  );
+  await reload(page);
+}
+
+/** Laeb lehe uuesti nagu mängija ja vajutab „Jätka". */
+async function reload(page: Page): Promise<void> {
+  await page.reload();
+  await page.waitForSelector('.title .btn-cont');
+  await page.evaluate(`document.querySelector('.title .btn-cont').click()`);
+}
+
+export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, open: Open): void {
+  const flow = (name: string, play: (page: Page, base: string) => Promise<void>) =>
+    sit(name, async () => {
+      const { page, base } = await open();
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      try {
+        await play(page, base);
+        expect(errors, 'lehel tekkinud vead').toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+
+  flow('uus mäng: keel → tiitel → arst → film → hommik → laud; uuesti laadides jätkub sama päev', async (page, base) => {
+    await page.goto(base);
+    await drive(page, '.title .btn-new', ['.lang-pick']);
+    expect(await has(page, '.btn-cont'), 'salvestust veel pole').toBe(false);
+    await drive(page, '.scene.morning', ['.in-skip', '.look-pick', '.btn-new']);
+    await drive(page, '.desk-scene', NEXT_DAY);
+    expect((await saved(page))?.day).toBe(1);
+    await reload(page);
+    await page.waitForSelector('.scene.morning');
+    expect((await saved(page))?.day).toBe(1);
+  });
+
+  flow('laud → õhtu → järgmine hommik; õhtul uuesti laadides ei mängita päeva uuesti', async (page, base) => {
+    await resumeAt(page, base, 0, {});
+    await drive(page, '.desk-scene', NEXT_DAY);
+    await drive(page, '.scene.evening', WORK);
+    await reload(page);
+    await page.waitForSelector('.scene.evening');
+    await drive(page, '.scene.morning', SLEEP);
+    expect((await saved(page))?.day).toBe(2);
+  });
+
+  flow('pankrot õhtul → lõpufilm → lõpp; uuesti laadides sama lõpp, varasemast päevast saab jätkata', async (page, base) => {
+    await resumeAt(page, base, 3, {});
+    await page.waitForSelector('.scene.morning');
+    // Sama päeva õhtu, raha otsas.
+    await page.evaluate(`(() => { const s = JSON.parse(localStorage.getItem('${SAVE}')); localStorage.setItem('${SAVE}', JSON.stringify({ ...s, money: -5000, pendingEvening: ${JSON.stringify(EVENING)} })); })()`);
+    await reload(page);
+    await page.waitForSelector('.scene.evening');
+    await drive(page, '.end-film', SLEEP);
+    await drive(page, '.scene.ending', FILM);
+    expect((await saved(page))?.shownEnding).toBe('pankrot');
+    await reload(page);
+    await page.waitForSelector('.scene.ending');
+    expect(await has(page, '.end-film'), 'filmi uuesti ei näidata').toBe(false);
+    await drive(page, '.scene.morning', ['.resume-day[data-day="4"]']);
+    expect(await saved(page)).toMatchObject({ day: 4 });
+    expect((await saved(page))?.shownEnding).toBeUndefined();
+  });
+
+  flow('hommik → audit → laud', async (page, base) => {
+    await resumeAt(page, base, 5, { auditRisk: 60, history: [] });
+    await drive(page, '.scene.audit', NEXT_DAY);
+    await drive(page, '.desk-scene', AUDIT);
+    expect(await saved(page)).toMatchObject({ day: 6 });
+    expect((await saved(page))!.auditRisk, 'audit on tehtud').toBeLessThan(50);
+  });
+
+  flow('hommik → audit võtab tegevusloa → lõpufilm → lõpp; uuesti laadimine luba tagasi ei too', async (page, base) => {
+    await resumeAt(page, base, 5, { auditRisk: 60 });
+    await drive(page, '.scene.audit', NEXT_DAY);
+    // Esimene põhjendus on ebaaus ja vale: kõigi leidudega kaob luba.
+    await drive(page, '.end-film', AUDIT);
+    await reload(page);
+    await page.waitForSelector('.scene.ending');
+    expect((await saved(page))?.shownEnding).toBe('litsents');
+  });
+
+  flow('viimane õhtu → kuulamine → hääletus → lõpufilm → lõpp → tiitel', async (page, base) => {
+    await resumeAt(page, base, 29, { pendingEvening: EVENING });
+    await page.waitForSelector('.scene.evening');
+    await drive(page, '.scene.hearing', SLEEP);
+    // Kuulamise ajal uuesti laadides jätkub kuulamine, mitte viimane tööpäev.
+    await reload(page);
+    await page.waitForSelector('.scene.hearing');
+    await drive(page, '.end-film', ['.hr-start', '.vote-continue', '.hr-next', '.hr-silent']);
+    await drive(page, '.scene.ending', FILM);
+    await drive(page, '.scene.title', ['.btn-again']);
+    expect(await saved(page), 'lõppenud mängu salvestus on kustutatud').toBeNull();
+    expect(await has(page, '.btn-cont')).toBe(false);
+    expect(await has(page, '.btn-gallery'), 'lõpp on kogus').toBe(true);
+  });
+}

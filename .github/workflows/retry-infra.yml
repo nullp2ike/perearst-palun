@@ -1,0 +1,25 @@
+name: Retry deploy after infrastructure failure
+
+# Kui avaldamine kukkus masina, võrgu või paketiallika tõttu, käivitatakse ainult kukkunud tööd uuesti (kuni 3 katset).
+# Testi, ehituse ja paigutuse vigu ei korrata: vt .github/scripts/retry-infra.mjs.
+on:
+  workflow_run:
+    workflows: [Deploy to GitHub Pages]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node .github/scripts/retry-infra.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}

@@ -11,6 +11,7 @@
 import { chromium, webkit, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { flowTests } from './flow';
 import { probe } from './probe';
 import { COLLECTIBLE_ENDINGS, fateKey } from '../../src/collection';
 import { FATES } from '../../src/content/fates';
@@ -31,15 +32,19 @@ const ONLY = process.env.LAYOUT_ONLY?.split(',').map((x) => x.trim()).filter(Boo
 const WALKED = LAYOUTS.filter((l) => !ONLY?.length || ONLY.some((o) => l.name.includes(o)));
 
 /**
- * LAYOUT_SHARD="1/2" jooksutab iga teise testi (avaldamisel jookseb kontroll mitmes masinas korraga).
+ * LAYOUT_SHARD="1/12" jooksutab ühe masina osa (avaldamisel jookseb kontroll paljudes masinates korraga). Iga test läheb
+ * järjest sellesse masinasse, kus on seni kõige vähem tööd (`cost` on ligikaudne aeg sekundites): jaotus on igas masinas
+ * sama ja masinad lõpetavad umbes korraga. Pikk test jaga osadeks, muidu määrab tema kogu avaldamise aja.
  * LAYOUT_QUICK=1 (`npm run test:layout:quick`) jätab vahele iga patsiendi, väite ja leiu läbikäigu ning kõned muudes kujudes
  * kui laud ja kõige madalam telefon: kiire kontroll paigutuse muutmise ajal. Avaldamisel jooksevad kõik.
  */
 const SHARD = process.env.LAYOUT_SHARD?.match(/^(\d+)\/(\d+)$/)?.slice(1).map(Number);
 const QUICK = !!process.env.LAYOUT_QUICK;
-let nth = 0;
-function sit(name: string, fn: () => Promise<void>, heavy = false): void {
-  const mine = !SHARD || nth++ % SHARD[1] === SHARD[0] - 1;
+const load: number[] = Array(SHARD?.[1] ?? 1).fill(0);
+function sit(name: string, fn: () => Promise<void>, { cost = 1, heavy = false } = {}): void {
+  const machine = load.indexOf(Math.min(...load));
+  load[machine] += cost;
+  const mine = !SHARD || machine === SHARD[0] - 1;
   (mine && !(heavy && QUICK) ? it : it.skip)(name, fn);
 }
 /** Suur kiri (sätetes): lehel enne laadimist. */
@@ -132,7 +137,8 @@ window.__mount = async (kind, n) => {
   if (kind === 'calls') {
     // Kõik mängu kõned helisevad üksteise järel (vastustel pole mõju), laud on lihtsa päeva oma.
     const { setTestCalls } = await m('/src/debug/testCall.ts');
-    setTestCalls(DAYS.flatMap((d) => d.calls), true);
+    const [part, parts] = String(n).split('/').map(Number);
+    setTestCalls(DAYS.flatMap((d) => d.calls).filter((_, i) => i % parts === part), true);
     return void (await m('/src/scenes/desk.ts')).runDesk(stage, await before(2), DAYS[1], scale);
   }
   if (kind === 'patient') {
@@ -299,10 +305,8 @@ const quiet = (page: Page, ms = 600) =>
     )
     .catch(() => {});
 
-/** Käib läbi kõik ekraanid; iga `yield` on üks seis, mida kontrollitakse. */
-async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
-  await page.goto(base);
-  await page.waitForSelector('.scene.title .btn-new');
+/** Avaekraan ja hommikud. Iga `yield` on üks seis, mida kontrollitakse; kõik käigud algavad tiitlist. */
+async function* walkStart(page: Page): AsyncGenerator<string> {
   yield 'tiitel';
   await click(page, '.btn-new');
   await page.waitForSelector('.modal');
@@ -354,8 +358,11 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
     await mount(page, 'morning', d);
     yield `hommik ${d}`;
   }
+}
 
-  for (const d of DESK_DAYS) {
+/** Laud: antud päevade esimene patsient, aknad ja templid. */
+async function* walkDesk(page: Page, phone: boolean, days: number[]): AsyncGenerator<string> {
+  for (const d of days) {
     await mount(page, 'desk', d);
     await page.waitForSelector('.desk-scene');
     yield `laud ${d}: algus`;
@@ -406,7 +413,10 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
       await closeModal(page);
     }
   }
+}
 
+/** Õhtud, lõpud, lõpufilmid, kuulamine ja audit. */
+async function* walkEnd(page: Page): AsyncGenerator<string> {
   for (const d of EVENING_DAYS) {
     await mount(page, 'evening', d);
     await page.waitForSelector('.evening .fam-face svg');
@@ -471,10 +481,19 @@ async function* walk(page: Page, phone: boolean): AsyncGenerator<string> {
   if (await click(page, '.au-opt, .au-admit')) yield 'audit: vastus';
 }
 
+/** Kõik ekraanid osadeks jagatult; `min` on vähim seisude arv, et vaikselt lühenenud käik välja paistaks. */
+const DESK_HALF = Math.ceil(DESK_DAYS.length / 2);
+const WALKS: { name: string; min: number; cost: number; walk: (page: Page, phone: boolean) => AsyncGenerator<string> }[] = [
+  { name: 'avaekraan ja hommikud', min: 17, cost: 15, walk: walkStart },
+  { name: 'laud 1/2', min: 29, cost: 30, walk: (page, phone) => walkDesk(page, phone, DESK_DAYS.slice(0, DESK_HALF)) },
+  { name: 'laud 2/2', min: 24, cost: 30, walk: (page, phone) => walkDesk(page, phone, DESK_DAYS.slice(DESK_HALF)) },
+  { name: 'õhtud, lõpud, kuulamine ja audit', min: 32, cost: 40, walk: walkEnd },
+];
+
 /** Kõik sissetulevad kõned: kõne ise vastusevalikutega ja kõige pikem vastus koos „Pane toru ära" nupuga. */
-async function* walkCalls(page: Page): AsyncGenerator<string> {
-  const calls = (await page.evaluate('window.__calls()')) as { id: string; longest: number }[];
-  await mount(page, 'calls');
+async function* walkCalls(page: Page, part: number, parts: number): AsyncGenerator<string> {
+  const calls = ((await page.evaluate('window.__calls()')) as { id: string; longest: number }[]).filter((_, i) => i % parts === part);
+  await mount(page, 'calls', `${part}/${parts}`);
   await page.waitForSelector('.desk-scene', { state: 'attached' });
   for (const c of calls) {
     await page.waitForSelector('.phone.ringing', { state: 'attached', timeout: 8000 });
@@ -598,6 +617,17 @@ describe('iPhone avaekraanilt', () => {
   });
 });
 
+describe.concurrent('mängu kulg: stseenist stseeni', () => {
+  flowTests(
+    (name, fn) => sit(name, fn, { cost: 12 }),
+    async () => {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+      await ctx.addInitScript(FAST_JS);
+      return { page: await ctx.newPage(), base };
+    },
+  );
+});
+
 /** Kontroll ise: meelega katki tehtud paigutus peab vea andma, muidu ei tähenda roheline tulemus midagi. */
 describe('kontroll leiab vead', () => {
   const broken = async (css: string) => {
@@ -698,68 +728,73 @@ describe.concurrent('paigutus: miski ei jää lõigatuks ega kättesaamatuks', (
   const runs = [...WALKED.map((layout) => ({ layout, big: false })), ...CONTENT_LAYOUTS.map((layout) => ({ layout, big: true }))];
   for (const { layout, big } of runs)
     for (const lang of LANGS)
-      sit(`${layout.name}, ${lang}${big ? ', suur kiri' : ''}`, async () => {
-        const phone = layout.w < 760;
-        const ctx = await browser.newContext({ viewport: { width: layout.w, height: layout.h }, hasTouch: phone, isMobile: phone, deviceScaleFactor: 1 });
-        await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', ${JSON.stringify(lang)});`);
-        if (big) await ctx.addInitScript(BIG_TEXT_JS);
-        await ctx.addInitScript(MOUNT_JS);
-        const page = await ctx.newPage();
-        const errors: string[] = [];
-        page.on('pageerror', (e) => errors.push(e.message));
-        const problems: string[] = [];
-        let screens = 0;
-        try {
-          for await (const screen of walk(page, phone)) {
-            screens++;
-            await settle(page);
-            for (const p of await page.evaluate(probe, ALLOW)) problems.push(`${screen} · ${p}`);
-            // Laual on ülariba üks rida (murdumine lükkaks kogu laua alla).
-            if (!phone && (await has(page, '.topbar'))) {
-              const h = (await page.evaluate(`document.querySelector('.topbar').offsetHeight`)) as number;
-              if (h > 56) problems.push(`${screen} · ülariba murdub kahele reale (${h}px)`);
+      for (const { name, min, cost, walk } of WALKS)
+        sit(`${name}: ${layout.name}, ${lang}${big ? ', suur kiri' : ''}`, async () => {
+          const phone = layout.w < 760;
+          const ctx = await browser.newContext({ viewport: { width: layout.w, height: layout.h }, hasTouch: phone, isMobile: phone, deviceScaleFactor: 1 });
+          await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', ${JSON.stringify(lang)});`);
+          if (big) await ctx.addInitScript(BIG_TEXT_JS);
+          await ctx.addInitScript(MOUNT_JS);
+          const page = await ctx.newPage();
+          const errors: string[] = [];
+          page.on('pageerror', (e) => errors.push(e.message));
+          const problems: string[] = [];
+          let screens = 0;
+          try {
+            await page.goto(base);
+            await page.waitForSelector('.scene.title .btn-new');
+            for await (const screen of walk(page, phone)) {
+              screens++;
+              await settle(page);
+              for (const p of await page.evaluate(probe, ALLOW)) problems.push(`${screen} · ${p}`);
+              // Laual on ülariba üks rida (murdumine lükkaks kogu laua alla).
+              if (!phone && (await has(page, '.topbar'))) {
+                const h = (await page.evaluate(`document.querySelector('.topbar').offsetHeight`)) as number;
+                if (h > 56) problems.push(`${screen} · ülariba murdub kahele reale (${h}px)`);
+              }
             }
+          } finally {
+            await ctx.close();
           }
-        } finally {
-          await ctx.close();
-        }
-        expect(errors, 'lehel tekkinud vead').toEqual([]);
-        expect(screens, 'läbi käidud ekraanid').toBeGreaterThan(50);
-        expect(problems, `${problems.length} paigutuse viga`).toEqual([]);
-      });
+          expect(errors, 'lehel tekkinud vead').toEqual([]);
+          expect(screens, 'läbi käidud ekraanid').toBeGreaterThanOrEqual(min);
+          expect(problems, `${problems.length} paigutuse viga`).toEqual([]);
+        }, { cost });
 });
 
 describe.concurrent('paigutus: kõik kõned mahuvad', () => {
+  const PARTS = 2;
   for (const layout of WALKED)
     for (const lang of LANGS)
-      sit(`kõned: ${layout.name}, ${lang}`, async () => {
-        const phone = layout.w < 760;
-        const ctx = await browser.newContext({ viewport: { width: layout.w, height: layout.h }, hasTouch: phone, isMobile: phone, deviceScaleFactor: 1 });
-        await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', ${JSON.stringify(lang)});`);
-        await ctx.addInitScript(MOUNT_JS);
-        const page = await ctx.newPage();
-        const errors: string[] = [];
-        page.on('pageerror', (e) => errors.push(e.message));
-        const problems: string[] = [];
-        let screens = 0;
-        let total = 0;
-        try {
-          await page.goto(base);
-          await page.waitForSelector('.scene.title .btn-new');
-          total = ((await page.evaluate('window.__calls()')) as unknown[]).length;
-          for await (const screen of walkCalls(page)) {
-            screens++;
-            await settle(page);
-            for (const p of await page.evaluate(probe, ALLOW)) problems.push(`${screen} · ${p}`);
+      for (let part = 0; part < PARTS; part++)
+        sit(`kõned ${part + 1}/${PARTS}: ${layout.name}, ${lang}`, async () => {
+          const phone = layout.w < 760;
+          const ctx = await browser.newContext({ viewport: { width: layout.w, height: layout.h }, hasTouch: phone, isMobile: phone, deviceScaleFactor: 1 });
+          await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', ${JSON.stringify(lang)});`);
+          await ctx.addInitScript(MOUNT_JS);
+          const page = await ctx.newPage();
+          const errors: string[] = [];
+          page.on('pageerror', (e) => errors.push(e.message));
+          const problems: string[] = [];
+          let screens = 0;
+          let total = 0;
+          try {
+            await page.goto(base);
+            await page.waitForSelector('.scene.title .btn-new');
+            total = ((await page.evaluate('window.__calls()')) as unknown[]).length;
+            for await (const screen of walkCalls(page, part, PARTS)) {
+              screens++;
+              await settle(page);
+              for (const p of await page.evaluate(probe, ALLOW)) problems.push(`${screen} · ${p}`);
+            }
+          } finally {
+            await ctx.close();
           }
-        } finally {
-          await ctx.close();
-        }
-        expect(errors, 'lehel tekkinud vead').toEqual([]);
-        expect(total, 'mängu kõned').toBeGreaterThan(40);
-        expect(screens, 'kontrollitud seisud: iga kõne ja selle vastus').toBe(2 * total);
-        expect(problems, `${problems.length} paigutuse viga`).toEqual([]);
-      }, !CONTENT_LAYOUTS.includes(layout));
+          expect(errors, 'lehel tekkinud vead').toEqual([]);
+          expect(total, 'mängu kõned').toBeGreaterThan(40);
+          expect(screens, 'kontrollitud seisud: iga kõne ja selle vastus').toBe(2 * Math.ceil((total - part) / PARTS));
+          expect(problems, `${problems.length} paigutuse viga`).toEqual([]);
+        }, { cost: 12, heavy: !CONTENT_LAYOUTS.includes(layout) });
 });
 
 /** Avab lehe ja käib `walk` seisud läbi; tagastab lehe vead, paigutuse vead ja kontrollitud seisude arvu. */
@@ -793,7 +828,7 @@ async function checkWalk(layout: (typeof LAYOUTS)[number], lang: string, walk: (
 }
 
 describe.concurrent('paigutus: iga patsiendi paberid, iga väide ja iga auditi leid', () => {
-  const PARTS = 2;
+  const PARTS = 6;
   // Suure kirjaga paberid kõige madalamal telefonil: seal on neil kõige vähem ruumi.
   const runs = [...CONTENT_LAYOUTS.map((layout) => ({ layout, big: false })), ...CONTENT_LAYOUTS.filter((l) => l.w < 760).map((layout) => ({ layout, big: true }))];
   for (const { layout, big } of runs)
@@ -804,23 +839,32 @@ describe.concurrent('paigutus: iga patsiendi paberid, iga väide ja iga auditi l
           async () => {
             const { errors, problems, screens } = await checkWalk(layout, lang, (page, phone) => walkPatients(page, phone, part, PARTS), big);
             expect(errors, 'lehel tekkinud vead').toEqual([]);
-            expect(screens, 'kontrollitud patsiendid').toBeGreaterThan(process.env.LAYOUT_PATIENTS ? 0 : 120);
+            expect(screens, 'kontrollitud patsiendid').toBeGreaterThan(process.env.LAYOUT_PATIENTS ? 0 : 40);
             expect(problems, `${problems.length} paigutuse viga`).toEqual([]);
           },
-          true,
+          { cost: 40, heavy: true },
         );
       if (big) continue;
       sit(
-        `väited ja leiud: ${layout.name}, ${lang}`,
+        `väited: ${layout.name}, ${lang}`,
         async () => {
-          const claims = await checkWalk(layout, lang, (page) => walkClaims(page));
-          const findings = await checkWalk(layout, lang, (page) => walkFindings(page, 0, 1));
-          expect([...claims.errors, ...findings.errors], 'lehel tekkinud vead').toEqual([]);
-          expect(claims.screens, 'väited: iga väide, vastus ja vaikimine').toBeGreaterThan(60);
-          expect(findings.screens, 'auditi leiud').toBeGreaterThan(250);
-          expect([...claims.problems, ...findings.problems], `${claims.problems.length + findings.problems.length} paigutuse viga`).toEqual([]);
+          const { errors, problems, screens } = await checkWalk(layout, lang, (page) => walkClaims(page));
+          expect(errors, 'lehel tekkinud vead').toEqual([]);
+          expect(screens, 'väited: iga väide, vastus ja vaikimine').toBeGreaterThan(60);
+          expect(problems, `${problems.length} paigutuse viga`).toEqual([]);
         },
-        true,
+        { cost: 15, heavy: true },
       );
+      for (let part = 0; part < 2; part++)
+        sit(
+          `auditi leiud ${part + 1}/2: ${layout.name}, ${lang}`,
+          async () => {
+            const { errors, problems, screens } = await checkWalk(layout, lang, (page) => walkFindings(page, part, 2));
+            expect(errors, 'lehel tekkinud vead').toEqual([]);
+            expect(screens, 'auditi leiud').toBeGreaterThan(125);
+            expect(problems, `${problems.length} paigutuse viga`).toEqual([]);
+          },
+          { cost: 20, heavy: true },
+        );
     }
 });

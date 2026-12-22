@@ -17,42 +17,59 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
+      # Sammude nimede järgi otsustab retry-infra.mjs, kas viga oli päris või taristus.
+      - name: Install packages
+        run: npm ci
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
-  # Paigutuse kontroll päris brauseris: lõigatud või kättesaamatu tekst peatab avaldamise. Ehitusega samal ajal ja
-  # neljas masinas: Chromium kõigi kujudega ja WebKit (iPhone'i brauser) kolme telefoni kujuga, kumbki kaheks jagatud
-  # (LAYOUT_SHARD). Kõik kujud WebKitis: töövoog „Layout checks in WebKit" (checks.yml).
+  # Paigutuse kontroll päris brauseris: lõigatud või kättesaamatu tekst peatab avaldamise. Ehitusega samal ajal:
+  # Chromium kõigi kujudega ja WebKit (iPhone'i brauser) kolme telefoni kujuga, jagatud 19 masina vahel (LAYOUT_SHARD).
+  # GitHub lubab korraga 20 tööd: 19 kontrolli ja ehitus. Kõik kujud WebKitis: töövoog „Layout checks in WebKit" (checks.yml).
   layout:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit]
-        shard: ["1/2", "2/2"]
+        browser: [webkit]
+        shard: ["1/12", "2/12", "3/12", "4/12", "5/12", "6/12", "7/12", "8/12", "9/12", "10/12", "11/12", "12/12"]
+        include:
+          - { browser: chromium, shard: "1/7" }
+          - { browser: chromium, shard: "2/7" }
+          - { browser: chromium, shard: "3/7" }
+          - { browser: chromium, shard: "4/7" }
+          - { browser: chromium, shard: "5/7" }
+          - { browser: chromium, shard: "6/7" }
+          - { browser: chromium, shard: "7/7" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - name: Install packages
+        run: npm ci
       # --with-deps teeb apt-get update'i; masina Microsofti paketiallikas vastab vahel 403 ja kogu paigaldus kukub.
       # Brauserid seda ei vaja: allikas eemaldatakse ja muude tõrgete korral proovitakse veel kord.
-      - run: |
+      - name: Install browser
+        run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
           npx playwright install --with-deps ${{ matrix.browser }} || (sleep 30 && npx playwright install --with-deps ${{ matrix.browser }})
-      - run: npm run test:layout
+      - name: Layout checks
+        run: npm run test:layout
         env:
           LAYOUT_BROWSER: ${{ matrix.browser }}
           LAYOUT_SHARD: ${{ matrix.shard }}
