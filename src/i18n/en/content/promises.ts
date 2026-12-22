@@ -7,7 +7,7 @@ export const promises: Record<keyof typeof et, string> = {
   'promise.tag': '🤝 Promised · by tomorrow',
   'promise.tagLast': '🤝 Promised · by tonight',
 
-  'promise.kai_lasteaed.peetud': 'You got to the kindergarten on time. Mia ran to meet you and gave you the stethoscope picture. Kai put it on the fridge that evening and said, “Look, one patient got seen exactly on time today.”',
+  'promise.kai_lasteaed.peetud': 'You got to the kindergarten on time. Mia ran to meet you and gave you the stethoscope picture. Kai put it on the fridge that evening and said, “At least one person didn’t have to wait for you today.”',
   'promise.kai_lasteaed.murtud': 'Mia was the last child at the kindergarten, sitting on the bench in a coat with the stethoscope picture. That evening Kai said quietly, “You said of course you’d make it.”',
   'promise.tk_lehed.peetud': 'The Health Insurance Fund checked your sick notes from the last few days and found nothing. “You really were vigilant,” they said on the phone. They sounded almost disappointed.',
   'promise.tk_lehed.murtud': 'Among your sick notes from the last few days, the Health Insurance Fund found one that should never have been issued. “You said you’d be vigilant. We have the recording.”',

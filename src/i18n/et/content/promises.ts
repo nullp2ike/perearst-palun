@@ -5,7 +5,7 @@ export const promises = {
   'promise.tag': '🤝 Lubatud · hiljemalt homme',
   'promise.tagLast': '🤝 Lubatud · hiljemalt täna',
 
-  'promise.kai_lasteaed.peetud': 'Jõudsid lasteaeda õigel ajal. Mia jooksis vastu ja andis sulle stetoskoobi pildi. Kai pani selle õhtul külmkapi peale ja ütles: „Vaata, üks patsient sai täna täpselt õigel ajal kätte."',
+  'promise.kai_lasteaed.peetud': 'Jõudsid lasteaeda õigel ajal. Mia jooksis vastu ja andis sulle stetoskoobi pildi. Kai pani selle õhtul külmkapi peale ja ütles: „Vähemalt üks inimene ei pidanud sind täna ootama."',
   'promise.kai_lasteaed.murtud': 'Mia oli lasteaias viimane laps. Ta istus pingil, jope seljas ja stetoskoobi pilt süles. Kai ütles õhtul vaikselt: „Sa ütlesid, et jõuad kindlasti."',
   'promise.tk_lehed.peetud': 'Tervisekassa vaatas su viimaste päevade töövõimetuslehed üle ja ei leidnud midagi. „Olitegi tähelepanelik," öeldi telefonis. See kõlas peaaegu pettunult.',
   'promise.tk_lehed.murtud': 'Tervisekassa leidis viimaste päevade seast töövõimetuslehe, mida poleks tohtinud anda. „Te ütlesite, et olete tähelepanelik. Kõne on meil salvestatud."',
