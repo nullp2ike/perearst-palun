@@ -1,5 +1,5 @@
 // Käsiraamatu „Päriselus" lingid: päris juhised ja reeglid, millest mängu lihtsustatud reeglid on tehtud.
-// Iga link ilmub päevast, mil selle teema mängu tuleb. Kontrollitud 18.12.2026 (kõik avanevad). Riigi Teataja seadusi ei lingita: lehte ei saanud kontrollida.
+// Iga link ilmub päevast, mil selle teema mängu tuleb. Kontrollitud 18.12.2026 (kõik avanevad). Seadused on guides.ts-is patsientide juures.
 import { t } from '../i18n';
 import { EKONSULT_FROM_DAY, INBOX_FROM_DAY } from '../rules/inbox';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';

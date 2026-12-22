@@ -1,4 +1,4 @@
-// Päris ravijuhendid (ravijuhend.ee): mille järgi perearst päriselt otsustab. Pärast otsust näeb mängija linki
+// Päris ravijuhendid (ravijuhend.ee), riigiasutuste ja haigla lehed ning seadused: mille järgi perearst päriselt otsustab. Pärast otsust näeb mängija linki
 // patsiendi haiguse juhendile; õhtul on päeva juhendid koos ja käsiraamatus kõik, mida tema patsientidel vaja läks.
 // Kõik lingid avanesid 22.12.2026. Juhendi uuendamisel muutub aadressis number: kontrolli enne lisamist (docs/GUIDES.md).
 import { t, type TKey } from '../i18n';
@@ -31,6 +31,22 @@ const PATHS = {
   insult: 'https://tervisekassa.ee/blogi/insult-nouab-kiirreageerimist',
   tubakas: 'tervishoiuvarav/juhendid/178/tubaka-voi-nikotiinitoodetest-loobumise-noustamine',
   luud: 'tervishoiuvarav/juhendid-gp/36/osteoporoosi-kasitlus-esmatasandil',
+  // Haigused, millel kinnitatud ravijuhendit ei ole: riigiasutuse või haigla enda leht.
+  infarkt: 'https://tervisekassa.ee/blogi/iga-infarkt-jatab-jalje-kogu-eluks',
+  verevedeldi: 'patsiendivarav/juhendid/291/kodade-virvendusarutmiaga-kva-patsiendi-meelespea',
+  ohatis: 'https://www.terviseamet.ee/nakkushaigused/vootohatis',
+  raud: 'https://www.kliinikum.ee/patsiendiinfo-andmebaas/rauavaegusaneemia',
+  kopsuvahk: 'https://www.kliinikum.ee/patsiendiinfo-andmebaas/kopsuvahk',
+  sapikivid: 'https://www.kliinikum.ee/patsiendiinfo-andmebaas/sapipoie-eemaldamine',
+  pimesool: 'https://www.kliinikum.ee/patsiendiinfo-andmebaas/pimesoole-eemaldamine',
+  pearinglus: 'https://www.kliinikum.ee/patsiendiinfo-andmebaas/harjutused-pearingluse-korral',
+  kilpnaare: 'https://www.kliinikum.ee/yhendlabor/kasiraamat/hormoonid-jm-immuunuuringud/kilpnaaret-stimuleeriv-hormoon-sp-tsh',
+  pillid: 'https://seksuaaltervis.ee/rasestumisvastased-vahendid/pillid',
+  ving: 'https://kodutuleohutuks.ee/mida-teha-kui-vingugaasiandur-hakkab-toole-2',
+  // Tõendid: Riigi Teataja lühiaadress avab alati seaduse kehtiva sõnastuse õige paragrahvi juurest.
+  juhiluba: 'https://www.riigiteataja.ee/akt/LS#para101',
+  relvaluba: 'https://www.riigiteataja.ee/akt/RelvS#para35b1',
+  toidukaitleja: 'https://www.riigiteataja.ee/akt/NETS#para13',
   sepsis: 'patsiendivarav/juhendid/264/sepsise-veremurgistuse-ohumargid',
 } as const;
 
@@ -45,8 +61,8 @@ export const GUIDES = Object.fromEntries(
   (Object.keys(PATHS) as GuideId[]).map((id) => [id, { id, label: t(`guide.${id}` as TKey), url: PATHS[id].startsWith('https://') ? PATHS[id] : `https://ravijuhend.ee/${PATHS[id]}` }]),
 ) as Record<GuideId, Guide>;
 
-/** Juhend, mis sobib igale selle diagnoosiga patsiendile. Teistel diagnoosidel kinnitatud juhendit ei ole. */
-const BY_DIAGNOSIS: Partial<Record<Diagnosis, GuideId>> = { viirus: 'viirus', gripp: 'viirus', kopsupoletik: 'hingamis', angiin: 'hingamis', kriis: 'rohk', arevus: 'arevus' };
+/** Juhend, mis sobib igale selle diagnoosiga patsiendile. Teistel diagnoosidel ühist lehte ei ole. */
+const BY_DIAGNOSIS: Partial<Record<Diagnosis, GuideId>> = { viirus: 'viirus', gripp: 'viirus', kopsupoletik: 'hingamis', angiin: 'hingamis', kriis: 'rohk', infarkt: 'infarkt', arevus: 'arevus' };
 
 /** Patsiendid, kelle haigus ei selgu diagnoosist (tõendid, retseptid, keeldumised, uued haigused). */
 export const CASE_GUIDES: Record<string, GuideId[]> = {
@@ -55,33 +71,33 @@ export const CASE_GUIDES: Record<string, GuideId[]> = {
   'd4-endel-abi': ['selg'], 'd4-endel-uuesti': ['selg'], 'd4-jaanus-a': ['selg'],
   'd5-lisete-hooldus': ['hingamis'], 'd5-siiri': ['viirus'],
   'd6-elve': ['uni'], 'd6-igor': ['selg'], 'd6-raivo': ['selg'], 'd6-tiiu': ['kontroll'], 'd6-ulo': ['rohk'],
-  'd7-meeli': ['kontroll'], 'd7-asko': ['rohk'], 'd7-kevin': ['selg'],
-  'd8-asta': ['rohk'], 'd8-ene': ['diabeet'], 'd8-gerda': ['selg'], 'd8-priit': ['uni'], 'alt8-aivo': ['rohk'],
-  'd9-andres': ['diabeet'], 'd9-salme': ['rohk'], 'd9-urmas': ['taastus'],
-  'd10-moonika': ['migreen'], 'd10-ylar': ['kontroll'], 'd10-hilda': ['taastus'],
-  'd11-sulo': ['tubakas'], 'd11-aime': ['rohk'], 'd11-allan': ['kontroll'], 'd11-jyri': ['viirus'], 'd11-silver': ['koht'], 'alt11-merilin': ['viirus'],
+  'd7-meeli': ['kontroll'], 'd7-asko': ['rohk', 'juhiluba'], 'd7-kevin': ['selg'], 'd7-heino': ['juhiluba'], 'd7-margus': ['juhiluba'], 'd7-sandra': ['juhiluba'], 'alt7-terje': ['juhiluba'],
+  'd8-asta': ['rohk'], 'd8-ene': ['diabeet'], 'd8-gerda': ['selg'], 'd8-priit': ['uni'], 'alt8-aivo': ['rohk'], 'd8-vilma': ['pearinglus'],
+  'd9-andres': ['diabeet'], 'd9-salme': ['rohk'], 'd9-urmas': ['taastus'], 'd9-heiki': ['juhiluba'],
+  'd10-moonika': ['migreen'], 'd10-ylar': ['kontroll'], 'd10-hilda': ['taastus'], 'd10-eha': ['kopsuvahk'],
+  'd11-sulo': ['tubakas'], 'd11-aime': ['rohk'], 'd11-allan': ['kontroll'], 'd11-jyri': ['viirus'], 'd11-silver': ['koht'], 'alt11-merilin': ['viirus'], 'd11-merike': ['sapikivid'],
   'd12-leili': ['virvendus'], 'd12-andres': ['diabeet'], 'd12-kaja': ['diabeet'], 'd12-siim': ['astma'],
-  'd13-leo': ['rohk'], 'd13-viive': ['nahk'],
+  'd13-leo': ['rohk'], 'd13-viive': ['nahk'], 'd13-eda': ['kilpnaare'],
   'd14-milvi': ['rohk'], 'd14-raido': ['sunnimark'],
-  'd15-ragnar': ['selg'], 'd15-kaie': ['rohk'], 'd15-triin': ['astma'],
-  'd16-ahti': ['virvendus'], 'd16-arvi': ['hingamis'], 'd16-helin': ['hingamis'], 'd16-kerli': ['viirus'], 'd16-peep': ['viirus'], 'd16-rando': ['viirus'], 'alt16-ardo': ['viirus'],
+  'd15-ragnar': ['selg'], 'd15-kaie': ['rohk'], 'd15-triin': ['astma'], 'd15-jaak': ['juhiluba'], 'd15-eda': ['kilpnaare'],
+  'd16-ahti': ['virvendus'], 'd16-arvi': ['hingamis'], 'd16-helin': ['hingamis'], 'd16-kerli': ['viirus'], 'd16-peep': ['viirus'], 'd16-rando': ['viirus'], 'alt16-ardo': ['viirus'], 'd16-ines': ['kilpnaare'],
   'd17-koit': ['uni'], 'd17-kristiina': ['hingamis'], 'd17-maret': ['astma'], 'd17-raido': ['sunnimark'], 'd17-sulev': ['nahk'], 'alt17-elif': ['hingamis'],
-  'd18-teele': ['tubakas'], 'd18-alar': ['liiges'], 'd18-enno': ['migreen'], 'd18-emma': ['hingamis'], 'd18-kalev': ['alkohol'],
-  'd19-aare': ['uni'], 'd19-elmar': ['diabeet'], 'd19-heldur': ['rohk'], 'd19-irja': ['uni'], 'd19-tonu': ['uni'], 'd19-viljar': ['rohk'],
-  'd20-rita': ['nahk'], 'd20-eve': ['viirus'], 'd20-joonas': ['hingamis'], 'd20-lotte': ['sepsis'],
-  'd21-enn': ['kok', 'viirus'], 'd21-margus': ['viirus'], 'd21-toomas': ['viirus'], 'alt21-annely': ['viirus'],
+  'd18-teele': ['tubakas'], 'd18-alar': ['liiges'], 'd18-enno': ['migreen'], 'd18-emma': ['hingamis'], 'd18-kalev': ['alkohol', 'relvaluba'], 'd18-arvo': ['relvaluba'], 'd18-hannes': ['relvaluba'], 'd18-reet': ['relvaluba'], 'alt18-reet': ['relvaluba'],
+  'd19-aare': ['uni'], 'd19-elmar': ['diabeet'], 'd19-heldur': ['rohk'], 'd19-irja': ['uni'], 'd19-tonu': ['uni'], 'd19-viljar': ['rohk'], 'd19-veiko': ['ohatis'], 'd19-kuldar': ['pimesool'],
+  'd20-rita': ['nahk'], 'd20-eve': ['viirus'], 'd20-joonas': ['hingamis'], 'd20-lotte': ['sepsis'], 'd20-raul': ['relvaluba'],
+  'd21-enn': ['kok', 'viirus'], 'd21-margus': ['viirus'], 'd21-toomas': ['viirus'], 'alt21-annely': ['viirus'], 'd21-elfriide': ['ohatis'], 'd21-uno': ['raud'], 'd21-madli': ['raud'],
   'd22-liivika': ['luud'], 'd22-viivi': ['luud'], 'd22-urmet': ['hingamis'], 'd22-malle': ['viirus'],
-  'd23-ervin': ['sydapuudu'], 'd23-onne': ['sydapuudu'], 'd23-maret': ['astma', 'viirus'], 'd23-piia': ['viirus'], 'd23-siim': ['viirus'], 'alt23-joosep': ['viirus'],
-  'd24-helmut': ['nahk'], 'd24-sigrid': ['koht'], 'd24-ylo': ['rohk'],
+  'd23-ervin': ['sydapuudu'], 'd23-onne': ['sydapuudu'], 'd23-maret': ['astma', 'viirus'], 'd23-piia': ['viirus'], 'd23-siim': ['viirus'], 'alt23-joosep': ['viirus'], 'd23-jaanika': ['pillid'], 'd23-birgit': ['pillid'], 'd23-jaan': ['ving'],
+  'd24-helmut': ['nahk'], 'd24-sigrid': ['koht'], 'd24-ylo': ['rohk'], 'alt24-kart': ['juhiluba'], 'd24-andres': ['relvaluba'],
   'd25-olavi': ['kok'], 'd25-evely': ['hingamis'], 'd25-lembit': ['uni'],
   'd26-aita': ['liiges'], 'd26-urmas': ['taastus'],
-  'd27-meinhard': ['nahk'], 'd27-mairi': ['nahk'], 'd27-anneli': ['koht'], 'd27-raimo': ['nahk'], 'd27-sander': ['koht'],
-  'd28-harri': ['insult'], 'd28-endel': ['selg'], 'd28-helmi': ['malu'], 'd28-tiia': ['kaal'], 'd28-toivo': ['selg'], 'd28-valter': ['viirus'], 'alt28-heino': ['selg'],
-  'd29-silja': ['astma'], 'd29-janar': ['sunnimark'], 'd29-tarvo': ['selg'],
+  'd27-meinhard': ['nahk'], 'd27-mairi': ['nahk'], 'd27-anneli': ['koht', 'toidukaitleja'], 'd27-raimo': ['nahk', 'toidukaitleja'], 'd27-sander': ['koht', 'toidukaitleja'], 'd27-oliver': ['toidukaitleja'], 'd27-gretel': ['toidukaitleja'], 'd27-egle': ['toidukaitleja'], 'alt27-liisa': ['toidukaitleja'],
+  'd28-harri': ['insult'], 'd28-endel': ['selg'], 'd28-helmi': ['malu'], 'd28-tiia': ['kaal'], 'd28-toivo': ['selg'], 'd28-valter': ['viirus'], 'alt28-heino': ['selg'], 'd28-kersti': ['toidukaitleja'], 'alt28-lan': ['toidukaitleja'], 'd28-hilja': ['verevedeldi'],
+  'd29-silja': ['astma'], 'd29-janar': ['sunnimark'], 'd29-tarvo': ['selg'], 'd29-peeter': ['verevedeldi'],
   'd30-priidik': ['astma'], 'd30-edgar': ['selg'], 'd30-raivo': ['rohk'],
 };
 
-/** Selle patsiendi haiguse juhendid. Tühi: kinnitatud juhendit pole või ei ole jutt haigusest. */
+/** Selle patsiendi haiguse juhendid. Tühi: usaldusväärset lehte pole või ei ole jutt haigusest ega tõendist. */
 export function guidesFor(c: Pick<PatientCase, 'id' | 'diagnosis'>): Guide[] {
   const own = CASE_GUIDES[c.id] ?? (c.diagnosis && BY_DIAGNOSIS[c.diagnosis] ? [BY_DIAGNOSIS[c.diagnosis]!] : []);
   return own.map((id) => GUIDES[id]);

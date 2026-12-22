@@ -35,6 +35,27 @@ Links to individual guides may change when a guide is updated (the number in the
 | COPD | Olavi (day 25, smoker wants cough syrup, REFERRAL for spirometry) |
 | Asthma | Silja (day 29, reliever only, REFUSE and start a preventer), Priidik (day 30 message, severe attack, AMBULANCE) |
 
+### Pages used where there is no approved guide
+
+Each was opened and read on 22.12.2026. The hospital's gallstone, appendix and dizziness pages are about treatment, not diagnosis, and the thyroid page is from its laboratory handbook.
+
+| Topic | Source | Patients |
+|---|---|---|
+| Heart attack | tervisekassa.ee | everyone with the diagnosis |
+| Blood thinners and other medicines (for patients) | ravijuhend.ee | d28-hilja, d29-peeter |
+| Shingles | terviseamet.ee | d19-veiko, d21-elfriide |
+| Low iron | kliinikum.ee | d21-uno, d21-madli |
+| Lung cancer | kliinikum.ee | d10-eha |
+| Gallstones and gallbladder removal | kliinikum.ee | d11-merike |
+| Appendicitis and its operation | kliinikum.ee | d19-kuldar |
+| Exercises for dizziness | kliinikum.ee | d8-vilma |
+| Thyroid blood test (TSH) | kliinikum.ee | d13-eda, d15-eda, d16-ines |
+| The contraceptive pill | seksuaaltervis.ee | d23-jaanika, d23-birgit |
+| Carbon monoxide poisoning | kodutuleohutuks.ee | d23-jaan |
+| Driver’s health check (Traffic Act) | riigiteataja.ee | d7-heino, d7-margus, d7-sandra, alt7-terje, d9-heiki, d15-jaak, alt24-kart |
+| Firearms health check (Weapons Act) | riigiteataja.ee | d18-arvo, d18-hannes, d18-reet, alt18-reet, d20-raul, d24-andres |
+| Food handler’s certificate (Communicable Diseases Act) | riigiteataja.ee | d27-oliver, d27-gretel, d27-egle, alt27-liisa, d28-kersti, alt28-lan |
+
 ## New patients worth adding
 
 All twelve are done, and so are twelve more topics listed above.
@@ -62,4 +83,4 @@ Also possible, guides not read in detail: [COPD](https://ravijuhend.ee/tervishoi
 
 - **Strep throat matches.** The guide tests only when at least three of these are present: fever over 38, no cough, coated tonsils, tender neck glands. It gives antibiotics only if the test is positive. The game uses the first three.
 - **Blood pressure crisis differs slightly.** The game says 180/110 with symptoms. The guide says 180 or 120, with organ damage. No change needed for play, but the wording will look different next to the link.
-- **No approved guide** in the list for depression, contraception, allergies or thyroid problems. Those need another source.
+- **No approved guide** in the list for depression, contraception, allergies or thyroid problems. Contraception and thyroid link to other sources (see above); depression has a mental health card.

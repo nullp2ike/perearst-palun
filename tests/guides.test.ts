@@ -9,10 +9,10 @@ import type { DecisionRecord } from '../src/state/gameState';
 const all = DAYS.flatMap((d) => allCases(d));
 
 describe('ravijuhendid', () => {
-  it('iga link on ravijuhend.ee https-aadress ja igal juhendil on mängus patsient', () => {
+  it('iga link on ravijuhend.ee, ametiasutuse või haigla https-aadress ja igal juhendil on mängus patsient', () => {
     const used = new Set(all.flatMap((c) => guidesFor(c).map((g) => g.id)));
     for (const g of Object.values(GUIDES)) {
-      expect(g.url).toMatch(/^https:\/\/(ravijuhend\.ee\/(tervishoiu|patsiendi)varav\/juhendid(-gp)?\/\d+|tervisekassa\.ee\/blogi)\/[a-z0-9-]+$/);
+      expect(g.url).toMatch(/^https:\/\/(ravijuhend\.ee\/(tervishoiu|patsiendi)varav\/juhendid(-gp)?\/\d+|(tervisekassa\.ee|www\.terviseamet\.ee|www\.kliinikum\.ee|seksuaaltervis\.ee|kodutuleohutuks\.ee)(\/[a-z0-9-]+)*|www\.riigiteataja\.ee\/akt)\/[A-Za-z0-9-]+(#para\w+)?$/);
       expect(used, g.id).toContain(g.id);
     }
     expect(new Set(Object.values(GUIDES).map((g) => g.url)).size).toBe(Object.keys(GUIDES).length);
@@ -23,9 +23,14 @@ describe('ravijuhendid', () => {
     expect(Object.keys(CASE_GUIDES).filter((id) => !ids.has(id))).toEqual([]);
   });
 
-  it('viirusel, kopsupõletikul, angiinil, kriisil ja ärevusel on alati juhend', () => {
-    const without = all.filter((c) => ['viirus', 'gripp', 'kopsupoletik', 'angiin', 'kriis', 'arevus'].includes(c.diagnosis ?? '') && !guidesFor(c).length);
+  it('infarktil, viirusel, kopsupõletikul, angiinil, kriisil ja ärevusel on alati juhend', () => {
+    const without = all.filter((c) => ['infarkt', 'viirus', 'gripp', 'kopsupoletik', 'angiin', 'kriis', 'arevus'].includes(c.diagnosis ?? '') && !guidesFor(c).length);
     expect(without.map((c) => c.id)).toEqual([]);
+  });
+
+  it('igal tõendil on seadus: juhiluba, relvaluba ja toidukäitleja', () => {
+    const wants = (re: RegExp) => all.filter((c) => re.test(c.wants) && !guidesFor(c).some((g) => g.url.includes('riigiteataja.ee'))).map((c) => c.id);
+    expect(wants(/juhi tervisetõend|relvaloa|toidukäitleja/i)).toEqual([]);
   });
 
   it('kokkuvõte: ainult selle päeva otsused, igaüks üks kord, pooleli jäänud visiit ei loe', () => {

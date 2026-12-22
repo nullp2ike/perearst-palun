@@ -313,9 +313,14 @@ afterAll(async () => {
 async function settle(page: Page): Promise<void> {
   await page.evaluate(`(async () => {
     await document.fonts.ready;
-    const finite = document.getAnimations().filter((a) => a.effect && a.effect.getComputedTiming().iterations !== Infinity);
-    await Promise.race([Promise.allSettled(finite.map((a) => a.finished)), new Promise((r) => setTimeout(r, 2500))]);
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
+    // Koormatud masinas võib paber hakata lauale libisema alles pärast esimest vaatamist: vaata uuesti, kuni ükski animatsioon ei käi.
+    const end = Date.now() + 5000;
+    for (;;) {
+      const finite = document.getAnimations().filter((a) => a.playState !== 'finished' && a.effect && a.effect.getComputedTiming().iterations !== Infinity);
+      if (finite.length) await Promise.race([Promise.allSettled(finite.map((a) => a.finished)), new Promise((r) => setTimeout(r, 2500))]);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
+      if (!finite.length || Date.now() > end) break;
+    }
   })()`);
 }
 

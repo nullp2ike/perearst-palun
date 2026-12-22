@@ -451,7 +451,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['Old saves', 'continue without a strength or weakness'],
     ]],
     ['Treatment guides after each patient', [
-      ['When', 'once the decision is made, the conversation ends with a link to the guide real family doctors follow (ravijuhend.ee); the evening lists the day\'s guides and the handbook all met so far. Never before the decision. No approved guide exists for depression, allergies, contraception or the thyroid'],
+      ['When', 'once the decision is made, the conversation ends with a link to the real guide (ravijuhend.ee), an official or hospital page, or the law for certificates; the evening lists the day\'s guides and the handbook all met so far. Never before the decision. Depression has its own mental health card instead; allergies have no page'],
       ...Object.values(GUIDES).map((g) => [g.label, `${DAYS.flatMap((d) => allCases(d)).filter((c) => guidesFor(c).some((x) => x.id === g.id)).map((c) => c.name).join(', ')} · ${g.url}`] as [string, string]),
     ]],
     ['Unclear patients', [
