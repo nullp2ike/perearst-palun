@@ -593,12 +593,13 @@ async function* walkPatients(page: Page, phone: boolean, part: number, parts: nu
     await page.waitForSelector('.desk-scene', { state: 'attached' });
     await closeModal(page);
     await click(page, '.btn-next');
-    // Pärib taimeriga, mitte iga kaadriga: koormatud masinas võib WebKit kaadrid mõneks ajaks peatada.
+    // Pärib taimeriga, mitte iga kaadriga: koormatud masinas võib WebKit kaadrid mõneks ajaks peatada
+    // (kord jõudsid paberid lauale alles 8 s järel). Puuduv paber on viga ka 20 s pärast.
     await page
       .waitForFunction(
         `document.querySelectorAll('.desk-surface .doc').length >= ${p.docs} && [...document.querySelectorAll('.stamp')].some((b) => !b.disabled)`,
         undefined,
-        { timeout: 8000, polling: 100 },
+        { timeout: 20_000, polling: 100 },
       )
       .catch(async (e: Error) => {
         const q = (sel: string) => `document.querySelector('${sel}')`;
