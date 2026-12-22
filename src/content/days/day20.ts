@@ -16,7 +16,7 @@ const JOHANNA: Look = { sex: 'N', age: 'laps', skin: SKIN.hele, hair: HAIR.punan
 const PRIIDU: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#6d214f' };
 const RAUL: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'salk', shirt: '#3d3d3d', beard: true };
 const EVE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#b2bec3' };
-const KERTU: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#2f2f2f', glasses: true, pale: true };
+const KERTU: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#2f2f2f', glasses: true };
 
 const MATTIAS: Look = { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#2d3436', pale: true };
 

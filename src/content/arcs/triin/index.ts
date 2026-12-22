@@ -21,7 +21,7 @@ export const triin: Arc = {
       day: 9, slot: 4,
       id: 'd9-triin',
       name: 'Triin Laur',
-      look: TRIIN,
+      look: { ...TRIIN, pale: false },
       wants: t('triin.d9.wants'),
       lines: [
         { text: t('triin.d9.lines.0.text') },

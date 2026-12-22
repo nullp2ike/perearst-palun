@@ -47,7 +47,7 @@ export const day02: DayContent = {
     {
       id: 'd2-marko',
       name: 'Marko Kuusik',
-      look: { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#2b7a78' },
+      look: { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#2b7a78', pale: true },
       wants: t('d2.marko.wants'),
       lines: [
         { text: t('d2.marko.lines.0.text'), fact: 'marko.heli', factLabel: t('d2.marko.lines.0.factLabel') },

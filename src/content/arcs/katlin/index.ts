@@ -19,7 +19,7 @@ export const katlin: Arc = {
       slot: 1,
       id: 'd3-katlin',
       name: 'Kätlin Raud',
-      look: KATLIN,
+      look: { ...KATLIN, pale: true },
       wants: t('katlin.d3.wants'),
       lines: [
         { text: t('katlin.d3.line1'), fact: 'katlin.palavik', factLabel: t('katlin.d3.line1_fact') },

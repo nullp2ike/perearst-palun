@@ -6,7 +6,7 @@ import { makeIdCode } from '../../rules/idCode';
 import type { Look, PatientCase } from '../types';
 
 const KAISA: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#4f7cac', hat: '#c4473a' };
-const RAIGO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#2f5d8a', pale: true };
+const RAIGO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#2f5d8a' };
 const BRIGITTA: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'salk', shirt: '#b04f8a' };
 const RUNNO: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#5d737e', glasses: true };
 const EVELIN: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'nutt', shirt: '#c97b3d' };
@@ -21,7 +21,7 @@ export const EARLY: Record<number, PatientCase[]> = {
       id: 'alt2-kaisa',
       alternateOf: 'd2-karl',
       name: 'Kaisa Kivimägi',
-      look: KAISA,
+      look: { ...KAISA, pale: true },
       wants: t('a2.kaisa.wants'),
       lines: [
         { text: t('a2.kaisa.lines.0.text') },
@@ -241,7 +241,7 @@ export const EARLY: Record<number, PatientCase[]> = {
       id: 'alt9-kaidi',
       alternateOf: 'd9-meelis',
       name: 'Kaidi Nurm',
-      look: KAIDI,
+      look: { ...KAIDI, pale: true },
       wants: t('a9.kaidi.wants'),
       lines: [{ text: t('a9.kaidi.lines.0.text') }, { text: t('a9.kaidi.lines.1.text') }],
       documents: [

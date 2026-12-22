@@ -16,7 +16,7 @@ export const RULES_D26 = [
 const KAIRE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#6c5ce7', pale: true };
 const RAUNO: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#e0218a' };
 const MIHKEL: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#636e72', pale: true };
-const INGRID: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#00b894', pale: true };
+const INGRID: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#00b894' };
 const LEELO: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'nutt', shirt: '#81ecec', pale: true };
 const EERIK: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#0984e3', pale: true };
 
@@ -87,7 +87,7 @@ export const day26: DayContent = {
     {
       id: 'd26-rauno',
       name: 'Rauno Kask',
-      look: RAUNO,
+      look: { ...RAUNO, pale: true },
       wants: t('d26.rauno.wants'),
       lines: [
         { text: t('d26.rauno.lines.0.text') },

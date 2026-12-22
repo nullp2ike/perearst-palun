@@ -114,7 +114,7 @@ export const day09: DayContent = {
     {
       id: 'd9-meelis',
       name: 'Meelis Paju',
-      look: MEELIS,
+      look: { ...MEELIS, pale: true },
       wants: t('d9.meelis.wants'),
       lines: [
         { text: t('d9.meelis.lines.0.text') },

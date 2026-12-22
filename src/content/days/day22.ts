@@ -13,7 +13,7 @@ export const RULES_D22 = [
 ];
 
 const VALDO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#34495e', pale: true };
-const ANU: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#e17055', pale: true };
+const ANU: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#e17055' };
 const REIN: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#7f8c8d', glasses: true, pale: true };
 const URMET: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#f39c12' };
 const GERT: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#00cec9' };
@@ -212,7 +212,7 @@ export const day22: DayContent = {
     {
       id: 'd22-mati',
       name: 'Mati Kask',
-      look: MATI,
+      look: { ...MATI, pale: true },
       wants: t('d22.mati.wants'),
       lines: [
         { text: t('d22.mati.lines.0.text') },

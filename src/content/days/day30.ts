@@ -9,7 +9,7 @@ export const RULES_D30 = [
   t('d30.rules.1'),
 ];
 
-const AILI: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#00b894', pale: true };
+const AILI: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#00b894' };
 const EDGAR: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'salk', shirt: '#2f3e58' };
 const VAIKE: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#fdcb6e', pale: true };
 

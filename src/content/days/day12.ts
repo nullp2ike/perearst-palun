@@ -4,7 +4,7 @@ import { idCard, megaNote, photoOf, rxRenewal, rxRequest, sickNote } from '../he
 import type { DayContent, Look } from '../types';
 import { RULES_D11 } from './day11';
 
-const KAUR: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#3d6b8f', pale: true, beard: true };
+const KAUR: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#3d6b8f', beard: true };
 
 export const RULES_D12 = [
   ...RULES_D11,

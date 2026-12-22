@@ -19,7 +19,7 @@ const RANDO: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, 
 const TIINA: Look = { sex: 'N', age: 'noor', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#e17055', pale: true };
 const PEEP: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#636e72', pale: true, beard: true };
 const KERLI: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'nutt', shirt: '#fd79a8' };
-const HUGO: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'salk', shirt: '#0984e3', pale: true };
+const HUGO: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'salk', shirt: '#0984e3' };
 const SIGNE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#00b894' };
 const HELIN: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#6c5ce7' };
 
@@ -268,7 +268,7 @@ export const day16: DayContent = {
     {
       id: 'd16-signe',
       name: 'Signe Kaev',
-      look: SIGNE,
+      look: { ...SIGNE, pale: true },
       wants: t('d16.signe.wants'),
       lines: [
         { text: t('d16.signe.lines.0.text') },

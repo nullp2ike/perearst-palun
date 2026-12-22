@@ -7,10 +7,10 @@ import { idCard, photoOf, sickNote } from '../helpers';
 import { FLU_POSITIVE, STREP_NEGATIVE } from '../reference';
 import type { Look, PatientCase } from '../types';
 
-const OKSANA: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#c9798f', pale: true };
-const JUKKA: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#4f6d7a', pale: true, beard: true };
-const JANIS: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#7a8450', pale: true };
-const ANDRII: Look = { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#34607c', pale: true };
+const OKSANA: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#c9798f' };
+const JUKKA: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#4f6d7a', beard: true };
+const JANIS: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#7a8450' };
+const ANDRII: Look = { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#34607c' };
 const NASREEN: Look = { sex: 'N', age: 'vana', skin: SKIN.tume, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#8e5572' };
 const ELIF: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'pikk', shirt: '#d08c60', pale: true };
 const PIERRE: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#355070', pale: true, glasses: true };

@@ -7,11 +7,11 @@ import { FLU_POSITIVE } from '../reference';
 import type { Document, Look, PatientCase } from '../types';
 
 const ANNELY: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#3f88c5', pale: true };
-const TAAVI: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#6a4c93', pale: true };
+const TAAVI: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#6a4c93' };
 const JOOSEP: Look = { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#44633f', beard: true };
 const KART: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'pikk', shirt: '#d1495b' };
 const OLIVER: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#00798c', pale: true };
-const ILMAR: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#8d6a9f', pale: true, glasses: true };
+const ILMAR: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#8d6a9f', glasses: true };
 const LIISA: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#edae49' };
 const HEINO: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#5c4d3c' };
 const GRETE: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#2a9d8f', glasses: true };

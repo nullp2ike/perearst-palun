@@ -235,7 +235,7 @@ export const day08: DayContent = {
     {
       id: 'd8-pille',
       name: 'Pille Raja',
-      look: PILLE,
+      look: { ...PILLE, pale: true },
       wants: t('d8.pille.wants'),
       lines: [
         { text: t('d8.pille.lines.0.text') },
