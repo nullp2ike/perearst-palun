@@ -31,13 +31,25 @@ document.title = t('app.title');
 document.getElementById('rotate')!.textContent = t('app.rotate');
 let scale = 1;
 
+/**
+ * Kui palju koduriba alast jääb akna sisse. Avaekraanilt avatud mängus (iOS 26) algab leht ekraani ülaservast, aga
+ * window.innerHeight lõpeb koduriba kohal (ekraan 874, aken 840, koduriba 34): koduriba on juba aknast väljas ja
+ * seda ei tohi teist korda maha arvata, muidu jääb lava alla tühi riba.
+ */
+function bottomInset(safeBottom: number): number {
+  const standalone = (navigator as { standalone?: boolean }).standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if (!standalone || !safeBottom) return safeBottom;
+  const screenH = window.innerHeight > window.innerWidth ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+  return Math.max(0, Math.min(safeBottom, window.innerHeight - (screenH - safeBottom)));
+}
+
 /** Püstine telefon → kitsas „mobile" lava; muidu laud 1280×760. */
 function fit() {
   const vw = window.innerWidth;
   // iPhone: oleku riba (kell, aku) ja koduriba alune ala jääb lavast välja (vt #safe-top style.css-is).
   const safe = getComputedStyle(document.getElementById('safe-probe')!);
   const top = parseFloat(safe.paddingTop) || 0;
-  const vh = window.innerHeight - top - (parseFloat(safe.paddingBottom) || 0);
+  const vh = window.innerHeight - top - bottomInset(parseFloat(safe.paddingBottom) || 0);
   // Kitsas ja püstine ekraan (telefon, ka tahvel püsti) saab püstise lava; laiad ekraanid laua.
   const mobile = (vw < 760 && vh >= vw) || vh > vw * 1.15;
   const changed = stage.classList.contains('mobile') !== mobile;
@@ -58,6 +70,8 @@ function fit() {
 }
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', fit);
+// iPhone võib ohutu ala servad teada anda alles pärast esimest joonistamist: kui #safe-probe'i suurus muutub, sobita uuesti.
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => fit()).observe(document.getElementById('safe-probe')!);
 fit();
 applyTextSize();
 const getScale = () => scale;

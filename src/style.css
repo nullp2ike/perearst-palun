@@ -33,6 +33,21 @@ body:has(.scene.audit) #safe-top { background: #4a4f57; }
 body:has(.scene.ending) #safe-top { background: #2a2a2a; }
 body:has(.scene.ending.good) #safe-top { background: #3f5c4c; }
 body:has(.scene.intro-film) #safe-top { background: #11161a; }
+/* Telefoni alumine serv: avaekraanilt avatud mängus joonistab iPhone lehte ka koduriba alla ja akna alumisest servast
+   allapoole (window.innerHeight on ekraanist lühem). See ala saab stseeni alumise serva värvi, mitte tumedat riba. */
+@media (orientation: portrait) and (max-width: 900px) {
+  body { background: transparent; }
+  html:has(.scene.title) { background: #6f9a83; }
+  html:has(.scene.morning) { background: #b8875a; }
+  html:has(.scene.desk-scene) { background: #7f5636; }
+  html:has(.scene.evening) { background: #2d3b45; }
+  html:has(.scene.night) { background: #141c22; }
+  html:has(.scene.hearing) { background: #22303d; }
+  html:has(.scene.audit) { background: #2c3036; }
+  html:has(.scene.ending) { background: #2a2a2a; }
+  html:has(.scene.ending.good) { background: #4c705d; }
+  html:has(.scene.intro-film) { background: #11161a; }
+}
 #stage {
   position: absolute; left: 50%; top: 50%; width: 1280px; height: 760px;
   transform-origin: center; background: var(--green); overflow: hidden;
