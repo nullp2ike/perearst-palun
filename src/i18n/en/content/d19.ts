@@ -48,6 +48,7 @@ export const d19: Record<keyof typeof source, string> = {
   'd19.liivi.wrongReason': 'MegaClinic prescribed tramadol on 5 January — no second prescription within the month.',
   'd19.liivi.reply.keeldu': 'I see. Then I’ll go back to where they gave it to me. And wait two weeks.',
   'd19.heldur.wants': 'blood pressure medication renewal',
+  'd19.heldur.remote': 'Hello. My blood pressure medicine’s running out. The same as always, please. I haven’t been anywhere else, I don’t even know where that pink building is. My grandchild typed this, I dictated. Heldur Viks',
   'd19.heldur.lines.0.text': 'Hello. Blood pressure pills. Same as always. I haven’t been anywhere else, I don’t even know where that pink building is.',
   'd19.heldur.lines.1.text': 'Well, I do. But I’m not going.',
   'd19.heldur.documents.1.drug': 'Enalapril 10 mg',

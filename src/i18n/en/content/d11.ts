@@ -3,8 +3,6 @@
 import type { d11 as source } from '../../et/content/d11';
 export const d11: Record<keyof typeof source, string> = {
   'd11.rules.1': 'A private clinic’s printout counts only if the result is also in the health record.',
-  'd11.rules.3': 'Consulting hours run until 15:00 (longer during an epidemic, see the day’s memo). After that comes computer work: PADI messages. Answer each one or book the patient a visit.',
-  'd11.rules.4': 'The same rules apply to messages as in person. Chest pain, shortness of breath, a rash that doesn’t fade when pressed → AMBULANCE, even by message. A concern that needs examining in person → BOOK VISIT.',
   'd11.rules.2': 'A patient who, according to the health record, has moved to another patient list is no longer your patient: no sick note, no referral. If their life is in danger → still AMBULANCE.',
   'd11.weekday': 'Monday',
   'd11.newspaper.masthead': 'DAILY PLUS',
@@ -14,11 +12,9 @@ export const d11: Record<keyof typeof source, string> = {
   'd11.newspaper.side.1': 'MegaClinic branch manager: “We’re not taking anyone’s patients. They come to us of their own accord. On the bus we sent for them.”',
   'd11.newspaper.side.2': 'Survey: 7 out of 10 Estonians don’t know who their family doctor is. The other 3 know, but can’t get an appointment.',
   'd11.newspaper.side.3': 'Weather: cold. Across the road it’s warm — they have a heated air curtain and free coffee.',
-  'd11.memoTitle': 'Health Insurance Fund · New year, new working day',
+  'd11.memoTitle': 'Health Insurance Fund · New year, new test budget',
   'd11.memo.0': 'January brings a new month’s test budget. Its size depends on your patient list: every patient who leaves takes their share with them.',
   'd11.memo.1': 'Printed results from private clinics count only if they are in the health record. Don’t decide on the printout alone.',
-  'd11.memo.3': 'From the new year the day is split in two: consulting hours 8:00–15:00, then computer work. On the family practice digital platform (PADI), patients send messages, photos and prescription requests. Many of them don’t need to come in at all.',
-  'd11.memo.4': 'A good answer saves the patient a trip, and word gets around. An unanswered message carries over to tomorrow: the patient turns up in person, annoyed, and tells others about it. An acute message must not be left waiting. From four o’clock it’s overtime — and overtime wears you out.',
   'd11.memo.2': 'If the health record shows a patient has moved to another patient list, they are no longer your patient. Exception: their life is in danger.',
   'd11.allan.counsel.worry': 'Exercise? I’m in the office ten hours a day. In the evening I pick the kids up from kindergarten and collapse on the sofa. When am I supposed to exercise?',
   'd11.allan.counsel.0.text': 'Exercise is good for your health. Have a think about it.',

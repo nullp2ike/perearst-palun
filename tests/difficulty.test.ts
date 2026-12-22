@@ -42,9 +42,9 @@ describe('tempo', () => {
 describe('aeg sai otsa: lõpus pakutakse rahulikku tempot', () => {
   const run = (prefix: string, difficulty?: 'rahulik' | 'tavaline', seed = 1) => simulate(STRATEGIES.find((x) => x.name.startsWith(prefix))!, seed, { difficulty });
 
-  it('aeglane veatu mängija läheb tavalises tempos pankrotti, sest patsiendid jäid abita; rahulikus jõuab lõpuni', () => {
+  it('aeglane veatu mängija kaotab tavalises tempos praksise (nimistu või raha), sest patsiendid jäid abita; rahulikus jõuab lõpuni', () => {
     const slow = run('perfect, slow');
-    expect(slow.ending).toBe('pankrot');
+    expect(['pankrot', 'nimistu_kadunud']).toContain(slow.ending);
     expect(suggestCalm(slow.state, slow.ending)).toBe(unseenTotal(slow.state));
     expect(run('perfect, slow', 'rahulik').ending).toBe('jatkub');
   });

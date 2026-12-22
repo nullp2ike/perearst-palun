@@ -17,7 +17,7 @@ export const d21 = {
   'd21.memo.4': 'Uus vahend: gripi kiirtest. Kraadiklaas ei erista grippi teistest viirustest, test eristab. Aga test võtab 8 minutit: kasuta seda siis, kui tulemus muudab ravi, mitte iga nohu puhul.',
   'd21.memo.1': 'Viirusevastane ravim ei ole kõigile: ainult riskirühmale (65+, rasedad, kroonilised südame- ja kopsuhaiged) ja ainult esimese 48 tunni jooksul.',
   'd21.memo.2': 'Ülejäänutele: leht, puhkus, vedelik. Küsi, millal haigus algas.',
-  'd21.memo.5': 'Epideemia ajal kestab vastuvõtt terve päeva. PADI kirjadele vastad pärast kella nelja — ületunnina.',
+  'd21.memo.5': 'Epideemia ajal kestab vastuvõtt tund kauem, 15:00-ni. PADI kirjadele jääb üks tund.',
   'd21.memo.3': 'Epideemia ajal maksab Tervisekassa ülekoormatud praksistele 40 € päevas lisatasu.',
   'd21.ilse.wants': 'viirusevastane ravim',
   'd21.ilse.lines.0.text': 'Tere, doktor. Eile õhtul hakkas. Palavik, kõik luud valutavad. Täna hommikul ei saanud voodist välja.',

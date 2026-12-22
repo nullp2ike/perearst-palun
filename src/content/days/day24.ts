@@ -41,7 +41,7 @@ export const day24: DayContent = {
     t('d24.memo.2'),
   ],
   rules: RULES_D24,
-  visitsEnd: 480, // epideemia: vastuvõtt terve päev, kirjad ületunnina
+  visitsEnd: 420, // epideemia: vastuvõtt tund kauem, 15:00-ni
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
@@ -86,6 +86,7 @@ export const day24: DayContent = {
       name: 'Ülo Saar',
       look: YLO,
       wants: t('d24.ylo.wants'),
+      remote: { text: t('d24.ylo.remote') },
       lines: [
         { text: t('d24.ylo.lines.0.text') },
         { text: t('d24.ylo.lines.1.text') },
@@ -292,7 +293,7 @@ export const day24: DayContent = {
       ifFlag: 'selts_liige',
     },
   ],
-  poaching: 5,
+  poaching: 15,
   epidemicPay: 40,
   eveningNote: t('d24.eveningNote'),
 };

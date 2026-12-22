@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 // 30 päeva päris stseenidega; oma failis, sest see on üksi pikim test.
+import { FILLER_PREFIX } from '../../src/content/sameDay';
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../../src/content/days';
 import { checkEnding } from '../../src/rules/economy';
@@ -20,9 +21,14 @@ describe('terve mäng', () => {
       expect(checkEnding(s)).toBeUndefined();
     }
     expect(missing).toBeGreaterThan(0);
-    // Vabad ajad sõltuvad tempost: testi mängija otsustab ~2 sekundiga (ootamised allpool), simulaator samuti.
+    // Testi mängija otsustab ~2 sekundiga (ootamised play.ts-is), simulaator samuti. Päeva viimasele vabale ajale tulija
+    // jõudmine sõltub sekunditest, seepärast võrdleme neid ainult ligikaudu; kõik muu peab olema täpselt sama.
     const sim = simulate({ ...STRATEGIES.find((x) => x.name.startsWith('perfect, fast'))!, thinkSec: 2 }).state;
-    const pick = (g: GameState) => ({ money: g.money, burnout: g.burnout, list: g.listSize, audit: g.auditRisk, budget: g.budget, evidence: g.evidence, allies: g.allies, stats: g.stats, flags: [...g.flags].sort(), vaccines: g.vaccines, waiting: g.vaccineWaiting });
+    const own = (g: GameState) => g.history.filter((h) => !h.caseId.startsWith(FILLER_PREFIX)).map((h) => `${h.day}/${h.caseId}/${h.stamp}/${h.correct}`).sort();
+    const pick = (g: GameState) => ({ own: own(g), burnout: g.burnout, audit: g.auditRisk, budget: g.budget, evidence: g.evidence, allies: g.allies, wrong: g.stats.wrong, flags: g.flags.filter((x) => !x.startsWith('nahtud:')).sort(), vaccines: g.vaccines, waiting: g.vaccineWaiting });
     expect(pick(s)).toEqual(pick(sim));
-  }, 60_000); // 30 päeva läbimäng: teiste failide kõrval paralleelselt kuni ~35 s
+    expect(Math.abs(s.stats.seen - sim.stats.seen)).toBeLessThanOrEqual(6);
+    expect(Math.abs(s.listSize - sim.listSize)).toBeLessThanOrEqual(6);
+    expect(Math.abs(s.money - sim.money)).toBeLessThanOrEqual(6);
+  }, 120_000); // 30 päeva läbimäng: üksi ~35 s, teiste failide kõrval paralleelselt kauem
 });

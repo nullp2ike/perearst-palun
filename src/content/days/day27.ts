@@ -374,7 +374,7 @@ export const day27: DayContent = {
       effects: { burnout: 3, flag: 'kone_valmis' },
     },
   ],
-  poaching: 15,
+  poaching: 25,
   epidemicPay: 25,
   eveningNote: t('d27.eveningNote'),
 };

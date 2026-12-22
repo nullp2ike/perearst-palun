@@ -152,7 +152,7 @@ describe('päeva keskel salvestamine', () => {
 
   it('nimekirjas on iga avalik meetod, mis päeva muudab', () => {
     // Uus meetod `DaySession`-is: kui see muudab seisu, lisa DAY_ACTIONS-isse, muidu siia.
-    const readOnly = ['constructor', 'spend', 'examine', 'isAcute', 'waitedDays', 'isSameDay', 'hasUsedTool', 'hasAsked', 'toolMinutes', 'hasEvidence', 'callable', 'ringTestCalls', 'nextPendingCall', 'finish', 'cite', 'postpone', 'resetDesk', 'confessions', 'leaveEarly', 'invite', 'closeTwist', 'closeInbox'];
+    const readOnly = ['constructor', 'spend', 'examine', 'isAcute', 'waitedDays', 'isSameDay', 'hasUsedTool', 'hasAsked', 'toolMinutes', 'hasEvidence', 'callable', 'ringTestCalls', 'nextPendingCall', 'finish', 'settle', 'refillInbox', 'dropExtraMessages', 'cite', 'postpone', 'resetDesk', 'confessions', 'leaveEarly', 'invite', 'closeTwist', 'closeInbox'];
     const methods = Object.entries(Object.getOwnPropertyDescriptors(DaySession.prototype)).filter(([, d]) => typeof d.value === 'function').map(([k]) => k);
     expect(methods.filter((m) => !readOnly.includes(m)).sort()).toEqual([...DAY_ACTIONS].sort());
   });

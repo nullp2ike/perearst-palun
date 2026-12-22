@@ -50,6 +50,7 @@ export const d24 = {
   'd24.rasmus.reply.kinnita': 'Aitäh. Te ei pidanud. Ma tean, et te ei pidanud.',
   'd24.rasmus.reply.keeldu': 'Selge. Keegi ei taha mind. Ma lähen koju ja olen haige üksi.',
   'd24.ylo.wants': 'vererõhurohu pikendus',
+  'd24.ylo.remote': 'Tere! Rõhurohi on otsas ja MegaKliinikus on järjekord kolm nädalat. Nii kaua ma ilma rohuta olla ei saa. Te ju tunnete mind, palun pikendage. Ülo Saar',
   'd24.ylo.lines.0.text': 'Tere. Rõhurohi on otsas. MegaKliinikus on järjekord kolm nädalat. Kolm nädalat ilma rohuta, kas te kujutate ette?',
   'd24.ylo.lines.1.text': 'Te kirjutasite mulle seda varem. Kirjutage veel kord, palun.',
   'd24.ylo.documents.1.drug': 'Amlodipiin 5 mg',

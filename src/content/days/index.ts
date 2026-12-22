@@ -2,6 +2,7 @@ import { ARCS } from '../arcs';
 import { ALTERNATES } from '../alternates';
 import { allCases } from '../../rules/alternates';
 import { withStartDates } from '../helpers';
+import { messageCase, parseMessageId } from '../messages';
 import { fillerCase, parseFillerId } from '../sameDay';
 import type { DayContent, PatientCase } from '../types';
 import { day01 } from './day01';
@@ -51,11 +52,18 @@ const RAW = [day01, day02, day03, day04, day05, day06, day07, day08, day09, day1
 // Alates päevast 2 on taotlusel alguskuupäev (vt reegel tagantjärele lehtede kohta).
 export const DAYS: DayContent[] = RAW.map(withArcs).map((d) => (d.day >= 2 ? withStartDates(d) : d));
 
+/** Mis päeva juhtum see on. */
+export function caseDay(id: string): number | undefined {
+  return parseFillerId(id)?.day ?? parseMessageId(id)?.day ?? DAYS.find((d) => allCases(d).some((p) => p.id === id))?.day;
+}
+
 /** Juhtum id järgi (nt auditi jaoks salvestatud otsuse juurde). */
 export function findCase(id: string): PatientCase | undefined {
   // Vabale ajale tulija pannakse id järgi uuesti kokku (src/content/sameDay.ts).
   const filler = parseFillerId(id);
   if (filler) return DAYS[filler.day - 1] && fillerCase(DAYS[filler.day - 1], filler.key);
+  const message = parseMessageId(id);
+  if (message) return DAYS[message.day - 1] && messageCase(DAYS[message.day - 1], message.seed, message.index);
   for (const d of DAYS) {
     const c = allCases(d).find((p) => p.id === id);
     if (c) return c;

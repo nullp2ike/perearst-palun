@@ -47,6 +47,7 @@ export const d19 = {
   'd19.liivi.wrongReason': 'MegaKliinik kirjutas Tramadooli 5. jaanuaril — kuu sees teist retsepti ei anta.',
   'd19.liivi.reply.keeldu': 'Selge. Ma lähen siis tagasi sinna, kus anti. Ja ootan kaks nädalat.',
   'd19.heldur.wants': 'vererõhurohu pikendus',
+  'd19.heldur.remote': 'Tere. Vererõhurohi saab otsa. Palun sama, mis ikka. Mujal ma käinud ei ole, ma ei tea isegi, kus see roosa maja on. Lapselaps trükkis, mina ütlesin ette. Heldur Viks',
   'd19.heldur.lines.0.text': 'Tere. Vererõhurohi. Sama, mis ikka. Ma ei ole kuskil mujal käinud, ma ei tea isegi, kus see roosa maja on.',
   'd19.heldur.lines.1.text': 'Noh, tean. Aga ma ei lähe.',
   'd19.heldur.documents.1.drug': 'Enalapriil 10 mg',

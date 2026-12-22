@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import type { DayContent, PatientCase } from '../src/content/types';
-import { ANSWERED_REWARD, canInvite, EKONSULT_COST, INBOX_CLOCK_SPEED, LATE_BURNOUT, UNANSWERED_PENALTY, VISITS_END } from '../src/rules/inbox';
+import { INBOX_FROM_DAY, ANSWERED_REWARD, canInvite, EKONSULT_COST, INBOX_CLOCK_SPEED, LATE_BURNOUT, UNANSWERED_PENALTY, VISITS_END } from '../src/rules/inbox';
 import { rebookedCases } from '../src/rules/reschedule';
 import { DaySession, UNSEEN_PENALTY } from '../src/rules/session';
 import { newGame } from '../src/state/gameState';
@@ -23,12 +23,14 @@ function day(over: Partial<DayContent> = {}): DayContent {
 }
 
 describe('arvutitöö (PADI postkast)', () => {
-  it('päevast 11 lõpeb vastuvõtt kell 15, enne seda ja epideemia ajal kell 16', () => {
+  it('päevast 6 lõpeb vastuvõtt kell 14, enne seda kell 16 ja epideemia ajal kell 15', () => {
+    expect([INBOX_FROM_DAY, VISITS_END]).toEqual([6, 360]);
     const s = newGame();
-    expect(new DaySession(s, day({ day: 10 })).visitsEnd).toBe(480);
+    expect(new DaySession(s, day({ day: 5 })).visitsEnd).toBe(480);
     expect(new DaySession(s, day()).visitsEnd).toBe(VISITS_END);
     expect(new DaySession(s, day({ visitsEnd: 480 })).visitsEnd).toBe(480);
-    for (const d of DAYS.filter((x) => x.day >= 21 && x.day <= 25)) expect(d.visitsEnd).toBe(480);
+    expect(DAYS.flatMap((d) => d.patients.filter((p) => p.remote).map(() => d.day)).every((d) => d >= INBOX_FROM_DAY)).toBe(true);
+    for (const d of DAYS.filter((x) => x.day >= 21 && x.day <= 25)) expect(d.visitsEnd).toBe(420);
   });
 
   it('kiri ei istu ootesaalis; hommikune on kohe postkastis, hilisem saabub oma kellaajal', () => {
@@ -42,7 +44,7 @@ describe('arvutitöö (PADI postkast)', () => {
     expect(ses.inbox.map((p) => p.id)).toEqual(['a', 'b']);
   });
 
-  it('kell 15 suletakse uksed: uusi patsiente ei kutsuta, kirju saab avada', () => {
+  it('kell 14 suletakse uksed: uusi patsiente ei kutsuta, kirju saab avada', () => {
     const s = newGame();
     const ses = new DaySession(s, day({ patients: [patient({ id: 'p' }), message('a')] }));
     const events = ses.advance(VISITS_END);

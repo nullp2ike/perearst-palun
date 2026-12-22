@@ -18,7 +18,7 @@ export const d21: Record<keyof typeof source, string> = {
   'd21.memo.4': 'New tool: the flu rapid test. A thermometer can’t tell flu from other viruses; the test can. But it takes 8 minutes: use it when the result changes the treatment, not for every runny nose.',
   'd21.memo.1': 'The antiviral is not for everyone: only the risk group (65+, pregnant women, people with chronic heart or lung disease) and only within the first 48 hours.',
   'd21.memo.2': 'Everyone else: a sick note, rest, fluids. Ask when the illness started.',
-  'd21.memo.5': 'During the epidemic, consulting hours last all day. You answer PADI messages after four o’clock — as overtime.',
+  'd21.memo.5': 'During the epidemic, consulting hours last an hour longer, until 15:00. That leaves one hour for PADI messages.',
   'd21.memo.3': 'During the epidemic the Health Insurance Fund pays overloaded practices an epidemic bonus of €40 a day.',
   'd21.ilse.wants': 'antiviral medicine',
   'd21.ilse.lines.0.text': 'Hello, doctor. It started last night. Fever, every bone aches. This morning I couldn’t get out of bed.',

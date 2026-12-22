@@ -303,7 +303,7 @@ export const day29: DayContent = {
       effects: { burnout: -5 },
     },
   ],
-  poaching: 15,
+  poaching: 25,
   epidemicPay: 25,
   eveningNote: t('d29.eveningNote'),
 };

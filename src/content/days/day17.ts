@@ -322,6 +322,6 @@ export const day17: DayContent = {
       ifFlag: 'maie_palk',
     },
   ],
-  poaching: 25,
+  poaching: 40,
   eveningNote: t('d17.eveningNote'),
 };

@@ -17,6 +17,8 @@ export const d5 = {
   'd5.memo.0': 'Avatud on KIIRABI-tempel. Infarkti kahtlusel kutsu kiirabi kohe.',
   'd5.memo.1': 'Diagnoos lisandus: Infarkti kahtlus.',
   'd5.memo.2': 'Reedeti on järjekord pikem. Tervisekassa soovib teile jõudu.',
+  'd5.memo.3': 'Esmaspäevast on tööpäev jagatud: vastuvõtt 8–14, siis arvutitöö. Perearstiabi digiplatvormil (PADI) saadavad patsiendid kirju, pilte ja retseptisoove. Paljud ei peagi kohale tulema.',
+  'd5.memo.4': 'Hea vastus säästab patsiendil tee ja see jutt levib. Vastamata kirja saatja tuleb homme pahasena kohale. Ägedat kirja ei tohi jätta ootama. Kella neljast on ületunnid — need väsitavad.',
   'd5.mart.wants': 'kiire abi (süda!)',
   'd5.mart.lines.0.text': 'Doktor, mul on süda! Süda! Lasite mind järjekorrast ette, eks?',
   'd5.mart.lines.0.factLabel': 'Patsient: „Mul on süda!"',

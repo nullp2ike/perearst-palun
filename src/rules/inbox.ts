@@ -1,19 +1,21 @@
 // Perearsti päev jaguneb: vastuvõtt ja arvutitöö (PADI kirjad, e-konsultatsioonid). Vt docs/CONTENT.md „Arvutitöö".
 import type { DayContent, PatientCase, Stamp } from '../content/types';
 
-/** Päevast 11 (uus aasta, uus leping): vastuvõtt lõpeb kell 15 ja siis algab arvutitöö. */
-export const INBOX_FROM_DAY = 11;
+/** Päevast 6 (esmaspäev, PADI avaneb): vastuvõtt lõpeb kell 14 ja siis algab arvutitöö. */
+export const INBOX_FROM_DAY = 6;
 /** E-konsultatsioon eriarstile on templiribal päevast 13. */
 export const EKONSULT_FROM_DAY = 13;
-/** Vastuvõtu lõpp (mängu-minut, 0 = 08:00): 15:00. */
-export const VISITS_END = 420;
+/** Vastuvõtu lõpp (mängu-minut, 0 = 08:00): 14:00. */
+export const VISITS_END = 360;
 /**
  * Kirja lugemine on kiirem kui vastuvõtt (pole tervitamist, riietumist ega uste vahet): arvutis liigub kell aeglasemalt.
  * Mängu-minuteid reaalajas sekundis (vastuvõtul `CLOCK_SPEED`).
  */
 export const INBOX_CLOCK_SPEED = 0.5;
 /** Iga kiri, mille arst avab pärast kella nelja: läbipõlemine kasvab. */
-export const LATE_BURNOUT = 2;
+export const LATE_BURNOUT = 1;
+/** Nii palju aega (mängu-minutit) peab kella neljani olema, et tühja postkasti tuleks veel üks lisakiri. */
+export const EXTRA_MESSAGE_TIME = 35;
 /** Vastamata kiri: patsient tuleb järgmisel tööpäeval ise kohale, on pahane ja räägib sellest teistelegi. */
 export const UNANSWERED_PENALTY = -3;
 /**

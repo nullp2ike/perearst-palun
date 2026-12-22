@@ -286,7 +286,7 @@ export const day26: DayContent = {
       ifFlag: 'selts_liige',
     },
   ],
-  poaching: 15,
+  poaching: 25,
   epidemicPay: 25,
   eveningNote: t('d26.eveningNote'),
 };

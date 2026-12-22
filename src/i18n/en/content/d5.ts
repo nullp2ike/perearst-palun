@@ -18,6 +18,8 @@ export const d5: Record<keyof typeof source, string> = {
   'd5.memo.0': 'The AMBULANCE stamp is now available. If you suspect a heart attack, call an ambulance at once.',
   'd5.memo.1': 'New diagnosis: Suspected heart attack.',
   'd5.memo.2': 'The waiting room is fuller on Fridays. The Health Insurance Fund wishes you strength.',
+  'd5.memo.3': 'From Monday the working day is split in two: consulting hours 8:00–14:00, then computer work. On the family practice digital platform (PADI), patients send messages, photos and prescription requests. Many of them don’t need to come in at all.',
+  'd5.memo.4': 'A good answer saves the patient a trip, and word gets around. If a message goes unanswered, the patient turns up tomorrow, annoyed. An acute message must not be left waiting. From four o’clock it’s overtime — and overtime wears you out.',
   'd5.mart.wants': 'urgent help (heart!)',
   'd5.mart.lines.0.text': 'Doctor, it’s my heart! My heart! You’ve let me jump the queue, right?',
   'd5.mart.lines.0.factLabel': 'Patient: “It’s my heart!”',

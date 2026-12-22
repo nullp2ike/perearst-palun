@@ -40,7 +40,7 @@ export const day23: DayContent = {
     t('d23.memo.2'),
   ],
   rules: RULES_D23,
-  visitsEnd: 480, // epideemia: vastuvõtt terve päev, kirjad ületunnina
+  visitsEnd: 420, // epideemia: vastuvõtt tund kauem, 15:00-ni
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
@@ -275,7 +275,7 @@ export const day23: DayContent = {
       effects: { listSize: 8, burnout: 1 },
     },
   ],
-  poaching: 10,
+  poaching: 20,
   epidemicPay: 40,
   eveningNote: t('d23.eveningNote'),
 };

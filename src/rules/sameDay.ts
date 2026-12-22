@@ -16,8 +16,8 @@ export const SAME_DAY = {
   /** Maie kutsub juurde alles siis, kui ootesaalis on nii vähe inimesi (ka hiljem tulema lubatud ilma ajata tulijad). */
   waiting: 1,
   /** Arvutitöö päeval: nii palju aega jäetakse iga lahendamata kirja jaoks enne kella nelja (kirjad ei tohi jääda ületunniks). */
-  messageMinutes: 25,
-  /** Kõige rohkem vabale ajale tulijaid päevas. */
+  messageMinutes: 18,
+  /** Kõige rohkem helistanuid päevas (lisaks päeva enda ootajad, src/content/standby.ts). */
   max: 6,
 };
 

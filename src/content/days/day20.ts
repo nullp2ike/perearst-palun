@@ -320,6 +320,6 @@ export const day20: DayContent = {
       effects: { burnout: -6 },
     },
   ],
-  poaching: 25,
+  poaching: 40,
   eveningNote: t('d20.eveningNote'),
 };

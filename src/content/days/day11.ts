@@ -8,8 +8,6 @@ export const RULES_D11 = [
   ...RULES_D10,
   t('d11.rules.1'),
   t('d11.rules.2'),
-  t('d11.rules.3'),
-  t('d11.rules.4'),
 ];
 
 const ALLAN: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e0218a' };
@@ -40,8 +38,6 @@ export const day11: DayContent = {
     t('d11.memo.0'),
     t('d11.memo.1'),
     t('d11.memo.2'),
-    t('d11.memo.3'),
-    t('d11.memo.4'),
   ],
   rules: RULES_D11,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
@@ -339,6 +335,6 @@ export const day11: DayContent = {
       effects: { listSize: 10, burnout: 3 },
     },
   ],
-  poaching: 25,
+  poaching: 35,
   eveningNote: t('d11.eveningNote'),
 };

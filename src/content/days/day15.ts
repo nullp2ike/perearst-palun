@@ -288,6 +288,6 @@ export const day15: DayContent = {
       effects: { burnout: -6 },
     },
   ],
-  poaching: 15,
+  poaching: 25,
   eveningNote: t('d15.eveningNote'),
 };

@@ -16,15 +16,17 @@ import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FRO
 import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
 import { TWIST } from './twist';
 import { bribeRisk } from './audit';
-import { ANSWERED_REWARD, canInvite, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
+import { isStandby, MIN_BOOKED } from '../content/standby';
+import { dailyMessages, extraMessages, isExtraMessage } from '../content/messages';
+import { ANSWERED_REWARD, canInvite, EXTRA_MESSAGE_TIME, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
 import { todaysCases } from './alternates';
 import { hearingIdle } from './forecast';
 import { DIFFICULTY, difficultyOf } from './difficulty';
 import { SAME_DAY, sameDayPool } from './sameDay';
 import { answerCoffee, COFFEE, maieLevel, NURSE_TOOLS, secondLook, THINK_MINUTES, todaysCoffee, TRUST, type Coffee, type MaieLevel } from './maie';
 
-/** Mängu-minuteid reaalajas sekundis. 480 min / 1.6 ≈ 5 min päev. */
-export const CLOCK_SPEED = 1.6;
+/** Mängu-minuteid reaalajas sekundis. 480 min / 2 = 4 min päev. */
+export const CLOCK_SPEED = 2;
 /** Tööpäeva pikkus mängu-minutites (08:00–16:00). */
 export const DAY_LENGTH = 480;
 /** Tegevuste hind mängu-minutites. */
@@ -158,7 +160,7 @@ export class DaySession {
   minute = 0;
   /** Kell neli: tööpäev läbi (kirjadele võib veel hiljaks jääda). */
   closed = false;
-  /** Vastuvõtt läbi (päevast 11 kell 15, enne seda kell 16): uusi patsiente ei kutsuta, algab arvutitöö. */
+  /** Vastuvõtt läbi (päevast 6 kell 14, epideemia ajal 15, enne seda kell 16): uusi patsiente ei kutsuta, algab arvutitöö. */
   visitsClosed = false;
   /** Arst lahkus kõne peale: postkasti enam ei avata. */
   private leftEarly = false;
@@ -241,7 +243,7 @@ export class DaySession {
     if (this.delivery?.sick) this.result.log.push(t('vaccine.sickLog', { name: this.delivery.sick }));
     if (this.delivery) this.result.log.push(t('vaccine.deliveryLog', { n: this.delivery.doses, served: this.delivery.served.length }));
     // Kõrvaltegelaste asemel võivad tulla varupatsiendid (seemne järgi, iga mäng isemoodi).
-    const today = todaysCases(day, s.seed).filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
+    const today = [...todaysCases(day, s.seed), ...dailyMessages(day, s.seed)].filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
     // Eile uue aja saanud tulevad hommikul esimesena.
     // Kui sama inimese uus visiit on täna niikuinii järjekorras (või kirjana postkastis), loobub ta vanast ootamisest:
     // muidu tuleks ta täna kaks korda.
@@ -256,14 +258,18 @@ export class DaySession {
       this.result.log.push(t('reschedule.gaveUpLog', { name: b.patient.name }));
     }
     for (const b of back) this.waiting.set(b.patient.id, { since: b.since, acute: isAcute(b.original, DAYS.find((d) => d.day === b.since)?.date ?? day.date) });
-    const booked = today.filter((p) => !p.walkIn && !p.remote);
+    const visits = today.filter((p) => !p.walkIn && !p.remote);
+    // Tavalised kõrvaltegelased ootavad vaba aega: Maie kutsub nad sisse, kui arst jõuab (src/content/standby.ts).
+    const standby = visits.filter((p) => !isStandby(p)).length >= MIN_BOOKED ? visits.filter(isStandby) : [];
+    const booked = visits.filter((p) => !standby.includes(p));
     this.queue = [...back.map((b) => b.patient), ...booked];
     const messages = today.filter((p) => p.remote).sort((a, b) => (a.remote!.atMinute ?? 0) - (b.remote!.atMinute ?? 0));
     this.comingMessages = messages.filter((p) => (p.remote!.atMinute ?? 0) > 0);
     this.inbox.push(...messages.filter((p) => !p.remote!.atMinute));
     this.comingWalkIns = today.filter((p) => p.walkIn).sort((a, b) => a.walkIn!.atMinute - b.walkIn!.atMinute);
+    this.extraMessages = DIFFICULTY[difficultyOf(s)].freeSlots ? extraMessages(day, s.seed) : [];
     this.absent = pickNoShow(s.seed, day.day, booked);
-    this.sameDay = sameDayPool(day, s, today);
+    this.sameDay = [...standby, ...sameDayPool(day, s, today)];
     if (back.length) this.result.log.push(t('reschedule.backLog', { n: back.length }));
     this.hadInbox = this.visitsEnd < this.dayLength || messages.length > 0;
   }
@@ -272,6 +278,24 @@ export class DaySession {
   /** Tänase vastuvõtu pikkus (vaikimisi `DAY_LENGTH`). */
   get dayLength(): number {
     return this.day.dayLength ?? DAY_LENGTH;
+  }
+
+  /**
+   * Kiire arst: kui vastuvõtt on läbi (või ootesaal tühi) ja kõik kirjad on vastatud, tuleb PADIsse järgmine lisakiri,
+   * kuni aega jätkub. Aeglasem arst neid ei näe ja ilma nendeta ei jää keegi vastuseta.
+   */
+  private refillInbox(): void {
+    if (this.leftEarly || this.current || this.inbox.length || this.comingMessages.length || this.canCallNext || this.walkInWaiting) return;
+    if (this.minute > this.dayLength - EXTRA_MESSAGE_TIME) return;
+    const next = this.extraMessages.shift();
+    if (next) this.inbox.push(next);
+  }
+  private readonly extraMessages: PatientCase[];
+
+  /** Avamata lisakiri ei too ületunde ega pahameelt: sellele vastatakse homme. */
+  private dropExtraMessages(): void {
+    const i = this.inbox.findIndex(isExtraMessage);
+    if (i >= 0) this.inbox.splice(i, 1);
   }
 
   /** Mis minutil vastuvõtt lõpeb (arvutitööta päeval sama mis `dayLength`). */
@@ -304,10 +328,12 @@ export class DaySession {
       this.visitsClosed = true;
       // Pärast uste sulgemist enam keegi ilma ajata sisse ei saa.
       this.comingWalkIns.length = 0;
+      this.refillInbox();
       if (this.visitsEnd < this.dayLength) events.push({ kind: 'visitsClosed' });
     }
     if (this.minute >= this.dayLength && !this.closed) {
       this.closed = true;
+      this.dropExtraMessages();
       events.push({ kind: 'closed' });
     }
     while (this.comingMessages.length && this.minute >= this.comingMessages[0].remote!.atMinute!) {
@@ -354,7 +380,7 @@ export class DaySession {
     return !this.current && !this.visitsClosed && this.queue.length > 0;
   }
 
-  /** Kirja saab avada, kui laud on vaba (ka patsientide vahel: kiire kiri ei oota kella kolmeni). */
+  /** Kirja saab avada, kui laud on vaba (ka patsientide vahel: kiire kiri ei oota vastuvõtu lõppu). */
   get canOpenMessage(): boolean {
     return !this.current && !this.leftEarly && this.inbox.length > 0 && !this.walkInWaiting;
   }
@@ -986,6 +1012,12 @@ export class DaySession {
   }
 
   decide(stamp: Stamp, diagnosis?: Diagnosis, refusal?: RefusalReason): DecideResult {
+    const result = this.settle(stamp, diagnosis, refusal);
+    this.refillInbox();
+    return result;
+  }
+
+  private settle(stamp: Stamp, diagnosis?: Diagnosis, refusal?: RefusalReason): DecideResult {
     const c = this.current;
     if (!c) throw new Error('decide(): laua taga pole kedagi (arst võis kõne peale lahkuda)');
     const message = this.message;
@@ -1129,6 +1161,7 @@ export class DaySession {
    * ja on pahased. Kirjad, mis pidid hiljem tulema, tulevad ikkagi (homseks vastuvõtuks).
    */
   private closeInbox(): void {
+    this.dropExtraMessages();
     const left = [...this.inbox, ...this.comingMessages];
     this.inbox.length = 0;
     this.comingMessages.length = 0;

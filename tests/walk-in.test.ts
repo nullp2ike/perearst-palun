@@ -105,6 +105,7 @@ describe('ilma ajata tulijad: reeglid', () => {
     const { ses, s } = session(day);
     while (ses.queue.length) ses.queue.pop();
     arrive(ses, p);
+    ses.inbox.length = 0; // vastamata kirjad on omaette karistus (tests/inbox.test.ts)
     const list = s.listSize;
     expect(ses.finish().unseen).toBe(1);
     expect(s.listSize).toBe(list + UNSEEN_PENALTY);

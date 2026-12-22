@@ -42,7 +42,7 @@ export const day22: DayContent = {
   ],
   rules: RULES_D22,
   vaccineDelivery: 3,
-  visitsEnd: 480, // epideemia: vastuvõtt terve päev, kirjad ületunnina
+  visitsEnd: 420, // epideemia: vastuvõtt tund kauem, 15:00-ni
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
@@ -307,7 +307,7 @@ export const day22: DayContent = {
       effects: { listSize: 10, flag: 'oksumeetrid_laenatud' },
     },
   ],
-  poaching: 10,
+  poaching: 20,
   epidemicPay: 40,
   eveningNote: t('d22.eveningNote'),
 };

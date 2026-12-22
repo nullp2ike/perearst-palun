@@ -158,7 +158,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (!current || busy || !ses.isMessage) return;
       decide('vastuvott');
     });
-    // Postkast: kirjad saab avada ka patsientide vahel (kiire kiri ei oota kella kolmeni).
+    // Postkast: kirjad saab avada ka patsientide vahel (kiire kiri ei oota vastuvõtu lõppu).
     scene.querySelector('.tb-inbox-item')?.addEventListener('click', () => {
       if (current || busy || !ses.canOpenMessage) return;
       const wasPaused = paused;

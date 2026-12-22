@@ -313,6 +313,6 @@ export const day13: DayContent = {
       effects: { listSize: 12, burnout: 2 },
     },
   ],
-  poaching: 20,
+  poaching: 30,
   eveningNote: t('d13.eveningNote'),
 };

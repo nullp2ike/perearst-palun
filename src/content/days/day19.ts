@@ -157,6 +157,7 @@ export const day19: DayContent = {
       name: 'Heldur Viks',
       look: HELDUR,
       wants: t('d19.heldur.wants'),
+      remote: { text: t('d19.heldur.remote') },
       lines: [
         { text: t('d19.heldur.lines.0.text') },
         { text: t('d19.heldur.lines.1.text') },
@@ -352,6 +353,6 @@ export const day19: DayContent = {
       effects: { listSize: 8, allies: 1 },
     },
   ],
-  poaching: 30,
+  poaching: 45,
   eveningNote: t('d19.eveningNote'),
 };

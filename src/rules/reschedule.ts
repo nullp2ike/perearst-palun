@@ -1,10 +1,9 @@
 // Ooteajad ja uued ajad. Tervisekassa nõue: äge mure samal päeval, muu 5 tööpäeva jooksul.
-import { DAYS } from '../content/days';
+import { caseDay, DAYS, findCase } from '../content/days';
 import type { DayContent, Diagnosis, PatientCase } from '../content/types';
 import type { GameState } from '../state/gameState';
 import { inPersonView } from './inbox';
 import { isSickNote } from '../content/helpers';
-import { allCases } from './alternates';
 
 /** Mängija saab ootesaalis istujale ise uue aja anda alates sellest päevast (samal päeval tulevad ka ilma ajata tulijad). */
 export const RESCHEDULE_FROM_DAY = 8;
@@ -73,9 +72,9 @@ export interface RebookedPatient {
  */
 export function rebookedCases(s: GameState, today: DayContent): RebookedPatient[] {
   return s.rebooked.flatMap((r) => {
+    const original = findCase(r.caseId);
     for (const d of DAYS) {
-      const original = allCases(d).find((p) => p.id === r.caseId);
-      if (!original) continue;
+      if (!original || d.day !== caseDay(original.id)) continue;
       const [from, to] = [dmy(d.date), dmy(today.date)];
       const documents = original.documents.map((doc) => ({
         ...doc,

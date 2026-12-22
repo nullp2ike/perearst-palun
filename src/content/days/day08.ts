@@ -59,6 +59,7 @@ export const day08: DayContent = {
       name: 'Ene Mõis',
       look: ENE,
       wants: t('d8.ene.wants'),
+      remote: { text: t('d8.ene.remote') },
       lines: [
         { text: t('d8.ene.lines.0.text') },
         { text: t('d8.ene.lines.1.text') },
@@ -146,6 +147,7 @@ export const day08: DayContent = {
       name: 'Margit Kuld',
       look: MARGIT,
       wants: t('d8.margit.wants'),
+      remote: { text: t('d8.margit.remote') },
       lines: [
         { text: t('d8.margit.lines.0.text') },
         { text: t('d8.margit.lines.1.text') },

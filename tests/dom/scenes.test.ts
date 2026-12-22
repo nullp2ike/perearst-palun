@@ -2,6 +2,7 @@
 // Üksikud stseenid päris laua-, õhtu-, auditi- ja kuulamisstseeniga, ilma brauserita.
 // Päevade läbimäng on failides scenes.days*.test.ts ja terve mäng scenes.fullGame.test.ts.
 import { describe, expect, it } from 'vitest';
+import { isStandby } from '../../src/content/standby';
 import { DAYS } from '../../src/content/days';
 import type { DayContent, PatientCase, Tool } from '../../src/content/types';
 import { voteEnding } from '../../src/rules/vote';
@@ -31,8 +32,8 @@ describe('lauastseen', () => {
     const done = runDesk(root, s, day, () => 1);
     $('.btn-next')!.click();
     wait(1900);
-    const waiting = day.patients.length; // laua taga istuja + ootesaal
-    // Kell jookseb, kuni Kai helistab (mängu-minut 220 ≈ 138 reaalset sekundit).
+    const waiting = day.patients.filter((p) => !isStandby(p)).length; // laua taga istuja + ootesaal (vaba aja ootajad saavad karistuseta uue aja)
+    // Kell jookseb, kuni Kai helistab (mängu-minut 220 ≈ 110 reaalset sekundit).
     for (let i = 0; i < 300 && !$('.phone')!.classList.contains('ringing'); i++) wait(1000);
     expect($('.phone')!.classList.contains('ringing'), 'Kai kõne peaks helisema').toBe(true);
     $('.phone')!.click();

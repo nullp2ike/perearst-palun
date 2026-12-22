@@ -2,8 +2,6 @@
 // Päev 11: üksikpatsiendid, memo, ajaleht, kõned.
 export const d11 = {
   'd11.rules.1': 'Erakliiniku paberil olev tulemus kehtib ainult siis, kui see on ka digiloos.',
-  'd11.rules.3': 'Vastuvõtt kestab 15:00-ni (epideemia ajal kauem, vaata päeva memo). Pärast seda on arvutitöö: PADI kirjad. Vasta igaühele või kutsu vastuvõtule.',
-  'd11.rules.4': 'Kirja peal kehtivad samad reeglid nagu kabinetis. Rinnavalu, hingeldus, mittekaduv lööve → KIIRABI ka kirja peale. Vaatlust vajav mure → KUTSU VASTUVÕTULE.',
   'd11.rules.2': 'Patsient, kes on digiloo järgi teise nimistusse üle läinud, ei ole enam sinu patsient: lehte ega saatekirja ei anna. Kui elu on ohus → ikka KIIRABI.',
   'd11.weekday': 'Esmaspäev',
   'd11.newspaper.masthead': 'PÄEVALEHT PLUSS',
@@ -13,11 +11,9 @@ export const d11 = {
   'd11.newspaper.side.1': 'MegaKliiniku filiaali juhataja: „Me ei võta kelleltki patsiente. Nad tulevad ise. Bussiga, mille me neile saatsime."',
   'd11.newspaper.side.2': 'Uuring: 7 eestlast 10-st ei tea, kes on nende perearst. Ülejäänud 3 teavad, aga ei saa aega.',
   'd11.newspaper.side.3': 'Ilmateade: külm. Üle tee on soe, seal on soojakardin ja tasuta kohv.',
-  'd11.memoTitle': 'Tervisekassa · Uus aasta, uus tööpäev',
+  'd11.memoTitle': 'Tervisekassa · Uus aasta, uus uuringufond',
   'd11.memo.0': 'Jaanuaris algab uue kuu uuringufond. Selle suurus sõltub nimistust: iga lahkunud patsient viib oma osa kaasa.',
   'd11.memo.1': 'Erakliinikute paberitulemused kehtivad ainult siis, kui need on digiloos. Ära tee otsust ainult paberi põhjal.',
-  'd11.memo.3': 'Uuest aastast on päev jagatud: 8–15 vastuvõtt, siis arvutitöö. Perearstiabi digiplatvormil (PADI) saadavad patsiendid kirju, pilte ja retseptisoove. Paljud ei peagi kohale tulema.',
-  'd11.memo.4': 'Hea vastus kirjale säästab patsiendil tee ja see jutt levib. Vastamata kiri jääb homseks: patsient tuleb pahasena kohale ja räägib sellest teistelegi. Ägedat kirja ei tohi jätta ootama. Kella neljast on ületunnid — need väsitavad.',
   'd11.memo.2': 'Kui patsient on digiloo järgi läinud üle teise nimistusse, ei ole ta enam sinu patsient. Erand: elu on ohus.',
   'd11.allan.counsel.worry': 'Liikumine? Ma olen kontoris kümme tundi päevas. Õhtul toon lapsed lasteaiast ja kukun diivanile. Millal ma liigun?',
   'd11.allan.counsel.0.text': 'Liikumine on tervisele kasulik. Mõelge selle peale.',

@@ -146,7 +146,7 @@ export const day30: DayContent = {
       cost: 5,
     },
   ],
-  poaching: 5,
+  poaching: 15,
   epidemicPay: 25,
   dayLength: 240,
   eveningNote: t('d30.eveningNote'),

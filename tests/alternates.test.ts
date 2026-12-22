@@ -75,7 +75,7 @@ describe('varupatsiendid: valik', () => {
     const s = newGame(seed);
     s.day = day.day;
     const ses = new DaySession(s, { ...day, calls: [] });
-    const ids = ses.queue.map((p) => p.id);
+    const ids = [...ses.queue, ...(ses as unknown as { sameDay: { id: string }[] }).sameDay].map((p) => p.id);
     expect(ids.some((id) => (day.alternates ?? []).some((a) => a.id === id))).toBe(true);
   });
 

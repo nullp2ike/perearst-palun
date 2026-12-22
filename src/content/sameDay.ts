@@ -46,20 +46,14 @@ function followUps(kind: FillerKind, picks: [number, FollowUp['value'], Effects?
  * Räsi lõpusegamine (murmur3 fmix32). FNV-1a madalad bitid sõltuvad peamiselt sõne algusest: ilma selleta oleksid
  * väikese `% n` valikud (sugu, liik, lause) omavahel seotud ja sama liigiga tuleks alati sama lause.
  */
-function mix(h: number): number {
+export function mix(h: number): number {
   h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
   h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
   return (h ^ (h >>> 16)) >>> 0;
 }
 
-/** Üks vabale ajale tulija. Sama päev ja võti annavad alati sama inimese (audit leiab ta id järgi üles). */
-export function fillerCase(day: DayContent, key: string): PatientCase {
-  const pick = (what: string, n: number) => mix(hash(`${day.day}:${key}:${what}`)) % n;
-  const kind = KINDS[pick('kind', KINDS.length)];
-  const sex: Sex = pick('sex', 2) ? 'M' : 'N';
-  const first = FILLER_NAMES[sex][pick('first', FILLER_NAMES[sex].length)];
-  const last = FILLER_NAMES.last[pick('last', FILLER_NAMES.last.length)];
-  const name = `${first} ${last}`;
+/** Juhuslik välimus, sünniaeg ja ID-kaardi kehtivus (`pick` annab seemnest arvu 0 … n−1). */
+export function personOf(pick: (what: string, n: number) => number, sex: Sex): { born: string; expires: string; look: Look } {
   const age: Look['age'] = pick('age', 2) ? 'kesk' : 'noor';
   const year = age === 'noor' ? 1996 + pick('year', 9) : 1966 + pick('year', 22);
   const born = `${year}-${String(1 + pick('month', 12)).padStart(2, '0')}-${String(1 + pick('day', 28)).padStart(2, '0')}`;
@@ -79,6 +73,18 @@ export function fillerCase(day: DayContent, key: string): PatientCase {
     // Kahvatus ei sõltu sellest, kas inimene on haige: nägu ei tohi otsust ära anda.
     ...(pick('pale', 10) < 3 ? { pale: true } : {}),
   };
+  return { born, expires, look };
+}
+
+/** Üks vabale ajale tulija. Sama päev ja võti annavad alati sama inimese (audit leiab ta id järgi üles). */
+export function fillerCase(day: DayContent, key: string): PatientCase {
+  const pick = (what: string, n: number) => mix(hash(`${day.day}:${key}:${what}`)) % n;
+  const kind = KINDS[pick('kind', KINDS.length)];
+  const sex: Sex = pick('sex', 2) ? 'M' : 'N';
+  const first = FILLER_NAMES[sex][pick('first', FILLER_NAMES[sex].length)];
+  const last = FILLER_NAMES.last[pick('last', FILLER_NAMES.last.length)];
+  const name = `${first} ${last}`;
+  const { born, expires, look } = personOf(pick, sex);
   const [y, m, d] = day.date.split('-');
   const start = day.day >= 2 ? [startField(`${d}.${m}.${y}`)] : [];
   const id = idCard({ name, sex, born, expires, photo: photoOf(look), serial: 200 + pick('serial', 700) });

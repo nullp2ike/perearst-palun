@@ -10,6 +10,8 @@ export const RULES_D6 = [
   t('d6.rules.2'),
   t('d6.rules.3'),
   t('d6.rules.4'),
+  t('d6.rules.5'),
+  t('d6.rules.6'),
 ];
 
 const IGOR: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#2f6f8f' };
@@ -37,6 +39,7 @@ export const day06: DayContent = {
   },
   memoTitle: t('d6.memoTitle'),
   memo: [
+    t('d6.memo.5'),
     t('d6.memo.0'),
     t('d6.memo.1'),
     t('d6.memo.2'),
@@ -155,6 +158,7 @@ export const day06: DayContent = {
       name: 'Tiiu Mänd',
       look: TIIU,
       wants: t('d6.tiiu.wants'),
+      remote: { text: t('d6.tiiu.remote') },
       lines: [
         { text: t('d6.tiiu.lines.0.text') },
         { text: t('d6.tiiu.lines.1.text') },

@@ -51,6 +51,7 @@ export const d24: Record<keyof typeof source, string> = {
   'd24.rasmus.reply.kinnita': 'Thank you. You didn’t have to. I know you didn’t have to.',
   'd24.rasmus.reply.keeldu': 'Right. Nobody wants me. I’ll go home and be ill on my own.',
   'd24.ylo.wants': 'blood pressure prescription renewal',
+  'd24.ylo.remote': 'Hello! I’m out of blood pressure medicine and MegaClinic has a three-week waiting list. I can’t go without it that long. You know me, please renew it. Ülo Saar',
   'd24.ylo.lines.0.text': 'Hello. My blood pressure pills have run out. There’s a three-week wait at MegaClinic. Three weeks without pills, can you imagine?',
   'd24.ylo.lines.1.text': 'You used to prescribe them for me. Just write it once more, please.',
   'd24.ylo.documents.1.drug': 'Amlodipine 5 mg',

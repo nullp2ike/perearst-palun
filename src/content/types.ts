@@ -358,7 +358,7 @@ export interface DayContent {
   epidemicPay?: number;
   /** Tööpäeva pikkus mängu-minutites, kui see erineb tavalisest (08:00–16:00). */
   dayLength?: number;
-  /** Mis minutil vastuvõtt lõpeb ja algab arvutitöö (vaikimisi päevast 11 kell 15:00, enne seda kogu päev). */
+  /** Mis minutil vastuvõtt lõpeb ja algab arvutitöö (vaikimisi päevast 6 kell 14:00, enne seda kogu päev). */
   visitsEnd?: number;
   /** Õhtul vastupanulaual saadaolevad tegevused. */
   resistance?: ResistanceAction[];

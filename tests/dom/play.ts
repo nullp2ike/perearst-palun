@@ -7,6 +7,7 @@ import { refusalChoices, refusalReasons } from '../../src/content/refusals';
 import { NO_INTERPRETER } from '../../src/content/helpers';
 import { allCases, todaysCases, withAllAlternates } from '../../src/rules/alternates';
 import { sameDayPool } from '../../src/rules/sameDay';
+import { dailyMessages, extraMessages } from '../../src/content/messages';
 import { FILLER_PREFIX } from '../../src/content/sameDay';
 import type { DayResult, WalkInChoice } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
@@ -60,8 +61,12 @@ export function answerPhone(day: DayContent): boolean {
 /** Päeva vabale ajale tulijad (src/rules/sameDay.ts), nagu laud nad päeva alguses valib. Kutsu enne `runDesk`-i. */
 export function sameDayOf(day: DayContent, s: GameState): PatientCase[] {
   const today = todaysCases(day, s.seed).filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
-  return sameDayPool(day, { seed: s.seed, flags: [...s.flags], difficulty: s.difficulty }, today);
+  const messages = [...dailyMessages(day, s.seed), ...extraMessages(day, s.seed)];
+  return [...messages, ...sameDayPool(day, { seed: s.seed, flags: [...s.flags], difficulty: s.difficulty }, [...today, ...dailyMessages(day, s.seed)])];
 }
+
+/** Eilsed kirjasaatjad, kes kutsuti vastuvõtule: algsed juhtumid. */
+const rebookedMessages = (s: GameState) => DAYS.flatMap((d) => [...dailyMessages(d, s.seed), ...extraMessages(d, s.seed)]);
 
 /** Leiab, kes praegu laua taga istub (nimesildi järgi). `extra`: päeva vabale ajale tulijad. */
 export function seated(day: DayContent, seen: Set<PatientCase>, s: GameState, extra: PatientCase[] = []): PatientCase {
@@ -70,7 +75,7 @@ export function seated(day: DayContent, seen: Set<PatientCase>, s: GameState, ex
   const c =
     allCases(day).find((p) => !seen.has(p) && plate.includes(p.name) && (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag))) ??
     extra.find((p) => !seen.has(p) && plate.includes(p.name)) ??
-    DAYS.flatMap((d) => allCases(d)).find((p) => !seen.has(p) && plate.includes(p.name) && plate.includes(t('reschedule.badge')));
+    [...DAYS.flatMap((d) => allCases(d)), ...rebookedMessages(s)].find((p) => !seen.has(p) && plate.includes(p.name) && plate.includes(t('reschedule.badge')));
   expect(c, `nimesilt „${plate}" ei vasta ühelegi patsiendile`).toBeTruthy();
   return c!;
 }

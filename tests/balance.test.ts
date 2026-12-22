@@ -57,11 +57,12 @@ describe('tasakaal', () => {
     expect(failing((seed) => play('perfect, careful (30', seed).days.reduce((n, d) => n + d.answered + d.invited, 0) > 20)).toEqual([]);
   });
 
-  // Kiire kinnitaja jõuab graafikust ette ja saab vabale ajale lisapatsiente: trahvid võivad ta viia pankrotti enne
-  // esimest auditit. Tavalises tempos kinnitaja jõuab auditini ja kaotab alati litsentsi.
-  it('kõike kinnitav mängija kaotab kahe päevaga: litsentsi või trahvidest pankroti', () => {
+  // Tavalises tempos viivad trahvid ta pankrotti enne auditit või auditini. Rahulikus tempos lisapatsiente pole:
+  // ta jõuab auditini ja kaotab alati litsentsi.
+  it('kõike kinnitav mängija kaotab kolme päevaga: litsentsi või trahvidest pankroti', () => {
     expect(failing((seed) => ['litsents', 'pankrot'].includes(play('approves everything', seed).ending) && play('approves everything', seed).days.length <= 2)).toEqual([]);
-    expect(failing((seed) => play('approves everything', seed, { thinkSec: 30 }).ending === 'litsents')).toEqual([]);
+    expect(failing((seed) => ['litsents', 'pankrot'].includes(play('approves everything', seed, { thinkSec: 30 }).ending))).toEqual([]);
+    expect(failing((seed) => simulate(byName('approves everything'), seed, { difficulty: 'rahulik' }).ending === 'litsents')).toEqual([]);
   });
 
   it('kõigest keelduv mängija ei jõua lõpuni', () => {
@@ -85,8 +86,8 @@ describe('tasakaal', () => {
     const left = (prefix: string, seed: number) => 480 - play(prefix, seed).days[0].endMinute;
     expect(failing((seed) => left('perfect, careful (30', seed) <= 45)).toEqual([]);
     expect(failing((seed) => left('perfect, fast', seed) <= 90)).toEqual([]);
-    // Aeglane mängija lisapatsiente ei saa.
-    expect(failing((seed) => play('perfect, slow', seed).days.every((d) => d.sameDay === 0))).toEqual([]);
+    // Aeglane mängija lisapatsiente peaaegu ei saa.
+    expect(failing((seed) => play('perfect, slow', seed).days.filter((d) => d.sameDay > 0).length <= 2)).toEqual([]);
   });
 
   it('aeglane mängija ei jõua kõigi patsientideni', () => {
@@ -163,10 +164,11 @@ describe('Riigikogu hääletus', () => {
 
 describe('ooteajad', () => {
   it('kui päev ei jõua kõiki vastu võtta, aitab mõistlik uus aeg: vähem abita ägedaid ja suurem nimistu', () => {
-    expect(failing((seed) => {
-      const plain = play('perfect, careful (30', seed);
-      const resched = play('perfect, careful, reschedules', seed);
-      return resched.ending === 'jatkub' && unseen(resched) < unseen(plain) && resched.state.listSize > plain.state.listSize;
-    })).toEqual([]);
+    // Kella kaheni kestval vastuvõtul jääb abita vähe ägedaid: vahe on näha kõigi seemnete peale kokku.
+    const total = (prefix: string, of: (r: GameRun) => number) => SEEDS.reduce((n, seed) => n + of(play(prefix, seed)), 0);
+    const [plain, resched] = ['perfect, careful (30', 'perfect, careful, reschedules'];
+    expect(failing((seed) => play(resched, seed).ending === 'jatkub' && unseen(play(resched, seed)) <= unseen(play(plain, seed)))).toEqual([]);
+    expect(total(resched, unseen)).toBeLessThan(total(plain, unseen));
+    expect(total(resched, (r) => r.state.listSize)).toBeGreaterThan(total(plain, (r) => r.state.listSize));
   });
 });

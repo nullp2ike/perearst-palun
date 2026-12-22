@@ -47,7 +47,7 @@ export const day21: DayContent = {
     t('d21.memo.5'),
   ],
   rules: RULES_D21,
-  visitsEnd: 480, // epideemia: vastuvõtt terve päev, kirjad ületunnina
+  visitsEnd: 420, // epideemia: vastuvõtt tund kauem, 15:00-ni
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'kiirtest'],
   digilugu: true,
@@ -373,7 +373,7 @@ export const day21: DayContent = {
       effects: { listSize: 15, burnout: 4 },
     },
   ],
-  poaching: 15,
+  poaching: 25,
   epidemicPay: 40,
   eveningNote: t('d21.eveningNote'),
 };

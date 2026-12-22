@@ -20,7 +20,7 @@ export const difficultyOf = (s: Pick<GameState, 'difficulty'>): Difficulty => s.
  * rahulikus tempos. Ellujääjatel jääb tavalises tempos ~0,5 patsienti päevas abita, aeglasel veatul mängijal ~1,8;
  * vigade tõttu kaotajatel ~0,2 (neid rahulik tempo ei aita).
  */
-export const CALM_HINT = { perDay: 0.8, min: 8, endings: ['pankrot', 'nimistu_kadunud', 'labipolemine'] };
+export const CALM_HINT = { perDay: 0.5, min: 8, endings: ['pankrot', 'nimistu_kadunud', 'labipolemine'] };
 
 /** Abita jäänud patsiendid kogu mängu jooksul (päevade logist). */
 export function unseenTotal(s: Pick<GameState, 'log'>): number {

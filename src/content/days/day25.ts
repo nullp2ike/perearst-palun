@@ -43,7 +43,7 @@ export const day25: DayContent = {
     t('d25.memo.2'),
   ],
   rules: RULES_D25,
-  visitsEnd: 480, // epideemia: vastuvõtt terve päev, kirjad ületunnina
+  visitsEnd: 420, // epideemia: vastuvõtt tund kauem, 15:00-ni
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi', 'ekonsult'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine', 'streptotest', 'pulsoks', 'kiirtest'],
   digilugu: true,
@@ -356,7 +356,7 @@ export const day25: DayContent = {
       effects: { burnout: -6 },
     },
   ],
-  poaching: 5,
+  poaching: 15,
   epidemicPay: 40,
   eveningNote: t('d25.eveningNote'),
 };

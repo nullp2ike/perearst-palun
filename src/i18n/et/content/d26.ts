@@ -17,7 +17,7 @@ export const d26 = {
   'd26.memo.0': 'Pärast epideemiat tulevad paljud kurnatuse ja meeleoluhäirega. Lase patsiendil täita EEK-2 küsimustik.',
   'd26.memo.1': 'Depressiooni või kurnatuse skoor 12 või üle → leht ja diagnoos „Depressioon / kurnatus". Alla 12 → KEELDU.',
   'd26.memo.2': 'Kui küsimustikus on vastus „Enesetapumõtted: Jah" → KIIRABI. Kohe. Ka siis, kui patsient naeratab.',
-  'd26.memo.4': 'Epideemia on läbi: vastuvõtt on jälle 15:00-ni, pärast seda arvutitöö.',
+  'd26.memo.4': 'Epideemia on läbi: vastuvõtt on jälle 14:00-ni, pärast seda arvutitöö.',
   'd26.memo.5': 'Kõik ei vaja lehte. Vaimse tervise õde ja psühholoog on perearsti kõrval esimene abi ja saatekiri nende juurde on tasuta. Ärevushoog võib tunduda nagu infarkt: kui EMO on südame üle vaadanud ja praegu valu pole, on õige SAATEKIRI.',
   'd26.memo.6': 'Pärast otsust saad 📘 teatmikust lugeda, mis haigusega oli tegu ja kust päriselt abi saab. Õhtul on teatmik sinu laual.',
   'd26.memo.3': 'Tervisekassa pikendas epideemia lisatasu jaanuari lõpuni: 25 € päevas.',

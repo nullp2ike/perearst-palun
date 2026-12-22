@@ -22,7 +22,7 @@ describe('kingid laual', () => {
   });
 
   it('kink salvestatakse üks kord; järgmine patsient märkab seda, kinkija ise ei räägi', () => {
-    const other = plain('d6-tiiu');
+    const { remote: _kiri, ...other } = plain('d6-tiiu'); // algselt kiri, siin kohal
     const ses = session([giver, other]);
     expect(ses.next()!.patient.id).toBe(giver.id);
     const g = ses.takeBribe()!;

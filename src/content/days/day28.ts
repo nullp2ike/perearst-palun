@@ -338,7 +338,7 @@ export const day28: DayContent = {
       effects: { allies: 1, listSize: 5 },
     },
   ],
-  poaching: 15,
+  poaching: 25,
   epidemicPay: 25,
   eveningNote: t('d28.eveningNote'),
 };
