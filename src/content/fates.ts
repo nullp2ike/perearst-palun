@@ -1,6 +1,8 @@
 import { HAIR, SKIN } from '../art/patient';
 import { t } from '../i18n';
 import { ARCS } from './arcs';
+import { RESIDENT_LOOK } from '../art/inspector';
+import { TAUGHT_FLAG } from './resident';
 import type { Arc, FateOutcome } from './arcs/types';
 
 export type { FateOutcome } from './arcs/types';
@@ -19,6 +21,17 @@ export const FATES: Fate[] = [
       { when: ['mia_toodud'], text: t('fate.mia.toodud'), tone: 'good' },
       { when: ['mia_ema'], text: t('fate.mia.ema'), tone: 'neutral' },
       { when: ['mia_unustatud'], text: t('fate.mia.unustatud'), tone: 'bad' },
+    ],
+  },
+  // Resident Ats: mida ta sinult päeval 11 õppis (content/resident.ts).
+  {
+    id: 'ats',
+    who: t('fate.ats.who'),
+    look: RESIDENT_LOOK,
+    outcomes: [
+      { when: [TAUGHT_FLAG.oppis], text: t('fate.ats.oppis'), tone: 'good' },
+      { when: [TAUGHT_FLAG.pimesi], text: t('fate.ats.pimesi'), tone: 'bad' },
+      { when: [TAUGHT_FLAG.poolik], text: t('fate.ats.poolik'), tone: 'neutral' },
     ],
   },
 ];

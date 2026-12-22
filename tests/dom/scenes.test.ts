@@ -297,33 +297,36 @@ describe('õhtustseen', () => {
     const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [], leftAt: 480 };
     const s = newGame();
     s.day = 5;
-    s.money = 100;
+    s.money = 200;
     const done = runEvening(root, s, DAYS[4], r);
     const btn = (id: string) => root.querySelector<HTMLButtonElement>(`.ra[data-inv="${id}"]`)!;
     const total = () => $('.ledger')!.textContent!;
     const before = total();
-    expect(btn('ootesaal')).toBeNull(); // alles päevast 9
-    btn('koer').click();
-    expect(total()).toContain('Investeering: Koer Miale');
-    btn('madrats').click(); // vahetab ostu, mitte ei lisa teist
-    expect([btn('koer'), btn('madrats')].map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'true']);
-    expect(total()).not.toContain('Koer Miale');
-    btn('madrats').click();
+    // Kõik on näha: hilisem ost ütleb, mis päevast seda saab.
+    expect(btn('ootesaal').disabled).toBe(true);
+    expect(btn('ootesaal').textContent).toContain('alates päevast 9');
+    expect(btn('koer')).toBeNull();
+    btn('aparaat').click();
+    expect(total()).toContain('Investeering: Uued uuringuvahendid');
+    btn('kohvinurk').click(); // vahetab ostu, mitte ei lisa teist
+    expect([btn('aparaat'), btn('kohvinurk')].map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'true']);
+    expect(total()).not.toContain('Uued uuringuvahendid');
+    btn('kohvinurk').click();
     expect(total()).toBe(before);
-    btn('koer').click();
+    btn('aparaat').click();
     $('.btn-sleep')!.click();
-    expect($('.night-box')!.textContent).toContain('Kohuke');
+    expect($('.night-box')!.textContent).toContain('Muuseum');
     root.querySelector<HTMLButtonElement>('.night-box button')!.click();
     await done;
-    expect(s.investments).toEqual(['koer']);
+    expect(s.investments).toEqual(['aparaat']);
     // Rahata on nupud hallid ja põhjus kirjas.
     root.innerHTML = '';
     const poor = newGame();
     poor.day = 5;
     poor.money = 0;
     runEvening(root, poor, DAYS[4], r);
-    expect(btn('soojuspump').disabled).toBe(true);
-    expect(btn('soojuspump').textContent).toContain('raha ei jätku');
+    expect(btn('raamatupidaja').disabled).toBe(true);
+    expect(btn('raamatupidaja').querySelector('.inv-no')!.textContent).toMatch(/^puudu \d+ €$/);
   });
 
   it('kuulamise vihjed: 🏛 märk loevatel tegevustel ja Maie vahekokkuvõte ainult vahekokkuvõtte õhtul', async () => {

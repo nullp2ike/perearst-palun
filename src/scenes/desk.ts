@@ -18,7 +18,7 @@ import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
 import { LATE_BURNOUT } from '../rules/inbox';
 import { AI_FEE, AI_FROM_DAY } from '../rules/ai';
-import { TWIST, TWIST_ICON } from '../rules/twist';
+import { isResidentDay, TWIST, TWIST_ICON } from '../rules/twist';
 import { realLifeFor } from '../content/realLife';
 import { DAYS, findCase } from '../content/days';
 import { caseLinks, guideLinks, guidesMet } from '../content/guides';
@@ -80,7 +80,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
             <div class="cab-diploma">${diplomaSvg()}</div>
             <div class="cab-door"><div class="crowd"></div>${cabinetDoorSvg()}</div>
             ${day.twist === 'kontroll' ? `<div class="inspector" aria-hidden="true">${inspectorSvg()}</div>` : ''}
-            ${day.twist === 'resident' ? `<div class="inspector trainee" aria-hidden="true">${residentSvg()}</div>` : ''}
+            ${isResidentDay(day.twist) ? `<div class="inspector trainee" aria-hidden="true">${residentSvg()}</div>` : ''}
             <div class="portrait fact" data-fact="patient.look" data-label="${esc(t('desk.lookLabel'))}"></div>
           </div>
           <div class="nameplate">${esc(t('desk.free'))}</div>
@@ -1485,6 +1485,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     }
     say('maie', day.day === 1 ? (s.doctorName ? t('desk.welcomeName', { name: s.doctorName }) : t('desk.welcome')) : ses.maie ? t(`maie.morning.${ses.maie}`) : t('desk.morning'));
     if (ses.newHelp) say('maie', t(`maie.new.${ses.newHelp}`));
+    if (ses.taught) say('resident', t(`twist.resident_tagasi.${ses.taught}`));
     const back = queue.filter((p) => ses.waitedDays(p) > 0).length;
     if (back) say('maie', t('reschedule.backLog', { n: back }));
     const dv = ses.delivery;

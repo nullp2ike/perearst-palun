@@ -1,5 +1,5 @@
 import { perksOf } from './doctors';
-import { heatingPrice, sumOf } from './investments';
+import { sumOf } from './investments';
 import { emptyMonth, type GameState, type MonthStats } from '../state/gameState';
 import { localeTag, t } from '../i18n';
 
@@ -86,7 +86,7 @@ export function dailyExpenses(s: GameState): LedgerLine[] {
     { id: 'laen', label: t('ledger.loan'), amount: -45 },
     { id: 'rent', label: t('ledger.rent'), amount: -20 },
     nurseLine(s),
-    { id: 'kute', label: t('ledger.heating'), amount: -heatingPrice(s, HEATING), optional: true },
+    { id: 'kute', label: t('ledger.heating'), amount: -HEATING, optional: true },
     { id: 'toit', label: t('ledger.food'), amount: -12, optional: true },
   ];
   const { studyLoan } = perksOf(s);

@@ -1,5 +1,5 @@
 import { perksOf, type DoctorId } from '../rules/doctors';
-import type { InvestmentId } from '../rules/investments';
+import { refundRemoved, type InvestmentId } from '../rules/investments';
 import type { Answer } from '../rules/hearing';
 import type { Diagnosis, Effects, Stamp, RefusalReason } from '../content/types';
 import type { ConditionId } from '../content/mentalHealth';
@@ -105,7 +105,7 @@ export interface GameState {
   coffee: Record<string, { day: number; recalled?: true }>;
   /** Kõrgeim usalduse tase, mille abi Maie on juba pakkunud. */
   maieLevel?: number;
-  /** Õhtuti ostetud investeeringud praksisesse ja koju (vt rules/investments.ts); puudub = mitte ühtegi. */
+  /** Õhtuti ostetud investeeringud praksisesse (vt rules/investments.ts); puudub = mitte ühtegi. */
   investments?: InvestmentId[];
   /** Maie palk pärast palgatõusu (vaikimisi `NURSE.raised`). */
   nurseWage?: number;
@@ -229,7 +229,7 @@ export function load(): GameState | null {
       }),
     ) as Partial<GameState>;
     if (!Number.isInteger(saved.day) || saved.day! < 1) return null;
-    const s = { ...base, ...saved, family: { ...base.family, ...saved.family }, month: { ...base.month, ...saved.month }, stats: { ...base.stats, ...saved.stats } };
+    const s = refundRemoved({ ...base, ...saved, family: { ...base.family, ...saved.family }, month: { ...base.month, ...saved.month }, stats: { ...base.stats, ...saved.stats } });
     if (saved.trust === undefined) s.trust = oldTrust(s.day);
     // Seemneta salvestus saab seemne kohe: muidu loosiks iga uus laadimine juhuslikud sündmused uuesti.
     if (saved.seed === undefined) save(s);

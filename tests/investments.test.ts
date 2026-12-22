@@ -1,13 +1,13 @@
-// Investeeringud praksisesse ja koju: igaühel on kasu ja hind (src/rules/investments.ts).
+// Investeeringud praksisesse: igaühel on kasu ja hind (src/rules/investments.ts).
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import { needsAudit } from '../src/rules/audit';
 import { perksOf } from '../src/rules/doctors';
 import { dailyExpenses, NURSE, poachingLoss } from '../src/rules/economy';
-import { eveningHours, settleEvening } from '../src/rules/evening';
-import { canInvest, INVESTMENT_IDS, INVESTMENTS, investmentOffers, LAST_INVEST_DAY, owns, type InvestmentId } from '../src/rules/investments';
+import { settleEvening } from '../src/rules/evening';
+import { canInvest, INVESTMENT_IDS, INVESTMENTS, investmentList, investmentOffers, LAST_INVEST_DAY, owns, refundRemoved, type InvestmentId } from '../src/rules/investments';
 import { DAY_LENGTH, DaySession, type DayResult } from '../src/rules/session';
-import { simulate, STRATEGIES } from '../src/sim/simulate';
+import { simulate, sometimesRight, STRATEGIES, type Strategy } from '../src/sim/simulate';
 import { addTrust, newGame, type GameState } from '../src/state/gameState';
 
 const pay = { kute: true, toit: true, rohud: true };
@@ -17,15 +17,11 @@ const own = (...investments: InvestmentId[]) => at(10, { investments });
 const line = (s: GameState, id: string) => dailyExpenses(s).find((l) => l.id === id)?.amount;
 
 describe('investeeringud', () => {
-  it('praksisele ja koju on neid võrdselt; igaühel on kasu ja püsiv või ühekordne hind peale raha', () => {
-    const place = (p: string) => INVESTMENT_IDS.filter((id) => INVESTMENTS[id].place === p).length;
-    expect(place('praksis')).toBe(place('kodu'));
+  it('igaühel on kasu ja püsiv hind peale raha', () => {
     for (const id of INVESTMENT_IDS) {
       const i = INVESTMENTS[id];
-      const pro = [i.tools, i.trustGain, i.auditAt, i.keep, i.heating, (i.dailyBurnout ?? 0) < 0, (i.evening ?? 0) > 0].filter(Boolean);
-      const con = [i.upkeep, i.coffee, i.smallTalk, i.lateStart, i.burnout, (i.evening ?? 0) < 0].filter(Boolean);
-      expect(pro.length, `${id}: kasu`).toBeGreaterThan(0);
-      expect(con.length, `${id}: hind`).toBeGreaterThan(0);
+      expect([i.tools, i.trustGain, i.auditAt, i.keep].filter(Boolean).length, `${id}: kasu`).toBeGreaterThan(0);
+      expect([i.upkeep, i.coffee, i.smallTalk].filter(Boolean).length, `${id}: hind`).toBeGreaterThan(0);
     }
   });
 
@@ -37,26 +33,39 @@ describe('investeeringud', () => {
       return { s, notes };
     };
     const none = run();
-    const pump = run('soojuspump');
-    expect(none.s.money - pump.s.money).toBe(INVESTMENTS.soojuspump.price); // täna on küte veel vana hinnaga
-    expect(pump.s.burnout).toBeGreaterThan(none.s.burnout);
-    expect(pump.notes.length).toBe(none.notes.length + 1);
-    expect(owns(pump.s, 'soojuspump')).toBe(true);
-    expect(investmentOffers(pump.s)).not.toContain('soojuspump');
-    expect(line(pump.s, 'kute')).toBe(-INVESTMENTS.soojuspump.heating!);
+    const kit = run('aparaat');
+    expect(none.s.money - kit.s.money).toBe(INVESTMENTS.aparaat.price); // hooldus läheb maksma alles homsest
+    expect(kit.notes.length).toBe(none.notes.length + 1);
+    expect(owns(kit.s, 'aparaat')).toBe(true);
+    expect(investmentOffers(kit.s)).not.toContain('aparaat');
+    expect(investmentList(kit.s)).not.toContain('aparaat');
+    expect(line(kit.s, 'ulalpidamine')).toBe(-INVESTMENTS.aparaat.upkeep!);
   });
 
   it('ei saa osta enne õiget päeva, viimastel õhtutel ega rahata', () => {
     expect(investmentOffers(at(1))).toEqual([]);
-    expect(investmentOffers(at(2))).toEqual(['aparaat', 'koer']);
+    expect(investmentOffers(at(2))).toEqual(['aparaat', 'kohvinurk', 'raamatupidaja']);
     expect(investmentOffers(at(LAST_INVEST_DAY))).toEqual([...INVESTMENT_IDS]);
     expect(investmentOffers(at(LAST_INVEST_DAY + 1))).toEqual([]);
-    expect(canInvest('koer', 49, 4)).toBe('raha');
+    expect(canInvest('aparaat', INVESTMENTS.aparaat.price - 1, 4)).toBe('raha');
     expect(canInvest('ootesaal', 500, 2)).toBe('aeg');
     expect(canInvest('ootesaal', 500, 3)).toBeUndefined();
     const poor = at(5, { money: 0 });
-    settleEvening(poor, DAYS[4], result(), pay, new Set(), 'soojuspump');
+    settleEvening(poor, DAYS[4], result(), pay, new Set(), 'aparaat');
     expect(poor.investments).toBeUndefined();
+  });
+
+  it('õhtul näeb kõiki puuduvaid oste, ka neid, milleks raha ei jätku või mis avanevad hiljem', () => {
+    expect(investmentList(at(1))).toEqual([]);
+    expect(investmentList(at(2, { money: 0 }))).toEqual([...INVESTMENT_IDS]);
+    expect(investmentList(at(LAST_INVEST_DAY + 1))).toEqual([]);
+  });
+
+  it('vana salvestuse kodu ostud eemaldatakse ja raha tuleb tagasi', () => {
+    const old = at(10, { investments: ['koer', 'aparaat', 'soojuspump'] as unknown as InvestmentId[] });
+    const s = refundRemoved(old);
+    expect([s.investments, s.money]).toEqual([['aparaat'], old.money + 50 + 120]);
+    expect(refundRemoved(s)).toBe(s);
   });
 
   it('praksis: kiiremad uuringud, kauem kohvi, hilisem audit, vähem lahkujaid ja pikem jutt', () => {
@@ -73,29 +82,20 @@ describe('investeeringud', () => {
     expect(perksOf(own('ootesaal')).smallTalk).toBe(1);
   });
 
-  it('kodu: koer ja madrats väsitavad vähem, aga võtavad aega; koduabi annab tunni', () => {
-    const base = perksOf(own());
-    expect(perksOf(own('koer', 'madrats')).dailyBurnout).toBe(base.dailyBurnout - 3);
-    const hours = (...ids: InvestmentId[]) => eveningHours(DAYS[9], own(...ids), result()).total;
-    expect([hours(), hours('koer'), hours('koduabi'), hours('koer', 'koduabi')]).toEqual([4, 3, 5, 4]);
-    expect(new DaySession(own(), DAYS[9]).minute).toBe(0);
-    expect(new DaySession(own('madrats'), DAYS[9]).minute).toBe(10);
-  });
-
   it('eripärad liituvad arsti omadega; vana salvestus ilma väljata töötab', () => {
     expect(perksOf({ persona: 'kiire', investments: ['aparaat'] }).tools).toBe(0.25);
-    expect(perksOf({ persona: 'valve', investments: ['koer', 'madrats'] }).dailyBurnout).toBe(0);
     expect(perksOf({})).toEqual(perksOf({ investments: [] }));
     expect(line(at(5), 'ode')).toBe(-NURSE.base);
   });
 
-  it('tasakaal: üks läbimõeldud ost ei lõpeta mängu, kõike kohe ostja läheb pankrotti', () => {
+  it('tasakaal: üks läbimõeldud ost ei lõpeta mängu, kõike kohe ostja jõuab harvem lõpuni', () => {
     const st = STRATEGIES.find((x) => x.name.startsWith('perfect, activist'))!;
     for (const id of INVESTMENT_IDS) {
       const r = simulate({ ...st, invest: (o, _s, money) => (o.includes(id) && money >= INVESTMENTS[id].price + 20 ? id : undefined) }, 1);
       expect([r.ending, r.state.investments], id).toEqual(['jatkub', [id]]);
     }
-    const all = [1, 2, 3].map((seed) => simulate({ ...st, invest: (o, _s, money) => o.find((id) => money >= INVESTMENTS[id].price) }, seed).ending);
-    expect(all).toContain('pankrot');
+    // Kõik neli kohe osta on risk: vigu tegev mängija jõuab siis harvem lõpuni.
+    const wins = (invest?: Strategy['invest']) => Array.from({ length: 30 }, (_, i) => simulate({ ...sometimesRight(0.87), invest }, i + 1)).filter((r) => r.ending === 'jatkub').length;
+    expect(wins((o, _s, money) => o.find((id) => money >= INVESTMENTS[id].price))).toBeLessThan(wins());
   }, 60_000);
 });

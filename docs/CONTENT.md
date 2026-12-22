@@ -199,13 +199,14 @@ From day 8 (`WALK_IN_FROM_DAY` in `src/rules/session.ts`; the rule and memo are 
 
 Tapping the silent phone lists who can be called today (`DaySession.contacts`). Maie is always there; Kai is on odd days and Mia on even days, with a new line each time (`outcall.kaiOk.N`, `outcall.miaOk.N`); a patient helped today can be called back. On even days there is one more person from `EXTRA_CALLS` in `src/content/outcalls.ts` (texts `eri.<id>.*` in `content/outcalls.ts`): two answers, each with its own minutes and effect, neither better in every way. The save's seed sets the order and nobody repeats in a game.
 
-## Investments (praksis ja kodu)
+## Investments (praksis)
 
-In the evening the player can spend savings on the practice or the home: four of each, one purchase an evening, no returns. Rules and numbers are in `src/rules/investments.ts`, texts are `inv.<id>.*` in `ui.ts` (name, desc, pro, con, night).
+In the evening the player can spend savings on the practice: four purchases, one an evening, no returns. There are no home purchases (removed; an old save gets their price back, `refundRemoved`). Rules and numbers are in `src/rules/investments.ts`, texts are `inv.<id>.*` in `ui.ts` (name, desc, pro, con, night).
 
-- Every investment needs a lasting benefit **and** a lasting cost: money each day (`upkeep`), time (`evening`, `lateStart`, `smallTalk`, `coffee`) or a high price for a slow saving (the heat pump). The card shows both with numbers, so the player can weigh them.
-- It works from the next day. `perksOf` adds the effects to the doctor's own perks; `dailyExpenses`, `eveningHours`, `poachingLoss` and `DaySession` read the rest.
-- A purchase must leave the closing balance at 0 € or more and fit into the free hours it needs that evening. Tomorrow's upkeep is the player's risk: buying everything at once goes bankrupt.
+- The card shows every purchase still missing from day 2 on (`investmentList`), also those the player can't afford (tag "€26 short") and those that open later ("available from day 9"). Only `investmentOffers` can be bought.
+- Every investment needs a lasting benefit **and** a lasting cost: money each day (`upkeep`) or time (`smallTalk`, `coffee`). The card shows both with numbers, so the player can weigh them.
+- It works from the next day. `perksOf` adds the effects to the doctor's own perks; `dailyExpenses`, `poachingLoss` and `DaySession` read the rest.
+- A purchase must leave the closing balance at 0 € or more and fit into the free hours it needs that evening. Tomorrow's upkeep is the player's risk: buying everything early makes an imperfect player go bankrupt more often.
 - `Strategy.invest` lets the simulator buy. The balance tests' players buy nothing, so the game must stay winnable without investments.
 
 ## Patients who remember (kaja)
@@ -419,12 +420,13 @@ On day 17 MegaKliinik offers Maie a job. With high trust she tells the doctor on
 
 Paid services: a health certificate (the gun-licence certificate from day 18) earns 15 € through `onCorrect: { money: 15 }` when the decision is right.
 
-## Special days (days 9, 11, 14 and 18)
+## Special days (days 9, 11, 14, 18 and 25)
 A day can set `twist` in its `DayContent`. Each special day changes one familiar thing at the desk; the morning memo explains it in a box (`.memo-twist`), the top bar shows a badge (icon only on crowded days), and the numbers are `TWIST` in `src/rules/twist.ts`.
 - `elekter` (day 9): power cut until 12:00. The health record is down; the doctor can fetch the seated patient's paper file from the archive (6 min, once per patient, not for messages). The paper file shows the entries but not insurance. At 12:00 `advance()` sends a `power` event (even while the phone rings), the desk lights up and the record works again. Discrepancies that use record facts only count once the doctor has seen the record (`recordVisible`).
 - `ode_haige` (day 14): Maie is off sick and an agency nurse covers. It reuses the agency-nurse behaviour (`nurseAway`): no nurse hints, the phone interpreter, the agency texts. Giving a waiting patient a new appointment takes twice as long (walk-in decisions and measurements take their usual time), the agency charges 20 € (its own ledger line, `agencyFee`) and the day adds +2 burnout. The sick day must stay before day 17, when Maie can leave for MegaKliinik. It is deliberately light: the best simulated player finishes day 14 just before 16:00, and anything that makes the day run late costs an evening hour and tips the activist into the burned-out ending (`tests/balance.test.ts` checks that the clean win stays reachable).
 - `kontroll` (day 18): a Tervisekassa inspector sits in the room. Every visit mistake costs 20 € from the first one (no free warnings) and adds +5 audit risk; a day without a single visit mistake lowers audit risk by 15. Wrong answers to messages stay warnings.
 - `resident` (day 11): Ats, a trainee doctor, sits in the corner and proposes a stamp with a reason for every visitor (`src/content/resident.ts`, texts `resident.<case id>`). About half are wrong, always the way a beginner slips: trusts a clinic printout, forgets whose list the patient is on, follows the list rule when a life is at risk. His reason must sound equally sure when he is wrong and never point at the check. Drop-ins and rebooked patients get a seeded guess. Only his stamp counts, not the diagnosis. Each corrected mistake gives -2 burnout (at most three), each signed one adds +4 audit risk on top of the normal mistake. A new patient on day 11 needs a line in `RESIDENT`; `tests/dilemma.test.ts` checks it.
+- `resident_tagasi` (day 25): Ats comes back. At the end of day 11 `closeTwist` sets one flag: `ats_oppis` (at least two mistakes corrected and more than twice as many as signed), `ats_pimesi` (more signed than corrected) or `ats_poolik` (the rest, also old saves). It decides which patients he is wrong about (`BACK_WRONG`: 1, 5 or all but one), how good his guesses about drop-ins are, his greeting and his fate at the end. A well-taught Ats also measures patients in the waiting room, so examinations take half the time. He must be wrong about someone even at his best, or the player could stop checking. A new patient on day 25 needs a line in `BACK` and the texts `resident.tagasi.<case id>.oige/vale`; a good wrong reason is a lesson from day 11 applied where it doesn't fit.
 
 A new special day needs: the value in `Twist`, its rules in `session.ts`, a `twist.<id>.*` text set in both `ui.ts` files, a line in `twistText` (`src/scenes/morning.ts`) and in `TWIST_SUMMARY` (`src/report/main.ts`), and a day in `tests/layout/screens.layout.ts`.
 

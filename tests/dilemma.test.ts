@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import { DILEMMA_LATER, dilemmaFlag, DILEMMAS } from '../src/content/dilemmas';
-import { RESIDENT, residentSays } from '../src/content/resident';
+import { BACK_IDS, BACK_WRONG, RESIDENT, residentLevel, residentSays, TAUGHT_FLAG, type Taught } from '../src/content/resident';
 import { takeEveningNotes } from '../src/rules/evening';
 import { DaySession } from '../src/rules/session';
 import { TWIST } from '../src/rules/twist';
+import { allCases } from '../src/rules/alternates';
 import { newGame } from '../src/state/gameState';
 import type { Stamp } from '../src/content/types';
 
@@ -87,5 +88,50 @@ describe('resident Ats', () => {
     const ses = new DaySession(s, { ...DAYS[0], calls: [] });
     ses.next();
     expect(ses.resident).toBeUndefined();
+  });
+});
+
+describe('resident Ats tuleb tagasi', () => {
+  const first = DAYS.find((d) => d.twist === 'resident')!;
+  const back = DAYS.find((d) => d.twist === 'resident_tagasi')!;
+  const levels: Taught[] = ['oppis', 'poolik', 'pimesi'];
+  const visitors = allCases(back).filter((p) => !p.remote);
+
+  it('tal on iga patsiendi kohta õige ja (peale ühe) vale arvamus', () => {
+    expect([...BACK_IDS].sort()).toEqual(visitors.map((p) => p.id).sort());
+    for (const lv of levels)
+      for (const p of visitors) {
+        const right = p.correct.includes(residentSays(p, 1, lv).stamp);
+        expect(right, `${lv} ${p.id}`).toBe(!BACK_WRONG[lv].includes(p.id));
+      }
+    const n = levels.map((lv) => BACK_WRONG[lv].length);
+    expect(n).toEqual([...n].sort((a, b) => a - b));
+    expect(n[0]).toBeGreaterThan(0); // ka hea õpilase tööd tuleb kontrollida
+  });
+
+  it('päeva 11 õpetus otsustab, kui hea ta on', () => {
+    const teach = (pick: (his: Stamp, right: Stamp) => Stamp) => {
+      const s = { ...newGame(), day: first.day };
+      const ses = new DaySession(s, { ...first, calls: [], patients: first.patients.filter((p) => RESIDENT[p.id]) });
+      while (ses.next()) {
+        if (!RESIDENT[ses.current!.id]) break;
+        ses.decide(pick(ses.resident!.stamp, ses.current!.correct[0]), ses.current!.diagnosis);
+      }
+      ses.finish();
+      return residentLevel(s.flags);
+    };
+    expect(teach((_, right) => right)).toBe('oppis');
+    expect(teach((his) => his)).toBe('pimesi');
+    expect(residentLevel([])).toBe('poolik'); // vana salvestus
+  });
+
+  it('õppinud Ats mõõdab patsiendid ette ära: uuringud on poole kiiremad', () => {
+    const at = (lv: Taught) => {
+      const s = { ...newGame(), day: back.day };
+      s.flags.push(TAUGHT_FLAG[lv]);
+      return new DaySession(s, { ...back, calls: [] }).toolMinutes('kiirtest');
+    };
+    expect(at('oppis')).toBe(Math.ceil(at('poolik') / 2));
+    expect(at('pimesi')).toBe(at('poolik'));
   });
 });

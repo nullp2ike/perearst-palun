@@ -16,8 +16,8 @@ import { caseTopics, type RuleTopic } from '../content/ruleTopics';
 import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
 import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
-import { residentSays } from '../content/resident';
-import { TWIST } from './twist';
+import { residentLevel, residentSays, TAUGHT_FLAG, type Taught } from '../content/resident';
+import { isResidentDay, TWIST } from './twist';
 import { bribeRisk } from './audit';
 import { isStandby, MIN_BOOKED } from '../content/standby';
 import { extraMessages, isExtraMessage } from '../content/messages';
@@ -245,7 +245,6 @@ export class DaySession {
   ) {
     this.perks = perksOf(s);
     // Uus madrats: tööpäev algab natuke hiljem.
-    this.minute = sumOf(s, 'lateStart');
     this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)) && (!c.ifIdle || hearingIdle(s)) && s.trust >= (c.minTrust ?? 0) && s.trust < (c.belowTrust ?? Infinity));
     this.maie = this.nurseAway ? 0 : maieLevel(s);
     if (this.maie > (s.maieLevel ?? 0)) this.newHelp = s.maieLevel = this.maie;
@@ -626,7 +625,12 @@ export class DaySession {
 
   /** Residendi ettepanek laua taga istuja kohta (kirjadele ta ei vasta). */
   get resident(): { stamp: Stamp; text: string } | undefined {
-    return this.day.twist === 'resident' && this.current && !this.message ? residentSays(this.current, this.s.seed) : undefined;
+    return isResidentDay(this.day.twist) && this.current && !this.message ? residentSays(this.current, this.s.seed, this.taught) : undefined;
+  }
+
+  /** Päeval, mil Ats tagasi tuleb: mida ta päeval 11 õppis. */
+  get taught(): Taught | undefined {
+    return this.day.twist === 'resident_tagasi' ? residentLevel(this.s.flags) : undefined;
   }
 
   /** Kas seda vahendit on praegusel patsiendil juba kasutatud. */
@@ -687,7 +691,7 @@ export class DaySession {
 
   /** Mitu minutit see uuring sellel arstil võtab. */
   toolMinutes(tool: Tool): number {
-    return Math.ceil(toolMinutes(tool) * this.perks.tools);
+    return Math.ceil(toolMinutes(tool) * this.perks.tools * (this.taught === 'oppis' ? TWIST.residentTools : 1));
   }
 
   /** Uurimisvahend. `undefined`, kui seda vahendit on sellel patsiendil juba kasutatud (või kui laual on kiri). */
@@ -1213,11 +1217,12 @@ export class DaySession {
       applyEffects(this.s, { burnout: TWIST.sickBurnout });
       this.result.log.push(t('twist.ode_haige.log', { fee: TWIST.agencyFee }));
     }
-    if (this.day.twist === 'resident') {
+    if (isResidentDay(this.day.twist)) {
       const { caught, followed } = this.result.resident ?? { caught: 0, followed: 0 };
       const calm = TWIST.residentCalm * Math.min(caught, TWIST.residentMax);
       const risk = TWIST.residentRisk * followed;
       applyEffects(this.s, { burnout: calm, auditRisk: risk });
+      if (this.day.twist === 'resident') applyEffects(this.s, { flag: TAUGHT_FLAG[caught >= TWIST.taughtMin && caught > 2 * followed ? 'oppis' : followed > caught ? 'pimesi' : 'poolik'] });
       if (caught) this.result.log.push(t('twist.resident.goodLog', { n: caught, calm: -calm }));
       if (followed) this.result.log.push(t('twist.resident.badLog', { n: followed, risk }));
       if (!caught && !followed) this.result.log.push(t('twist.resident.plainLog'));

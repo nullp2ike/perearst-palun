@@ -24,6 +24,7 @@ import type { Effects, Language, PatientCase, PhoneCall, Stamp } from '../conten
 import { BANKRUPT_BELOW, BASE_FEE, BURNOUT_LIMIT, LIST_LOST_BELOW, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, EVENING_HOURS_BURNOUT, FUND, NURSE, QUALITY } from '../rules/economy';
 import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
 import { CALM_HINT, DIFFICULTY } from '../rules/difficulty';
+import { BACK_IDS, BACK_WRONG } from '../content/resident';
 import { DILEMMA_LATER, dilemmaCalls, DILEMMAS } from '../content/dilemmas';
 import { ECHO } from '../rules/echo';
 import { RETURNS } from '../content/returns';
@@ -52,6 +53,7 @@ import type { Twist } from '../content/types';
 const TWIST_SUMMARY: Record<Twist, string> = {
   elekter: `power cut until ${fmtClock(TWIST.powerBackAt)}: the health record is down and each patient's paper file takes ${TWIST.paperCard} min to fetch (no insurance check on paper); the room art is dark (dialog, papers and stamps stay bright) and at noon the lights flicker on three times with relay clicks and a hum, and a message says the power is back`,
   ode_haige: `Maie is off sick, an agency nurse covers: no nurse hints, phone interpreter, rescheduling a waiting patient takes ${TWIST.sickRescheduleFactor}× as long, the agency charges ${TWIST.agencyFee} € (own ledger line) and the day adds +${TWIST.sickBurnout} burnout`,
+  resident_tagasi: `Ats is back. What he learned on day 11 decides how often he is wrong: ${Object.entries(BACK_WRONG).map(([l, w]) => `${l}: ${w.length} of ${BACK_IDS.length} booked and standby patients`).join('; ')} (oppis = at least ${TWIST.taughtMin} mistakes corrected and more than twice as many as signed; pimesi = more signed than corrected; poolik = the rest). A well-taught Ats also measures patients in the waiting room, so examinations take ${TWIST.residentTools}× the time. Scoring as on day 11; his fate at the end follows the same flag`,
   resident: `trainee doctor Ats has spoken to every visitor and proposes a stamp before you decide; his slips are ones a beginner makes (trusts a clinic printout, forgets to check whose list the patient is on, follows the list rule when a life is at risk). Drop-ins get a coin-flip proposal. Correcting a wrong proposal: ${TWIST.residentCalm} burnout each (up to ${TWIST.residentMax}); signing one: the normal mistake plus +${TWIST.residentRisk} audit risk`,
   kontroll: `Tervisekassa inspector in the room: every visit mistake costs ${TWIST.inspectorFine} € from the first one and adds +${TWIST.inspectorRisk} audit risk; a day without visit mistakes lowers audit risk by ${-TWIST.cleanAudit}. She is drawn in the corner of the room behind the patient (grey suit, glasses, clipboard) and writes after each fined mistake`,
 };
@@ -467,11 +469,10 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['When', 'every even day one more person can be called, in an order of its own in each game; nobody comes twice. The player picks one of two answers'],
       ...EXTRA_CALL_IDS.map((id) => { const c = extraCall(id); return [c.who, c.options.map((o) => `${o.label} (${o.min} min${Object.entries(o.effects).map(([k, v]) => `, ${k} ${Number(v) > 0 ? '+' : ''}${v}`).join('')})`).join(' / ')] as [string, string]; }),
     ]],
-    ['Investments (practice and home)', [
-      ['When', `in the evening, from day ${Math.min(...INVESTMENT_IDS.map((id) => INVESTMENTS[id].from))} to day ${LAST_INVEST_DAY}: one purchase an evening from the savings, for the practice or the home. Not possible if the closing balance would go below 0 € or the evening has too few free hours. It works from the next day and can't be sold`],
-      ['Choice', 'every purchase has a lasting benefit and a lasting cost (money each day, time or pace). Buying everything as early as possible bankrupts even a flawless player'],
-      ...INVESTMENT_IDS.map((id) => { const i = INVESTMENTS[id]; const v = { upkeep: i.upkeep ?? 0, coffee: i.coffee ?? 0, auditAt: i.auditAt ?? 0, keep: i.keep ?? 0, talk: i.smallTalk ?? 0, burnout: Math.abs(i.dailyBurnout ?? i.burnout ?? 0), hours: Math.abs(i.evening ?? 0), late: i.lateStart ?? 0, heating: i.heating ?? 0 }; return [`${i.place === 'kodu' ? '🏠' : '🏥'} ${t(`inv.${id}.name`)}`, `from day ${i.from}, ${i.price} €${i.hours ? `, ${i.hours} h that evening` : ''}. + ${t(`inv.${id}.pro`, v)}. − ${t(`inv.${id}.con`, v)}`] as [string, string]; }),
-      ['Dog', 'once bought, Kohuke sits in front of the sofa in the family picture'],
+    ['Investments in the practice', [
+      ['When', `in the evening, from day ${Math.min(...INVESTMENT_IDS.map((id) => INVESTMENTS[id].from))} to day ${LAST_INVEST_DAY}: one purchase an evening from the savings. The card shows every one still missing, with how many euros are short or the day it opens. Not possible if the closing balance would go below 0 € or the evening has too few free hours. It works from the next day and can't be sold`],
+      ['Choice', 'every purchase has a lasting benefit and a lasting cost (money each day, time or pace). Buying everything as early as possible costs an imperfect player the safety margin: they go bankrupt more often'],
+      ...INVESTMENT_IDS.map((id) => { const i = INVESTMENTS[id]; const v = { upkeep: i.upkeep ?? 0, coffee: i.coffee ?? 0, auditAt: i.auditAt ?? 0, keep: i.keep ?? 0, talk: i.smallTalk ?? 0 }; return [`${t(`inv.${id}.name`)}`, `from day ${i.from}, ${i.price} €${i.hours ? `, ${i.hours} h that evening` : ''}. + ${t(`inv.${id}.pro`, v)}. − ${t(`inv.${id}.con`, v)}`] as [string, string]; }),
     ]],
     ['Shuffled patients', [
       ['What', `${altCases.length} alternate patients, one or two on each day from day 2 except day ${DAYS.find((d) => d.day > 1 && !d.alternates?.length)?.day ?? '—'} (no side characters there)`],

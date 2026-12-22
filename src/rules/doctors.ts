@@ -56,7 +56,6 @@ export function perksOf(s: Pick<GameState, 'persona' | 'investments'>): Perks {
     trustGain: p.trustGain * productOf(s, 'trustGain'),
     auditAt: p.auditAt + sumOf(s, 'auditAt'),
     smallTalk: p.smallTalk + sumOf(s, 'smallTalk'),
-    dailyBurnout: Math.max(0, p.dailyBurnout + sumOf(s, 'dailyBurnout')),
   };
 }
 

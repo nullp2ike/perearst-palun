@@ -110,6 +110,7 @@ function settableFlags(): Map<string, string[]> {
   const add = (e: Effects | undefined, src: string) => {
     if (e?.flag) m.set(e.flag, [...(m.get(e.flag) ?? []), src]);
   };
+  Object.values(TAUGHT_FLAG).forEach((flag) => add({ flag }, 'resident Ats')); // päev 11 (src/rules/session.ts closeTwist)
   for (const d of DAYS) {
     for (const p of allCases(d)) {
       add(p.onCorrect, p.id);
@@ -182,6 +183,7 @@ describe('korduvad patsiendid', () => {
 });
 
 // ---------- Lood (arcs) ----------
+import { TAUGHT_FLAG } from '../src/content/resident';
 import { DILEMMA_NOTES } from '../src/content/dilemmas';
 import { ARCS } from '../src/content/arcs';
 

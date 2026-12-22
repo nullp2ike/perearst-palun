@@ -9,6 +9,7 @@ import { NURSE } from './economy';
  * - `kontroll`: Tervisekassa kontrollija istub toas: iga vastuvõtu viga maksab kohe trahvi ja tõstab auditiriski,
  *   puhas päev alandab seda.
  * - `resident`: arst-resident ütleb iga vastuvõtule tulnu kohta oma otsuse, umbes pooled on valed (content/resident.ts).
+ * - `resident_tagasi`: Ats tuleb tagasi; kui sageli ta eksib, sõltub sellest, mida sa talle päeval 11 õpetasid.
  */
 export const TWIST = {
   /** Elekter tuleb tagasi kell 12:00 (mänguminut 240). */
@@ -32,9 +33,15 @@ export const TWIST = {
   residentMax: 3,
   /** Iga kinnitatud residendi viga tõstab auditiriski: all on sinu nimi. */
   residentRisk: 4,
+  /** Päeval 11 vähemalt nii palju parandatud vigu (ja üle kahe korra rohkem kui kinnitatuid): Ats õppis. */
+  taughtMin: 2,
+  /** Õppinud Ats mõõdab patsiendid ootesaalis ette ära (päev 25): uuringute aja kordaja. */
+  residentTools: 0.5,
 } as const;
 
-export const TWISTS: Twist[] = ['elekter', 'ode_haige', 'kontroll', 'resident'];
+export const TWISTS: Twist[] = ['elekter', 'ode_haige', 'kontroll', 'resident', 'resident_tagasi'];
 
 /** Teemärgi ikoon. */
-export const TWIST_ICON: Record<Twist, string> = { elekter: '⚡', ode_haige: '🤒', kontroll: '🕵️', resident: '🎓' };
+export const TWIST_ICON: Record<Twist, string> = { elekter: '⚡', ode_haige: '🤒', kontroll: '🕵️', resident: '🎓', resident_tagasi: '🎓' };
+
+export const isResidentDay = (tw?: Twist) => tw === 'resident' || tw === 'resident_tagasi';

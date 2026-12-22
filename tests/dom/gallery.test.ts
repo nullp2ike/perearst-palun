@@ -61,11 +61,11 @@ describe('tiitli „🏆 Lõpud" aken', () => {
     expect(endings).toHaveLength(COLLECTIBLE_ENDINGS.length);
     expect(endings.filter((e) => !e.classList.contains('locked')).map((e) => e.querySelector('b')!.textContent)).toEqual([ENDINGS.piirang_jaab.title]);
     expect(m.querySelectorAll('.gal-ending.locked b')[0].textContent).toBe('🔒 ???');
-    const mia = [...m.querySelectorAll('.gal-fate')].find((x) => x.textContent!.includes(FATES.at(-1)!.who))!;
+    const mia = [...m.querySelectorAll('.gal-fate')].find((x) => x.textContent!.includes(FATES.find((f) => f.id === 'mia')!.who))!;
     expect(mia.classList.contains('locked')).toBe(false);
     expect(mia.querySelectorAll('.gal-dots i.good')).toHaveLength(1);
-    expect(mia.querySelector('.gal-good')!.textContent).toBe(FATES.at(-1)!.outcomes.find((o) => o.when[0] === 'mia_toodud')!.text);
-    expect(mia.querySelector('.gal-left')!.textContent).toBe(`Avastamata: ${FATES.at(-1)!.outcomes.length - 1}`);
+    expect(mia.querySelector('.gal-good')!.textContent).toBe(FATES.find((f) => f.id === 'mia')!.outcomes.find((o) => o.when[0] === 'mia_toodud')!.text);
+    expect(mia.querySelector('.gal-left')!.textContent).toBe(`Avastamata: ${FATES.find((f) => f.id === 'mia')!.outcomes.length - 1}`);
     // Tegelane, kelle saatust pole veel nähtud, on hall ja ilma tekstita.
     expect(m.querySelectorAll('.gal-fate.locked').length).toBe(FATES.length - 1);
     click('.gal-close');

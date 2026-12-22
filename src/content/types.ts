@@ -383,7 +383,7 @@ export interface DayContent {
 }
 
 /** Erilise päeva liik: `elekter` = elekter kuni keskpäevani ära, `ode_haige` = Maie haige, `kontroll` = kontrollija toas, `resident` = õpetad residenti. */
-export type Twist = 'elekter' | 'ode_haige' | 'kontroll' | 'resident';
+export type Twist = 'elekter' | 'ode_haige' | 'kontroll' | 'resident' | 'resident_tagasi';
 
 export interface ResistanceAction {
   id: string;

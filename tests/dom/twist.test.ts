@@ -26,7 +26,7 @@ const dayOf = (tw: string) => DAYS.find((d) => d.twist === tw)!;
 const quiet = (d: DayContent): DayContent => ({ ...d, calls: [], patients: d.patients.filter((p) => !p.walkIn && !p.remote) });
 
 describe('erilised päevad', () => {
-  it.each(['elekter', 'ode_haige', 'kontroll', 'resident'])('hommikune teade selgitab päeva (%s)', (tw) => {
+  it.each(['elekter', 'ode_haige', 'kontroll', 'resident', 'resident_tagasi'])('hommikune teade selgitab päeva (%s)', (tw) => {
     const d = dayOf(tw);
     void runMorning(root, d);
     const box = $('.memo-twist')!;

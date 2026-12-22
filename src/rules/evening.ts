@@ -8,7 +8,7 @@ import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
 import { applyFamily, applyNewMonth, isMonthEnd, applyPoaching, applyRest, checkEnding, dailyExpenses, dailyIncome, type EveningChoice, type LedgerLine } from './economy';
 import { DAY_LENGTH, type DayResult } from './session';
-import { canInvest, INVESTMENTS, investmentOffers, sumOf, type InvestmentId } from './investments';
+import { canInvest, INVESTMENTS, investmentOffers, type InvestmentId } from './investments';
 import { CAMPAIGN_FLAG, countsAtHearing } from './forecast';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
@@ -74,8 +74,6 @@ export interface EveningHours {
   late: number;
   /** Mitu tundi võttis õhtune vastuvõtt. */
   clinic: number;
-  /** Mitu tundi annavad või võtavad kodused investeeringud (koer, koduabiline). */
-  home: number;
   total: number;
 }
 
@@ -90,8 +88,7 @@ export function eveningHours(day: DayContent, s: GameState, r: DayResult): Eveni
   const leftAt = r.leftAt ?? DAY_LENGTH;
   const late = Math.ceil(Math.max(0, leftAt - DAY_LENGTH) / 60);
   const clinic = clinicEvening(day, s) ? EVENING.clinicHours : 0;
-  const home = sumOf(s, 'evening');
-  return { leftAt, late, clinic, home, total: Math.max(EVENING.minHours, EVENING.hours - late - clinic + home) };
+  return { leftAt, late, clinic, total: Math.max(EVENING.minHours, EVENING.hours - late - clinic) };
 }
 
 /** Läbipõlemise vähenemine kasutamata tundidest. */
@@ -140,7 +137,6 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
   // Ost hakkab mõjuma homsest.
   if (buy) {
     s.investments = [...(s.investments ?? []), invest!];
-    if (buy.burnout) s.burnout = Math.min(100, s.burnout + buy.burnout);
     notes.push(t(`inv.${invest!}.night`));
   }
   // Lõpud kontrollitakse tänase õhtu seisu järgi, enne kui nädalavahetus või pühad läbipõlemist vähendavad.

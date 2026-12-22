@@ -28,6 +28,7 @@ const OLAVI: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, 
 export const day25: DayContent = {
   day: 25,
   date: '2027-01-22',
+  twist: 'resident_tagasi',
   weekday: t('d25.weekday'),
   newspaper: {
     masthead: t('d25.newspaper.masthead'),

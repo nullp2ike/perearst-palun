@@ -50,7 +50,7 @@ export interface Strategy {
   /** Kopeerib MegaKliiniku dokumendid tõendite kausta. */
   evidence?: boolean;
   /** Millised õhtused vastupanu tegevused valida (pakkumisel olevatest). */
-  /** Mida õhtul osta (praksisele või koju); `money`: säästud pärast tänast arveldust. */
+  /** Mida õhtul praksisele osta; `money`: säästud pärast tänast arveldust. */
   invest?: (offers: InvestmentId[], s: GameState, money: number) => InvestmentId | undefined;
   resistance?: (actions: ResistanceAction[], s: GameState, hours: number) => string[];
   /** Kuidas auditil vastata (vaikimisi `honest`). */

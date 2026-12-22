@@ -461,9 +461,11 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .inv-pro, .inv-con { display: block; font-size: 12.5px; line-height: 1.35; margin-bottom: 2px; }
 .inv-pro { color: var(--green-d); font-weight: 600; }
 .inv-con { color: var(--red); }
+.inv.nofit { opacity: 1; background: #ece8df; border: 2px dashed #b9b1a0; }
+.inv.nofit :is(b, .inv-pro, .inv-con) { color: #55524b; }
+.inv .inv-no { background: #55524b; color: #fff; }
 .inv .ra-tags { margin-top: 5px; }
 .inv-owned { padding: 6px 10px; border-left: 4px solid var(--green-d); background: #edf4ef; border-radius: 4px; margin-bottom: 6px; }
-.aw-more { font-weight: 400; color: var(--green-d); }
 .ra-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .ra-tag { font-size: 11.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #fff; white-space: nowrap; }
 .ra-tag.ra-time { background: var(--green-d); color: #fff; }
@@ -1163,8 +1165,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .memo-twist.tw-kontroll .mt-kicker { color: var(--red); }
 .memo-twist.tw-ode_haige { background: #e8f1ec; border-color: var(--green); }
 .memo-twist.tw-ode_haige .mt-kicker { color: var(--green-d); }
-.memo-twist.tw-resident { background: #e9eefb; border-color: var(--blue); }
-.memo-twist.tw-resident .mt-kicker { color: var(--blue); }
+.memo-twist:is(.tw-resident, .tw-resident_tagasi) { background: #e9eefb; border-color: var(--blue); }
+.memo-twist:is(.tw-resident, .tw-resident_tagasi) .mt-kicker { color: var(--blue); }
 .call-dilemma { margin: 4px 0 0; font-weight: 800; font-size: 13px; color: #9a6a12; }
 .tb-twist { background: #0000002e; border-radius: 6px; padding: 2px 8px; white-space: nowrap; cursor: pointer; }
 .tb-twist.tw-elekter { color: #ffe08a; }

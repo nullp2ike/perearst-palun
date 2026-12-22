@@ -62,7 +62,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 - Days 11–18: MegaKliinik opens a branch across the street, the Oligarch's newspaper runs a smear piece, poaching of list patients, a GP association meeting.
 - Day 6 onward: **computer work**. Visits end at 14:00 (15:00 in the epidemic), then the doctor answers PADI messages (renewals, photos, questions, an occasional emergency) or invites the patient in; from day 13 the **E-KONSULT** stamp asks a specialist without a waiting list. Overtime after 16:00 raises burnout (see CONTENT.md).
 - Day 15 onward: the Tervisekassa **TI-abi** pilot (AI assistant): useful to a doctor who checks it, harmful to MegaKliinik's unqualified „health assistant" who confirms it blindly (see CONTENT.md).
-- **Special days** break the routine once each: a power cut on day 9 (no health record until noon, paper files from the archive), Maie off sick on day 14 (agency nurse, slower rescheduling, extra cost), a trainee doctor on day 11 (proposes a stamp for every visitor, about half of them wrong) and a Tervisekassa inspector in the room on day 18 (every mistake fined at once, a clean day lowers audit risk). See CONTENT.md.
+- **Special days** break the routine once each: a power cut on day 9 (no health record until noon, paper files from the archive), Maie off sick on day 14 (agency nurse, slower rescheduling, extra cost), a trainee doctor on day 11 (proposes a stamp for every visitor, about half of them wrong), his return on day 25 (as good as you taught him) and a Tervisekassa inspector in the room on day 18 (every mistake fined at once, a clean day lowers audit risk). See CONTENT.md.
 - **A hard choice every week** arrives by internal phone: three options, none wrong, no fine. The evening two days later shows what it meant for both people. See CONTENT.md.
 - Days 19–25: Flu epidemic (volume), the whistleblower nurse arc, the Riigikogu committee hearing.
 - Days 26–30: **Riigikogu vote** on lifting the ownership restriction — the outcome depends on allies + evidence + media + list size.
@@ -79,7 +79,7 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 The doctor can get closer to Maie by having coffee with her, remembering what she said and respecting her work. Trust is hidden. It pays back in limited help (hints, one free measurement a day, one "what do you think?" a day) and an easier day 17. Coffee costs real clock time, and her help points, never decides, so hard days stay hard. Rules: docs/CONTENT.md "Nurse Maie: trust".
 
 ## Investments
-The evening has two cards, „Investeeri praksisesse" and „Investeeri koju". One purchase an evening, each with a lasting benefit and a lasting cost (see CONTENT.md). It makes money a choice instead of a score: a faster practice, a calmer home or a safety margin.
+The evening has one card, „Investeeri praksisesse". It lists all four purchases, also those the player can't afford yet, so there is something to save for. One purchase an evening, each with a lasting benefit and a lasting cost (see CONTENT.md). It makes money a choice instead of a score.
 
 ## Meta-game: GP resistance (evening board)
 The evening card is called **Pärast tööd**. Leaving at 16:00 gives 4 free hours; every started hour of overtime takes one away (minimum 1), and the evening clinic takes 2 on Tuesdays and Thursdays. Each action costs 0–3 hours, so you cannot do everything: choose between the fight, the family and rest. Unused hours lower burnout.

@@ -52,9 +52,9 @@ function sit(name: string, fn: () => Promise<void>, { cost = 1, heavy = false } 
 const BIG_TEXT_JS = `localStorage.setItem('perearst-palun-text', '1');`;
 
 /** Päevad, mille laud ja õhtu läbi käiakse: algus, PADI ja uus aeg, palju vahendeid ja templeid, vaimne tervis. */
-// 9, 11, 14 ja 18 on erilised päevad (elektrikatkestus, resident, Maie haige, kontrollija).
-const DESK_DAYS = [1, 5, 9, 11, 12, 14, 16, 18, 22, 27];
-const MORNING_DAYS = [1, 9, 11, 12, 14, 18, 27];
+// 9, 11, 14, 18 ja 25 on erilised päevad (elektrikatkestus, resident, Maie haige, kontrollija, resident tagasi).
+const DESK_DAYS = [1, 5, 9, 11, 12, 14, 16, 18, 22, 25, 27];
+const MORNING_DAYS = [1, 9, 11, 12, 14, 18, 25, 27];
 const EVENING_DAYS = [1, 5, 15, 22, 25];
 
 /**
@@ -116,7 +116,7 @@ window.__mount = async (kind, n) => {
     s.persona = 'kohalik';
     // Investeeringud: tavaliselt kõik pakkumised, päeval 15 pooled juba ostetud; raha jätkub.
     s.money = Math.max(s.money, 400);
-    s.investments = n === 15 ? ['ootesaal', 'raamatupidaja', 'koer', 'soojuspump'] : [];
+    s.investments = n === 15 ? ['ootesaal', 'raamatupidaja'] : [];
     // Kuulamise vahekokkuvõtte õhtul pikim Maie lause („kaugel"): liitlasi ega tõendeid pole.
     if (n === 25) { s.flags = []; s.allies = 0; }
     const long = DAYS[n - 1].patients.slice(0, 3);
