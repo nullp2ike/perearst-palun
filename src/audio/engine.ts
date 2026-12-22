@@ -182,10 +182,10 @@ const GESTURES = ['pointerup', 'touchend', 'click', 'keydown'] as const;
 export function initAudio(): void {
   if (typeof window === 'undefined') return;
   const unlock = () => {
-    // iOS 17+: mängu heli on „taasesitus", mitte „taust": see kõlab ka siis, kui telefon on hääletu režiimil.
-    // Mängus on muusika ja efektide jaoks oma lülitid.
+    // iPhone: mängu heli on „taust", mitte „taasesitus": see kõlab koos mängija taskuhäälingu või muusikaga ega peata seda.
+    // Hind: hääletu režiim vaigistab ka mängu, nagu telefonimängudes tavaks.
     const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
-    if (session) session.type = 'playback';
+    if (session) session.type = 'ambient';
     const b = buses ?? create();
     if (!b) return;
     // Vanem iOS: vaikne puhver kasutaja tegevuse sees „avab" heli.

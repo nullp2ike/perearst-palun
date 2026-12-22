@@ -39,7 +39,7 @@ class FakeContext {
 }
 
 describe('heli lubamine', () => {
-  it('puudutuse algus ei käivita heli, sõrme tõstmine käivitab ja seab iOS-is taasesituse', async () => {
+  it('puudutuse algus ei käivita heli, sõrme tõstmine käivitab ja laseb iOS-is teiste rakenduste helil edasi mängida', async () => {
     (window as unknown as { AudioContext: unknown }).AudioContext = FakeContext;
     const session = { type: 'auto' };
     Object.defineProperty(navigator, 'audioSession', { value: session, configurable: true });
@@ -54,6 +54,6 @@ describe('heli lubamine', () => {
     await Promise.resolve();
     expect(FakeContext.created).toBe(1);
     expect(ready).toHaveBeenCalled();
-    expect(session.type).toBe('playback');
+    expect(session.type).toBe('ambient');
   });
 });
