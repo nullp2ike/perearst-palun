@@ -1,5 +1,6 @@
 // Story map: an overview of the game's content, generated from the same data the game uses.
-import { GUIDES, guidesFor } from '../content/guides';
+import { GUIDES, guidesFor, nhsFor } from '../content/guides';
+import { LAW_EN, nhsLink } from '../content/englishLinks';
 import { allCases } from '../rules/alternates';
 import { EXTRA_CALL_IDS, extraCall } from '../content/outcalls';
 import { t } from '../i18n';
@@ -451,8 +452,8 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['Old saves', 'continue without a strength or weakness'],
     ]],
     ['Treatment guides after each patient', [
-      ['When', 'once the decision is made, the conversation ends with a link to the real guide (ravijuhend.ee), an official or hospital page, or the law for certificates; the evening lists the day\'s guides and the handbook all met so far. Never before the decision. Depression has its own mental health card instead; allergies have no page'],
-      ...Object.values(GUIDES).map((g) => [g.label, `${DAYS.flatMap((d) => allCases(d)).filter((c) => guidesFor(c).some((x) => x.id === g.id)).map((c) => c.name).join(', ')} · ${g.url}`] as [string, string]),
+      ['When', 'once the decision is made, the conversation ends with a link to the real guide (ravijuhend.ee), an official or hospital page, or the law for certificates; the evening lists the day\'s guides and the handbook all met so far. Never before the decision. In the English version the NHS page comes first with the Estonian one beside it, and certificates open the official English translation of the law. Depression has its own mental health card instead; allergies have no page'],
+      ...Object.values(GUIDES).map((g) => [g.label, `${DAYS.flatMap((d) => allCases(d)).filter((c) => guidesFor(c).some((x) => x.id === g.id)).map((c) => c.name).join(', ')} · ${g.url} · English: ${LAW_EN[g.id] ?? ([...new Set(DAYS.flatMap((d) => allCases(d)).filter((c) => guidesFor(c).some((x) => x.id === g.id)).flatMap((c) => nhsFor(c, g.id)))].map((x) => nhsLink(x).url).join(', ') || 'none')}`] as [string, string]),
     ]],
     ['Unclear patients', [
       ['What', 'what they say, their papers and the examination leave it open; two of the three answers settle it. All three questions can be asked, each at the usual time cost'],

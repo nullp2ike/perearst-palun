@@ -21,13 +21,13 @@ import { AI_FEE, AI_FROM_DAY } from '../rules/ai';
 import { TWIST, TWIST_ICON } from '../rules/twist';
 import { realLifeFor } from '../content/realLife';
 import { DAYS, findCase } from '../content/days';
-import { guidesFor, guidesMet } from '../content/guides';
+import { caseLinks, guideLinks, guidesMet } from '../content/guides';
 import { REFUSAL_LABEL, refusalChoices } from '../content/refusals';
 import { foreignLanguage, LANG_CODE, NO_INTERPRETER, RTL } from '../content/helpers';
 import { type RuleTopic, TOPIC_ORDER, topicLabel, topicsOf } from '../content/ruleTopics';
 import type { GameState } from '../state/gameState';
-import { bringToFront, clockWords, el, esc, fmtClock, fmtMoney, fmtDate, isMobile, makeDraggable, modal, SIDEWAYS_QUERY } from '../ui';
-import { t } from '../i18n';
+import { bringToFront, clockWords, el, esc, fmtClock, fmtMoney, fmtDate, isMobile, makeDraggable, modal, SIDEWAYS_QUERY, sourceLink } from '../ui';
+import { getLocale, t } from '../i18n';
 import { bigText } from '../textSize';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
@@ -665,12 +665,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         const idHelp = day.digilugu && (f === 'koik' || f === 'tana' || f === 'dok') ? ID_CODE_HELP.filter((r) => hit(r)) : [];
         const dx = f === 'koik' || f === 'tana' || f === 'dx' ? dxRows.filter((r) => hit(DIAGNOSIS_LABEL[r.dx], r.signs, r.action)) : [];
         const real = f === 'koik' || f === 'real' ? links.filter((l) => hit(l.label)) : [];
-        const own = f === 'koik' || f === 'real' ? met.filter((g) => hit(g.guide.label, ...g.names)) : [];
+        const own = f === 'koik' || f === 'real' ? met.filter((g) => hit(g.guide.label, ...g.names, ...guideLinks(g.guide, g.nhs).map((l) => l.label))) : [];
         const html = [
           shownRules.length ? `<ol class="rb-rules">${shownRules.map((r) => `<li value="${r.n}">${r.fresh && f !== 'tana' ? `<span class="rb-new">${esc(t('rb.new'))}</span> ` : ''}${esc(r.text)}</li>`).join('')}</ol>` : '',
           idHelp.length ? `<h3>${esc(t('desk.idCodeTitle'))}</h3><ul>${idHelp.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : '',
           dx.length ? `<h3>${esc(t('desk.dxChartTitle'))}</h3><table>${dx.map((r) => `<tr><th>${esc(DIAGNOSIS_LABEL[r.dx])}</th><td>${esc(r.signs)}</td><td>${esc(r.action)}</td></tr>`).join('')}</table>` : '',
-          own.length ? `<h3>${esc(t('guide.handbook'))}</h3><ul class="rb-real rb-guides">${own.map(({ guide }) => `<li><a href="${esc(guide.url)}" target="_blank" rel="noopener noreferrer">${esc(guide.label)}</a></li>`).join('')}</ul>` : '',
+          own.length ? `<h3>${esc(t('guide.handbook'))}</h3><ul class="rb-real rb-guides">${own.map((g) => `<li>${guideLinks(g.guide, g.nhs).map(sourceLink).join(' · ')}</li>`).join('')}</ul>${getLocale() === 'en' ? `<p class="rb-real-note">${esc(t('guide.nhsNote'))}</p>` : ''}` : '',
           real.length ? `<h3>${esc(t('reallife.title'))}</h3><p class="rb-real-note">${esc(t('reallife.note'))}</p><ul class="rb-real">${real.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join('')}</ul>` : '',
         ].join('');
         body.innerHTML = html || `<p class="rb-empty">${esc(t('rb.empty'))}</p>`;
@@ -1341,12 +1341,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         dialog.lastElementChild?.classList.add('tr-show');
       }
       // Alles pärast otsust: enne reedaks juhend, mis haigus see on. Kutsutu tuleb homme, tema juhtum on veel lahtine.
-      const guides = invited ? [] : guidesFor(c);
+      const guides = invited ? [] : caseLinks(c);
       if (guides.length) {
         say('süsteem', `📘 ${t('guide.after')} `);
         const line = dialog.lastElementChild as HTMLElement;
         line.classList.add('line-guide');
-        line.insertAdjacentHTML('beforeend', guides.map((g) => `<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${esc(g.label)}</a>`).join(' · '));
+        line.insertAdjacentHTML('beforeend', guides.map(sourceLink).join(' · '));
         reveal(line);
       }
       if (!wasMessage) portrait.innerHTML = patientSvg(c.look, { mood: reactionTo(stamp, c), animate: true });

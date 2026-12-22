@@ -1,4 +1,5 @@
-import { t, type TKey } from '../i18n';
+import { getLocale, t, type TKey } from '../i18n';
+import { nhsLink, type NhsId } from './englishLinks';
 
 /**
  * Vaimse tervise teatmik: mängija loeb pärast otsust, mis haigusega oli tegu ja kust päriselt abi saab.
@@ -38,7 +39,33 @@ export interface Condition {
 }
 
 const PEAASI = 'https://peaasi.ee';
-const link = (url: string, label: TKey): InfoLink => ({ url, label: t(label) });
+/** Ingliskeelne leht, kui see on olemas; muidu ütleb silt ingliskeelses mängus, et leht on eesti keeles. */
+const EN_URL: Record<string, string> = { 'https://www.lasteabi.ee/': 'https://www.lasteabi.ee/en', 'https://www.palunabi.ee/': 'https://www.palunabi.ee/en' };
+const link = (url: string, label: TKey): InfoLink =>
+  getLocale() !== 'en' ? { url, label: t(label) } : EN_URL[url] ? { url: EN_URL[url], label: t(label) } : { url, label: t('reallife.inEstonian', { label: t(label) }) };
+
+/** Sama haigus NHS-i lehel (ainult ingliskeelses mängus). Abitelefonid jäävad kaardil Eesti omadeks. */
+const NHS_CARD: Record<ConditionId, NhsId> = {
+  depressioon: 'depressioon',
+  labipolemine: 'toostress',
+  arevus: 'arevus',
+  sunnitusjargne: 'sunnitusjargne',
+  soomishaire: 'soomine',
+  enesevigastamine: 'enesevigastamine',
+  suitsiid: 'suitsiid',
+  psuhhoos: 'psuhhoos',
+  soltuvus: 'soltuvus',
+  dementsus: 'dementsus',
+  uksildus: 'uksildus',
+};
+
+/** Kriisikaartidel on Eesti ingliskeelne abi enne NHS-i: NHS-i lehel on Briti telefoninumbrid, mis siin ei aita. */
+function withNhs(id: ConditionId, links: InfoLink[]): InfoLink[] {
+  const nhs = nhsLink(NHS_CARD[id]);
+  if (id !== 'suitsiid' && id !== 'enesevigastamine') return [nhs, ...links];
+  const english = links.filter((l) => Object.values(EN_URL).includes(l.url));
+  return [...english, ...links.filter((l) => !english.includes(l)), { ...nhs, label: t('mh.link.ukNumbers', { label: nhs.label }) }];
+}
 
 const card = (id: ConditionId, links: InfoLink[]): Condition => ({
   id,
@@ -46,7 +73,7 @@ const card = (id: ConditionId, links: InfoLink[]): Condition => ({
   what: t(`mh.${id}.what` as TKey),
   signs: t(`mh.${id}.signs` as TKey),
   help: t(`mh.${id}.help` as TKey),
-  links,
+  links: getLocale() === 'en' ? withNhs(id, links) : links,
 });
 
 export const CONDITIONS: Record<ConditionId, Condition> = {

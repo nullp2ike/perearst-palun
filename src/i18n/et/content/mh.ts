@@ -81,6 +81,7 @@ export const mh = {
   'mh.link.terviseportaal': 'Terviseportaal · Vaimse tervise spetsialistid ja abivõimalused',
   'mh.link.noustamine': 'Peaasi.ee · Tasuta nõustamine (12–26-aastastele)',
   'mh.link.lahedane': 'Peaasi.ee · Kuidas lähedast aidata',
+  'mh.link.ukNumbers': '{label} (Briti telefoninumbrid)',
   'mh.link.testid': 'Peaasi.ee · Vaimse tervise enesetestid',
 
   'mh.line.112.name': 'Hädaabi',

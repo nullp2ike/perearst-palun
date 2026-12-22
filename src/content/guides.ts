@@ -1,8 +1,9 @@
 // Päris ravijuhendid (ravijuhend.ee), riigiasutuste ja haigla lehed ning seadused: mille järgi perearst päriselt otsustab. Pärast otsust näeb mängija linki
 // patsiendi haiguse juhendile; õhtul on päeva juhendid koos ja käsiraamatus kõik, mida tema patsientidel vaja läks.
 // Kõik lingid avanesid 22.12.2026. Juhendi uuendamisel muutub aadressis number: kontrolli enne lisamist (docs/GUIDES.md).
-import { t, type TKey } from '../i18n';
+import { getLocale, t, type TKey } from '../i18n';
 import type { DecisionRecord } from '../state/gameState';
+import { CASE_NHS, DIAGNOSIS_NHS, GUIDE_NHS, LAW_EN, nhsLink, type NhsId, type SourceLink } from './englishLinks';
 import type { Diagnosis, PatientCase } from './types';
 
 const PATHS = {
@@ -103,17 +104,41 @@ export function guidesFor(c: Pick<PatientCase, 'id' | 'diagnosis'>): Guide[] {
   return own.map((id) => GUIDES[id]);
 }
 
+/** Patsiendi haigusele vastavad NHS-i lehed: täpne haigus enne juhendi üldist teemat. */
+export function nhsFor(c: Pick<PatientCase, 'id' | 'diagnosis'>, guide: GuideId): NhsId[] {
+  const general = GUIDE_NHS[guide];
+  if (LAW_EN[guide]) return [];
+  if (CASE_NHS[c.id]) return [CASE_NHS[c.id]];
+  const dx = c.diagnosis && BY_DIAGNOSIS[c.diagnosis] === guide ? DIAGNOSIS_NHS[c.diagnosis] : undefined;
+  return dx ? [dx] : general;
+}
+
+/** Lingid mängija keeles. Inglise keeles NHS-i leht ja selle kõrval Eesti allikas; seadusel ametlik tõlge. */
+export function guideLinks(guide: Guide, nhs: NhsId[]): SourceLink[] {
+  if (getLocale() !== 'en') return [guide];
+  const law = LAW_EN[guide.id];
+  if (law) return [{ url: law, label: guide.label }];
+  return [...nhs.map(nhsLink), { url: guide.url, label: t('guide.inEstonian', { label: guide.label }) }];
+}
+
+/** Ühe patsiendi lingid, iga aadress üks kord. */
+export function caseLinks(c: Pick<PatientCase, 'id' | 'diagnosis'>): SourceLink[] {
+  const all = guidesFor(c).flatMap((g) => guideLinks(g, nhsFor(c, g.id)));
+  return all.filter((l, i) => all.findIndex((x) => x.url === l.url) === i);
+}
+
 /** Juhendid ja patsiendid, kelle juures neid vaja läks, otsuste järjekorras. `day` puudub: kogu mäng. */
-export function guidesMet(history: DecisionRecord[], find: (id: string) => PatientCase | undefined, day?: number): { guide: Guide; names: string[] }[] {
-  const out = new Map<GuideId, { guide: Guide; names: string[] }>();
+export function guidesMet(history: DecisionRecord[], find: (id: string) => PatientCase | undefined, day?: number): { guide: Guide; names: string[]; nhs: NhsId[] }[] {
+  const out = new Map<GuideId, { guide: Guide; names: string[]; nhs: NhsId[] }>();
   for (const h of history) {
     if (day !== undefined && h.day !== day) continue;
     if (h.interrupted) continue; // otsust ei jõutud teha
     const c = find(h.caseId);
     for (const guide of c ? guidesFor(c) : []) {
-      const row = out.get(guide.id) ?? { guide, names: [] };
+      const row = out.get(guide.id) ?? { guide, names: [], nhs: [] };
       const name = c!.name.split(' ')[0];
       if (!row.names.includes(name)) row.names.push(name);
+      for (const x of nhsFor(c!, guide.id)) if (!row.nhs.includes(x)) row.nhs.push(x);
       out.set(guide.id, row);
     }
   }

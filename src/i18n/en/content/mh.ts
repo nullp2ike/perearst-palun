@@ -6,7 +6,7 @@ export const mh: Record<keyof typeof source, string> = {
   'mh.whatHead': 'What it is',
   'mh.signsHead': 'What to look out for',
   'mh.helpHead': 'Where to get help',
-  'mh.linksHead': 'Read more (opens in a new window; mostly in Estonian)',
+  'mh.linksHead': 'Read more (opens in a new window)',
   'mh.linesHead': 'Helplines',
   'mh.note': 'The game simplifies things. In real life, help often starts with the family doctor, who assesses the situation and refers you on. You can also see a mental health nurse on your own, without a referral.',
   'mh.close': 'Back to work',
@@ -82,6 +82,7 @@ export const mh: Record<keyof typeof source, string> = {
   'mh.link.terviseportaal': 'Terviseportaal · Mental health specialists and where to find help',
   'mh.link.noustamine': 'Peaasi.ee · Free counselling (ages 12–26)',
   'mh.link.lahedane': 'Peaasi.ee · How to help someone close to you',
+  'mh.link.ukNumbers': '{label} (UK phone numbers only)',
   'mh.link.testid': 'Peaasi.ee · Mental health self-tests',
 
   'mh.line.112.name': 'Emergency number',

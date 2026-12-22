@@ -34,6 +34,7 @@ Every patient with an illness links to its approved guide on ravijuhend.ee or, i
 - A heart attack, viral infection, flu, pneumonia, tonsillitis, blood pressure crisis or anxiety gets its guide from the diagnosis. Add any other illness to `CASE_GUIDES`, also when the right decision is REFUSE.
 - Leave out patients whose story isn't about an illness or a certificate, and illnesses without a page we could open and check (allergies, Egle's throat on day 15). Mental health has its own cards.
 - Link laws by their short name (`riigiteataja.ee/akt/LS#para101`): it always opens the version in force. Never link a numbered version, it goes out of date.
+- **English version** (`src/content/englishLinks.ts`): the NHS page comes first, with the Estonian source beside it marked "in Estonian". Certificates open the official translation of the law (`/consolide/current` is always the version in force). Give a patient their own page in `CASE_NHS` when the guide covers several illnesses. The handbook and mental health cards use the site's own English page where there is one. NHS advice is British, so never take a game rule from it, and on the suicide and self-harm cards the Estonian help comes first. `tests/english-links.test.ts` checks all this.
 - `tests/guides.test.ts` checks the links and ids. It doesn't open the pages: check them by hand (`docs/GUIDES.md`).
 
 ## Adding a rule

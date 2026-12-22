@@ -1,6 +1,9 @@
 import { getLocale, t } from './i18n';
 import { textZoom } from './textSize';
 
+/** Link päris allikale: avaneb uues aknas. */
+export const sourceLink = (l: { url: string; label: string }): string => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`;
+
 export function esc(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 }

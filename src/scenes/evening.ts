@@ -1,5 +1,5 @@
 import { DAYS, findCase } from '../content/days';
-import { guidesMet } from '../content/guides';
+import { guideLinks, guidesMet } from '../content/guides';
 import type { DayContent, Mood, ResistanceAction } from '../content/types';
 import { settingsButton } from './sound';
 import { familySvg } from '../art/family';
@@ -10,15 +10,14 @@ import type { DayResult, Gift } from '../rules/session';
 import { giftArt } from '../art/gifts';
 import { sfx } from '../audio';
 import type { GameState } from '../state/gameState';
-import { el, esc, fmtClock, fmtMoney, growCard, isMobile, modal, pager } from '../ui';
-import { t } from '../i18n';
+import { el, esc, fmtClock, fmtMoney, growCard, isMobile, modal, pager, sourceLink as link } from '../ui';
+import { getLocale, t } from '../i18n';
 import { canInvest, INVESTMENTS, investmentOffers, owned, owns, type InvestmentId } from '../rules/investments';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
 import { linksForTopics, REAL_LIFE, type RealLink } from '../content/realLife';
 import { countsAtHearing, hearingOutlook } from '../rules/forecast';
 
-const link = (l: Pick<RealLink, 'url' | 'label'>) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`;
 /** Vea all: päris juhised samal teemal. */
 const linkRow = (links: RealLink[]) => (links.length ? `<div class="lc-links">📘 ${esc(t('evening.realFor'))} ${links.map(link).join(' · ')}</div>` : '');
 
@@ -135,7 +134,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           </div>
           ${investCard(s, 'praksis')}${investCard(s, 'kodu')}
           ${r.log.length || day.eveningNote ? `<div class="card log"><h3>${esc(t('evening.events'))}</h3>${day.eveningNote ? `<p>${esc(day.eveningNote)}</p>` : ''}${r.log.map((l) => `<p>• ${esc(l)}</p>`).join('')}</div>` : ''}
-          ${fresh.length || met.length ? `<div class="card real"><h3>${esc(t('evening.realTitle'))}</h3>${fresh.length ? `<p class="muted small">${esc(t('evening.realNote'))}</p><ul>${fresh.map((l) => `<li>${link(l)}</li>`).join('')}</ul>` : ''}${met.length ? `<p class="muted small">${esc(t('guide.today'))}</p><ul class="real-guides">${met.map(({ guide, names }) => `<li>${link(guide)} <small>${esc(names.join(', '))}</small></li>`).join('')}</ul>` : ''}</div>` : ''}
+          ${fresh.length || met.length ? `<div class="card real"><h3>${esc(t('evening.realTitle'))}</h3>${fresh.length ? `<p class="muted small">${esc(t('evening.realNote'))}</p><ul>${fresh.map((l) => `<li>${link(l)}</li>`).join('')}</ul>` : ''}${met.length ? `<p class="muted small">${esc(t('guide.today'))}</p><ul class="real-guides">${met.map(({ guide, names, nhs }) => `<li>${guideLinks(guide, nhs).map(link).join(' · ')} <small>${esc(names.join(', '))}</small></li>`).join('')}</ul>${getLocale() === 'en' ? `<p class="muted small">${esc(t('guide.nhsNote'))}</p>` : ''}` : ''}</div>` : ''}
           ${s.seenConditions.length ? `<button class="btn btn-journal">${esc(t('mh.journalButton', { n: s.seenConditions.length }))}</button>` : ''}
           <button class="btn btn-big btn-sleep">${esc(t(lastDay ? 'evening.toHearing' : 'evening.sleep'))}</button>
         </div>
