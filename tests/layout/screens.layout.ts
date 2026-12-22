@@ -177,6 +177,8 @@ window.__mount = async (kind, n) => {
     // Kohvijutt number n (paaris: Maie räägib, paaritu: meenutamine) või Maie abi suure usaldusega päeval n.
     const { newGame } = await m('/src/state/gameState.ts');
     const { COFFEE_TALKS } = await m('/src/content/maie/index.ts');
+    // Kohvi pakutakse alles kella 11-st: kontroll ei oota.
+    (await m('/src/rules/maie.ts')).COFFEE.from = 0;
     const s = newGame(1);
     s.day = kind === 'maie' ? n : 30;
     s.trust = 100;

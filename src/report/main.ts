@@ -554,7 +554,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
     ]],
     ['Trust with Nurse Maie', [
       ['What', `hidden number 0–100 (starts at ${TRUST_START}), never shown as a meter: the player sees it in her morning greeting, a biscuit by the cup and the help she offers. Nothing when she is away (day 14, or after she leaves)`],
-      ['Coffee break', `once a day while the desk is free, ${COFFEE.minutes} game min. ${COFFEE_TALKS.length} talks in two parts: she tells something; from ${COFFEE.recallAfter} days later the doctor can show they remembered`],
+      ['Coffee break', `once a day from ${fmtClock(COFFEE.from)} while the desk is free, ${COFFEE.minutes} game min. ${COFFEE_TALKS.length} talks in two parts: she tells something; from ${COFFEE.recallAfter} days later the doctor can show they remembered`],
       ['Replies', `telling: good ${plus(TRUST.tell.hea)}, neutral ${plus(TRUST.tell.neutraalne)}, brushed off ${plus(TRUST.tell.halb)} · remembering: right ${plus(TRUST.recall.hea)}, neutral ${plus(TRUST.recall.neutraalne)}, mixed up ${plus(TRUST.recall.halb)}`],
       ['Work', `right decision on a patient she warned about ${plus(TRUST.heeded)} · nobody left waiting ${plus(TRUST.cleanDay)} · each acute patient left without help ${plus(TRUST.unseen)} (at most ${plus(TRUST.unseenMax)} a day) · bribe ${plus(TRUST.bribe)} · some calls and evening actions`],
       [`Colleague (${TRUST.levels[0]}+)`, `tells what she noticed in the waiting room about ${cases.filter((x) => x.c.maieHint).length} patients: true, never the answer`],

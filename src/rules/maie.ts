@@ -28,6 +28,8 @@ export const TRUST_LOW = 6;
 export const COFFEE = {
   /** Mängu-minutit. */
   minutes: 10,
+  /** Enne kella 11 (minutit päeva algusest) Maie pausi ei paku: hommikul on rahvas ukse taga. */
+  from: 3 * 60,
   /** Nii mitu päeva pärast rääkimist saab juttu meenutada. */
   recallAfter: 3,
 };

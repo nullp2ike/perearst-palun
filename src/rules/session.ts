@@ -642,9 +642,9 @@ export class DaySession {
     return this.usedTools.has(tool);
   }
 
-  /** Kohvipaus Maiega: kord päevas vastuvõtu ajal, kui laud on vaba ja tal on midagi rääkida. */
+  /** Kohvipaus Maiega: kord päevas vastuvõtu ajal alates kella 11-st, kui laud on vaba ja tal on midagi rääkida. */
   get coffee(): Coffee | undefined {
-    if (this.current || this.hadCoffee || this.visitsClosed || this.nurseAway) return undefined;
+    if (this.minute < COFFEE.from || this.current || this.hadCoffee || this.visitsClosed || this.nurseAway) return undefined;
     return todaysCoffee(this.s, this.day.day);
   }
 

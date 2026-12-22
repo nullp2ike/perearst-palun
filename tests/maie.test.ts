@@ -10,6 +10,7 @@ import { DayRecorder, replay } from '../src/rules/midday';
 import { DaySession } from '../src/rules/session';
 import { simulate, STRATEGIES } from '../src/sim/simulate';
 import { newGame, TRUST_START, type GameState } from '../src/state/gameState';
+import { fmtClock } from '../src/ui';
 
 const start = (day: number, patch: Partial<GameState> = {}, extra: Partial<DayContent> = {}) => {
   const s = Object.assign(newGame(1), { day }, patch);
@@ -27,7 +28,20 @@ const withCase = (id: string, trust: number, patch: Partial<PatientCase> = {}) =
 };
 const pick = (ses: DaySession, result: string) => ses.coffee!.part.options.findIndex((o) => o.result === result);
 
+/** Sama päev kell 11, kui Maie juba kohvi pakub. */
+const atEleven = (ses: DaySession) => Object.assign(ses, { minute: COFFEE.from });
+
 describe('kohvipausid', () => {
+  it('enne kella 11 kohvi ei pakuta', () => {
+    const { ses } = start(2);
+    expect(fmtClock(COFFEE.from)).toBe('11:00');
+    expect(ses.coffee).toBeUndefined();
+    expect(ses.drinkCoffee(0)).toBeUndefined();
+    ses.minute = COFFEE.from - 1;
+    expect(ses.coffee).toBeUndefined();
+    expect(atEleven(ses).coffee).toBeDefined();
+  });
+
   it('igal jutul on kolm eri tulemusega vastust ja õige vastus ei ole alati samas kohas', () => {
     for (const x of COFFEE_TALKS)
       for (const p of [x.tell, x.recall]) expect(p.options.map((o) => o.result).sort(), x.id).toEqual(['halb', 'hea', 'neutraalne']);
@@ -36,33 +50,35 @@ describe('kohvipausid', () => {
 
   it('paus võtab kümme minutit, on kord päevas ja ainult vaba laua ajal', () => {
     const { s, ses } = start(2);
+    atEleven(ses);
     const at = ses.minute;
     expect(ses.drinkCoffee(pick(ses, 'hea'))).toBeTruthy();
     expect(ses.minute - at).toBe(COFFEE.minutes);
     expect(s.trust).toBe(TRUST_START + TRUST.tell.hea);
     expect(ses.coffee).toBeUndefined();
     expect(ses.drinkCoffee(0)).toBeUndefined();
-    const busy = start(2).ses;
+    const busy = atEleven(start(2).ses);
     busy.next();
     expect(busy.coffee).toBeUndefined();
   });
 
   it('mõni päev hiljem saab näidata, et kuulasid; see loeb kõige rohkem', () => {
     const { s, ses } = start(2);
+    atEleven(ses);
     ses.drinkCoffee(pick(ses, 'hea'));
     const before = s.trust;
-    expect(new DaySession(s, DAYS[2]).coffee).toBeUndefined();
-    const later = new DaySession(s, DAYS[4]);
+    expect(atEleven(new DaySession(s, DAYS[2])).coffee).toBeUndefined();
+    const later = atEleven(new DaySession(s, DAYS[4]));
     expect(later.coffee).toMatchObject({ recall: true, talk: { id: COFFEE_TALKS[0].id } });
     later.drinkCoffee(pick(later, 'hea'));
     expect(s.trust - before).toBe(TRUST.recall.hea);
     expect(TRUST.recall.hea).toBeGreaterThan(TRUST.tell.hea);
-    expect(new DaySession(s, DAYS[4]).coffee).toMatchObject({ recall: false, talk: { id: COFFEE_TALKS[1].id } });
+    expect(atEleven(new DaySession(s, DAYS[4])).coffee).toMatchObject({ recall: false, talk: { id: COFFEE_TALKS[1].id } });
   });
 
   it('kui Maiet pole tööl, pole ka kohvi ega abi', () => {
     for (const { ses } of [start(14, { trust: 100 }), start(18, { trust: 100, flags: ['maie_lahkus'] })]) {
-      expect(ses.coffee).toBeUndefined();
+      expect(atEleven(ses).coffee).toBeUndefined();
       expect(ses.maie).toBe(0);
     }
   });
@@ -70,7 +86,7 @@ describe('kohvipausid', () => {
   it('kes iga jutu ära kuulab, jõuab kõik kaheksa ka meenutada', () => {
     const s = newGame(1);
     for (const day of DAYS.slice(0, 29)) {
-      const ses = new DaySession(s, { ...day, twist: undefined });
+      const ses = atEleven(new DaySession(s, { ...day, twist: undefined }));
       if (ses.coffee) ses.drinkCoffee(pick(ses, 'hea'));
     }
     expect(Object.values(s.coffee).filter((x) => x.recalled)).toHaveLength(COFFEE_TALKS.length);
@@ -100,6 +116,7 @@ describe('usaldus tööst', () => {
 
   it('usaldus jääb 0 ja 100 vahele', () => {
     const { s, ses } = start(2, { trust: 1 });
+    atEleven(ses);
     ses.drinkCoffee(pick(ses, 'halb'));
     expect(s.trust).toBe(0);
   });
