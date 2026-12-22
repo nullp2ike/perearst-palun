@@ -80,7 +80,18 @@ const ALLOW: { sel: string; kind: string; by?: string; why: string }[] = [
 
 /** Lehel: stseeni otse lavale panek (sama kood, mis mängus; simuleeritud seis nagu `?paev=N`). */
 const MOUNT_JS = `
+// Uus stseen peatab eelmise: mängus lõpetab laud ise oma kella, aga siin võetakse stseen lihtsalt ära. Muidu käiksid
+// kümnete vanade laudade kellad ja jutud taustal edasi ja aeglane masin (WebKit) hanguks. Vana stseeni kaadreid ja taimereid ei käivitata.
+let scene = 0;
+for (const name of ['requestAnimationFrame', 'setTimeout']) {
+  const original = window[name];
+  window[name] = (f, ...rest) => {
+    const mine = scene;
+    return original.call(window, (...args) => { if (mine === scene) f(...args); }, ...rest);
+  };
+}
 window.__mount = async (kind, n) => {
+  scene++;
   const stage = document.getElementById('stage');
   stage.querySelectorAll('.scene, .modal-backdrop').forEach((x) => x.remove());
   // Täis-URL: WebKitis pole süstitud skriptil alus-URL-i ja suhteline import ebaõnnestub.
