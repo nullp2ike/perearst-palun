@@ -19,7 +19,7 @@ export const mh = {
   'mh.depressioon.title': 'Depressioon',
   'mh.depressioon.what': 'Depressioon on haigus, mitte halb tuju ega nõrkus. Meeleolu on püsivalt alanenud, kaob elurõõm ja energia, igapäevaeluga on raske toime tulla. Umbes iga viies inimene põeb seda elu jooksul.',
   'mh.depressioon.signs': 'Vähemalt kaks nädalat: kurbus või tühjus, huvi kadumine, väsimus, uneprobleemid, isu muutus, süütunne, keskendumisraskus. Vahel ka ärevus ja ärrituvus.',
-  'mh.depressioon.help': 'Depressioon on ravitav. Räägi perearsti või vaimse tervise õega: nad hindavad olukorda (nt EST-Q küsimustikuga) ja suunavad vajadusel psühholoogi või psühhiaatri juurde.',
+  'mh.depressioon.help': 'Depressioon on ravitav. Räägi perearsti või vaimse tervise õega: nad hindavad olukorda (nt EEK-2 küsimustikuga) ja suunavad vajadusel psühholoogi või psühhiaatri juurde.',
   'mh.labipolemine.title': 'Tööstress ja läbipõlemine',
   'mh.labipolemine.what': 'Läbipõlemine on pikaajalise, maandamata tööstressi tagajärg. WHO kirjeldab seda kolme tunnuse kaudu: kurnatus, tööst võõrdumine ja töövõime langus.',
   'mh.labipolemine.signs': 'Väsimus, mis ei kao ööunega; töömõtted ei lase magada; peavalu ja seljavalu; tühjuse tunne; küünilisus töö suhtes.',

@@ -389,7 +389,7 @@ A new special day needs: the value in `Twist`, its rules in `session.ts`, a `twi
 - **Hearing:** new evidence `ylekoormus` (Triin's anonymised schedule, day 23) and `gripiplaan` (MegaKliinik's epidemic memo, day 24). The witness `triin` comes from `triin_tunnistab`, set in Triin's day 25 call. Taking MegaKliinik's cash envelope on day 24 (`kart_ymbrik`) becomes a hearing attack.
 
 ## The last week (days 26–30)
-- **New diagnosis:** `kurnatus` (depression or exhaustion). The EST-Q questionnaire (`estq(...)` in the generator) gives depression, anxiety and exhaustion scores. A score of 12 or more means KINNITA with `kurnatus`; suicidal thoughts mean KIIRABI.
+- **New diagnosis:** `kurnatus` (depression or exhaustion). The EST-Q questionnaire (`estq(...)` in the generator; Estonian texts call it „EEK-2", English ones EST-Q2) gives depression, anxiety and exhaustion scores. A score of 12 or more means KINNITA with `kurnatus`; suicidal thoughts mean KIIRABI.
 - **New rules, one a day:** food-handler certificates (day 27, 15 € each), drug interactions (day 28: warfarin with a painkiller, or an opioid with another opioid or a sleeping pill, means KEELDU), and specialists who take patients without a referral (day 29: psychiatrist, gynaecologist, eye doctor, dermatologist mean KEELDU). January's budget is used up, so the last week has no case where a referral is the right answer.
 - **Shorter day:** `DayContent.dayLength` (minutes) overrides the 8-hour day. Day 30 is 08:00–12:00 with three patients and Raivo, and the hearing runs straight after it.
 - **Epidemic fee:** stays at 4 € a correct visit until the end of January.
