@@ -181,7 +181,7 @@ export const d23 = {
   'd23.jaanika.exam.nagemine.result': '1,0',
   'd23.jaanika.followUps.0.question': 'Kas pea vahel valutab?',
   'd23.jaanika.followUps.0.answer': 'Korra kuus. Enne tulevad silma ette siksakid, nagu keegi õmbleks õhku. Pool tundi hiljem hakkab valutama.',
-  'd23.jaanika.followUps.1.question': 'Kas miski segab teid vahel igapäevatoimetustes?',
+  'd23.jaanika.followUps.1.question': 'Kas miski segab vahel teie igapäevaelu?',
   'd23.jaanika.followUps.1.answer': 'Käsi sureb korra kuus ära, enne kui pea valutama hakkab. Laps küsis, miks ma tema võileiva maha pillasin.',
   'd23.jaanika.followUps.2.question': 'Mis autoga te sõidate?',
   'd23.jaanika.followUps.2.answer': 'Universaal. Tagaistmel elab küpsis, mis on vanem kui noorim laps.',
