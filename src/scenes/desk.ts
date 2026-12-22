@@ -21,7 +21,7 @@ import { AI_FEE, AI_FROM_DAY } from '../rules/ai';
 import { TWIST, TWIST_ICON } from '../rules/twist';
 import { realLifeFor } from '../content/realLife';
 import { DAYS } from '../content/days';
-import { foreignLanguage } from '../content/helpers';
+import { foreignLanguage, LANG_CODE, NO_INTERPRETER, RTL } from '../content/helpers';
 import { type RuleTopic, TOPIC_ORDER, topicLabel, topicsOf } from '../content/ruleTopics';
 import type { GameState } from '../state/gameState';
 import { bringToFront, clockWords, el, esc, fmtClock, fmtMoney, fmtDate, isMobile, makeDraggable, modal, SIDEWAYS_QUERY } from '../ui';
@@ -266,9 +266,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const name = label ?? { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: maieLeft ? t('desk.agencyNurse') : t('desk.nurse') }[who];
       // Võõrkeelse rea silt on originaalkeeles: eestikeelne silt reedaks tähenduse enne tõlkimist.
       const inner = fact ? `<span class="fact" data-fact="${fact}" data-label="${esc(translation ? text : (factLabel ?? text))}">${esc(text)}</span>` : esc(text);
-      if (!foreignLanguage(current)) translation = undefined;
-      const foreign = translation ? ` lang="${current?.language === 'vene' ? 'ru' : 'en'}"` : '';
-      const line = el(`<div class="line line-${who}">${name ? `<b>${esc(name)}:</b> ` : ''}${translation ? `<span${foreign}>${inner}</span><div class="tr">${esc(translation)}</div>` : inner}</div>`);
+      const lang = translation ? foreignLanguage(current) : undefined;
+      const foreign = lang ? `<span lang="${LANG_CODE[lang]}"${RTL.includes(lang) ? ' dir="rtl"' : ''}>${inner}</span>` : inner;
+      // Tõlki ei ole: tähendust ei näe mängija kunagi.
+      const line = el(`<div class="line line-${who}">${name ? `<b>${esc(name)}:</b> ` : ''}${foreign}${lang && !NO_INTERPRETER.includes(lang) ? `<div class="tr">${esc(translation!)}</div>` : ''}</div>`);
       dialog.appendChild(line);
       // Uus voor: arsti küsimus, tööriista või TI-abi tulemus, Maie teade patsiendi jutu järel. Järjestikused
       // õe/süsteemi read (nt Maie märkused enne patsiendi juttu) on üks voor.
@@ -297,12 +298,18 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     function offerTranslation() {
       const by = ses.translator;
       if (!by || !ses.canTranslate) return;
-      const b = el(`<button class="btn btn-translate">🗣 ${esc(t(`desk.translate.${by}`, { min: ses.translateCost }))}</button>`);
+      const b = el(`<button class="btn btn-translate">🗣 ${esc(t(`desk.translate.${by === 'puudub' ? 'telefon' : by}`, { min: ses.translateCost }))}</button>`);
       b.addEventListener('click', () => {
         if (!current || busy || !ses.translate()) return;
         b.remove();
+        if (by === 'puudub') {
+          say('süsteem', t('desk.translated.puudub'));
+          spent();
+          return;
+        }
         dialog.classList.add('translated');
-        if (by !== 'telefon') say('maie', t(`desk.translated.${by}`));
+        if (by === 'maie' && current.language === 'soome') say('maie', t('desk.translated.maieSoome'));
+        else if (by !== 'telefon') say('maie', t(`desk.translated.${by}`));
         else say('süsteem', t('desk.translated.telefon'));
         // Kitsal ekraanil lükkaks viimane rida tõlke vaateväljast välja: keri esimese tõlgitud rea juurde.
         const first = dialog.querySelector<HTMLElement>('.tr')?.parentElement;

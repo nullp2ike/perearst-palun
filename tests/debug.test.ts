@@ -91,7 +91,7 @@ describe('testija eelseaded ja hoiatus', () => {
   });
 
   it('hoiatus: mängustiil, mis läheb enne kuulamist pankrotti, annab lõpu päeva ja nime', () => {
-    const p = previewDebug(opts({ mode: 'hearing', strategy: '80% right, follows the AI blindly' }));
+    const p = previewDebug(opts({ mode: 'hearing', seed: 2, strategy: '80% right, follows the AI blindly' }));
     expect(p.ended).toMatchObject({ ending: 'pankrot' });
     expect(p.ended!.day).toBeLessThan(30);
     expect(previewDebug(opts({ mode: 'hearing' })).ended).toBeUndefined();

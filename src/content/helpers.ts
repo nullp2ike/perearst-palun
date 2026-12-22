@@ -54,6 +54,17 @@ export function withStartDates(day: DayContent): DayContent {
 export const foreignLanguage = (c: { language?: Language } | null | undefined): Language | undefined =>
   c?.language === 'inglise' && getLocale() === 'en' ? undefined : c?.language;
 
+/** Keele kood `lang` atribuudi jaoks (ekraanilugeja, õige kirjatüüp). */
+export const LANG_CODE: Record<Language, string> = {
+  vene: 'ru', inglise: 'en', ukraina: 'uk', soome: 'fi', lati: 'lv', turgi: 'tr', prantsuse: 'fr', hispaania: 'es', urdu: 'ur', bengali: 'bn', vietnami: 'vi',
+};
+
+/** Paremalt vasakule kirjutatavad keeled. */
+export const RTL: Language[] = ['urdu'];
+
+/** Keeled, millele ka tõlketelefon tõlki ei leia: otsustada saab ainult läbivaatuse ja paberite järgi. */
+export const NO_INTERPRETER: Language[] = ['urdu', 'bengali', 'vietnami'];
+
 /** Töövõimetus- või hoolduslehe taotlus (algab visiidi päeval), mitte muu avaldus. */
 export const isSickNote = (d: Document): boolean => d.kind === 'avaldus' && (d.title.startsWith(t('doc.sickTitle')) || /hooldusleh|carer’s leave/i.test(d.title));
 

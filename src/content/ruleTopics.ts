@@ -24,7 +24,7 @@ const R: Record<string, RuleTopic[]> = {
   'd13.rules.1': ['dok'], 'd13.rules.2': ['dok'], 'd13.rules.3': ['sk'], 'd13.rules.4': ['dok', 'kord'],
   'd14.rules.1': ['dx'],
   'd15.rules.1': ['toend'], 'd15.rules.2': ['kord'],
-  'd16.rules.1': ['rx', 'dx'], 'd16.rules.2': ['dx', 'rx'],
+  'd16.rules.1': ['rx', 'dx'], 'd16.rules.2': ['dx', 'rx'], 'd16.rules.3': ['kord', 'kiir'],
   'd17.rules.1': ['tvl'], 'd17.rules.2': ['tvl'],
   'd18.rules.1': ['toend'], 'd18.rules.2': ['toend'],
   'd19.rules.1': ['rx'],

@@ -4,5 +4,10 @@ import type { PatientCase } from '../types';
 import { EARLY } from './early';
 import { MID } from './mid';
 import { LATE } from './late';
+import { FOREIGN } from './foreign';
 
-export const ALTERNATES: Record<number, PatientCase[]> = { ...EARLY, ...MID, ...LATE };
+const ALL = [EARLY, MID, LATE, FOREIGN];
+
+export const ALTERNATES: Record<number, PatientCase[]> = Object.fromEntries(
+  [...new Set(ALL.flatMap((x) => Object.keys(x)))].map((day) => [day, ALL.flatMap((x) => x[Number(day)] ?? [])]),
+);

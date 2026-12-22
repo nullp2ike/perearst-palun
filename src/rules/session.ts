@@ -2,7 +2,7 @@
 import type { ConditionId } from '../content/mentalHealth';
 import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply } from '../content/types';
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
-import { foreignLanguage } from '../content/helpers';
+import { foreignLanguage, NO_INTERPRETER } from '../content/helpers';
 import { t } from '../i18n';
 import { addPrevention, addTrust, applyEffects, type GameState } from '../state/gameState';
 import { DAYS } from '../content/days';
@@ -49,7 +49,7 @@ export const WALK_IN_FROM_DAY = 8;
 export const OVER_FUND_SHARE = 0.25;
 
 /** Kes tõlgib: Maie oskab vene keelt, inglise keelt oskab ta lapselaps, asendusõe ajal aitab tõlketelefon. */
-export type Translator = 'maie' | 'lapselaps' | 'telefon';
+export type Translator = 'maie' | 'lapselaps' | 'telefon' | 'puudub';
 
 export interface Citation {
   name: string;
@@ -696,16 +696,21 @@ export class DaySession {
     return true;
   }
 
-  /** Kes saaks praeguse patsiendi jutu tõlkida. `undefined`, kui patsient räägib eesti keelt. */
+  /**
+   * Kes saaks praeguse patsiendi jutu tõlkida. `undefined`: patsient räägib eesti keelt. `puudub`: tõlketelefonile saab
+   * helistada, aga selle keele tõlki ei ole.
+   */
   get translator(): Translator | undefined {
     const lang = foreignLanguage(this.current);
     if (!lang) return undefined;
+    if (NO_INTERPRETER.includes(lang)) return 'puudub';
     if (this.nurseAway) return 'telefon';
-    return lang === 'vene' ? 'maie' : 'lapselaps';
+    if (lang === 'vene' || lang === 'soome') return 'maie';
+    return lang === 'inglise' ? 'lapselaps' : 'telefon';
   }
 
   get translateCost(): number {
-    return this.translator === 'telefon' ? COST.translatePhone : COST.translate;
+    return this.translator === 'telefon' || this.translator === 'puudub' ? COST.translatePhone : COST.translate;
   }
 
   /** Võõrkeelse patsiendi juttu saab veel tõlkida lasta. */

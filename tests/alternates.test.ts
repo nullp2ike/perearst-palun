@@ -11,16 +11,18 @@ const alts = DAYS.flatMap((d) => (d.alternates ?? []).map((a) => ({ d, a })));
 const sorted = (x: readonly string[]) => [...x].sort();
 
 describe('varupatsiendid: sisu', () => {
-  it('igal päeval 2–29 peale päeva 14 (seal pole kõrvaltegelasi) on varupatsient', () => {
+  it('igal päeval 2–30 peale päeva 14 (seal pole kõrvaltegelasi) on varupatsient', () => {
     const days = DAYS.filter((d) => d.alternates?.length).map((d) => d.day);
-    expect(days).toEqual(DAYS.filter((d) => d.day >= 2 && d.day <= 29 && d.day !== 14).map((d) => d.day));
+    expect(days).toEqual(DAYS.filter((d) => d.day >= 2 && d.day !== 14).map((d) => d.day));
   });
 
   it.each(alts.map(({ d, a }) => [a.id, d, a] as const))('%s asendab sama päeva kõrvaltegelast sama otsusega', (_id, d, a) => {
     const original = d.patients.find((p) => p.id === a.alternateOf);
     expect(original, `${a.alternateOf} peab olema päeval ${d.day}`).toBeDefined();
-    expect(canMiss(original!), 'asendada saab ainult kõrvaltegelast').toBe(true);
-    expect(canMiss(a), 'varupatsient on ise kõrvaltegelane (loota, kinkideta, tõenditeta)').toBe(true);
+    // Hädaolukorda võib asendada ainult teine hädaolukord; muud kõrvaltegelase tingimused kehtivad ka siis.
+    const side = (p: typeof a) => canMiss({ ...p, correct: p.correct.filter((x) => x !== 'kiirabi') });
+    expect(side(original!), 'asendada saab ainult kõrvaltegelast').toBe(true);
+    expect(side(a), 'varupatsient on ise kõrvaltegelane (loota, kinkideta, tõenditeta)').toBe(true);
     expect(sorted(a.correct)).toEqual(sorted(original!.correct));
     expect(a.diagnosis).toBe(original!.diagnosis);
     expect(a.referral).toBe(original!.referral);
@@ -60,9 +62,11 @@ describe('varupatsiendid: valik', () => {
 
   it('eri seemnetega tuleb mõnikord algne, mõnikord varupatsient (umbes pooleks)', () => {
     for (const d of DAYS.filter((x) => x.alternates?.length)) {
-      const swaps = Array.from({ length: 200 }, (_, i) => todaysCases(d, i + 1).some((p) => p.alternateOf)).filter(Boolean).length;
-      expect(swaps, `päev ${d.day}`).toBeGreaterThan(60);
-      expect(swaps, `päev ${d.day}`).toBeLessThan(140);
+      for (const alt of d.alternates!) {
+        const swaps = Array.from({ length: 200 }, (_, i) => todaysCases(d, i + 1).some((p) => p.id === alt.id)).filter(Boolean).length;
+        expect(swaps, alt.id).toBeGreaterThan(60);
+        expect(swaps, alt.id).toBeLessThan(140);
+      }
     }
   });
 

@@ -28,7 +28,7 @@ export interface Look {
 export type Mood = 'rahulik' | 'roomus' | 'haige' | 'arev' | 'vihane' | 'kurb';
 
 /** Keel, mida patsient räägib, kui see pole eesti keel. */
-export type Language = 'vene' | 'inglise';
+export type Language = 'vene' | 'inglise' | 'ukraina' | 'soome' | 'lati' | 'turgi' | 'prantsuse' | 'hispaania' | 'urdu' | 'bengali' | 'vietnami';
 
 /** Effektid ressurssidele (deltad). */
 export interface Effects {

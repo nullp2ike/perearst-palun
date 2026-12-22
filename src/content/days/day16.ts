@@ -11,6 +11,7 @@ export const RULES_D16 = [
   ...RULES_D15,
   t('d16.rules.1'),
   t('d16.rules.2'),
+  t('d16.rules.3'),
 ];
 
 const RANDO: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#2d3436' };

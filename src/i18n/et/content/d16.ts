@@ -3,6 +3,7 @@
 export const d16 = {
   'd16.rules.1': 'Antibiootikumi ei kirjutata viirushaiguse (külmetus, gripp) korral → KEELDU.',
   'd16.rules.2': 'Palavik, mandlitel valged katud ja köha ei ole → tee streptotest. Positiivne → KINNITA (antibiootikum), diagnoos „Angiin". Negatiivne → see on viirus: antibiootikum KEELDU, haigusleht diagnoosiga „Viirusnakkus".',
+  'd16.rules.3': 'Patsient räägib keelt, millele tõlki ei ole → otsusta läbivaatuse ja paberite järgi. Kui neist ei piisa ja asi ei ole kiire → KEELDU: uus aeg koos tõlgiga. Kiire abi ei oota tõlki → KIIRABI.',
   'd16.weekday': 'Esmaspäev',
   'd16.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd16.newspaper.headline': 'MegaÄpp kirjutab antibiootikumi kümne sekundiga!',

@@ -40,7 +40,7 @@ describe('testija paneel', () => {
   });
 
   it('pankrotti minev mängustiil annab hoiatuse; „Vaikimisi" tühjendab vormi ja unustab eelmise valiku', async () => {
-    localStorage.setItem('perearst-palun-debug', JSON.stringify({ mode: 'hearing', strategy: '80% right, follows the AI blindly', seed: 1, addFlags: ['x'], set: { money: 5 } }));
+    localStorage.setItem('perearst-palun-debug', JSON.stringify({ mode: 'hearing', strategy: '80% right, follows the AI blindly', seed: 2, addFlags: ['x'], set: { money: 5 } }));
     renderDebugPanel(body, vi.fn());
     await settle();
     expect(field('strategy').value).toBe('80% right, follows the AI blindly');

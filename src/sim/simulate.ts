@@ -171,7 +171,10 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
   /** Üks patsient või kiri laual: kontrollid, küsimused, TI-abi ja otsus. `false`, kui arst lahkus kõne peale. */
   const play = (c: PatientCase, message: boolean): boolean | undefined => {
     if (st.checks) {
-      ses.translate();
+      // Kui tõlketelefonil kord sellise keele tõlki polnud, siis mängija teist korda asjata ei helista.
+      const none = ses.translator === 'puudub';
+      if (!none || !s.flags.includes('sim:tolki_pole')) ses.translate();
+      if (none) s.flags.push('sim:tolki_pole');
       // Elektrikatkestus: hoolikas arst toob paberkaardi, kui patsiendil on haiguslugu.
       if (c.digilugu?.length) ses.fetchPaperCard();
       // Maie teeb ära ühe mõõtmise, mida arst nagunii vajaks.

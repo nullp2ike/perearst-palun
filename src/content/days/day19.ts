@@ -117,7 +117,7 @@ export const day19: DayContent = {
       id: 'd19-javier',
       name: 'Javier Moreno',
       look: JAVIER,
-      language: 'inglise',
+      language: 'hispaania',
       wants: t('d19.javier.wants'),
       lines: [
         { text: t('d19.javier.lines.0.text'), translation: t('d19.javier.lines.0.translation') },

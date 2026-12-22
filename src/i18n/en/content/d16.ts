@@ -4,6 +4,7 @@ import type { d16 as source } from '../../et/content/d16';
 export const d16: Record<keyof typeof source, string> = {
   'd16.rules.1': 'No antibiotics for a viral illness (cold, flu) → REFUSE.',
   'd16.rules.2': 'Fever, white patches on the tonsils and no cough → do a strep test. Positive → APPROVE (antibiotic), diagnosis “Strep throat (bacterial)”. Negative → it’s a virus: REFUSE the antibiotic, sick note with diagnosis “Viral infection”.',
+  'd16.rules.3': 'The patient speaks a language nobody can interpret → decide by the examination and the papers. If they aren’t enough and it isn’t urgent → REFUSE: a new appointment with an interpreter. Urgent care doesn’t wait for an interpreter → AMBULANCE.',
   'd16.weekday': 'Monday',
   'd16.newspaper.masthead': 'DAILY PLUS',
   'd16.newspaper.headline': 'MegaApp prescribes antibiotics in ten seconds!',

@@ -3,6 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DAYS } from '../../src/content/days';
 import type { DayContent, PatientCase } from '../../src/content/types';
+import { NO_INTERPRETER } from '../../src/content/helpers';
 import { allCases, todaysCases, withAllAlternates } from '../../src/rules/alternates';
 import { sameDayPool } from '../../src/rules/sameDay';
 import { FILLER_PREFIX } from '../../src/content/sameDay';
@@ -90,6 +91,12 @@ export function translate(c: PatientCase) {
   expect($('.dialog')!.classList.contains('translated')).toBe(false);
   btn.click();
   expect($('.btn-translate')).toBeNull();
+  if (NO_INTERPRETER.includes(c.language!)) {
+    // Tõlki ei ole: tähendust ei näidata kuskil.
+    expect(dialogText()).toContain(t('desk.translated.puudub'));
+    for (const l of c.lines) expect(dialogText()).not.toContain(l.translation!);
+    return;
+  }
   expect($('.dialog')!.classList.contains('translated')).toBe(true);
   for (const l of c.lines) if (l.translation) expect(dialogText()).toContain(l.translation);
 }
