@@ -9,7 +9,25 @@ export interface FamilyPortrait {
   child: { look: Look; mood: Mood };
   /** Kodu on külm: tuba on sinakas, aken jääs. */
   cold?: boolean;
+  /** Miale võeti koer. */
+  dog?: boolean;
 }
+
+/** Koer Kohuke diivani ees: üks kõrv püsti, teine lontis. */
+const DOG = `<g transform="translate(300 206)">
+  <path class="fam-tail" d="M74 74 q20 -8 16 -28" fill="none" stroke="#a9713f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M8 98 q-4 -46 34 -46 q40 0 38 46 z" fill="#c08850"/>
+  <path d="M30 98 q-2 -28 12 -30 q14 2 12 30 z" fill="#f3e3c8"/>
+  <path d="M20 18 l-4 -24 l20 12 z" fill="#8c5a2f"/>
+  <ellipse cx="40" cy="28" rx="27" ry="25" fill="#c08850"/>
+  <path d="M60 8 q20 4 14 32 q-12 0 -16 -14 z" fill="#8c5a2f"/>
+  <ellipse cx="38" cy="38" rx="15" ry="12" fill="#f3e3c8"/>
+  <circle cx="29" cy="23" r="3.6" fill="#2b2b2b"/><circle cx="49" cy="23" r="3.6" fill="#2b2b2b"/>
+  <circle cx="30.2" cy="21.8" r="1.1" fill="#fff"/><circle cx="50.2" cy="21.8" r="1.1" fill="#fff"/>
+  <ellipse cx="38" cy="33" rx="5" ry="3.6" fill="#2b2b2b"/>
+  <path d="M34 44 q4 12 9 0 z" fill="#d9707a"/><path d="M29 41 q9 6 18 0" fill="none" stroke="#7a4b28" stroke-width="2" stroke-linecap="round"/>
+  <path d="M22 54 q18 9 36 0" fill="none" stroke="#c9483a" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="62" r="4.5" fill="#f4c542"/>
+</g>`;
 
 /** Üks portree (viewBox 0 0 200 240) toa pildil kohal x, y laiusega w. */
 function bust(p: { look: Look; mood: Mood }, x: number, y: number, w: number): string {
@@ -57,6 +75,7 @@ export function familySvg(f: FamilyPortrait): string {
     ${bust(f.partner, 34, 92, 174)}
     ${bust(f.doctor, 192, 92, 174)}
     ${bust(f.child, 136, 158, 120)}
+    ${f.dog ? DOG : ''}
     ${f.cold ? '<rect width="400" height="300" fill="#7fb0e0" opacity=".14"/>' : ''}
   </svg>`;
 }

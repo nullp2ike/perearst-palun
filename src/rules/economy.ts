@@ -1,4 +1,5 @@
 import { perksOf } from './doctors';
+import { heatingPrice, sumOf } from './investments';
 import { emptyMonth, type GameState, type MonthStats } from '../state/gameState';
 import { localeTag, t } from '../i18n';
 
@@ -78,16 +79,20 @@ function nurseLine(s: GameState): LedgerLine {
   return { id: 'ode', label: t('ledger.nurse'), amount: -NURSE.base };
 }
 
+export const HEATING = 10;
+
 export function dailyExpenses(s: GameState): LedgerLine[] {
   const lines: LedgerLine[] = [
     { id: 'laen', label: t('ledger.loan'), amount: -45 },
     { id: 'rent', label: t('ledger.rent'), amount: -20 },
     nurseLine(s),
-    { id: 'kute', label: t('ledger.heating'), amount: -10, optional: true },
+    { id: 'kute', label: t('ledger.heating'), amount: -heatingPrice(s, HEATING), optional: true },
     { id: 'toit', label: t('ledger.food'), amount: -12, optional: true },
   ];
   const { studyLoan } = perksOf(s);
   if (studyLoan) lines.splice(3, 0, { id: 'oppelaen', label: t('ledger.studyLoan'), amount: -studyLoan });
+  const upkeep = sumOf(s, 'upkeep');
+  if (upkeep) lines.splice(3, 0, { id: 'ulalpidamine', label: t('ledger.upkeep'), amount: -upkeep });
   if (s.family.childSick) lines.push({ id: 'rohud', label: t('ledger.childMeds'), amount: -15, optional: true });
   return lines;
 }
@@ -183,7 +188,7 @@ export const ALLY_SAVE_MAX = 5;
 export function poachingLoss(s: GameState, base: number | undefined, unseen: number): number {
   if (!base) return 0;
   const evening = s.flags.includes('ohtune_vastuvott') ? EVENING_HOURS_SAVE : 0;
-  const loss = Math.max(0, base + unseen * POACH_PER_UNSEEN - evening - Math.min(s.allies, ALLY_SAVE_MAX));
+  const loss = Math.max(0, base + unseen * POACH_PER_UNSEEN - evening - Math.min(s.allies, ALLY_SAVE_MAX) - sumOf(s, 'keep'));
   return Math.ceil(loss * perksOf(s).poaching);
 }
 

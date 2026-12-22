@@ -1,4 +1,6 @@
 // Story map: an overview of the game's content, generated from the same data the game uses.
+import { t } from '../i18n';
+import { INVESTMENT_IDS, INVESTMENTS, LAST_INVEST_DAY } from '../rules/investments';
 import { EXTRA_MESSAGES, messagesPerDay } from '../content/messages';
 import { isStandby, MIN_BOOKED, STANDBY } from '../content/standby';
 import { DOCTORS } from '../content/doctor';
@@ -443,6 +445,12 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ...DOCTORS.map((d) => [`${d.name}, ${d.title}`, `+ ${d.perk} − ${d.con} ${d.unlock ? `🔒 ${d.unlock}` : 'Open from the start.'}`] as [string, string]),
       ['Unlocking', 'read from the endings the browser remembers, so earlier games count too; only the 90% condition needs a new game. Tester games unlock nothing, but the tester panel can start with any doctor'],
       ['Old saves', 'continue without a strength or weakness'],
+    ]],
+    ['Investments (practice and home)', [
+      ['When', `in the evening, from day ${Math.min(...INVESTMENT_IDS.map((id) => INVESTMENTS[id].from))} to day ${LAST_INVEST_DAY}: one purchase an evening from the savings, for the practice or the home. Not possible if the closing balance would go below 0 € or the evening has too few free hours. It works from the next day and can't be sold`],
+      ['Choice', 'every purchase has a lasting benefit and a lasting cost (money each day, time or pace). Buying everything as early as possible bankrupts even a flawless player'],
+      ...INVESTMENT_IDS.map((id) => { const i = INVESTMENTS[id]; const v = { upkeep: i.upkeep ?? 0, coffee: i.coffee ?? 0, auditAt: i.auditAt ?? 0, keep: i.keep ?? 0, talk: i.smallTalk ?? 0, burnout: Math.abs(i.dailyBurnout ?? i.burnout ?? 0), hours: Math.abs(i.evening ?? 0), late: i.lateStart ?? 0, heating: i.heating ?? 0 }; return [`${i.place === 'kodu' ? '🏠' : '🏥'} ${t(`inv.${id}.name`)}`, `from day ${i.from}, ${i.price} €${i.hours ? `, ${i.hours} h that evening` : ''}. + ${t(`inv.${id}.pro`, v)}. − ${t(`inv.${id}.con`, v)}`] as [string, string]; }),
+      ['Dog', 'once bought, Kohuke sits in front of the sofa in the family picture'],
     ]],
     ['Shuffled patients', [
       ['What', `${altCases.length} alternate patients, one or two on each day from day 2 except day ${DAYS.find((d) => d.day > 1 && !d.alternates?.length)?.day ?? '—'} (no side characters there)`],

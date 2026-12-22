@@ -454,6 +454,12 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .ra.on { border-color: var(--green-d); background: #e1ecdf; }
 .ra.on b::before { content: '✓ '; color: var(--green-d); }
 .ra.nofit { opacity: .45; cursor: not-allowed; }
+.inv-pro, .inv-con { display: block; font-size: 12.5px; line-height: 1.35; margin-bottom: 2px; }
+.inv-pro { color: var(--green-d); font-weight: 600; }
+.inv-con { color: var(--red); }
+.inv .ra-tags { margin-top: 5px; }
+.inv-owned { padding: 6px 10px; border-left: 4px solid var(--green-d); background: #edf4ef; border-radius: 4px; margin-bottom: 6px; }
+.aw-more { font-weight: 400; color: var(--green-d); }
 .ra-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .ra-tag { font-size: 11.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #fff; white-space: nowrap; }
 .ra-tag.ra-time { background: var(--green-d); color: #fff; }

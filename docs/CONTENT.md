@@ -185,6 +185,15 @@ From day 8 (`WALK_IN_FROM_DAY` in `src/rules/session.ts`; the rule and memo are 
 - Walk-ins never no-show. Anyone still undecided at the end of the day is handled like any other waiting patient.
 - `npm run sim` has players who see every walk-in and who book every walk-in. `tests/walk-in.test.ts` checks the rules and the content.
 
+## Investments (praksis ja kodu)
+
+In the evening the player can spend savings on the practice or the home: four of each, one purchase an evening, no returns. Rules and numbers are in `src/rules/investments.ts`, texts are `inv.<id>.*` in `ui.ts` (name, desc, pro, con, night).
+
+- Every investment needs a lasting benefit **and** a lasting cost: money each day (`upkeep`), time (`evening`, `lateStart`, `smallTalk`, `coffee`) or a high price for a slow saving (the heat pump). The card shows both with numbers, so the player can weigh them.
+- It works from the next day. `perksOf` adds the effects to the doctor's own perks; `dailyExpenses`, `eveningHours`, `poachingLoss` and `DaySession` read the rest.
+- A purchase must leave the closing balance at 0 € or more and fit into the free hours it needs that evening. Tomorrow's upkeep is the player's risk: buying everything at once goes bankrupt.
+- `Strategy.invest` lets the simulator buy. The balance tests' players buy nothing, so the game must stay winnable without investments.
+
 ## Same-day callers (vabad ajad)
 
 The booked queue is sized for a careful doctor. A quick one used to finish day 1 four hours early, so when the doctor gets ahead of schedule, nurse Maie calls in as many people as fit, all at once, from those who phoned that morning hoping for a free slot (`src/rules/sameDay.ts`). The desk and the simulator ask `DaySession.offerFreeSlot()` whenever the desk is free.

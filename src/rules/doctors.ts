@@ -1,3 +1,4 @@
+import { productOf, sumOf } from './investments';
 import type { GameState } from '../state/gameState';
 
 /**
@@ -45,7 +46,19 @@ export const PERKS: Record<DoctorId, Partial<Perks>> = {
   kohalik: { poaching: 0.5, trustStart: 20, smallTalk: 2 },
 };
 
-export const perksOf = (s: Pick<GameState, 'persona'>): Perks => ({ ...BASE, ...(s.persona ? PERKS[s.persona] : undefined) });
+/** Arsti eripärad koos ostetud investeeringutega (vt rules/investments.ts). */
+export function perksOf(s: Pick<GameState, 'persona' | 'investments'>): Perks {
+  const p = { ...BASE, ...(s.persona ? PERKS[s.persona] : undefined) };
+  if (!s.investments?.length) return p;
+  return {
+    ...p,
+    tools: p.tools * productOf(s, 'tools'),
+    trustGain: p.trustGain * productOf(s, 'trustGain'),
+    auditAt: p.auditAt + sumOf(s, 'auditAt'),
+    smallTalk: p.smallTalk + sumOf(s, 'smallTalk'),
+    dailyBurnout: Math.max(0, p.dailyBurnout + sumOf(s, 'dailyBurnout')),
+  };
+}
 
 /** Uue mängu seis valitud arstiga. */
 export function withDoctor(s: GameState, id: DoctorId, name?: string): GameState {

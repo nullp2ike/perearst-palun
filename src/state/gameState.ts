@@ -1,4 +1,5 @@
 import { perksOf, type DoctorId } from '../rules/doctors';
+import type { InvestmentId } from '../rules/investments';
 import type { Answer } from '../rules/hearing';
 import type { Diagnosis, Effects, Stamp, RefusalReason } from '../content/types';
 import type { ConditionId } from '../content/mentalHealth';
@@ -104,6 +105,8 @@ export interface GameState {
   coffee: Record<string, { day: number; recalled?: true }>;
   /** Kõrgeim usalduse tase, mille abi Maie on juba pakkunud. */
   maieLevel?: number;
+  /** Õhtuti ostetud investeeringud praksisesse ja koju (vt rules/investments.ts); puudub = mitte ühtegi. */
+  investments?: InvestmentId[];
   /** Maie palk pärast palgatõusu (vaikimisi `NURSE.raised`). */
   nurseWage?: number;
   /** Uue mängu alguses valitud tempo (vt rules/difficulty.ts); puudub = tavaline. */

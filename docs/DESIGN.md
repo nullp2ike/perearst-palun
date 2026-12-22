@@ -77,6 +77,9 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 ## Trust with Nurse Maie
 The doctor can get closer to Maie by having coffee with her, remembering what she said and respecting her work. Trust is hidden. It pays back in limited help (hints, one free measurement a day, one "what do you think?" a day) and an easier day 17. Coffee costs real clock time, and her help points, never decides, so hard days stay hard. Rules: docs/CONTENT.md "Nurse Maie: trust".
 
+## Investments
+The evening has two cards, „Investeeri praksisesse" and „Investeeri koju". One purchase an evening, each with a lasting benefit and a lasting cost (see CONTENT.md). It makes money a choice instead of a score: a faster practice, a calmer home or a safety margin.
+
 ## Meta-game: GP resistance (evening board)
 The evening card is called **Pärast tööd**. Leaving at 16:00 gives 4 free hours; every started hour of overtime takes one away (minimum 1), and the evening clinic takes 2 on Tuesdays and Thursdays. Each action costs 0–3 hours, so you cannot do everything: choose between the fight, the family and rest. Unused hours lower burnout.
 - **Allies network**: call other independent GPs; each one needs a favor (cover a shift → burnout).

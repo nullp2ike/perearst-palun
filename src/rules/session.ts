@@ -1,5 +1,6 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
 import { perksOf, type Perks } from './doctors';
+import { sumOf } from './investments';
 import type { ConditionId } from '../content/mentalHealth';
 import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply, RefusalReason } from '../content/types';
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
@@ -231,6 +232,8 @@ export class DaySession {
     readonly day: DayContent,
   ) {
     this.perks = perksOf(s);
+    // Uus madrats: tööpäev algab natuke hiljem.
+    this.minute = sumOf(s, 'lateStart');
     this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)) && (!c.ifIdle || hearingIdle(s)) && s.trust >= (c.minTrust ?? 0) && s.trust < (c.belowTrust ?? Infinity));
     this.maie = this.nurseAway ? 0 : maieLevel(s);
     if (this.maie > (s.maieLevel ?? 0)) this.newHelp = s.maieLevel = this.maie;
@@ -616,12 +619,17 @@ export class DaySession {
     return todaysCoffee(this.s, this.day.day);
   }
 
+  /** Kohvipausi pikkus (kohvinurgas istutakse kauem). */
+  get coffeeMinutes(): number {
+    return COFFEE.minutes + sumOf(this.s, 'coffee');
+  }
+
   /** Arsti vastus kohvipausil. Tagastab Maie vastuse. */
   drinkCoffee(i: number): string | undefined {
     const c = this.coffee;
     if (!c?.part.options[i]) return undefined;
     this.hadCoffee = true;
-    this.spend(COFFEE.minutes);
+    this.spend(this.coffeeMinutes);
     this.result.log.push(t('maie.coffeeLog'));
     return answerCoffee(this.s, this.day.day, c, i);
   }

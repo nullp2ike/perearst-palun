@@ -293,6 +293,39 @@ describe('õhtustseen', () => {
     expect($('.fam-face .family-art')!.outerHTML, 'külm ja haige laps muudavad pilti').not.toBe(warm);
     expect($('.fam-face .family-art')!.outerHTML).toContain('#eaf4fb');
   });
+  it('investeering: üks ost korraga, hind ja aeg on kohe näha, magama minnes jääb see alles', async () => {
+    const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [], leftAt: 480 };
+    const s = newGame();
+    s.day = 5;
+    s.money = 100;
+    const done = runEvening(root, s, DAYS[4], r);
+    const btn = (id: string) => root.querySelector<HTMLButtonElement>(`.ra[data-inv="${id}"]`)!;
+    const total = () => $('.ledger')!.textContent!;
+    const before = total();
+    expect(btn('ootesaal')).toBeNull(); // alles päevast 9
+    btn('koer').click();
+    expect(total()).toContain('Investeering: Koer Miale');
+    btn('madrats').click(); // vahetab ostu, mitte ei lisa teist
+    expect([btn('koer'), btn('madrats')].map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'true']);
+    expect(total()).not.toContain('Koer Miale');
+    btn('madrats').click();
+    expect(total()).toBe(before);
+    btn('koer').click();
+    $('.btn-sleep')!.click();
+    expect($('.night-box')!.textContent).toContain('Kohuke');
+    root.querySelector<HTMLButtonElement>('.night-box button')!.click();
+    await done;
+    expect(s.investments).toEqual(['koer']);
+    // Rahata on nupud hallid ja põhjus kirjas.
+    root.innerHTML = '';
+    const poor = newGame();
+    poor.day = 5;
+    poor.money = 0;
+    runEvening(root, poor, DAYS[4], r);
+    expect(btn('soojuspump').disabled).toBe(true);
+    expect(btn('soojuspump').textContent).toContain('raha ei jätku');
+  });
+
   it('kuulamise vihjed: 🏛 märk loevatel tegevustel ja Maie vahekokkuvõte ainult vahekokkuvõtte õhtul', async () => {
     const { countsAtHearing, HEARING_CHECKPOINTS } = await import('../../src/rules/forecast');
     const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [], leftAt: 480 };
@@ -300,7 +333,7 @@ describe('õhtustseen', () => {
     const s = newGame();
     s.day = 4;
     runEvening(root, s, DAYS[3], r);
-    const buttons = [...root.querySelectorAll<HTMLElement>('.ra')];
+    const buttons = [...root.querySelectorAll<HTMLElement>('.ra[data-a]')];
     expect(buttons.length).toBeGreaterThan(0);
     for (const b of buttons) {
       const a = DAYS[3].resistance!.find((x) => x.id === b.dataset.a)!;

@@ -114,6 +114,9 @@ window.__mount = async (kind, n) => {
     s.burnout = 85;
     // Pikima tugevuse ja nõrkusega arst.
     s.persona = 'kohalik';
+    // Investeeringud: tavaliselt kõik pakkumised, päeval 15 pooled juba ostetud; raha jätkub.
+    s.money = Math.max(s.money, 400);
+    s.investments = n === 15 ? ['ootesaal', 'raamatupidaja', 'koer', 'soojuspump'] : [];
     // Kuulamise vahekokkuvõtte õhtul pikim Maie lause („kaugel"): liitlasi ega tõendeid pole.
     if (n === 25) { s.flags = []; s.allies = 0; }
     const long = DAYS[n - 1].patients.slice(0, 3);
@@ -496,6 +499,7 @@ async function* walkEnd(page: Page): AsyncGenerator<string> {
     await page.waitForSelector('.evening .fam-face svg');
     yield `õhtu ${d}`;
     if (await click(page, '.res-actions .ra:not(:disabled)')) yield `õhtu ${d}: valik tehtud`;
+    if (await click(page, '.ra.inv:not(:disabled)')) yield `õhtu ${d}: investeering valitud`;
     if (d === 5) {
       await click(page, '.btn-sleep');
       if (await has(page, '.scene.night')) yield 'öö';

@@ -8,7 +8,8 @@ import { DAYS } from '../content/days';
 import { resolveFates } from '../content/fates';
 import type { Diagnosis, FollowUp, Hesitancy, PatientCase, PhoneCall, ResistanceAction, Stamp, RefusalReason } from '../content/types';
 import { checkEnding, type EveningChoice } from '../rules/economy';
-import { availableActions, eveningHours, settleEvening, takeEveningNotes } from '../rules/evening';
+import { INVESTMENTS, investmentOffers, type InvestmentId } from '../rules/investments';
+import { availableActions, closingBalance, eveningHours, ledger, settleEvening, takeEveningNotes } from '../rules/evening';
 import { applyAudit, AuditSession, needsAudit, type AuditResult } from '../rules/audit';
 import { HearingSession, type Answer, type HearingResult } from '../rules/hearing';
 import { tallyVote, voteEnding, type VoteTally } from '../rules/vote';
@@ -49,6 +50,8 @@ export interface Strategy {
   /** Kopeerib MegaKliiniku dokumendid tõendite kausta. */
   evidence?: boolean;
   /** Millised õhtused vastupanu tegevused valida (pakkumisel olevatest). */
+  /** Mida õhtul osta (praksisele või koju); `money`: säästud pärast tänast arveldust. */
+  invest?: (offers: InvestmentId[], s: GameState, money: number) => InvestmentId | undefined;
   resistance?: (actions: ResistanceAction[], s: GameState, hours: number) => string[];
   /** Kuidas auditil vastata (vaikimisi `honest`). */
   audit?: AuditPolicy;
@@ -281,7 +284,9 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
   remainingCalls(ses, onEvents);
   const result = ses.finish();
   takeEveningNotes(s);
-  settleEvening(s, day, result, st.evening(s), new Set(st.resistance?.(availableActions(day, s), s, eveningHours(day, s, result).total) ?? []));
+  const choice = st.evening(s);
+  const buy = st.invest?.(investmentOffers(s), s, closingBalance(s, ledger(s, result, day), choice, 0));
+  settleEvening(s, day, result, choice, new Set(st.resistance?.(availableActions(day, s), s, eveningHours(day, s, result).total - (buy ? INVESTMENTS[buy].hours : 0)) ?? []), buy);
   return {
     day: day.day,
     seen: result.seen,

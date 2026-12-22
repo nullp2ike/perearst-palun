@@ -11,6 +11,7 @@ import { sfx } from '../audio';
 import type { GameState } from '../state/gameState';
 import { el, esc, fmtClock, fmtMoney, growCard, isMobile, modal, pager } from '../ui';
 import { t } from '../i18n';
+import { canInvest, INVESTMENTS, investmentOffers, owned, owns, type InvestmentId } from '../rules/investments';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
 import { linksForTopics, REAL_LIFE, type RealLink } from '../content/realLife';
@@ -51,6 +52,26 @@ function actionTags(a: ResistanceAction): string {
   return `<span class="ra-tags">${tags.join('')}</span>`;
 }
 
+/** Investeeringu kasu ja hind arvudega. */
+function invText(id: InvestmentId, side: 'pro' | 'con'): string {
+  const i = INVESTMENTS[id];
+  return t(`inv.${id}.${side}`, { upkeep: i.upkeep ?? 0, coffee: i.coffee ?? 0, auditAt: i.auditAt ?? 0, keep: i.keep ?? 0, talk: i.smallTalk ?? 0, burnout: Math.abs(i.dailyBurnout ?? i.burnout ?? 0), hours: Math.abs(i.evening ?? 0), late: i.lateStart ?? 0, heating: i.heating ?? 0 });
+}
+
+/** Ühe koha (praksis või kodu) investeeringud: ostetud lühidalt, siis tänased pakkumised nuppudena. */
+function investCard(s: GameState, place: 'praksis' | 'kodu'): string {
+  const mine = owned(s).filter((id) => INVESTMENTS[id].place === place);
+  const offers = investmentOffers(s).filter((id) => INVESTMENTS[id].place === place);
+  if (!mine.length && !offers.length) return '';
+  const pros = (id: InvestmentId) => `<span class="inv-pro">➕ ${esc(invText(id, 'pro'))}</span><span class="inv-con">➖ ${esc(invText(id, 'con'))}</span>`;
+  return `<div class="invest card" data-place="${place}">
+    <h3>${esc(t(`inv.title.${place}`))}</h3>
+    ${offers.length ? `<p class="aw-hint">${esc(t('inv.hint'))}</p>` : ''}
+    ${mine.map((id) => `<div class="inv-owned"><b>✓ ${esc(t(`inv.${id}.name`))}</b>${pros(id)}</div>`).join('')}
+    ${offers.map((id) => `<button type="button" class="ra inv" data-inv="${id}" aria-pressed="false"><b>${esc(t(`inv.${id}.name`))}</b><small>${esc(t(`inv.${id}.desc`))}</small>${pros(id)}<span class="ra-tags"><span class="ra-tag ra-time">${esc(INVESTMENTS[id].hours ? t('evening.hoursTag', { n: INVESTMENTS[id].hours }) : t('evening.moneyOnly'))}</span><span class="ra-tag ra-cost">${esc(fmtMoney(-INVESTMENTS[id].price))}</span><span class="ra-tag inv-no" hidden></span></span></button>`).join('')}
+  </div>`;
+}
+
 /** Kink õhtul kodu all: mis see oli, kes tõi ja kuidas see arsti stressi (läbipõlemist) mõjutas. Lugu edasi viivaid lippe ei näidata. */
 function giftRow(g: Gift): string {
   const fx = g.effects;
@@ -76,6 +97,8 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const { income, expenses } = books;
     const choice: EveningChoice = { kute: true, toit: true, rohud: true };
     const chosenActions = new Set<string>();
+    /** Täna õhtul valitud ost (kõige rohkem üks). */
+    let invest: InvestmentId | undefined;
     const actions = availableActions(day, s);
     const lastDay = day.day >= DAYS.length;
     const hours = eveningHours(day, s, r);
@@ -102,12 +125,13 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           </div>
           <div class="resist card">
             <h3>${esc(t(lastDay ? 'evening.lastAfterWork' : 'evening.afterWork'))}</h3>
-            <p class="aw-intro">${esc(t(lastDay ? 'evening.lastHomeAt' : 'evening.homeAt', { time: fmtClock(hours.leftAt), n: hours.total }))}${hours.late ? ` <span class="aw-why">${esc(t('evening.lateHours', { n: hours.late }))}</span>` : ''}${hours.clinic ? ` <span class="aw-why">${esc(t('evening.clinicHours', { n: hours.clinic }))}</span>` : ''}</p>
+            <p class="aw-intro">${esc(t(lastDay ? 'evening.lastHomeAt' : 'evening.homeAt', { time: fmtClock(hours.leftAt), n: hours.total }))}${hours.late ? ` <span class="aw-why">${esc(t('evening.lateHours', { n: hours.late }))}</span>` : ''}${hours.clinic ? ` <span class="aw-why">${esc(t('evening.clinicHours', { n: hours.clinic }))}</span>` : ''}${owns(s, 'koer') ? ` <span class="aw-why">${esc(t('evening.dogHours', { n: 1 }))}</span>` : ''}${owns(s, 'koduabi') ? ` <span class="aw-more">${esc(t('evening.helpHours', { n: 1 }))}</span>` : ''}</p>
             ${outlook ? `<p class="aw-outlook ${outlook}">${esc(t(`evening.outlook.${outlook}`))}</p>` : ''}
             ${actions.length ? `<p class="aw-hint">${esc(t('evening.chooseHint'))}${marked ? ` ${esc(t('evening.hearingLegend'))}` : ''}</p><div class="aw-meter"></div><div class="res-actions">${actions.map((a) => `<button type="button" class="ra" data-a="${a.id}" aria-pressed="false"><b>${esc(a.label)}</b><small>${esc(a.desc)}</small>${actionTags(a)}</button>`).join('')}</div>` : `<p class="muted">${esc(t(lastDay ? 'evening.lastNoActions' : 'evening.noActions'))}</p>`}
             <div class="aw-rest"></div>
             <div class="res-stats"></div>
           </div>
+          ${investCard(s, 'praksis')}${investCard(s, 'kodu')}
           ${r.log.length || day.eveningNote ? `<div class="card log"><h3>${esc(t('evening.events'))}</h3>${day.eveningNote ? `<p>${esc(day.eveningNote)}</p>` : ''}${r.log.map((l) => `<p>• ${esc(l)}</p>`).join('')}</div>` : ''}
           ${fresh.length ? `<div class="card real"><h3>${esc(t('evening.realTitle'))}</h3><p class="muted small">${esc(t('evening.realNote'))}</p><ul>${fresh.map((l) => `<li>${link(l)}</li>`).join('')}</ul></div>` : ''}
           ${s.seenConditions.length ? `<button class="btn btn-journal">${esc(t('mh.journalButton', { n: s.seenConditions.length }))}</button>` : ''}
@@ -126,7 +150,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const restEl = scene.querySelector('.aw-rest')!;
     // Telefonis kaardid ükshaaval; vaimse tervise teatmik on õhtu sündmuste juures (viimane leht).
     if (isMobile()) {
-      const cards = [...scene.querySelectorAll<HTMLElement>('.ledger, .family, .resist, .log, .real')];
+      const cards = [...scene.querySelectorAll<HTMLElement>('.ledger, .family, .resist, .invest, .log, .real')];
       pager(scene, cards, scene.querySelector<HTMLButtonElement>('.btn-sleep')!, scene.querySelector<HTMLElement>('.btn-journal'));
     }
 
@@ -143,8 +167,10 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
               `<div class="ll ${isPaid(l, choice) ? '' : 'off'}"><span>${l.optional ? `<label><input type="checkbox" data-opt="${l.id}" ${isPaid(l, choice) ? 'checked' : ''}> ` : ''}${esc(l.label)}${l.optional ? '</label>' : ''}</span><span class="neg">${fmtMoney(l.amount)}</span></div>`,
           )
           .join('') +
+        (invest ? `<div class="ll"><span>${esc(t('inv.ledger', { name: t(`inv.${invest}.name`) }))}</span><span class="neg">${fmtMoney(-INVESTMENTS[invest].price)}</span></div>` : '') +
         (actionCost ? `<div class="ll"><span>${esc(t('evening.resistanceCost'))}</span><span class="neg">${fmtMoney(-actionCost)}</span></div>` : '');
-      const total = closingBalance(s, books, choice, actionCost);
+      const before = closingBalance(s, books, choice, actionCost);
+      const total = before - (invest ? INVESTMENTS[invest].price : 0);
       totalEl.innerHTML = `<span>${esc(t('evening.closing'))}</span><span class="${total < 0 ? 'neg' : 'pos'}">${fmtMoney(total)}</span>${
         total < BANKRUPT_BELOW ? `<div class="ll-warn">${esc(t('evening.bankruptWarn', { limit: fmtMoney(BANKRUPT_BELOW) }))}</div>` : ''
       }`;
@@ -164,6 +190,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
         partner: { look: partnerLook(s.doctor), mood: f.childSick ? 'arev' : low ? 'kurb' : 'roomus' },
         child: { look: childLook(s.doctor, f.childSick), mood: f.childSick ? 'haige' : low ? 'kurb' : 'roomus' },
         cold: f.cold > 0,
+        dog: owns(s, 'koer'),
       });
       faceEl.setAttribute('role', 'img');
       faceEl.setAttribute('aria-label', t('evening.familyPicture'));
@@ -181,9 +208,22 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
         stat(t('evening.list', { n: s.listSize }), 'evening.listHelp') +
         stat(t('evening.audit', { n: s.auditRisk }), 'evening.auditHelp');
       // Vaba aeg: kui palju jääb, mis enam ei mahu ja kui palju sellest saab puhkus.
-      const left = hours.total - actionsHours(actions, chosenActions);
+      const left = hours.total - actionsHours(actions, chosenActions) - (invest ? INVESTMENTS[invest].hours : 0);
       if (meterEl) meterEl.innerHTML = `<span class="aw-dots" aria-hidden="true">${Array.from({ length: hours.total }, (_, i) => `<i class="${i < left ? 'free' : 'used'}"></i>`).join('')}</span> ${esc(t('evening.hoursLeft', { left, total: hours.total }))}`;
-      scene.querySelectorAll<HTMLButtonElement>('.ra').forEach((b) => {
+      scene.querySelectorAll<HTMLButtonElement>('.ra[data-inv]').forEach((b) => {
+        const id = b.dataset.inv as InvestmentId;
+        const on = invest === id;
+        // Ühe ostu saab teise vastu vahetada: praeguse valiku aeg on siis jälle vaba.
+        const no = on ? undefined : canInvest(id, before, left + (invest ? INVESTMENTS[invest].hours : 0));
+        b.setAttribute('aria-pressed', String(on));
+        b.classList.toggle('on', on);
+        b.classList.toggle('nofit', !!no);
+        b.disabled = !!no;
+        const why = b.querySelector<HTMLElement>('.inv-no')!;
+        why.hidden = !no;
+        why.textContent = no === 'raha' ? t('inv.noMoney') : no ? t('evening.noTime') : '';
+      });
+      scene.querySelectorAll<HTMLButtonElement>('.ra[data-a]').forEach((b) => {
         const a = actions.find((x) => x.id === b.dataset.a)!;
         const on = chosenActions.has(a.id);
         const fits = on || a.hours <= left;
@@ -200,7 +240,14 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     }
     render();
 
-    scene.querySelectorAll<HTMLButtonElement>('.ra').forEach((b) =>
+    scene.querySelectorAll<HTMLButtonElement>('.ra[data-inv]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const id = b.dataset.inv as InvestmentId;
+        invest = invest === id ? undefined : id;
+        render();
+      }),
+    );
+    scene.querySelectorAll<HTMLButtonElement>('.ra[data-a]').forEach((b) =>
       b.addEventListener('click', () => {
         const id = b.dataset.a!;
         if (chosenActions.has(id)) chosenActions.delete(id);
@@ -212,7 +259,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     /** Homne hommikune läbipõlemine nende valikutega: sama arveldus seisu koopia peal (tööpäeva väsimus, pere, puhkus). */
     function burnoutTomorrow(): number {
       const copy = structuredClone(s);
-      settleEvening(copy, day, r, choice, chosenActions);
+      settleEvening(copy, day, r, choice, chosenActions, invest);
       return copy.burnout;
     }
 
@@ -220,7 +267,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
 
     scene.querySelector('.btn-sleep')!.addEventListener('click', () => {
       sfx('sleep');
-      const notes = settleEvening(s, day, r, choice, chosenActions);
+      const notes = settleEvening(s, day, r, choice, chosenActions, invest);
       persist(s);
       scene.remove();
       if (notes.length) {

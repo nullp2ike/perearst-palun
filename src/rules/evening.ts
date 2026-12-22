@@ -7,6 +7,7 @@ import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
 import { applyFamily, applyNewMonth, isMonthEnd, applyPoaching, applyRest, checkEnding, dailyExpenses, dailyIncome, type EveningChoice, type LedgerLine } from './economy';
 import { DAY_LENGTH, type DayResult } from './session';
+import { canInvest, INVESTMENTS, investmentOffers, sumOf, type InvestmentId } from './investments';
 import { CAMPAIGN_FLAG, countsAtHearing } from './forecast';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
@@ -72,6 +73,8 @@ export interface EveningHours {
   late: number;
   /** Mitu tundi võttis õhtune vastuvõtt. */
   clinic: number;
+  /** Mitu tundi annavad või võtavad kodused investeeringud (koer, koduabiline). */
+  home: number;
   total: number;
 }
 
@@ -86,7 +89,8 @@ export function eveningHours(day: DayContent, s: GameState, r: DayResult): Eveni
   const leftAt = r.leftAt ?? DAY_LENGTH;
   const late = Math.ceil(Math.max(0, leftAt - DAY_LENGTH) / 60);
   const clinic = clinicEvening(day, s) ? EVENING.clinicHours : 0;
-  return { leftAt, late, clinic, total: Math.max(EVENING.minHours, EVENING.hours - late - clinic) };
+  const home = sumOf(s, 'evening');
+  return { leftAt, late, clinic, home, total: Math.max(EVENING.minHours, EVENING.hours - late - clinic + home) };
 }
 
 /** Läbipõlemise vähenemine kasutamata tundidest. */
@@ -117,17 +121,27 @@ export function closingBalance(s: GameState, l: Ledger, choice: EveningChoice, a
   return s.money + l.income.reduce((sum, x) => sum + x.amount, 0) + l.expenses.filter((x) => isPaid(x, choice)).reduce((sum, x) => sum + x.amount, 0) - actionCost;
 }
 
-/** „Mine magama": raha, vastupanu tegevused ja pere. Tagastab öised teated. */
-export function settleEvening(s: GameState, day: DayContent, r: DayResult, choice: EveningChoice, chosen: ReadonlySet<string>): string[] {
-  const hours = eveningHours(day, s, r).total;
+/** „Mine magama": raha, vastupanu tegevused, investeering ja pere. Tagastab öised teated. */
+export function settleEvening(s: GameState, day: DayContent, r: DayResult, choice: EveningChoice, chosen: ReadonlySet<string>, invest?: InvestmentId): string[] {
+  const total = eveningHours(day, s, r).total;
+  const books = ledger(s, r, day);
+  // Ost peab mahtuma õhtusse ja säästudesse (stseen ei lase muud valida); ülejäänud aeg jääb tegevustele.
+  const buy = invest && investmentOffers(s).includes(invest) && !canInvest(invest, closingBalance(s, books, choice, 0), total) ? INVESTMENTS[invest] : undefined;
+  const hours = total - (buy?.hours ?? 0);
   const done = fitActions(availableActions(day, s), chosen, hours);
   const ids = new Set(done.map((a) => a.id));
-  s.money = closingBalance(s, ledger(s, r, day), choice, actionsCost(done, ids));
+  s.money = closingBalance(s, books, choice, actionsCost(done, ids) + (buy?.price ?? 0));
   for (const a of done) applyEffects(s, a.effects);
   if (done.some(countsAtHearing) && !s.flags.includes(CAMPAIGN_FLAG)) s.flags.push(CAMPAIGN_FLAG);
   const notes = applyFamily(s, choice);
   const poached = applyPoaching(s, day.poaching, r.unseen + r.left);
   if (poached) notes.push(poached);
+  // Ost hakkab mõjuma homsest.
+  if (buy) {
+    s.investments = [...(s.investments ?? []), invest!];
+    if (buy.burnout) s.burnout = Math.min(100, s.burnout + buy.burnout);
+    notes.push(t(`inv.${invest!}.night`));
+  }
   // Lõpud kontrollitakse tänase õhtu seisu järgi, enne kui nädalavahetus või pühad läbipõlemist vähendavad.
   const ending = checkEnding(s);
   if (ending) {

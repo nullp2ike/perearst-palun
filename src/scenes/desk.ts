@@ -11,7 +11,7 @@ import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK
 import type { CounselTopic, DayContent, Diagnosis, RefusalReason, Document, Mood, PatientCase, Stamp, Tool } from '../content/types';
 import { DayRecorder, openDay, replay } from '../rules/midday';
 import { onLeave } from '../leave';
-import { COFFEE, THINK_MINUTES } from '../rules/maie';
+import { THINK_MINUTES } from '../rules/maie';
 import { type Citation, COST, COUNSEL_FEE, type DaySession, type DayResult, type Gift, OUT_CALL, type OutCallTo, TOOL_DRAWER_FROM } from '../rules/session';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
@@ -336,7 +336,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if ((old?.dataset.kind ?? '') === want || (old && current && !want && ses.ringing)) return;
       old?.remove();
       if (!want) return;
-      const b = el(`<button class="btn btn-maie" data-kind="${want}">${want === 'coffee' ? `☕ ${esc(t('maie.coffee', { min: COFFEE.minutes }))}` : `👩‍⚕️ ${esc(t('maie.help'))}`}</button>`);
+      const b = el(`<button class="btn btn-maie" data-kind="${want}">${want === 'coffee' ? `☕ ${esc(t('maie.coffee', { min: ses.coffeeMinutes }))}` : `👩‍⚕️ ${esc(t('maie.help'))}`}</button>`);
       b.addEventListener('click', want === 'coffee' ? coffeeBreak : askForHelp);
       dialog.insertBefore(b, dialog.querySelector('.btn-translate'));
       if (!dialog.querySelector('.btn-translate')) reveal(b);
