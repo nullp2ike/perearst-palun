@@ -14,6 +14,10 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# Avaldamist ootavad ainult kiired kontrollid: ehitus, ühikutestid ja `smoke` (mäng käivitub ja jõuab stseenist stseeni).
+# Aeglane paigutuskontroll (`layout`) käib samal ajal ega hoia avaldamist kinni: kui see kukub, on mäng juba väljas ja
+# viga parandatakse järgmise avaldamisega. GitHub lubab korraga 20 tööd: 4 kiiret ja 16 paigutuse oma.
+# Sammude nimede järgi otsustab retry-infra.mjs, kas viga oli päris või taristus.
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,20 +28,63 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      # Sammude nimede järgi otsustab retry-infra.mjs, kas viga oli päris või taristus.
       - name: Install packages
         run: npm ci
-      - name: Unit tests
-        run: npm test
       - name: Build
         run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
-  # Paigutuse kontroll päris brauseris: lõigatud või kättesaamatu tekst peatab avaldamise. Ehitusega samal ajal:
-  # Chromium kõigi kujudega ja WebKit (iPhone'i brauser) kolme telefoni kujuga, jagatud 19 masina vahel (LAYOUT_SHARD).
-  # GitHub lubab korraga 20 tööd: 19 kontrolli ja ehitus. Kõik kujud WebKitis: töövoog „Layout checks in WebKit" (checks.yml).
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        shard: ["1/2", "2/2"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install packages
+        run: npm ci
+      - name: Unit tests
+        run: npm test -- --shard=${{ matrix.shard }}
+
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install packages
+        run: npm ci
+      # --with-deps teeb apt-get update'i; masina Microsofti paketiallikas vastab vahel 403 ja kogu paigaldus kukub.
+      # Brauserid seda ei vaja: allikas eemaldatakse ja muude tõrgete korral proovitakse veel kord.
+      - name: Install browser
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
+          npx playwright install --with-deps chromium || (sleep 30 && npx playwright install --with-deps chromium)
+      - name: Smoke test
+        run: npm run test:smoke
+
+  deploy:
+    needs: [build, unit, smoke]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  # Paigutuse kontroll päris brauseris: lõigatud või kättesaamatu tekst. Chromium kõigi kujudega ja WebKit (iPhone'i
+  # brauser) kolme telefoni kujuga, jagatud 16 masina vahel (LAYOUT_SHARD). Kõik kujud WebKitis: checks.yml.
   layout:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -45,15 +92,14 @@ jobs:
       fail-fast: false
       matrix:
         browser: [webkit]
-        shard: ["1/12", "2/12", "3/12", "4/12", "5/12", "6/12", "7/12", "8/12", "9/12", "10/12", "11/12", "12/12"]
+        shard: ["1/10", "2/10", "3/10", "4/10", "5/10", "6/10", "7/10", "8/10", "9/10", "10/10"]
         include:
-          - { browser: chromium, shard: "1/7" }
-          - { browser: chromium, shard: "2/7" }
-          - { browser: chromium, shard: "3/7" }
-          - { browser: chromium, shard: "4/7" }
-          - { browser: chromium, shard: "5/7" }
-          - { browser: chromium, shard: "6/7" }
-          - { browser: chromium, shard: "7/7" }
+          - { browser: chromium, shard: "1/6" }
+          - { browser: chromium, shard: "2/6" }
+          - { browser: chromium, shard: "3/6" }
+          - { browser: chromium, shard: "4/6" }
+          - { browser: chromium, shard: "5/6" }
+          - { browser: chromium, shard: "6/6" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -74,13 +120,3 @@ jobs:
           LAYOUT_BROWSER: ${{ matrix.browser }}
           LAYOUT_SHARD: ${{ matrix.shard }}
           LAYOUT_ONLY: ${{ matrix.browser == 'webkit' && '715,747,909' || '' }}
-
-  deploy:
-    needs: [build, layout]
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5

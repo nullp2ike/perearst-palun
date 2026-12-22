@@ -3,7 +3,7 @@
 import { pathToFileURL } from 'node:url';
 
 /** Sammud, mille viga on alati päris viga. Nimed peavad vastama deploy.yml-ile (tests/retryInfra.test.ts kontrollib). */
-export const REAL_STEPS = ['Unit tests', 'Build', 'Layout checks'];
+export const REAL_STEPS = ['Unit tests', 'Build', 'Smoke test', 'Layout checks'];
 /** `npm ci` viga on päris, kui package.json ja lukufail ei klapi; võrgu viga on taristu. */
 const LOCKFILE = /npm error code (EUSAGE|ERESOLVE|ETARGET|EINTEGRITY)/;
 export const MAX_ATTEMPTS = 3;
@@ -34,7 +34,7 @@ async function main() {
     const log = await api(`actions/jobs/${j.id}/logs`).then((r) => r.text(), () => '');
     const infra = isInfra(j, log);
     console.log(`${infra ? 'taristu' : 'PÄRIS VIGA'}: ${j.name}`);
-    // Ühe päris vea korral jääb avaldamata nagunii.
+    // Kui on ka päris viga, tuleb parandus niikuinii uue avaldamisega.
     retry &&= infra;
   }
   if (!retry) return console.log('Ei korda.');
