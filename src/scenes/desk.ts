@@ -20,7 +20,8 @@ import { LATE_BURNOUT } from '../rules/inbox';
 import { AI_FEE, AI_FROM_DAY } from '../rules/ai';
 import { TWIST, TWIST_ICON } from '../rules/twist';
 import { realLifeFor } from '../content/realLife';
-import { DAYS } from '../content/days';
+import { DAYS, findCase } from '../content/days';
+import { guidesFor, guidesMet } from '../content/guides';
 import { REFUSAL_LABEL, refusalChoices } from '../content/refusals';
 import { foreignLanguage, LANG_CODE, NO_INTERPRETER, RTL } from '../content/helpers';
 import { type RuleTopic, TOPIC_ORDER, topicLabel, topicsOf } from '../content/ruleTopics';
@@ -640,6 +641,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       let filter = filters.includes(rulebookFilter) ? rulebookFilter : 'tana';
       const dxRows = day.diagnosis ? DIAGNOSIS_CHART.filter((r) => !day.diagnoses || day.diagnoses.includes(r.dx)) : [];
       const links = realLifeFor(day.day);
+      const met = guidesMet(s.history, findCase);
       const m = modal(
         scene,
         `<div class="rulebook"><h2>${esc(t('desk.rulebookTitle'))}</h2>
@@ -663,10 +665,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         const idHelp = day.digilugu && (f === 'koik' || f === 'tana' || f === 'dok') ? ID_CODE_HELP.filter((r) => hit(r)) : [];
         const dx = f === 'koik' || f === 'tana' || f === 'dx' ? dxRows.filter((r) => hit(DIAGNOSIS_LABEL[r.dx], r.signs, r.action)) : [];
         const real = f === 'koik' || f === 'real' ? links.filter((l) => hit(l.label)) : [];
+        const own = f === 'koik' || f === 'real' ? met.filter((g) => hit(g.guide.label, ...g.names)) : [];
         const html = [
           shownRules.length ? `<ol class="rb-rules">${shownRules.map((r) => `<li value="${r.n}">${r.fresh && f !== 'tana' ? `<span class="rb-new">${esc(t('rb.new'))}</span> ` : ''}${esc(r.text)}</li>`).join('')}</ol>` : '',
           idHelp.length ? `<h3>${esc(t('desk.idCodeTitle'))}</h3><ul>${idHelp.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : '',
           dx.length ? `<h3>${esc(t('desk.dxChartTitle'))}</h3><table>${dx.map((r) => `<tr><th>${esc(DIAGNOSIS_LABEL[r.dx])}</th><td>${esc(r.signs)}</td><td>${esc(r.action)}</td></tr>`).join('')}</table>` : '',
+          own.length ? `<h3>${esc(t('guide.handbook'))}</h3><ul class="rb-real rb-guides">${own.map(({ guide }) => `<li><a href="${esc(guide.url)}" target="_blank" rel="noopener noreferrer">${esc(guide.label)}</a></li>`).join('')}</ul>` : '',
           real.length ? `<h3>${esc(t('reallife.title'))}</h3><p class="rb-real-note">${esc(t('reallife.note'))}</p><ul class="rb-real">${real.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join('')}</ul>` : '',
         ].join('');
         body.innerHTML = html || `<p class="rb-empty">${esc(t('rb.empty'))}</p>`;
@@ -1335,6 +1339,15 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (reply) {
         say('patsient', reply, undefined, undefined, c.companion, c.replyTranslation?.[stamp]);
         dialog.lastElementChild?.classList.add('tr-show');
+      }
+      // Alles pärast otsust: enne reedaks juhend, mis haigus see on. Kutsutu tuleb homme, tema juhtum on veel lahtine.
+      const guides = invited ? [] : guidesFor(c);
+      if (guides.length) {
+        say('süsteem', `📘 ${t('guide.after')} `);
+        const line = dialog.lastElementChild as HTMLElement;
+        line.classList.add('line-guide');
+        line.insertAdjacentHTML('beforeend', guides.map((g) => `<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${esc(g.label)}</a>`).join(' · '));
+        reveal(line);
       }
       if (!wasMessage) portrait.innerHTML = patientSvg(c.look, { mood: reactionTo(stamp, c), animate: true });
 

@@ -93,6 +93,12 @@ export function rxRenewal(name: string, drug: string, extra: DocField[] = []): D
   };
 }
 
+/** Uue ravimi soov (mitte pikendus). */
+export function rxRequest(name: string, drug: string, reason: string): Document {
+  const doc = rxRenewal(name, drug, [{ label: t('doc.reason'), value: reason, fact: 'avaldus.pohjus' }]);
+  return { ...doc, title: t('doc.rxNewTitle') };
+}
+
 export function referralRequest(name: string, to: string, reason: string): Document {
   return {
     kind: 'saatekiri_soov',

@@ -24,7 +24,8 @@ describe('vaba aega ootavad patsiendid', () => {
       expect(c.correct, c.id).not.toContain('kiirabi');
       expect(c.diagnosis, c.id).not.toBe('kopsupoletik');
       expect([c.ifFlag, c.ifNotFlag, c.walkIn, c.remote].filter(Boolean), c.id).toEqual([]);
-      expect(JSON.stringify([c.onCorrect, c.onWrong]), c.id).not.toMatch(/flag/i);
+      // Andrese lipp toob ainult tema enda analüüsi vastuse (d12-andres): kui ta ei jõudnud arstile, siis seda kirja pole.
+      if (c.id !== 'd9-andres') expect(JSON.stringify([c.onCorrect, c.onWrong]), c.id).not.toMatch(/flag/i);
     }
   });
 

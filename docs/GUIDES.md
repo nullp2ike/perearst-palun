@@ -2,9 +2,24 @@
 
 Source: [ravijuhend.ee](https://ravijuhend.ee/tervishoiuvarav/juhendid), Estonia's approved clinical guides, read on 22.12.2026: 47 for clinicians, 44 for patients. All links below opened that day. Use the clinician guide for "what the GP follows"; patient guides are shorter and easier for players.
 
-Links to individual guides may change when a guide is updated (the number in the address changes), so recheck them before adding them to `src/content/realLife.ts`.
+Links to individual guides may change when a guide is updated (the number in the address changes), so recheck them before adding them to `src/content/guides.ts`.
+
+## In the game
+
+`src/content/guides.ts` links patients to their guides; the story map lists who has which. The first six problems below are now in the game:
+
+| Problem | Patients |
+|---|---|
+| Bladder infection | Helin (day 16, APPROVE), Arvi (day 16, REFERRAL) |
+| Low back pain | Ragnar (day 13, REFUSE the MRI), Tarvo (day 29, AMBULANCE) |
+| High blood pressure | Kaie (day 15, measure at home first), Viljar (day 19, treat at once) |
+| Type 2 diabetes | Andres (day 12 message, only if he got the blood test on day 9) |
+| Child's earache | Emma (day 18, wait), Joonas (day 20, antibiotic: the ear is discharging) |
+| Vomiting and diarrhoea | Silver (day 11, REFUSE), Sigrid (day 24, AMBULANCE) |
 
 ## New patients worth adding
+
+Numbers 1–6 are done, 7–12 are still ideas.
 
 "Guide says" is taken from the guide. "In the game" is only an idea. The order is our own judgement: how common it is, and how well it makes a decision.
 
@@ -24,23 +39,6 @@ Links to individual guides may change when a guide is updated (the number in the
 | 12 | Health check at 40–65 | Work out the 10-year heart and vessel risk with SCORE2 | "I'm healthy, check everything" | [guide](https://ravijuhend.ee/tervishoiuvarav/juhendid-gp/25/40-65-aastase-taiskasvanu-tervise-jalgimise-ja-haiguste-ennetamise-juhend) |
 
 Also possible, guides not read in detail: [COPD](https://ravijuhend.ee/tervishoiuvarav/juhendid/167/kroonilise-obstruktiivse-kopsuhaiguse-kasitlus), [atrial fibrillation](https://ravijuhend.ee/tervishoiuvarav/juhendid/263/kodade-virvendusarutmia-ravi-ja-kasitlusjuhend-ajakohastatud), [heart failure](https://ravijuhend.ee/tervishoiuvarav/juhendid-gp/18/kroonilise-sudamepuudulikkusega-taiskasvanud-patsiendi-kasitlus-esmatasandil), [kidney disease](https://ravijuhend.ee/tervishoiuvarav/juhendid/250/kroonilise-neeruhaiguse-ennetus-ja-kasitlus-ajakohastatud), [osteoporosis](https://ravijuhend.ee/tervishoiuvarav/juhendid-gp/36/osteoporoosi-kasitlus-esmatasandil), [alcohol](https://ravijuhend.ee/tervishoiuvarav/juhendid/149/alkoholitarvitamise-hairega-patsiendi-kasitlus), [quitting smoking](https://ravijuhend.ee/tervishoiuvarav/juhendid/178/tubaka-voi-nikotiinitoodetest-loobumise-noustamine), [child health checks](https://ravijuhend.ee/tervishoiuvarav/juhendid/191/lapse-tervise-jalgimise-juhend-ajakohastatud), [sepsis warning signs (patient)](https://ravijuhend.ee/patsiendivarav/juhendid/264/sepsise-veremurgistuse-ohumargid).
-
-## Guides for patients already in the game
-
-| Topic | Patients | Link |
-|---|---|---|
-| Colds and flu | most sick notes from day 1 | [patient](https://ravijuhend.ee/patsiendivarav/juhendid/287/age-hingamisteede-infektsioon) |
-| Sore throat and strep test | Tiina, Kristiina, Merle, Mattias | [guide](https://ravijuhend.ee/tervishoiuvarav/juhendid-gp/32/sagedasemate-hingamis-ja-kuseteede-infektsioonide-ambulatoorne-diagnostika-ja-ravi) |
-| Pneumonia | Rein, Kalle, Henri and others | [guide](https://ravijuhend.ee/tervishoiuvarav/juhendid-gp/32/sagedasemate-hingamis-ja-kuseteede-infektsioonide-ambulatoorne-diagnostika-ja-ravi) |
-| Back pain | Karl, Kevin, Liisi | [guide](https://ravijuhend.ee/tervishoiuvarav/juhendid/197/alaseljavalu-diagnostika-ja-ravi-esmatasandil) |
-| Blood pressure | Ülo, Salme, Heldur | [guide](https://ravijuhend.ee/tervishoiuvarav/juhendid/280/taiskasvanute-korgvererohktove-kasitlus-esmatasandil-ajakohastatud) |
-| Diabetes | Andres, Elmar | [guide](https://ravijuhend.ee/tervishoiuvarav/juhendid/154/2-tuupi-diabeedi-diagnostika-ja-ravi) |
-| Changed mole | Raido, Janar | [guide](https://ravijuhend.ee/tervishoiuvarav/juhendid-gp/35/healoomuliste-ja-ebaselge-loomusega-nahamoodustiste-kasitlus) |
-| Anxiety and panic | Eerik, Liis | [guide](https://ravijuhend.ee/tervishoiuvarav/juhendid/220/generaliseerunud-arevushaire-ja-paanikahaire-agorafoobiaga-voi-ilma-kasitlus-perearstiabis) |
-| Sleep and sleeping pills | Aare, Tõnu, Irja | [guide](https://ravijuhend.ee/tervishoiuvarav/juhendid/193/taiskasvanute-unehairete-esmane-diagnostika) |
-| Asthma | Triin, Maret | [guide](https://ravijuhend.ee/tervishoiuvarav/juhendid/221/taiskasvanute-astma-kasitlus-esmatasandil) |
-| Memory loss | Helmi | [guide](https://ravijuhend.ee/tervishoiuvarav/juhendid/202/alzheimeri-tove-diagnostika-ja-ravi) |
-| Weight and Ozempic | Liisa, Tiia | [guide](https://ravijuhend.ee/tervishoiuvarav/juhendid/277/ulekaalu-voi-rasvumisega-patsiendi-kasitlus-esmatasandil-ajakohastatud) |
 
 ## How the game's rules compare
 

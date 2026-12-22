@@ -41,12 +41,12 @@ describe('tasakaal', () => {
   });
 
   it('TI-abi aitab eksperti, aga pimesi uskuja jääb hätta', () => {
-    const kept = (ai?: 'expert' | 'follow') => endingSpread({ ...sometimesRight(0.8), ai }, 100).jatkub ?? 0;
+    const kept = (ai?: 'expert' | 'follow') => endingSpread({ ...sometimesRight(0.8), ai }, 200).jatkub ?? 0;
     const plain = kept();
-    // Ekspert ei jää plain-mängijale alla (10% varu: 100 mängu juures on vahe müra, 400 juures on nad võrdsed).
+    // Ekspert ei jää plain-mängijale alla (10% varu: 200 mängu juures on vahe müra, 400 juures on nad võrdsed).
     expect(kept('expert')).toBeGreaterThanOrEqual(plain * 0.9);
     expect(kept('follow')).toBeLessThan(plain * 0.7);
-  });
+  }, 60_000);
 
   it('arvutitöö: kirjadele vastamata jääb nimistu kaotsi, kell neli koju minnes mitte', () => {
     expect(failing((seed) => play('perfect, never reads messages', seed).ending !== 'jatkub')).toEqual([]);

@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, sickNote } from '../helpers';
+import { idCard, photoOf, rxRequest } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D17 } from './day17';
 
@@ -8,6 +8,7 @@ export const RULES_D18 = [
   ...RULES_D17,
   t('d18.rules.1'),
   t('d18.rules.2'),
+  t('d18.rules.3'),
 ];
 
 const HALYNA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'pikk', shirt: '#4f7cac', pale: true };
@@ -15,7 +16,7 @@ const ARVO: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, h
 const KALEV: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#8b4513' };
 const HANNES: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#4b5d67', glasses: true };
 const REET: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'nutt', shirt: '#2d3436' };
-const MAREK: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'salk', shirt: '#e84393', pale: true };
+const EMMA: Look = { sex: 'N', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#e84393' };
 
 export const day18: DayContent = {
   day: 18,
@@ -234,34 +235,33 @@ export const day18: DayContent = {
       reply: { kinnita: t('d18.reet.reply.kinnita'), keeldu: t('d18.reet.reply.keeldu') },
     },
     {
-      id: 'd18-marek',
-      name: 'Marek Õun',
-      look: MAREK,
-      wants: t('d18.marek.wants'),
+      id: 'd18-emma',
+      name: 'Emma Randmaa',
+      look: EMMA,
+      companion: t('d18.emma.companion'),
+      wants: t('d18.emma.wants'),
       lines: [
-        { text: t('d18.marek.lines.0.text') },
-        { text: t('d18.marek.lines.1.text') },
+        { text: t('d18.emma.lines.0.text') },
+        { text: t('d18.emma.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Marek Õun', sex: 'M', born: '1979-11-05', expires: '23.03.2030', photo: photoOf(MAREK) }),
-        sickNote('Marek Õun', t('d18.marek.documents.1.reason'), 5),
+        idCard({ name: 'Emma Randmaa', sex: 'N', born: '2021-11-05', expires: '23.03.2030', photo: photoOf(EMMA) }),
+        rxRequest('Emma Randmaa', t('d18.emma.drug'), t('d18.emma.reason')),
       ],
       exam: {
-        kraadiklaas: { result: t('d18.marek.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d18.marek.exam.stetoskoop.result') },
-        spaatel: { result: t('d18.marek.exam.spaatel.result'), fact: 'exam.kurk' },
-        vererohk: { result: t('d18.marek.exam.vererohk.result') },
+        kraadiklaas: { result: t('d18.emma.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        spaatel: { result: t('d18.emma.exam.spaatel.result'), fact: 'exam.kurk' },
+        stetoskoop: { result: t('d18.emma.exam.stetoskoop.result') },
       },
-      correct: ['kinnita'],
-      diagnosis: 'viirus',
+      correct: ['keeldu'],
       followUps: [
-        { question: t('d18.marek.followUps.0.question'), answer: t('d18.marek.followUps.0.answer'), value: 'abi' },
-        { question: t('d18.marek.followUps.1.question'), answer: t('d18.marek.followUps.1.answer'), value: 'abi' },
-        { question: t('d18.marek.followUps.2.question'), answer: t('d18.marek.followUps.2.answer'), value: 'abi' },
+        { question: t('d18.emma.followUps.0.question'), answer: t('d18.emma.followUps.0.answer'), value: 'abi', key: true },
+        { question: t('d18.emma.followUps.1.question'), answer: t('d18.emma.followUps.1.answer'), value: 'tühi' },
+        { question: t('d18.emma.followUps.2.question'), answer: t('d18.emma.followUps.2.answer'), value: 'abi', key: true },
       ],
-      wrongReason: t('d18.marek.wrongReason'),
-      onWrong: { listSize: -5, burnout: 3 },
-      reply: { kinnita: t('d18.marek.reply.kinnita'), keeldu: t('d18.marek.reply.keeldu') },
+      wrongReason: t('d18.emma.wrongReason'),
+      onWrong: { auditRisk: 6 },
+      reply: { kinnita: t('d18.emma.reply.kinnita'), keeldu: t('d18.emma.reply.keeldu') },
     },
   ],
   calls: [

@@ -1,7 +1,7 @@
 import { t } from '../../i18n';
 import { STREP_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, rxRenewal, sickNote } from '../helpers';
+import { idCard, photoOf, rxRenewal, rxRequest, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D18 } from './day18';
 
@@ -19,6 +19,8 @@ const KULDAR: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond,
 const MERLE: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#d63031', pale: true };
 
 const KASPAR: Look = { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.must, hairStyle: 'luhike', shirt: '#c0392b', pale: true };
+
+const VILJAR: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#b8860b' };
 
 export const day19: DayContent = {
   day: 19,
@@ -326,6 +328,35 @@ export const day19: DayContent = {
       wrongReason: t('d19.irja.wrongReason'),
       onWrong: { auditRisk: 8 },
       reply: { keeldu: t('d19.irja.reply.keeldu'), kinnita: t('d19.irja.reply.kinnita') },
+    },
+    {
+      id: 'd19-viljar',
+      name: 'Viljar Unt',
+      look: VILJAR,
+      wants: t('d19.viljar.wants'),
+      lines: [
+        { text: t('d19.viljar.lines.0.text') },
+        { text: t('d19.viljar.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Viljar Unt', sex: 'M', born: '1969-07-30', expires: '05.05.2030', photo: photoOf(VILJAR) }),
+        rxRequest('Viljar Unt', t('d19.viljar.drug'), t('d19.viljar.reason')),
+      ],
+      exam: {
+        vererohk: { result: t('d19.viljar.exam.vererohk.result'), fact: 'exam.rr' },
+        kraadiklaas: { result: t('d19.viljar.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d19.viljar.exam.stetoskoop.result') },
+      },
+      correct: ['kinnita'],
+      followUps: [
+        { question: t('d19.viljar.followUps.0.question'), answer: t('d19.viljar.followUps.0.answer'), value: 'abi' },
+        { question: t('d19.viljar.followUps.1.question'), answer: t('d19.viljar.followUps.1.answer'), value: 'abi' },
+        { question: t('d19.viljar.followUps.2.question'), answer: t('d19.viljar.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d19.viljar.wrongReason'),
+      onCorrect: { listSize: 3 },
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { kinnita: t('d19.viljar.reply.kinnita'), keeldu: t('d19.viljar.reply.keeldu'), kiirabi: t('d19.viljar.reply.kiirabi') },
     },
   ],
   calls: [

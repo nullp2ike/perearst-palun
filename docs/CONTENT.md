@@ -29,6 +29,12 @@ After every REFUSE stamp the player picks a reason (`src/content/refusals.ts`). 
 - Reasons join with their rules (`REFUSAL_FROM_DAY`): two on day 1, four from day 2, another doctor's list on day 11, an interpreter on day 16. A case may only use reasons its day offers.
 - A right refusal with the wrong reason is still correct: no fine, but audit risk rises by `REFUSAL_RISK` and the evening explains the right one.
 
+### Treatment guides
+Every patient with an illness that has an approved guide on ravijuhend.ee links to it (`src/content/guides.ts`). The link comes only after the decision, at the end of the conversation, because the guide's name would give the illness away. The evening lists the day's guides and the handbook (In real life) all met so far.
+- A viral infection, flu, pneumonia, tonsillitis, blood pressure crisis or anxiety gets its guide from the diagnosis. Add any other illness to `CASE_GUIDES`, also when the right decision is REFUSE.
+- Leave out patients whose story isn't about an illness, and illnesses without an approved guide (depression, allergies, contraception, thyroid).
+- `tests/guides.test.ts` checks the links and ids. It doesn't open the pages: check them by hand (`docs/GUIDES.md`).
+
 ## Adding a rule
 
 Add it to the day's `RULES_D<N>` and its text to `src/i18n/et/content/d<N>.ts`. Then give its key one or more topics in

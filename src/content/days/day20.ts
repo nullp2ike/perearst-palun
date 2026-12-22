@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, sickNote } from '../helpers';
+import { idCard, photoOf, rxRequest, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { STREP_POSITIVE } from '../reference';
 import { RULES_D19 } from './day19';
@@ -18,6 +18,8 @@ const EVE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, ha
 const KERTU: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#2f2f2f', glasses: true, pale: true };
 
 const MATTIAS: Look = { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#2d3436', pale: true };
+
+const JOONAS: Look = { sex: 'M', age: 'laps', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#0fb9b1' };
 
 export const day20: DayContent = {
   day: 20,
@@ -287,6 +289,36 @@ export const day20: DayContent = {
       wrongReason: t('d20.lotte.wrongReason'),
       onWrong: { listSize: -20, burnout: 10, auditRisk: 10 },
       reply: { kiirabi: t('d20.lotte.reply.kiirabi'), kinnita: t('d20.lotte.reply.kinnita'), keeldu: t('d20.lotte.reply.keeldu') },
+    },
+    {
+      id: 'd20-joonas',
+      name: 'Joonas Pärtel',
+      look: JOONAS,
+      companion: t('d20.joonas.companion'),
+      wants: t('d20.joonas.wants'),
+      lines: [
+        { text: t('d20.joonas.lines.0.text') },
+        { text: t('d20.joonas.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Joonas Pärtel', sex: 'M', born: '2022-08-21', expires: '14.09.2031', photo: photoOf(JOONAS) }),
+        rxRequest('Joonas Pärtel', t('d20.joonas.drug'), t('d20.joonas.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d20.joonas.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        spaatel: { result: t('d20.joonas.exam.spaatel.result'), fact: 'exam.kurk' },
+        stetoskoop: { result: t('d20.joonas.exam.stetoskoop.result') },
+      },
+      correct: ['kinnita'],
+      followUps: [
+        { question: t('d20.joonas.followUps.0.question'), answer: t('d20.joonas.followUps.0.answer'), value: 'tühi' },
+        { question: t('d20.joonas.followUps.1.question'), answer: t('d20.joonas.followUps.1.answer'), value: 'abi', key: true },
+        { question: t('d20.joonas.followUps.2.question'), answer: t('d20.joonas.followUps.2.answer'), value: 'abi', key: true },
+      ],
+      wrongReason: t('d20.joonas.wrongReason'),
+      onCorrect: { listSize: 3 },
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { kinnita: t('d20.joonas.reply.kinnita'), keeldu: t('d20.joonas.reply.keeldu') },
     },
   ],
   calls: [

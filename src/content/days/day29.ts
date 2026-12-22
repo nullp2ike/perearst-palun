@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf } from '../helpers';
+import { idCard, photoOf, rxRequest } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D28 } from './day28';
 
@@ -16,6 +16,8 @@ const PEETER: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall,
 const RUTT: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'nutt', shirt: '#e17055' };
 const JANAR: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#e0218a' };
 const MIKK: Look = { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#2d3436' };
+
+const TARVO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#2f6f4f', beard: true };
 
 export const day29: DayContent = {
   day: 29,
@@ -259,6 +261,36 @@ export const day29: DayContent = {
       wrongReason: t('d29.mikk.wrongReason'),
       onWrong: { listSize: -6, burnout: 4 },
       reply: { saatekiri: t('d29.mikk.reply.saatekiri'), kinnita: t('d29.mikk.reply.kinnita'), keeldu: t('d29.mikk.reply.keeldu'), kiirabi: t('d29.mikk.reply.kiirabi') },
+    },
+    {
+      id: 'd29-tarvo',
+      name: 'Tarvo Kivirand',
+      look: TARVO,
+      wants: t('d29.tarvo.wants'),
+      lines: [
+        { text: t('d29.tarvo.lines.0.text') },
+        { text: t('d29.tarvo.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Tarvo Kivirand', sex: 'M', born: '1977-06-02', expires: '19.08.2030', photo: photoOf(TARVO) }),
+        rxRequest('Tarvo Kivirand', t('d29.tarvo.drug'), t('d29.tarvo.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d29.tarvo.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d29.tarvo.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d29.tarvo.exam.stetoskoop.result') },
+      },
+      correct: ['kiirabi'],
+      diagnosis: 'pohjus_tundmatu',
+      followUps: [
+        { question: t('d29.tarvo.followUps.0.question'), answer: t('d29.tarvo.followUps.0.answer'), value: 'abi', key: true },
+        { question: t('d29.tarvo.followUps.1.question'), answer: t('d29.tarvo.followUps.1.answer'), value: 'tühi' },
+        { question: t('d29.tarvo.followUps.2.question'), answer: t('d29.tarvo.followUps.2.answer'), value: 'abi', key: true },
+      ],
+      wrongReason: t('d29.tarvo.wrongReason'),
+      onCorrect: { listSize: 3 },
+      onWrong: { listSize: -12, burnout: 10 },
+      reply: { kiirabi: t('d29.tarvo.reply.kiirabi'), kinnita: t('d29.tarvo.reply.kinnita'), keeldu: t('d29.tarvo.reply.keeldu') },
     },
   ],
   calls: [

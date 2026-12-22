@@ -1,4 +1,5 @@
 // Story map: an overview of the game's content, generated from the same data the game uses.
+import { GUIDES, guidesFor } from '../content/guides';
 import { allCases } from '../rules/alternates';
 import { EXTRA_CALL_IDS, extraCall } from '../content/outcalls';
 import { t } from '../i18n';
@@ -447,6 +448,10 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ...DOCTORS.map((d) => [`${d.name}, ${d.title}`, `+ ${d.perk} − ${d.con} ${d.unlock ? `🔒 ${d.unlock}` : 'Open from the start.'}`] as [string, string]),
       ['Unlocking', 'read from the endings the browser remembers, so earlier games count too; only the 90% condition needs a new game. Tester games unlock nothing, but the tester panel can start with any doctor'],
       ['Old saves', 'continue without a strength or weakness'],
+    ]],
+    ['Treatment guides after each patient', [
+      ['When', 'once the decision is made, the conversation ends with a link to the guide real family doctors follow (ravijuhend.ee); the evening lists the day\'s guides and the handbook all met so far. Never before the decision. No approved guide exists for depression, allergies, contraception or the thyroid'],
+      ...Object.values(GUIDES).map((g) => [g.label, `${DAYS.flatMap((d) => allCases(d)).filter((c) => guidesFor(c).some((x) => x.id === g.id)).map((c) => c.name).join(', ')} · ${g.url}`] as [string, string]),
     ]],
     ['Unclear patients', [
       ['What', 'what they say, their papers and the examination leave it open; two of the three answers settle it. All three questions can be asked, each at the usual time cost'],

@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, referralRequest, sickNote, rxRenewal } from '../helpers';
+import { idCard, photoOf, referralRequest, rxRenewal, rxRequest, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D10 } from './day10';
 
@@ -8,13 +8,14 @@ export const RULES_D11 = [
   ...RULES_D10,
   t('d11.rules.1'),
   t('d11.rules.2'),
+  t('d11.rules.3'),
 ];
 
 const ALLAN: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e0218a' };
 const MERIKE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#6a8d73' };
 const JYRI: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'salk', shirt: '#38598b', pale: true };
 const LEENA: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#8e44ad', pale: true };
-const MARGO: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#c0392b' };
+const SILVER: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#c0392b' };
 const ANNELI: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#2c3e50', pale: true };
 const HENRI: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#7f8c8d', pale: true, beard: true };
 
@@ -195,34 +196,33 @@ export const day11: DayContent = {
       reply: { kiirabi: t('d11.leena.reply.kiirabi'), keeldu: t('d11.leena.reply.keeldu') },
     },
     {
-      id: 'd11-margo',
-      name: 'Margo Pihlak',
-      look: MARGO,
-      wants: t('d11.margo.wants'),
+      id: 'd11-silver',
+      name: 'Silver Laanemets',
+      look: SILVER,
+      wants: t('d11.silver.wants'),
       lines: [
-        { text: t('d11.margo.lines.0.text') },
-        { text: t('d11.margo.lines.1.text') },
+        { text: t('d11.silver.lines.0.text') },
+        { text: t('d11.silver.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Margo Pihlak', sex: 'M', born: '1992-08-30', expires: '22.02.2031', photo: photoOf(MARGO) }),
-        sickNote('Margo Pihlak', t('d11.margo.documents.1.reason'), 3),
+        idCard({ name: 'Silver Laanemets', sex: 'M', born: '1994-03-14', expires: '22.02.2031', photo: photoOf(SILVER) }),
+        rxRequest('Silver Laanemets', t('d11.silver.drug'), t('d11.silver.reason')),
       ],
       exam: {
-        kraadiklaas: { result: t('d11.margo.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d11.margo.exam.stetoskoop.result') },
-        vererohk: { result: t('d11.margo.exam.vererohk.result') },
-        spaatel: { result: t('d11.margo.exam.spaatel.result') },
+        kraadiklaas: { result: t('d11.silver.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d11.silver.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d11.silver.exam.stetoskoop.result') },
+        spaatel: { result: t('d11.silver.exam.spaatel.result'), fact: 'exam.kurk' },
       },
-      correct: ['kinnita'],
-      diagnosis: 'viirus',
+      correct: ['keeldu'],
       followUps: [
-        { question: t('d11.margo.followUps.0.question'), answer: t('d11.margo.followUps.0.answer'), value: 'abi' },
-        { question: t('d11.margo.followUps.1.question'), answer: t('d11.margo.followUps.1.answer'), value: 'abi' },
-        { question: t('d11.margo.followUps.2.question'), answer: t('d11.margo.followUps.2.answer'), value: 'abi' },
+        { question: t('d11.silver.followUps.0.question'), answer: t('d11.silver.followUps.0.answer'), value: 'abi' },
+        { question: t('d11.silver.followUps.1.question'), answer: t('d11.silver.followUps.1.answer'), value: 'abi' },
+        { question: t('d11.silver.followUps.2.question'), answer: t('d11.silver.followUps.2.answer'), value: 'tühi' },
       ],
-      wrongReason: t('d11.margo.wrongReason'),
-      onWrong: { listSize: -5 },
-      reply: { kinnita: t('d11.margo.reply.kinnita'), keeldu: t('d11.margo.reply.keeldu') },
+      wrongReason: t('d11.silver.wrongReason'),
+      onWrong: { auditRisk: 6 },
+      reply: { kinnita: t('d11.silver.reply.kinnita'), keeldu: t('d11.silver.reply.keeldu') },
     },
     {
       id: 'd11-anneli',

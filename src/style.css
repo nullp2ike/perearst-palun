@@ -373,6 +373,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .real ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.5; font-size: 14px; }
 .rb-real-note { margin: 0 0 6px; font-size: 13px; color: #6b6b6b; }
 .rb-real a { color: var(--blue); }
+.line-guide a { color: var(--blue); font-style: normal; display: inline-block; padding: 3px 0; }
+.real ul + p { margin-top: 10px; }
+.real-guides small { color: #6b6b6b; }
 .rulebook table { border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
 .rulebook th, .rulebook td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; vertical-align: top; }
 .waiting-room h2 { margin: 0; color: var(--green-d); }

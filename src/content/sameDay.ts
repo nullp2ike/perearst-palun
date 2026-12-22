@@ -11,8 +11,8 @@ import type { DayContent, Effects, FollowUp, Look, PatientCase } from './types';
 
 /** Nimed, mida mujal sisus pole (tests/sameDay.test.ts kontrollib). Mehi ja naisi on võrdselt. */
 export const FILLER_NAMES = {
-  N: ['Ruth', 'Katrin', 'Helen', 'Krista', 'Kairi', 'Sigrid', 'Külli', 'Jane', 'Raili', 'Ivika', 'Sirli', 'Keiu', 'Ulvi', 'Tuuli', 'Kadi', 'Inga', 'Hille', 'Elina', 'Karmen', 'Merit'],
-  M: ['Rainer', 'Janno', 'Erki', 'Riho', 'Ain', 'Märt', 'Taivo', 'Martti', 'Neeme', 'Madis', 'Silver', 'Jarmo', 'Tauno', 'Allar', 'Imre', 'Alo', 'Mait', 'Teet', 'Andrus', 'Tarvo'],
+  N: ['Ruth', 'Katrin', 'Helen', 'Krista', 'Kairi', 'Gerli', 'Külli', 'Jane', 'Raili', 'Ivika', 'Sirli', 'Keiu', 'Ulvi', 'Tuuli', 'Kadi', 'Inga', 'Hille', 'Elina', 'Karmen', 'Merit'],
+  M: ['Rainer', 'Janno', 'Erki', 'Riho', 'Ain', 'Märt', 'Taivo', 'Martti', 'Neeme', 'Madis', 'Rivo', 'Jarmo', 'Tauno', 'Allar', 'Imre', 'Alo', 'Mait', 'Teet', 'Andrus', 'Ardi'],
   last: ['Aavik', 'Hallik', 'Järvela', 'Kalvet', 'Kibuspuu', 'Laidre', 'Metsoja', 'Nõlvak', 'Ojaste', 'Sammul', 'Tiits', 'Valdma', 'Kõrts', 'Lättemäe', 'Pajula', 'Sõrmus', 'Tamming', 'Udras', 'Mäeorg', 'Soosaar'],
 };
 

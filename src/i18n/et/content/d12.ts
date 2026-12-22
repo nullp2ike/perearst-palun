@@ -216,4 +216,12 @@ export const d12 = {
   'd12.kaur.wrongReason': 'Palavik 38,6 °C, punetav kurk ja puhtad kopsud = viirusnakkus. Leht oli õigustatud: sugulane ei tohi saada soodustust, aga ka mitte karmimat kohtlemist.',
   'd12.kaur.reply.kinnita': 'Aitäh. Ja ära muretse, ma ütlen kõigile, et sa mõõtsid kaks korda.',
   'd12.kaur.reply.keeldu': 'Ma olen haige. Sa ju nägid. Või kardad, et keegi arvab, et sa aitad omasid?',
+  'd12.andres.wants': 'vereanalüüsi vastused',
+  'd12.andres.remote': 'Tere! Käisin vereproovil, nagu käskisite. Vastused on digiloos, aga mina näen seal ainult punaseid nooli. Kõik näitavad üles. Kas mul on nüüd suhkruhaigus ja kas saan rohu? Janu on endiselt. Andres Kuusik',
+  'd12.andres.lines.0.text': 'Tere. Tulin ise kohale. Kiri jäi vastuseta ja kraan jookseb kuivaks.',
+  'd12.andres.digilugu.0': 'Analüüs: paastuglükoos 11,9 mmol/l (norm kuni 6,0). HbA1c 8,4%. Neerunäitajad korras',
+  'd12.andres.wrongReason': 'Paastuglükoos 11,9 (piir 7,0) ja HbA1c 8,4% (piir 6,5%): see on 2. tüüpi diabeet ja ravi võib alata → KINNITA.',
+  'd12.andres.reply.kinnita': 'Aitäh! Ja mina arvasin, et olen lihtsalt vana. Naine ei ole enam kade.',
+  'd12.andres.reply.keeldu': 'Nii et punased nooled ei tähenda midagi? No tore. Lähen joon klaasi vett.',
+  'd12.rules.5': '2. tüüpi diabeet: paastuglükoos 7,0 või üle või HbA1c 6,5% või üle → ravi võib alata: KINNITA.',
 };

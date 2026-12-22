@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, sickNote } from '../helpers';
+import { idCard, photoOf, referralRequest, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D12 } from './day12';
 
@@ -10,6 +10,7 @@ export const RULES_D13 = [
   t('d13.rules.2'),
   t('d13.rules.3'),
   t('d13.rules.4'),
+  t('d13.rules.5'),
 ];
 
 const VALENTINA: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#7a4b6d', pale: true };
@@ -18,7 +19,7 @@ const KADRI: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, 
 const LEMBIT: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#95a5a6' };
 const KART: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#e0218a' };
 const VIIVE: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'nutt', shirt: '#2980b9', pale: true };
-const OSKAR: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'salk', shirt: '#1abc9c' };
+const RAGNAR: Look = { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#1abc9c' };
 
 export const day13: DayContent = {
   day: 13,
@@ -232,34 +233,33 @@ export const day13: DayContent = {
       reply: { saatekiri: t('d13.viive.reply.saatekiri'), kinnita: t('d13.viive.reply.kinnita'), keeldu: t('d13.viive.reply.keeldu') },
     },
     {
-      id: 'd13-oskar',
-      name: 'Oskar Rüütel',
-      look: OSKAR,
-      wants: t('d13.oskar.wants'),
+      id: 'd13-ragnar',
+      name: 'Ragnar Toome',
+      look: RAGNAR,
+      wants: t('d13.ragnar.wants'),
       lines: [
-        { text: t('d13.oskar.lines.0.text') },
-        { text: t('d13.oskar.lines.1.text') },
+        { text: t('d13.ragnar.lines.0.text') },
+        { text: t('d13.ragnar.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Oskar Rüütel', sex: 'M', born: '2001-02-09', expires: '07.03.2031', photo: photoOf(OSKAR) }),
-        sickNote('Oskar Rüütel', t('d13.oskar.documents.1.reason'), 3),
+        idCard({ name: 'Ragnar Toome', sex: 'M', born: '1981-02-09', expires: '07.03.2031', photo: photoOf(RAGNAR) }),
+        referralRequest('Ragnar Toome', t('d13.ragnar.ref'), t('d13.ragnar.reason')),
       ],
       exam: {
-        kraadiklaas: { result: t('d13.oskar.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d13.oskar.exam.stetoskoop.result') },
-        vererohk: { result: t('d13.oskar.exam.vererohk.result') },
-        spaatel: { result: t('d13.oskar.exam.spaatel.result') },
+        kraadiklaas: { result: t('d13.ragnar.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d13.ragnar.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d13.ragnar.exam.stetoskoop.result') },
       },
-      correct: ['kinnita'],
-      diagnosis: 'viirus',
+      correct: ['keeldu'],
+      referral: 'uuring',
       followUps: [
-        { question: t('d13.oskar.followUps.0.question'), answer: t('d13.oskar.followUps.0.answer'), value: 'abi' },
-        { question: t('d13.oskar.followUps.1.question'), answer: t('d13.oskar.followUps.1.answer'), value: 'abi' },
-        { question: t('d13.oskar.followUps.2.question'), answer: t('d13.oskar.followUps.2.answer'), value: 'abi' },
+        { question: t('d13.ragnar.followUps.0.question'), answer: t('d13.ragnar.followUps.0.answer'), value: 'abi' },
+        { question: t('d13.ragnar.followUps.1.question'), answer: t('d13.ragnar.followUps.1.answer'), value: 'tühi' },
+        { question: t('d13.ragnar.followUps.2.question'), answer: t('d13.ragnar.followUps.2.answer'), value: 'abi' },
       ],
-      wrongReason: t('d13.oskar.wrongReason'),
-      onWrong: { listSize: -5 },
-      reply: { kinnita: t('d13.oskar.reply.kinnita'), keeldu: t('d13.oskar.reply.keeldu') },
+      wrongReason: t('d13.ragnar.wrongReason'),
+      onWrong: { listSize: -3, burnout: 2 },
+      reply: { saatekiri: t('d13.ragnar.reply.saatekiri'), keeldu: t('d13.ragnar.reply.keeldu') },
     },
     {
       id: 'd13-eda',

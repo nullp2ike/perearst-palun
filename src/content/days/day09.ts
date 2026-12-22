@@ -106,6 +106,7 @@ export const day09: DayContent = {
         { question: t('d9.andres.followUps.1.question'), answer: t('d9.andres.followUps.1.answer'), value: 'abi', key: true },
         { question: t('d9.andres.followUps.2.question'), answer: t('d9.andres.followUps.2.answer'), value: 'abi', key: true },
       ],
+      onCorrect: { flag: 'andres_analuus' },
       wrongReason: t('d9.andres.wrongReason'),
       onWrong: { listSize: -5, burnout: 3 },
       reply: { saatekiri: t('d9.andres.reply.saatekiri'), kinnita: t('d9.andres.reply.kinnita'), keeldu: t('d9.andres.reply.keeldu') },

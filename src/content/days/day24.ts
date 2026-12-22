@@ -17,7 +17,7 @@ const MARINA: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, 
 const KAIDO: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#0984e3', pale: true };
 const HELVE: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#fdcb6e', glasses: true };
 const ANDRES: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'salk', shirt: '#556b2f' };
-const MIRJAM: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#00b894', pale: true };
+const SIGRID: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#00b894', pale: true };
 
 export const day24: DayContent = {
   day: 24,
@@ -236,36 +236,35 @@ export const day24: DayContent = {
       reply: { keeldu: t('d24.andres.reply.keeldu') },
     },
     {
-      id: 'd24-mirjam',
-      name: 'Mirjam Kask',
-      look: MIRJAM,
-      wants: t('d24.mirjam.wants'),
+      id: 'd24-sigrid',
+      name: 'Sigrid Allik',
+      look: SIGRID,
+      wants: t('d24.sigrid.wants'),
       lines: [
-        { text: t('d24.mirjam.lines.0.text') },
-        { text: t('d24.mirjam.lines.1.text') },
+        { text: t('d24.sigrid.lines.0.text') },
+        { text: t('d24.sigrid.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Mirjam Kask', sex: 'N', born: '1996-11-11', expires: '09.02.2032', photo: photoOf(MIRJAM) }),
-        sickNote('Mirjam Kask', t('d24.mirjam.documents.1.reason'), 5),
-      ],
-      digilugu: [
-        { date: '2026-11-20', text: t('d24.mirjam.digilugu.0.text') },
+        idCard({ name: 'Sigrid Allik', sex: 'N', born: '1991-11-11', expires: '09.02.2032', photo: photoOf(SIGRID) }),
+        sickNote('Sigrid Allik', t('d24.sigrid.reason'), 3),
       ],
       exam: {
-        kraadiklaas: { result: t('d24.mirjam.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d24.mirjam.exam.stetoskoop.result') },
-        pulsoks: { result: t('d24.mirjam.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kraadiklaas: { result: t('d24.sigrid.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d24.sigrid.exam.stetoskoop.result') },
+        pulsoks: { result: t('d24.sigrid.exam.pulsoks.result'), fact: 'exam.spo2' },
+        vererohk: { result: t('d24.sigrid.exam.vererohk.result'), fact: 'exam.rr' },
       },
-      correct: ['kinnita'],
-      diagnosis: 'viirus',
+      correct: ['kiirabi'],
+      diagnosis: 'pohjus_tundmatu',
       followUps: [
-        { question: t('d24.mirjam.followUps.0.question'), answer: t('d24.mirjam.followUps.0.answer'), value: 'abi' },
-        { question: t('d24.mirjam.followUps.1.question'), answer: t('d24.mirjam.followUps.1.answer'), value: 'abi' },
-        { question: t('d24.mirjam.followUps.2.question'), answer: t('d24.mirjam.followUps.2.answer'), value: 'tühi' },
+        { question: t('d24.sigrid.followUps.0.question'), answer: t('d24.sigrid.followUps.0.answer'), value: 'abi', key: true },
+        { question: t('d24.sigrid.followUps.1.question'), answer: t('d24.sigrid.followUps.1.answer'), value: 'abi', key: true },
+        { question: t('d24.sigrid.followUps.2.question'), answer: t('d24.sigrid.followUps.2.answer'), value: 'tühi' },
       ],
-      wrongReason: t('d24.mirjam.wrongReason'),
-      onWrong: { listSize: -5, burnout: 3 },
-      reply: { kinnita: t('d24.mirjam.reply.kinnita'), keeldu: t('d24.mirjam.reply.keeldu') },
+      wrongReason: t('d24.sigrid.wrongReason'),
+      onCorrect: { listSize: 3 },
+      onWrong: { listSize: -10, burnout: 8 },
+      reply: { kiirabi: t('d24.sigrid.reply.kiirabi'), kinnita: t('d24.sigrid.reply.kinnita'), keeldu: t('d24.sigrid.reply.keeldu') },
     },
   ],
   calls: [

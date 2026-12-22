@@ -12,6 +12,7 @@ export const RULES_D12 = [
   t('d12.rules.2'),
   t('d12.rules.3'),
   t('d12.rules.4'),
+  t('d12.rules.5'),
 ];
 
 const VAIKE: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#a0522d', glasses: true };
@@ -333,6 +334,24 @@ export const day12: DayContent = {
       wrongReason: t('d12.kaupo.wrongReason'),
       onWrong: { listSize: -15, burnout: 8 },
       reply: { kiirabi: t('d12.kaupo.reply.kiirabi'), kinnita: t('d12.kaupo.reply.kinnita'), keeldu: t('d12.kaupo.reply.keeldu') },
+    },
+    {
+      // Päeva 9 väsinud Andres: vereanalüüsi vastused tulevad ainult siis, kui ta sai saatekirja.
+      id: 'd12-andres',
+      ifFlag: 'andres_analuus',
+      recurring: true,
+      name: 'Andres Kuusik',
+      look: { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#5d737e' },
+      wants: t('d12.andres.wants'),
+      remote: { text: t('d12.andres.remote') },
+      lines: [{ text: t('d12.andres.lines.0.text') }],
+      documents: [],
+      digilugu: [{ date: '2027-01-04', text: t('d12.andres.digilugu.0'), fact: 'dl.glukoos' }],
+      correct: ['kinnita'],
+      acute: false,
+      wrongReason: t('d12.andres.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { kinnita: t('d12.andres.reply.kinnita'), keeldu: t('d12.andres.reply.keeldu') },
     },
   ],
   calls: [

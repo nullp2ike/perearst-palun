@@ -1,0 +1,98 @@
+// Päris ravijuhendid (ravijuhend.ee): mille järgi perearst päriselt otsustab. Pärast otsust näeb mängija linki
+// patsiendi haiguse juhendile; õhtul on päeva juhendid koos ja käsiraamatus kõik, mida tema patsientidel vaja läks.
+// Kõik lingid avanesid 22.12.2026. Juhendi uuendamisel muutub aadressis number: kontrolli enne lisamist (docs/GUIDES.md).
+import { t, type TKey } from '../i18n';
+import type { DecisionRecord } from '../state/gameState';
+import type { Diagnosis, PatientCase } from './types';
+
+const PATHS = {
+  hingamis: 'tervishoiuvarav/juhendid-gp/32/sagedasemate-hingamis-ja-kuseteede-infektsioonide-ambulatoorne-diagnostika-ja-ravi',
+  viirus: 'patsiendivarav/juhendid/287/age-hingamisteede-infektsioon',
+  nahk: 'tervishoiuvarav/juhendid-gp/48/sagedasemate-naha-ja-pehmete-kudede-ning-seedetrakti-infektsioonide-ambulatoorne-diagnostika-ja-ravi',
+  koht: 'patsiendivarav/juhendid/288/juhised-oksendamise-javoi-kohulahtisusega-kulgeva-ageda-haigestumise-korral',
+  selg: 'tervishoiuvarav/juhendid/197/alaseljavalu-diagnostika-ja-ravi-esmatasandil',
+  rohk: 'tervishoiuvarav/juhendid/280/taiskasvanute-korgvererohktove-kasitlus-esmatasandil-ajakohastatud',
+  diabeet: 'tervishoiuvarav/juhendid/154/2-tuupi-diabeedi-diagnostika-ja-ravi',
+  astma: 'tervishoiuvarav/juhendid/221/taiskasvanute-astma-kasitlus-esmatasandil',
+  kok: 'tervishoiuvarav/juhendid/167/kroonilise-obstruktiivse-kopsuhaiguse-kasitlus',
+  migreen: 'tervishoiuvarav/juhendid-gp/22/migreeni-esmane-diagnostika-ja-farmakoteraapia-taiskasvanutel',
+  arevus: 'tervishoiuvarav/juhendid/220/generaliseerunud-arevushaire-ja-paanikahaire-agorafoobiaga-voi-ilma-kasitlus-perearstiabis',
+  uni: 'tervishoiuvarav/juhendid/193/taiskasvanute-unehairete-esmane-diagnostika',
+  malu: 'tervishoiuvarav/juhendid/202/alzheimeri-tove-diagnostika-ja-ravi',
+  kaal: 'tervishoiuvarav/juhendid/277/ulekaalu-voi-rasvumisega-patsiendi-kasitlus-esmatasandil-ajakohastatud',
+  sunnimark: 'tervishoiuvarav/juhendid-gp/35/healoomuliste-ja-ebaselge-loomusega-nahamoodustiste-kasitlus',
+  kontroll: 'tervishoiuvarav/juhendid-gp/25/40-65-aastase-taiskasvanu-tervise-jalgimise-ja-haiguste-ennetamise-juhend',
+  taastus: 'tervishoiuvarav/juhendid-gp/44/sudamehaige-kompleksne-taastusravi',
+  alkohol: 'tervishoiuvarav/juhendid/149/alkoholitarvitamise-hairega-patsiendi-kasitlus',
+  sepsis: 'patsiendivarav/juhendid/264/sepsise-veremurgistuse-ohumargid',
+} as const;
+
+export type GuideId = keyof typeof PATHS;
+export interface Guide {
+  id: GuideId;
+  label: string;
+  url: string;
+}
+
+export const GUIDES = Object.fromEntries(
+  (Object.keys(PATHS) as GuideId[]).map((id) => [id, { id, label: t(`guide.${id}` as TKey), url: `https://ravijuhend.ee/${PATHS[id]}` }]),
+) as Record<GuideId, Guide>;
+
+/** Juhend, mis sobib igale selle diagnoosiga patsiendile. Teistel diagnoosidel kinnitatud juhendit ei ole. */
+const BY_DIAGNOSIS: Partial<Record<Diagnosis, GuideId>> = { viirus: 'viirus', gripp: 'viirus', kopsupoletik: 'hingamis', angiin: 'hingamis', kriis: 'rohk', arevus: 'arevus' };
+
+/** Patsiendid, kelle haigus ei selgu diagnoosist (tõendid, retseptid, keeldumised, uued haigused). */
+export const CASE_GUIDES: Record<string, GuideId[]> = {
+  'd1-helju': ['viirus'], 'd1-kadri': ['viirus'], 'd1-malle': ['viirus'], 'd1-peeter': ['viirus'], 'd1-toomas': ['koht'],
+  'd2-endel': ['selg'], 'd2-hilda': ['rohk'], 'd2-karl': ['selg'], 'd2-liisa': ['kaal'], 'd2-marko': ['migreen'], 'd2-oliver': ['selg'], 'd2-renate': ['viirus'], 'd2-sander': ['viirus'], 'alt2-kaisa': ['viirus'],
+  'd4-endel-abi': ['selg'], 'd4-endel-uuesti': ['selg'], 'd4-jaanus-a': ['selg'],
+  'd5-lisete-hooldus': ['hingamis'], 'd5-siiri': ['viirus'],
+  'd6-elve': ['uni'], 'd6-igor': ['selg'], 'd6-raivo': ['selg'], 'd6-tiiu': ['kontroll'], 'd6-ulo': ['rohk'],
+  'd7-asko': ['rohk'], 'd7-kevin': ['selg'],
+  'd8-asta': ['rohk'], 'd8-ene': ['diabeet'], 'd8-gerda': ['selg'], 'd8-priit': ['uni'], 'alt8-aivo': ['rohk'],
+  'd9-andres': ['diabeet'], 'd9-salme': ['rohk'], 'd9-urmas': ['taastus'],
+  'd10-hilda': ['taastus'],
+  'd11-aime': ['rohk'], 'd11-allan': ['kontroll'], 'd11-jyri': ['viirus'], 'd11-silver': ['koht'], 'alt11-merilin': ['viirus'],
+  'd12-andres': ['diabeet'], 'd12-kaja': ['diabeet'], 'd12-siim': ['astma'],
+  'd13-leo': ['rohk'], 'd13-ragnar': ['selg'], 'd13-viive': ['nahk'],
+  'd14-milvi': ['rohk'], 'd14-raido': ['sunnimark'],
+  'd15-kaie': ['rohk'], 'd15-triin': ['astma'],
+  'd16-arvi': ['hingamis'], 'd16-helin': ['hingamis'], 'd16-kerli': ['viirus'], 'd16-peep': ['viirus'], 'd16-rando': ['viirus'], 'alt16-ardo': ['viirus'],
+  'd17-kristiina': ['hingamis'], 'd17-maret': ['astma'], 'd17-raido': ['sunnimark'], 'd17-sulev': ['nahk'], 'alt17-elif': ['hingamis'],
+  'd18-emma': ['hingamis'], 'd18-kalev': ['alkohol'],
+  'd19-aare': ['uni'], 'd19-elmar': ['diabeet'], 'd19-heldur': ['rohk'], 'd19-irja': ['uni'], 'd19-tonu': ['uni'], 'd19-viljar': ['rohk'],
+  'd20-eve': ['viirus'], 'd20-joonas': ['hingamis'], 'd20-lotte': ['sepsis'],
+  'd21-enn': ['kok', 'viirus'], 'd21-liisi': ['selg'], 'd21-margus': ['viirus'], 'd21-toomas': ['viirus'], 'alt21-annely': ['viirus'],
+  'd22-malle': ['viirus'],
+  'd23-maret': ['astma', 'viirus'], 'd23-piia': ['viirus'], 'd23-siim': ['viirus'], 'alt23-joosep': ['viirus'],
+  'd24-sigrid': ['koht'], 'd24-ylo': ['rohk'],
+  'd25-lembit': ['uni'],
+  'd26-urmas': ['taastus'],
+  'd27-anneli': ['koht'], 'd27-raimo': ['nahk'], 'd27-sander': ['koht'],
+  'd28-endel': ['selg'], 'd28-helmi': ['malu'], 'd28-tiia': ['kaal'], 'd28-toivo': ['selg'], 'd28-valter': ['viirus'], 'alt28-heino': ['selg'],
+  'd29-janar': ['sunnimark'], 'd29-tarvo': ['selg'],
+  'd30-edgar': ['selg'], 'd30-raivo': ['rohk'],
+};
+
+/** Selle patsiendi haiguse juhendid. Tühi: kinnitatud juhendit pole või ei ole jutt haigusest. */
+export function guidesFor(c: Pick<PatientCase, 'id' | 'diagnosis'>): Guide[] {
+  const own = CASE_GUIDES[c.id] ?? (c.diagnosis && BY_DIAGNOSIS[c.diagnosis] ? [BY_DIAGNOSIS[c.diagnosis]!] : []);
+  return own.map((id) => GUIDES[id]);
+}
+
+/** Juhendid ja patsiendid, kelle juures neid vaja läks, otsuste järjekorras. `day` puudub: kogu mäng. */
+export function guidesMet(history: DecisionRecord[], find: (id: string) => PatientCase | undefined, day?: number): { guide: Guide; names: string[] }[] {
+  const out = new Map<GuideId, { guide: Guide; names: string[] }>();
+  for (const h of history) {
+    if (day !== undefined && h.day !== day) continue;
+    if (h.interrupted) continue; // otsust ei jõutud teha
+    const c = find(h.caseId);
+    for (const guide of c ? guidesFor(c) : []) {
+      const row = out.get(guide.id) ?? { guide, names: [] };
+      const name = c!.name.split(' ')[0];
+      if (!row.names.includes(name)) row.names.push(name);
+      out.set(guide.id, row);
+    }
+  }
+  return [...out.values()];
+}

@@ -217,4 +217,12 @@ export const d12: Record<keyof typeof source, string> = {
   'd12.kaur.wrongReason': 'Fever of 38.6 °C, a red throat and clear lungs = viral infection. The sick note was justified: a relative mustn’t get special treatment, but mustn’t get harsher treatment either.',
   'd12.kaur.reply.kinnita': 'Thanks. And don’t worry, I’ll tell everyone you took my temperature twice.',
   'd12.kaur.reply.keeldu': 'I’m ill. You saw it. Or are you scared someone will think you’re helping family?',
+  'd12.andres.wants': 'blood test results',
+  'd12.andres.remote': 'Hello! I had the blood test, as you told me to. The results are in my health record, but all I see there is red arrows. They all point up. So have I got diabetes, and can I get the tablets? I’m still thirsty. Andres Kuusik',
+  'd12.andres.lines.0.text': 'Hello. I came myself. My message wasn’t answered and I’m drinking the tap dry.',
+  'd12.andres.digilugu.0': 'Test: fasting glucose 11.9 mmol/L (normal up to 6.0). HbA1c 8.4%. Kidney tests normal',
+  'd12.andres.wrongReason': 'Fasting glucose 11.9 (limit 7.0) and HbA1c 8.4% (limit 6.5%): this is type 2 diabetes and treatment can start → APPROVE.',
+  'd12.andres.reply.kinnita': 'Thank you! And I thought I was just old. My wife isn’t jealous any more.',
+  'd12.andres.reply.keeldu': 'So the red arrows don’t mean anything? Oh good. I’ll go and have a glass of water.',
+  'd12.rules.5': 'Type 2 diabetes: fasting glucose 7.0 or more, or HbA1c 6.5% or more → treatment can start: APPROVE.',
 };
