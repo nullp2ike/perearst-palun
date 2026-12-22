@@ -65,11 +65,13 @@ jobs:
       - name: Install packages
         run: npm ci
       # --with-deps teeb apt-get update'i; masina Microsofti paketiallikas vastab vahel 403 ja kogu paigaldus kukub.
-      # Brauserid seda ei vaja: allikas eemaldatakse ja muude tõrgete korral proovitakse veel kord.
+      # Brauserid seda ei vaja: allikas eemaldatakse. Paigaldus võtab tavaliselt alla minuti, aga jääb vahel rippuma:
+      # katse katkestatakse 3 minuti pärast ja proovitakse uuesti.
       - name: Install browser
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
-          npx playwright install --with-deps chromium || (sleep 30 && npx playwright install --with-deps chromium)
+          install() { timeout -k 10 "$1" npx playwright install --with-deps chromium; }
+          install 180 || (sudo pkill apt-get || true; sleep 15; install 180) || (sudo pkill apt-get || true; sleep 30; install 180)
       - name: Smoke test
         run: npm run test:smoke
 
@@ -87,7 +89,7 @@ jobs:
   # brauser) kolme telefoni kujuga, jagatud 16 masina vahel (LAYOUT_SHARD). Kõik kujud WebKitis: checks.yml.
   layout:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -109,11 +111,13 @@ jobs:
       - name: Install packages
         run: npm ci
       # --with-deps teeb apt-get update'i; masina Microsofti paketiallikas vastab vahel 403 ja kogu paigaldus kukub.
-      # Brauserid seda ei vaja: allikas eemaldatakse ja muude tõrgete korral proovitakse veel kord.
+      # Brauserid seda ei vaja: allikas eemaldatakse. Paigaldus võtab tavaliselt alla minuti, aga jääb vahel rippuma:
+      # katse katkestatakse 3 minuti pärast ja proovitakse uuesti.
       - name: Install browser
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
-          npx playwright install --with-deps ${{ matrix.browser }} || (sleep 30 && npx playwright install --with-deps ${{ matrix.browser }})
+          install() { timeout -k 10 "$1" npx playwright install --with-deps ${{ matrix.browser }}; }
+          install 180 || (sudo pkill apt-get || true; sleep 15; install 180) || (sudo pkill apt-get || true; sleep 30; install 180)
       - name: Layout checks
         run: npm run test:layout
         env:

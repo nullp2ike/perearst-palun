@@ -29,10 +29,12 @@ jobs:
           cache: npm
       - run: npm ci
       # --with-deps teeb apt-get update'i; masina Microsofti paketiallikas vastab vahel 403 ja kogu paigaldus kukub.
-      # Brauserid seda ei vaja: allikas eemaldatakse ja muude tõrgete korral proovitakse veel kord.
+      # Brauserid seda ei vaja: allikas eemaldatakse. Paigaldus võtab tavaliselt alla minuti, aga jääb vahel rippuma:
+      # katse katkestatakse 3 minuti pärast ja proovitakse uuesti.
       - run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
-          npx playwright install --with-deps webkit || (sleep 30 && npx playwright install --with-deps webkit)
+          install() { timeout -k 10 "$1" npx playwright install --with-deps webkit; }
+          install 180 || (sudo pkill apt-get || true; sleep 15; install 180) || (sudo pkill apt-get || true; sleep 30; install 180)
       - run: npm run test:layout
         env:
           LAYOUT_BROWSER: webkit
