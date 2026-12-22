@@ -26,7 +26,7 @@ export const altEarly = {
   'a3.raigo.exam.stetoskoop.result': 'kopsud puhtad',
   'a3.raigo.exam.spaatel.result': 'kurk punane, mandlid kergelt paistes',
   'a3.raigo.followUps.0.question': 'Kaua te olete haige olnud?',
-  'a3.raigo.followUps.0.answer': 'Teisest päevast. Esimesel päeval ma veel lootsin.',
+  'a3.raigo.followUps.0.answer': 'Teist päeva. Esimesel ma veel lootsin.',
   'a3.raigo.followUps.1.question': 'Kas koerad on sel aastal sõbralikumad?',
   'a3.raigo.followUps.1.answer': 'Ei. Aga nüüd nad hoiavad eemale. Ma köhin neile vastu.',
   'a3.raigo.followUps.2.question': 'Kas kaarte ei võiks lihtsalt hiljem viia?',
@@ -132,7 +132,7 @@ export const altEarly = {
 
   'a9.kaidi.wants': 'töövõimetusleht (kuni kolmekuningapäevani)',
   'a9.kaidi.lines.0.text': 'Tere. Mul on mingi üldine nõrkus. Kõik on raske. Isegi telefoni hoidmine.',
-  'a9.kaidi.lines.1.text': 'Pühad olid pikad. Seitse sorti salatit ja kolm sünnipäeva. Keha nagu ei taha enam tööle.',
+  'a9.kaidi.lines.1.text': 'Pühad olid pikad. Seitse sorti salatit ja kolm sünnipäeva. Keha nagu ei taha enam tööle minna.',
   'a9.kaidi.documents.1.reason': 'Üldine nõrkus',
   'a9.kaidi.exam.kraadiklaas.result': '36,6 °C',
   'a9.kaidi.exam.vererohk.result': '124/78 mmHg',

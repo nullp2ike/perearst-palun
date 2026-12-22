@@ -206,7 +206,7 @@ export const d14: Record<keyof typeof source, string> = {
   'd14.karmo.followUps.1.answer': 'At MegaClinic, in the shopping centre, next to the shoe shop. No doctor, a machine gave me the printout.',
   'd14.karmo.followUps.2.question': 'Why were you reading up on the internet?',
   'd14.karmo.followUps.2.answer': 'What do you mean, why? Everyone does! Are you saying I’m not allowed to? I’m writing that down.',
-  'd14.karmo.wrongReason': 'MegaClinic’s printout result isn’t in the health record, and you don’t start a 29-year-old man with no symptoms on a statin because of one printout → REFUSE. Tests are done at the next visit.',
+  'd14.karmo.wrongReason': 'The result on MegaClinic’s printout isn’t in the health record, and you don’t start a 29-year-old man with no symptoms on a statin because of one printout → REFUSE. Tests are done at the next visit.',
   'd14.karmo.reply.keeldu': 'Exercise and vegetables, then test again. OK. I’m writing it down. I’ll buy a step counter too.',
   'd14.karmo.reply.kinnita': 'Thank you! I’ll take two straight away. No, one. It says one.',
   'd14.raido.lines.0.text': 'Hello. My wife sent me. There’s a mole on my back that’s got bigger and darker in the last six months.',

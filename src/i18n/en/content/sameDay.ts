@@ -88,6 +88,6 @@ export const sameDay: Record<keyof typeof source, string> = {
   'vaba.exam.normal.0': '36.6 °C',
   'vaba.exam.normal.1': '36.8 °C',
   'vaba.exam.lungs': 'lungs clear',
-  'vaba.exam.throatRed': 'throat red, no coating',
+  'vaba.exam.throatRed': 'throat red, no patches',
   'vaba.exam.throatOk': 'throat normal',
 };

@@ -29,7 +29,7 @@ export const dilemmas = {
   'valik.maiepraam.ignore': 'Maie koputas, ootas ja läks siis proove võtma. Praam läks ilma temata.',
 
   'valik.aastalopp.topic': 'Aasta viimane tasuta terviseuuring ja kaks soovijat.',
-  'valik.aastalopp.text': 'Doktor, haigla andis meile aasta viimase tasuta südameuuringu koha. Homme kell üheksa. Üks on bussijuht, kelle isa suri neljakümne viieleselt. Ta ise on nelikümmend neli ja ei räägi millestki muust. Teine on kooliõpetaja, kes väsib trepil, aga ütleb kogu aeg, et ärge minu pärast muretsege. Näidud on mõlemal korras. Kelle ma kirja panen?',
+  'valik.aastalopp.text': 'Doktor, haigla andis meile aasta viimase tasuta südameuuringu koha. Homme kell üheksa. Üks on bussijuht, kelle isa suri neljakümne viie aastaselt. Ta ise on nelikümmend neli ega räägi millestki muust. Teine on kooliõpetaja, kes väsib trepil, aga ütleb kogu aeg, et ärge minu pärast muretsege. Näidud on mõlemal korras. Kelle ma kirja panen?',
   'valik.aastalopp.0.label': 'Bussijuht',
   'valik.aastalopp.0.reply': '„Ta hakkas naerma. Esimest korda vist. Õpetaja ütles, et muidugi, tema ootab."',
   'valik.aastalopp.0.later': 'Bussijuhi süda on täiesti terve. Ta tähistas sünnipäeva ette. Õpetaja puhkab nüüd trepil kaks korda ja ütleb ikka, et ärge muretsege.',
@@ -65,7 +65,7 @@ export const dilemmas = {
   'valik.koduvisiit.2.label': 'Mõlema juurde, õhtu läheb pikaks',
   'valik.koduvisiit.2.reply': '„Mõlemad. Panen teie autosse termose." Vaikus. „Ja sokid."',
   'valik.koduvisiit.2.later': 'Vanahärraga rääkisite kalapüügist ja beebi jäi sinu sülle magama. Koju jõudsid pärast südaööd. Keegi oli jätnud esikusse tule põlema.',
-  'valik.koduvisiit.ignore': 'Sa ei võtnud toru. Kell sai neli, läks pimedaks ja kumbagi külla ei jõudnud keegi.',
+  'valik.koduvisiit.ignore': 'Sa ei võtnud toru. Kell sai neli, läks pimedaks ja kummagi juurde ei jõudnud keegi.',
 
   'valik.voodikoht.topic': 'Haigla andis epideemia ajal ühe voodikoha kahe patsiendi peale.',
   'valik.voodikoht.text': 'Registratuurist. Haigla annab meile täna ühe voodikoha, teine vabaneb homme lõunaks. Kahel gripihaigel on täpselt samad näidud: mõlemad tohivad öö veel kodus olla, aga mõlemal oleks haiglas kindlam. Üks elab üksi, kolmkümmend kilomeetrit siit. Teine hooldab kodus liikumispuudega venda ja kardab teda nakatada. Kes läheb täna?',
@@ -76,7 +76,7 @@ export const dilemmas = {
   'valik.voodikoht.1.reply': '„Selge. Naabrinaine jääb venna juurde. Teisele helistan iga kahe tunni tagant."',
   'valik.voodikoht.1.later': 'Vend jäi terveks. Üksi elav patsient ei võtnud kell kaks öösel toru. Kiirabi sõitis kohale: ta magas, telefon oli külmkapis.',
   'valik.voodikoht.2.label': 'Helistan haiglasse, kuni leitakse teine koht',
-  'valik.voodikoht.2.reply': '„Olete liinil kolmandana, siis viiendana. Nad mängivad ootemuusikaks „Tiliseb, tiliseb aisakell"."',
+  'valik.voodikoht.2.reply': '„Olete liinil kolmandana, siis viiendana. Ootemuusikaks on neil ikka veel „Tiliseb, tiliseb aisakell"."',
   'valik.voodikoht.2.later': 'Teine koht leiti: koridoris, akna all. Haigla valvearst palus edasi öelda, et ta jätab su numbri meelde. Ta ei öelnud, milleks.',
   'valik.voodikoht.ignore': 'Voodikoht läks teisele praksisele. Mõlemad patsiendid olid öö kodus ja sina ei maganud ka.',
 

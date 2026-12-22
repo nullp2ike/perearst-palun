@@ -3,7 +3,7 @@ import type { et as source } from './et';
 export const en: Record<keyof typeof source, string> = {
   'elmar.digilugu': 'Type 2 diabetes, Metformin 500 mg',
   'elmar.d19.wants': 'diabetes prescription renewal',
-  'elmar.d19.lines.0': 'Hello. My Metformin’s running out. Write it and I’ll be off, the bus is in twenty minutes.',
+  'elmar.d19.lines.0': 'Hello. My metformin’s running out. Write it and I’ll be off, the bus is in twenty minutes.',
   'elmar.d19.lines.1': 'I’m not a sick man. I come here once a year, for that bit of paper.',
   'elmar.d19.drug': 'Metformin 500 mg',
   'elmar.d19.exam.vererohk': '134/82 mmHg',
@@ -21,7 +21,7 @@ export const en: Record<keyof typeof source, string> = {
   'elmar.d19.persuade.1.reply': 'Thanks, very encouraging. I’m 68, not 98. Write the prescription and I’ll go.',
   'elmar.d19.persuade.2.text': 'These doses are meant for you: you’re 68 and you have diabetes. If you get ill, you’ll take a hospital bed that someone else needs.',
   'elmar.d19.persuade.2.reply': 'Hm. Never looked at it that way. All right, if it’s meant for me, go ahead.',
-  'elmar.d19.wrongReason': 'Diabetes and Metformin are in the health record: the prescription renewal was allowed.',
+  'elmar.d19.wrongReason': 'Diabetes and metformin are in the health record: the prescription renewal was allowed.',
   'elmar.d19.reply.kinnita': 'Thank you. I’ll make the bus. The dog’s waiting.',
   'elmar.d19.reply.keeldu': 'No? Then I’ll come back. On the bus. Twenty minutes.',
   'elmar.d24.maie': 'Elmar Vahtra, the gentleman who always has a bus to catch. A neighbour drove him in. He didn’t say a word about the bus.',

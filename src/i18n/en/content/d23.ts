@@ -2,7 +2,7 @@
 // Day 23: one-off patients, memo, newspaper, calls.
 import type { d23 as source } from '../../et/content/d23';
 export const d23: Record<keyof typeof source, string> = {
-  'd23.rules.1': 'Fever lasting more than 5 days after flu, or a fever that comes back after recovery → suspected pneumonia → REFERRAL (X-ray), diagnosis “Pneumonia”. Check the health record for when the illness started.',
+  'd23.rules.1': 'Flu with a fever for more than 5 days, or a fever that comes back after recovery → suspected pneumonia → REFERRAL (X-ray), diagnosis “Pneumonia”. Check the health record for when the illness started.',
   'd23.rules.2': 'No sick note extension if the fever has passed and the readings are normal → REFUSE.',
   'd23.weekday': 'Wednesday',
   'd23.newspaper.masthead': 'DAILY PLUS',
@@ -13,7 +13,7 @@ export const d23: Record<keyof typeof source, string> = {
   'd23.newspaper.side.2': 'Labour Inspectorate: we will investigate. When? “After the epidemic.”',
   'd23.newspaper.side.3': 'Weather: thaw. Everything is wet. Noses included.',
   'd23.memoTitle': 'Health Board · Flu complications',
-  'd23.memo.0': 'Ordinary flu lasts 3–5 days with a fever. If the fever lasts longer, or comes back after recovery, it may be pneumonia.',
+  'd23.memo.0': 'With ordinary flu the fever lasts 3–5 days. If it lasts longer, or comes back after recovery, it may be pneumonia.',
   'd23.memo.1': 'Check the health record for when the illness started (a previous sick note or a phone consultation).',
   'd23.memo.2': 'If in doubt → REFERRAL (X-ray). If SpO₂ is below 92% → still AMBULANCE.',
   'd23.jaan.wants': 'sick note',
@@ -158,7 +158,7 @@ export const d23: Record<keyof typeof source, string> = {
   'd23.onne.followUps.1.question': 'How do you sleep?',
   'd23.onne.followUps.1.answer': 'On three pillows. With one I run short of air. Soon I’ll be sleeping sitting up, like on a train.',
   'd23.onne.followUps.2.question': 'What kind of shoes are they?',
-  'd23.onne.followUps.2.answer': 'Italian, from the sale. I gave them to my daughter. She was suspiciously ready to take them.',
+  'd23.onne.followUps.2.answer': 'Italian, from the sale. I gave them to my daughter. She took them suspiciously fast.',
   'd23.onne.wrongReason': 'Swollen feet, breathless on the stairs and sleeping on three pillows: suspected heart failure. A blood test comes first (NT-proBNP) → REFERRAL. Water tablets alone won’t find the cause.',
   'd23.onne.reply.saatekiri': 'My heart? And I blamed Italy. I’ll go for the blood test, in my slippers.',
   'd23.onne.reply.kinnita': 'Thank you! I’ll ask my daughter for the shoes back.',
@@ -185,7 +185,7 @@ export const d23: Record<keyof typeof source, string> = {
   'd23.jaanika.followUps.1.question': 'Does anything ever get in the way of daily life?',
   'd23.jaanika.followUps.1.answer': 'Once a month my hand goes numb, just before a headache. My son asked why I’d dropped his sandwich.',
   'd23.jaanika.followUps.2.question': 'What car do you drive?',
-  'd23.jaanika.followUps.2.answer': 'An estate. There’s a biscuit on the back seat that’s older than my youngest.',
+  'd23.jaanika.followUps.2.answer': 'An estate car. There’s a biscuit on the back seat that’s older than my youngest.',
   'd23.jaanika.wrongReason': 'Zigzags and a numb hand before the headache: migraine with aura. A pill with oestrogen then raises the risk of a stroke → REFUSE. A method without oestrogen, such as a coil, is safe.',
   'd23.jaanika.reply.kinnita': 'Thank you! Three really is plenty.',
   'd23.jaanika.reply.keeldu': 'A stroke? From the pill? …All right, a coil, then. That won’t need a car seat either.',

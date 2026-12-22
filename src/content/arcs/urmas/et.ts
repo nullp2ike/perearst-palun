@@ -23,7 +23,7 @@ export const et = {
   'urmas.fate1': 'Urmas palus üht päeva lehte. Ta suri samal õhtul kodus diivanil. Tema naine kirjutas Tervisekassale kaebuse.',
   'urmas.fate2': 'Urmas Kivi elab. Ta alustas lõpuks kolesteroolirohuga ja kõnnib iga päev viis kilomeetrit. „Tüli tegemine päästis mu elu," ütleb ta.',
   'urmas.note_paastetud': 'Haiglast helistati: Urmas Kivi infarkt avastati õigel ajal. Ta jääb ellu. Tema naine tõi kabineti ukse taha lilled.',
-  'urmas.note_suri': 'Õhtul helistati haiglast: Urmas Kivi toodi kiirabiga sisse liiga hilja. Infarkt. Ta palus ju ainult üht päeva lehte.',
+  'urmas.note_suri': 'Kiirabi helistas õhtul: Urmas Kivi leiti kodust diivanilt. Abi jäi hiljaks. Infarkt. Ta palus ju ainult üht päeva lehte.',
   'urmas.d9.maie': 'Urmas Kivi. Ta kõndis siia. Viis kilomeetrit. Lumes.',
   'urmas.d9.wants': 'kolesteroolirohu pikendus',
   'urmas.d9.lines.0.text': 'Tere, doktor. Mina jälle. Elus. Tänu teile ja sellele tülile, mida ma ei tahtnud teha.',
@@ -71,7 +71,7 @@ export const et = {
   'urmas.d26.followUps.2.question': 'Kas räägite sellest naisega?',
   'urmas.d26.followUps.2.answer': 'Tema rääkis minuga. Ma kuulasin. See oli esimene kord kolmekümne aasta jooksul.',
   'urmas.d26.wrongReason': 'EEK-2 depressiooni skoor 16 on üle 12 — infarktijärgne depressioon vajab lehte ja ravi.',
-  'urmas.d26.reply.kinnita': 'Aitäh. Te päästsite mu südame ja nüüd… noh. Nüüd ülejäänud minu.',
+  'urmas.d26.reply.kinnita': 'Aitäh. Te päästsite mu südame ja nüüd… noh. Nüüd kõik ülejäänu ka.',
   'urmas.d26.reply.keeldu': 'Selge. Süda on korras, järelikult olen mina ka. Nii see vist käib.',
   'urmas.fate3': 'Urmas Kivi elab ja kõnnib iga päev viis kilomeetrit. Kevadel hakkas ta käima ka psühholoogi juures. „Süda oli kergem parandada," ütleb ta. „Aga ka teine sai korda."',
 };

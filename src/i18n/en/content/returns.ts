@@ -16,7 +16,7 @@ export const returns: Record<keyof typeof source, string> = {
   'jalg.rein.fu.1.a': 'When I breathe in. Breathing out is quite pleasant.',
   'jalg.rein.fu.2.q': 'What did you take for the cough?',
   'jalg.rein.fu.2.a': 'Cough drops. Three packets. The packets ran out before the cough did.',
-  'jalg.rein.wrong': 'The fever came back, breathing in hurts and there are crackles in the lung: the pneumonia has got worse → REFER for an X-ray. A painkiller would have hidden it a second time.',
+  'jalg.rein.wrong': 'The fever came back, breathing in hurts and there are crackles in the lung: the pneumonia has got worse → REFERRAL for an X-ray. A painkiller would have hidden it a second time.',
   'jalg.rein.reply.hea': 'So it’s the X-ray after all. We could have done it straight away, but then I’d have no story to tell.',
   'jalg.rein.reply.kinnita': 'Thanks. If this doesn’t help either, I’ll come a third time. It’s warm in here.',
 
@@ -55,7 +55,7 @@ export const returns: Record<keyof typeof source, string> = {
   'jalg.silver.fu.1.a': 'I am. Tea is the only one that’s stayed with me.',
   'jalg.silver.fu.2.q': 'What does your wife think?',
   'jalg.silver.fu.2.a': 'She sighs from the other room now. It carries well through the wall.',
-  'jalg.silver.wrong': 'Diarrhoea after an antibiotic, with a fever and blood: a dangerous bacterium (Clostridioides difficile) may have taken over the gut → REFER (stool test). Another antibiotic on a guess can make it worse.',
+  'jalg.silver.wrong': 'Diarrhoea after an antibiotic, with a fever and blood: a dangerous bacterium (Clostridioides difficile) may have taken over the gut → REFERRAL (stool test). Another antibiotic on a guess can make it worse.',
   'jalg.silver.reply.hea': 'A sample? There’ll be no shortage of that.',
   'jalg.silver.reply.kinnita': 'Thank you! This time it’s bound to work. Where’s your toilet?',
 
@@ -79,7 +79,7 @@ export const returns: Record<keyof typeof source, string> = {
 
   'jalg.koit.wants': 'stronger sleeping pills',
   'jalg.koit.line.0': 'Hello. The sleeping pills work. Yesterday I slept in a ditch.',
-  'jalg.koit.line.1': 'So was the car. Nobody was hurt except a fence. Give me something stronger, so I get it all done at night and it doesn’t hit me in the day.',
+  'jalg.koit.line.1': 'So was the car. Nobody was hurt except a fence. Give me something stronger, so I get all my sleeping done at night and it doesn’t hit me in the day.',
   'jalg.koit.paper': 'Zolpidem, higher dose',
   'jalg.koit.reason': 'Tiredness',
   'jalg.koit.record': 'Prescription: Zolpidem 10 mg, 30 tablets (prescribed by you)',
@@ -92,7 +92,7 @@ export const returns: Record<keyof typeof source, string> = {
   'jalg.koit.fu.1.a': 'No, I take the bus. Today I slept to the end of the line and back.',
   'jalg.koit.fu.2.q': 'Whose fence was it?',
   'jalg.koit.fu.2.a': 'My neighbour’s. He was asleep at the time as well, so we’re even.',
-  'jalg.koit.wrong': 'His breathing pauses have got longer and he fell asleep at the wheel: suspected sleep apnoea → REFER for a sleep study. The sleeping pills made it worse.',
+  'jalg.koit.wrong': 'His breathing pauses have got longer and he fell asleep at the wheel: suspected sleep apnoea → REFERRAL for a sleep study. The sleeping pills made it worse.',
   'jalg.koit.reply.hea': 'A sleep study? Good. Nobody measured anything in the ditch.',
   'jalg.koit.reply.kinnita': 'Thank you! I’ll tell my neighbour not to mend the fence just yet.',
 
@@ -176,7 +176,7 @@ export const returns: Record<keyof typeof source, string> = {
   'kaja.lihtne.keeldu': 'No? But last time… My department will be disappointed.',
   'kaja.jutt.aitas.0': '{name} is my neighbour and sings your praises over the fence.',
   'kaja.jutt.aitas.1': '{name} recommended you, and never recommends anything, not even a good mushroom spot.',
-  'kaja.jutt.keeldus.0': '{name} warned me that nobody gets anything out of you for nothing. I’ll try anyway.',
+  'kaja.jutt.keeldus.0': '{name} warned me that you don’t hand things out just for the asking. I’ll try anyway.',
   'kaja.jutt.keeldus.1': '{name} said you’re strict. My dentist is worse, so here goes.',
   'kaja.jutt.eksis.0': '{name} isn’t happy with you and says so in the sauna. I wanted to see for myself.',
   'kaja.jutt.eksis.1': '{name} told me to try someone else. But you’re closer.',

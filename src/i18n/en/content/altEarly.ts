@@ -27,7 +27,7 @@ export const altEarly: Record<keyof typeof source, string> = {
   'a3.raigo.exam.stetoskoop.result': 'lungs clear',
   'a3.raigo.exam.spaatel.result': 'red throat, tonsils slightly swollen',
   'a3.raigo.followUps.0.question': 'How long have you been ill?',
-  'a3.raigo.followUps.0.answer': 'Since the second day. On the first day I was still hoping.',
+  'a3.raigo.followUps.0.answer': 'This is day two. On day one I was still hoping.',
   'a3.raigo.followUps.1.question': 'Are the dogs any friendlier this year?',
   'a3.raigo.followUps.1.answer': 'No. But they keep their distance now. I cough back at them.',
   'a3.raigo.followUps.2.question': 'Couldn’t the cards just go out later?',
@@ -52,7 +52,7 @@ export const altEarly: Record<keyof typeof source, string> = {
   'a4.brigitta.followUps.2.question': 'What else did the salon recommend?',
   'a4.brigitta.followUps.2.answer': 'Lip fillers, eyebrow tattooing and their loyalty card. The card is gold.',
   'a4.brigitta.wrongReason': 'A cosmetic procedure is no grounds for a Health Insurance Fund referral.',
-  'a4.brigitta.reply.keeldu': 'Right. I’m off to the salon, then. At least they tell me I’m beautiful. Invoice attached.',
+  'a4.brigitta.reply.keeldu': 'Right. I’m off to the salon, then. At least they tell me I’m beautiful. For a fee.',
 
   'a5.runno.wants': 'referral (salt cave)',
   'a5.runno.lines.0.text': 'Afternoon. I’ve got Christmas stress. My wife wants three kinds of blood sausage and my mother-in-law is coming for a week.',

@@ -18,6 +18,6 @@ describe('kõned õhtuses logis', () => {
     ses.answer(call, 1);
     const line = ses.finish().log.find((l) => l.startsWith('📞'))!;
     expect(line).toContain(call.topic);
-    expect(line).toContain('Sinu vastus: „Saada infot meilile."');
+    expect(line).toContain('Sinu vastus: „Saada info meilile."');
   });
 });

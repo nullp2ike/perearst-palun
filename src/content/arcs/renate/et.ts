@@ -16,7 +16,7 @@ export const et = {
   'renate.d2.followUps.1.answer': 'Te uurite mu ehteid? Kas see on läbivaatus või läbiotsimine? Ma tean, kuhu sellistest arstidest kirjutatakse.',
   'renate.d2.followUps.2.question': 'Kus te haigena olles olite?',
   'renate.d2.followUps.2.answer': 'Kodus! Noh… kodus selles mõttes, et toas. Hotellitoas. Hotell on ju ka nagu kodu.',
-  'renate.d2.reply_keeldu': 'Super. Siis kirjutan palgata puhkuse. Ülemus saab nüüd teada, et ma ei olnud haige. Ta oleks muidu ka teada saanud.',
+  'renate.d2.reply_keeldu': 'Super. Siis kirjutan palgata puhkuse avalduse. Ülemus saab nüüd teada, et ma ei olnud haige. Ta oleks muidu ka teada saanud.',
   'renate.d2.reply_kinnita': 'Aitäh, doktor! Ülemus ei saa kunagi teada.',
   'renate.call_d4.caller': 'Logistikafirma personalijuht',
   'renate.call_d4.topic': 'Logistikafirma personalijuht teatas, et Renate Sepp oli töövõimetuslehe ajal Tenerifel.',
@@ -27,6 +27,6 @@ export const et = {
   'renate.call_d4.opt2_reply': 'Palun vaadake. Meie raamatupidaja juba vaatas.',
   'renate.call_d4.ignore': 'Renate Sepa tööandja helistas. Vastamata — aga Tervisekassa sai nende kirja kätte.',
   'renate.fate1': 'Renatele tagantjärele antud haigusleht ja Tenerife pildid jõudsid Tervisekassasse. Tööandja nõudis haigushüvitise tagasi, Tervisekassa küsis sinult seletuskirja. Renate küsib nüüd, kas saaks ka jaanuari eest.',
-  'renate.fate2': 'Renate võttis kolm päeva palgata puhkust ja tunnistas ülemusele Tenerife üles. Ülemus naeris ja andis järgmiseks reisiks soovituse: „Osta tühistamiskindlustus."',
+  'renate.fate2': 'Renate võttis kolm päeva palgata puhkust ja tunnistas ülemusele Tenerife üles. Ülemus naeris ja andis järgmiseks reisiks nõu: „Osta reisitõrkekindlustus."',
   'renate.fate3': 'Renate vormistas eelmise nädala palgata puhkuseks. Päevitus kulus maha, ülemuse kahtlus mitte.',
 };

@@ -27,7 +27,7 @@ export const d7: Record<keyof typeof source, string> = {
   'd7.heino.documents.1.fields.1.label': 'Category',
   'd7.heino.documents.1.fields.1.value': 'B',
   'd7.heino.documents.1.title': 'Driver’s medical certificate application',
-  'd7.heino.digilugu.0.text': 'Blood pressure 148/88, continue Enalapril',
+  'd7.heino.digilugu.0.text': 'Blood pressure 148/88, continue enalapril',
   'd7.heino.exam.nagemine.result': '0.6 (with glasses)',
   'd7.heino.exam.vererohk.result': '150/90 mmHg',
   'd7.heino.exam.stetoskoop.result': 'heart rhythm regular',

@@ -175,7 +175,7 @@ export const d11: Record<keyof typeof source, string> = {
   'd11.silver.followUps.1.question': 'Do drinks stay down?',
   'd11.silver.followUps.1.answer': 'They do. The tea goes down and does whatever it does there, but it doesn’t come back up.',
   'd11.silver.followUps.2.question': 'What does your wife think, apart from sighing?',
-  'd11.silver.followUps.2.answer': 'That I ate the New Year’s salad four days into January. She’s right.',
+  'd11.silver.followUps.2.answer': 'That I shouldn’t have finished off the New Year’s salad. She’s right.',
   'd11.silver.wrongReason': 'Third day of diarrhoea, no blood, no fever and drinks stay down: it passes by itself and an antibiotic won’t help.',
   'd11.silver.reply.kinnita': 'Thank you! I’ll go straight to the pharmacy. If they haven’t got a toilet, a little later.',
   'd11.silver.reply.keeldu': 'All right. Tea and the sofa, then. The path’s there already.',

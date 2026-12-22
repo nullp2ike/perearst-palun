@@ -14,7 +14,7 @@ export const et = {
   'leo.d13.followUps.1.answer': 'Ei. Ainult siis, kui uudiseid vaatan.',
   'leo.d13.followUps.2.question': 'Kas te võtate rohtu iga päev?',
   'leo.d13.followUps.2.answer': 'Iga hommik, kohvi kõrvale. Kohv on tähtsam, aga rohi ka.',
-  'leo.d13.worry': 'Ei, aitäh. Mullu tegin selle süsti ja nelja päeva pärast olin gripis. Vaktsiin andis mulle gripi. Rohkem ma seda ei taha.',
+  'leo.d13.worry': 'Ei, aitäh. Mullu tegin selle süsti ja nelja päeva pärast olin gripis. Sain vaktsiinist gripi. Rohkem ma seda ei taha.',
   'leo.d13.persuade.0.text': 'See on müüt. Vaktsiin ei tee kedagi haigeks, ärge lugege internetti.',
   'leo.d13.persuade.0.reply': 'Ma ei loe internetti. Ma olin haige, ma ei mõelnud seda välja. Ärge tehke minust lolli.',
   'leo.d13.persuade.1.text': 'Vaktsiinis ei ole elusat viirust, see ei saa grippi tekitada. Kaitse tekib kahe nädalaga: te nakatusite enne, kui see jõudis mõjuda.',

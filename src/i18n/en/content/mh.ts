@@ -36,7 +36,7 @@ export const mh: Record<keyof typeof source, string> = {
   'mh.soomishaire.title': 'Eating disorders',
   'mh.soomishaire.what': 'In an eating disorder, the way a person sees their body and their everyday eating are seriously disturbed. The most common are anorexia, bulimia and binge eating disorder. They are serious illnesses that can damage the heart and other organs.',
   'mh.soomishaire.signs': 'Rapid weight loss, skipping meals, excessive exercise, hiding eating, vomiting after meals, a slow pulse, feeling cold, periods stopping.',
-  'mh.soomishaire.help': 'The earlier treatment starts, the better. A family doctor checks the person’s physical health and refers the person to a psychiatrist who treats eating disorders. If it is someone close to you: talk calmly about your concern, not about weight and food.',
+  'mh.soomishaire.help': 'The earlier treatment starts, the better. A family doctor checks the person’s physical health and refers them to a psychiatrist who treats eating disorders. If it is someone close to you: talk calmly about your concern, not about weight and food.',
   'mh.enesevigastamine.title': 'Self-harm',
   'mh.enesevigastamine.what': 'Self-harm means deliberately hurting yourself, often to relieve inner tension. In Estonia, about one schoolchild in three has harmed themselves at least once. It is not “attention-seeking” but a sign that someone is struggling.',
   'mh.enesevigastamine.signs': 'Unexplained cuts or scars, long sleeves even in warm weather, withdrawing from others. Self-harm is not the same as a suicide attempt, but the two can go together: ask directly and calmly.',

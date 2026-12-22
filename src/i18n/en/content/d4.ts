@@ -58,7 +58,7 @@ export const d4: Record<keyof typeof source, string> = {
   'd4.gert.lines.1.text': 'It says “Kätlin forever”. Kätlin moved to Finland. Forever.',
   'd4.gert.documents.1.to': 'Dermatologist',
   'd4.gert.documents.1.reason': 'Tattoo removal (emotional)',
-  'd4.gert.digilugu.0.text': 'Visit: arm inflammation after tattooing',
+  'd4.gert.digilugu.0.text': 'Visit: inflamed arm after a tattoo',
   'd4.gert.exam.kraadiklaas.result': '36.8 °C',
   'd4.gert.exam.stetoskoop.result': 'normal; heart broken (not medically)',
   'd4.gert.exam.vererohk.result': '125/80 mmHg',

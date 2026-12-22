@@ -90,6 +90,6 @@ export const sameDay = {
   'vaba.exam.normal.0': '36,6 °C',
   'vaba.exam.normal.1': '36,8 °C',
   'vaba.exam.lungs': 'kopsud puhtad',
-  'vaba.exam.throatRed': 'kurk punane, katteid pole',
+  'vaba.exam.throatRed': 'kurk punane, kattu ei ole',
   'vaba.exam.throatOk': 'kurk normaalne',
 };

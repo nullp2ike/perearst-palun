@@ -5,7 +5,7 @@ export const en: Record<keyof typeof source, string> = {
   'renate.d2.line1': 'Hello. I was ill for three days last week. Didn’t manage to see a doctor.',
   'renate.d2.line2': 'I’m completely fine today! But my boss wants a piece of paper.',
   'renate.d2.line2_fact': 'Patient: “I’m fine today”',
-  'renate.d2.line3': '*fresh tan on her face, a hotel wristband on her arm*',
+  'renate.d2.line3': '*fresh tan on her face, hotel wristband still on*',
   'renate.d2.doc2_reason': 'Fever (passed)',
   'renate.d2.dl1': 'Visit: vaccination (travel)',
   'renate.d2.q1': 'The note would start on 7 December. I didn’t see you ill then.',
