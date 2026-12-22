@@ -29,7 +29,7 @@ describe('lauastseen', () => {
     s.day = 3;
     const day = DAYS[2];
     const call = day.calls.find((c) => c.options.some((o) => o.endsDay))!;
-    const done = runDesk(root, s, day, () => 1);
+    const done = runDesk(root, s, { ...day, calls: [call] }, () => 1);
     $('.btn-next')!.click();
     wait(1900);
     const waiting = day.patients.filter((p) => !isStandby(p)).length; // laua taga istuja + ootesaal (vaba aja ootajad saavad karistuseta uue aja)

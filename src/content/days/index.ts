@@ -1,6 +1,7 @@
 import { ARCS } from '../arcs';
 import { ALTERNATES } from '../alternates';
 import { allCases } from '../../rules/alternates';
+import { dilemmaCalls } from '../dilemmas';
 import { parseEcho, toldBy } from '../echo';
 import { withStartDates } from '../helpers';
 import { messageCase, parseMessageId } from '../messages';
@@ -45,7 +46,7 @@ function withArcs(day: DayContent): DayContent {
     .filter((v) => v.day === day.day)
     .sort((a, b) => (a.slot ?? Infinity) - (b.slot ?? Infinity))
     .forEach((v) => patients.splice(Math.min(v.slot ?? Infinity, patients.length), 0, v));
-  const calls = [...day.calls, ...ARCS.flatMap((a) => a.calls ?? []).filter((c) => c.day === day.day)];
+  const calls = [...day.calls, ...ARCS.flatMap((a) => a.calls ?? []).filter((c) => c.day === day.day), ...dilemmaCalls(day.day)];
   return { ...day, patients, calls, ...(ALTERNATES[day.day]?.length ? { alternates: ALTERNATES[day.day] } : {}) };
 }
 

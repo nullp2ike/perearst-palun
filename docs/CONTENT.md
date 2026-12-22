@@ -419,13 +419,22 @@ On day 17 MegaKliinik offers Maie a job. With high trust she tells the doctor on
 
 Paid services: a health certificate (the gun-licence certificate from day 18) earns 15 € through `onCorrect: { money: 15 }` when the decision is right.
 
-## Special days (days 9, 14 and 18)
+## Special days (days 9, 11, 14 and 18)
 A day can set `twist` in its `DayContent`. Each special day changes one familiar thing at the desk; the morning memo explains it in a box (`.memo-twist`), the top bar shows a badge (icon only on crowded days), and the numbers are `TWIST` in `src/rules/twist.ts`.
 - `elekter` (day 9): power cut until 12:00. The health record is down; the doctor can fetch the seated patient's paper file from the archive (6 min, once per patient, not for messages). The paper file shows the entries but not insurance. At 12:00 `advance()` sends a `power` event (even while the phone rings), the desk lights up and the record works again. Discrepancies that use record facts only count once the doctor has seen the record (`recordVisible`).
 - `ode_haige` (day 14): Maie is off sick and an agency nurse covers. It reuses the agency-nurse behaviour (`nurseAway`): no nurse hints, the phone interpreter, the agency texts. Giving a waiting patient a new appointment takes twice as long (walk-in decisions and measurements take their usual time), the agency charges 20 € (its own ledger line, `agencyFee`) and the day adds +2 burnout. The sick day must stay before day 17, when Maie can leave for MegaKliinik. It is deliberately light: the best simulated player finishes day 14 just before 16:00, and anything that makes the day run late costs an evening hour and tips the activist into the burned-out ending (`tests/balance.test.ts` checks that the clean win stays reachable).
 - `kontroll` (day 18): a Tervisekassa inspector sits in the room. Every visit mistake costs 20 € from the first one (no free warnings) and adds +5 audit risk; a day without a single visit mistake lowers audit risk by 15. Wrong answers to messages stay warnings.
+- `resident` (day 11): Ats, a trainee doctor, sits in the corner and proposes a stamp with a reason for every visitor (`src/content/resident.ts`, texts `resident.<case id>`). About half are wrong, always the way a beginner slips: trusts a clinic printout, forgets whose list the patient is on, follows the list rule when a life is at risk. His reason must sound equally sure when he is wrong and never point at the check. Drop-ins and rebooked patients get a seeded guess. Only his stamp counts, not the diagnosis. Each corrected mistake gives -2 burnout (at most three), each signed one adds +4 audit risk on top of the normal mistake. A new patient on day 11 needs a line in `RESIDENT`; `tests/dilemma.test.ts` checks it.
 
 A new special day needs: the value in `Twist`, its rules in `session.ts`, a `twist.<id>.*` text set in both `ui.ts` files, a line in `twistText` (`src/scenes/morning.ts`) and in `TWIST_SUMMARY` (`src/report/main.ts`), and a day in `tests/layout/screens.layout.ts`.
+
+## A hard choice every week
+`src/content/dilemmas.ts` holds one dilemma per game week, delivered as a phone call marked `dilemma: true` (the window says there is no right answer). Rules:
+- Three options: help one, help the other, or help both and pay for it yourself (burnout or money). None is a mistake, none is fined, and the first two cost about the same.
+- Both sides are medically safe to wait: never make the player choose who gets hurt.
+- Every option has a `later` text, shown in the evening two days later (`DILEMMA_LATER`). It tells what happened to both sides, so there is always something to be glad about and something to regret.
+- Keep the effects small and the call short (3 minutes): the first version added a few points of burnout per week and tipped the best player into the burned-out ending. Run `tests/balance.test.ts` after any change.
+- From day 17 Maie may have left, so the front desk calls instead (`from: 'laud'`).
 
 ## Viral infections and flu
 - **`terve` (healthy, a simulant) is always KEELDU.** The diagnosis picker opens only after an approving stamp, and it doesn't offer `terve`: approving a healthy person is wrong whatever the diagnosis.

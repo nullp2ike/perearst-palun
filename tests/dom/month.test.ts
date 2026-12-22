@@ -17,7 +17,7 @@ describe('kuu graafik lõpuekraanil', () => {
     expect(root.querySelectorAll('.mc-limit')).toHaveLength(3);
     expect(root.querySelectorAll('.mc-worst li')).toHaveLength(3);
     expect(root.querySelectorAll('.mc-num-dot')).toHaveLength(3);
-    expect(root.querySelectorAll('.mc-band-twist').length).toBe(3 * 3);
+    expect(root.querySelectorAll('.mc-band-twist').length).toBe(3 * 4);
     expect(root.querySelector('.mc-row[data-key="money"] .mc-head b')!.textContent).toContain(fmtMoney(s.money));
   });
 

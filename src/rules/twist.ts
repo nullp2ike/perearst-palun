@@ -8,6 +8,7 @@ import { NURSE } from './economy';
  *   kauem ning päev maksab rohkem ja väsitab rohkem.
  * - `kontroll`: Tervisekassa kontrollija istub toas: iga vastuvõtu viga maksab kohe trahvi ja tõstab auditiriski,
  *   puhas päev alandab seda.
+ * - `resident`: arst-resident ütleb iga vastuvõtule tulnu kohta oma otsuse, umbes pooled on valed (content/resident.ts).
  */
 export const TWIST = {
   /** Elekter tuleb tagasi kell 12:00 (mänguminut 240). */
@@ -26,9 +27,14 @@ export const TWIST = {
   inspectorRisk: 5,
   /** Päev ilma ühegi vastuvõtu veata: auditirisk langeb. */
   cleanAudit: -15,
+  /** Resident: iga parandatud viga vähendab läbipõlemist (õpetamine annab jõudu), kuni `residentMax` korda. */
+  residentCalm: -2,
+  residentMax: 3,
+  /** Iga kinnitatud residendi viga tõstab auditiriski: all on sinu nimi. */
+  residentRisk: 4,
 } as const;
 
-export const TWISTS: Twist[] = ['elekter', 'ode_haige', 'kontroll'];
+export const TWISTS: Twist[] = ['elekter', 'ode_haige', 'kontroll', 'resident'];
 
 /** Teemärgi ikoon. */
-export const TWIST_ICON: Record<Twist, string> = { elekter: '⚡', ode_haige: '🤒', kontroll: '🕵️' };
+export const TWIST_ICON: Record<Twist, string> = { elekter: '⚡', ode_haige: '🤒', kontroll: '🕵️', resident: '🎓' };

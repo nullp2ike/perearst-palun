@@ -168,6 +168,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .line-arst { color: var(--blue); }
 .line-süsteem { color: #555; font-style: italic; }
 .line-maie { color: var(--green-d); }
+.line-resident { color: #7a4b12; }
 .line .tr { display: none; color: #4a5a52; font-size: .93em; border-left: 2px solid var(--green-l); padding-left: 7px; margin-top: 1px; }
 .dialog.translated .tr, .line.tr-show .tr { display: block; }
 .btn-translate, .btn-maie { display: block; width: 100%; text-align: left; font-size: 13px; padding: 6px 10px; margin: 2px 0 6px; background: var(--paper); border: 1px solid var(--green-l); font-weight: 600; }
@@ -1162,6 +1163,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .memo-twist.tw-kontroll .mt-kicker { color: var(--red); }
 .memo-twist.tw-ode_haige { background: #e8f1ec; border-color: var(--green); }
 .memo-twist.tw-ode_haige .mt-kicker { color: var(--green-d); }
+.memo-twist.tw-resident { background: #e9eefb; border-color: var(--blue); }
+.memo-twist.tw-resident .mt-kicker { color: var(--blue); }
+.call-dilemma { margin: 4px 0 0; font-weight: 800; font-size: 13px; color: #9a6a12; }
 .tb-twist { background: #0000002e; border-radius: 6px; padding: 2px 8px; white-space: nowrap; cursor: pointer; }
 .tb-twist.tw-elekter { color: #ffe08a; }
 .tb-twist.tw-kontroll { background: #c4473a66; }

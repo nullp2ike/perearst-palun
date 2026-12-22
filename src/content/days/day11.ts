@@ -46,6 +46,7 @@ export const day11: DayContent = {
   rules: RULES_D11,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],
   tools: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel', 'nagemine'],
+  twist: 'resident',
   digilugu: true,
   diagnosis: true,
   diagnoses: ['terve', 'viirus', 'kopsupoletik', 'infarkt', 'kriis', 'pohjus_tundmatu'],

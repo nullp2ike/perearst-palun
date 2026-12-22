@@ -52,9 +52,9 @@ function sit(name: string, fn: () => Promise<void>, { cost = 1, heavy = false } 
 const BIG_TEXT_JS = `localStorage.setItem('perearst-palun-text', '1');`;
 
 /** Päevad, mille laud ja õhtu läbi käiakse: algus, PADI ja uus aeg, palju vahendeid ja templeid, vaimne tervis. */
-// 9, 14 ja 18 on erilised päevad (elektrikatkestus, Maie haige, kontrollija).
-const DESK_DAYS = [1, 5, 9, 12, 14, 16, 18, 22, 27];
-const MORNING_DAYS = [1, 9, 12, 14, 18, 27];
+// 9, 11, 14 ja 18 on erilised päevad (elektrikatkestus, resident, Maie haige, kontrollija).
+const DESK_DAYS = [1, 5, 9, 11, 12, 14, 16, 18, 22, 27];
+const MORNING_DAYS = [1, 9, 11, 12, 14, 18, 27];
 const EVENING_DAYS = [1, 5, 15, 22, 25];
 
 /**

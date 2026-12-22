@@ -26,7 +26,7 @@ const dayOf = (tw: string) => DAYS.find((d) => d.twist === tw)!;
 const quiet = (d: DayContent): DayContent => ({ ...d, calls: [], patients: d.patients.filter((p) => !p.walkIn && !p.remote) });
 
 describe('erilised päevad', () => {
-  it.each(['elekter', 'ode_haige', 'kontroll'])('hommikune teade selgitab päeva (%s)', (tw) => {
+  it.each(['elekter', 'ode_haige', 'kontroll', 'resident'])('hommikune teade selgitab päeva (%s)', (tw) => {
     const d = dayOf(tw);
     void runMorning(root, d);
     const box = $('.memo-twist')!;
@@ -111,8 +111,25 @@ describe('erilised päevad', () => {
       const s = newGame();
       s.day = d.day;
       runDesk(root, s, d, () => 1);
-      expect($('.inspector'), `päev ${d.day}`).toBeNull();
+      expect($('.inspector:not(.trainee)'), `päev ${d.day}`).toBeNull();
     }
+  });
+
+  it('resident Ats istub toas ainult oma päeval ja ütleb oma ettepaneku', () => {
+    for (const d of [dayOf('resident'), dayOf('kontroll')]) {
+      root.innerHTML = '';
+      runDesk(root, { ...newGame(), day: d.day }, quiet(d), () => 1);
+      expect(!!$('.trainee'), `päev ${d.day}`).toBe(d.twist === 'resident');
+    }
+    root.innerHTML = '';
+    const d = dayOf('resident');
+    runDesk(root, { ...newGame(), day: d.day }, { ...quiet(d), patients: d.patients.filter((p) => p.id === 'd11-sulo') }, () => 1);
+    $('.btn-next')!.click();
+    wait(5000);
+    expect($('.line-resident')!.textContent).toContain(t('resident.d11-sulo'));
+    $('.stamp-saatekiri')!.click();
+    wait(3000);
+    expect($('.dialog')!.textContent).toContain(t('twist.resident.overruled'));
   });
 
   it('elekter tagasi: tuled vilguvad, sein jääb hämaraks viimase süttimiseni', () => {

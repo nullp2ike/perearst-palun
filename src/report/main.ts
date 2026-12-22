@@ -24,6 +24,7 @@ import type { Effects, Language, PatientCase, PhoneCall, Stamp } from '../conten
 import { BANKRUPT_BELOW, BASE_FEE, BURNOUT_LIMIT, LIST_LOST_BELOW, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, EVENING_HOURS_BURNOUT, FUND, NURSE, QUALITY } from '../rules/economy';
 import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
 import { CALM_HINT, DIFFICULTY } from '../rules/difficulty';
+import { DILEMMA_LATER, dilemmaCalls, DILEMMAS } from '../content/dilemmas';
 import { ECHO } from '../rules/echo';
 import { RETURNS } from '../content/returns';
 import { SAME_DAY } from '../rules/sameDay';
@@ -51,6 +52,7 @@ import type { Twist } from '../content/types';
 const TWIST_SUMMARY: Record<Twist, string> = {
   elekter: `power cut until ${fmtClock(TWIST.powerBackAt)}: the health record is down and each patient's paper file takes ${TWIST.paperCard} min to fetch (no insurance check on paper); the room art is dark (dialog, papers and stamps stay bright) and at noon the lights flicker on three times with relay clicks and a hum, and a message says the power is back`,
   ode_haige: `Maie is off sick, an agency nurse covers: no nurse hints, phone interpreter, rescheduling a waiting patient takes ${TWIST.sickRescheduleFactor}× as long, the agency charges ${TWIST.agencyFee} € (own ledger line) and the day adds +${TWIST.sickBurnout} burnout`,
+  resident: `trainee doctor Ats has spoken to every visitor and proposes a stamp before you decide; his slips are ones a beginner makes (trusts a clinic printout, forgets to check whose list the patient is on, follows the list rule when a life is at risk). Drop-ins get a coin-flip proposal. Correcting a wrong proposal: ${TWIST.residentCalm} burnout each (up to ${TWIST.residentMax}); signing one: the normal mistake plus +${TWIST.residentRisk} audit risk`,
   kontroll: `Tervisekassa inspector in the room: every visit mistake costs ${TWIST.inspectorFine} € from the first one and adds +${TWIST.inspectorRisk} audit risk; a day without visit mistakes lowers audit risk by ${-TWIST.cleanAudit}. She is drawn in the corner of the room behind the patient (grey suit, glasses, clipboard) and writes after each fined mistake`,
 };
 import { simulate, STRATEGIES } from '../sim/simulate';
@@ -477,6 +479,10 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['Pick', 'the save\'s seed picks the original or the alternate, about half the games each, fixed per game, so a reload changes nothing'],
       ['Never swapped', 'story characters, walk-ins, messages, bribes, emergencies (except with another emergency), anyone with evidence or flags'],
     ]],
+    ['A hard choice every week', DILEMMAS.map((d) => {
+      const c = dilemmaCalls(d.day)[0];
+      return [`D${d.day} ${fmtClock(d.atMinute)}`, `${c.topic} ${c.options.map((o, i) => `${o.label}: ${Object.entries(d.effects[i]).map(([k, v]) => `${k} ${v > 0 ? '+' : ''}${v}`).join(', ')}`).join(' · ')}. No fine or mistake; the evening ${DILEMMA_LATER} days later tells what happened to both sides.`] as [string, string];
+    })],
     ['Patients who remember you', [
       ['Mistakes come back', RETURNS.map((r) => `${findCase(r.of)!.name}: D${caseDay(r.of)} ${r.after.map((s) => STAMP_LABEL[s]).join(' or ')} → D${r.day} ${STAMP_LABEL[r.correct]}`).join('; ')],
       ['Familiar faces', `on even days one everyday patient seen at least ${ECHO.after} days ago returns with a new sick-note request, half the time genuinely ill. They mention last time: helped, rightly refused, wrongly refused or let off too easily (their mood says nothing about today's right answer). They get the first free slot, or a booked one on days ${Object.keys(ECHO.booked).join(', ')}, when one ordinary patient waits for a free slot instead. A right decision for someone who left disappointed: +3 patients; refusing an ill patient a second time: −10.`],

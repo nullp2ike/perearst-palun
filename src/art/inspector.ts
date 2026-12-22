@@ -21,6 +21,13 @@ const clipboard = `<svg class="insp-board" viewBox="0 0 200 240" width="100%" he
   </g>
 </svg>`;
 
+/** Resident Ats (päev 11): sama nurk ja kaust, valge kittel. */
+export const RESIDENT_LOOK: Look = { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'salk', shirt: '#f3f6f7' };
+
+export function residentSvg(): string {
+  return `${patientSvg(RESIDENT_LOOK)}${clipboard}`;
+}
+
 export function inspectorSvg(): string {
   return `${patientSvg(INSPECTOR_LOOK)}${clipboard}`;
 }

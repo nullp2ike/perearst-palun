@@ -10,6 +10,7 @@ import type { Twist } from '../content/types';
 export function twistText(tw: Twist): string {
   if (tw === 'elekter') return t('twist.elekter.text', { min: TWIST.paperCard });
   if (tw === 'ode_haige') return t('twist.ode_haige.text', { fee: TWIST.agencyFee });
+  if (tw === 'resident') return t('twist.resident.text', { calm: -TWIST.residentCalm, risk: TWIST.residentRisk });
   return t('twist.kontroll.text', { fine: TWIST.inspectorFine, risk: TWIST.inspectorRisk, clean: -TWIST.cleanAudit });
 }
 

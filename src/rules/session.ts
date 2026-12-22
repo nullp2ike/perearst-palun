@@ -16,6 +16,7 @@ import { caseTopics, type RuleTopic } from '../content/ruleTopics';
 import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiAnswer, aiRight } from './ai';
 import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, rebookedCases, RESCHEDULE_FROM_DAY, waitedDays, WAITED_TOO_LONG } from './reschedule';
 import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
+import { residentSays } from '../content/resident';
 import { TWIST } from './twist';
 import { bribeRisk } from './audit';
 import { isStandby, MIN_BOOKED } from '../content/standby';
@@ -106,6 +107,8 @@ export interface DayResult {
   agencyFee?: number;
   /** Kontrollija hinnang päevale (ainult kontrollipäeval). */
   inspection?: 'clean' | 'dirty';
+  /** Residendi vead: mitu parandasid ja mitu kinnitasid (päev 11). */
+  resident?: { caught: number; followed: number };
   /** Raha päeva alguses: õhtune vahe (patsientide tasud, kõned, kingid) näidatakse eraldi real. */
   startMoney?: number;
   /** Täna hommikul makstud auditi trahv (juba `startMoney` sees). */
@@ -134,6 +137,9 @@ export type WalkInChoice = 'vastu' | 'aeg';
 /** Juhtum, mille otsus selgub alles küsides. */
 export const isUnclear = (c?: PatientCase | null): boolean => !!c?.followUps?.some((f) => f.key);
 
+/** Atsi repliik pärast otsust (`twist.resident.<väärtus>`). */
+export type ResidentReaction = 'agreeRight' | 'overruled' | 'caught' | 'followed';
+
 export type OutCallTo = 'maie' | 'kai' | 'mia' | 'patsient' | 'eri';
 
 /** Arsti enda kõned: aeg mänguminutites ja mõju. Kodune kõne aitab vähe, aga pere mure teeb rohkem halba. */
@@ -146,6 +152,7 @@ export interface PersuadeResult {
 }
 
 export interface DecideResult {
+  resident?: ResidentReaction;
   verdict: Verdict;
   /** Uuring läks üle uuringufondi. */
   overBudget: boolean;
@@ -617,6 +624,11 @@ export class DaySession {
     this.paperCard = false;
   }
 
+  /** Residendi ettepanek laua taga istuja kohta (kirjadele ta ei vasta). */
+  get resident(): { stamp: Stamp; text: string } | undefined {
+    return this.day.twist === 'resident' && this.current && !this.message ? residentSays(this.current, this.s.seed) : undefined;
+  }
+
   /** Kas seda vahendit on praegusel patsiendil juba kasutatud. */
   hasUsedTool(tool: Tool): boolean {
     return this.usedTools.has(tool);
@@ -1059,6 +1071,7 @@ export class DaySession {
     const c = this.current;
     if (!c) throw new Error('decide(): laua taga pole kedagi (arst võis kõne peale lahkuda)');
     const message = this.message;
+    const proposal = this.resident;
     this.current = null;
     this.message = null;
     if (message && stamp === 'vastuvott' && canInvite(message)) return this.invite(message);
@@ -1102,6 +1115,7 @@ export class DaySession {
     }
     this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, ...(stamp === 'keeldu' && refusal ? { refusal } : {}), correct: verdict.correct, overBudget, bribe: this.bribed, ...(message ? { remote: true as const } : {}), ...(verdict.untested ? { untested: true as const } : {}), ...(this.waitlist ? { emptyCabinet: true as const } : {}) });
     this.bribed = false;
+    const resident = proposal && this.judgeResident(c, proposal.stamp, stamp, verdict.correct);
     // Tagasi helistada saab ainult neile, keda aidati: keeldutud, kiirabiga saadetud või valesti otsustatud patsient ei täna.
     if (!message && verdict.correct && stamp !== 'keeldu' && stamp !== 'kiirabi') this.seenToday.push(c);
     this.result.seen++;
@@ -1119,7 +1133,20 @@ export class DaySession {
     // Õige otsuse järel ütleb arst välja, mis ei klappinud, ja patsient tunnistab (kirja puhul pole kellelegi öelda).
     const confessions = verdict.correct && !message ? this.confessions(c) : [];
     confessions.forEach((d) => applyEffects(this.s, d.onFound));
-    return { verdict, overBudget, ownCost, vaccine, citation, condition, ...(confessions.length ? { confessions } : {}) };
+    return { verdict, overBudget, ownCost, vaccine, citation, condition, ...(resident ? { resident } : {}), ...(confessions.length ? { confessions } : {}) };
+  }
+
+  /** Mida resident sinu otsusest õpib. Loeb ainult tema tempel: diagnoosi ta ei paku. */
+  private judgeResident(c: PatientCase, his: Stamp, stamp: Stamp, correct: boolean): ResidentReaction {
+    const tally = (this.result.resident ??= { caught: 0, followed: 0 });
+    if (c.correct.includes(his)) return correct ? 'agreeRight' : 'overruled';
+    if (stamp === his) {
+      tally.followed++;
+      return 'followed';
+    }
+    if (!correct) return 'overruled';
+    tally.caught++;
+    return 'caught';
   }
 
   /**
@@ -1185,6 +1212,15 @@ export class DaySession {
       this.result.agencyFee = TWIST.agencyFee;
       applyEffects(this.s, { burnout: TWIST.sickBurnout });
       this.result.log.push(t('twist.ode_haige.log', { fee: TWIST.agencyFee }));
+    }
+    if (this.day.twist === 'resident') {
+      const { caught, followed } = this.result.resident ?? { caught: 0, followed: 0 };
+      const calm = TWIST.residentCalm * Math.min(caught, TWIST.residentMax);
+      const risk = TWIST.residentRisk * followed;
+      applyEffects(this.s, { burnout: calm, auditRisk: risk });
+      if (caught) this.result.log.push(t('twist.resident.goodLog', { n: caught, calm: -calm }));
+      if (followed) this.result.log.push(t('twist.resident.badLog', { n: followed, risk }));
+      if (!caught && !followed) this.result.log.push(t('twist.resident.plainLog'));
     }
     if (this.day.twist === 'kontroll') {
       const mistakes = this.result.citations.filter((x) => !this.messageCitations.has(x)).length;

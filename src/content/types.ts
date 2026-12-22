@@ -311,6 +311,8 @@ export interface PhoneOption {
 }
 
 export interface PhoneCall {
+  /** Nädala raske valik (content/dilemmas.ts): ükski vastus pole vale ja aken ütleb seda. */
+  dilemma?: true;
   atMinute: number; // päeva minut (0 = 08:00)
   caller: string;
   /** Üks lause õhtusesse logisse: millest kõne oli (vastus lisatakse juurde). */
@@ -380,8 +382,8 @@ export interface DayContent {
   twist?: Twist;
 }
 
-/** Erilise päeva liik: `elekter` = elekter kuni keskpäevani ära, `ode_haige` = Maie haige, `kontroll` = kontrollija toas. */
-export type Twist = 'elekter' | 'ode_haige' | 'kontroll';
+/** Erilise päeva liik: `elekter` = elekter kuni keskpäevani ära, `ode_haige` = Maie haige, `kontroll` = kontrollija toas, `resident` = õpetad residenti. */
+export type Twist = 'elekter' | 'ode_haige' | 'kontroll' | 'resident';
 
 export interface ResistanceAction {
   id: string;

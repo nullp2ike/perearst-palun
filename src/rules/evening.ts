@@ -1,6 +1,7 @@
 // Õhtune arveldus ilma kasutajaliideseta. Õhtustseen (scenes/evening.ts) ja simulaator kasutavad mõlemad seda.
 import { logDay } from './month';
 import { ARCS } from '../content/arcs';
+import { DILEMMA_NOTES } from '../content/dilemmas';
 import { DAYS } from '../content/days';
 import type { DayContent, ResistanceAction } from '../content/types';
 import { t } from '../i18n';
@@ -14,13 +15,13 @@ import { CAMPAIGN_FLAG, countsAtHearing } from './forecast';
 export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis', 'artikkel_ilmus', 'ohtune_vastuvott', 'avaldused_teatatud', 'apiblogi', 'keeldus_teist_korda', 'leida_jaab', 'leida_myys', 'kertu_toetatud', 'kiirretsept_teatatud', 'maie_palk', 'maie_lahkus', 'triin_kaitse', 'triin_appi', 'kiirabi_tanab', 'oie_paastetud', 'kart_keeldutud', 'kaust_korras', 'mihkel_abi', 'keeldus_kolmandat_korda', 'tugigrupp', 'maie_tagasi', 'maie_tunnistab', 'kone_valmis', 'artikkel_teine', 'kart_head_onne', 'noustatud_urve', 'noustatud_allan', 'noustatud_kalev', 'noustatud_mattias', 'noustatud_tiia', 'ti_pimesi'] as const;
 
 /** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
-const NOTES = [...FLAG_NOTES.map((flag) => ({ flag, text: () => t(`flagNote.${flag}`) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
+const NOTES: { flag: string; from?: number; text: () => string }[] = [...DILEMMA_NOTES, ...FLAG_NOTES.map((flag) => ({ flag, text: () => t(`flagNote.${flag}`) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
 
 /** Uued õhtused märkmed (iga märge tuleb üks kord). Märgib need teatatuks. */
 export function takeEveningNotes(s: GameState): string[] {
   const out: string[] = [];
-  for (const { flag, text } of NOTES) {
-    if (s.flags.includes(flag) && !s.flags.includes(`teatatud:${flag}`)) {
+  for (const { flag, from, text } of NOTES) {
+    if (s.day >= (from ?? 0) && s.flags.includes(flag) && !s.flags.includes(`teatatud:${flag}`)) {
       out.push(text());
       s.flags.push(`teatatud:${flag}`);
     }

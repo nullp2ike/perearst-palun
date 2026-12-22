@@ -182,6 +182,7 @@ describe('korduvad patsiendid', () => {
 });
 
 // ---------- Lood (arcs) ----------
+import { DILEMMA_NOTES } from '../src/content/dilemmas';
 import { ARCS } from '../src/content/arcs';
 
 describe('lood', () => {
@@ -332,6 +333,7 @@ describe('lipud', () => {
     const read = new Set<string>([
       'toendid_ajakirjanikule', // rules/vote.ts: ajakirjandus
       ...FLAG_NOTES,
+      ...DILEMMA_NOTES.map((n) => n.flag), // tagajärg mõne päeva pärast õhtul
       ...ARCS.flatMap((a) => (a.notes ?? []).map((n) => n.flag)),
       ...FATES.flatMap((f) => f.outcomes.flatMap((o) => o.when)),
       ...Object.values(ENDINGS).flatMap((e) => (e.variants ?? []).map((v) => v.flag)),

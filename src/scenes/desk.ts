@@ -2,7 +2,7 @@ import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg
 import { takeTestCalls } from '../debug/testCall';
 import { settingsButton } from './sound';
 import { patientSvg } from '../art/patient';
-import { inspectorSvg } from '../art/inspector';
+import { inspectorSvg, residentSvg, RESIDENT_LOOK } from '../art/inspector';
 import { giftArt } from '../art/gifts';
 import { AGENCY_NURSE_VOICE, babble, callerName, getBuses, hush, MAIE_VOICE, setRinging, sfx as playSfx, voiceFor, voiceOn, type Voice } from '../audio';
 import { Typewriter, typingAllowed } from '../typewriter';
@@ -80,6 +80,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
             <div class="cab-diploma">${diplomaSvg()}</div>
             <div class="cab-door"><div class="crowd"></div>${cabinetDoorSvg()}</div>
             ${day.twist === 'kontroll' ? `<div class="inspector" aria-hidden="true">${inspectorSvg()}</div>` : ''}
+            ${day.twist === 'resident' ? `<div class="inspector trainee" aria-hidden="true">${residentSvg()}</div>` : ''}
             <div class="portrait fact" data-fact="patient.look" data-label="${esc(t('desk.lookLabel'))}"></div>
           </div>
           <div class="nameplate">${esc(t('desk.free'))}</div>
@@ -263,9 +264,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       speech.finish();
       hush();
     };
-    function say(who: 'arst' | 'patsient' | 'süsteem' | 'maie', text: string, fact?: string, factLabel?: string, speaker?: string, translation?: string) {
+    function say(who: 'arst' | 'patsient' | 'süsteem' | 'maie' | 'resident', text: string, fact?: string, factLabel?: string, speaker?: string, translation?: string) {
       const label = speaker && speaker[0].toUpperCase() + speaker.slice(1);
-      const name = label ?? { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: maieLeft ? t('desk.agencyNurse') : t('desk.nurse') }[who];
+      const name = label ?? { arst: t('desk.you'), patsient: current?.name.split(' ')[0] ?? t('desk.patient'), süsteem: '', maie: maieLeft ? t('desk.agencyNurse') : t('desk.nurse'), resident: t('twist.resident.name') }[who];
       // Võõrkeelse rea silt on originaalkeeles: eestikeelne silt reedaks tähenduse enne tõlkimist.
       const inner = fact ? `<span class="fact" data-fact="${fact}" data-label="${esc(translation ? text : (factLabel ?? text))}">${esc(text)}</span>` : esc(text);
       const lang = translation ? foreignLanguage(current) : undefined;
@@ -287,6 +288,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       // Patsient (või saatja) ja õde räägivad oma häälega: pobin teksti täishäälikute järgi.
       const voice: Voice | undefined =
         who === 'patsient' && current ? (speaker ? voiceFor(speaker) : voiceFor(current.name, current.look, talkMood ?? moodOf(current)))
+        : who === 'resident' ? voiceFor(t('twist.resident.name'), RESIDENT_LOOK, 'rahulik')
         : who === 'maie' ? (maieLeft ? AGENCY_NURSE_VOICE() : MAIE_VOICE())
         : undefined;
       if (!voice || restoring) return;
@@ -500,7 +502,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       paused = true;
       const m = modal(
         scene,
-        `<div class="call"><div class="call-head">☎ ${esc(call.caller)}</div>
+        `<div class="call"><div class="call-head">☎ ${esc(call.caller)}</div>${call.dilemma ? `<div class="call-dilemma">${esc(t('dilemma.kicker'))}</div>` : ''}
          <p class="call-text">${esc(call.text)}</p>
          <div class="call-opts">${call.options.map((o, i) => `<button class="btn" data-i="${i}">${esc(o.label)}</button>`).join('')}</div></div>`,
         'phone-modal',
@@ -936,6 +938,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         current.lines.forEach((l, i) =>
           later(() => live() && current && say('patsient', l.text, l.fact, l.factLabel, current.companion && !l.byPatient ? current.companion : undefined, l.translation), 350 * i),
         );
+        const his = ses.resident;
+        if (his) later(() => live() && current && say('resident', his.text), 350 * current.lines.length);
         offerTranslation();
         // Kui laual on kink, mainib patsient seda oma jutu lõpus.
         if (!restoring) remarkOnGift(live);
@@ -1313,7 +1317,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       // Pooleli jutt katkeb: patsient vastab otsusele oma reaktsiooniga.
       stopTalk();
       talkMood = reactionTo(stamp, c);
-      const { overBudget, ownCost, vaccine, citation: cite, invited, condition, confessions = [] } = ses.decide(stamp, dx, refusal);
+      const { overBudget, ownCost, vaccine, citation: cite, invited, condition, confessions = [], resident } = ses.decide(stamp, dx, refusal);
       if (invited) flash(scene, t('inbox.invited'), 'neutral');
       if (overBudget) flash(scene, t('desk.overBudget', { n: ownCost }), 'neutral');
       if (vaccine === 'wasted') flash(scene, t('vaccine.wasted'), 'bad');
@@ -1363,6 +1367,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           busy = false;
           setRemote(false);
           renderDigilugu();
+          if (resident) say('resident', t(`twist.resident.${resident}`));
           if (cite) citation(cite);
           if (condition) infoSlip(condition);
           if (!freeSlot()) hud();
