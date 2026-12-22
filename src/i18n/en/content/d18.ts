@@ -203,4 +203,11 @@ export const d18: Record<keyof typeof source, string> = {
   'd18.enno.reply.kinnita': 'Thank you. I’ll give him a tablet and put him to bed.',
   'd18.enno.reply.keeldu': 'I see. Enno did say not to bother you.',
   'd18.rules.4': 'Swollen joints: one hot, swollen joint with a fever → AMBULANCE. Five or more swollen joints and the tests done → E-CONSULT with a rheumatologist.',
+  'd18.teele.wants': 'medicine to quit smoking',
+  'd18.teele.remote': 'Hello! A colleague quit smoking with tablets and never stops talking about it. I want the same ones, because now I’ve got a real reason: I’m 11 weeks pregnant. So far only the nurse knows. And now you. Teele Sikk',
+  'd18.teele.wrongReason': 'Varenicline isn’t given in pregnancy → REFUSE. Quitting now is still well worth it, and the counselling service helps with that for free.',
+  'd18.teele.lines.0.text': 'Hello. I wrote about the tablets to quit smoking but got no answer.',
+  'd18.teele.lines.1.text': 'I’m 11 weeks pregnant and want the same tablets as my colleague. Can I have them?',
+  'd18.teele.reply.keeldu': 'A counsellor, then. At least I won’t have to listen to my colleague.',
+  'd18.teele.reply.kinnita': 'Thank you! I’ll take the first one right away.',
 };

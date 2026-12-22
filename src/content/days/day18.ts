@@ -309,6 +309,20 @@ export const day18: DayContent = {
       onWrong: { listSize: -15, burnout: 10, auditRisk: 8 },
       reply: { kiirabi: t('d18.enno.reply.kiirabi'), kinnita: t('d18.enno.reply.kinnita'), keeldu: t('d18.enno.reply.keeldu') },
     },
+    {
+      id: 'd18-teele',
+      name: 'Teele Sikk',
+      look: { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#f5b041' },
+      wants: t('d18.teele.wants'),
+      remote: { text: t('d18.teele.remote') },
+      lines: [{ text: t('d18.teele.lines.0.text') }, { text: t('d18.teele.lines.1.text') }],
+      documents: [],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d18.teele.wrongReason'),
+      onWrong: { listSize: -8, burnout: 6, auditRisk: 8 },
+      reply: { keeldu: t('d18.teele.reply.keeldu'), kinnita: t('d18.teele.reply.kinnita') },
+    },
   ],
   calls: [
     {

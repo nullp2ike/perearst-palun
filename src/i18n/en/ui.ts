@@ -285,6 +285,8 @@ export const ui: Record<keyof typeof source, string> = {
   'guide.virvendus': 'Atrial fibrillation',
   'guide.sydapuudu': 'Heart failure',
   'guide.insult': 'Stroke',
+  'guide.tubakas': 'Quitting smoking',
+  'guide.luud': 'Osteoporosis',
   'guide.taastus': 'Recovering from heart disease',
   'guide.alkohol': 'Alcohol dependence',
   'guide.sepsis': 'Warning signs of sepsis (for patients)',

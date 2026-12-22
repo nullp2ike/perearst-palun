@@ -132,6 +132,19 @@ export const day30: DayContent = {
       onWrong: { auditRisk: 10 },
       reply: { keeldu: t('d30.vaike.reply.keeldu') },
     },
+    {
+      id: 'd30-priidik',
+      name: 'Priidik Nugis',
+      look: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#dc7633', pale: true },
+      wants: t('d30.priidik.wants'),
+      remote: { text: t('d30.priidik.remote'), atMinute: 60 },
+      lines: [],
+      documents: [],
+      correct: ['kiirabi'],
+      wrongReason: t('d30.priidik.wrongReason'),
+      onWrong: { listSize: -20, burnout: 10, auditRisk: 10 },
+      reply: { kiirabi: t('d30.priidik.reply.kiirabi'), kinnita: t('d30.priidik.reply.kinnita'), keeldu: t('d30.priidik.reply.keeldu') },
+    },
   ],
   calls: [
     {

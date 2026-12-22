@@ -9,6 +9,7 @@ export const RULES_D22 = [
   ...RULES_D21,
   t('d22.rules.1'),
   t('d22.rules.2'),
+  t('d22.rules.3'),
 ];
 
 const VALDO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#34495e', pale: true };
@@ -18,6 +19,8 @@ const URMET: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane,
 const GERT: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#00cec9' };
 const MATI: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#6d214f' };
 const MALLE: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#8e44ad', pale: true };
+
+const VIIVI: Look = { sex: 'N', age: 'vana', skin: SKIN.keskmine, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#af7ac5' };
 
 export const day22: DayContent = {
   day: 22,
@@ -52,35 +55,34 @@ export const day22: DayContent = {
   budget: true,
   patients: [
     {
-      id: 'd22-valdo',
-      name: 'Valdo Kärner',
-      look: VALDO,
-      wants: t('d22.valdo.wants'),
+      id: 'd22-viivi',
+      name: 'Viivi Kõlar',
+      look: VIIVI,
+      wants: t('d22.viivi.wants'),
       lines: [
-        { text: t('d22.valdo.lines.0.text') },
-        { text: t('d22.valdo.lines.1.text') },
+        { text: t('d22.viivi.lines.0.text') },
+        { text: t('d22.viivi.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Valdo Kärner', sex: 'M', born: '1965-11-08', expires: '22.08.2029', photo: photoOf(VALDO) }),
-        sickNote('Valdo Kärner', t('d22.valdo.documents.1.reason'), 5),
+        idCard({ name: 'Viivi Kõlar', sex: 'N', born: '1957-03-09', expires: '15.05.2031', photo: photoOf(VIIVI) }),
+        rxRequest('Viivi Kõlar', t('d22.viivi.drug'), t('d22.viivi.reason')),
       ],
       exam: {
-        kraadiklaas: { result: t('d22.valdo.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d22.valdo.exam.stetoskoop.result'), fact: 'exam.kopsud' },
-        pulsoks: { result: t('d22.valdo.exam.pulsoks.result'), fact: 'exam.spo2' },
-        kiirtest: FLU_POSITIVE,
+        kraadiklaas: { result: t('d22.viivi.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d22.viivi.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d22.viivi.exam.stetoskoop.result') },
       },
-      correct: ['kiirabi'],
-      auditTool: 'pulsoks',
-      diagnosis: 'kopsupoletik',
+      correct: ['saatekiri'],
+      referral: 'uuring',
+      diagnosis: 'pohjus_tundmatu',
       followUps: [
-        { question: t('d22.valdo.followUps.0.question'), answer: t('d22.valdo.followUps.0.answer'), value: 'abi' },
-        { question: t('d22.valdo.followUps.1.question'), answer: t('d22.valdo.followUps.1.answer'), value: 'abi' },
-        { question: t('d22.valdo.followUps.2.question'), answer: t('d22.valdo.followUps.2.answer'), value: 'abi' },
+        { question: t('d22.viivi.followUps.0.question'), answer: t('d22.viivi.followUps.0.answer'), value: 'abi' },
+        { question: t('d22.viivi.followUps.1.question'), answer: t('d22.viivi.followUps.1.answer'), value: 'abi' },
+        { question: t('d22.viivi.followUps.2.question'), answer: t('d22.viivi.followUps.2.answer'), value: 'tühi' },
       ],
-      wrongReason: t('d22.valdo.wrongReason'),
-      onWrong: { listSize: -15, burnout: 8 },
-      reply: { kiirabi: t('d22.valdo.reply.kiirabi'), kinnita: t('d22.valdo.reply.kinnita') },
+      wrongReason: t('d22.viivi.wrongReason'),
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { saatekiri: t('d22.viivi.reply.saatekiri'), kinnita: t('d22.viivi.reply.kinnita'), keeldu: t('d22.viivi.reply.keeldu') },
     },
     {
       id: 'd22-anu',
@@ -280,6 +282,54 @@ export const day22: DayContent = {
       wrongReason: t('d22.arne.wrongReason'),
       onWrong: { listSize: -15, burnout: 6 },
       reply: { kiirabi: t('d22.arne.reply.kiirabi'), kinnita: t('d22.arne.reply.kinnita'), keeldu: t('d22.arne.reply.keeldu') },
+    },
+    {
+      id: 'd22-liivika',
+      name: 'Liivika Pruunsild',
+      look: { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#48c9b0' },
+      wants: t('d22.liivika.wants'),
+      remote: { text: t('d22.liivika.remote') },
+      lines: [{ text: t('d22.liivika.lines.0.text') }, { text: t('d22.liivika.lines.1.text') }],
+      documents: [],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d22.liivika.wrongReason'),
+      onWrong: { listSize: -2, auditRisk: 6 },
+      reply: { keeldu: t('d22.liivika.reply.keeldu'), saatekiri: t('d22.liivika.reply.saatekiri') },
+    },
+  ],
+  // Päris patsiendid, kes ootavad oma aega: mängu nad praegu ei tule, aga neid saab siit tagasi võtta.
+  reserve: [
+    {
+      id: 'd22-valdo',
+      name: 'Valdo Kärner',
+      look: VALDO,
+      wants: t('d22.valdo.wants'),
+      lines: [
+        { text: t('d22.valdo.lines.0.text') },
+        { text: t('d22.valdo.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Valdo Kärner', sex: 'M', born: '1965-11-08', expires: '22.08.2029', photo: photoOf(VALDO) }),
+        sickNote('Valdo Kärner', t('d22.valdo.documents.1.reason'), 5),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d22.valdo.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d22.valdo.exam.stetoskoop.result'), fact: 'exam.kopsud' },
+        pulsoks: { result: t('d22.valdo.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kiirtest: FLU_POSITIVE,
+      },
+      correct: ['kiirabi'],
+      auditTool: 'pulsoks',
+      diagnosis: 'kopsupoletik',
+      followUps: [
+        { question: t('d22.valdo.followUps.0.question'), answer: t('d22.valdo.followUps.0.answer'), value: 'abi' },
+        { question: t('d22.valdo.followUps.1.question'), answer: t('d22.valdo.followUps.1.answer'), value: 'abi' },
+        { question: t('d22.valdo.followUps.2.question'), answer: t('d22.valdo.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d22.valdo.wrongReason'),
+      onWrong: { listSize: -15, burnout: 8 },
+      reply: { kiirabi: t('d22.valdo.reply.kiirabi'), kinnita: t('d22.valdo.reply.kinnita') },
     },
   ],
   calls: [

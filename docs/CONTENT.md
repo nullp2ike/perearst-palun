@@ -32,7 +32,7 @@ After every REFUSE stamp the player picks a reason (`src/content/refusals.ts`). 
 ### Treatment guides
 Every patient with an illness that has an approved guide on ravijuhend.ee links to it (`src/content/guides.ts`). The link comes only after the decision, at the end of the conversation, because the guide's name would give the illness away. The evening lists the day's guides and the handbook (In real life) all met so far.
 - A viral infection, flu, pneumonia, tonsillitis, blood pressure crisis or anxiety gets its guide from the diagnosis. Add any other illness to `CASE_GUIDES`, also when the right decision is REFUSE.
-- Leave out patients whose story isn't about an illness, and illnesses without an approved guide (depression, allergies, contraception, thyroid, shingles, positional dizziness). Stroke links to Tervisekassa's own page instead.
+- Leave out patients whose story isn't about an illness, and illnesses without an approved guide (depression, allergies, contraception, thyroid, shingles, positional dizziness, low iron). Stroke links to Tervisekassa's own page instead.
 - `tests/guides.test.ts` checks the links and ids. It doesn't open the pages: check them by hand (`docs/GUIDES.md`).
 
 ## Adding a rule

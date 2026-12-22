@@ -9,6 +9,7 @@ export const RULES_D25 = [
   ...RULES_D24,
   t('d25.rules.1'),
   t('d25.rules.2'),
+  t('d25.rules.3'),
 ];
 
 const RAISSA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#8c5a3c', glasses: true, pale: true };
@@ -21,6 +22,8 @@ const LEMBIT: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun,
 const ELVI: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#4f7a5a', glasses: true };
 
 const EVELY: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#e67e22', pale: true };
+
+const OLAVI: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'salk', shirt: '#566573', beard: true };
 
 export const day25: DayContent = {
   day: 25,
@@ -224,39 +227,34 @@ export const day25: DayContent = {
       reply: { kinnita: t('d25.evely.reply.kinnita'), keeldu: t('d25.evely.reply.keeldu') },
     },
     {
-      id: 'd25-kristjan',
-      name: 'Kristjan Vaher',
-      look: KRISTJAN,
-      wants: t('d25.kristjan.wants'),
+      id: 'd25-olavi',
+      name: 'Olavi Hiis',
+      look: OLAVI,
+      wants: t('d25.olavi.wants'),
       lines: [
-        { text: t('d25.kristjan.lines.0.text'), fact: 'kristjan.palavik', factLabel: t('d25.kristjan.lines.0.factLabel') },
-        { text: t('d25.kristjan.lines.1.text') },
+        { text: t('d25.olavi.lines.0.text') },
+        { text: t('d25.olavi.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Kristjan Vaher', sex: 'M', born: '1994-02-28', expires: '13.05.2031', photo: photoOf(KRISTJAN) }),
-        sickNote('Kristjan Vaher', t('d25.kristjan.documents.1.reason'), 3),
-      ],
-      digilugu: [
-        { date: '2027-01-16', text: t('d25.kristjan.digilugu.0.text'), fact: 'dl.algus' },
+        idCard({ name: 'Olavi Hiis', sex: 'M', born: '1963-11-27', expires: '08.08.2029', photo: photoOf(OLAVI) }),
+        rxRequest('Olavi Hiis', t('d25.olavi.drug'), t('d25.olavi.reason')),
       ],
       exam: {
-        kraadiklaas: { result: t('d25.kristjan.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d25.kristjan.exam.stetoskoop.result'), fact: 'exam.kopsud' },
-        pulsoks: { result: t('d25.kristjan.exam.pulsoks.result'), fact: 'exam.spo2' },
+        kraadiklaas: { result: t('d25.olavi.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d25.olavi.exam.stetoskoop.result') },
+        pulsoks: { result: t('d25.olavi.exam.pulsoks.result'), fact: 'exam.spo2' },
       },
-      discrepancies: [
-        { facts: ['kristjan.palavik', 'dl.algus'], question: t('d25.kristjan.discrepancies.0.question'), answer: t('d25.kristjan.discrepancies.0.answer') },
-      ],
       correct: ['saatekiri'],
-      diagnosis: 'kopsupoletik',
+      referral: 'uuring',
+      diagnosis: 'pohjus_tundmatu',
       followUps: [
-        { question: t('d25.kristjan.followUps.0.question'), answer: t('d25.kristjan.followUps.0.answer'), value: 'abi' },
-        { question: t('d25.kristjan.followUps.1.question'), answer: t('d25.kristjan.followUps.1.answer'), value: 'abi' },
-        { question: t('d25.kristjan.followUps.2.question'), answer: t('d25.kristjan.followUps.2.answer'), value: 'abi' },
+        { question: t('d25.olavi.followUps.0.question'), answer: t('d25.olavi.followUps.0.answer'), value: 'abi' },
+        { question: t('d25.olavi.followUps.1.question'), answer: t('d25.olavi.followUps.1.answer'), value: 'abi' },
+        { question: t('d25.olavi.followUps.2.question'), answer: t('d25.olavi.followUps.2.answer'), value: 'tühi' },
       ],
-      wrongReason: t('d25.kristjan.wrongReason'),
-      onWrong: { listSize: -10, burnout: 5 },
-      reply: { saatekiri: t('d25.kristjan.reply.saatekiri'), kinnita: t('d25.kristjan.reply.kinnita') },
+      wrongReason: t('d25.olavi.wrongReason'),
+      onWrong: { listSize: -7, burnout: 4 },
+      reply: { saatekiri: t('d25.olavi.reply.saatekiri'), kinnita: t('d25.olavi.reply.kinnita'), keeldu: t('d25.olavi.reply.keeldu') },
     },
     {
       id: 'd25-kalju',
@@ -353,6 +351,44 @@ export const day25: DayContent = {
       wrongReason: t('d25.elvi.wrongReason'),
       onWrong: { auditRisk: 3 },
       reply: { keeldu: t('d25.elvi.reply.keeldu'), saatekiri: t('d25.elvi.reply.saatekiri') },
+    },
+  ],
+  // Päris patsiendid, kes ootavad oma aega: mängu nad praegu ei tule, aga neid saab siit tagasi võtta.
+  reserve: [
+    {
+      id: 'd25-kristjan',
+      name: 'Kristjan Vaher',
+      look: KRISTJAN,
+      wants: t('d25.kristjan.wants'),
+      lines: [
+        { text: t('d25.kristjan.lines.0.text'), fact: 'kristjan.palavik', factLabel: t('d25.kristjan.lines.0.factLabel') },
+        { text: t('d25.kristjan.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Kristjan Vaher', sex: 'M', born: '1994-02-28', expires: '13.05.2031', photo: photoOf(KRISTJAN) }),
+        sickNote('Kristjan Vaher', t('d25.kristjan.documents.1.reason'), 3),
+      ],
+      digilugu: [
+        { date: '2027-01-16', text: t('d25.kristjan.digilugu.0.text'), fact: 'dl.algus' },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d25.kristjan.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d25.kristjan.exam.stetoskoop.result'), fact: 'exam.kopsud' },
+        pulsoks: { result: t('d25.kristjan.exam.pulsoks.result'), fact: 'exam.spo2' },
+      },
+      discrepancies: [
+        { facts: ['kristjan.palavik', 'dl.algus'], question: t('d25.kristjan.discrepancies.0.question'), answer: t('d25.kristjan.discrepancies.0.answer') },
+      ],
+      correct: ['saatekiri'],
+      diagnosis: 'kopsupoletik',
+      followUps: [
+        { question: t('d25.kristjan.followUps.0.question'), answer: t('d25.kristjan.followUps.0.answer'), value: 'abi' },
+        { question: t('d25.kristjan.followUps.1.question'), answer: t('d25.kristjan.followUps.1.answer'), value: 'abi' },
+        { question: t('d25.kristjan.followUps.2.question'), answer: t('d25.kristjan.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d25.kristjan.wrongReason'),
+      onWrong: { listSize: -10, burnout: 5 },
+      reply: { saatekiri: t('d25.kristjan.reply.saatekiri'), kinnita: t('d25.kristjan.reply.kinnita') },
     },
   ],
   calls: [

@@ -202,4 +202,11 @@ export const d18 = {
   'd18.enno.reply.kinnita': 'Aitäh. Annan talle tableti ja panen magama.',
   'd18.enno.reply.keeldu': 'Selge. Enno ütles ka, et ärme tülita.',
   'd18.rules.4': 'Paistes liigesed: üks kuum ja paistes liiges koos palavikuga → KIIRABI. Viis või rohkem paistes liigest ja analüüsid tehtud → reumatoloogi E-KONSULT.',
+  'd18.teele.wants': 'rohi suitsetamisest loobumiseks',
+  'd18.teele.remote': 'Tere! Kolleeg jättis tablettidega suitsetamise maha ja räägib sellest kogu aeg. Tahan samu tablette, sest nüüd on mul tõesti põhjus: olen 11. nädalat rase. Seda teab praegu ainult õde. Ja nüüd teie. Teele Sikk',
+  'd18.teele.wrongReason': 'Raseduse ajal varenikliini ei anta → KEELDU. Loobuda tasub kohe ja selleks on tasuta nõustamiskabinet.',
+  'd18.teele.lines.0.text': 'Tere. Kirjutasin suitsetamisest loobumise tablettidest, aga vastust ei saanud.',
+  'd18.teele.lines.1.text': 'Olen 11. nädalat rase ja tahan samu tablette mis kolleeg. Kas saan?',
+  'd18.teele.reply.keeldu': 'Nõustaja siis. Vähemalt ei pea ma kolleegi juttu kuulama.',
+  'd18.teele.reply.kinnita': 'Aitäh! Võtan esimese kohe.',
 };

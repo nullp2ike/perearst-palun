@@ -7,6 +7,7 @@ import { RULES_D28 } from './day28';
 export const RULES_D29 = [
   ...RULES_D28,
   t('d29.rules.1'),
+  t('d29.rules.2'),
 ];
 
 const MARGE: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#fd79a8' };
@@ -18,6 +19,8 @@ const JANAR: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane,
 const MIKK: Look = { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#2d3436' };
 
 const TARVO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#2f6f4f', beard: true };
+
+const SILJA: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#148f77' };
 
 export const day29: DayContent = {
   day: 29,
@@ -173,35 +176,37 @@ export const day29: DayContent = {
       reply: { keeldu: t('d29.peeter.reply.keeldu') },
     },
     {
-      id: 'd29-rutt',
-      name: 'Rutt Tamm',
-      look: RUTT,
-      wants: t('d29.rutt.wants'),
+      id: 'd29-silja',
+      name: 'Silja Sokk',
+      look: SILJA,
+      wants: t('d29.silja.wants'),
       lines: [
-        { text: t('d29.rutt.lines.0.text') },
-        { text: t('d29.rutt.lines.1.text') },
+        { text: t('d29.silja.lines.0.text') },
+        { text: t('d29.silja.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Rutt Tamm', sex: 'N', born: '1985-01-08', expires: '19.07.2030', photo: photoOf(RUTT) }),
-        { kind: 'avaldus', title: t('d29.rutt.documents.1.title'), fields: [{ label: t('d29.rutt.documents.1.fields.0.label'), value: t('d29.rutt.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d29.rutt.documents.1.fields.1.label'), value: t('d29.rutt.documents.1.fields.1.value'), fact: 'avaldus.too' }, { label: t('d29.rutt.documents.1.fields.2.label'), value: t('d29.rutt.documents.1.fields.2.value'), fact: 'avaldus.kohulahtisus' }] },
+        idCard({ name: 'Silja Sokk', sex: 'N', born: '1983-01-18', expires: '27.09.2030', photo: photoOf(SILJA) }),
+        rxRequest('Silja Sokk', t('d29.silja.drug'), t('d29.silja.reason')),
       ],
       digilugu: [
-        { date: '2023-12-20', text: t('d29.rutt.digilugu.0.text') },
+        { date: '2026-11-04', text: t('d29.silja.digilugu.0'), fact: 'dl.pump1' },
+        { date: '2026-12-09', text: t('d29.silja.digilugu.1'), fact: 'dl.pump2' },
+        { date: '2027-01-11', text: t('d29.silja.digilugu.2'), fact: 'dl.pump3' },
       ],
       exam: {
-        kraadiklaas: { result: t('d29.rutt.exam.kraadiklaas.result') },
-        vererohk: { result: t('d29.rutt.exam.vererohk.result') },
+        kraadiklaas: { result: t('d29.silja.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d29.silja.exam.stetoskoop.result') },
+        pulsoks: { result: t('d29.silja.exam.pulsoks.result'), fact: 'exam.spo2' },
       },
-      correct: ['kinnita'],
+      correct: ['keeldu'],
       followUps: [
-        { question: t('d29.rutt.followUps.0.question'), answer: t('d29.rutt.followUps.0.answer'), value: 'tühi' },
-        { question: t('d29.rutt.followUps.1.question'), answer: t('d29.rutt.followUps.1.answer'), value: 'tühi' },
-        { question: t('d29.rutt.followUps.2.question'), answer: t('d29.rutt.followUps.2.answer'), value: 'tühi' },
+        { question: t('d29.silja.followUps.0.question'), answer: t('d29.silja.followUps.0.answer'), value: 'abi' },
+        { question: t('d29.silja.followUps.1.question'), answer: t('d29.silja.followUps.1.answer'), value: 'abi' },
+        { question: t('d29.silja.followUps.2.question'), answer: t('d29.silja.followUps.2.answer'), value: 'tühi' },
       ],
-      wrongReason: t('d29.rutt.wrongReason'),
-      onCorrect: { money: 15 },
-      onWrong: { listSize: -5 },
-      reply: { kinnita: t('d29.rutt.reply.kinnita'), keeldu: t('d29.rutt.reply.keeldu') },
+      wrongReason: t('d29.silja.wrongReason'),
+      onWrong: { listSize: -6, burnout: 5 },
+      reply: { kinnita: t('d29.silja.reply.kinnita'), keeldu: t('d29.silja.reply.keeldu') },
     },
     {
       id: 'd29-janar',
@@ -291,6 +296,40 @@ export const day29: DayContent = {
       onCorrect: { listSize: 3 },
       onWrong: { listSize: -12, burnout: 10 },
       reply: { kiirabi: t('d29.tarvo.reply.kiirabi'), kinnita: t('d29.tarvo.reply.kinnita'), keeldu: t('d29.tarvo.reply.keeldu') },
+    },
+  ],
+  // Päris patsiendid, kes ootavad oma aega: mängu nad praegu ei tule, aga neid saab siit tagasi võtta.
+  reserve: [
+    {
+      id: 'd29-rutt',
+      name: 'Rutt Tamm',
+      look: RUTT,
+      wants: t('d29.rutt.wants'),
+      lines: [
+        { text: t('d29.rutt.lines.0.text') },
+        { text: t('d29.rutt.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Rutt Tamm', sex: 'N', born: '1985-01-08', expires: '19.07.2030', photo: photoOf(RUTT) }),
+        { kind: 'avaldus', title: t('d29.rutt.documents.1.title'), fields: [{ label: t('d29.rutt.documents.1.fields.0.label'), value: t('d29.rutt.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d29.rutt.documents.1.fields.1.label'), value: t('d29.rutt.documents.1.fields.1.value'), fact: 'avaldus.too' }, { label: t('d29.rutt.documents.1.fields.2.label'), value: t('d29.rutt.documents.1.fields.2.value'), fact: 'avaldus.kohulahtisus' }] },
+      ],
+      digilugu: [
+        { date: '2023-12-20', text: t('d29.rutt.digilugu.0.text') },
+      ],
+      exam: {
+        kraadiklaas: { result: t('d29.rutt.exam.kraadiklaas.result') },
+        vererohk: { result: t('d29.rutt.exam.vererohk.result') },
+      },
+      correct: ['kinnita'],
+      followUps: [
+        { question: t('d29.rutt.followUps.0.question'), answer: t('d29.rutt.followUps.0.answer'), value: 'tühi' },
+        { question: t('d29.rutt.followUps.1.question'), answer: t('d29.rutt.followUps.1.answer'), value: 'tühi' },
+        { question: t('d29.rutt.followUps.2.question'), answer: t('d29.rutt.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d29.rutt.wrongReason'),
+      onCorrect: { money: 15 },
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t('d29.rutt.reply.kinnita'), keeldu: t('d29.rutt.reply.keeldu') },
     },
   ],
   calls: [

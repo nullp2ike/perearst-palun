@@ -93,4 +93,10 @@ export const d30 = {
   'd30.eveningNote': 'Kell 12.00 lukustad ukse. Ootesaali seinal on Mia joonistus. Kell 13.00 on Toompea.',
   'd30.edgar.ai': 'Digiloos: Zopiklon. Tramadool (opioid) koos unerohuga pärsib hingamist.',
   'd30.vaike.ai': 'Taotlus täidetud: patsient Indrek Kask, põhjus gripp, alguskuupäev täna. Epideemia ajal tüüpiline.',
+  'd30.priidik.wants': 'uus astmapump',
+  'd30.priidik.remote': 'tere kirjutan sest rääkida ei saa. astma. sinist pumpa juba 10 korda. ei aita. saan 2 sõna korraga. huuled sinised ütleb kass. ei, naine ütleb. palun retsept uuele pumbale. priidik nugis',
+  'd30.priidik.wrongReason': 'Ei jõua lauset lõpuni öelda, huuled on sinised ja hooravim ei aita: eluohtlik astmahoog. Kohe 112, mitte uus retsept.',
+  'd30.priidik.reply.kiirabi': 'kiirabi siin. mask peal. aitäh. naine nutab. kass ka',
+  'd30.priidik.reply.kinnita': 'aitäh. naine läheb. apteeki',
+  'd30.priidik.reply.keeldu': 'ok',
 };

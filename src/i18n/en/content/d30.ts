@@ -94,4 +94,10 @@ export const d30: Record<keyof typeof source, string> = {
   'd30.eveningNote': 'At 12:00 you lock the door. Mia’s drawing is on the waiting room wall. At 13:00: Toompea.',
   'd30.edgar.ai': 'Health record: zopiclone. Tramadol (an opioid) with sleeping pills suppresses breathing.',
   'd30.vaike.ai': 'Request complete: patient Indrek Kask, reason flu, start date today. Typical during an epidemic.',
+  'd30.priidik.wants': 'a new inhaler',
+  'd30.priidik.remote': 'hello writing because i cant talk. asthma. blue inhaler 10 puffs already. not helping. 2 words at a time. lips are blue says the cat. no, my wife says. please prescription for new inhaler. priidik nugis',
+  'd30.priidik.wrongReason': 'He can’t finish a sentence, his lips are blue and the reliever isn’t helping: a life-threatening asthma attack. Call 112 at once, not a new prescription.',
+  'd30.priidik.reply.kiirabi': 'ambulance here. mask on. thank you. wife crying. cat too',
+  'd30.priidik.reply.kinnita': 'thanks. wife going. to pharmacy',
+  'd30.priidik.reply.keeldu': 'ok',
 };

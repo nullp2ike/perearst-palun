@@ -284,6 +284,8 @@ export const ui = {
   'guide.virvendus': 'Kodade virvendusarütmia',
   'guide.sydapuudu': 'Südamepuudulikkus',
   'guide.insult': 'Insult',
+  'guide.tubakas': 'Suitsetamisest loobumine',
+  'guide.luud': 'Luuhõrenemine',
   'guide.taastus': 'Taastumine pärast südamehaigust',
   'guide.alkohol': 'Alkoholisõltuvus',
   'guide.sepsis': 'Veremürgistuse ohumärgid (patsiendile)',

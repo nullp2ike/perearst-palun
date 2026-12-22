@@ -28,12 +28,16 @@ Links to individual guides may change when a guide is updated (the number in the
 | Animal bite | Mairi (day 27, deep cat bite on the hand, APPROVE), Meinhard (day 27 message, skin not broken, REFUSE) |
 | Shingles (no approved guide) | Veiko (day 19, within 72 hours, APPROVE), Elfriide (day 21 message, near the eye, REFERRAL) |
 | Dizziness (no approved guide; stroke links to Tervisekassa) | Vilma (day 8, positional, REFUSE the scan), Harri (day 28, stroke, AMBULANCE) |
-
-Ideas for later: uncontrolled asthma, COPD, osteoporosis, help to quit smoking, contraceptive pill, low iron.
+| Quitting smoking | Sulo (day 11, varenicline, APPROVE), Teele (day 18 message, pregnant, REFUSE) |
+| Low iron (no approved guide) | Uno (day 21, man of 70 with signs of bleeding, REFERRAL), Madli (day 21 message, heavy periods, APPROVE) |
+| Osteoporosis | Viivi (day 22, broke a wrist in a small fall, REFERRAL), Liivika (day 22 message, 27 and healthy, REFUSE the scan) |
+| Contraceptive pill (no approved guide) | Jaanika (day 23, migraine with aura, REFUSE), Birgit (day 23 message, no risks, APPROVE) |
+| COPD | Olavi (day 25, smoker wants cough syrup, REFERRAL for spirometry) |
+| Asthma | Silja (day 29, reliever only, REFUSE and start a preventer), Priidik (day 30 message, severe attack, AMBULANCE) |
 
 ## New patients worth adding
 
-All twelve are done.
+All twelve are done, and so are twelve more topics listed above.
 
 "Guide says" is taken from the guide. "In the game" is only an idea. The order is our own judgement: how common it is, and how well it makes a decision.
 

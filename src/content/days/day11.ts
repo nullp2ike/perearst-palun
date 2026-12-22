@@ -9,6 +9,7 @@ export const RULES_D11 = [
   t('d11.rules.1'),
   t('d11.rules.2'),
   t('d11.rules.3'),
+  t('d11.rules.4'),
 ];
 
 const ALLAN: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#e0218a' };
@@ -18,6 +19,8 @@ const LEENA: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, h
 const SILVER: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#c0392b' };
 const ANNELI: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#2c3e50', pale: true };
 const HENRI: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#7f8c8d', pale: true, beard: true };
+
+const SULO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#6e2c00' };
 
 export const day11: DayContent = {
   day: 11,
@@ -255,6 +258,55 @@ export const day11: DayContent = {
       reply: { kinnita: t('d11.anneli.reply.kinnita'), keeldu: t('d11.anneli.reply.keeldu') },
     },
     {
+      id: 'd11-sulo',
+      name: 'Sulo Jalakas',
+      look: SULO,
+      wants: t('d11.sulo.wants'),
+      lines: [
+        { text: t('d11.sulo.lines.0.text') },
+        { text: t('d11.sulo.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Sulo Jalakas', sex: 'M', born: '1972-08-14', expires: '22.04.2030', photo: photoOf(SULO) }),
+        rxRequest('Sulo Jalakas', t('d11.sulo.drug'), t('d11.sulo.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d11.sulo.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('d11.sulo.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d11.sulo.exam.stetoskoop.result') },
+      },
+      correct: ['kinnita'],
+      followUps: [
+        { question: t('d11.sulo.followUps.0.question'), answer: t('d11.sulo.followUps.0.answer'), value: 'abi' },
+        { question: t('d11.sulo.followUps.1.question'), answer: t('d11.sulo.followUps.1.answer'), value: 'abi' },
+        { question: t('d11.sulo.followUps.2.question'), answer: t('d11.sulo.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d11.sulo.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { kinnita: t('d11.sulo.reply.kinnita'), keeldu: t('d11.sulo.reply.keeldu') },
+    },
+    {
+      id: 'd11-aime',
+      name: 'Aime Sinijärv',
+      look: { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#7b6d8d', glasses: true },
+      wants: t('d11.aime.wants'),
+      remote: { text: t('d11.aime.remote') },
+      lines: [{ text: t('d11.aime.lines.0.text') }, { text: t('d11.aime.lines.1.text') }],
+      documents: [rxRenewal('Aime Sinijärv', t('d11.aime.drug'))],
+      digilugu: [
+        { date: '2024-03-11', text: t('d11.aime.digilugu.0'), fact: 'dl.amlodipiin' },
+        { date: '2026-07-06', text: t('d11.aime.digilugu.1') },
+        { date: '2026-11-23', text: t('d11.aime.digilugu.2') },
+      ],
+      correct: ['kinnita'],
+      wrongReason: t('d11.aime.wrongReason'),
+      onWrong: { listSize: -3 },
+      reply: { kinnita: t('d11.aime.reply.kinnita'), keeldu: t('d11.aime.reply.keeldu') },
+    },
+  ],
+  // Päris patsiendid, kes ootavad oma aega: mängu nad praegu ei tule, aga neid saab siit tagasi võtta.
+  reserve: [
+    {
       id: 'd11-henri',
       name: 'Henri Lill',
       look: HENRI,
@@ -284,24 +336,6 @@ export const day11: DayContent = {
       wrongReason: t('d11.henri.wrongReason'),
       onWrong: { listSize: -10, burnout: 5 },
       reply: { saatekiri: t('d11.henri.reply.saatekiri'), kinnita: t('d11.henri.reply.kinnita') },
-    },
-    {
-      id: 'd11-aime',
-      name: 'Aime Sinijärv',
-      look: { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#7b6d8d', glasses: true },
-      wants: t('d11.aime.wants'),
-      remote: { text: t('d11.aime.remote') },
-      lines: [{ text: t('d11.aime.lines.0.text') }, { text: t('d11.aime.lines.1.text') }],
-      documents: [rxRenewal('Aime Sinijärv', t('d11.aime.drug'))],
-      digilugu: [
-        { date: '2024-03-11', text: t('d11.aime.digilugu.0'), fact: 'dl.amlodipiin' },
-        { date: '2026-07-06', text: t('d11.aime.digilugu.1') },
-        { date: '2026-11-23', text: t('d11.aime.digilugu.2') },
-      ],
-      correct: ['kinnita'],
-      wrongReason: t('d11.aime.wrongReason'),
-      onWrong: { listSize: -3 },
-      reply: { kinnita: t('d11.aime.reply.kinnita'), keeldu: t('d11.aime.reply.keeldu') },
     },
   ],
   calls: [

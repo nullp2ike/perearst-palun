@@ -40,6 +40,7 @@ describe('uued haigused: sama kaebus, erinev otsus', () => {
   it.each([
     ['d16-helin', 'kinnita'], ['d16-arvi', 'saatekiri'], ['d15-ragnar', 'keeldu'], ['d29-tarvo', 'kiirabi'], ['d15-kaie', 'keeldu'], ['d19-viljar', 'kinnita'],
     ['d18-emma', 'keeldu'], ['d20-joonas', 'kinnita'], ['d11-silver', 'keeldu'], ['d24-sigrid', 'kiirabi'], ['d12-andres', 'kinnita'],
+    ['d11-sulo', 'kinnita'], ['d18-teele', 'keeldu'], ['d22-viivi', 'saatekiri'], ['d22-liivika', 'keeldu'], ['d25-olavi', 'saatekiri'], ['d29-silja', 'keeldu'], ['d30-priidik', 'kiirabi'],
     ['d12-leili', 'kinnita'], ['d16-ahti', 'keeldu'], ['d17-koit', 'saatekiri'], ['d23-onne', 'saatekiri'], ['d23-ervin', 'kiirabi'], ['d27-mairi', 'kinnita'], ['d28-harri', 'kiirabi'], ['d27-meinhard', 'keeldu'],
     ['d10-moonika', 'keeldu'], ['d18-enno', 'kiirabi'], ['d18-alar', 'kiirabi'], ['d20-rita', 'kinnita'], ['d24-helmut', 'kinnita'], ['d22-urmet', 'keeldu'], ['d25-evely', 'kinnita'],
     ['d7-meeli', 'keeldu'], ['d10-ylar', 'kinnita'],
