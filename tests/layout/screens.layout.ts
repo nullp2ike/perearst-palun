@@ -563,11 +563,20 @@ async function* walkPatients(page: Page, phone: boolean, part: number, parts: nu
     await page.waitForSelector('.desk-scene', { state: 'attached' });
     await closeModal(page);
     await click(page, '.btn-next');
-    await page.waitForFunction(
-      `document.querySelectorAll('.desk-surface .doc').length >= ${p.docs} && [...document.querySelectorAll('.stamp')].some((b) => !b.disabled)`,
-      undefined,
-      { timeout: 8000 },
-    );
+    // Pärib taimeriga, mitte iga kaadriga: koormatud masinas võib WebKit kaadrid mõneks ajaks peatada.
+    await page
+      .waitForFunction(
+        `document.querySelectorAll('.desk-surface .doc').length >= ${p.docs} && [...document.querySelectorAll('.stamp')].some((b) => !b.disabled)`,
+        undefined,
+        { timeout: 8000, polling: 100 },
+      )
+      .catch(async (e: Error) => {
+        const q = (sel: string) => `document.querySelector('${sel}')`;
+        const seen = await page.evaluate(
+          `JSON.stringify({ paberid: document.querySelectorAll('.desk-surface .doc').length, templid: [...document.querySelectorAll('.stamp')].filter((b) => !b.disabled).length, silt: ${q('.nameplate')}?.textContent, jargmine: ${q('.btn-next')}?.textContent, kinni: ${q('.btn-next')}?.disabled, aken: !!${q('.modal')}, kell: ${q('.tb-clock')}?.textContent, jutt: ${q('.dialog')}?.textContent.slice(0, 200) })`,
+        );
+        throw new Error(`patsient ${p.spec}: ootasin ${p.docs} paberit. Laual: ${String(seen)}. ${e.message}`);
+      });
     yield `paberid ${p.spec}`;
     if (phone && (await click(page, '.dl-toggle'))) yield `paberid ${p.spec}: tervise infosüsteem`;
   }
