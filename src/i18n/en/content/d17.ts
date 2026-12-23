@@ -149,7 +149,7 @@ export const d17: Record<keyof typeof source, string> = {
   'd17.resistance.tort.desc': 'It says “30 years + 1 day”. Maie says it’s too sweet. She has three slices.',
   'd17.eveningNote': 'The practice is quiet by evening. On the desk is the thermos that has always been there. You’ve never once wondered who fills it every day.',
   'd17.merilin.wants': 'sick note',
-  'd17.merilin.walkIn.triage': 'Young woman, Merilin Tuisk, walk-in. Says she only needs a sick note and doesn’t want to bother anyone, she can come back next week. Sweaty, coughing. Fell ill last night. I took her temperature: 38.8.',
+  'd17.merilin.walkIn.triage': 'Young woman, Merilin Tuisk, walk-in. Says she only needs a sick note and doesn’t want to bother anyone, she can come back next week. Sweaty, coughing. Fell ill last night. I took her temperature: 38.8. My own queue is out the door today.',
   'd17.merilin.walkIn.wrongReason': 'Temperature 38.8 °C, fell ill yesterday: an acute illness. She needed to see the doctor the same day. Sick notes aren’t backdated.',
   'd17.merilin.walkIn.bookedReply': 'Not until the next working day? But I need the sick note today… Well, I’ll go to work then. And cough there.',
   'd17.merilin.lines.0.text': 'Hello. Sorry for just walking in. I need a sick note, that’s all.',

@@ -38,6 +38,9 @@ export const NURSE_TOOLS: Tool[] = ['kraadiklaas', 'vererohk', 'pulsoks', 'strep
 /** Maie arvamuse küsimine võtab natuke aega. */
 export const THINK_MINUTES = 2;
 
+/** Õde Maie läks MegaKliinikusse ja pole tagasi: tema asemel on agentuuri õde. */
+export const maieLeft = (s: Pick<GameState, 'flags'>): boolean => s.flags.includes('maie_lahkus') && !s.flags.includes('maie_tagasi');
+
 export type MaieLevel = 0 | 1 | 2 | 3;
 export const maieLevel = (s: Pick<GameState, 'trust'>): MaieLevel => TRUST.levels.filter((x) => s.trust >= x).length as MaieLevel;
 

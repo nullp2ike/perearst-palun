@@ -21,15 +21,17 @@ import { citationFine, evaluate, fundCost, type Verdict } from './evaluate';
 import { residentLevel, residentSays, TAUGHT_FLAG, type Taught } from '../content/resident';
 import { isResidentDay, TWIST } from './twist';
 import { bribeRisk } from './audit';
+import { NURSE_FROM_DAY } from '../content/nurse';
 import { isStandby, MIN_BOOKED } from '../content/standby';
 import { extraMessages, isExtraMessage } from '../content/messages';
 import { ANSWERED_REWARD, canInvite, EXTRA_MESSAGE_TIME, INBOX_CLOCK_SPEED, LATE_BURNOUT, remoteCorrect, remoteView, UNANSWERED_PENALTY, visitsEnd } from './inbox';
 import { todaysCases } from './alternates';
 import { hearingIdle } from './forecast';
 import { ECHO, returningCaller, todaysMessages } from './echo';
+import { NURSE_SHIFT, nurseAwayOn, nurseCount, nurseSees, nurseTriage } from './nurse';
 import { DIFFICULTY, difficultyOf } from './difficulty';
 import { SAME_DAY, sameDayPool } from './sameDay';
-import { answerCoffee, COFFEE, maieLevel, NURSE_TOOLS, secondLook, THINK_MINUTES, todaysCoffee, TRUST, type Coffee, type MaieLevel } from './maie';
+import { maieLeft, answerCoffee, COFFEE, maieLevel, NURSE_TOOLS, secondLook, THINK_MINUTES, todaysCoffee, TRUST, type Coffee, type MaieLevel } from './maie';
 
 /** Mängu-minuteid reaalajas sekundis. 480 min / 2 = 4 min päev. */
 export const CLOCK_SPEED = 2;
@@ -240,6 +242,11 @@ export class DaySession {
   /** Maie usalduse tase täna (hommikul; 0, kui teda pole tööl) ja tase, mille abi ta täna esimest korda pakub. */
   readonly maie: MaieLevel;
   readonly newHelp?: MaieLevel;
+  /** Maie peab täna oma vastuvõttu, ja päeva patsiendid, kelle ta ise vastu võttis. */
+  private readonly maieSees: boolean;
+  private readonly maieSaw: PatientCase[];
+  /** Lihtsad külmetused, mis jõudsid täna arstini. */
+  private colds = 0;
   private hadCoffee = false;
   private measured = false;
   private thought = false;
@@ -264,7 +271,11 @@ export class DaySession {
     if (this.delivery?.sick) this.result.log.push(t('vaccine.sickLog', { name: this.delivery.sick }));
     if (this.delivery) this.result.log.push(t('vaccine.deliveryLog', { n: this.delivery.doses, served: this.delivery.served.length }));
     // Kõrvaltegelaste asemel võivad tulla varupatsiendid (seemne järgi, iga mäng isemoodi).
-    const today = [...todaysCases(day, s.seed), ...todaysMessages(day, s)].filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
+    // Lihtsad külmetused võtab õde Maie ise vastu; kui teda pole, tulevad need arsti juurde (src/rules/nurse.ts).
+    const triage = nurseTriage(day, s, todaysCases(day, s.seed));
+    this.maieSees = nurseSees(day, s);
+    this.maieSaw = triage.seen;
+    const today = [...triage.here, ...todaysMessages(day, s)].filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
     // Eile uue aja saanud tulevad hommikul esimesena.
     // Kui sama inimese uus visiit on täna niikuinii järjekorras (või kirjana postkastis), loobub ta vanast ootamisest:
     // muidu tuleks ta täna kaks korda.
@@ -737,12 +748,12 @@ export class DaySession {
 
   /** Õde Maie läks MegaKliinikusse ja pole tagasi: tema asemel on agentuuri õde. */
   get maieLeft(): boolean {
-    return this.s.flags.includes('maie_lahkus') && !this.s.flags.includes('maie_tagasi');
+    return maieLeft(this.s);
   }
 
   /** Maie pole täna tööl (lahkus või on haige): laua taga on agentuuri asendusõde. */
   get nurseAway(): boolean {
-    return this.maieLeft || this.day.twist === 'ode_haige';
+    return nurseAwayOn(this.day, this.s);
   }
 
   /** Ootesaalis istujale uue aja andmine (asendusõega kauem). */
@@ -1156,6 +1167,8 @@ export class DaySession {
       this.s.stats.correct++;
       this.s.month.correct++;
     } else this.s.stats.wrong++;
+    if (!message && c.diagnosis === 'viirus') this.colds++;
+    if (verdict.correct) this.noteHeeded(message);
     if (verdict.correct && !message && !this.nurseAway && (c.maieNote || (this.maie >= 1 && c.maieHint))) addTrust(this.s, TRUST.heeded);
     const citation = verdict.correct ? undefined : this.cite(c.name, verdict.reason ?? t('desk.violation'), !!message, caseTopics(c, stamp));
     // Vaimse tervise teatmik: pärast otsust (mitte enne, see reedaks vastuse) saab haiguse kohta lugeda.
@@ -1187,6 +1200,7 @@ export class DaySession {
   private invite(message: PatientCase): DecideResult {
     this.s.rebooked.push({ caseId: message.id, since: this.day.day });
     this.result.invited = (this.result.invited ?? 0) + 1;
+    if (remoteView(message).correct.includes('vastuvott')) this.noteHeeded(message);
     this.result.log.push(t('inbox.invitedLog', { name: message.name }));
     return { verdict: { correct: true, effects: [] }, overBudget: false, ownCost: 0, invited: true };
   }
@@ -1232,11 +1246,31 @@ export class DaySession {
     if (this.result.answeredRight) this.result.log.push(t('inbox.answeredLog', { n: this.result.answeredRight, list: this.result.answeredRight * ANSWERED_REWARD }));
     this.closeInbox();
     this.closeTwist();
+    this.nurseLog();
     if (!this.nurseAway) addTrust(this.s, this.result.unseen ? Math.max(TRUST.unseenMax, TRUST.unseen * this.result.unseen) : this.result.rebooked ? 0 : TRUST.cleanDay);
     // Pärast tööaega loeb ainult töö: tühja laua taga oodatud minutid ei tee arsti hilinejaks.
     this.result.leftAt = Math.min(this.minute, Math.max(this.dayLength, this.workedUntil));
     this.result.log.unshift(...settlePromises(this.s, { at: 'closing', leftAt: this.result.leftAt, unseen: this.result.unseen }));
     return this.result;
+  }
+
+  /** Arst märkas Maie märkmetes, et inimest peab ise nägema: Maie teab, et need loetakse läbi. */
+  private noteHeeded(message: PatientCase | null): void {
+    if (message?.remote?.channel === 'ode' && message.remote.correct && !this.nurseAway) addTrust(this.s, TRUST.heeded);
+  }
+
+  /** Õhtune märkus õe tööst: mida Maie arsti eest ära tegi või mis tuli arsti juurde, sest teda polnud. Mitte iga päev, et see ei muutuks müraks. */
+  private nurseLog(): void {
+    const { day, twist } = this.day;
+    if (day < NURSE_FROM_DAY || this.day.dayLength) return;
+    if (!this.maieSees) {
+      if (this.colds) this.result.log.push(t(twist === 'ode_haige' ? 'nurse.sickLog' : 'nurse.leftLog', { n: this.colds }));
+      return;
+    }
+    applyEffects(this.s, { listSize: NURSE_SHIFT.list });
+    const n = nurseCount(day, this.s.seed) + this.maieSaw.length;
+    if (this.maieSaw.length) this.result.log.push(t('nurse.namedLog', { n, names: this.maieSaw.map((p) => p.name).join(', ') }));
+    else if (day === NURSE_FROM_DAY || day % 3 === 0) this.result.log.push(t(`nurse.log.${Math.floor(day / 3) % 4}` as 'nurse.log.0', { n }));
   }
 
   /** Erilise päeva lõpp: asendusõe tasu ja väsimus; kontrollija hinnang. */

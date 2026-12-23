@@ -21,7 +21,7 @@ export const d1 = {
   'd1.memo.4': 'Soovi korral võite patsiendile esitada ühe lisaküsimuse. See võtab aega ja mitte iga küsimus ei ole hea küsimus.',
   'd1.malle.wants': 'töövõimetusleht',
   'd1.malle.lines.0.text': 'Tere, doktor! Köha ja nohu on juba kolm päeva. Töö juures aevastavad kõik.',
-  'd1.malle.lines.1.text': 'Doktor Kuusk ütles alati, et külmetusega tööle ei minda.',
+  'd1.malle.lines.1.text': 'Külmetusega käin muidu õde Maie juures, aga täna saatis ta mu siia. Ütles, et uus arst peab kõigepealt oma nimistut nägema.',
   'd1.malle.documents.1.reason': 'Köha, nohu, kerge palavik',
   'd1.malle.wrongReason': 'Haige patsient kehtivate dokumentidega jäi lehest ilma.',
   'd1.malle.reply.kinnita': 'Aitäh! Lähen keedan teed.',
@@ -108,5 +108,5 @@ export const d1 = {
   'd1.calls.0.options.1.label': 'Ei jõua, vabandust. Palu oma ema.',
   'd1.calls.0.options.1.reply': 'Okei… ma helistan emale. Ta küsib jälle, miks sa linnast ära kolisid.',
   'd1.calls.0.ignore.note': 'Kai helistas ja sa ei vastanud. Kodus on õhkkond jahe.',
-  'd1.eveningNote': 'Õde Maie lahkudes: „Esimese päeva kohta polnud paha. Doktor Kuusk ütles ka alguses, et paberid on lihtsad. Hiljem ta neid enam lihtsaks ei pidanud."',
+  'd1.eveningNote': 'Õde Maie lahkudes: „Esimese päeva kohta polnud paha. Köhad ja nohud võtan ma muidu ise vastu, aga kolm päeva saadan kõik teie juurde, et saaksite nimistuga tuttavaks. Doktor Kuusk ütles ka alguses, et paberid on lihtsad. Hiljem ta neid enam lihtsaks ei pidanud."',
 };

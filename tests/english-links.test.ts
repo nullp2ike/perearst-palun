@@ -59,7 +59,7 @@ describe('ingliskeelsed allikad', () => {
   it('vaimse tervise kaardil on NHS esimene ja käsiraamatu eestikeelsed lehed on märgitud', async () => {
     const m = await load('en');
     for (const c of Object.values(m.CONDITIONS)) if (!['suitsiid', 'enesevigastamine'].includes(c.id)) expect(c.links[0].url, c.id).toMatch(/^https:\/\/www\.nhs\.uk\//);
-    expect(m.REAL_LIFE.filter((l) => /\/en(\/|$)/.test(l.url)).length).toBe(13);
+    expect(m.REAL_LIFE.filter((l) => /\/en(\/|$)/.test(l.url)).length).toBe(14);
     for (const l of m.REAL_LIFE) expect(l.label.endsWith('(in Estonian)'), l.url).toBe(!/\/en(\/|$)/.test(l.url));
   });
 

@@ -54,6 +54,9 @@ export function remoteView(c: PatientCase): PatientCase {
     ...c,
     correct: remoteCorrect(c),
     wrongReason: r.wrongReason ?? c.wrongReason,
+    reply: r.reply ?? c.reply,
+    // Õe märkmetes on diagnoos juba kirjas: arst ainult kinnitab.
+    ...(r.channel === 'ode' ? { diagnosis: undefined } : {}),
     exam: undefined,
     auditTool: undefined,
     lines: [{ text: r.text }],

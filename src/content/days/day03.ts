@@ -223,4 +223,5 @@ export const day03: DayContent = {
       ifFlag: 'marta_nahtud',
     },
   ],
+  eveningNote: t('d3.eveningNote'),
 };

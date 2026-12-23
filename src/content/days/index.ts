@@ -5,6 +5,7 @@ import { dilemmaCalls } from '../dilemmas';
 import { parseEcho, toldBy } from '../echo';
 import { withStartDates } from '../helpers';
 import { messageCase, parseMessageId } from '../messages';
+import { nurseNote, parseNoteId } from '../nurse';
 import { withReturns } from '../returns';
 import { fillerCase, parseFillerId } from '../sameDay';
 import type { DayContent, PatientCase } from '../types';
@@ -57,7 +58,7 @@ export const DAYS: DayContent[] = RAW.map(withArcs).map((d) => withReturns(d, (i
 
 /** Mis päeva juhtum see on. */
 export function caseDay(id: string): number | undefined {
-  return parseFillerId(id)?.day ?? parseMessageId(id)?.day ?? DAYS.find((d) => allCases(d).some((p) => p.id === id))?.day;
+  return parseFillerId(id)?.day ?? parseMessageId(id)?.day ?? parseNoteId(id)?.day ?? DAYS.find((d) => allCases(d).some((p) => p.id === id))?.day;
 }
 
 /** Juhtum id järgi (nt auditi jaoks salvestatud otsuse juurde). */
@@ -77,6 +78,8 @@ export function findCase(id: string): PatientCase | undefined {
   if (filler) return DAYS[filler.day - 1] && fillerCase(DAYS[filler.day - 1], filler.key);
   const message = parseMessageId(id);
   if (message) return DAYS[message.day - 1] && messageCase(DAYS[message.day - 1], message.seed, message.index);
+  const note = parseNoteId(id);
+  if (note) return DAYS[note.day - 1] && nurseNote(DAYS[note.day - 1], note.seed);
   for (const d of DAYS) {
     const c = allCases(d).find((p) => p.id === id);
     if (c) return c;

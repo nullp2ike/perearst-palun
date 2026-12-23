@@ -31,6 +31,8 @@ const LINKS: RealLink[] = [
   { from: 4, label: t('reallife.saatekiri'), url: `${TK}/tervisekassa/e-tervise-tooted/suunamised/saatekiri`, en: `${TK}/en/organisation/e-health-products/digital-referral`, topics: ['sk'] },
   { from: 4, label: t('reallife.uuringufond'), url: `${TK}/partnerile/raviasutusele/perearstile/uuringufond` , topics: ['sk'] },
   { from: 4, label: t('reallife.kindlustus'), url: `${TK}/inimesele/ravikindlustus`, en: `${TK}/en/people/health-insurance`, topics: ['dok'] },
+  { from: 4, label: t('reallife.pereode'), url: 'https://www.terviseportaal.ee/arstiabi/perearstiabi', en: 'https://www.terviseportaal.ee/en/arstiabi/perearstiabi', topics: ['kord'] },
+  { from: 4, label: t('reallife.oejuhend'), url: `${TK}/sites/default/files/A5_pere%C3%B5enduse%20tegevusjuhend_netti.pdf`, topics: ['kord'] },
   { from: 5, label: t('reallife.ekiirabi'), url: `${TK}/tervisekassa/e-tervise-tooted/ekiirabi` , topics: ['kiir'] },
   { from: 6, label: t('reallife.jarelevalve'), url: `${TK}/partnerile/jarelevalve` , topics: ['kord'] },
   { from: 9, label: t('reallife.minuAndmed'), url: `${TK}/inimesele/minu-andmed-terviseportaal-riigiportaal`, en: `${TK}/en/people/my-data-health-portal-state-portal`, topics: ['dok'] },

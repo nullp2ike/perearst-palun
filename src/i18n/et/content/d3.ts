@@ -105,6 +105,7 @@ export const d3 = {
   'd3.calls.0.ignore.note': 'Kai helistas: Mia on lasteaias haige. Sa ei vastanud. Mia ootas väravas kaua.',
   'd3.calls.1.caller': 'Kristjan, MegaKliinik AS',
   'd3.calls.1.topic': 'Kristjan MegaKliinikust küsis, kas tema „sõber" Villem käis sinu juures.',
+  'd3.eveningNote': 'Õde Maie: „Nüüd teate, kes teil nimistus on. Homsest võtan külmetused, kõhuviirused, vererõhud ja vaktsineerimised jälle ise. Teie juurde saadan need, kelle puhul minust ei piisa. Nii peabki olema: mina olen õde, mitte teie sekretär."',
   'd3.calls.1.text': 'Kuulsin, et sul oli täna kiire päev! Meil on ka kiired päevad, aga meil on robotid ja smuuti. Muide — mu sõber Villem käis sinu juures? Tore tüüp, eks?',
   'd3.calls.1.options.0.label': 'Su „sõber" luuras mu kabinetis.',
   'd3.calls.1.options.0.reply': 'Luuras? Haha, ei-ei. Turu-uuring. See on täiesti teine asi. Täiesti.',

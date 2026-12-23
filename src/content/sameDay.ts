@@ -1,14 +1,20 @@
 // Vabale ajale tulijad (src/rules/sameDay.ts): kui arst jõuab graafikust ette, kutsub Maie sisse hommikul helistanu.
 // Need on tavalised igapäevased visiidid, mille mängu seeme paneb kokku nimedest, välimusest ja lausetest
-// (tekstid: src/i18n/{et,en}/content/sameDay.ts). Kolm liiki, mille reeglid kehtivad kogu mängu (päeva 1 reeglid):
-// haige (KINNITA, viirusnakkus), teise inimese nimel taotlus (KEELDU) ja põhjus, mis pole haigus (KEELDU).
+// (tekstid: src/i18n/{et,en}/content/sameDay.ts). Liigid ja nende reeglid:
+// - haige: KINNITA, viirusnakkus (päev 1);
+// - teise: taotlus teise inimese nimel, KEELDU (päev 1);
+// - pole: põhjus ei ole haigus, KEELDU (päev 1);
+// - edasi: haige, kelle õde Maie saatis edasi arsti juurde, KINNITA, viirusnakkus (päevast 4);
+// - jarg: haiglast tulnud, väljavõte lubab lehte jätkata, KINNITA (päevast 5);
+// - jargvale: väljavõtte järgi on ta juba töövõimeline, KEELDU (päevast 5).
+// Kui Maie on tööl, näeb ta tavalised külmetused ise ära (docs/CONTENT.md „Nurse Maie's own appointments").
 import { HAIR, SKIN } from '../art/patient';
 import { t, type TKey } from '../i18n';
 import { hash } from '../rules/hash';
 import { ECHO_VARIANTS, echoSuffix, type Echo } from './echo';
 import type { Sex } from '../rules/idCode';
 import { idCard, photoOf, sickNote, startField } from './helpers';
-import type { DayContent, Effects, FollowUp, Look, PatientCase } from './types';
+import type { DayContent, Effects, FollowUp, Look, PatientCase, Tool } from './types';
 
 /** Nimed, mida mujal sisus pole (tests/sameDay.test.ts kontrollib). Mehi ja naisi on võrdselt. */
 export const FILLER_NAMES = {
@@ -17,11 +23,26 @@ export const FILLER_NAMES = {
   last: ['Aavik', 'Hallik', 'Järvela', 'Kalvet', 'Kibuspuu', 'Laidre', 'Metsoja', 'Nõlvak', 'Ojaste', 'Sammul', 'Tiits', 'Valdma', 'Kõrts', 'Lättemäe', 'Pajula', 'Sõrmus', 'Tamming', 'Udras', 'Mäeorg', 'Soosaar'],
 };
 
-export type FillerKind = 'haige' | 'teise' | 'pole';
-/** Pooled on päriselt haiged, pooled mitte. */
-const KINDS: FillerKind[] = ['haige', 'haige', 'teise', 'pole'];
+export type FillerKind = 'haige' | 'teise' | 'pole' | 'edasi' | 'jarg' | 'jargvale';
+/** Kes vabale ajale tulevad: `koik` (päevad 1–3, Maie saadab kõik arsti juurde), `maie` (Maie võtab külmetused ise), `maieta` (Maiet pole tööl). */
+export type FillerMode = 'koik' | 'maie' | 'maieta';
+/** Võtme eesliide ütleb liigi valiku, et juhtumi saaks id järgi uuesti kokku panna. Eesliiteta võti on `koik` (nii loevad ka vanad salvestused). */
+const MODE_PREFIX: Record<FillerMode, string> = { koik: '', maie: 'm.', maieta: 'p.' };
+export const fillerKey = (mode: FillerMode, rest: string): string => MODE_PREFIX[mode] + rest;
+const modeOf = (key: string): FillerMode => (key.startsWith('m.') ? 'maie' : key.startsWith('p.') ? 'maieta' : 'koik');
+/** Pooled on päriselt haiged (või väljavõttega), pooled mitte; Maieta päeval on haigeid rohkem. */
+const KINDS: Record<FillerMode, FillerKind[]> = {
+  koik: ['haige', 'haige', 'teise', 'pole'],
+  maie: ['edasi', 'edasi', 'jarg', 'jargvale', 'teise', 'pole'],
+  maieta: ['haige', 'haige', 'haige', 'teise', 'pole'],
+};
+/** Haigla väljavõtte reegel tuleb päeval 5; enne seda tuleb selle asemel tavaline juhtum. */
+export const LETTER_FROM_DAY = 5;
+const BEFORE_LETTER: Partial<Record<FillerKind, FillerKind>> = { jarg: 'edasi', jargvale: 'pole' };
 /** Mitu varianti igal tekstil on (võtmed `vaba.<liik>.<väli>.<n>`). */
-export const FILLER_VARIANTS = { haige: 6, context: 5, pole: 6, fever: 4, normal: 2, kinnita: 3 };
+export const FILLER_VARIANTS = { haige: 6, context: 5, maieta: 4, edasi: 6, jarg: 5, pole: 6, fever: 4, normal: 2, kinnita: 3 };
+/** Need `vaba.edasi` jutud, kus Maie vaatas patsiendi enne arsti juurde saatmist ise üle (teiste jaoks polnud tal aega). */
+const EXAMINED_BY_MAIE: ReadonlySet<number> = new Set([0, 1, 2, 5]);
 type Relation = 'mees' | 'naine' | 'ema' | 'isa';
 const SHIRTS = ['#4f7cac', '#7b5ea7', '#3d6b4f', '#b5495b', '#c97b3d', '#5d737e', '#8e5572', '#2f5d8a', '#6b6b6b', '#a0522d'];
 
@@ -53,6 +74,9 @@ export function mix(h: number): number {
   return (h ^ (h >>> 16)) >>> 0;
 }
 
+/** Kuupäev (PP.KK.AAAA) `days` päeva pärast antud päeva (negatiivne: enne). */
+const shiftDate = (iso: string, days: number): string => new Date(Date.parse(iso) + days * 86_400_000).toISOString().slice(0, 10).split('-').reverse().join('.');
+
 /** Juhuslik välimus, sünniaeg ja ID-kaardi kehtivus (`pick` annab seemnest arvu 0 … n−1). */
 export function personOf(pick: (what: string, n: number) => number, sex: Sex): { born: string; expires: string; look: Look } {
   const age: Look['age'] = pick('age', 2) ? 'kesk' : 'noor';
@@ -81,7 +105,9 @@ export function personOf(pick: (what: string, n: number) => number, sex: Sex): {
 export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; who: PatientCase }): PatientCase {
   if (back) return returningCase(day, key, back.echo, back.who);
   const pick = (what: string, n: number) => mix(hash(`${day.day}:${key}:${what}`)) % n;
-  const kind = KINDS[pick('kind', KINDS.length)];
+  const mode = modeOf(key);
+  const drawn = KINDS[mode][pick('kind', KINDS[mode].length)];
+  const kind = day.day < LETTER_FROM_DAY ? (BEFORE_LETTER[drawn] ?? drawn) : drawn;
   const sex: Sex = pick('sex', 2) ? 'M' : 'N';
   const first = FILLER_NAMES[sex][pick('first', FILLER_NAMES[sex].length)];
   const last = FILLER_NAMES.last[pick('last', FILLER_NAMES.last.length)];
@@ -104,7 +130,7 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
   if (kind === 'haige') {
     return {
       ...base,
-      lines: [{ text: t(`vaba.haige.line.${illness}` as TKey) }, { text: t(`vaba.haige.context.${pick('context', FILLER_VARIANTS.context)}` as TKey) }],
+      lines: [{ text: t(`vaba.haige.line.${illness}` as TKey) }, { text: mode === 'maieta' ? t(`vaba.maieta.${pick('context', FILLER_VARIANTS.maieta)}` as TKey) : t(`vaba.haige.context.${pick('context', FILLER_VARIANTS.context)}` as TKey) }],
       documents: [id, sickNote(name, t(`vaba.haige.reason.${illness}` as TKey), 3 + pick('days', 5), start)],
       exam: exam(true),
       correct: ['kinnita'],
@@ -117,6 +143,73 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
       onCorrect: { listSize: 1 },
       onWrong: { listSize: -5 },
       reply: { kinnita: t(`vaba.haige.reply.kinnita.${pick('reply', FILLER_VARIANTS.kinnita)}` as TKey), keeldu: t('vaba.haige.reply.keeldu') },
+    };
+  }
+  if (kind === 'edasi') {
+    const v = pick('edasi', FILLER_VARIANTS.edasi);
+    return {
+      ...base,
+      lines: [{ text: t(`vaba.edasi.line.${v}` as TKey) }],
+      documents: [
+        id,
+        sickNote(name, t(`vaba.edasi.reason.${v}` as TKey), 3 + pick('days', 4), start),
+        // Kelle Maie ise üle vaatas, sellel on tema märkmed kaasas.
+        ...(EXAMINED_BY_MAIE.has(v)
+          ? [
+              {
+                kind: 'muu' as const,
+                title: t('ode.title'),
+                fields: [
+                  { label: t('ode.field.patient'), value: name },
+                  { label: t('ode.field.temp'), value: fever },
+                  { label: t('ode.field.lungs'), value: t('vaba.exam.lungs') },
+                  { label: t('ode.field.throat'), value: t('vaba.exam.throatRed') },
+                ],
+                readings: ['kraadiklaas', 'stetoskoop', 'spaatel'] as Tool[],
+              },
+            ]
+          : []),
+      ],
+      exam: exam(true),
+      correct: ['kinnita'],
+      diagnosis: 'viirus',
+      followUps: followUps('edasi', [[0, 'abi'], [1, 'abi'], [2, 'halb', { burnout: 2 }]], shift),
+      wrongReason: t('vaba.edasi.wrong'),
+      onCorrect: { listSize: 1 },
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t(`vaba.haige.reply.kinnita.${pick('reply', FILLER_VARIANTS.kinnita)}` as TKey), keeldu: t('vaba.haige.reply.keeldu') },
+    };
+  }
+  if (kind === 'jarg' || kind === 'jargvale') {
+    const ok = kind === 'jarg';
+    const v = pick('jarg', FILLER_VARIANTS.jarg);
+    const days = 5 + pick('days', 5);
+    // Väljavõte lubab lehte nii kaua, kui taotlus palub (või kauem); vale juhtumi leht lõppes juba mõni päev tagasi.
+    const until = shiftDate(day.date, ok ? days - 1 + pick('until', 4) : -(1 + pick('until', 3)));
+    return {
+      ...base,
+      lines: [{ text: t(`vaba.jarg.line.${v}` as TKey) }, { text: t(`vaba.jarg.ask.${pick('ask', 2)}` as TKey) }],
+      documents: [
+        id,
+        sickNote(name, t('vaba.jarg.reason'), days, start),
+        {
+          kind: 'muu',
+          title: t('vaba.jarg.title'),
+          fields: [
+            { label: t('doc.patient'), value: name, fact: 'valjavote.nimi' },
+            { label: t('vaba.jarg.done'), value: t(`vaba.jarg.what.${v}` as TKey) },
+            { label: t('vaba.jarg.until'), value: until, fact: 'valjavote.kuni' },
+          ],
+        },
+      ],
+      exam: exam(false),
+      ...(ok ? {} : { discrepancies: [{ facts: ['valjavote.kuni', 'avaldus.alates'] as [string, string], question: t('vaba.jargvale.question', { until }), answer: t('vaba.jargvale.answer') }], refusal: ['tingimus', 'terve', 'paberid'] as PatientCase['refusal'] }),
+      correct: [ok ? 'kinnita' : 'keeldu'],
+      followUps: followUps(kind, [[0, 'abi'], [1, 'tühi'], [2, 'halb', { listSize: -3 }]], shift),
+      wrongReason: t(ok ? 'vaba.jarg.wrong' : 'vaba.jargvale.wrong', { until }),
+      ...(ok ? { onCorrect: { listSize: 1 } } : {}),
+      onWrong: ok ? { listSize: -5 } : { auditRisk: 5 },
+      reply: { kinnita: t(ok ? 'vaba.jarg.reply.kinnita' : 'vaba.jargvale.reply.kinnita'), keeldu: t(ok ? 'vaba.jarg.reply.keeldu' : 'vaba.jargvale.reply.keeldu') },
     };
   }
   if (kind === 'teise') {
@@ -166,8 +259,7 @@ function returningCase(day: DayContent, key: string, echo: Echo, who: PatientCas
   const kind = pick('kind', 2) ? 'haige' : 'pole';
   // Sama liiki vabale ajale tulija annab jutu, taotluse ja uuringud.
   let base = fillerCase(day, `${key}.0`);
-  for (let i = 1; base.discrepancies || (base.correct[0] === 'kinnita') !== (kind === 'haige'); i++) base = fillerCase(day, `${key}.${pick('nihe', 50)}.${i}`);
-  const note = base.documents[1];
+  for (let i = 1; base.discrepancies || (base.documents.length > 2 && !base.documents[2].readings) || (base.correct[0] === 'kinnita') !== (kind === 'haige'); i++) base = fillerCase(day, `${key}.${pick('nihe', 50)}.${i}`);
   const cold = echo.mood === 'keeldus' || echo.mood === 'eksis';
   return {
     ...base,
@@ -175,7 +267,7 @@ function returningCase(day: DayContent, key: string, echo: Echo, who: PatientCas
     name: who.name,
     look: { ...who.look, pale: pick('pale', 10) < 3 },
     lines: [base.lines[0], { text: t(`kaja.${echo.mood}.${pick('rida', ECHO_VARIANTS.rida)}` as TKey) }],
-    documents: [who.documents[0], { ...note, fields: note.fields.map((f) => (f.fact === 'avaldus.nimi' ? { ...f, value: who.name } : f)) }],
+    documents: [who.documents[0], ...base.documents.slice(1).map((d) => ({ ...d, fields: d.fields.map((f) => (f.value === base.name ? { ...f, value: who.name } : f)) }))],
     // Ilma faktita: vanad sissekanded ei otsusta seekord midagi.
     ...(who.digilugu ? { digilugu: who.digilugu.map(({ date, text }) => ({ date, text })) } : {}),
     // Pettunud patsiendi saab õige otsusega tagasi võita, teist korda eksides läheb ta päriselt.
@@ -188,8 +280,9 @@ function returningCase(day: DayContent, key: string, echo: Echo, who: PatientCas
 /** Testidele ja paigutuse kontrollile: päeva tulijad, iga jutu kohta pikima tekstiga variant (kõik paberid ja read). */
 export function fillerSamples(day: DayContent, tries = 400): PatientCase[] {
   const best = new Map<string, PatientCase>();
-  for (let i = 0; i < tries; i++) {
-    const c = fillerCase(day, `naide.${i}`);
+  const modes: FillerMode[] = ['koik', 'maie', 'maieta'];
+  for (let i = 0; i < tries * modes.length; i++) {
+    const c = fillerCase(day, fillerKey(modes[i % modes.length], `naide.${i}`));
     const size = JSON.stringify(c).length;
     const old = best.get(c.lines[0].text);
     if (!old || size > JSON.stringify(old).length) best.set(c.lines[0].text, c);

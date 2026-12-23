@@ -9,6 +9,8 @@ import { allCases, todaysCases, withAllAlternates } from '../../src/rules/altern
 import { sameDayPool } from '../../src/rules/sameDay';
 import { extraMessages } from '../../src/content/messages';
 import { returningCaller, todaysMessages } from '../../src/rules/echo';
+import { nurseTriage } from '../../src/rules/nurse';
+import { isNurseCase } from '../../src/content/nurse';
 import { FILLER_PREFIX } from '../../src/content/sameDay';
 import { isUnclear, type DayResult, type WalkInChoice } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
@@ -61,7 +63,7 @@ export function answerPhone(day: DayContent): boolean {
 
 /** Päeva vabale ajale tulijad (src/rules/sameDay.ts), nagu laud nad päeva alguses valib. Kutsu enne `runDesk`-i. */
 export function sameDayOf(day: DayContent, s: GameState): PatientCase[] {
-  const today = todaysCases(day, s.seed).filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
+  const today = nurseTriage(day, s, todaysCases(day, s.seed)).here.filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
   const messages = [...todaysMessages(day, s), ...extraMessages(day, s.seed)];
   const known = returningCaller(day, s, today);
   return [...messages, ...(known ? [known] : []), ...sameDayPool(day, { seed: s.seed, flags: [...s.flags], difficulty: s.difficulty }, [...today, ...todaysMessages(day, s)])];
@@ -274,7 +276,9 @@ export function describeDays(days: DayContent[]) {
     // Iga päev mängitakse läbi ilma lippudeta ja iga lipuga, millest mõni tänane visiit sõltub,
     // nii et iga patsient (ka tingimuslik variant) käib vähemalt korra laua taga.
     it.each(days.map((d) => [d.day, d] as const))('päev %i: iga patsient, vahend, tunnistus ja lisaküsimus töötab', async (_n, day) => {
-      const flagSets = [[], ...new Set(day.patients.flatMap((p) => (p.ifFlag ? [p.ifFlag] : [])))].map((f) => (Array.isArray(f) ? f : [f]));
+      // Lihtsad külmetused jõuavad arstini ainult siis, kui õde Maiet pole (src/rules/nurse.ts).
+      const away = day.patients.some(isNurseCase) ? ['maie_lahkus'] : [];
+      const flagSets = [[], ...away, ...new Set(day.patients.flatMap((p) => (p.ifFlag ? [p.ifFlag] : [])))].map((f) => (Array.isArray(f) ? f : [f]));
       const visited = new Set<string>();
       for (const flags of flagSets) {
         resetStage();
@@ -290,6 +294,7 @@ export function describeDays(days: DayContent[]) {
         resetStage();
         const s = newGame();
         s.day = day.day;
+        s.flags.push(...away);
         const r = await playDesk(s, withAllAlternates(day), (c) => visited.add(c.id));
         expect(r.citations, 'varupatsientidega veatu mängu korral pole trahve').toEqual([]);
         expect(r.unseen).toBe(0);

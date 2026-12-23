@@ -11,6 +11,7 @@ export const RULES_D7 = [
   t('d7.rules.3'),
   t('d7.rules.4'),
   t('d7.rules.5'),
+  t('d7.rules.6'),
 ];
 
 const HEINO: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#3e5f8a', glasses: true };
@@ -18,7 +19,6 @@ const MARGUS: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun
 const KEVIN: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#222222' };
 const SANDRA: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#6a4c93' };
 const TOIVO: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'luhike', shirt: '#8a6d3b', pale: true };
-const LEA: Look = { sex: 'N', age: 'noor', skin: SKIN.tume, hair: HAIR.must, hairStyle: 'nutt', shirt: '#4f8a8b' };
 const ASKO: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#7b2d26' };
 
 export const day07: DayContent = {
@@ -210,36 +210,6 @@ export const day07: DayContent = {
       wrongReason: t('d7.toivo.wrongReason'),
       onWrong: { listSize: -10, burnout: 8 },
       reply: { kiirabi: t('d7.toivo.reply.kiirabi'), kinnita: t('d7.toivo.reply.kinnita'), keeldu: t('d7.toivo.reply.keeldu') },
-    },
-    {
-      id: 'd7-lea',
-      name: 'Lea Kont',
-      look: LEA,
-      wants: t('d7.lea.wants'),
-      lines: [
-        { text: t('d7.lea.lines.0.text') },
-        { text: t('d7.lea.lines.1.text') },
-      ],
-      documents: [
-        idCard({ name: 'Lea Kont', sex: 'N', born: '1990-07-17', expires: '28.02.2030', photo: photoOf(LEA) }),
-        sickNote('Lea Kont', t('d7.lea.documents.1.reason'), 3),
-      ],
-      exam: {
-        kraadiklaas: { result: t('d7.lea.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d7.lea.exam.stetoskoop.result') },
-        vererohk: { result: t('d7.lea.exam.vererohk.result') },
-        spaatel: { result: t('d7.lea.exam.spaatel.result') },
-      },
-      correct: ['kinnita'],
-      diagnosis: 'viirus',
-      followUps: [
-        { question: t('d7.lea.followUps.0.question'), answer: t('d7.lea.followUps.0.answer'), value: 'tühi' },
-        { question: t('d7.lea.followUps.1.question'), answer: t('d7.lea.followUps.1.answer'), value: 'tühi' },
-        { question: t('d7.lea.followUps.2.question'), answer: t('d7.lea.followUps.2.answer'), value: 'tühi' },
-      ],
-      wrongReason: t('d7.lea.wrongReason'),
-      onWrong: { listSize: -5 },
-      reply: { kinnita: t('d7.lea.reply.kinnita'), keeldu: t('d7.lea.reply.keeldu') },
     },
     {
       id: 'd7-asko',

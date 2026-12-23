@@ -11,9 +11,9 @@ const alts = DAYS.flatMap((d) => (d.alternates ?? []).map((a) => ({ d, a })));
 const sorted = (x: readonly string[]) => [...x].sort();
 
 describe('varupatsiendid: sisu', () => {
-  it('igal päeval 2–30 peale päeva 14 (seal pole kõrvaltegelasi) on varupatsient', () => {
+  it('igal päeval 2–30 on varupatsient', () => {
     const days = DAYS.filter((d) => d.alternates?.length).map((d) => d.day);
-    expect(days).toEqual(DAYS.filter((d) => d.day >= 2 && d.day !== 14).map((d) => d.day));
+    expect(days).toEqual(DAYS.filter((d) => d.day >= 2).map((d) => d.day));
   });
 
   it.each(alts.map(({ d, a }) => [a.id, d, a] as const))('%s asendab sama päeva kõrvaltegelast sama otsusega', (_id, d, a) => {

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import type { PatientCase } from '../src/content/types';
 import { COST, DaySession, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../src/rules/session';
+import { NURSE_SHIFT } from '../src/rules/nurse';
 import { newGame } from '../src/state/gameState';
 
 const walkIns = DAYS.flatMap((d) => d.patients.filter((p) => p.walkIn).map((p) => ({ day: d, p })));
@@ -108,7 +109,7 @@ describe('ilma ajata tulijad: reeglid', () => {
     ses.inbox.length = 0; // vastamata kirjad on omaette karistus (tests/inbox.test.ts)
     const list = s.listSize;
     expect(ses.finish().unseen).toBe(1);
-    expect(s.listSize).toBe(list + UNSEEN_PENALTY);
+    expect(s.listSize).toBe(list + UNSEEN_PENALTY + NURSE_SHIFT.list);
   });
 
   it('pärast uste sulgemist enam keegi ilma ajata ei tule', () => {

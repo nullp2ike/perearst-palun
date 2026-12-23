@@ -16,6 +16,8 @@ const AHTO: Look = { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, h
 const GRETE: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#ff9ff3' };
 const KAAREL: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#3d5a80' };
 const KARMO: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'luhike', shirt: '#2e8b7a' };
+const LEA: Look = { sex: 'N', age: 'noor', skin: SKIN.tume, hair: HAIR.must, hairStyle: 'nutt', shirt: '#4f8a8b' };
+const OTT: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#2a9d8f' };
 
 export const day14: DayContent = {
   day: 14,
@@ -140,6 +142,38 @@ export const day14: DayContent = {
       onWrong: { auditRisk: 8 },
       reply: { keeldu: t('d14.milvi.reply.keeldu') },
     },
+    // Maie püsikülastaja: tavaline külmetus, mille ta muidu ise ära näeb (tänane õde on haige).
+    {
+      id: 'd14-lea',
+      acute: false,
+      name: 'Lea Kont',
+      look: LEA,
+      wants: t('d14.lea.wants'),
+      lines: [
+        { text: t('d14.lea.lines.0.text') },
+        { text: t('d14.lea.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Lea Kont', sex: 'N', born: '1990-07-17', expires: '28.02.2030', photo: photoOf(LEA) }),
+        sickNote('Lea Kont', t('d14.lea.documents.1.reason'), 3),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d14.lea.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d14.lea.exam.stetoskoop.result') },
+        vererohk: { result: t('d14.lea.exam.vererohk.result') },
+        spaatel: { result: t('d14.lea.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'viirus',
+      followUps: [
+        { question: t('d14.lea.followUps.0.question'), answer: t('d14.lea.followUps.0.answer'), value: 'tühi' },
+        { question: t('d14.lea.followUps.1.question'), answer: t('d14.lea.followUps.1.answer'), value: 'tühi' },
+        { question: t('d14.lea.followUps.2.question'), answer: t('d14.lea.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('d14.lea.wrongReason'),
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t('d14.lea.reply.kinnita'), keeldu: t('d14.lea.reply.keeldu') },
+    },
     {
       id: 'd14-ahto',
       name: 'Ahto Põldma',
@@ -200,6 +234,37 @@ export const day14: DayContent = {
       wrongReason: t('d14.grete.wrongReason'),
       onWrong: { auditRisk: 10 },
       reply: { keeldu: t('d14.grete.reply.keeldu') },
+    },
+    // Ka Ott käib muidu Maie juures (ootab vaba aega).
+    {
+      id: 'd14-ott',
+      name: 'Ott Laan',
+      look: OTT,
+      wants: t('d14.ott.wants'),
+      lines: [
+        { text: t('d14.ott.lines.0.text') },
+        { text: t('d14.ott.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Ott Laan', sex: 'M', born: '1992-05-14', expires: '27.09.2030', photo: photoOf(OTT) }),
+        sickNote('Ott Laan', t('d14.ott.documents.1.reason'), 3),
+      ],
+      exam: {
+        kraadiklaas: { result: t('d14.ott.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('d14.ott.exam.stetoskoop.result') },
+        vererohk: { result: t('d14.ott.exam.vererohk.result') },
+        spaatel: { result: t('d14.ott.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'viirus',
+      followUps: [
+        { question: t('d14.ott.followUps.0.question'), answer: t('d14.ott.followUps.0.answer'), value: 'abi' },
+        { question: t('d14.ott.followUps.1.question'), answer: t('d14.ott.followUps.1.answer'), value: 'abi' },
+        { question: t('d14.ott.followUps.2.question'), answer: t('d14.ott.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d14.ott.wrongReason'),
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t('d14.ott.reply.kinnita'), keeldu: t('d14.ott.reply.keeldu') },
     },
     {
       id: 'd14-kaarel',

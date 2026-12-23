@@ -15,7 +15,9 @@ import type { DayContent, DigiluguEntry, PatientCase } from './types';
 export const MESSAGE_SURNAMES = ['Aruste', 'Einmaa', 'Kuuseoks', 'Ilisson', 'Jõeveer', 'Sepamaa', 'Kivimets', 'Orumets', 'Lehtsaar', 'Luhamaa', 'Murumets', 'Nurmsalu', 'Oolup', 'Pihlamägi', 'Rannaste', 'Roosileht', 'Sinimets', 'Tammik', 'Uibopuu', 'Lepiku', 'Veskimets', 'Õispuu'];
 
 /** Mitu kirja on päevas kindlasti (koos päeva enda kirjadega): koormus kasvab kuu jooksul. Epideemia ajal on ootesaal täis. */
-export const messagesPerDay = (day: number): number =>
+export const messagesPerDay = (day: number): number => messageSlots(day) - (day === 14 ? 1 : 0); // õde on haige: ootesaalis on tema patsiendid
+/** Kirjade järjekorranumbrid (id järgi peab sama kiri uuesti välja tulema, ka siis, kui päevas on kirju vähem). */
+const messageSlots = (day: number): number =>
   day < INBOX_FROM_DAY || day >= 30 ? 0 : day >= 21 && day <= 25 ? 2 : day >= 26 ? 4 : day >= 16 ? 5 : day >= 9 ? 4 : 3;
 /** Kõige rohkem lisakirju päevas: need tulevad ainult siis, kui postkast on tühi ja aega on (DaySession.refillInbox). */
 export const EXTRA_MESSAGES = 6;
@@ -45,7 +47,7 @@ function shuffled<T>(items: T[], key: string): T[] {
 }
 
 /** Mitmes kiri kuu jooksul on selle päeva esimene (kõik päevad loevad täis arvu, et päevade kirjad ei sõltuks üksteisest). */
-const firstOf = (day: number, extra: boolean) => extra ? EXTRA_MESSAGES * (day - 1) : Array.from({ length: day - 1 }, (_, i) => messagesPerDay(i + 1)).reduce((a, b) => a + b, 0);
+const firstOf = (day: number, extra: boolean) => extra ? EXTRA_MESSAGES * (day - 1) : Array.from({ length: day - 1 }, (_, i) => messageSlots(i + 1)).reduce((a, b) => a + b, 0);
 
 /** Kirja `n` liik ja teksti number: samasugune kiri kordub alles siis, kui kõik variandid on olnud. */
 function slot(seed: number, n: number, day: number, extra: boolean): { kind: MessageKind; variant: number } {

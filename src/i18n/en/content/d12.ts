@@ -201,7 +201,7 @@ export const d12: Record<keyof typeof source, string> = {
   'd12.kaupo.reply.keeldu': 'Right. I’ll wait, then. Maybe it’ll pass.',
   'd12.kaur.wants': 'sick note',
   'd12.kaur.lines.0.text': 'Hi. Kai said I mustn’t ask you for any favours. I’m not asking. I really do have a fever.',
-  'd12.kaur.lines.1.text': 'I can go to another doctor if this is awkward for you. But everyone else is booked up until March.',
+  'd12.kaur.lines.1.text': 'The nurse is doing vaccinations today and has no slots. I can go to another doctor if this is awkward for you, but everyone else is booked up until March.',
   'd12.kaur.documents.1.reason': 'Fever, sore throat, cough',
   'd12.kaur.digilugu.0.text': 'Viral infection, sick note 4 days',
   'd12.kaur.exam.kraadiklaas.result': '38.6 °C',

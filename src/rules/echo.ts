@@ -3,11 +3,12 @@
 import { DAYS, findCase } from '../content/days';
 import { MOODS, moodOf, parseEcho, toldBy, type Echo } from '../content/echo';
 import { dailyMessages, extraMessages, parseMessageId } from '../content/messages';
-import { fillerCase } from '../content/sameDay';
+import { fillerCase, fillerKey } from '../content/sameDay';
 import type { DayContent, PatientCase } from '../content/types';
 import type { GameState } from '../state/gameState';
 import { allCases } from './alternates';
 import { hash } from './hash';
+import { fillerModeOn, todaysNote } from './nurse';
 
 export const ECHO = {
   /** Nii mitu päeva peab eelmisest visiidist möödas olema. */
@@ -18,7 +19,7 @@ export const ECHO = {
   booked: { 8: 'd8-priit', 12: 'd12-rein', 16: 'd16-kerli', 20: 'd20-aino' } as Readonly<Record<number, string>>,
 };
 
-type Memory = Pick<GameState, 'seed' | 'history'>;
+type Memory = Pick<GameState, 'seed' | 'history' | 'flags'>;
 
 let once: Set<string> | undefined;
 /** Nimed, kes on kogu sisus ainult korra (ei ole loo tegelased ega tule ise tagasi). */
@@ -57,11 +58,21 @@ function remembered(s: Memory, day: number, today: Set<string>): { echo: Echo; w
 export function returningCaller(day: DayContent, s: Memory, today: PatientCase[]): PatientCase | undefined {
   if (day.dayLength || day.day % ECHO.every) return undefined;
   const who = remembered(s, day.day, new Set(today.map((p) => p.name)))[0];
-  return who && fillerCase(day, `${s.seed}.kaja`, who);
+  return who && fillerCase(day, fillerKey(fillerModeOn(day, s), `${s.seed}.kaja`), who);
 }
 
-/** Päeva kirjad; ülepäeviti on ühe kirjutaja tuttav juba arsti juures käinud. */
+/** Päeva kirjad: igapäevased ja mõnel päeval ühe asemel õde Maie märkmed. */
 export function todaysMessages(day: DayContent, s: Memory): PatientCase[] {
+  const out = patientMessages(day, s);
+  const note = todaysNote(day, s);
+  if (!note) return out;
+  // Hommikused kirjad jäävad: Maie märkmed tulevad päeva jooksul saabuva kirja asemel.
+  const at = out.map((c, i) => (c.remote!.atMinute ? i : -1)).filter((i) => i >= 0).at(-1);
+  return at === undefined ? [...out, note] : out.map((c, i) => (i === at ? note : c));
+}
+
+/** Ülepäeviti on ühe kirjutaja tuttav juba arsti juures käinud. */
+function patientMessages(day: DayContent, s: Memory): PatientCase[] {
   const out = dailyMessages(day, s.seed);
   // Äge oht ega e-posti teel tulnud võõras andmesoov ei alga jutuga naabrist.
   const i = out.findIndex((c) => !c.correct.includes('kiirabi') && c.remote!.channel !== 'epost');
@@ -77,7 +88,7 @@ export function echoSamples(day: DayContent): PatientCase[] {
   const longest = (xs: PatientCase[]) => xs.reduce((a, b) => (size(b) > size(a) ? b : a));
   const whos = DAYS.flatMap((d) => allCases(d)).filter(canReturn);
   return MOODS.flatMap((mood) => [
-    longest(whos.flatMap((who) => [0, 1, 2].map((i) => fillerCase(day, `${i}.kaja`, { echo: { mood, caseId: who.id }, who })))),
+    longest(whos.flatMap((who) => [0, 1, 2].map((i) => fillerCase(day, fillerKey('maie', `${i}.kaja`), { echo: { mood, caseId: who.id }, who })))),
     longest([1, 2, 3, 4, 5, 6].flatMap((seed) => extraMessages(day, seed).filter((c) => c.lines.length && c.remote!.channel !== 'epost').flatMap((c) => [0, 1].map((v) => toldBy(c, { mood, caseId: 'd4-kristel' }, findCase('d4-kristel')!, v))))),
   ]);
 }

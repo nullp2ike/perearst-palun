@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { ARCS } from '../src/content/arcs';
 import { DAYS, findCase } from '../src/content/days';
-import { FILLER_NAMES, FILLER_PREFIX, fillerCase } from '../src/content/sameDay';
+import { NURSE_FROM_DAY } from '../src/content/nurse';
+import { FILLER_NAMES, FILLER_PREFIX, fillerCase, fillerKey, LETTER_FROM_DAY, type FillerMode } from '../src/content/sameDay';
 import type { PatientCase } from '../src/content/types';
 import { et } from '../src/i18n/et';
 import { allCases } from '../src/rules/alternates';
@@ -13,9 +14,14 @@ import { simulate, STRATEGIES } from '../src/sim/simulate';
 import { newGame } from '../src/state/gameState';
 
 const WORK_DAYS = DAYS.filter((d) => !d.dayLength);
-/** Iga päeva kohta 60 võimalikku tulijat. */
-const SAMPLE = WORK_DAYS.flatMap((day) => Array.from({ length: 60 }, (_, i) => ({ day, c: fillerCase(day, `t.${i}`) })));
-const kindOf = (c: PatientCase) => (c.correct[0] === 'kinnita' ? 'haige' : c.discrepancies?.length ? 'teise' : 'pole');
+/** Iga päeva kohta 60 võimalikku tulijat igas režiimis, mis sel päeval võimalik on (src/rules/nurse.ts `fillerModeOn`). */
+const sampleOf = (mode: FillerMode) => WORK_DAYS.filter((d) => (mode === 'koik') === d.day < NURSE_FROM_DAY).flatMap((day) => Array.from({ length: mode === 'koik' ? 300 : 60 }, (_, i) => ({ day, c: fillerCase(day, fillerKey(mode, `t.${i}`)) })));
+const BY_MODE = { koik: sampleOf('koik'), maie: sampleOf('maie'), maieta: sampleOf('maieta') };
+const SAMPLE = Object.values(BY_MODE).flat();
+/** Haiglast tulnu väljavõte (selle järgi, mitte palaviku järgi, jätkub leht). */
+const letter = (c: PatientCase) => c.documents.flatMap((d) => d.fields).find((f) => f.fact === 'valjavote.kuni')?.value;
+const kindOf = (c: PatientCase) => (letter(c) ? (c.correct[0] === 'kinnita' ? 'jarg' : 'jargvale') : c.correct[0] === 'kinnita' ? 'haige' : c.discrepancies?.length ? 'teise' : 'pole');
+const share = (xs: typeof SAMPLE, ...kinds: string[]) => xs.filter(({ c }) => kinds.includes(kindOf(c))).length / xs.length;
 
 describe('vabale ajale tulijad: sisu', () => {
   it('nimed ei kordu ühegi teise patsiendi ega loo tegelasega; mehi ja naisi on võrdselt', () => {
@@ -29,7 +35,7 @@ describe('vabale ajale tulijad: sisu', () => {
     expect(new Set(all).size).toBe(all.length);
   });
 
-  it('õige otsus tuleb päeva 1 reeglitest ja kehtib igal päeval; vale otsus on viga', () => {
+  it('õige otsus tuleb kehtivatest reeglitest; vale otsus on viga', () => {
     for (const { day, c } of SAMPLE) {
       const right = evaluate(c, { stamp: c.correct[0], diagnosis: c.diagnosis, tools: day.tools }, day.diagnosis);
       expect(right.correct, `${c.id}`).toBe(true);
@@ -46,7 +52,19 @@ describe('vabale ajale tulijad: sisu', () => {
       // Haigel on palavik või punane kurk ja puhtad kopsud (viirusnakkus), teistel normaalsed näidud.
       const temp = parseFloat(c.exam!.kraadiklaas!.result.replace(',', '.'));
       expect(temp >= 37.8, c.id).toBe(kindOf(c) === 'haige');
+      // Õe märkmetes on samad näidud, mis arst ise saaks.
+      for (const d of c.documents.filter((x) => x.readings)) for (const tool of d.readings!) expect(d.fields.map((f) => f.value), c.id).toContain(c.exam![tool]!.result);
     }
+  });
+
+  it('haigla väljavõte: leht jätkub ainult väljavõttel oleva päevani; enne reeglit väljavõtteid ei tule', () => {
+    const iso = (x: string) => x.split('.').reverse().join('-');
+    for (const { day, c } of SAMPLE.filter(({ c }) => letter(c))) {
+      expect(day.day).toBeGreaterThanOrEqual(LETTER_FROM_DAY);
+      expect(iso(letter(c)!) >= day.date, c.id).toBe(kindOf(c) === 'jarg');
+    }
+    expect(SAMPLE.filter(({ c }) => kindOf(c) === 'jarg').length).toBeGreaterThan(50);
+    expect(SAMPLE.filter(({ c }) => kindOf(c) === 'jargvale').length).toBeGreaterThan(50);
   });
 
   it('kolm lisaküsimust: halval on tagajärg, teistel mitte; kasulik pole alati esimene', () => {
@@ -59,14 +77,20 @@ describe('vabale ajale tulijad: sisu', () => {
   });
 
   it('pooled on haiged; kahvatus ega meeleolu ei sõltu sellest, kas inimene on haige', () => {
-    const ill = SAMPLE.filter(({ c }) => kindOf(c) === 'haige');
-    const rest = SAMPLE.filter(({ c }) => kindOf(c) !== 'haige');
-    expect(ill.length / SAMPLE.length).toBeGreaterThan(0.4);
-    expect(ill.length / SAMPLE.length).toBeLessThan(0.6);
+    const ill = SAMPLE.filter(({ c }) => c.correct[0] === 'kinnita');
+    const rest = SAMPLE.filter(({ c }) => c.correct[0] !== 'kinnita');
+    for (const [mode, xs] of Object.entries(BY_MODE)) {
+      expect(share(xs, 'haige', 'jarg'), mode).toBeGreaterThan(0.4);
+      expect(share(xs, 'haige', 'jarg'), mode).toBeLessThan(mode === 'maieta' ? 0.7 : 0.6);
+      expect(share(xs, 'teise', 'pole', 'jargvale'), mode).toBeGreaterThan(0.3);
+      expect(share(xs, 'teise'), mode).toBeGreaterThan(0.1);
+      expect(share(xs, 'pole'), mode).toBeGreaterThan(0.1);
+    }
+    // Kui Maie on tööl, jõuab lihtne külmetus arstini harvemini; kui teda pole, sagedamini.
+    expect(share(BY_MODE.maie, 'haige')).toBeLessThan(share(BY_MODE.koik, 'haige'));
+    expect(share(BY_MODE.maieta, 'haige')).toBeGreaterThan(share(BY_MODE.koik, 'haige'));
     const pale = (xs: typeof SAMPLE) => xs.filter(({ c }) => c.look.pale).length / xs.length;
     expect(Math.abs(pale(ill) - pale(rest))).toBeLessThan(0.08);
-    expect(SAMPLE.filter(({ c }) => kindOf(c) === 'teise').length).toBeGreaterThan(SAMPLE.length * 0.15);
-    expect(SAMPLE.filter(({ c }) => kindOf(c) === 'pole').length).toBeGreaterThan(SAMPLE.length * 0.15);
   });
 
   it('iga tekst jõuab mõnele tulijale', () => {
@@ -76,7 +100,7 @@ describe('vabale ajale tulijad: sisu', () => {
   });
 
   it('audit leiab tulija id järgi samana üles', () => {
-    for (const { c } of SAMPLE.slice(0, 200)) expect(findCase(c.id)).toEqual(c);
+    for (const xs of Object.values(BY_MODE)) for (const { c } of xs.slice(0, 200)) expect(findCase(c.id)).toEqual(c);
   });
 });
 

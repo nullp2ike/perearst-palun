@@ -194,7 +194,9 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
       // Maie teeb ära ühe mõõtmise, mida arst nagunii vajaks.
       const byMaie = st.maie === 'friend' ? ses.nurseTools.find((x) => c.exam?.[x] && (x !== 'kiirtest' || needsFluTest(c))) : undefined;
       if (byMaie) ses.nurseMeasure(byMaie);
-      if (!message) for (const tool of day.tools) if (c.exam?.[tool] && tool !== byMaie && (tool !== 'kiirtest' || needsFluTest(c))) ses.useTool(tool);
+      // Mida õde Maie on juba mõõtnud, seda arst ei korda.
+      const known = new Set(c.documents.flatMap((d) => d.readings ?? []));
+      if (!message) for (const tool of day.tools) if (c.exam?.[tool] && tool !== byMaie && !known.has(tool) && (tool !== 'kiirtest' || needsFluTest(c))) ses.useTool(tool);
     }
     const fu = c.followUps?.length ? st.followUp(c.followUps, r) : undefined;
     if (fu !== undefined) ses.askFollowUp(fu);

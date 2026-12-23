@@ -32,7 +32,9 @@ import { DILEMMA_LATER, dilemmaCalls, DILEMMAS } from '../content/dilemmas';
 import { ECHO } from '../rules/echo';
 import { RETURNS } from '../content/returns';
 import { SAME_DAY } from '../rules/sameDay';
-import { FILLER_NAMES } from '../content/sameDay';
+import { FILLER_NAMES, LETTER_FROM_DAY } from '../content/sameDay';
+import { INVITE_DAYS, isNurseCase, NURSE_CASES, NURSE_FROM_DAY, NURSE_NOTES_CHANCE, NURSE_NOTES_FROM_DAY } from '../content/nurse';
+import { NURSE_SHIFT } from '../rules/nurse';
 import { CHECKED, CONDITIONS, HELPLINES } from '../content/mentalHealth';
 import { AI_BLIND_FLAG, AI_FEE, AI_FROM_DAY, aiRight } from '../rules/ai';
 import { EXTRA_MESSAGE_TIME, canInvite, EKONSULT_COST, EKONSULT_FROM_DAY, INBOX_CLOCK_SPEED, INBOX_FROM_DAY, LATE_BURNOUT, remoteCorrect, UNANSWERED_PENALTY, ANSWERED_REWARD, VISITS_END, visitsEnd } from '../rules/inbox';
@@ -55,7 +57,7 @@ import type { Twist } from '../content/types';
 /** Erilise päeva reeglid kaardi jaoks (numbrid tulevad reeglitest). */
 const TWIST_SUMMARY: Record<Twist, string> = {
   elekter: `power cut until ${fmtClock(TWIST.powerBackAt)}: the health record is down and each patient's paper file takes ${TWIST.paperCard} min to fetch (no insurance check on paper); the room art is dark (dialog, papers and stamps stay bright) and at noon the lights flicker on three times with relay clicks and a hum, and a message says the power is back`,
-  ode_haige: `Maie is off sick, an agency nurse covers: no nurse hints, phone interpreter, rescheduling a waiting patient takes ${TWIST.sickRescheduleFactor}× as long, the agency charges ${TWIST.agencyFee} € (own ledger line) and the day adds +${TWIST.sickBurnout} burnout`,
+  ode_haige: `Maie is off sick, an agency nurse covers: no nurse hints, phone interpreter, rescheduling a waiting patient takes ${TWIST.sickRescheduleFactor}× as long, the agency charges ${TWIST.agencyFee} € (own ledger line) and the day adds +${TWIST.sickBurnout} burnout. Her own patients (Lea, Ott) come to the doctor`,
   resident_tagasi: `Ats is back. What he learned on day 11 decides how often he is wrong: ${Object.entries(BACK_WRONG).map(([l, w]) => `${l}: ${w.length} of ${BACK_IDS.length} booked and standby patients`).join('; ')} (oppis = at least ${TWIST.taughtMin} mistakes corrected and more than twice as many as signed; pimesi = more signed than corrected; poolik = the rest). A well-taught Ats also measures patients in the waiting room, so examinations take ${TWIST.residentTools}× the time. Scoring as on day 11; his fate at the end follows the same flag`,
   resident: `trainee doctor Ats has spoken to every visitor and proposes a stamp before you decide; his slips are ones a beginner makes (trusts a clinic printout, forgets to check whose list the patient is on, follows the list rule when a life is at risk). Drop-ins get a coin-flip proposal. Correcting a wrong proposal: ${TWIST.residentCalm} burnout each (up to ${TWIST.residentMax}); signing one: the normal mistake plus +${TWIST.residentRisk} audit risk`,
   kontroll: `Tervisekassa inspector in the room: every visit mistake costs ${TWIST.inspectorFine} € from the first one and adds +${TWIST.inspectorRisk} audit risk; a day without visit mistakes lowers audit risk by ${-TWIST.cleanAudit}. She is drawn in the corner of the room behind the patient (grey suit, glasses, clipboard) and writes after each fined mistake`,
@@ -275,6 +277,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       <div class="bar"><span class="b1" style="width:${((dayCases.length - arcN) / dayCases.length) * 100}%"></span><span class="b2" style="width:${(arcN / dayCases.length) * 100}%"></span></div>
       <p class="muted">${dayCases.length - arcN} one-off · ${arcN} arc visits (incl. variants) · ${d.rules.length} rules in force</p>
       ${d.day >= INBOX_FROM_DAY ? `<p>📨 Visits until ${fmtClock(visitsEnd(d, d.dayLength ?? DAY_LENGTH))}${visitsEnd(d, d.dayLength ?? DAY_LENGTH) < (d.dayLength ?? DAY_LENGTH) ? ', then computer work' : d.visitsEnd ? '' : ' (short day: messages after visits)'} · ${dayCases.filter((x) => x.c.remote).length} written messages, topped up to ${messagesPerDay(d.day)} from the seed${messagesPerDay(d.day) ? ` + up to ${EXTRA_MESSAGES} extra for a fast doctor` : ''}</p>` : ''}
+      ${d.patients.some(isNurseCase) ? `<p>🩹 Comes only when nurse Maie is away: ${d.patients.filter(isNurseCase).map((p) => esc(p.name)).join(', ')}</p>` : ''}
       ${d.patients.some(isStandby) ? `<p>🕐 Called in only when there is time: ${d.patients.filter(isStandby).map((p) => esc(p.name)).join(', ')}</p>` : ''}
       ${d.vaccineDelivery ? `<p>💉 Vaccine delivery: ${d.vaccineDelivery} doses (waiting list first)</p>` : ''}
       ${d.alternates?.length ? `<p>🔀 Alternates (the seed picks one of each pair): ${d.alternates.map((a) => `${esc(a.name)} ⇄ ${esc(d.patients.find((p) => p.id === a.alternateOf)?.name)}`).join(', ')}</p>` : ''}
@@ -303,7 +306,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       : '';
     const r = c.remote;
     const msg = r
-      ? `<span class="${remoteCorrect(c).includes('kiirabi') ? 'warn' : 'muted'}">📨 ${{ padi: 'PADI message', epost: 'plain e-mail', ekonsult: 'e-konsult reply' }[r.channel ?? 'padi']}${r.atMinute ? ` at ${fmtClock(r.atMinute)}` : ''}: answer ${remoteCorrect(c).map((x) => (x === 'vastuvott' ? 'invite in' : STAMP_LABEL[x])).join(' / ')}${remoteCorrect(c).includes('vastuvott') ? ` (in person: ${c.correct.map((x) => STAMP_LABEL[x]).join(' / ')})` : canInvite(c) ? '; inviting in is allowed' : '; cannot be invited'}</span>`
+      ? `<span class="${remoteCorrect(c).includes('kiirabi') ? 'warn' : 'muted'}">📨 ${{ padi: 'PADI message', epost: 'plain e-mail', ekonsult: 'e-konsult reply', ode: 'Nurse Maie’s record' }[r.channel ?? 'padi']}${r.atMinute ? ` at ${fmtClock(r.atMinute)}` : ''}: answer ${remoteCorrect(c).map((x) => (x === 'vastuvott' ? 'invite in' : STAMP_LABEL[x])).join(' / ')}${remoteCorrect(c).includes('vastuvott') ? ` (in person: ${c.correct.map((x) => STAMP_LABEL[x]).join(' / ')})` : canInvite(c) ? '; inviting in is allowed' : '; cannot be invited'}</span>`
       : '';
     const ekons = c.correct.includes('ekonsult') || r?.correct?.includes('ekonsult') ? `<span class="muted">e-konsult: ${EKONSULT_COST} € from the uuringufond</span>` : '';
     const dayDate = DAYS.find((d) => d.day === day)!.date;
@@ -517,8 +520,21 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['When', `the doctor is ahead of schedule: at most ${SAME_DAY.waiting} patient(s) left in the waiting room and enough consulting time for everyone waiting plus each newcomer, at the doctor's own pace today (average minutes per patient so far × ${SAME_DAY.margin}, at least ${SAME_DAY.minutes} game min each). On inbox days ${SAME_DAY.messageMinutes} game min per open message must also fit before 16:00. Nurse Maie then calls in, all at once, as many of those who phoned that morning as fit`],
       ['Standby patients', `${STANDBY.size} routine patients (marked 🕐 in the day list) have no fixed time: Maie calls them in first, before anyone who phoned that morning. If there is no time they get a later one, with no penalty and no repeat visit. On a day with fewer than ${MIN_BOOKED} other visits they are booked as usual`],
       ['How many', `besides the standby patients, up to ${SAME_DAY.max} a day; none on Calm pace or on the short hearing day. A slow doctor gets none`],
-      ['Who', `routine sick-note visits assembled from the save's seed (${FILLER_NAMES.N.length + FILLER_NAMES.M.length} first names, ${FILLER_NAMES.last.length} surnames; no repeats within a game): half genuinely ill (APPROVE, viral infection, list +1), a quarter asking for a relative's note (REFUSE), a quarter with a reason that isn't an illness (REFUSE). Day 1 rules decide them, so they stay valid all month`],
+      ['Who', `routine sick-note visits assembled from the save's seed (${FILLER_NAMES.N.length + FILLER_NAMES.M.length} first names, ${FILLER_NAMES.last.length} surnames; no repeats within a game). About half are APPROVE (list +1), half REFUSE; who phones depends on nurse Maie`],
+      [`Days 1–${NURSE_FROM_DAY - 1}`, 'half genuinely ill (APPROVE, viral infection), a quarter asking for a relative\'s note (REFUSE), a quarter with a reason that isn\'t an illness (REFUSE)'],
+      ['Maie at work', `a third ill people Maie sends on (APPROVE; those she examined bring her readings, so there is no need to measure again), a sixth back from hospital with a valid discharge letter (APPROVE), a sixth whose letter has expired (REFUSE), a sixth a relative's note, a sixth no illness (REFUSE). Letters from day ${LETTER_FROM_DAY}`],
+      ['Maie away', 'three in five are ordinary colds who ask where Maie is'],
       ['Left waiting', 'anyone still waiting for a free slot at the end of the day gets a later time from Maie: no citation, not rebooked, no list loss'],
+    ]],
+    ['Nurse Maie\'s own appointments', [
+      ['Why', 'in Estonia the family nurse sees colds, stomach bugs, blood pressure checks and vaccinations independently and involves the doctor when something worries her'],
+      [`Days 1–${NURSE_FROM_DAY - 1}`, 'Maie sends everyone to the doctor so the new doctor gets to know the list. Malle (day 1), the evening notes of days 1 and 3, and the rule, memo and call of day 4 explain how it normally works'],
+      ['Only when she is away', `${[...NURSE_CASES].map((id) => `D${caseDay(id)} ${findCase(id)!.name}`).join(', ')}: ordinary colds (🩹 in the day list). While Maie works, she sees them and the evening log names them`],
+      ['Maie sick (day 14)', 'her regulars Lea and Ott come to the doctor and ask for her; the same-day callers are mostly colds'],
+      ['Maie gone to MegaKliinik', `at least ${NURSE_SHIFT.colds} cold a day is booked with the doctor, and the same-day callers are mostly colds. If she comes back (day 27), she takes them again`],
+      ['What she is worth', `she sees ${NURSE_SHIFT.min}–${NURSE_SHIFT.min + NURSE_SHIFT.spread} people a day herself: list +${NURSE_SHIFT.list} for every day she holds appointments. The evening log mentions it on day ${NURSE_FROM_DAY}, every third day and whenever it names someone`],
+      ['Her records in PADI', `from day ${NURSE_NOTES_FROM_DAY}, on about half the days (${NURSE_NOTES_CHANCE.other}–${NURSE_NOTES_CHANCE.visit}%), one message is Maie's record of a patient she saw. It arrives after visits. Approve the sick note, or invite the patient in: fever for more than 3 days, a cough for more than a week, or crackles (an X-ray referral is also right). A high fever on day 2 is fine to approve. Maie's text never says which: the record does`],
+      ['Invited in', `they come the next morning, so these records come only on days ${[...INVITE_DAYS].join(', ')}, before a lighter day; crackles once per game. Catching one: trust +${TRUST.heeded}`],
     ]],
     ['Walk-ins', [
       ['When', `from day ${WALK_IN_FROM_DAY}; they reach the waiting room at a set time (${walkIns.length} in the month)`],

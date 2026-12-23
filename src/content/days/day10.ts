@@ -17,7 +17,6 @@ const TONIS: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, 
 const VILLEM: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'salk', shirt: '#1d1d2b' };
 const HELGI: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#704f8a', glasses: true };
 const RIINA: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#9b2335' };
-const OTT: Look = { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#2a9d8f' };
 const EHA: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'nutt', shirt: '#6d597a', pale: true };
 
 const URVE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'salk', shirt: '#8e7cc3', pale: true };
@@ -192,36 +191,6 @@ export const day10: DayContent = {
       wrongReason: t('d10.moonika.wrongReason'),
       onWrong: { listSize: -3, burnout: 2 },
       reply: { saatekiri: t('d10.moonika.reply.saatekiri'), keeldu: t('d10.moonika.reply.keeldu') },
-    },
-    {
-      id: 'd10-ott',
-      name: 'Ott Laan',
-      look: OTT,
-      wants: t('d10.ott.wants'),
-      lines: [
-        { text: t('d10.ott.lines.0.text') },
-        { text: t('d10.ott.lines.1.text') },
-      ],
-      documents: [
-        idCard({ name: 'Ott Laan', sex: 'M', born: '1992-05-14', expires: '27.09.2030', photo: photoOf(OTT) }),
-        sickNote('Ott Laan', t('d10.ott.documents.1.reason'), 3),
-      ],
-      exam: {
-        kraadiklaas: { result: t('d10.ott.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('d10.ott.exam.stetoskoop.result') },
-        vererohk: { result: t('d10.ott.exam.vererohk.result') },
-        spaatel: { result: t('d10.ott.exam.spaatel.result') },
-      },
-      correct: ['kinnita'],
-      diagnosis: 'viirus',
-      followUps: [
-        { question: t('d10.ott.followUps.0.question'), answer: t('d10.ott.followUps.0.answer'), value: 'abi' },
-        { question: t('d10.ott.followUps.1.question'), answer: t('d10.ott.followUps.1.answer'), value: 'abi' },
-        { question: t('d10.ott.followUps.2.question'), answer: t('d10.ott.followUps.2.answer'), value: 'abi' },
-      ],
-      wrongReason: t('d10.ott.wrongReason'),
-      onWrong: { listSize: -5 },
-      reply: { kinnita: t('d10.ott.reply.kinnita'), keeldu: t('d10.ott.reply.keeldu') },
     },
     {
       id: 'd10-eha',

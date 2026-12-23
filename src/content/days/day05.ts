@@ -12,6 +12,7 @@ export const RULES_D5 = [
   t('d5.rules.2'),
   t('d5.rules.3'),
   t('d5.rules.4'),
+  t('d5.rules.5'),
 ];
 
 const MART: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#3c5a99' };
@@ -42,6 +43,7 @@ export const day05: DayContent = {
     t('d5.memo.2'),
     t('d5.memo.3'),
     t('d5.memo.4'),
+    t('d5.memo.5'),
   ],
   rules: RULES_D5,
   stamps: ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'],

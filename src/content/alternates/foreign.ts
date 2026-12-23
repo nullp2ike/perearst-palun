@@ -20,6 +20,40 @@ const LAN: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must,
 const HALYNA: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'nutt', shirt: '#6d6875', pale: true };
 
 export const FOREIGN: Record<number, PatientCase[]> = {
+  3: [
+    {
+      id: 'alt3-jukka',
+      alternateOf: 'd3-tiit',
+      name: 'Jukka Lehtonen',
+      look: JUKKA,
+      language: 'soome',
+      wants: t('a3.jukka.wants'),
+      lines: [
+        { text: t('a3.jukka.lines.0.text'), translation: t('a3.jukka.lines.0.translation') },
+        { text: t('a3.jukka.lines.1.text'), translation: t('a3.jukka.lines.1.translation') },
+      ],
+      documents: [
+        idCard({ name: 'Jukka Lehtonen', sex: 'M', born: '1979-02-11', expires: '11.02.2031', photo: photoOf(JUKKA) }),
+        sickNote('Jukka Lehtonen', t('a3.jukka.documents.1.reason'), 3),
+      ],
+      exam: {
+        kraadiklaas: { result: t('a3.jukka.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('a3.jukka.exam.stetoskoop.result') },
+        spaatel: { result: t('a3.jukka.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'viirus',
+      followUps: [
+        { question: t('a3.jukka.followUps.0.question'), answer: t('a3.jukka.followUps.0.answer'), translation: t('a3.jukka.followUps.0.translation'), value: 'abi' },
+        { question: t('a3.jukka.followUps.1.question'), answer: t('a3.jukka.followUps.1.answer'), translation: t('a3.jukka.followUps.1.translation'), value: 'tühi' },
+        { question: t('a3.jukka.followUps.2.question'), answer: t('a3.jukka.followUps.2.answer'), translation: t('a3.jukka.followUps.2.translation'), value: 'tühi' },
+      ],
+      wrongReason: t('a3.jukka.wrongReason'),
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t('a3.jukka.reply.kinnita'), keeldu: t('a3.jukka.reply.keeldu') },
+      replyTranslation: { kinnita: t('a3.jukka.replyTranslation.kinnita'), keeldu: t('a3.jukka.replyTranslation.keeldu') },
+    },
+  ],
   4: [
     {
       id: 'alt4-oksana',
@@ -55,76 +89,6 @@ export const FOREIGN: Record<number, PatientCase[]> = {
       replyTranslation: { kinnita: t('a4.oksana.replyTranslation.kinnita'), keeldu: t('a4.oksana.replyTranslation.keeldu') },
     },
   ],
-  7: [
-    {
-      id: 'alt7-jukka',
-      alternateOf: 'd7-lea',
-      name: 'Jukka Lehtonen',
-      look: JUKKA,
-      language: 'soome',
-      wants: t('a7.jukka.wants'),
-      lines: [
-        { text: t('a7.jukka.lines.0.text'), translation: t('a7.jukka.lines.0.translation') },
-        { text: t('a7.jukka.lines.1.text'), translation: t('a7.jukka.lines.1.translation') },
-      ],
-      documents: [
-        idCard({ name: 'Jukka Lehtonen', sex: 'M', born: '1979-02-11', expires: '11.02.2031', photo: photoOf(JUKKA) }),
-        sickNote('Jukka Lehtonen', t('a7.jukka.documents.1.reason'), 3),
-      ],
-      exam: {
-        kraadiklaas: { result: t('a7.jukka.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('a7.jukka.exam.stetoskoop.result') },
-        vererohk: { result: t('a7.jukka.exam.vererohk.result') },
-        spaatel: { result: t('a7.jukka.exam.spaatel.result') },
-      },
-      correct: ['kinnita'],
-      diagnosis: 'viirus',
-      followUps: [
-        { question: t('a7.jukka.followUps.0.question'), answer: t('a7.jukka.followUps.0.answer'), translation: t('a7.jukka.followUps.0.translation'), value: 'abi' },
-        { question: t('a7.jukka.followUps.1.question'), answer: t('a7.jukka.followUps.1.answer'), translation: t('a7.jukka.followUps.1.translation'), value: 'tühi' },
-        { question: t('a7.jukka.followUps.2.question'), answer: t('a7.jukka.followUps.2.answer'), translation: t('a7.jukka.followUps.2.translation'), value: 'tühi' },
-      ],
-      wrongReason: t('a7.jukka.wrongReason'),
-      onWrong: { listSize: -5 },
-      reply: { kinnita: t('a7.jukka.reply.kinnita'), keeldu: t('a7.jukka.reply.keeldu') },
-      replyTranslation: { kinnita: t('a7.jukka.replyTranslation.kinnita'), keeldu: t('a7.jukka.replyTranslation.keeldu') },
-    },
-  ],
-  10: [
-    {
-      id: 'alt10-janis',
-      alternateOf: 'd10-ott',
-      name: 'Jānis Bērziņš',
-      look: JANIS,
-      language: 'lati',
-      wants: t('a10.janis.wants'),
-      lines: [
-        { text: t('a10.janis.lines.0.text'), translation: t('a10.janis.lines.0.translation') },
-        { text: t('a10.janis.lines.1.text'), translation: t('a10.janis.lines.1.translation') },
-      ],
-      documents: [
-        idCard({ name: 'Jānis Bērziņš', sex: 'M', born: '1990-06-24', expires: '24.06.2029', photo: photoOf(JANIS) }),
-        sickNote('Jānis Bērziņš', t('a10.janis.documents.1.reason'), 3),
-      ],
-      exam: {
-        kraadiklaas: { result: t('a10.janis.exam.kraadiklaas.result'), fact: 'exam.temp' },
-        stetoskoop: { result: t('a10.janis.exam.stetoskoop.result') },
-        vererohk: { result: t('a10.janis.exam.vererohk.result') },
-        spaatel: { result: t('a10.janis.exam.spaatel.result') },
-      },
-      correct: ['kinnita'],
-      diagnosis: 'viirus',
-      followUps: [
-        { question: t('a10.janis.followUps.0.question'), answer: t('a10.janis.followUps.0.answer'), translation: t('a10.janis.followUps.0.translation'), value: 'abi' },
-        { question: t('a10.janis.followUps.1.question'), answer: t('a10.janis.followUps.1.answer'), translation: t('a10.janis.followUps.1.translation'), value: 'abi' },
-        { question: t('a10.janis.followUps.2.question'), answer: t('a10.janis.followUps.2.answer'), translation: t('a10.janis.followUps.2.translation'), value: 'tühi' },
-      ],
-      wrongReason: t('a10.janis.wrongReason'),
-      onWrong: { listSize: -5 },
-      reply: { kinnita: t('a10.janis.reply.kinnita'), keeldu: t('a10.janis.reply.keeldu') },
-      replyTranslation: { kinnita: t('a10.janis.replyTranslation.kinnita'), keeldu: t('a10.janis.replyTranslation.keeldu') },
-    },
-  ],
   12: [
     {
       id: 'alt12-andrii',
@@ -158,6 +122,41 @@ export const FOREIGN: Record<number, PatientCase[]> = {
       onWrong: { listSize: -5, burnout: 3 },
       reply: { kinnita: t('a12.andrii.reply.kinnita'), keeldu: t('a12.andrii.reply.keeldu') },
       replyTranslation: { kinnita: t('a12.andrii.replyTranslation.kinnita'), keeldu: t('a12.andrii.replyTranslation.keeldu') },
+    },
+  ],
+  14: [
+    {
+      id: 'alt14-janis',
+      alternateOf: 'd14-ott',
+      name: 'Jānis Bērziņš',
+      look: JANIS,
+      language: 'lati',
+      wants: t('a14.janis.wants'),
+      lines: [
+        { text: t('a14.janis.lines.0.text'), translation: t('a14.janis.lines.0.translation') },
+        { text: t('a14.janis.lines.1.text'), translation: t('a14.janis.lines.1.translation') },
+      ],
+      documents: [
+        idCard({ name: 'Jānis Bērziņš', sex: 'M', born: '1990-06-24', expires: '24.06.2029', photo: photoOf(JANIS) }),
+        sickNote('Jānis Bērziņš', t('a14.janis.documents.1.reason'), 3),
+      ],
+      exam: {
+        kraadiklaas: { result: t('a14.janis.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        stetoskoop: { result: t('a14.janis.exam.stetoskoop.result') },
+        vererohk: { result: t('a14.janis.exam.vererohk.result') },
+        spaatel: { result: t('a14.janis.exam.spaatel.result') },
+      },
+      correct: ['kinnita'],
+      diagnosis: 'viirus',
+      followUps: [
+        { question: t('a14.janis.followUps.0.question'), answer: t('a14.janis.followUps.0.answer'), translation: t('a14.janis.followUps.0.translation'), value: 'abi' },
+        { question: t('a14.janis.followUps.1.question'), answer: t('a14.janis.followUps.1.answer'), translation: t('a14.janis.followUps.1.translation'), value: 'abi' },
+        { question: t('a14.janis.followUps.2.question'), answer: t('a14.janis.followUps.2.answer'), translation: t('a14.janis.followUps.2.translation'), value: 'tühi' },
+      ],
+      wrongReason: t('a14.janis.wrongReason'),
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t('a14.janis.reply.kinnita'), keeldu: t('a14.janis.reply.keeldu') },
+      replyTranslation: { kinnita: t('a14.janis.replyTranslation.kinnita'), keeldu: t('a14.janis.replyTranslation.keeldu') },
     },
   ],
   16: [

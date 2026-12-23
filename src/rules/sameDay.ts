@@ -1,10 +1,11 @@
 // Vabad ajad: kui arst jõuab graafikust ette, kutsub Maie korraga sisse nii mitu vaba aega ootavat hommikul helistanut, kui mahub.
 // Päeva koormus kasvab nii mängija tempoga: kiire arst saab rohkem patsiente, aeglane ei saa ühtegi lisa.
 // Tulijad on src/content/sameDay.ts; laud ja simulaator küsivad `DaySession.offerFreeSlot()` iga patsiendi järel.
-import { fillerCase } from '../content/sameDay';
+import { fillerCase, fillerKey } from '../content/sameDay';
 import type { DayContent, PatientCase } from '../content/types';
 import type { GameState } from '../state/gameState';
 import { DIFFICULTY, difficultyOf } from './difficulty';
+import { fillerModeOn } from './nurse';
 
 export const SAME_DAY = {
   /**
@@ -29,9 +30,10 @@ export function sameDayPool(day: DayContent, s: Pick<GameState, 'seed' | 'flags'
   if (day.dayLength || !DIFFICULTY[difficultyOf(s)].freeSlots) return [];
   const names = new Set([...today.map((p) => p.name), ...s.flags.filter((f) => f.startsWith('nahtud:')).map((f) => f.slice('nahtud:'.length))]);
   const firsts = new Set([...names].map((n) => n.split(' ')[0]));
+  const mode = fillerModeOn(day, s);
   const out: PatientCase[] = [];
   for (let i = 0; out.length < SAME_DAY.max && i < 300; i++) {
-    const c = fillerCase(day, `${s.seed}.${i}`);
+    const c = fillerCase(day, fillerKey(mode, `${s.seed}.${i}`));
     const first = c.name.split(' ')[0];
     if (names.has(c.name) || (i < 150 && firsts.has(first))) continue;
     out.push(c);

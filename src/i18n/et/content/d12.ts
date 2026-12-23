@@ -200,7 +200,7 @@ export const d12 = {
   'd12.kaupo.reply.keeldu': 'Selge. Ootan siis, äkki läheb üle.',
   'd12.kaur.wants': 'töövõimetusleht',
   'd12.kaur.lines.0.text': 'Tere. Kai ütles, et ma ei tohi sinult mingit soodustust küsida. Ma ei küsigi. Mul on päriselt palavik.',
-  'd12.kaur.lines.1.text': 'Ma võin ka teise arsti juurde minna, kui see on sulle ebamugav. Aga kõik teised on märtsini täis.',
+  'd12.kaur.lines.1.text': 'Õe juures on täna vaktsineerimine ja aegu pole. Ma võin ka teise arsti juurde minna, kui see on sulle ebamugav, aga kõik teised on märtsini täis.',
   'd12.kaur.documents.1.reason': 'Palavik, kurguvalu, köha',
   'd12.kaur.digilugu.0.text': 'Viirusnakkus, töövõimetusleht 4 päeva',
   'd12.kaur.exam.kraadiklaas.result': '38,6 °C',

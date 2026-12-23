@@ -10,6 +10,7 @@ export const RULES_D4 = [
   t('d4.rules.2'),
   t('d4.rules.3'),
   t('d4.rules.4'),
+  t('d4.rules.5'),
 ];
 
 const REIN: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#7d8c99', pale: true };
@@ -40,6 +41,7 @@ export const day04: DayContent = {
     t('d4.memo.2'),
     t('d4.memo.3'),
     t('d4.memo.4'),
+    t('d4.memo.5'),
   ],
   rules: RULES_D4,
   stamps: ['kinnita', 'keeldu', 'saatekiri'],
@@ -223,6 +225,20 @@ export const day04: DayContent = {
         { label: t('d4.calls.1.options.1.label'), reply: t('d4.calls.1.options.1.reply') },
       ],
       ignore: { note: t('d4.calls.1.ignore.note'), effects: { auditRisk: 5 } },
+      cost: 4,
+    },
+    {
+      // Esimene päev, mil Maie külmetused ise vastu võtab: mida pereõde oskab.
+      atMinute: 200,
+      caller: t('d4.calls.0.caller'),
+      topic: t('d4.calls.0.topic'),
+      text: t('d4.calls.0.text'),
+      options: [
+        { label: t('d4.calls.0.options.0.label'), reply: t('d4.calls.0.options.0.reply'), effects: { trust: 3 } },
+        { label: t('d4.calls.0.options.1.label'), reply: t('d4.calls.0.options.1.reply'), effects: { burnout: 3, trust: -2 } },
+        { label: t('d4.calls.0.options.2.label'), reply: t('d4.calls.0.options.2.reply'), effects: { listSize: -3 } },
+      ],
+      ignore: { note: t('d4.calls.0.ignore.note') },
       cost: 4,
     },
     {

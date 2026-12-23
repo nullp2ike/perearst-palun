@@ -171,6 +171,8 @@ window.__mount = async (kind, n) => {
     else delete c.remote;
     const s = newGame();
     s.day = day.day;
+    // Lihtsad külmetused jõuavad arstini ainult siis, kui õde Maiet pole.
+    if ((await m('/src/content/nurse.ts')).isNurseCase(c)) s.flags.push('maie_lahkus');
     return void (await m('/src/scenes/desk.ts')).runDesk(stage, s, { ...day, patients: [c], alternates: [], calls: [] }, scale);
   }
   if (kind === 'coffee' || kind === 'maie') {
@@ -230,6 +232,7 @@ const fillers = async () => {
   const { fillerSamples } = await import(new URL('/src/content/sameDay.ts', location.href).href);
   const { messageSamples } = await import(new URL('/src/content/messages.ts', location.href).href);
   const { echoSamples } = await import(new URL('/src/rules/echo.ts', location.href).href);
+  const { noteSamples } = await import(new URL('/src/content/nurse.ts', location.href).href);
   // Igapäevastest kirjadest iga liigi pikim näide.
   const longest = new Map();
   for (const m of messageSamples(DAYS, 12)) {
@@ -237,7 +240,7 @@ const fillers = async () => {
     const size = (x) => x.c.remote.text.length;
     if (!longest.has(key) || size(longest.get(key)) < size(m)) longest.set(key, m);
   }
-  return [...fillerSamples(DAYS[21]).map((c) => ({ day: 22, c })), ...echoSamples(DAYS[21]).map((c) => ({ day: 22, c })), ...longest.values()];
+  return [...fillerSamples(DAYS[21]).map((c) => ({ day: 22, c })), ...echoSamples(DAYS[21]).map((c) => ({ day: 22, c })), ...longest.values(), ...noteSamples(DAYS)];
 };
 window.__patients = async () => {
   const { DAYS } = await import(new URL('/src/content/days/index.ts', location.href).href);

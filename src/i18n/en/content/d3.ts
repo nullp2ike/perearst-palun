@@ -106,6 +106,7 @@ export const d3: Record<keyof typeof source, string> = {
   'd3.calls.0.ignore.note': 'Kai called: Mia is ill at kindergarten. You didn’t answer. Mia waited at the gate for a long time.',
   'd3.calls.1.caller': 'Kristjan, MegaClinic Ltd',
   'd3.calls.1.topic': 'Kristjan from MegaClinic asked whether his “friend” Villem had been to see you.',
+  'd3.eveningNote': 'Nurse Maie: “Now you know who’s on your list. From tomorrow I’m taking back the colds, stomach bugs, blood pressure checks and vaccinations. I’ll send you the ones who need more than me. That’s how it should be: I’m a nurse, not your secretary.”',
   'd3.calls.1.text': 'Heard you had a busy day! We have busy days too, but we’ve got robots and smoothies. By the way — did my friend Villem drop by? Great guy, right?',
   'd3.calls.1.options.0.label': 'Your “friend” was spying in my office.',
   'd3.calls.1.options.0.reply': 'Spying? Haha, no, no. Market research. Completely different thing. Completely.',

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import type { Diagnosis, Stamp } from '../src/content/types';
+import { isNurseCase } from '../src/content/nurse';
 import { COST, DaySession } from '../src/rules/session';
 import { newGame } from '../src/state/gameState';
 
@@ -8,7 +9,9 @@ import { newGame } from '../src/state/gameState';
 function visit(id: string, test: boolean, stamp: Stamp, diagnosis?: Diagnosis) {
   const day = DAYS.find((d) => d.patients.some((p) => p.id === id))!;
   const patients = day.patients.filter((p) => p.id === id);
-  const ses = new DaySession(newGame(0), { ...day, patients, calls: [] });
+  // Lihtsad külmetused jõuavad arstini ainult siis, kui õde Maiet pole (src/rules/nurse.ts).
+  const s = { ...newGame(0), flags: patients.some(isNurseCase) ? ['maie_lahkus'] : [] };
+  const ses = new DaySession(s, { ...day, patients, calls: [] });
   ses.next();
   const before = ses.minute;
   const result = test ? ses.useTool('kiirtest')?.result?.result : undefined;

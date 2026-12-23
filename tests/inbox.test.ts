@@ -4,6 +4,7 @@ import type { DayContent, PatientCase } from '../src/content/types';
 import { INBOX_FROM_DAY, ANSWERED_REWARD, canInvite, EKONSULT_COST, INBOX_CLOCK_SPEED, LATE_BURNOUT, UNANSWERED_PENALTY, VISITS_END } from '../src/rules/inbox';
 import { rebookedCases } from '../src/rules/reschedule';
 import { DaySession, UNSEEN_PENALTY } from '../src/rules/session';
+import { NURSE_SHIFT } from '../src/rules/nurse';
 import { newGame } from '../src/state/gameState';
 import { t } from '../src/i18n';
 
@@ -110,7 +111,7 @@ describe('arvutitöö (PADI postkast)', () => {
     expect(r.unseen).toBe(1);
     expect(r.citations.map((c) => c.name)).toEqual(['Kiri b']);
     expect(s.rebooked).toEqual([{ caseId: 'a', since: 11 }]);
-    expect(s.listSize).toBe(list + UNANSWERED_PENALTY + UNSEEN_PENALTY);
+    expect(s.listSize).toBe(list + UNANSWERED_PENALTY + UNSEEN_PENALTY + NURSE_SHIFT.list);
   });
 
   it('õigesti lahendatud kiri kasvatab nimistut (mitte raha), vale ja kutse mitte', () => {
@@ -127,7 +128,7 @@ describe('arvutitöö (PADI postkast)', () => {
     expect(ses.decide('vastuvott').invited).toBe(true);
     const r = ses.finish();
     expect(r.answeredRight).toBe(1);
-    expect(s.listSize).toBe(list + ANSWERED_REWARD);
+    expect(s.listSize).toBe(list + ANSWERED_REWARD + NURSE_SHIFT.list);
     expect(s.money).toBe(money);
     expect(r.log).toContain(t('inbox.answeredLog', { n: 1, list: ANSWERED_REWARD }));
   });

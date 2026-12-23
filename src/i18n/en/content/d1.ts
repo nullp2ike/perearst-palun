@@ -22,7 +22,7 @@ export const d1: Record<keyof typeof source, string> = {
   'd1.memo.4': 'If you wish, you may ask the patient one follow-up question. It takes time, and not every question is a good question.',
   'd1.malle.wants': 'sick note',
   'd1.malle.lines.0.text': 'Hello, doctor! I’ve had a cough and a runny nose for three days now. Everyone at work is sneezing.',
-  'd1.malle.lines.1.text': 'Dr Kuusk always said you shouldn’t go to work with a cold.',
+  'd1.malle.lines.1.text': 'I usually see Nurse Maie for a cold, but today she sent me in here. She said a new doctor has to meet the list first.',
   'd1.malle.documents.1.reason': 'Cough, runny nose, mild fever',
   'd1.malle.wrongReason': 'An ill patient with valid documents was left without a sick note.',
   'd1.malle.reply.kinnita': 'Thank you! I’ll go and put the kettle on.',
@@ -109,5 +109,5 @@ export const d1: Record<keyof typeof source, string> = {
   'd1.calls.0.options.1.label': 'I can’t, sorry. Ask your mum.',
   'd1.calls.0.options.1.reply': 'Okay… I’ll call Mum. She’ll ask again why you moved away from the city.',
   'd1.calls.0.ignore.note': 'Kai called and you didn’t answer. There’s a chill in the air at home.',
-  'd1.eveningNote': 'Nurse Maie, on her way out: “Not bad for a first day. Dr Kuusk said the paperwork was simple too, at first. Later on, not so much.”',
+  'd1.eveningNote': 'Nurse Maie, on her way out: “Not bad for a first day. I normally see the coughs and colds myself, but for three days I’m sending everyone to you, so you can get to know your list. Dr Kuusk said the paperwork was simple too, at first. Later on, not so much.”',
 };

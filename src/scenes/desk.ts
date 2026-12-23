@@ -984,7 +984,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       dialog.innerHTML = '';
       dialog.classList.remove('translated');
       if (opened.late) say('maie', t('inbox.lateNote', { b: LATE_BURNOUT }));
-      say('patsient', m.remote!.text, undefined, undefined, m.name);
+      if (channel === 'ode') say('maie', m.remote!.text);
+      else say('patsient', m.remote!.text, undefined, undefined, m.name);
       hud();
       clearSlips();
       const visit = ++visitSeq;
@@ -1341,9 +1342,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         say('patsient', d.answer, undefined, undefined, c.companion, d.translation);
         dialog.lastElementChild?.classList.add('tr-show');
       }
-      const reply = invited ? t('inbox.invitedReply') : c.reply?.[stamp];
+      const reply = invited ? (c.reply?.vastuvott ?? t('inbox.invitedReply')) : c.reply?.[stamp];
       if (reply) {
-        say('patsient', reply, undefined, undefined, c.companion, c.replyTranslation?.[stamp]);
+        say(c.remote?.channel === 'ode' ? 'maie' : 'patsient', reply, undefined, undefined, c.companion, c.replyTranslation?.[stamp]);
         dialog.lastElementChild?.classList.add('tr-show');
       }
       // Alles pärast otsust: enne reedaks juhend, mis haigus see on. Kutsutu tuleb homme, tema juhtum on veel lahtine.

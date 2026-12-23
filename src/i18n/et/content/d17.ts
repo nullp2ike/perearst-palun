@@ -148,7 +148,7 @@ export const d17 = {
   'd17.resistance.tort.desc': 'Kirjaga „30 aastat + 1 päev". Maie ütleb, et see on liiga magus. Ta sööb kolm tükki.',
   'd17.eveningNote': 'Praksis on õhtuks vaikne. Laual on termos, mis on alati seal olnud. Sa ei ole kunagi mõelnud, kes selle iga päev täidab.',
   'd17.merilin.wants': 'töövõimetusleht',
-  'd17.merilin.walkIn.triage': 'Noor naine, Merilin Tuisk, ilma ajata. Ütleb, et tal on vaja ainult töövõimetuslehte ja ta ei taha kedagi tülitada, võib ka järgmisel nädalal tulla. Higine, köhib. Haigeks jäi eile õhtul. Mõõtsin palavikku: 38,8.',
+  'd17.merilin.walkIn.triage': 'Noor naine, Merilin Tuisk, ilma ajata. Ütleb, et tal on vaja ainult töövõimetuslehte ja ta ei taha kedagi tülitada, võib ka järgmisel nädalal tulla. Higine, köhib. Haigeks jäi eile õhtul. Mõõtsin palavikku: 38,8. Minu enda järjekord on täna ukseni.',
   'd17.merilin.walkIn.wrongReason': 'Palavik 38,8 °C, haigeks jäi eile: äge haigestumine. Ta pidi saama arsti juurde samal päeval. Lehte tagantjärele ei anta.',
   'd17.merilin.walkIn.bookedReply': 'Alles järgmisel tööpäeval? Aga mul on lehte täna vaja… No siis ma lähen tööle. Köhin seal.',
   'd17.merilin.lines.0.text': 'Tere. Vabandust, et niisama sisse tulin. Mul on vaja lehte, muud ei midagi.',

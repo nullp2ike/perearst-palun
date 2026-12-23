@@ -78,6 +78,8 @@ export interface Document {
   /** Tõendi id kuulamise jaoks (vt content/hearing/evidence.ts); kopeerimine seab lipu `toend:<id>`. */
   evidenceId?: string;
   photo?: Look; // ID-kaardi pilt
+  /** Õde Maie on need uuringud juba teinud ja näidud on sellel paberil: arst ei pea neid kordama. */
+  readings?: Tool[];
 }
 
 export interface DigiluguEntry {
@@ -191,14 +193,19 @@ export interface Hesitancy {
 export interface RemoteMessage {
   /** Kirja tekst (asendab vastuvõtul räägitud read). */
   text: string;
-  /** `padi`: tuvastatud kiri platvormilt · `epost`: tavaline e-kiri, saatjat ei saa tuvastada · `ekonsult`: eriarsti vastus. */
-  channel?: 'padi' | 'epost' | 'ekonsult';
+  /**
+   * `padi`: tuvastatud kiri platvormilt · `epost`: tavaline e-kiri, saatjat ei saa tuvastada · `ekonsult`: eriarsti vastus ·
+   * `ode`: õde Maie märkmed oma vastuvõtult (Maie räägib, diagnoosi on ta juba kirja pannud).
+   */
+  channel?: 'padi' | 'epost' | 'ekonsult' | 'ode';
   /** Mängu-minut, mil kiri saabub (vaikimisi on see hommikul juba arvutis). */
   atMinute?: number;
   /** Õige vastus kirja peale (vaikimisi sama mis vastuvõtul). `vastuvott` = vajab läbivaatust. */
   correct?: Stamp[];
   /** Miks vale vastus kirjale on vale (vaikimisi `wrongReason`). */
   wrongReason?: string;
+  /** Mida kirja saatja arsti otsusele vastab (vaikimisi patsiendi `reply`). */
+  reply?: Partial<Record<Stamp, string>>;
   /** Vastuvõtule kutsumine on viga (nt äge oht või tuvastamata saatja). Vaikimisi viga ainult siis, kui õige on KIIRABI. */
   noInvite?: boolean;
 }
