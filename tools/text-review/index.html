@@ -60,6 +60,13 @@ main h2{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:800;letter-sp
 .flag span,.tick span{display:none;border:2.5px solid;border-radius:5px;padding:1px 5px;font-weight:800;font-size:15px;line-height:1.2;transform:rotate(-7deg)}
 .flag span{color:var(--red)}.tick span{color:var(--good)}
 .flag[aria-pressed=true] span,.tick[aria-pressed=true] span{display:block}.flag[aria-pressed=true] svg,.tick[aria-pressed=true] svg{display:none}
+.row.two{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.row.two .cell{grid-column:1/-1}
+.pair{border:0;background:none;min-height:44px;margin-top:-8px;padding:0 13px;display:flex;gap:8px;align-items:center;color:var(--soft);font-size:14px;font-weight:600}
+.pair svg{width:26px;height:20px;opacity:.65}
+.pair:hover svg,.pair[aria-pressed=true] svg{opacity:1}.pair:hover,.pair[aria-pressed=true]{color:var(--good)}
+.pair[aria-pressed=true] svg{stroke-width:3.2}
+.pair:disabled{opacity:.35;cursor:default}
 .edit{grid-column:1/-1;padding:0 8px 10px 0;display:grid;gap:8px}
 .edit label{font-size:14px;font-weight:600}
 .edit textarea{width:100%;min-height:72px;field-sizing:content;resize:vertical;border:1px solid light-dark(#c9a79f,#80574e);border-radius:8px;background:var(--field);padding:9px 11px;font-size:16px;line-height:1.45}
@@ -93,6 +100,9 @@ main h2{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:800;letter-sp
 @media(min-width:1100px){
  .row{display:grid;grid-template-columns:128px minmax(0,1fr) minmax(0,1fr);gap:20px}
  .row.one{grid-template-columns:128px minmax(0,1fr)}
+ .row.two{grid-template-columns:112px 46px minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+ .row.two .cell{grid-column:auto}
+ .pair{margin:2px 0 0;padding:0;width:46px;justify-content:center}.pair span{display:none}
  .lab{padding-top:12px}
 }
 @media(max-width:600px){.row,.scene footer,.scene summary,.scene>header{padding-left:14px;padding-right:8px}}
@@ -130,6 +140,7 @@ const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const NAMES = { et: 'Estonian', en: 'English', both: 'text' };
 const TICK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 10.5l4.3 4.3L16.5 5.5"/></svg><span>OK</span>';
+const PAIR = '<svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 10.5l4.3 4.3L15 5.5M12.5 14.3l.5.5L22.5 5.5"/></svg><span>Both</span>';
 const FLAG = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 18V3h11l-2.5 3.7L15 10.5H4"/></svg><span>FIX</span>';
 const PAGE = 60;
 
@@ -267,6 +278,12 @@ function approve(items, note) {
   setOk(items, true);
   if (note || closed.some(([, m]) => m.note || !isOpen(m))) toast(note ?? 'Marked OK. The note was removed.', () => { setOk(items, false); closed.forEach(([id, m]) => setMark(id, m)); });
 }
+/** One tick for the Estonian and the English text of a line. */
+function togglePair(r, ls) {
+  const items = ls.map((l) => [r, l]);
+  if (ls.every((l) => isOk(r, l))) return setOk(items, false);
+  approve(items.filter(([, l]) => !isOk(r, l)), ls.some((l) => marks.has(idOf(r, l))) ? 'Both marked OK. The flag was removed.' : undefined);
+}
 const toggleOk = (r, l) => (isOk(r, l) ? setOk([[r, l]], false) : approve([[r, l]]));
 
 // ---- drawing
@@ -339,11 +356,20 @@ function cell(r, l) {
   return box;
 }
 function row(r, only) {
-  const ls = only ?? parts(r), d = el('div', 'row' + (ls.length === 1 ? ' one' : '')), lab = el('div', 'lab', r.l);
+  const ls = only ?? parts(r), d = el('div', 'row' + (ls.length === 1 ? ' one' : ' two')), lab = el('div', 'lab', r.l);
   const flagged = el('b', '', 'Changed');
-  labels.set(r.k, () => { if (changed(r)) lab.append(flagged); else flagged.remove(); });
+  const pair = ls.length > 1 && el('button', 'pair');
+  if (pair) {
+    pair.innerHTML = PAIR; pair.title = 'Both languages are OK';
+    pair.setAttribute('aria-label', 'Both languages are OK');
+    pair.onclick = () => togglePair(r, ls);
+  }
+  labels.set(r.k, () => {
+    if (changed(r)) lab.append(flagged); else flagged.remove();
+    if (pair) { pair.disabled = !canWrite; pair.setAttribute('aria-pressed', String(ls.every((l) => isOk(r, l)))); }
+  });
   d.dataset.k = r.k;
-  d.append(lab, ...ls.map((l) => cell(r, l)));
+  d.append(lab, ...(pair ? [pair] : []), ...ls.map((l) => cell(r, l)));
   return d;
 }
 /** Repaints the texts and the button of a scene, where they are on screen. */
@@ -431,7 +457,7 @@ function draw(keep) {
     const f = el('div', 'line');
     if (scenes[i - 1]) { const b = el('button', 'plain', '← ' + scenes[i - 1].title); b.onclick = () => go(scenes[i - 1].id); f.append(b); }
     if (scenes[i + 1]) { const b = el('button', 'plain', scenes[i + 1].title + ' →'); b.onclick = () => go(scenes[i + 1].id); f.append(b); }
-    main.replaceChildren(...top(s.title, 'Press the tick when a text is OK and the flag when it needs a fix. The button at the end of a scene ticks the rest.'), ...s.groups.map((g) => scene(g.id)), f);
+    main.replaceChildren(...top(s.title, 'Press the tick when a text is OK and the flag when it needs a fix. The double tick marks both languages OK at once, and the button at the end of a scene marks the rest.'), ...s.groups.map((g) => scene(g.id)), f);
   }
   document.querySelectorAll('#views button').forEach((b) => b.setAttribute('aria-pressed', String(!ui.q && b.dataset.v === ui.view)));
   document.querySelectorAll('#langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === ui.lang)));
