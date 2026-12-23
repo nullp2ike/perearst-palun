@@ -106,9 +106,9 @@ main h2.rest{font-size:22px;margin:34px 0 12px}
  .pair{margin:2px 0 0;padding:0;width:46px;justify-content:center}.pair span{display:none}
  .lab{padding-top:12px}
 }
-@media(max-width:600px){.row,.scene footer,.scene summary,.scene>header{padding-left:14px;padding-right:8px}}
+@media(max-width:600px){#toast{left:16px;transform:none}.row,.scene footer,.scene summary,.scene>header{padding-left:14px;padding-right:8px}}
 @media(max-width:1099px){.cell[data-l=en] p{color:light-dark(#34516e,#b9d0e8)}}
-@media(prefers-reduced-motion:no-preference){[aria-pressed=true]>span{animation:stamp .16s ease-out}@keyframes stamp{from{transform:rotate(-7deg) scale(1.7);opacity:0}}}
+@media(prefers-reduced-motion:no-preference){.hit>span{animation:stamp .16s ease-out}@keyframes stamp{from{transform:rotate(-7deg) scale(1.7);opacity:0}}}
 </style>
 </head>
 <body>
@@ -272,20 +272,37 @@ function setOk(items, on) {
   }
   counts();
 }
-/** Marks texts as OK. A mark for fixing on them is closed; Undo brings everything back. */
+/** Marks texts as OK and moves them down at once. A mark for fixing on them is closed; Undo brings everything back. */
 function approve(items, note) {
+  if (performance.now() < calm) return; // the second tap of a double tap, now over the next line
   const closed = items.map(([r, l]) => [idOf(r, l), marks.get(idOf(r, l))]).filter(([, m]) => m);
   closed.forEach(([id]) => setMark(id, null));
   setOk(items, true);
-  if (note || closed.some(([, m]) => m.note || !isOpen(m))) toast(note ?? 'Marked OK. The note was removed.', () => { setOk(items, false); closed.forEach(([id, m]) => setMark(id, m)); });
+  const [r] = items[0];
+  if (note || closed.length || isDone(r)) {
+    toast(note ?? (closed.length ? 'Marked OK. The flag was removed.' : 'Marked OK.'), () => {
+      setOk(items, false);
+      closed.forEach(([id, m]) => setMark(id, m));
+      moveDown(r.g);
+      document.querySelector(`main [data-k="${CSS.escape(r.k)}"]`)?.scrollIntoView({ block: 'nearest' });
+    });
+  }
+  if (isDone(r)) moveDown(r.g);
 }
 /** One tick for the Estonian and the English text of a line. */
 function togglePair(r, ls) {
   const items = ls.map((l) => [r, l]);
   if (ls.every((l) => isOk(r, l))) return setOk(items, false);
-  approve(items.filter(([, l]) => !isOk(r, l)), ls.some((l) => marks.has(idOf(r, l))) ? 'Both marked OK. The flag was removed.' : undefined);
+  approve(items.filter(([, l]) => !isOk(r, l)));
 }
 const toggleOk = (r, l) => (isOk(r, l) ? setOk([[r, l]], false) : approve([[r, l]]));
+/** After a press from the keyboard the focus goes to the same button on the next line. */
+function pressed(e, r, act) {
+  const kind = e.currentTarget.className.split(' ')[0], lang = e.currentTarget.parentNode.dataset.l;
+  const rows = [...document.querySelectorAll('main .row')], next = rows[rows.findIndex((x) => x.dataset.k === r.k) + 1]?.dataset.k;
+  act();
+  if (e.detail === 0 && next && !document.contains(e.currentTarget ?? null)) document.querySelector(`main [data-k="${CSS.escape(next)}"] ${lang ? `[data-l=${lang}] ` : ''}.${kind}`)?.focus();
+}
 
 // ---- drawing
 function fillText(p, text) {
@@ -349,8 +366,8 @@ function cell(r, l) {
     } else if (edit) { edit.remove(); edit = null; }
   };
   fillText(p, textOf(r, l));
-  flag.onclick = () => { if (toggleMark(r, l) && matchMedia('(pointer:fine)').matches) note?.focus(); };
-  tick.onclick = () => toggleOk(r, l);
+  flag.onclick = () => { flag.classList.add('hit'); if (toggleMark(r, l) && matchMedia('(pointer:fine)').matches) note?.focus(); };
+  tick.onclick = (e) => { tick.classList.add('hit'); pressed(e, r, () => toggleOk(r, l)); };
   box.append(p, tick, flag);
   cells.set(id, paint);
   paint();
@@ -363,7 +380,7 @@ function row(r, only) {
   if (pair) {
     pair.innerHTML = PAIR; pair.title = 'Both languages are OK';
     pair.setAttribute('aria-label', 'Both languages are OK');
-    pair.onclick = () => togglePair(r, ls);
+    pair.onclick = (e) => pressed(e, r, () => togglePair(r, ls));
   }
   labels.set(r.k, () => {
     if (changed(r)) lab.append(flagged); else flagged.remove();
@@ -375,18 +392,19 @@ function row(r, only) {
 }
 /** Repaints the texts and the button of a scene, where they are on screen. */
 function paintScene(g) { for (const r of byGroup.get(g) ?? []) for (const l of ['et', 'en', 'both']) cells.get(idOf(r, l))?.(); painters.get(g)?.(); }
-const signature = (g) => ui.lang + byGroup.get(g).map((r) => +isDone(r)).join('');
+/** Which lines of a scene are down, as 0 and 1. */
+const signature = (g, keep) => ui.lang + byGroup.get(g).map((r) => +(isDone(r) && !keep?.has(r.k))).join('');
 /** Lines behind a summary; they are built when it is first opened. */
-function fold(rows, title) {
+function fold(rows, title, kind) {
   const d = el('details');
   d.append(el('summary', '', title));
-  d.rows = rows;
+  d.rows = rows; d.kind = kind;
   d.fill = () => { if (d.children.length === 1) d.append(...rows.map((r) => row(r))); };
   d.ontoggle = () => { if (d.open) d.fill(); };
   return d;
 }
 /** One patient, call or screen. `rows` limits it to some lines (search results and marked lines). */
-function scene(g, rows) {
+function scene(g, rows, keep = new Set()) {
   const info = groupOf.get(g), s = el('section', 'scene'), h = el('header');
   s.dataset.g = g;
   h.append(el('h3', '', info.title));
@@ -401,13 +419,13 @@ function scene(g, rows) {
     return s;
   }
   // Reviewed lines go down into a fold, so the ones still to read come first.
-  const all = byGroup.get(g), reviewed = all.filter(isDone), rest = all.filter((r) => !isDone(r));
+  const all = byGroup.get(g), down = (r) => isDone(r) && !keep.has(r.k), reviewed = all.filter(down), rest = all.filter((r) => !down(r));
   const short = rest.filter((r) => r.x && !parts(r).some((l) => marks.has(idOf(r, l))));
   const folded = new Set(short.length > 1 && short.length < rest.length ? short : []);
   rest.forEach((r) => { if (!folded.has(r)) s.append(row(r)); });
-  if (folded.size) s.append(fold([...folded], `${folded.size} short lines: names, numbers and words already shown before`));
-  if (reviewed.length) s.append(fold(reviewed, `${reviewed.length} reviewed ${reviewed.length === 1 ? 'line' : 'lines'}`));
-  s.sig = signature(g);
+  if (folded.size) s.append(fold([...folded], `${folded.size} short lines: names, numbers and words already shown before`, 'short'));
+  if (reviewed.length) s.append(fold(reviewed, `${reviewed.length} reviewed ${reviewed.length === 1 ? 'line' : 'lines'}`, 'reviewed'));
+  s.sig = signature(g, keep);
   if (!rest.length) return s;
   const f = el('footer'), b = el('button', 'done');
   const left = () => all.filter((r) => !isDone(r));
@@ -449,28 +467,43 @@ function place(s, els) {
   for (const e of order) { if (e === at) at = at.nextSibling; else main.insertBefore(e, at); }
 }
 /**
- * Moves what has been reviewed down. A scene is rearranged only when it is off the screen, so that nothing moves
- * while it is being read. A scene with nothing left goes at once, unless it has a
- * flagged line whose note may still be written. What is on the screen keeps its place.
+ * Moves what has been reviewed down. The scene `now` is rearranged at once, on the screen too. The others wait until
+ * they are off the screen, or have nothing left to read. A flagged line stays while it can be seen, because its note
+ * may still be written.
  */
-function settle() {
+function settle(now) {
   const s = scenes.find((x) => x.id === ui.sec);
   if (ui.view !== 'read' || ui.q || !s) return;
   const els = new Map([...document.querySelectorAll('main .scene')].map((e) => [e.dataset.g, e]));
   const seen = (e) => { const b = e.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; };
+  const typed = document.activeElement?.tagName === 'TEXTAREA' ? document.activeElement : null;
   const stale = [...els].filter(([g, e]) => {
-    const now = signature(g);
-    return now !== e.sig && !e.contains(document.activeElement?.tagName === 'TEXTAREA' ? document.activeElement : null) && (!seen(e) || (!now.includes('0') && !e.querySelector('.on')));
+    const sig = signature(g);
+    return sig !== e.sig && (g === now || (!e.contains(typed) && (!seen(e) || (!sig.includes('0') && !e.querySelector('.on')))));
   });
   if (!stale.length) return;
   const gone = new Set(stale.map(([, e]) => e));
   const anchor = [...document.querySelectorAll('main .scene, #nav')].find((e) => !gone.has(e) && seen(e)), top = anchor?.getBoundingClientRect().top;
-  for (const [g, e] of stale) { const fresh = scene(g); e.replaceWith(fresh); els.set(g, fresh); }
+  const here = els.get(now), hereTop = here?.getBoundingClientRect().top;
+  for (const [g, e] of stale) {
+    const keep = new Set(g === now ? [...e.querySelectorAll(':scope > .row')].filter((x) => x.querySelector('.on')).map((x) => x.dataset.k) : []);
+    const open = [...e.querySelectorAll('details')].filter((d) => d.open).map((d) => d.kind), fresh = scene(g, undefined, keep);
+    for (const d of fresh.querySelectorAll('details')) if (open.includes(d.kind)) { d.fill(); d.open = true; }
+    e.replaceWith(fresh); els.set(g, fresh);
+  }
   place(s, els);
-  if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - top);
+  const still = els.get(now);
+  // The lines below move up into the free place; a scene that went away as a whole leaves the next one where it was.
+  if (still && still.sig.includes('0')) scrollBy(0, still.getBoundingClientRect().top - hereTop);
+  else if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - top);
+}
+let calm = 0;
+function moveDown(g) {
+  if (ui.q) draw(true); else settle(g);
+  calm = performance.now() + 350;
 }
 let settling;
-function settleSoon(ms) { clearTimeout(settling); settling = setTimeout(settle, ms); }
+function settleSoon(ms) { clearTimeout(settling); settling = setTimeout(() => settle(), ms); }
 addEventListener('scroll', () => settleSoon(300), { passive: true });
 
 function draw(keep) {
@@ -504,7 +537,7 @@ function draw(keep) {
     const f = el('div', 'line');
     if (scenes[i - 1]) { const b = el('button', 'plain', '← ' + scenes[i - 1].title); b.onclick = () => go(scenes[i - 1].id); f.append(b); }
     if (scenes[i + 1]) { const b = el('button', 'plain', scenes[i + 1].title + ' →'); b.onclick = () => go(scenes[i + 1].id); f.append(b); }
-    main.replaceChildren(...top(s.title, 'Press the tick when a text is OK and the flag when it needs a fix. The double tick marks both languages OK at once, and the button at the end of a scene marks the rest. Reviewed lines move down.'), f);
+    main.replaceChildren(...top(s.title, 'Press the tick when a text is OK and the flag when it needs a fix. The double tick marks both languages OK at once, and the button at the end of a scene marks the rest. A line moves down as soon as it is reviewed.'), f);
     f.id = 'nav';
     place(s, new Map(s.groups.map((g) => [g.id, scene(g.id)])));
   }
