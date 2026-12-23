@@ -104,7 +104,7 @@ export const d26: Record<keyof typeof source, string> = {
   'd26.mihkel.followUps.2.question': 'Will you let me call for help right now?',
   'd26.mihkel.followUps.2.answer': '…OK. If you stay here until they come.',
   'd26.mihkel.wrongReason': 'The questionnaire showed suicidal thoughts — that is always AMBULANCE, however calm the patient seems.',
-  'd26.mihkel.reply.kiirabi': 'You’ll stay? …Thank you. I didn’t know anyone read them.',
+  'd26.mihkel.reply.kiirabi': 'You’ll stay with me until they come? …Thank you. I didn’t know anyone read that questionnaire.',
   'd26.mihkel.reply.kinnita': 'Thank you. I’ll go home and rest.',
   'd26.mihkel.reply.keeldu': 'OK. Sorry for wasting your time.',
   'd26.ingrid.wants': 'sick note',

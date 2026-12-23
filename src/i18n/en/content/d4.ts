@@ -111,7 +111,7 @@ export const d4: Record<keyof typeof source, string> = {
   'd4.piret.followUps.2.answer': 'Someone else? I am the someone else. The owner’s in Tenerife. I’ll be telling every customer what the doctor suggested.',
   'd4.calls.1.caller': 'Health Insurance Fund',
   'd4.calls.1.topic': 'The Health Insurance Fund reminded you that the December test budget is about to run out.',
-  'd4.calls.1.text': 'Hello. A reminder: your December test budget is about to run out. Please order tests only when truly necessary. We have the statistics. No need to send coffee.',
+  'd4.calls.1.text': 'Hello. A reminder: your December test budget is about to run out. Please order tests only when truly necessary. We have the statistics. Including yours.',
   'd4.calls.1.options.0.label': 'Understood.',
   'd4.calls.1.options.0.reply': 'Very good. This call has been recorded.',
   'd4.calls.1.options.1.label': 'I’ve got a lot of pneumonia cases. What happens when the budget runs out?',
@@ -150,6 +150,6 @@ export const d4: Record<keyof typeof source, string> = {
   'd4.vello.followUps.2.question': 'Have you thought about losing some weight?',
   'd4.vello.followUps.2.answer': 'Weight?! Twenty years of hauling logs — that’s muscle! I’ll tell them at the shop the new doctor calls men fat.',
   'd4.vello.wrongReason': 'An uninsured patient got a Health Insurance Fund referral. He should have paid for the specialist himself or registered with the Unemployment Insurance Fund.',
-  'd4.vello.reply.keeldu': 'Pay for it myself? A hundred and twenty euros? …All right. I’ll go to the Unemployment Insurance Fund. The wife said so back in spring.',
+  'd4.vello.reply.keeldu': 'Pay for it myself? A hundred and twenty euros? …All right. I’ll go to the Unemployment Insurance Fund. The wife said so the day the sawmill shut.',
   'd4.vello.reply.saatekiri': 'Thank you, doctor! I knew you could get things done here.',
 };

@@ -145,7 +145,7 @@ describe('reeglid, mis jäävad käsiraamatusse kuu lõpuni', () => {
       ['d21.rules.4', ['kinnita', 'saatekiri', 'kiirabi'], /Kõigil teistel täiskasvanutel/, /All other adults/],
       ['d22.rules.1', ['kiirabi'], /92–94%/, /92–94%/],
       ['d22.rules.3', ['saatekiri', 'keeldu'], /Muidu/, /Otherwise/],
-      ['d23.rules.4', ['kinnita', 'keeldu'], /Kõrge vererõhk, varasem veresoonetromb/, /High blood pressure, an earlier blood clot/],
+      ['d23.rules.4', ['kinnita', 'keeldu'], /Kõrge vererõhk, varasem tromboos/, /High blood pressure, an earlier blood clot/],
       ['d26.rules.4', ['saatekiri', 'keeldu', 'kiirabi'], /3 punkti või rohkem/, /3 points or more/],
       ['d27.rules.3', ['kinnita', 'keeldu'], /kriim ei veritse/, /scratch that doesn’t bleed/],
     ];

@@ -30,7 +30,7 @@ export const nurse = {
   'ode.korge.complaint': 'Palavik, kondid valutavad, köha',
   'ode.palavik.text': '{name} käis minu juures juba teist korda. Ütleb, et saab hakkama ja et ma ei muretseks.',
   'ode.palavik.complaint': 'Palavik iga päev, köha',
-  'ode.koha.text': '{name} käis minu juures. Muidu rõõmus inimene, aga köhib nii, et ootesaalis vaadatakse.',
+  'ode.koha.text': '{name} käis minu juures. Muidu rõõmus inimene, aga köhib nii, et terve ootesaal vaatab.',
   'ode.koha.complaint': 'Köha ei lähe üle',
   'ode.raginad.text': '{name} käis minu juures. Köhib, on väsinud ja tahab ruttu koju tagasi. Panin kõik kirja.',
   'ode.raginad.complaint': 'Palavik, köha, väsimus',
@@ -62,8 +62,8 @@ export const nurse = {
   'nurse.log.1': 'Õde Maie võttis täna ise vastu {n} inimest: külmetused, vererõhud ja haavasidumised. Muidu oleksid nad kõik sinu ukse taga istunud.',
   'nurse.log.2': 'Õde Maie võttis täna ise vastu {n} inimest, enamasti köhad ja nohud. Igaüks sai nõu, mõni sai ka teed.',
   'nurse.log.3': 'Õde Maie võttis täna ise vastu {n} inimest: köhad, diabeedi kontrollid ja üks puuk, mis osutus sünnimärgiks.',
-  'nurse.namedLog': 'Õde Maie võttis täna ise vastu {n} inimest. Ka {names} käis tema juures: tavaline külmetus, arsti polnud vaja.',
-  'nurse.sickLog': 'Õe vastuvõttu täna ei olnud. Külmetused, mida muidu näeb Maie, tulid sinu juurde: {n}.',
+  'nurse.namedLog': 'Õde Maie võttis täna ise vastu {n} inimest. Tema juures käis ka {names}: tavaline külmetus, arsti polnud vaja.',
+  'nurse.sickLog': 'Õe vastuvõttu täna ei olnud. Külmetused, millega muidu tegeleb Maie, tulid sinu juurde: {n}.',
   'nurse.leftLog': 'Maie vastuvõttu enam ei ole. Külmetusi, millega ta oleks ise hakkama saanud, tuli sinu juurde: {n}.',
 
   // Vabale ajale tulija, kelle õde Maie saatis edasi arsti juurde.
@@ -80,7 +80,7 @@ export const nurse = {
   'vaba.edasi.line.5': 'Köha ja palavik. Õde Maie ei öelnud midagi, vaatas ainult tõsiselt ja saatis mu siia. Kas see on halb märk?',
   'vaba.edasi.reason.5': 'Köha, palavik',
   'vaba.edasi.fu.0.question': 'Mida õde Maie teile soovitas?',
-  'vaba.edasi.fu.0.answer': 'Et ma jooksin rohkem, magaksin ja ei võtaks naabri antibiootikume. Kust ta neist teadis?',
+  'vaba.edasi.fu.0.answer': 'Et joo rohkem vett, maga ja ära võta naabri antibiootikume. Kust ta neist teadis?',
   'vaba.edasi.fu.1.question': 'Kas hingata on raske?',
   'vaba.edasi.fu.1.answer': 'Ei, hingata saan. Trepist tulin ka ise üles.',
   'vaba.edasi.fu.2.question': 'Miks te siis kohe minu juurde ei tulnud?',

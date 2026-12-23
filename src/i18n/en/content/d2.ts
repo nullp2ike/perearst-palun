@@ -30,7 +30,7 @@ export const d2: Record<keyof typeof source, string> = {
   'd2.marko.discrepancies.0.question': 'You can’t stand a single sound, but there’s a drum solo coming out of your headphones.',
   'd2.marko.discrepancies.0.answer': 'What…? Oh. That’s me on drums. We’ve got a gig tonight and I need to practise. Is that a problem?',
   'd2.marko.wrongReason': 'Migraine sufferers don’t listen to drum solos — there was no illness, the patient wanted a day off.',
-  'd2.marko.reply.keeldu': 'Okay, okay. I’m going. Don’t tell my sister.',
+  'd2.marko.reply.keeldu': 'Okay, okay. I’m going. *turns the drum solo up*',
   'd2.karl.wants': 'sick note',
   'd2.karl.lines.0.text': 'Doctor, my back hurts. I’ve never been ill a day in my life, but now I am.',
   'd2.karl.lines.0.factLabel': 'Patient: “never been ill a day in my life”',

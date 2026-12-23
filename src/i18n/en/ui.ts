@@ -684,7 +684,7 @@ export const ui: Record<keyof typeof source, string> = {
   'flagNote.kiirretsept_teatatud': 'The Health Board answered the Society’s complaint: “QuickScript is under review.” MegaClinic renamed the feature. It’s now called “QuickAdvice”.',
   'flagNote.maie_palk': 'Maie fills the thermos and says the new salary is “almost decent”. She sings by the filing cabinet. She hasn’t sung in thirty years.',
   'flagNote.maie_lahkus': 'The agency nurse doesn’t know the patients’ names. Doesn’t know that Asta brings eggs, or who likes to sit by the window. You know. And it’s wearing you down.',
-  'flagNote.triin_kaitse': 'Triin sent everything to the Society’s lawyer. The lawyer called you: “If this goes to court, it’s a good case. If it doesn’t, it’s an even better hearing.”',
+  'flagNote.triin_kaitse': 'Triin sent everything to the Society’s lawyer. The lawyer called you: “If this goes to court, we’ve got strong evidence. If it doesn’t, it’ll do even more good at the hearing.”',
   'flagNote.triin_appi': 'Triin sits by the waiting-room door with a pocketful of thermometers, sending the mild cases home and the serious ones straight to you. One worry fewer.',
   'flagNote.oie_paastetud': 'Õie Allik is in hospital, on oxygen, but alive. A neighbour called to say Õie is annoyed about being carted off to hospital “over some finger thingy”. That’s a good sign.',
   'flagNote.kart_keeldutud': 'The MegaClinic branch manager doesn’t call again today. Through the window across the street you can see the manager on the phone to someone, pointing at your window.',

@@ -23,7 +23,7 @@ export const altMid: Record<keyof typeof source, string> = {
 
   'a12.kristo.wants': 'sick note',
   'a12.kristo.lines.0.text': 'Hello… everything hurts. Even my eyeballs. The fever started last night.',
-  'a12.kristo.lines.1.text': 'A colleague at the office coughed for two days straight. He said it was an allergy. An allergy to Christmas presents.',
+  'a12.kristo.lines.1.text': 'A colleague at the office coughed for two days straight. He said it was an allergy. To the Christmas tree.',
   'a12.kristo.documents.1.reason': 'Fever, muscle aches',
   'a12.kristo.exam.kraadiklaas.result': '38.6 °C',
   'a12.kristo.exam.stetoskoop.result': 'lungs clear',
@@ -57,7 +57,7 @@ export const altMid: Record<keyof typeof source, string> = {
   'a13.helgi.followUps.2.question': 'Who was collecting the signatures?',
   'a13.helgi.followUps.2.answer': 'A young lady in a pink jacket. She gave me a free pen. The pen doesn’t write either.',
   'a13.helgi.wrongReason': 'Laine signed to “save the library”, but she doesn’t want to leave the practice — the application had to be cancelled.',
-  'a13.helgi.reply.keeldu': 'Cancelled? Oh, thank you. I’ll bring you the pen. Even though it doesn’t write.',
+  'a13.helgi.reply.keeldu': 'Cancelled? Oh, thank you. From now on I’m only signing Christmas cards.',
 
   'a15.silvia.wants': 'list transfer approval',
   'a15.silvia.lines.0.text': 'Hello. My son said I’m moving to MegaClinic. They have an app. I don’t have the app, but my son does.',
@@ -124,7 +124,7 @@ export const altMid: Record<keyof typeof source, string> = {
   'a17.oskar.followUps.2.question': 'What does Robin do at home?',
   'a17.oskar.followUps.2.answer': 'Builds a castle out of sofa cushions. I live in the moat at the moment.',
   'a17.oskar.wrongReason': 'Robin is healthy — carer’s leave is for looking after a sick child, not for when the kindergarten closes.',
-  'a17.oskar.reply.keeldu': 'Right. I’ll take some leave. Hear that, Robin? We keep building the castle.',
+  'a17.oskar.reply.keeldu': 'Right. I’ll take some leave. Come on, icicle, let’s go home and melt.',
 
   'a18.reet.wants': 'firearms licence health certificate',
   'a18.reet.lines.0.text': 'Hello. Firearms certificate. I’m the only woman in the hunting club and the only one who ever hits anything.',
@@ -147,7 +147,7 @@ export const altMid: Record<keyof typeof source, string> = {
   'a18.reet.followUps.2.question': 'Does everyone in the club drink juice?',
   'a18.reet.followUps.2.answer': 'What the men drink is none of your business. You’re asking me, not them. Completely unfair.',
   'a18.reet.wrongReason': 'The health record shows alcohol dependence within the past 5 years (2024) — no firearms certificate, however good the eyesight.',
-  'a18.reet.reply.keeldu': 'Fine. I’ll be back when the five years are up. Until then I’ll scare the boars with a saucepan lid.',
+  'a18.reet.reply.keeldu': 'Fine. I’ll be back when the five years are up. Until then I’ll scare the wild boar with a saucepan lid.',
 
   'a19.pille.wants': 'renewal of her heartburn prescription',
   'a19.pille.lines.0.text': 'Hello. Terrible heartburn after the holidays. The medicine has run out. I haven’t had it from anywhere else, only from you.',
@@ -166,7 +166,7 @@ export const altMid: Record<keyof typeof source, string> = {
   'a19.pille.followUps.2.answer': 'You try saying no to my mother-in-law. I’ll wait here.',
   'a19.pille.ai': 'Health record: MegaClinic prescribed omeprazole on 05.01.2027 and it was dispensed. The same drug from two doctors at once.',
   'a19.pille.wrongReason': 'MegaClinic prescribed omeprazole on 5 January — the same drug isn’t prescribed by two doctors at once.',
-  'a19.pille.reply.keeldu': 'Fine. I’ll use the other packet, then. And delete that “game” from my daughter’s phone.',
+  'a19.pille.reply.keeldu': 'Fine. I’ll use the packet from MegaClinic, then. And I’ll tell my mother-in-law we’ve run out of sauerkraut.',
   'a19.pille.reply.kinnita': 'Thank you. That’ll last until my mother-in-law’s next visit.',
 
   'a20.kermo.wants': 'antibiotics',
@@ -221,7 +221,7 @@ export const altMid: Record<keyof typeof source, string> = {
   'a13.rait.followUps.2.answer': 'I’m a tour guide. My route now goes from one toilet to the next. The tourists like it.',
   'a13.rait.wrongReason': 'The diarrhoea has lasted more than 7 days: the cause has to be found before treatment → REFERRAL for a stool test (Cause unclear).',
   'a13.rait.reply.saatekiri': 'A stool test? My wife is bound to ask whether you test nerves too.',
-  'a13.rait.reply.kinnita': 'Thank you! Then I’ll finally get to see the end of that film.',
+  'a13.rait.reply.kinnita': 'Thank you! Then I’ll finally get to watch a film right to the end.',
   'a13.rait.reply.keeldu': 'I see. Then we’ll keep waiting, my stomach and I.',
   'a16.triinu.lines.0.text': 'Hello. It burns, and I run to the toilet every half an hour. My colleagues think I’m making secret phone calls.',
   'a16.triinu.lines.1.text': 'It was exactly the same in the summer. Three days of tablets and all was well. The same ones again, please.',

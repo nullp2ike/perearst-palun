@@ -110,7 +110,7 @@ export const altEarly: Record<keyof typeof source, string> = {
   'a7.terje.followUps.2.question': 'Do you actually wear your glasses when driving?',
   'a7.terje.followUps.2.answer': 'Of course! What, you think I’m some kind of danger? Thirty years without a single scratch.',
   'a7.terje.wrongReason': 'A category C (truck) driver needs visual acuity of at least 0.8 — 0.7 is not enough.',
-  'a7.terje.reply.keeldu': 'Thirteen farms and a cat. …Fine, I’ll go to the optician. But you can tell the cat.',
+  'a7.terje.reply.keeldu': 'The optician? …Fine. But you can tell the milk to wait.',
 
   'a8.aivo.wants': 'renewal of his uncle’s blood pressure pills',
   'a8.aivo.lines.0.text': 'Afternoon. Uncle Voldemar asked me to pick up his blood pressure pills. He can’t be bothered with the snow.',

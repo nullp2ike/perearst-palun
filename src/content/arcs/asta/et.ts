@@ -28,7 +28,7 @@ export const et = {
   'asta.d5_kopsud.exam_spaatel': 'kurk punane',
   'asta.d5_kopsud.wrong': 'Ravimata viirusnakkus läks kopsupõletikuks: palavik + räginad → saatekiri.',
   'asta.d5_kopsud.followUps.0.question': 'Miks te kolmapäeval ikkagi lauta läksite?',
-  'asta.d5_kopsud.followUps.0.answer': 'Sest keegi pidi ju! Mees suri kümme aastat tagasi, poeg on Soomes ja helistab jõulude ajal… *räägib pool tundi lehmadest, kes on ainsad, kes teda ootavad*',
+  'asta.d5_kopsud.followUps.0.answer': 'Sest keegi pidi ju! Mees suri kümme aastat tagasi, poeg on Soomes ja helistab jõulude ajal… *räägib pool tundi lehmadest; peale nende ei oota teda keegi*',
   'asta.d5_kopsud.followUps.1.question': 'Kas köhaga tuleb ka röga?',
   'asta.d5_kopsud.followUps.1.answer': 'Tuleb. Selline roostepruun. Ma arvasin, et see on laudatolm.',
   'asta.d5_kopsud.followUps.2.question': 'Kas te hingeldate ka istudes?',

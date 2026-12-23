@@ -37,7 +37,7 @@ export const returns: Record<keyof typeof source, string> = {
   'jalg.moonika.fu.2.q': 'Did your sister come with you?',
   'jalg.moonika.fu.2.a': 'She’s waiting in the car. The engine’s running so we can drive straight to the surgeon.',
   'jalg.moonika.wrong': 'The MRI report says so: a benign incidental finding, no treatment or follow-up needed. No neurosurgeon referral was called for → REFUSE. An unnecessary scan often brings unnecessary worry.',
-  'jalg.moonika.reply.hea': 'So the cyst is just… a lodger? All right. I’ll tell my sister she can switch the engine off.',
+  'jalg.moonika.reply.hea': 'So the cyst is just… a lodger? All right. I’m still getting that five euros from my sister.',
   'jalg.moonika.reply.kinnita': 'Thank you! My sister wants to film the operation.',
 
   'jalg.silver.wants': 'a stronger antibiotic',
@@ -113,7 +113,7 @@ export const returns: Record<keyof typeof source, string> = {
   'jalg.uno.fu.2.q': 'Who brought you here?',
   'jalg.uno.fu.2.a': 'My wife. She’s a good driver, but she doesn’t do left turns. That’s why we’re late.',
   'jalg.uno.wrong': 'Blood pressure 88/54, pulse 124 and stools black as tar: he is bleeding from the stomach or bowel → AMBULANCE. Nobody looked for the cause of the low iron last time.',
-  'jalg.uno.reply.hea': 'An ambulance? Do they turn left? Good. Then we’ll get there.',
+  'jalg.uno.reply.hea': 'An ambulance? Good. Then somebody can carry me down the stairs. I’ve sat on them long enough.',
   'jalg.uno.reply.kinnita': 'Thanks. I’ll sit for a bit. There are a lot of stairs.',
 
   'jalg.urmet.wants': 'a different antibiotic',

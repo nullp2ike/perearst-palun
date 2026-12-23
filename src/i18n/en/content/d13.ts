@@ -133,7 +133,7 @@ export const d13: Record<keyof typeof source, string> = {
   'd13.viive.wrongReason': 'Ticks, a growing red ring and months of joint pain: suspected Lyme disease. She needs a blood test → REFERRAL (Cause unclear).',
   'd13.viive.reply.kinnita': 'Thank you. I’ll rest. And see whose turn it is tomorrow.',
   'd13.viive.reply.keeldu': 'Then I’ll go across the road. At least they have a prize draw.',
-  'd13.viive.reply.saatekiri': 'A tick? From October? And I’ve been blaming the weather.',
+  'd13.viive.reply.saatekiri': 'A blood test? All right. And I’ve been blaming the weather.',
   'd13.calls.0.caller': 'Kai (home)',
   'd13.calls.0.topic': 'Kai asked what to tell Mia, who wants to go to the pink MegaClinic across the road.',
   'd13.calls.0.text': 'Mia wants to know why there’s a pink house across the road and whether we’re going there too. They give out balloons.',

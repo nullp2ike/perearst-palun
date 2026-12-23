@@ -81,7 +81,7 @@ export const messages = {
   'kiri.vaatlus.0': 'Tere! Köhin teist nädalat ja õhtuti tõuseb väike palavik. Palun antibiootikumi, muidu see ei lõpegi. {name}',
   'kiri.vaatlus.1': 'Tere. Kurk on kolmandat päeva valus ja häält ei ole. Kodus on kõik antibiootikumi peal, palun mulle ka. {name}',
   'kiri.vaatlus.2': 'Tere, doktor. Köha on nii sügav, et naaber koputab vastu seina. Kas saaksite antibiootikumi kirjutada? {name}',
-  'kiri.vaatlus.3': 'Tere! Palavik käib üles-alla ja rinnus krigiseb. Laupäeval on sünnipäev, palun kiiresti antibiootikumi. {name}',
+  'kiri.vaatlus.3': 'Tere! Palavik käib üles-alla ja rinnus koriseb. Laupäeval on sünnipäev, palun kiiresti antibiootikumi. {name}',
   'kiri.vaatlus.4': 'Tere. Köha ja kurguvalu, juba viies päev. Lisan kurgust pildi, aga see tuli udune. Palun antibiootikumi. {name}',
   'kiri.vaatlus.5': 'Tere! Olen laulukoori solist ja köhin. Kontsert on nädala pärast. Antibiootikum aitaks kindlasti. {name}',
   'kiri.vaatlus.wrong': 'Köha ja kurguvaluga tuleb patsient läbi vaadata: kirja põhjal ei saa öelda, kas see on viirus või kopsupõletik. Õige oli kutsuda vastuvõtule.',

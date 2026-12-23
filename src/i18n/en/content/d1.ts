@@ -48,7 +48,7 @@ export const d1: Record<keyof typeof source, string> = {
   'd1.kadri.discrepancies.1.question': 'The photo is of someone else.',
   'd1.kadri.discrepancies.1.answer': 'Well, Triinu has red hair. And glasses. But otherwise exactly like me!',
   'd1.kadri.wrongReason': 'The ID card belonged to someone else: the name and photo didn’t match the patient.',
-  'd1.kadri.reply.keeldu': 'Now Triinu’s going to be angry with me.',
+  'd1.kadri.reply.keeldu': 'The card’s my sister’s. Now she’s going to be angry with me.',
   'd1.peeter.wants': 'sick note for his wife',
   'd1.peeter.lines.0.text': 'Hello. The wife’s ill, she’s got flu. She couldn’t be bothered to come.',
   'd1.peeter.lines.1.text': 'Just write her the note and I’ll take it home.',

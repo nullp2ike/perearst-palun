@@ -122,7 +122,7 @@ export const en: Record<keyof typeof source, string> = {
   'hearing.cl.ti.silent': 'The committee chair asks whether the AI could answer the ministry’s letters too. Good-natured laughter in the room.',
   'hearing.cl.tipimesi.label': 'This doctor also approved AI mistakes',
   'hearing.cl.tipimesi.text': 'The Health Insurance Fund pilot’s log shows that the doctor accepted the AI assistant’s suggestion even when it was wrong. So the problem is not the machine. The problem is people who trust machines.',
-  'hearing.cl.tipimesi.refuted': 'The Society of Family Doctors: the pilot’s log exists so that mistakes can be seen and learned from. A doctor is allowed to disagree with the machine — unlike an assistant nobody listens to. The adviser looks at the log and turns the page.',
+  'hearing.cl.tipimesi.refuted': 'The Society of Family Doctors: the pilot’s log exists so that mistakes can be seen and learned from. A doctor is allowed to disagree with the machine. MegaClinic’s assistant isn’t. The adviser looks at the log and turns the page.',
   'hearing.cl.tipimesi.silent': 'Nobody argues. The log stays on the table. A committee member writes in a notebook: “doctors too”.',
   'hearing.cl.kvaliteet.label': 'MegaClinic has more time for patients',
   'hearing.cl.kvaliteet.text': 'Our modern processes free medical staff from bureaucracy. Our nurses have more time for each patient than an overworked family doctor does.',

@@ -17,7 +17,7 @@ export const en: Record<keyof typeof source, string> = {
   'triin.d9.followUps.2.answer': 'Everything aches. And I haven’t slept for three weeks. That last bit isn’t the flu’s fault.',
   'triin.d9.wrongReason': 'Fever of 38.5 °C and clear lungs = viral infection; the note was justified.',
   'triin.d9.reply.kinnita': 'Thank you. You listened to me. Where I work, nobody listens to anybody.',
-  'triin.d9.reply.keeldu': 'Right. I’ll go to work with a fever, then. The KPIs will be pleased.',
+  'triin.d9.reply.keeldu': 'Right. I’ll go to work with a fever, then. MegaClinic will be pleased.',
   'triin.note_usaldab': 'In the evening a text arrived from an unknown number: “It’s Triin, the MegaClinic nurse. Thank you for listening. If you ever want to know how things really work over there — ask.”',
   'triin.fate1': 'Triin went to work with a fever, because KPIs don’t wait. She left MegaClinic in February, and nursing too. She sells cosmetics now.',
   'triin.fate2': 'Triin Laur stayed at MegaClinic. She still comes to you for her inhaler prescription and looks over her shoulder twice before she comes in. One day, she says, she’ll tell the whole story.',

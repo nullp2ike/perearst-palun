@@ -42,7 +42,7 @@ export const en: Record<keyof typeof source, string> = {
   'maret.d23.followUps.2.question': 'Is anyone else at home ill?',
   'maret.d23.followUps.2.answer': 'My husband too. He says it’s just a cold. He’s lying under the duvet groaning.',
   'maret.d23.wrongReason': 'Maret has asthma in her health record (a chronic lung disease), the illness began less than 48 hours ago and the rapid test is positive: she should have had the antiviral.',
-  'maret.d23.reply.kinnita': 'Thank you. And in autumn I’ll have the vaccine. Whatever language the box is in.',
+  'maret.d23.reply.kinnita': 'Thank you. And in autumn I’ll have the vaccine, before the bus starts coughing again.',
   'maret.d23.reply.keeldu': 'Nothing at all? I’ve got asthma… Doesn’t that count?',
   'maret.note_vaktsineeritud': 'Maret Kukk sent a message: “I read the leaflet twice. It was all correct. Thank you for explaining.”',
   'maret.fate.vaktsineeritud': 'Maret Kukk didn’t fall ill that winter, even though everyone on the bus was coughing. She keeps the Estonian leaflet in her handbag and shows it to anyone who’s afraid of the vaccine.',

@@ -85,7 +85,7 @@ export const en: Record<keyof typeof source, string> = {
   'lisete.fate6': 'Lisete got better at home. Marek was as honest with his boss as he was with you — and the boss gave him day shifts for Christmas. Marek still isn’t sure which of them surprised him more.',
   'lisete.fate5': 'Lisete went to kindergarten with a fever and infected half her group. The kindergarten emailed every parent: “please keep sick children at home”. Marek read it twice.',
   'lisete.d17.companion': 'Marek (dad)',
-  'lisete.d17.maie': 'Lisete Saar with her dad. This time Marek hasn’t got a kindergarten certificate. He’s got a child who isn’t smiling.',
+  'lisete.d17.maie': 'Lisete Saar with her dad. This time Marek isn’t asking for a kindergarten certificate. He’s got a child who isn’t smiling.',
   'lisete.d17.wants': 'carer’s leave for his child',
   'lisete.d17.lines.0.text': 'Hello, doctor. This time I don’t want a certificate saying she’s healthy. She isn’t.',
   'lisete.d17.lines.1.text': 'My throat hurts. I don’t want to eat. Not even ice cream.',
