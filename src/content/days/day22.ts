@@ -241,6 +241,7 @@ export const day22: DayContent = {
     },
     {
       id: 'd22-malle',
+      acute: true,
       name: 'Malle Kuusemets',
       look: MALLE,
       wants: t('d22.malle.wants'),

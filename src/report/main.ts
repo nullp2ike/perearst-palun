@@ -106,7 +106,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
   const vaccineAsks = cases.filter((x) => x.c.vaccine);
   /** Kellele ja mis sõnadega lubadus anti. */
   const promiseSource = (id: PromiseId): string => {
-    const all = [...DAYS.flatMap((d) => d.calls).map((c) => ({ who: c.caller, options: c.options })), ...EXTRA_CALL_IDS.map(extraCall)];
+    const all = [...DAYS.flatMap((d) => d.calls).map((c) => ({ who: c.caller, options: c.options })), ...EXTRA_CALL_IDS.map((id) => extraCall(id))];
     const c = all.find((x) => x.options.some((o) => o.promise === id))!;
     return `${c.who}, „${c.options.find((o) => o.promise === id)!.label}"`;
   };

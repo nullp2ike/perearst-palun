@@ -145,7 +145,6 @@ export const day14: DayContent = {
     // Maie püsikülastaja: tavaline külmetus, mille ta muidu ise ära näeb (tänane õde on haige).
     {
       id: 'd14-lea',
-      acute: false,
       name: 'Lea Kont',
       look: LEA,
       wants: t('d14.lea.wants'),

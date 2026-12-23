@@ -16,6 +16,8 @@ export const WAITED_TOO_LONG = { listSize: -10, auditRisk: 5 };
 
 /** Diagnoosid, mis tähendavad ägedat haigust. */
 const ACUTE_DX: Diagnosis[] = ['viirus', 'gripp', 'kopsupoletik', 'infarkt', 'kriis', 'angiin', 'kurnatus'];
+/** Mõõdetud palavik algab siit (°C). Õde ja reeglid räägivad palavikust, mitte sellest, et kraadiklaas võeti kätte. */
+const FEVER_FROM = 37.5;
 /** Kuupäev nii mitme päeva sees enne visiiti teeb juhtumi kuupäevatundlikuks (nt 30 päeva reegel, 48 tunni reegel). */
 const DATE_WINDOW = 10;
 
@@ -30,13 +32,15 @@ function datesIn(c: PatientCase): number[] {
   return out;
 }
 
+const hasFever = (c: PatientCase) => parseFloat((c.exam?.kraadiklaas?.result ?? '').replace(',', '.')) >= FEVER_FROM;
+
 /** Miks mure on äge: juhtum ütleb seda ise, õe hinnang ilma ajata tulijale või tuletatud põhjus. */
 export type AcuteReason = 'juhtum' | 'ilma_ajata' | 'kiirabi' | 'diagnoos' | 'leht' | 'palavik' | 'kuupaev';
 
 /**
  * Miks patsient peab saama abi samal päeval (esimene sobiv põhjus) või `undefined`, kui ta võib oodata.
  * Juhtum võib seda ise öelda (`acute`); muidu on äge: kiirabi, äge diagnoos, töövõimetusleht (algab visiidi päeval),
- * palavik ja juhtum, mille õige otsus sõltub kuupäevast (paberitel on kuupäev viimase 10 päeva seest).
+ * palavik (kraadiklaasil vähemalt 37,5 °C) ja juhtum, mille õige otsus sõltub kuupäevast (paberitel on kuupäev viimase 10 päeva seest).
  * Kuupäev üksi on ainult varuvariant: sisu kontroll (tests/content-checks.test.ts) nõuab, et selline juhtum
  * ütleks `acute` ise, sest paberiasi (tõend, retsepti pikendus) võib enamasti oodata.
  */
@@ -46,7 +50,7 @@ export function acuteReason(c: PatientCase, date: string): AcuteReason | undefin
   if (c.correct.includes('kiirabi')) return 'kiirabi';
   if (c.diagnosis && ACUTE_DX.includes(c.diagnosis)) return 'diagnoos';
   if (c.documents.some(isSickNote)) return 'leht';
-  if (c.exam?.kraadiklaas?.fact) return 'palavik';
+  if (hasFever(c)) return 'palavik';
   const day = Date.parse(date);
   return datesIn(c).some((d) => d <= day && day - d <= DATE_WINDOW * 86_400_000) ? 'kuupaev' : undefined;
 }
@@ -64,6 +68,8 @@ export interface RebookedPatient {
   original: PatientCase;
   /** Päev, mil ta esimest korda ootama jäi (ooteaja arvestus). */
   since: number;
+  /** Arst kutsus ta ise kirja peale siia: ta ei jäänud ootesaali ootama. */
+  invited: boolean;
   /** Tema visiit algas juba kord: ka järgmise uue ajaga ei kordu saabumise mõju ega kink. */
   started: boolean;
 }
@@ -83,7 +89,7 @@ export function rebookedCases(s: GameState, today: DayContent): RebookedPatient[
         fields: doc.fields.map((f) => (f.fact === 'avaldus.alates' && f.value === from ? { ...f, value: to } : f)),
       }));
       const again = r.started ? { onArrive: undefined, bribe: undefined } : {};
-      return [{ patient: { ...inPersonView(original), walkIn: undefined, documents, ...again }, original, since: r.since, started: !!r.started }];
+      return [{ patient: { ...inPersonView(original), walkIn: undefined, documents, ...again }, original, since: r.since, invited: !!r.invited, started: !!r.started }];
     }
     return [];
   });

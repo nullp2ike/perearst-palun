@@ -58,7 +58,8 @@ export function todaysCoffee(s: Pick<GameState, 'coffee'>, day: number): Coffee 
     return c && !c.recalled && day >= Math.max(c.day + COFFEE.recallAfter, x.recallFrom ?? 0);
   });
   if (due) return { talk: due, recall: true, part: due.recall };
-  const next = COFFEE_TALKS.find((x) => !s.coffee[x.id] && day >= x.from);
+  // Jutt, mille meenutamine on seotud kindla päevaga, peab tulema enne seda päeva (tööaastapäeva ei saa hiljem ette kuulutada).
+  const next = COFFEE_TALKS.find((x) => !s.coffee[x.id] && day >= x.from && !(x.recallFrom && day >= x.recallFrom));
   return next && { talk: next, recall: false, part: next.tell };
 }
 

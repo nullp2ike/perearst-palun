@@ -34,7 +34,7 @@ export const en: Record<keyof typeof source, string> = {
   'audit.payback': 'On top of the fine, you pay back the €{n} the gift was worth.',
   'audit.warning': 'You’ve had a warning about bribes: the next gift she finds is a serious violation ({n} points).',
   'audit.openBribes': 'Kaja didn’t get to every gift this time. They stay in her folder for next time.',
-  'audit.repeat': 'This is your second audit — the limit is lower.',
+  'audit.repeat': 'This isn’t your first audit — the limit is lower.',
   'audit.riskAfter': 'Audit risk drops to {n}%.',
   'audit.clean': '“All in order. I’ll write that you simply had a hard week.” Kaja leaves her cup on the desk and goes.',
   'audit.withFines': '“The fines will arrive by email. Keep better records next time.”',

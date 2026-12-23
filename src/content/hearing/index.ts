@@ -58,7 +58,7 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'raha', speaker: 'nounik', label: t('hearing.cl.raha.label'), text: t('hearing.cl.raha.text'),
-    refutedBy: ['ennetus', 'brosuur'], witnesses: ['selts'], swing: 2,
+    refutedBy: ['ennetus', 'sudapakett', 'brosuur'], witnesses: ['selts'], swing: 2,
     onRefuted: t('hearing.cl.raha.refuted'), onSilent: t('hearing.cl.raha.silent'),
   },
   {
@@ -73,7 +73,7 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'luure', speaker: 'mega', label: t('hearing.cl.luure.label'), text: t('hearing.cl.luure.text'),
-    refutedBy: ['spioon', 'andmeparing'], witnesses: ['kertu'], swing: 2,
+    refutedBy: ['spioon', 'kysitlusleht', 'andmeparing'], witnesses: ['kertu'], swing: 2,
     onRefuted: t('hearing.cl.luure.refuted'), onSilent: t('hearing.cl.luure.silent'),
   },
   {

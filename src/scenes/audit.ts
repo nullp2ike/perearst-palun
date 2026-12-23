@@ -1,8 +1,11 @@
 import { HAIR, patientSvg, SKIN } from '../art/patient';
+import { DAYS } from '../content/days';
 import { STAMP_LABEL } from '../content/reference';
 import type { Look } from '../content/types';
 import { t, type TKey } from '../i18n';
 import { applyAudit, AUDIT, AuditSession, bribePayback, type AuditResult, type Finding, type FindingOutcome } from '../rules/audit';
+import { checkEnding } from '../rules/economy';
+import { nurseAwayOn } from '../rules/nurse';
 import type { AuditAnswer, GameState } from '../state/gameState';
 import { el, esc, fmtMoney, growCard } from '../ui';
 import { growScene } from './hearing';
@@ -15,8 +18,8 @@ const INSPECTOR: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hal
  * laadimine ei laseks auditit korrata.
  */
 export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState) => void = () => {}): Promise<AuditResult> {
-  // Maie on ära (päevad 18–27, kui ta lahkus ja tagasi ei tulnud): kohvi toob asendusõde, kui üldse.
-  const maieAway = s.flags.includes('maie_lahkus') && !s.flags.includes('maie_tagasi');
+  // Maie on ära (lahkus või on täna haige): kohvi toob asendusõde, kui üldse.
+  const maieAway = nurseAwayOn(DAYS[Math.min(s.day, DAYS.length) - 1], s);
   const ses = new AuditSession(s);
   return new Promise((resolve) => {
     const scene = el(`
@@ -102,7 +105,7 @@ export function runAudit(root: HTMLElement, s: GameState, persist: (s: GameState
           ${!r.revoked && s.history.some((x) => x.bribe && !x.audited) ? `<p class="muted">${esc(t('audit.openBribes'))}</p>` : ''}
           <p>${esc(t(closing))}</p>
           ${r.revoked ? '' : `<p class="muted">${esc(t('audit.riskAfter', { n: s.auditRisk }))}</p>`}
-          <button class="btn btn-big au-continue">${esc(t(r.revoked ? 'audit.revokedContinue' : 'audit.continue'))}</button>
+          <button class="btn btn-big au-continue">${esc(t(checkEnding(s) || s.hearingEnding ? 'audit.revokedContinue' : 'audit.continue'))}</button>
         </div>`;
       scene.querySelector<HTMLButtonElement>('.au-continue')!.addEventListener('click', () => {
         scene.remove();

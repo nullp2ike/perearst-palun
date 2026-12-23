@@ -201,6 +201,7 @@ export const day11: DayContent = {
     },
     {
       id: 'd11-silver',
+      acute: true,
       name: 'Silver Laanemets',
       look: SILVER,
       wants: t('d11.silver.wants'),

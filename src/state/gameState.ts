@@ -66,8 +66,8 @@ export interface GameState {
   vaccineSick?: string;
   family: FamilyState;
   /** Uue aja saanud patsiendid: tulevad järgmisel tööpäeval esimesena (vt rules/reschedule.ts). */
-  /** `started`: visiit algas juba (arst lahkus kõne peale), saabumise mõju ja kink ei kordu. */
-  rebooked: { caseId: string; since: number; started?: true }[];
+  /** `started`: visiit algas juba (arst lahkus kõne peale), saabumise mõju ja kink ei kordu. `invited`: arst kutsus ta kirja peale. */
+  rebooked: { caseId: string; since: number; started?: true; invited?: true }[];
   /** Selle kuu kvaliteedinäitajad: kuu viimasel tööpäeval maksab Tervisekassa nende järgi kvaliteeditasu. */
   month: MonthStats;
   pendingEnding?: string;
@@ -184,7 +184,7 @@ export function applyEffects(s: GameState, e: Effects | undefined): void {
   if (e.listSize) s.listSize = Math.max(0, s.listSize + e.listSize);
   if (e.auditRisk) s.auditRisk = clamp(s.auditRisk + e.auditRisk, 0, 100);
   if (e.evidence) s.evidence += e.evidence;
-  if (e.allies) s.allies += e.allies;
+  if (e.allies) s.allies = Math.max(0, s.allies + e.allies);
   if (e.budget) s.budget += e.budget;
   if (e.trust) addTrust(s, e.trust);
   if (e.nurseWage) s.nurseWage = e.nurseWage;

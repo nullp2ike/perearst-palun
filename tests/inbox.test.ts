@@ -80,7 +80,7 @@ describe('arvutitöö (PADI postkast)', () => {
     expect(r.invited).toBe(true);
     expect(r.verdict.correct).toBe(true);
     expect(ses.result.invited).toBe(1);
-    expect(s.rebooked).toEqual([{ caseId: 'd19-kaspar', since: today.day }]);
+    expect(s.rebooked).toEqual([{ caseId: 'd19-kaspar', since: today.day, invited: true }]);
     const tomorrow = DAYS[DAYS.indexOf(today) + 1];
     const [back] = rebookedCases(s, tomorrow);
     expect(back.patient.remote).toBeUndefined();

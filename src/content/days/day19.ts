@@ -253,6 +253,7 @@ export const day19: DayContent = {
     },
     {
       id: 'd19-veiko',
+      acute: true,
       name: 'Veiko Kirsipuu',
       look: VEIKO,
       wants: t('d19.veiko.wants'),
@@ -328,6 +329,7 @@ export const day19: DayContent = {
     },
     {
       id: 'd19-viljar',
+      acute: true,
       name: 'Viljar Unt',
       look: VILJAR,
       wants: t('d19.viljar.wants'),

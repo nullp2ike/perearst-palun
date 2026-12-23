@@ -181,6 +181,7 @@ export const day27: DayContent = {
     },
     {
       id: 'd27-mairi',
+      acute: true,
       name: 'Mairi Kiviselg',
       look: MAIRI,
       wants: t('d27.mairi.wants'),

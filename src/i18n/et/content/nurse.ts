@@ -46,7 +46,7 @@ export const nurse = {
   'ode.invited': 'Selge, panen talle teie juurde aja.',
 
   // Sama inimene järgmisel päeval arsti juures.
-  'ode.line': 'Tere. Käisin eile õde Maie juures ja nüüd kutsusite teie ka. Kas midagi on valesti?',
+  'ode.line': 'Tere. Käisin alles õde Maie juures ja nüüd kutsusite teie ka. Kas midagi on valesti?',
   'ode.palavik.line': 'Tere. Maie pani mu teie juurde kirja, sest palavik ei tahtnud kuidagi alla minna. Täna on natuke parem.',
   'ode.koha.line': 'Tere. Maie ütles, et nii pikka köha kuulab arst ise ka. Öösel ajab see mu üles, päeval lihtsalt tüütab.',
   'ode.raginad.line': 'Tere. Maie kuulas mu kopse ja jäi järsku väga vaikseks. Köhides on paremalt poolt valus.',

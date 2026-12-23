@@ -16,6 +16,8 @@ export interface Collection {
   fates: string[];
   /** Mõni mäng jõudis kuu lõpuni ja vähemalt `ACCURATE` otsustest olid õiged. */
   accurate?: true;
+  /** Mõni mäng jõudis kuu lõpuni ja kuulamisele (ka siis, kui viimane audit võttis pärast seda loa). */
+  month?: true;
 }
 
 /** Lõpud, mida kogus loetakse. `jatkub` on ainult lühema demo lõpp (päris mängus järgneb kuulamine). */
@@ -31,6 +33,7 @@ export function loadCollection(): Collection {
       endings: Array.isArray(raw.endings) ? raw.endings.filter((x) => typeof x === 'string') : [],
       fates: Array.isArray(raw.fates) ? raw.fates.filter((x) => typeof x === 'string') : [],
       ...(raw.accurate === true ? { accurate: true as const } : {}),
+      ...(raw.month === true ? { month: true as const } : {}),
     };
   } catch {
     return { endings: [], fates: [] };
@@ -42,7 +45,7 @@ export function unlockedDoctors(c = loadCollection()): DoctorId[] {
   const seen = c.endings.map((id) => ENDINGS[id]).filter(Boolean);
   const open: Partial<Record<DoctorId, boolean>> = {
     keeled: seen.length > 0,
-    valve: seen.some((e) => !e.early),
+    valve: !!c.month || seen.some((e) => !e.early),
     audiitor: !!c.accurate,
     kohalik: seen.some((e) => e.good),
   };
@@ -56,17 +59,23 @@ export interface Found {
   doctors?: DoctorId[];
 }
 
-/** Mäng jõudis lõppu `id`: lõpp ja (kui arst jäi praksisesse) tegelaste saatused lähevad kogusse. Tagastab uued. */
-export function recordEnding(id: string, flags: string[], stats?: { correct: number; seen: number }): Found {
+/**
+ * Mäng jõudis lõppu `id`: lõpp ja (kui arst jäi praksisesse) tegelaste saatused lähevad kogusse. Tagastab uued.
+ * `heard`: kuulamine on peetud, seega kuu on läbi ka siis, kui viimane audit võttis arstilt loa.
+ */
+export function recordEnding(id: string, flags: string[], stats?: { correct: number; seen: number }, heard = false): Found {
   const c = loadCollection();
   const before = unlockedDoctors(c);
   const e = ENDINGS[id];
   const newEnding = !!e && COLLECTIBLE_ENDINGS.includes(id) && !c.endings.includes(id);
   if (newEnding) c.endings.push(id);
   let fates = 0;
+  if (e?.early && heard) c.month = true;
+  if (e && (heard || !e.early)) {
+    if (stats?.seen && stats.correct / stats.seen >= ACCURATE) c.accurate = true;
+  }
   // Varajase lõpu järel saatusi ei näidata (vt runEnding): neid ei loeta ka kogusse.
   if (e && !e.early) {
-    if (stats?.seen && stats.correct / stats.seen >= ACCURATE) c.accurate = true;
     for (const { fate, outcome } of resolveFates(flags)) {
       const k = fateKey(fate, outcome);
       if (!c.fates.includes(k)) {

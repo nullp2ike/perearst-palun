@@ -195,6 +195,6 @@ export const d23 = {
   'd23.birgit.lines.1.text': 'Ma ei suitseta ja pea ei valuta. Kas saate retsepti pikendada?',
   'd23.birgit.reply.kinnita': 'Aitäh! Pühendan teile lõputöö. Kui see kunagi valmib.',
   'd23.birgit.reply.keeldu': 'Kahju. Pean siis kaks tähtaega korraga jälgima.',
-  'd23.birgit.digilugu.0': 'Õde Maie: vererõhk 114/70, ei suitseta, migreeni ega tromboosi pole, ka peres mitte',
+  'd23.birgit.digilugu.0': 'Õde: vererõhk 114/70, ei suitseta, migreeni ega tromboosi pole, ka peres mitte',
   'd23.rules.4': 'Östrogeeniga rasestumisvastased tabletid: vererõhk korras ja riske pole → KINNITA. Kõrge vererõhk, varasem veresoonetromb, migreen auraga (siksakid, tuim käsi) või suitsetaja üle 35 → insuldi ja trombi oht: KEELDU.',
 };

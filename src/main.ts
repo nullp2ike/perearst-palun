@@ -11,6 +11,7 @@ import { runEnding, runTitle } from './scenes/title';
 import { recordEnding } from './collection';
 import { runAudit } from './scenes/audit';
 import { runHearing } from './scenes/hearing';
+import { difficultyOf } from './rules/difficulty';
 import { withDoctor } from './rules/doctors';
 import { needsAudit } from './rules/audit';
 import { HEARING_DAY } from './rules/hearing';
@@ -114,20 +115,24 @@ async function play(s: GameState, persist = true, collect = persist && !s.tester
     store(withEnding(s, end));
     endingMusic(end);
     // Lõpufilm üks kord: uuesti laadides tuleb kohe lõpukaart (filmi saab sealt uuesti vaadata).
-    const found = collect ? recordEnding(end, s.flags, s.stats) : undefined;
+    const found = collect ? recordEnding(end, s.flags, s.stats, !!s.hearingEnding) : undefined;
     if (!seen) await runEndingFilm(stage, end, s.flags);
     const back = await runEnding(stage, end, s, persist ? snapshotDays() : [], found);
     forget();
     // Mängija valis varasema päeva: mäng jätkub selle päeva hommikust.
     const restored = back ? restoreSnapshot(back.day) : null;
-    // Aeg sai otsa ja mängija valis rahuliku tempo: sama hommik, aeglasem kell.
-    if (restored && back?.calm) restored.difficulty = 'rahulik';
+    // Aeg sai otsa ja mängija valis rahuliku tempo: sama hommik, aeglasem kell. Varem valitud rahulik tempo jääb
+    // kehtima ka siis, kui ta läheb nüüd tagasi hommikusse, mis salvestati enne seda valikut.
+    if (restored && (back?.calm || difficultyOf(s) === 'rahulik')) restored.difficulty = 'rahulik';
     if (restored) {
       store(restored);
       return play(restored, persist, collect);
     }
   };
-  if (s.shownEnding) return finish(s.shownEnding, true);
+  if (s.shownEnding) {
+    s.day = Math.min(s.day, DAYS.length); // pärast kuulamist on salvestuses päev 31
+    return finish(s.shownEnding, true);
+  }
   while (s.day <= DAYS.length) {
     const day = DAYS[s.day - 1];
     // Lõpetatud päev, mille õhtu jäi pooleli (leht laeti õhtuekraanil uuesti): päeva ei mängita uuesti.

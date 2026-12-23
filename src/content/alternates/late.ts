@@ -350,7 +350,7 @@ export const LATE: Record<number, PatientCase[]> = {
       documents: [
         idCard({ name: 'Anette Kivilo', sex: 'N', born: '1987-12-12', expires: '12.12.2030', photo: photoOf(ANETTE) }),
         rxRequest('Anette Kivilo', t('a25.anette.drug'), t('a25.anette.reason')),
-        { kind: 'muu', title: t('d25.maarja.documents.2.title'), fields: [{ label: t('d25.maarja.documents.2.fields.0.label'), value: 'Anette Kivilo', fact: 'avaldus.nimi' }, { label: t('d25.maarja.documents.2.fields.1.label'), value: makeIdCode('N', '1987-12-12', 271), fact: 'avaldus.kood' }, { label: t('d25.maarja.documents.2.fields.2.label'), value: t('d25.maarja.documents.2.fields.2.value'), fact: 'nimistu.arst' }, { label: t('d25.maarja.documents.2.fields.3.label'), value: '14.12.2026' }] },
+        { kind: 'muu', title: t('d25.maarja.documents.2.title'), fields: [{ label: t('d25.maarja.documents.2.fields.0.label'), value: 'Anette Kivilo', fact: 'avaldus.nimi' }, { label: t('d25.maarja.documents.2.fields.1.label'), value: makeIdCode('N', '1987-12-12', 271), fact: 'avaldus.kood' }, { label: t('d25.maarja.documents.2.fields.2.label'), value: t('d25.maarja.documents.2.fields.2.value'), fact: 'nimistu.arst' }, { label: t('d25.maarja.documents.2.fields.3.label'), value: '06.01.2027' }] },
       ],
       exam: {
         kraadiklaas: { result: t('a25.anette.exam.kraadiklaas.result'), fact: 'exam.temp' },
@@ -404,7 +404,7 @@ export const LATE: Record<number, PatientCase[]> = {
   27: [
     {
       id: 'alt27-liisa',
-      alternateOf: 'd27-raimo',
+      alternateOf: 'd27-anneli',
       name: 'Marika Pärnoja',
       look: LIISA,
       wants: t('a27.liisa.wants'),

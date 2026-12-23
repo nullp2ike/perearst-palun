@@ -182,6 +182,7 @@ export const day23: DayContent = {
     },
     {
       id: 'd23-onne',
+      acute: true,
       name: 'Õnne Viirmaa',
       look: ONNE,
       wants: t('d23.onne.wants'),

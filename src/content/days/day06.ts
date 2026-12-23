@@ -166,7 +166,7 @@ export const day06: DayContent = {
       documents: [
         idCard({ name: 'Tiiu Mänd', sex: 'N', born: '1971-08-19', expires: '03.02.2030', photo: photoOf(TIIU) }),
         referralRequest('Tiiu Mänd', t('d6.tiiu.documents.1.to'), t('d6.tiiu.documents.1.reason')),
-        megaNote(t('d6.tiiu.documents.2.title'), [{ label: t('d6.tiiu.documents.2.extra.0.label'), value: t('d6.tiiu.documents.2.extra.0.value') }, { label: t('d6.tiiu.documents.2.extra.1.label'), value: t('d6.tiiu.documents.2.extra.1.value') }, { label: t('d6.tiiu.documents.2.extra.2.label'), value: t('d6.tiiu.documents.2.extra.2.value') }, { label: t('d6.tiiu.documents.2.extra.3.label'), value: t('d6.tiiu.documents.2.extra.3.value') }]),
+        megaNote(t('d6.tiiu.documents.2.title'), [{ label: t('d6.tiiu.documents.2.extra.0.label'), value: t('d6.tiiu.documents.2.extra.0.value') }, { label: t('d6.tiiu.documents.2.extra.1.label'), value: t('d6.tiiu.documents.2.extra.1.value') }, { label: t('d6.tiiu.documents.2.extra.2.label'), value: t('d6.tiiu.documents.2.extra.2.value') }, { label: t('d6.tiiu.documents.2.extra.3.label'), value: t('d6.tiiu.documents.2.extra.3.value') }], 'sudapakett'),
       ],
       digilugu: [
         { date: '2025-04-02', text: t('d6.tiiu.digilugu.0.text') },

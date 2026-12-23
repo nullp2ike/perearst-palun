@@ -166,6 +166,7 @@ export const day18: DayContent = {
     },
     {
       id: 'd18-emma',
+      acute: true,
       name: 'Emma Randmaa',
       look: EMMA,
       companion: t('d18.emma.companion'),

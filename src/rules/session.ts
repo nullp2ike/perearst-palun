@@ -198,7 +198,7 @@ export class DaySession {
   /** Uue ajaga tagasi tulnud patsiendid: juhtumi id → esimene ootepäev ja kas mure oli äge tema esimesel päeval. */
   /** Millal lõppes viimane töö (otsus või kõne): selle järgi arvestatakse, millal arst koju sai. */
   private workedUntil = 0;
-  private readonly waiting = new Map<string, { since: number; acute: boolean; started: boolean }>();
+  private readonly waiting = new Map<string, { since: number; acute: boolean; started: boolean; invited: boolean }>();
   private readonly doneCalls = new Set<PhoneCall>();
   /** Kellele arst täna ise helistas (igaühele üks kord päevas; patsiendile üks kõne päevas). */
   private readonly calledOut = new Set<OutCallTo>();
@@ -296,7 +296,7 @@ export class DaySession {
       this.result.left++;
       this.result.log.push(t('reschedule.gaveUpLog', { name: b.patient.name }));
     }
-    for (const b of back) this.waiting.set(b.patient.id, { since: b.since, acute: isAcute(b.original, DAYS.find((d) => d.day === b.since)?.date ?? day.date), started: b.started });
+    for (const b of back) this.waiting.set(b.patient.id, { since: b.since, acute: isAcute(b.original, DAYS.find((d) => d.day === b.since)?.date ?? day.date), started: b.started, invited: b.invited });
     const visits = today.filter((p) => !p.walkIn && !p.remote);
     // Tuttav, kes eelmist korda mäletab: mõnel päeval kindla ajaga, muidu esimesele vabale ajale (rahulikus tempos ka).
     const known = returningCaller(day, s, [...today, ...back.map((b) => b.patient)]);
@@ -944,6 +944,12 @@ export class DaySession {
   }
 
   /** Sama tõend (sama `evidenceId`, nt mitu MegaÄpi väljatrükki) läheb kausta üks kord. */
+  /** Ta jäi eelmisel tööpäeval ootama (mitte: arst kutsus ta ise kirja peale siia). */
+  leftWaiting(p: PatientCase): boolean {
+    const w = this.waiting.get(p.id);
+    return !!w && !w.invited;
+  }
+
   hasEvidence(evidenceId?: string): boolean {
     return !!evidenceId && this.s.flags.includes(`toend:${evidenceId}`);
   }
@@ -971,7 +977,7 @@ export class DaySession {
 
   /** Tänane lisakõne (paarispäevadel): keegi, kellega tuleb midagi otsustada. */
   get extraCall(): ExtraCall | undefined {
-    return todaysExtraCall(this.day.day, this.s.seed);
+    return todaysExtraCall(this.day.day, this.s.seed, this.nurseAway);
   }
 
   /** Kuupäevakõnede numbrid täna: ka see, kellega on täna juba räägitud. */
@@ -1222,7 +1228,7 @@ export class DaySession {
    * See ei ole viga, aga võtab homme vastuvõtuaega.
    */
   private invite(message: PatientCase): DecideResult {
-    this.s.rebooked.push({ caseId: message.id, since: this.day.day });
+    this.s.rebooked.push({ caseId: message.id, since: this.day.day, invited: true });
     this.result.invited = (this.result.invited ?? 0) + 1;
     // Ka kutsumine on töö: pärast nelja vastatud kiri hoiab arsti tööl.
     this.workedUntil = this.minute;

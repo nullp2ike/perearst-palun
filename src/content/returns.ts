@@ -21,16 +21,18 @@ interface Return {
   /** Digiloo sissekanne esimesest visiidist. */
   record?: { date: string; fact: string };
   pale?: true;
+  /** Palavikku pole, aga ta peab saama abi samal päeval (või, `false`, võib oodata). */
+  acute?: boolean;
 }
 
 export const RETURNS: Return[] = [
   { key: 'rein', of: 'd4-rein', after: ['kinnita', 'keeldu'], day: 7, correct: 'saatekiri', diagnosis: 'kopsupoletik', exam: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel'], request: 'ravim', pale: true },
-  { key: 'moonika', of: 'd10-moonika', after: ['saatekiri'], day: 13, correct: 'keeldu', exam: ['kraadiklaas', 'stetoskoop', 'vererohk', 'nagemine'], request: 'saatekiri', record: { date: '2026-12-30', fact: 'dl.mrt' } },
+  { key: 'moonika', of: 'd10-moonika', after: ['saatekiri'], day: 13, correct: 'keeldu', exam: ['kraadiklaas', 'stetoskoop', 'vererohk', 'nagemine'], request: 'saatekiri', record: { date: '2027-01-05', fact: 'dl.mrt' }, acute: false },
   { key: 'silver', of: 'd11-silver', after: ['kinnita'], day: 15, correct: 'saatekiri', diagnosis: 'pohjus_tundmatu', referral: 'uuring', exam: ['kraadiklaas', 'stetoskoop', 'vererohk', 'spaatel'], request: 'ravim' },
   { key: 'tiina', of: 'd16-tiina', after: ['keeldu'], day: 19, correct: 'kiirabi', diagnosis: 'pohjus_tundmatu', exam: ['kraadiklaas', 'stetoskoop', 'spaatel'], request: 'ravim', pale: true },
-  { key: 'koit', of: 'd17-koit', after: ['kinnita'], day: 20, correct: 'saatekiri', diagnosis: 'pohjus_tundmatu', referral: 'eriarst', exam: ['kraadiklaas', 'stetoskoop', 'vererohk'], request: 'ravim', record: { date: '2027-01-12', fact: 'dl.retsept' } },
+  { key: 'koit', of: 'd17-koit', after: ['kinnita'], day: 20, correct: 'saatekiri', diagnosis: 'pohjus_tundmatu', referral: 'eriarst', exam: ['kraadiklaas', 'stetoskoop', 'vererohk'], request: 'ravim', record: { date: '2027-01-12', fact: 'dl.retsept' }, acute: true },
   { key: 'uno', of: 'd21-uno', after: ['kinnita', 'keeldu'], day: 24, correct: 'kiirabi', diagnosis: 'pohjus_tundmatu', exam: ['kraadiklaas', 'stetoskoop', 'vererohk', 'pulsoks'], request: 'ravim', record: { date: '2027-01-14', fact: 'dl.hb' }, pale: true },
-  { key: 'urmet', of: 'd22-urmet', after: ['kinnita'], day: 25, correct: 'keeldu', exam: ['kraadiklaas', 'stetoskoop', 'spaatel', 'pulsoks'], request: 'ravim' },
+  { key: 'urmet', of: 'd22-urmet', after: ['kinnita'], day: 25, correct: 'keeldu', exam: ['kraadiklaas', 'stetoskoop', 'spaatel', 'pulsoks'], request: 'ravim', acute: true },
   { key: 'helmut', of: 'd24-helmut', after: ['keeldu'], day: 27, correct: 'kiirabi', diagnosis: 'pohjus_tundmatu', exam: ['kraadiklaas', 'stetoskoop', 'vererohk', 'pulsoks'], request: 'ravim', pale: true },
 ];
 
@@ -46,6 +48,7 @@ function returnCase(r: Return, first: PatientCase): PatientCase {
     name: first.name,
     look: { ...first.look, pale: r.pale },
     recurring: true,
+    ...(r.acute === undefined ? {} : { acute: r.acute }),
     ifFlag: returnFlag(r),
     lines: [{ text: x('line.0') }, { text: x('line.1') }],
     wants: x('wants'),

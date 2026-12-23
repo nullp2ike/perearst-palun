@@ -10,6 +10,10 @@ export const en: Record<keyof typeof source, string> = {
   'hearing.ev.apteek.desc': 'A memo photographed in the stockroom: doctors must steer prescriptions to the chain’s pharmacy, for a €2 bonus per prescription.',
   'hearing.ev.kuusk.title': 'Dr Kuusk’s testimony',
   'hearing.ev.kuusk.desc': 'The former family doctor: MegaClinic bought the lease on the premises, raised the rent and offered money for silence.',
+  'hearing.ev.sudapakett.title': 'A “yearly inspection” for the heart',
+  'hearing.ev.sudapakett.desc': 'Tiiu Mänd’s Christmas package: a cardiologist, a stress test and an ultrasound for someone with no complaints. €0 with a referral, because the Health Insurance Fund pays. €389 without one.',
+  'hearing.ev.kysitlusleht.title': 'The “quality study” data request',
+  'hearing.ev.kysitlusleht.desc': 'The paper Villem brought: an “anonymous” study that wanted patients’ names, diagnoses and contact details. A week before the branch opened.',
   'hearing.ev.spioon.title': 'Villem’s “market research”',
   'hearing.ev.spioon.desc': 'A stranger posing as a “patient” asked in your office about the size of your patient list and your income. Maie recognised Villem from Dr Kuusk’s days.',
   // Witnesses

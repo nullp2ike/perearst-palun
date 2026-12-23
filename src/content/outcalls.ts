@@ -41,19 +41,28 @@ export interface ExtraCall {
   options: { label: string; reply: string; min: number; effects: Effects; promise?: PromiseId }[];
 }
 
-export const extraCall = (id: ExtraCallId): ExtraCall => ({
-  id,
-  who: t(`eri.${id}.who`),
-  text: t(`eri.${id}.text`),
-  options: ([0, 1] as const).map((i) => ({ ...EXTRA_CALLS[id][i], label: t(`eri.${id}.${i}.label`), reply: t(`eri.${id}.${i}.reply`) })),
-});
+/** `maieAway`: Maie on haige või lahkunud. Siis teeb asja ära asendusõde ja Maie usaldus ei muutu. */
+export function extraCall(id: ExtraCallId, maieAway = false): ExtraCall {
+  // `Ode` lause alguses, `ode` lause sees.
+  const who = maieAway ? { Ode: t('eri.asendusode.algus'), ode: t('eri.asendusode.sees') } : { Ode: 'Maie', ode: 'Maie' };
+  return {
+    id,
+    who: t(`eri.${id}.who`),
+    text: t(`eri.${id}.text`),
+    options: ([0, 1] as const).map((i) => {
+      const o: ExtraOption = EXTRA_CALLS[id][i];
+      const { trust, ...rest } = o.effects;
+      return { ...o, effects: maieAway ? rest : o.effects, label: t(`eri.${id}.${i}.label`, who), reply: t(`eri.${id}.${i}.reply`, who) };
+    }),
+  };
+}
 
 const EVENING_DATES: ExtraCallId[] = ['juuksur', 'raamatukogu'];
 /** Paarispäevad pärast 11. päeva, mil võib olla õhtune vastuvõtt (teisipäev, neljapäev). Vt `EVENING` (rules/evening.ts). */
 export const CLINIC_DAYS: ReadonlySet<number> = new Set([12, 14, 22, 24]);
 
 /** Paarispäevade lisakõne: igas mängus oma järjekord, mängu jooksul ei kordu keegi. */
-export function todaysExtraCall(day: number, seed = 0): ExtraCall | undefined {
+export function todaysExtraCall(day: number, seed = 0, maieAway = false): ExtraCall | undefined {
   if (day % 2) return undefined;
   const order = [...EXTRA_CALL_IDS].sort((a, b) => hash(`eri:${seed}:${a}`) - hash(`eri:${seed}:${b}`));
   // Viimasel päeval lubadusi ei anta: pärastlõunal on kuulamine, õhtu tuleb alles pärast seda.
@@ -66,7 +75,7 @@ export function todaysExtraCall(day: number, seed = 0): ExtraCall | undefined {
     const swap = order.findIndex((x, i) => !CLINIC_DAYS.has(2 * i + 2) && !EVENING_DATES.includes(x) && i < order.length - 1);
     [order[at], order[swap]] = [order[swap], order[at]];
   }
-  return extraCall(order[(day / 2 - 1) % order.length]);
+  return extraCall(order[(day / 2 - 1) % order.length], maieAway);
 }
 
 /** Kes on täna kodus telefoni juures: paarituil päevil Kai, paarispäevil Mia; kui kodus on mure, siis ka see, kelle mure on. */

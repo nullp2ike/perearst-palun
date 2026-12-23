@@ -88,6 +88,7 @@ export const day15: DayContent = {
     },
     {
       id: 'd15-ragnar',
+      acute: true,
       name: 'Ragnar Toome',
       look: RAGNAR,
       wants: t('d15.ragnar.wants'),

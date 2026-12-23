@@ -77,6 +77,6 @@ export const en: Record<keyof typeof source, string> = {
   'triin.d23.reply.kinnita': 'Thank you. Five days. I can’t remember when I last had five days.',
   'triin.d23.reply.keeldu': 'Right. Back I go, then. With flu. Like everyone else.',
   'triin.note_puhkab': 'Triin sent a photo: a blanket, a cup of tea and an inhaler on the bedside table. “Day one of five. Nobody’s calling. It’s strange.”',
-  'triin.fate4': 'Triin Laur spoke at the Riigikogu under her own name. Her boring sweater made the front page of every news site. The Nurses’ Union elected her as its chair. She now works at your practice three days a week and says the thermos in the waiting room is the best perk she’s ever had.',
+  'triin.fate4': 'Triin Laur came to the Riigikogu and told the reporters, under her own name, what it’s like to work for the chain. Her boring sweater made the front page of every news site. The Nurses’ Union elected her as its chair. She now works at your practice three days a week and says the thermos in the waiting room is the best perk she’s ever had.',
   'triin.fate5': 'Triin didn’t come to the Riigikogu. She sent Kertu a letter that nobody published. In spring she moved to Finland, where a sick day isn’t a minus point. She sends a postcard now and then.',
 };

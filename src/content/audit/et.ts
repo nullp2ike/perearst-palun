@@ -33,7 +33,7 @@ export const et = {
   'audit.payback': 'Kingi väärtus {n} € tuleb trahvile lisaks tagasi maksta.',
   'audit.warning': 'Said altkäemaksu eest hoiatuse: järgmine leitud kink on raske rikkumine ({n} punkti).',
   'audit.openBribes': 'Kaja ei jõudnud seekord kõigi kingitusteni. Need jäävad kausta järgmiseks korraks.',
-  'audit.repeat': 'See on juba teine audit — piir on madalam.',
+  'audit.repeat': 'See pole esimene audit — piir on madalam.',
   'audit.riskAfter': 'Auditirisk langeb {n}-ni.',
   'audit.clean': '„Kõik korras. Ma kirjutan, et teil oli lihtsalt raske nädal." Kaja jätab tassi lauale ja lahkub.',
   'audit.withFines': '„Trahvid tulevad e-postiga. Järgmine kord dokumenteerige paremini."',

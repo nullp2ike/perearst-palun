@@ -681,7 +681,7 @@ export const ui = {
   'flagNote.kertu_toetatud': 'Kertu saatis sõnumi: „Toimetaja ütles, et kui keegi on valmis oma nimega rääkima, siis me ei tõmba lugu tagasi. Aitäh."',
   'flagNote.kiirretsept_teatatud': 'Terviseamet vastas Seltsi pöördumisele: „KiirRetsepti kontrollitakse." MegaKliinik muutis funktsiooni nime. Nüüd on see „KiirNõuanne".',
   'flagNote.maie_palk': 'Maie täidab termose ja ütleb, et uus palk on „peaaegu viisakas". Ta laulab kartoteegi juures. Ta ei ole kolmkümmend aastat laulnud.',
-  'flagNote.maie_lahkus': 'Asendusõde ei tea patsientide nimesid. Ta ei tea, et Asta toob mune ja et Hilda tahab istuda akna all. Sa tead. Ja sa väsid.',
+  'flagNote.maie_lahkus': 'Asendusõde ei tea patsientide nimesid. Ta ei tea, et Asta toob mune, ega seda, kes tahab istuda akna all. Sa tead. Ja sa väsid.',
   'flagNote.triin_kaitse': 'Triin saatis Seltsi juristile kõik, mis tal on. Jurist helistas sulle: „Kui see kohtusse läheb, on see hea kohtuasi. Kui ei lähe, on see veel parem kuulamine."',
   'flagNote.triin_appi': 'Triin istub ootesaali ukse juures, kraadiklaasid taskus. Ta saadab kerged juhud koju ja rasked otse sinu juurde. Sul on üks mure vähem.',
   'flagNote.oie_paastetud': 'Õie Allik on haiglas, hapnikuga, aga elus. Naaber helistas ja ütles, et Õie on pahane, et teda „sõrmeasja pärast" haiglasse viidi. See on hea märk.',

@@ -196,6 +196,6 @@ export const d23: Record<keyof typeof source, string> = {
   'd23.birgit.lines.1.text': 'I don’t smoke or get headaches. Can you renew the prescription?',
   'd23.birgit.reply.kinnita': 'Thank you! I’ll dedicate my thesis to you. If I ever finish it.',
   'd23.birgit.reply.keeldu': 'Pity. Now I’ve got two due dates to worry about.',
-  'd23.birgit.digilugu.0': 'Nurse Maie: blood pressure 114/70, non-smoker, no migraine or blood clots, none in the family',
+  'd23.birgit.digilugu.0': 'Nurse: blood pressure 114/70, non-smoker, no migraine or blood clots, none in the family',
   'd23.rules.4': 'Contraceptive pill with oestrogen: normal blood pressure and no risks → APPROVE. High blood pressure, an earlier blood clot, migraine with aura (zigzags, numb hand) or a smoker over 35 → risk of a stroke or a clot: REFUSE.',
 };

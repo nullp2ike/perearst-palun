@@ -45,7 +45,7 @@ export const nurse: Record<keyof typeof source, string> = {
   'ode.referred': 'An X-ray. Right, I’ll send them straight away.',
   'ode.invited': 'Right, I’ll book them in with you.',
 
-  'ode.line': 'Hello. I saw Nurse Maie yesterday, and now you’ve asked me in as well. Is something wrong?',
+  'ode.line': 'Hello. I’ve only just been to see Nurse Maie, and now you’ve asked me in as well. Is something wrong?',
   'ode.palavik.line': 'Hello. Maie booked me in with you because the fever just wouldn’t come down. It’s a bit better today.',
   'ode.koha.line': 'Hello. Maie said that when a cough goes on this long, the doctor should have a listen too. It wakes me at night. In the daytime it’s just a nuisance.',
   'ode.raginad.line': 'Hello. Maie listened to my lungs and suddenly went very quiet. It hurts on the right side when I cough.',

@@ -78,7 +78,7 @@ export const en: Record<keyof typeof source, string> = {
   'tanel.call_d27.opt1_label': '“Don’t sign anything. Get a lawyer first.”',
   'tanel.call_d27.opt1_reply': 'A lawyer… Yes. They’ve already sent me some confidentiality agreement. I won’t sign it.',
   'tanel.call_d27.ignore': 'Voicemail: “It’s Tanel. I was thinking… Never mind. Have a good day.”',
-  'tanel.fate.tunnistab': 'Tanel spoke at the hearing for four minutes — exactly as long as the work instructions allowed per patient. The room went quiet. In autumn he started nursing school: “I want to be able to look for myself.”',
+  'tanel.fate.tunnistab': 'Tanel came to the hearing and talked to the reporters for four minutes — exactly as long as the work instructions allowed per patient. Nobody interrupted. In autumn he started nursing school: “I want to be able to look for myself.”',
   'tanel.fate.siret_ravita': 'Two days later Siret Ojamaa was taken to intensive care by ambulance. She survived. Her hospital discharge summary contains the line: “Previously assessed as viral infection (AI)”. Tanel left MegaClinic and doesn’t answer his phone.',
   'tanel.fate.hoiatatud': 'At MegaClinic, Tanel started sending every doubtful case to a doctor. His 4-minute average rose to 11 minutes and he was fired. He said it was the best thing that ever happened to him.',
   'tanel.fate.usub': 'Over the next month Tanel approved 2,300 AI decisions. He didn’t check a single one himself. MegaClinic named him “Employee of the Month”.',

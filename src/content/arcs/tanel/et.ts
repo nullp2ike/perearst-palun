@@ -77,7 +77,7 @@ export const et = {
   'tanel.call_d27.opt1_label': '„Ärge allkirjastage midagi. Võtke enne jurist."',
   'tanel.call_d27.opt1_reply': 'Jurist… Jah. Mulle saadeti juba mingi konfidentsiaalsusleping. Ma ei allkirjasta.',
   'tanel.call_d27.ignore': 'Kõnepost: „Tanel siin. Ma mõtlesin, et… Ei midagi. Head päeva."',
-  'tanel.fate.tunnistab': 'Tanel rääkis kuulamisel neli minutit — täpselt nii kaua, kui tööjuhend ühele patsiendile lubas. Saal vaikis. Sügisel alustas ta õeõppega: „Ma tahan osata ise vaadata."',
+  'tanel.fate.tunnistab': 'Tanel tuli kuulamisele ja rääkis ajakirjanikele neli minutit — täpselt nii kaua, kui tööjuhend ühele patsiendile lubas. Keegi ei seganud vahele. Sügisel alustas ta õeõppega: „Ma tahan osata ise vaadata."',
   'tanel.fate.siret_ravita': 'Siret Ojamaa viidi kaks päeva hiljem kiirabiga intensiivi. Ta jäi ellu. Haigla epikriisis on lause: „Varem hinnatud viirusinfektsiooniks (TI)". Tanel lahkus MegaKliinikust ega vasta telefonile.',
   'tanel.fate.hoiatatud': 'Tanel hakkas MegaKliinikus iga kahtlase juhtumi arsti juurde saatma. Tema 4-minutiline keskmine tõusis 11 minutini ja ta vallandati. Ta ütles, et see oli parim asi, mis temaga juhtunud on.',
   'tanel.fate.usub': 'Tanel kinnitas järgmise kuu jooksul 2300 TI otsust. Ühtki ta ise üle ei vaadanud. MegaKliinik nimetas ta „kuu töötajaks".',

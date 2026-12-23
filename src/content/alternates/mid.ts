@@ -41,7 +41,7 @@ export const MID: Record<number, PatientCase[]> = {
       ],
       digilugu: [
         { date: '2026-12-22', text: t('a11.merilin.digilugu.0.text') },
-        { date: '2027-01-02', text: t('a11.merilin.digilugu.1.text'), fact: 'dl.nimistu' },
+        { date: '2027-01-04', text: t('a11.merilin.digilugu.1.text'), fact: 'dl.nimistu' },
       ],
       exam: {
         kraadiklaas: { result: t('a11.merilin.exam.kraadiklaas.result'), fact: 'exam.temp' },
@@ -62,6 +62,7 @@ export const MID: Record<number, PatientCase[]> = {
   12: [
     {
       id: 'alt12-agu',
+      acute: true,
       alternateOf: 'd12-leili',
       name: 'Agu Kaarna',
       look: AGU,
@@ -133,6 +134,7 @@ export const MID: Record<number, PatientCase[]> = {
     },
     {
       id: 'alt13-rait',
+      acute: true,
       alternateOf: 'd13-viive',
       name: 'Rait Ristikivi',
       look: RAIT,
@@ -238,6 +240,7 @@ export const MID: Record<number, PatientCase[]> = {
     },
     {
       id: 'alt16-triinu',
+      acute: true,
       alternateOf: 'd16-arvi',
       name: 'Triinu Soomets',
       look: TRIINU,
@@ -273,6 +276,7 @@ export const MID: Record<number, PatientCase[]> = {
     },
     {
       id: 'alt16-leida',
+      acute: true,
       alternateOf: 'd16-arvi',
       name: 'Leida Paluoja',
       look: LEIDA,
@@ -304,6 +308,7 @@ export const MID: Record<number, PatientCase[]> = {
     },
     {
       id: 'alt16-getriin',
+      acute: true,
       alternateOf: 'd16-arvi',
       name: 'Getriin Lindaru',
       look: GETRIIN,

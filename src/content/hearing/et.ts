@@ -9,6 +9,10 @@ export const et = {
   'hearing.ev.apteek.desc': 'Laost pildistatud memo: arstid peavad suunama retseptid keti apteeki, boonus 2 € retsepti kohta.',
   'hearing.ev.kuusk.title': 'Dr. Kuuse tunnistus',
   'hearing.ev.kuusk.desc': 'Endine perearst: MegaKliinik ostis ruumide üürilepingu, tõstis üüri ja pakkus raha vaikimise eest.',
+  'hearing.ev.sudapakett.title': 'Südame „tehnoülevaatus"',
+  'hearing.ev.sudapakett.desc': 'Tiiu Männi jõulupakett: kardioloog, koormustest ja ultraheli kaebusteta inimesele. Saatekirjaga 0 €, sest maksab Tervisekassa. Ilma saatekirjata 389 €.',
+  'hearing.ev.kysitlusleht.title': '„Kvaliteediuuringu" päring',
+  'hearing.ev.kysitlusleht.desc': 'Villemi toodud paber: „anonüümse" uuringu jaoks taheti patsientide nimesid, diagnoose ja kontakte. Nädal enne filiaali avamist.',
   'hearing.ev.spioon.title': 'Villemi „turu-uuring"',
   'hearing.ev.spioon.desc': 'Võõras „patsient" küsis kabinetis nimistu suurust ja sissetulekut. Maie mäletas teda dr. Kuuse juurest.',
   // Tunnistajad

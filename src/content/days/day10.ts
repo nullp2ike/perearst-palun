@@ -95,7 +95,7 @@ export const day10: DayContent = {
       ],
       documents: [
         idCard({ name: 'Villem Kask', sex: 'M', born: '1985-05-05', expires: '01.01.2031', photo: photoOf(VILLEM) }),
-        megaNote(t('d10.villem.documents.1.title'), [{ label: t('d10.villem.documents.1.extra.0.label'), value: t('d10.villem.documents.1.extra.0.value') }, { label: t('d10.villem.documents.1.extra.1.label'), value: t('d10.villem.documents.1.extra.1.value') }, { label: t('d10.villem.documents.1.extra.2.label'), value: t('d10.villem.documents.1.extra.2.value') }, { label: t('d10.villem.documents.1.extra.3.label'), value: t('d10.villem.documents.1.extra.3.value') }]),
+        megaNote(t('d10.villem.documents.1.title'), [{ label: t('d10.villem.documents.1.extra.0.label'), value: t('d10.villem.documents.1.extra.0.value') }, { label: t('d10.villem.documents.1.extra.1.label'), value: t('d10.villem.documents.1.extra.1.value') }, { label: t('d10.villem.documents.1.extra.2.label'), value: t('d10.villem.documents.1.extra.2.value') }, { label: t('d10.villem.documents.1.extra.3.label'), value: t('d10.villem.documents.1.extra.3.value') }], 'kysitlusleht'),
       ],
       correct: ['keeldu'],
       followUps: [

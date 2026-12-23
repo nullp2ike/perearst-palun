@@ -88,10 +88,12 @@ export const HEARING_FAR = 12;
 /** `papers`: samuti kaugel, aga liitlasi on ja puudu on tõendid („pole kedagi rääkimas" oleks vale). */
 export type HearingOutlook = 'far' | 'papers' | 'close' | 'ahead';
 const ENOUGH_ALLIES = 3;
+/** Kaustas on midagi: kopeeritud paber või tõend, mille andis kõne, õhtu või audit. */
+const hasPapers = (s: GameState) => s.evidence > 0 || EVIDENCE.some((e) => s.flags.includes(e.from));
 
 /** Kuidas kuulamine selle õhtu seisuga paistab, kui täna on vahekokkuvõtte päev; muidu undefined. */
 export function hearingOutlook(day: number, s: GameState): HearingOutlook | undefined {
   if (!HEARING_CHECKPOINTS.includes(day)) return undefined;
   const votes = forecastVote(s).against;
-  return votes >= VOTE.majority ? 'ahead' : votes >= VOTE.majority - HEARING_FAR ? 'close' : !s.evidence && s.allies >= ENOUGH_ALLIES ? 'papers' : 'far';
+  return votes >= VOTE.majority ? 'ahead' : votes >= VOTE.majority - HEARING_FAR ? 'close' : !hasPapers(s) && s.allies >= ENOUGH_ALLIES ? 'papers' : 'far';
 }

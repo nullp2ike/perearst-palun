@@ -177,6 +177,7 @@ export const day29: DayContent = {
     },
     {
       id: 'd29-silja',
+      acute: true,
       name: 'Silja Sokk',
       look: SILJA,
       wants: t('d29.silja.wants'),

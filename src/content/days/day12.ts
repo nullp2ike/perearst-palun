@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, megaNote, photoOf, rxRenewal, rxRequest, sickNote } from '../helpers';
+import { idCard, photoOf, rxRenewal, rxRequest, sickNote } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D11 } from './day11';
 
@@ -94,6 +94,7 @@ export const day12: DayContent = {
     },
     {
       id: 'd12-leili',
+      acute: true,
       name: 'Leili Allikmaa',
       look: LEILI,
       wants: t('d12.leili.wants'),
@@ -274,7 +275,8 @@ export const day12: DayContent = {
       documents: [
         idCard({ name: 'Tarmo Kask', sex: 'M', born: '1970-11-27', expires: '13.03.2030', photo: photoOf(TARMO) }),
         { kind: 'avaldus', title: t('d12.tarmo.documents.1.title'), fields: [{ label: t('d12.tarmo.documents.1.fields.0.label'), value: t('d12.tarmo.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d12.tarmo.documents.1.fields.1.label'), value: t('d12.tarmo.documents.1.fields.1.value') }, { label: t('d12.tarmo.documents.1.fields.2.label'), value: t('d12.tarmo.documents.1.fields.2.value'), fact: 'avaldus.tasu' }] },
-        megaNote(t('d12.tarmo.documents.2.title'), [{ label: t('d12.tarmo.documents.2.extra.0.label'), value: t('d12.tarmo.documents.2.extra.0.value') }, { label: t('d12.tarmo.documents.2.extra.1.label'), value: t('d12.tarmo.documents.2.extra.1.value') }, { label: t('d12.tarmo.documents.2.extra.2.label'), value: t('d12.tarmo.documents.2.extra.2.value') }]),
+        // Reklaam, mitte tõend: Tarmo ootab vaba aega ega pruugi arsti juurde jõudagi.
+        { kind: 'kliinik', title: t('doc.megaTitle', { title: t('d12.tarmo.documents.2.title') }), fields: [{ label: t('d12.tarmo.documents.2.extra.0.label'), value: t('d12.tarmo.documents.2.extra.0.value') }, { label: t('d12.tarmo.documents.2.extra.1.label'), value: t('d12.tarmo.documents.2.extra.1.value') }, { label: t('d12.tarmo.documents.2.extra.2.label'), value: t('d12.tarmo.documents.2.extra.2.value') }] },
       ],
       digilugu: [
         { date: '2025-02-14', text: t('d12.tarmo.digilugu.0.text') },

@@ -162,7 +162,7 @@ export const FOREIGN: Record<number, PatientCase[]> = {
   16: [
     {
       id: 'alt16-nasreen',
-      alternateOf: 'd16-rando',
+      alternateOf: 'd16-kerli',
       name: 'Nasreen Akhtar',
       look: NASREEN,
       language: 'urdu',

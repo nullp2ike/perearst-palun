@@ -155,6 +155,7 @@ export const day21: DayContent = {
     },
     {
       id: 'd21-uno',
+      acute: true,
       name: 'Uno Kruusmaa',
       look: UNO,
       wants: t('d21.uno.wants'),

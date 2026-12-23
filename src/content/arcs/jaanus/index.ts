@@ -113,7 +113,7 @@ export const jaanus: Arc = {
       wrongReason: t('jaanus.d4_a.wrong'),
       onWrong: { auditRisk: 15 },
       // Leht antakse ainult KINNITA-ga; muu vale tempel teist lehte ei tekita.
-      onStamp: { kinnita: { flag: F.teine_leht } },
+      onStamp: { kinnita: { flag: F.teine_leht }, saatekiri: { flag: F.teine_keelatud }, kiirabi: { flag: F.teine_keelatud } },
       onCorrect: { flag: F.teine_keelatud },
       bribe: { item: t('jaanus.d4_a.bribe_item'), icon: 'angerjas', remark: t('jaanus.d4_a.bribe_remark'), text: t('jaanus.d4_a.bribe_text'), accept: { auditRisk: 10, money: 35, flag: F.angerjas } },
       reply: { keeldu: t('jaanus.d4_a.reply_keeldu'), kinnita: t('jaanus.d4_a.reply_kinnita') },

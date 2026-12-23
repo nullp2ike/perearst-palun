@@ -948,7 +948,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const live = () => visit === visitSeq && !!current;
       later(() => {
         if (!live() || !current) return;
-        if (rebooked && !maieLeft) say('maie', t('reschedule.maieNote'));
+        if (ses.leftWaiting(current) && !maieLeft) say('maie', t('reschedule.maieNote'));
         if (current.maieNote && !maieLeft) say('maie', current.maieNote);
         if (ses.maieHint) say('maie', ses.maieHint);
         current.lines.forEach((l, i) =>

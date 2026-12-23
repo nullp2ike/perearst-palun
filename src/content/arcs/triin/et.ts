@@ -76,6 +76,6 @@ export const et = {
   'triin.d23.reply.kinnita': 'Aitäh. Viis päeva. Ma ei mäleta, millal mul viimati viis päeva oli.',
   'triin.d23.reply.keeldu': 'Selge. Siis ma lähen tagasi. Gripiga. Nagu kõik teised.',
   'triin.note_puhkab': 'Triin saatis pildi: tekk, tee ja astmapump öökapil. „Päev üks viiest. Keegi ei helista. See on kummaline."',
-  'triin.fate4': 'Triin Laur rääkis Riigikogus oma nimega. Tema igav kampsun jõudis kõigi uudisteportaalide esilehele. Õdede Liit valis ta oma esimeheks. Ta töötab nüüd sinu praksises kolm päeva nädalas ja ütleb, et ootesaali termos on parim töötingimus.',
+  'triin.fate4': 'Triin Laur tuli Riigikokku ja rääkis ajakirjanikele oma nimega, kuidas ketis töötatakse. Tema igav kampsun jõudis kõigi uudisteportaalide esilehele. Õdede Liit valis ta oma esimeheks. Ta töötab nüüd sinu praksises kolm päeva nädalas ja ütleb, et ootesaali termos on parim töötingimus.',
   'triin.fate5': 'Triin ei tulnud Riigikokku. Ta saatis Kertule kirja, mida keegi ei avaldanud. Kevadel kolis ta Soome, kus haiguspäev ei ole miinuspunkt. Ta saadab vahel kaardi.',
 };

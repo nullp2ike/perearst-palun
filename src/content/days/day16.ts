@@ -59,6 +59,7 @@ export const day16: DayContent = {
   patients: [
     {
       id: 'd16-rando',
+      acute: true,
       name: 'Rando Tamme',
       look: RANDO,
       wants: t('d16.rando.wants'),
@@ -147,6 +148,7 @@ export const day16: DayContent = {
     },
     {
       id: 'd16-helin',
+      acute: true,
       name: 'Helin Vaher',
       look: HELIN,
       wants: t('d16.helin.wants'),
@@ -175,6 +177,7 @@ export const day16: DayContent = {
     },
     {
       id: 'd16-arvi',
+      acute: true,
       name: 'Arvi Kolk',
       look: ARVI,
       wants: t('d16.arvi.wants'),
@@ -205,6 +208,7 @@ export const day16: DayContent = {
     },
     {
       id: 'd16-kerli',
+      acute: false,
       name: 'Kerli Pajusalu',
       look: KERLI,
       wants: t('d16.kerli.wants'),

@@ -29,7 +29,8 @@ describe('varupatsiendid: sisu', () => {
     expect(a.referral).toBe(original!.referral);
     expect(a.condition).toBe(original!.condition);
     // Kiireloomulisus otsustab, kas tegemata jäänu loetakse rikkumiseks või tuleb ta järgmisel hommikul: muidu muutuks ka teiste päev.
-    expect(isAcute(a, d.date), 'sama kiire kui algne').toBe(isAcute(original!, d.date));
+    // Ainus erand: verine kõhulahtisus (Anette) ei oota, kolm talve köha (Olavi) ootab. Üks neist peab päeval 25 olema Atsi pärast.
+    expect(isAcute(a, d.date), 'sama kiire kui algne').toBe(a.id === 'alt25-anette' ? true : isAcute(original!, d.date));
     expect(!!a.walkIn || !!a.remote).toBe(false);
     expect(a.id.startsWith(`alt${d.day}-`), 'id kujul altN-nimi').toBe(true);
     // ID-kaardi nimi on patsiendi nimi.
