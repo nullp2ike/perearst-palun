@@ -47,7 +47,7 @@ describe('keeldumise põhjused', () => {
     expect(r.record.refusal).toBe('ohtlik');
   });
 
-  it('õige põhjus, ka teine õige põhjus ja vana salvestus ilma põhjuseta: midagi ei juhtu', () => {
+  it('õige põhjus, ka teine õige põhjus ja otsus ilma põhjuseta: midagi ei juhtu', () => {
     for (const r of [refuse('d2-marko', 'terve'), refuse('d2-endel', 'tingimus'), refuse('d2-marko')]) {
       expect(r.risk).toBe(0);
       expect(r.log).not.toContain(REFUSAL_LABEL.terve);

@@ -18,15 +18,14 @@ export const LEVEL = { music: 0.32, sfx: 0.55, voice: 0.4 };
 export const DEFAULT_VOLUME = 0.7;
 const DEFAULTS: AudioSettings = { music: DEFAULT_VOLUME, sfx: DEFAULT_VOLUME, voice: DEFAULT_VOLUME };
 
-/** Loeb salvestatud sätted. Vanemad versioonid salvestasid sisse/välja (true/false): sees = vaikimisi valjus. */
+/** Loeb salvestatud sätted; vigane väärtus asendub vaikimisi valjusega. */
 export function parseSettings(raw: string | null): AudioSettings {
   const out = { ...DEFAULTS };
   try {
     const saved = JSON.parse(raw ?? '{}') as Record<string, unknown>;
     for (const k of Object.keys(DEFAULTS) as AudioChannel[]) {
       const v = saved[k];
-      if (v === false) out[k] = 0;
-      else if (typeof v === 'number' && Number.isFinite(v)) out[k] = Math.min(1, Math.max(0, v));
+      if (typeof v === 'number' && Number.isFinite(v)) out[k] = Math.min(1, Math.max(0, v));
     }
   } catch {
     /* rikutud sätted: vaikimisi */

@@ -36,7 +36,7 @@ export const INVESTMENTS: Record<InvestmentId, Investment> = {
 export const LAST_INVEST_DAY = 28;
 
 type Owner = { investments?: InvestmentId[] };
-export const owned = (s: Owner): InvestmentId[] => (s.investments ?? []).filter((id) => id in INVESTMENTS);
+export const owned = (s: Owner): InvestmentId[] => s.investments ?? [];
 export const owns = (s: Owner, id: InvestmentId): boolean => owned(s).includes(id);
 
 /** Omatud investeeringute mõju kokku. */
@@ -51,13 +51,6 @@ export function productOf(s: Owner, key: 'tools' | 'trustGain'): number {
 export function investmentList(s: Pick<GameState, 'day' | 'investments'>): InvestmentId[] {
   const first = Math.min(...INVESTMENT_IDS.map((id) => INVESTMENTS[id].from));
   return s.day < first || s.day > LAST_INVEST_DAY ? [] : INVESTMENT_IDS.filter((id) => !owns(s, id));
-}
-
-/** Kodu ostud (koer, madrats, koduabiline, soojuspump) on mängust eemaldatud: vana salvestus saab nende hinna tagasi. */
-const REMOVED: Record<string, number> = { koer: 50, madrats: 80, koduabi: 20, soojuspump: 120 };
-export function refundRemoved<T extends Pick<GameState, 'money' | 'investments'>>(s: T): T {
-  const gone = (s.investments ?? []).filter((id) => (id as string) in REMOVED);
-  return gone.length ? { ...s, money: s.money + gone.reduce((n, id) => n + REMOVED[id], 0), investments: owned(s) } : s;
 }
 
 /** Mida täna õhtul osta saab (raha ja aega vaatab õhtustseen). */

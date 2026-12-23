@@ -165,7 +165,7 @@ describe('lõpukaart: üks tegelane või mitte ühtegi', () => {
 describe('aeg sai otsa: jätkamine rahulikus tempos', () => {
   const ranOut = () => {
     const s = newGame();
-    s.log = Array.from({ length: 10 }, (_, i) => ({ day: i + 1, money: 0, burnout: 0, list: 1000, fines: 0, audits: 0, unseen: 2 }));
+    s.log = Array.from({ length: 10 }, (_, i) => ({ day: i + 1, money: 0, burnout: 0, list: 1000, fines: 0, unseen: 2 }));
     return s;
   };
 

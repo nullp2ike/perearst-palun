@@ -26,7 +26,7 @@ describe('kuu kokkuvõte', () => {
   });
 
   it('sama päeva uus kirje asendab vana ja hilisemad kaovad', () => {
-    const s = { ...newGame(), log: [1, 2, 3].map((day) => ({ day, money: 0, burnout: 0, list: 0, fines: 0, audits: 0 })) };
+    const s = { ...newGame(), log: [1, 2, 3].map((day) => ({ day, money: 0, burnout: 0, list: 0, fines: 0, unseen: 0 })) };
     s.day = 2;
     logDay(s, { fines: 20 });
     expect(s.log.map((x) => [x.day, x.fines])).toEqual([[1, 0], [2, 20]]);

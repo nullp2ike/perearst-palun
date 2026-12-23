@@ -4,7 +4,7 @@ import type { GameState } from '../state/gameState';
  * Raskusaste valitakse uue mängu alguses. „Rahulik" on neile, kes tahavad eelkõige lugu: kell käib laua taga
  * aeglasemalt (sama töö võtab vähem mänguaega, kui mõtled kaua), päevas on üks tasuta hoiatus rohkem ja Maie ei
  * kutsu graafikust ette jõudnud arstile vabale ajale lisapatsiente (`freeSlots`, vt src/rules/sameDay.ts).
- * Reeglid, kuulamine ja eripäevad on mõlemas samad. Vanad salvestused ja testid on „tavaline".
+ * Reeglid, kuulamine ja eripäevad on mõlemas samad. Valikuta (testid) on „tavaline".
  */
 export type Difficulty = 'rahulik' | 'tavaline';
 
@@ -24,7 +24,7 @@ export const CALM_HINT = { perDay: 0.5, min: 8, endings: ['pankrot', 'nimistu_ka
 
 /** Abita jäänud patsiendid kogu mängu jooksul (päevade logist). */
 export function unseenTotal(s: Pick<GameState, 'log'>): number {
-  return (s.log ?? []).reduce((n, d) => n + (d.unseen ?? 0), 0);
+  return (s.log ?? []).reduce((n, d) => n + d.unseen, 0);
 }
 
 /** Kas lõpus soovitada rahulikku tempot; tagastab abita jäänud patsientide arvu või `undefined`. */

@@ -6,7 +6,7 @@ import type { DecisionRecord, DayLog, GameState } from '../state/gameState';
 
 /** Lisab päeva `s.day` õhtuse lõpuseisu (sama päeva vana kirje asendub, nt päeva uuesti mängides). */
 export function logDay(s: GameState, r: Pick<DayResult, 'fines'> & Partial<Pick<DayResult, 'unseen' | 'left'>>): void {
-  const entry: DayLog = { day: s.day, money: s.money, burnout: s.burnout, list: s.listSize, fines: r.fines, audits: s.audits, unseen: (r.unseen ?? 0) + (r.left ?? 0) };
+  const entry: DayLog = { day: s.day, money: s.money, burnout: s.burnout, list: s.listSize, fines: r.fines, unseen: (r.unseen ?? 0) + (r.left ?? 0) };
   s.log = [...(s.log ?? []).filter((x) => x.day < s.day), entry];
 }
 
@@ -18,18 +18,13 @@ export function monthLastDay(s: Pick<GameState, 'log' | 'auditDays'>): number {
   return s.auditDays?.includes(last + 1) ? last + 1 : last;
 }
 
-/**
- * Erilised päevad ja auditipäevad graafiku päevade sees. Auditipäevad tulevad `auditDays`-st; vanal salvestusel
- * tuletatakse need auditite arvu kasvust (esimese logitud päeva kohta pole võrdlust, see jääb märkimata).
- */
+/** Erilised päevad ja auditipäevad graafiku päevade sees. */
 export function monthMarkers(s: Pick<GameState, 'log' | 'auditDays'>): MonthMarker[] {
   const log = s.log ?? [];
   if (!log.length) return [];
   const first = log[0].day;
   const last = monthLastDay(s);
-  const audits = s.auditDays
-    ? s.auditDays.filter((d) => d >= first && d <= last)
-    : log.filter((x, i) => i > 0 && x.audits > log[i - 1].audits).map((x) => x.day);
+  const audits = (s.auditDays ?? []).filter((d) => d >= first && d <= last);
   const out: MonthMarker[] = [];
   for (let day = first; day <= last; day++) {
     const twist = DAYS[day - 1]?.twist;

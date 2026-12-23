@@ -9,7 +9,7 @@ import { newGame } from '../src/state/gameState';
 const strategy = (name: string) => STRATEGIES.find((x) => x.name.startsWith(name))!;
 
 describe('tempo', () => {
-  it('uus mäng ja vana salvestus on tavalised', () => {
+  it('valikuta mäng on tavaline', () => {
     expect(newGame().difficulty).toBeUndefined();
     expect(difficultyOf(newGame())).toBe('tavaline');
   });
@@ -59,13 +59,12 @@ describe('aeg sai otsa: lõpus pakutakse rahulikku tempot', () => {
     expect(suggestCalm(slow, 'jatkub')).toBeUndefined();
   });
 
-  it('ellujääjad jäävad piirist allapoole; vanad salvestused ilma loendita ei saa soovitust', () => {
+  it('ellujääjad jäävad piirist allapoole', () => {
     for (const st of STRATEGIES.filter((x) => x.name.startsWith('perfect'))) {
       const r = simulate(st, 1);
       if (r.ending !== 'jatkub') continue;
       const log = r.state.log!;
       expect(unseenTotal(r.state) / log.length, st.name).toBeLessThan(CALM_HINT.perDay);
     }
-    expect(suggestCalm({ log: [{ day: 1, money: 0, burnout: 0, list: 0, fines: 0, audits: 0 }] }, 'pankrot')).toBeUndefined();
   });
 });

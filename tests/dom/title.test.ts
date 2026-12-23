@@ -85,7 +85,7 @@ describe('uus mäng: arst', () => {
     expect(root.querySelector('.btn-new')).not.toBeNull();
   });
 
-  it('vana salvestus ilma valikuta saab esimese välimuse', () => {
+  it('ilma valikuta mäng saab esimese välimuse', () => {
     expect(doctorLook(undefined)).toBe(DOCTOR_LOOKS[0]);
     expect(doctorLook(99)).toBe(DOCTOR_LOOKS[0]);
   });

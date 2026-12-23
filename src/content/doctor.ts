@@ -5,7 +5,7 @@ import type { Look } from './types';
 
 /**
  * Arstide välimused samas järjekorras kui `DOCTOR_IDS` (`GameState.doctor`): pilt õhtul kodus, pusaga. Mängu tekst
- * ei ütle arsti sugu. Esimene on vaikimisi (ka vanad salvestused ja testija mängud).
+ * ei ütle arsti sugu. Esimene on vaikimisi (ka testija mängud).
  */
 export const DOCTOR_LOOKS: Look[] = [
   { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#4f7a8c', outfit: 'kodu' },

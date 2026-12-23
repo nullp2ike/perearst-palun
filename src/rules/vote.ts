@@ -63,7 +63,7 @@ export function recordLines(s: GameState): VoteLine[] {
   const caught = emergenciesCaught(s);
   const em = Math.min(VOTE.emergencyMax, Math.floor(caught / VOTE.emergencyStep));
   if (em) lines.push({ key: 'emergencies', reason: t('vote.emergencies', { n: caught }), votes: em });
-  const prevented = s.stats.prevention ?? s.month.prevention;
+  const prevented = s.stats.prevention ?? 0;
   const pr = Math.min(VOTE.preventionMax, Math.floor(prevented / VOTE.preventionStep));
   if (pr) lines.push({ key: 'prevention', reason: t('vote.prevention', { n: prevented }), votes: pr });
   const audit = Math.floor(s.auditRisk / VOTE.auditStep);

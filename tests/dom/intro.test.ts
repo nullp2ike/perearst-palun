@@ -81,8 +81,7 @@ describe('heli sätted', () => {
     setAudio({ music: 0.7, sfx: 0.7, voice: 0.7 });
   });
 
-  it('vanad sisse/välja sätted loetakse valjuseks', () => {
-    expect(parseSettings('{"music":false,"sfx":true}')).toEqual({ music: 0, sfx: DEFAULT_VOLUME, voice: DEFAULT_VOLUME });
+  it('salvestatud valjused jäävad piiridesse, vigased asenduvad vaikimisi valjusega', () => {
     expect(parseSettings('{"music":2,"sfx":-1,"voice":0.4}')).toEqual({ music: 1, sfx: 0, voice: 0.4 });
     expect(parseSettings('katki')).toEqual({ music: DEFAULT_VOLUME, sfx: DEFAULT_VOLUME, voice: DEFAULT_VOLUME });
     expect(parseSettings(null)).toEqual({ music: DEFAULT_VOLUME, sfx: DEFAULT_VOLUME, voice: DEFAULT_VOLUME });

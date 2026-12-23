@@ -103,6 +103,9 @@ Looks: `age` is `laps`, `teismeline`, `noor`, `kesk` or `vana`.
 
 Moods: the face follows `src/content/moods.ts`. A patient with `pale: true` looks ill and everyone else calm, unless `MOODS` lists them. Only use what the patient *says*: never make a liar look nervous, or the face gives away the check. Paleness is a hint, not an answer: among sick-note requests about half of the pretenders are pale and many of the ill are not (`tests/patient-art.test.ts` checks the balance). After the stamp the patient looks happy (approved), sad (refused) or worried (ambulance); if their `reply` doesn't fit that, add them to `REACTIONS`.
 
+## Saves
+The game isn't released yet, so old saves aren't supported: don't write migrations, default values or refunds for them. `load()` accepts a save only if it has every field of `newGame()` in the right shape; otherwise the title offers a new game. A half-finished day is replayed from its actions (`src/rules/midday.ts`); if a new version of the game gives a different result, that day starts again from the morning.
+
 ## What the tests check
 
 `tests/content.test.ts` validates every case against its day (stamps, tools,
@@ -152,7 +155,7 @@ The evening settlement lives in `src/rules/evening.ts`. The desk and evening sce
 them, so the game and the simulator always use the same rules. Balance numbers
 (`COST`, `FOLLOWUP_LIMIT`, `DAY_LENGTH`, `CLOCK_SPEED`, `UNSEEN_PENALTY`, `OVER_FUND_SHARE`) are there too.
 
-**Pace** (`src/rules/difficulty.ts`). A new game asks for a pace next to the doctor's look. Calm runs the clock at 0.75× (desk and inbox), gives three free warnings a day instead of two and has no same-day callers (`freeSlots`); Normal is the game as balanced. The inspector day still has no free warnings. Balance content for Normal: Calm only has to be easier. Old saves without the field count as Normal.
+**Pace** (`src/rules/difficulty.ts`). A new game asks for a pace next to the doctor's look. Calm runs the clock at 0.75× (desk and inbox), gives three free warnings a day instead of two and has no same-day callers (`freeSlots`); Normal is the game as balanced. The inspector day still has no free warnings. Balance content for Normal: Calm only has to be easier.
 
 When a Normal game ends in bankruptcy, a lost list or burnout and patients were left without care at least `CALM_HINT.perDay` (0.5) times a day and 8 times in all (`suggestCalm`; each day's count is in `DayLog.unseen`), the ending card offers to continue from an earlier day on Calm: a checked "Continue on Calm" box above the day buttons. Survivors leave about 0.2 a day, the slow flawless player 0.7, and players who lose through mistakes about 0.1, so they don't get the offer.
 
@@ -219,7 +222,7 @@ Leaving time counts work only: waiting at an empty desk after 16:00 doesn't make
 
 ## Investments (praksis)
 
-In the evening the player can spend savings on the practice: four purchases, one an evening, no returns. There are no home purchases (removed; an old save gets their price back, `refundRemoved`). Rules and numbers are in `src/rules/investments.ts`, texts are `inv.<id>.*` in `ui.ts` (name, desc, pro, con, night).
+In the evening the player can spend savings on the practice: four purchases, one an evening, no returns. There are no home purchases. Rules and numbers are in `src/rules/investments.ts`, texts are `inv.<id>.*` in `ui.ts` (name, desc, pro, con, night).
 
 - The card shows every purchase still missing from day 2 on (`investmentList`), also those the player can't afford (tag "€26 short") and those that open later ("available from day 9"). Only `investmentOffers` can be bought.
 - Every investment needs a lasting benefit **and** a lasting cost: money each day (`upkeep`) or time (`smallTalk`, `coffee`). The card shows both with numbers, so the player can weigh them.
@@ -368,7 +371,7 @@ The campaign ends with a Riigikogu committee hearing on lifting the ownership re
   - Prevention (vaccinations and screenings, `addPrevention`): +1 per 5, at most +2.
   - Audit risk: −1 per 25. `tallyVote` returns the lines the vote board shows, and `voteEnding` picks `piirang_jaab`, `piirang_jaab_labipolenud` or `piirang_kaob`.
 - **Evening actions** that win an ally, set a hearing evidence or witness source flag, or set a `VOTE_FLAGS` flag get the "🏛 Kuulamisel loeb" tag automatically (`countsAtHearing`); a new action needs nothing extra.
-- **Kertu's reminder (day 10):** a call with `ifIdle: true` rings only while `hearingIdle` is true: the doctor has not yet picked a single 🏛 evening action. `settleEvening` sets `ohtu_kuulamisele` (`CAMPAIGN_FLAG`) the first time one is picked; older saves are recognised by the 🏛 actions' own flags. Allies and witnesses from phone calls don't count, because the reminder is about the evenings. Nurse Maie's checkpoint summaries (days 12, 19, 25) follow later for everyone.
+- **Kertu's reminder (day 10):** a call with `ifIdle: true` rings only while `hearingIdle` is true: the doctor has not yet picked a single 🏛 evening action. `settleEvening` sets `ohtu_kuulamisele` (`CAMPAIGN_FLAG`) the first time one is picked. Allies and witnesses from phone calls don't count, because the reminder is about the evenings. Nurse Maie's checkpoint summaries (days 12, 19, 25) follow later for everyone.
 - **Evening actions** can require a flag (`ifFlag`) or a number of pieces of evidence (`minEvidence`). For example, sending evidence to Kertu needs her number and at least one piece of evidence.
 - Every evening action has `hours` (0–3) from the evening's free time (4 h, less after overtime). Family outings and Saturday shifts take 2–3, a post, letter or call 1, money-only gestures 0. A day's actions together should take more than 4 hours when the choice matters, so the player has to pick.
 
@@ -419,7 +422,7 @@ On about one day in five (never days 1–2), one patient is called but doesn't t
 - Six doctors, each with one strength and one weakness. Numbers: `PERKS` in `src/rules/doctors.ts`; pictures and default names: `src/content/doctor.ts`; texts: `doctor.<id>.*` in `src/i18n/{et,en}/ui.ts`. Keep the numbers in the texts equal to `PERKS` (`tests/doctors.test.ts` checks it).
 - Two are open from the start. The rest unlock from endings the browser remembers (`unlockedDoctors` in `src/collection.ts`).
 - The texts never give the doctor's gender. The player can change the name, so always print it through `esc()`.
-- A save without `persona` (older saves, most tests) has no strengths or weaknesses: `BASE`.
+- A game without `persona` (most tests) has no strengths or weaknesses: `BASE`.
 
 ## Shuffled patients (alternates)
 Every day from day 2 has one or two alternate patients, so a replay meets different people. The game's `seed` picks, per day, either the original side character or its alternate (about half the games each); seed 0, the default in tests, always plays the original day. The code is in `src/rules/alternates.ts`, the patients in `src/content/alternates/` (`early.ts`, `mid.ts`, `late.ts`, and `foreign.ts` for other languages) with texts in `src/i18n/{et,en}/content/alt*.ts`.

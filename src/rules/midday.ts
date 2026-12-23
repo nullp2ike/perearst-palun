@@ -13,7 +13,7 @@ export type DayAction = [name: string, ...args: (string | number | null)[]];
 export interface Midday {
   actions: DayAction[];
   /** Seisu kontrollsumma: kui uus mänguversioon annab samadest tegevustest teise seisu, algab päev uuesti. */
-  check?: string;
+  check: string;
 }
 
 /** Kõik tegevused, mis päeva seisu muudavad (peale `finish`-i). Uus muutev meetod `DaySession`-is lisa siia. */
@@ -122,7 +122,7 @@ export function openDay(s: GameState, day: DayContent): { ses: DaySession; start
     try {
       const probe = new DaySession(structuredClone(start), day);
       replay(probe, midday.actions);
-      if (midday.check === undefined || midday.check === digest(probe)) {
+      if (midday.check === digest(probe)) {
         const from = visibleFrom(probe, midday.actions);
         const ses = new DaySession(s, day);
         replay(ses, midday.actions.slice(0, from));

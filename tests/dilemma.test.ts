@@ -122,7 +122,7 @@ describe('resident Ats tuleb tagasi', () => {
     };
     expect(teach((_, right) => right)).toBe('oppis');
     expect(teach((his) => his)).toBe('pimesi');
-    expect(residentLevel([])).toBe('poolik'); // vana salvestus
+    expect(residentLevel([])).toBe('poolik'); // testija mäng ilma 11. päevata
   });
 
   it('õppinud Ats mõõdab patsiendid ette ära: uuringud on poole kiiremad', () => {

@@ -139,10 +139,10 @@ describe('päeva keskel salvestamine', () => {
   it('salvestus, mis enam ei klapi, alustab päeva hommikust', () => {
     const bad: Midday[] = [
       { actions: [['next'], ['decide', 'keeldu']], check: 'vana' },
-      { actions: [['decide', 'keeldu']] },
-      { actions: [['olematu']] },
+      { actions: [['decide', 'keeldu']], check: '' },
+      { actions: [['olematu']], check: '' },
       null as unknown as Midday,
-      { actions: 5 as unknown as Midday['actions'] },
+      { actions: 5 as unknown as Midday['actions'], check: '' },
     ];
     for (const midday of bad) {
       const s = { ...newGame(1), midday };

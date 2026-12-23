@@ -1,5 +1,5 @@
 import { perksOf, type DoctorId } from '../rules/doctors';
-import { refundRemoved, type InvestmentId } from '../rules/investments';
+import type { InvestmentId } from '../rules/investments';
 import type { Answer } from '../rules/hearing';
 import type { Diagnosis, Effects, Stamp, RefusalReason } from '../content/types';
 import type { ConditionId } from '../content/mentalHealth';
@@ -44,10 +44,8 @@ export interface DayLog {
   list: number;
   /** Tänased trahvid (€). */
   fines: number;
-  /** Mitu auditit on seni olnud (kasv näitab, et tol hommikul oli audit). */
-  audits: number;
-  /** Patsiendid, kes jäid abita või lahkusid ootamata (vanadel salvestustel puudub). */
-  unseen?: number;
+  /** Patsiendid, kes jäid abita või lahkusid ootamata. */
+  unseen: number;
 }
 
 export interface GameState {
@@ -85,7 +83,7 @@ export interface GameState {
   tester?: true;
   /** Arsti välimus (`DOCTOR_LOOKS` indeks), valitud uue mängu alguses. */
   doctor?: number;
-  /** Valitud arst: tugevus ja nõrkus (vt rules/doctors.ts); vanadel salvestustel puudub. */
+  /** Valitud arst: tugevus ja nõrkus (vt rules/doctors.ts); testides võib puududa. */
   persona?: DoctorId;
   /** Arsti nimi (mängija võib seda muuta). */
   doctorName?: string;
@@ -113,13 +111,13 @@ export interface GameState {
   difficulty?: Difficulty;
   /** Vaimse tervise teatmik: haigused, mida mängija on vastuvõtul kohanud (vt content/mentalHealth.ts). */
   seenConditions: ConditionId[];
-  /** Päevade lõpuseisud kuu graafiku jaoks; vanadel salvestustel puudub. */
+  /** Päevade lõpuseisud kuu graafiku jaoks; puudub enne esimest õhtut. */
   log?: DayLog[];
   /** Laua päev on läbi, õhtu on pooleli: päeva tulemus (lehe uuesti laadimine näitab sama õhtut). */
   pendingEvening?: DayResult;
   /** Vastuvõtt on pooleli: seis on päeva alguse oma ja siin on senised tegevused (vt rules/midday.ts). */
   midday?: Midday;
-  /** Päevad, mille hommikul oli Tervisekassa audit (ka mängu lõpetanud audit); vanadel salvestustel puudub. */
+  /** Päevad, mille hommikul oli Tervisekassa audit (ka mängu lõpetanud audit); puudub, kui auditit pole olnud. */
   auditDays?: number[];
   /** Pooleli auditi senised vastused (salvestatakse kohe, et lehe uuesti laadimine ei laseks vastust muuta). */
   auditAnswers?: AuditAnswer[];
@@ -179,9 +177,6 @@ export const addTrust = (s: GameState, n: number) => void (s.trust = clamp(s.tru
 
 /** Uuele arstile annab Maie võimaluse. */
 export const TRUST_START = 10;
-/** Usaldus mängus, mis algas enne selle lisamist: nagu tavaline töö ilma kohvijuttudeta. */
-const oldTrust = (day: number) => Math.min(30, TRUST_START + day - 1);
-
 export function applyEffects(s: GameState, e: Effects | undefined): void {
   if (!e) return;
   if (e.money) s.money += e.money;
@@ -212,28 +207,21 @@ export function save(s: GameState): void {
   }
 }
 
+/**
+ * Salvestus kõlbab ainult siis, kui kõik uue mängu väljad on olemas ja õiget liiki. Vanu salvestusi ei teisendata:
+ * kui väljade kuju muutub, algab uus mäng.
+ */
+function isGame(v: unknown): v is GameState {
+  if (!isRecord(v) || !Number.isInteger(v.day) || (v.day as number) < 1) return false;
+  return Object.entries(newGame()).every(([k, want]) => (isRecord(want) ? isRecord(v[k]) : Array.isArray(want) ? Array.isArray(v[k]) : typeof v[k] === typeof want));
+}
+
 export function load(): GameState | null {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
-    // Vanemates salvestustes uusi välju pole: täida need uue mängu vaikeväärtustega.
     const parsed: unknown = JSON.parse(raw);
-    if (!isRecord(parsed)) return null;
-    const base = newGame(randomSeed());
-    // Vigase kujuga väli (nt `null` massiivi asemel) asendub vaikeväärtusega; mõistetamatu päev tähendab uut algust.
-    const saved = Object.fromEntries(
-      Object.entries(parsed).filter(([k, v]) => {
-        const want = (base as unknown as Record<string, unknown>)[k];
-        if (want === undefined) return v !== null;
-        return typeof v === typeof want && Array.isArray(v) === Array.isArray(want) && v !== null && (typeof v !== 'number' || Number.isFinite(v));
-      }),
-    ) as Partial<GameState>;
-    if (!Number.isInteger(saved.day) || saved.day! < 1) return null;
-    const s = refundRemoved({ ...base, ...saved, family: { ...base.family, ...saved.family }, month: { ...base.month, ...saved.month }, stats: { ...base.stats, ...saved.stats } });
-    if (saved.trust === undefined) s.trust = oldTrust(s.day);
-    // Seemneta salvestus saab seemne kohe: muidu loosiks iga uus laadimine juhuslikud sündmused uuesti.
-    if (saved.seed === undefined) save(s);
-    return s;
+    return isGame(parsed) ? parsed : null;
   } catch {
     return null;
   }
@@ -253,7 +241,7 @@ export const SNAP_KEY = 'perearst-palun-snapshots-v1';
 function readSnaps(): Record<string, GameState> {
   try {
     const all: unknown = JSON.parse(localStorage.getItem(SNAP_KEY) ?? '{}');
-    return isRecord(all) ? Object.fromEntries(Object.entries(all).filter(([, v]) => isRecord(v))) as Record<string, GameState> : {};
+    return isRecord(all) ? Object.fromEntries(Object.entries(all).filter((e): e is [string, GameState] => isGame(e[1]))) : {};
   } catch {
     return {};
   }
@@ -283,7 +271,7 @@ export function snapshotDays(): number[] {
 }
 
 /**
- * Päeva `day` hommikune seis (uute väljade vaikeväärtustega). Hilisemad koopiad kustutatakse: need on teisest
+ * Päeva `day` hommikune seis. Hilisemad koopiad kustutatakse: need on teisest
  * mängukäigust, mida enam ei toimu.
  */
 export function restoreSnapshot(day: number): GameState | null {
@@ -291,9 +279,7 @@ export function restoreSnapshot(day: number): GameState | null {
   const snap = all[day];
   if (!snap) return null;
   writeSnaps(Object.fromEntries(Object.entries(all).filter(([d]) => Number(d) <= day)));
-  const s = { ...newGame(randomSeed()), ...structuredClone(snap) };
-  if (snap.trust === undefined) s.trust = oldTrust(day);
-  return s;
+  return snap;
 }
 
 export function clearSnapshots(): void {

@@ -5,7 +5,7 @@ import { needsAudit } from '../src/rules/audit';
 import { perksOf } from '../src/rules/doctors';
 import { dailyExpenses, NURSE, poachingLoss } from '../src/rules/economy';
 import { settleEvening } from '../src/rules/evening';
-import { canInvest, INVESTMENT_IDS, INVESTMENTS, investmentList, investmentOffers, LAST_INVEST_DAY, owns, refundRemoved, type InvestmentId } from '../src/rules/investments';
+import { canInvest, INVESTMENT_IDS, INVESTMENTS, investmentList, investmentOffers, LAST_INVEST_DAY, owns, type InvestmentId } from '../src/rules/investments';
 import { DAY_LENGTH, DaySession, type DayResult } from '../src/rules/session';
 import { simulate, sometimesRight, STRATEGIES, type Strategy } from '../src/sim/simulate';
 import { addTrust, newGame, type GameState } from '../src/state/gameState';
@@ -61,13 +61,6 @@ describe('investeeringud', () => {
     expect(investmentList(at(LAST_INVEST_DAY + 1))).toEqual([]);
   });
 
-  it('vana salvestuse kodu ostud eemaldatakse ja raha tuleb tagasi', () => {
-    const old = at(10, { investments: ['koer', 'aparaat', 'soojuspump'] as unknown as InvestmentId[] });
-    const s = refundRemoved(old);
-    expect([s.investments, s.money]).toEqual([['aparaat'], old.money + 50 + 120]);
-    expect(refundRemoved(s)).toBe(s);
-  });
-
   it('praksis: kiiremad uuringud, kauem kohvi, hilisem audit, vähem lahkujaid ja pikem jutt', () => {
     expect(perksOf(own('aparaat')).tools).toBe(0.5);
     expect(line(own('aparaat'), 'ulalpidamine')).toBe(-INVESTMENTS.aparaat.upkeep!);
@@ -82,7 +75,7 @@ describe('investeeringud', () => {
     expect(perksOf(own('ootesaal')).smallTalk).toBe(1);
   });
 
-  it('eripärad liituvad arsti omadega; vana salvestus ilma väljata töötab', () => {
+  it('eripärad liituvad arsti omadega', () => {
     expect(perksOf({ persona: 'kiire', investments: ['aparaat'] }).tools).toBe(0.25);
     expect(perksOf({})).toEqual(perksOf({ investments: [] }));
     expect(line(at(5), 'ode')).toBe(-NURSE.base);

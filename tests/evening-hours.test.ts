@@ -17,7 +17,7 @@ describe('õhtune vaba aeg', () => {
     expect(eveningHours(day(3), s, result(DAY_LENGTH + 1)).total).toBe(EVENING.hours - 1);
     expect(eveningHours(day(3), s, result(DAY_LENGTH + 61)).total).toBe(EVENING.hours - 2);
     expect(eveningHours(day(3), s, result(DAY_LENGTH + 600)).total).toBe(EVENING.minHours);
-    // Vanas salvestuses pole lahkumise aega: siis kell neli.
+    // Tulemus ilma lahkumise ajata: kell neli.
     expect(eveningHours(day(3), s, result()).total).toBe(EVENING.hours);
   });
 

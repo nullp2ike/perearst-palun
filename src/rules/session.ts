@@ -1118,7 +1118,7 @@ export class DaySession {
     if (message && stamp === 'vastuvott' && canInvite(message)) return this.invite(message);
     const verdict = evaluate(c, { stamp, diagnosis, tools: [...this.usedTools] }, this.day.diagnosis);
     verdict.effects.forEach((fx) => applyEffects(this.s, fx));
-    // Põhjuseta otsus (vana salvestus) jääb kontrollimata.
+    // Põhjuseta otsus (testid) jääb kontrollimata.
     const reasons = stamp === 'keeldu' && verdict.correct && refusal && this.needsRefusal ? refusalReasons(c) : [];
     if (reasons.length && !reasons.includes(refusal!)) {
       applyEffects(this.s, { auditRisk: REFUSAL_RISK });

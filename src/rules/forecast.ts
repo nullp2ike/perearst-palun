@@ -2,7 +2,6 @@ import type { GameState } from '../state/gameState';
 import type { Claim } from '../content/hearing';
 import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
 import type { ResistanceAction } from '../content/types';
-import { DAYS } from '../content/days';
 import { HearingSession, type Answer } from './hearing';
 import { tallyVote, VOTE, VOTE_FLAGS, type VoteTally } from './vote';
 
@@ -68,8 +67,6 @@ export function countsAtHearing(a: ResistanceAction): boolean {
 
 /** Õhtu seab selle lipu, kui arst valib esimest korda 🏛 tegevuse (vt `settleEvening`). */
 export const CAMPAIGN_FLAG = 'ohtu_kuulamisele';
-/** 🏛 tegevuste enda lipud: nende järgi tunneb ära ka vana salvestuse, kus `CAMPAIGN_FLAG`-i veel polnud. */
-const EVENING_HEARING_FLAGS = new Set(DAYS.flatMap((d) => (d.resistance ?? []).filter(countsAtHearing).flatMap((a) => (a.effects.flag ? [a.effects.flag] : []))));
 
 /**
  * Arst pole ühtki õhtut kuulamisele kulutanud (ühtki 🏛 tegevust). Laua taga hästi töötaja, kes õhtuid ei kasuta,
@@ -77,7 +74,7 @@ const EVENING_HEARING_FLAGS = new Set(DAYS.flatMap((d) => (d.resistance ?? []).f
  * Liitlased ja tunnistajad telefonikõnedest siia ei loe: need ei ole veel õhtune töö.
  */
 export function hearingIdle(s: GameState): boolean {
-  return !s.flags.includes(CAMPAIGN_FLAG) && !s.flags.some((f) => EVENING_HEARING_FLAGS.has(f));
+  return !s.flags.includes(CAMPAIGN_FLAG);
 }
 
 /**

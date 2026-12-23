@@ -516,14 +516,10 @@ describe('salvestus', () => {
     expect(load()).toBeNull();
   });
 
-  it('seemneta vana salvestus saab ühe seemne, mis jääb samaks ka järgmistel laadimistel', () => {
-    const { seed: _, ...old } = newGame();
+  it('poolik salvestus (mõni väli puudub) ei ole jätkatav: algab uus mäng', () => {
+    const { trust: _, ...old } = newGame();
     localStorage.setItem(SAVE_KEY, JSON.stringify({ ...old, day: 7 }));
-    const first = load()!;
-    expect(first.day).toBe(7);
-    expect(first.seed).toBeGreaterThan(0);
-    expect(load()!.seed).toBe(first.seed);
-    expect(load()!.seed).toBe(first.seed);
+    expect(load()).toBeNull();
     clearSave();
   });
 });

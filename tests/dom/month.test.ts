@@ -34,7 +34,7 @@ describe('kuu graafik lõpuekraanil', () => {
     expect(root.querySelector('.mc-cursor')!.getAttribute('visibility')).toBe('visible');
   });
 
-  it('vanal salvestusel ilma logita graafikut pole', () => {
+  it('ilma ühegi õhtuta mängul graafikut pole', () => {
     document.body.innerHTML = '<div id="stage"></div>';
     const root = document.getElementById('stage')!;
     const { log: _log, ...s } = state();

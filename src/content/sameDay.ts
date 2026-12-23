@@ -26,7 +26,7 @@ export const FILLER_NAMES = {
 export type FillerKind = 'haige' | 'teise' | 'pole' | 'edasi' | 'jarg' | 'jargvale';
 /** Kes vabale ajale tulevad: `koik` (päevad 1–3, Maie saadab kõik arsti juurde), `maie` (Maie võtab külmetused ise), `maieta` (Maiet pole tööl). */
 export type FillerMode = 'koik' | 'maie' | 'maieta';
-/** Võtme eesliide ütleb liigi valiku, et juhtumi saaks id järgi uuesti kokku panna. Eesliiteta võti on `koik` (nii loevad ka vanad salvestused). */
+/** Võtme eesliide ütleb liigi valiku, et juhtumi saaks id järgi uuesti kokku panna. Eesliiteta võti on `koik`. */
 const MODE_PREFIX: Record<FillerMode, string> = { koik: '', maie: 'm.', maieta: 'p.' };
 export const fillerKey = (mode: FillerMode, rest: string): string => MODE_PREFIX[mode] + rest;
 const modeOf = (key: string): FillerMode => (key.startsWith('m.') ? 'maie' : key.startsWith('p.') ? 'maieta' : 'koik');

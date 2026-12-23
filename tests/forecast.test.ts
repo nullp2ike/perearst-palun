@@ -7,7 +7,7 @@ import { DaySession } from '../src/rules/session';
 import { DAYS } from '../src/content/days';
 import { recordLines, VOTE } from '../src/rules/vote';
 import { simulate, simulateHearing, STRATEGIES } from '../src/sim/simulate';
-import { newGame, type GameState } from '../src/state/gameState';
+import { newGame } from '../src/state/gameState';
 
 const claim = (id: string) => CLAIMS.find((c) => c.id === id)!;
 /** Uue mängu seis: lähteseis miinus lobitöö miinus vastamata vastukäigud (tõendeid ega tunnistajaid veel pole) pluss praksise andmed (alguse nimistu ületab MegaKliiniku prognoosi). */
@@ -65,13 +65,11 @@ describe('Kertu meeldetuletus (päev 10)', () => {
     idle.day = 10;
     expect(hearingIdle(idle)).toBe(true);
     expect(new DaySession(idle, day10).calls).toContain(nudge);
-    for (const change of [(s: GameState) => s.flags.push(CAMPAIGN_FLAG), (s: GameState) => s.flags.push('toendid_ajakirjanikule')]) {
-      const busy = newGame();
-      busy.day = 10;
-      change(busy);
-      expect(hearingIdle(busy)).toBe(false);
-      expect(new DaySession(busy, day10).calls).not.toContain(nudge);
-    }
+    const busy = newGame();
+    busy.day = 10;
+    busy.flags.push(CAMPAIGN_FLAG);
+    expect(hearingIdle(busy)).toBe(false);
+    expect(new DaySession(busy, day10).calls).not.toContain(nudge);
   });
 
   it('liitlane või tunnistaja telefonikõnest ei loe õhtuseks tööks', () => {

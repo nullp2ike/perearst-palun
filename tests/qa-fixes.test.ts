@@ -60,21 +60,15 @@ describe('vigane salvestus', () => {
     expect(load()).toBeNull();
   });
 
-  it('vigased väljad saavad vaikeväärtuse, õiged jäävad', () => {
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ day: 5, money: 77, family: null, rebooked: null, flags: null, burnout: 'x', history: {} }));
-    const s = load()!;
-    expect(s.day).toBe(5);
-    expect(s.money).toBe(77);
-    expect(s.family).toEqual(newGame().family);
-    expect(s.rebooked).toEqual([]);
-    expect(s.flags).toEqual([]);
-    expect(s.burnout).toBe(newGame().burnout);
-    expect(s.history).toEqual([]);
-    expect(() => new DaySession(s, DAYS[4])).not.toThrow();
+  it.each([['family', null], ['rebooked', null], ['burnout', 'x'], ['history', {}]])('vigane väli %s: algab uus mäng', (key, value) => {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ ...newGame(1), day: 5 }));
+    expect(load()!.day).toBe(5);
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ ...newGame(1), day: 5, [key]: value }));
+    expect(load()).toBeNull();
   });
 
   it('vigane hommikuste seisude hoidla ei murra päeva algust', () => {
-    for (const raw of ['null', '[]', '"x"', '{"3":null,"4":5}']) {
+    for (const raw of ['null', '[]', '"x"', '{"3":null,"4":5,"6":{"day":6}}']) {
       localStorage.setItem(SNAP_KEY, raw);
       expect(snapshotDays()).toEqual([]);
       expect(restoreSnapshot(3)).toBeNull();
@@ -98,11 +92,5 @@ describe('kuu graafiku auditipäevad', () => {
     const s = { ...newGame(1), day: 7 };
     applyAudit(s, { outcomes: [], fines: 0, points: 0, limit: 10, revoked: false });
     expect(s.auditDays).toEqual([7]);
-  });
-
-  it('vanal salvestusel ilma auditipäevadeta ei märgita esimest logitud päeva', () => {
-    const entry = (day: number, audits: number) => ({ day, money: 0, burnout: 0, list: 1400, fines: 0, audits });
-    const marks = monthMarkers({ log: [entry(7, 1), entry(8, 1), entry(9, 2)] });
-    expect(marks.filter((m) => m.kind === 'audit').map((m) => m.day)).toEqual([9]);
   });
 });
