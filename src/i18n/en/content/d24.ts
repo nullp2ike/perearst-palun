@@ -193,7 +193,7 @@ export const d24: Record<keyof typeof source, string> = {
   'd24.calls.0.ignore.note': 'The MegaClinic branch manager called. Message: “We have an offer for you. Call us.”',
   'd24.resistance.tagasi.label': 'Make a leaflet with the Society: “How to come back to your own family doctor”',
   'd24.resistance.tagasi.desc': 'One page, big print, the application form on the back. Liivia the pharmacist puts it on her counter. MegaClinic puts sweets on theirs.',
-  'd24.eveningNote': 'Today you saw nine MegaClinic patients. Four of them asked on the way out how to come back.',
+  'd24.eveningNote': 'In the waiting room today, MegaClinic’s patients were asking each other how to get back onto your list. The form is one page long. Someone had brought three of them.',
   'd24.ylo.ai': 'Amlodipine has been prescribed at this practice before and the blood pressure is under control with treatment. Renewing the same drug is safe. (Patient list lookup: MegaClinic Ltd.)',
   'd24.helve.remote': 'Hello, doctor! They lured me away when they opened: a gift card and a free blood pressure monitor. The monitor broke, the gift card expired, and yesterday they wouldn’t see me with the flu. I want to come back; the application is attached. Helve',
   'd24.sigrid.wants': 'sick note',

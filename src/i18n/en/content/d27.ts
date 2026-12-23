@@ -183,7 +183,7 @@ export const d27: Record<keyof typeof source, string> = {
   'd27.calls.1.ignore.note': 'Maie called. Message: “It’s Maie. Call me when you can. Please.”',
   'd27.resistance.kone.label': 'Write a 15-minute speech for the hearing',
   'd27.resistance.kone.desc': 'The first draft runs 40 minutes. The second, 25. The third, 15, but without a single joke. The fourth, 15, with one joke. You keep the fourth.',
-  'd27.eveningNote': 'In the evening there are two folders on your desk: patient files and evidence for the Riigikogu. Both are thick. One holds people, the other their defence.',
+  'd27.eveningNote': 'In the evening there are two folders on your desk: patient files and evidence for the Riigikogu. One holds people, the other their defence.',
   // Mental health
   'd27.aleks.companion': 'Brigitta (sister)',
   'd27.aleks.wants': 'sleeping pills',

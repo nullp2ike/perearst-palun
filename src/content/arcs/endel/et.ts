@@ -70,7 +70,7 @@ export const et = {
   'endel.fate4': 'Pärast teist keeldumist ja otsest küsimust EMO kohta Endel kadus. Märtsis tuli kiri: „Olen kliinikus. Te ütlesite kaks korda ei. Teine kord oli õige."',
   'endel.fate5': 'Teisel korral sa keeldusid, kuid ei küsinud, mis juhtus. Endel kolis linna. Sa ei tea, kuidas tal läheb.',
   'endel.fate6': 'Endel lahkus vihasena ega tulnud tagasi. Apteeker ütleb, et teda nähti apteegi juures Tartus.',
-  'endel.note_spiraal': 'Maie vaatab sind kaua. „Kolmapäeval oli ta EMO-s. Te teate seda, eks?"',
+  'endel.note_spiraal': 'Maie vaatab sind kaua. „Endel oli kolmapäeval EMO-s. Te teate seda, eks?"',
   'endel.note_ravile': 'Maie: „Endel helistas valukliinikusse ise. Esimest korda kahe aasta jooksul ütles ta, et tal on vaja abi."',
   'endel.d28.maie': 'Endel Mets. Ta on valukliiniku programmis. Ta naeratas ootesaalis. Ma ei ole teda kunagi naeratamas näinud.',
   'endel.d28.wants': 'valuvaigisti retsept',

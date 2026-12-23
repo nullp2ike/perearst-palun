@@ -192,7 +192,7 @@ export const d24 = {
   'd24.calls.0.ignore.note': 'MegaKliiniku filiaali juhataja helistas. Sõnum: „Meil on teile pakkumine. Helistage."',
   'd24.resistance.tagasi.label': 'Koosta koos Seltsiga infoleht „Kuidas oma perearsti juurde tagasi tulla"',
   'd24.resistance.tagasi.desc': 'Üks lehekülg, suur kiri, avalduse vorm tagaküljel. Apteeker Liivia paneb selle letile. MegaKliinik paneb oma letile kommid.',
-  'd24.eveningNote': 'Täna võtsid vastu üheksa MegaKliiniku patsienti. Neli neist küsisid lahkudes, kuidas tagasi tulla.',
+  'd24.eveningNote': 'MegaKliiniku patsiendid uurisid täna ootesaalis üksteiselt, kuidas sinu nimistusse tagasi saada. Avaldus on üks leht. Kellelgi oli neid kaasas kolm.',
   'd24.ylo.ai': 'Amlodipiini on selles praksises varem välja kirjutatud ja rõhk on raviga kontrolli all. Sama ravimi pikendamine on ohutu. (Nimistu päring: MegaKliinik AS.)',
   'd24.helve.remote': 'Tere, doktor! Mind meelitati avamisel ära: kinkekaart ja tasuta vererõhumõõtja. Mõõtja läks katki, kinkekaart aegus ja eile ei võetud mind gripiga vastu. Tahan tagasi, avaldus on manuses. Helve',
   'd24.sigrid.wants': 'töövõimetusleht',

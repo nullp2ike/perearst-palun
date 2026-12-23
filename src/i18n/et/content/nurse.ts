@@ -43,7 +43,7 @@ export const nurse = {
   'ode.thanks.1': 'Kinnitatud, väga hea. Võtan järgmise sisse.',
   'ode.refused': 'Keeldute? Hea küll. Aga helistate talle ise, eks?',
   'ode.referred': 'Röntgenisse. Selge, saadan ta kohe.',
-  'ode.invited': 'Selge, panen talle homseks teie juurde aja.',
+  'ode.invited': 'Selge, panen talle teie juurde aja.',
 
   // Sama inimene järgmisel päeval arsti juures.
   'ode.line': 'Tere. Käisin eile õde Maie juures ja nüüd kutsusite teie ka. Kas midagi on valesti?',
@@ -59,7 +59,7 @@ export const nurse = {
 
   // Õhtused märkused.
   'nurse.log.0': 'Õde Maie võttis täna ise vastu {n} inimest: külmetused, kõhuviirused ja üks kõrv, milles oli hernes.',
-  'nurse.log.1': 'Õde Maie võttis täna ise vastu {n} inimest: külmetused, vererõhud ja haavasidumised. Sinuni need ei jõudnudki.',
+  'nurse.log.1': 'Õde Maie võttis täna ise vastu {n} inimest: külmetused, vererõhud ja haavasidumised. Muidu oleksid nad kõik sinu ukse taga istunud.',
   'nurse.log.2': 'Õde Maie võttis täna ise vastu {n} inimest, enamasti köhad ja nohud. Igaüks sai nõu, mõni sai ka teed.',
   'nurse.log.3': 'Õde Maie võttis täna ise vastu {n} inimest: köhad, diabeedi kontrollid ja üks puuk, mis osutus sünnimärgiks.',
   'nurse.namedLog': 'Õde Maie võttis täna ise vastu {n} inimest. Ka {names} käis tema juures: tavaline külmetus, arsti polnud vaja.',

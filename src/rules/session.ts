@@ -109,6 +109,8 @@ export interface DayResult {
   aiFees?: number;
   /** Erilise päeva asendusõe agentuuritasu (praksis maksab). */
   agencyFee?: number;
+  /** Kas täna töötas lahkunud Maie asemel agentuuri õde (selle järgi käib õe palga rida). */
+  agencyNurse?: boolean;
   /** Kontrollija hinnang päevale (ainult kontrollipäeval). */
   inspection?: 'clean' | 'dirty';
   /** Residendi vead: mitu parandasid ja mitu kinnitasid (päev 11). */
@@ -228,6 +230,8 @@ export class DaySession {
   private readonly comingWalkIns: PatientCase[];
   /** Ilma ajata tulijad ootesaalis, kelle kohta arst pole veel otsustanud. */
   private readonly waitingWalkIns: PatientCase[] = [];
+  /** Ilma ajata tulijad, kelle arst lubas vahele: õhtune rida tuleb siis, kui ta päriselt vastu võeti. */
+  private readonly acceptedWalkIns = new Set<string>();
   /** Saabunud ja lahendamata kirjad (saabumise järjekorras). */
   readonly inbox: PatientCase[] = [];
   /** Kirjad, mis tulevad täna hiljem. */
@@ -242,6 +246,8 @@ export class DaySession {
   /** Maie usalduse tase täna (hommikul; 0, kui teda pole tööl) ja tase, mille abi ta täna esimest korda pakub. */
   readonly maie: MaieLevel;
   readonly newHelp?: MaieLevel;
+  /** Maiet polnud hommikul tööl. */
+  private readonly awayAtOpening: boolean;
   /** Maie peab täna oma vastuvõttu, ja päeva patsiendid, kelle ta ise vastu võttis. */
   private readonly maieSees: boolean;
   private readonly maieSaw: PatientCase[];
@@ -260,7 +266,8 @@ export class DaySession {
     this.perks = perksOf(s);
     // Uus madrats: tööpäev algab natuke hiljem.
     this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)) && (!c.ifIdle || hearingIdle(s)) && s.trust >= (c.minTrust ?? 0) && s.trust < (c.belowTrust ?? Infinity));
-    this.maie = this.nurseAway ? 0 : maieLevel(s);
+    this.awayAtOpening = nurseAwayOn(day, s);
+    this.maie = this.awayAtOpening ? 0 : maieLevel(s);
     if (this.maie > (s.maieLevel ?? 0)) this.newHelp = s.maieLevel = this.maie;
     this.result.startMoney = s.money;
     // Hommikune auditi trahv: õhtu algsaldo näitab raha enne trahvi ja trahv on eraldi real.
@@ -474,7 +481,7 @@ export class DaySession {
     this.spend(COST.triage);
     if (choice === 'vastu') {
       this.queue.unshift(p);
-      this.result.log.push(t('walkin.acceptLog', { name: p.name }));
+      this.acceptedWalkIns.add(p.id);
       return { patient: p };
     }
     applyEffects(this.s, w.onBooked);
@@ -752,9 +759,9 @@ export class DaySession {
     return maieLeft(this.s);
   }
 
-  /** Maie pole täna tööl (lahkus või on haige): laua taga on agentuuri asendusõde. */
+  /** Maie pole täna tööl (lahkus või on haige): laua taga on agentuuri asendusõde. Kes lubas tagasi tulla, tuleb homme. */
   get nurseAway(): boolean {
-    return nurseAwayOn(this.day, this.s);
+    return this.awayAtOpening || nurseAwayOn(this.day, this.s);
   }
 
   /** Ootesaalis istujale uue aja andmine (asendusõega kauem). */
@@ -1093,7 +1100,8 @@ export class DaySession {
       applyEffects(this.s, c.ignore.effects);
       this.result.log.push(c.ignore.note);
     }
-    const nobodyWaiting = !this.queue.length && !this.waitingWalkIns.length && !this.inbox.length;
+    // Kirjad ei istu ootesaalis: vastamata kirjadest räägib oma rida.
+    const nobodyWaiting = !this.queue.length && !this.waitingWalkIns.length;
     this.result.log.push(t(nobodyWaiting ? 'desk.leftEarlyEmptyLog' : 'desk.leftEarlyLog'));
   }
 
@@ -1117,6 +1125,7 @@ export class DaySession {
     this.current = null;
     this.message = null;
     if (message && stamp === 'vastuvott' && canInvite(message)) return this.invite(message);
+    if (!message && this.acceptedWalkIns.has(c.id)) this.result.log.push(t('walkin.acceptLog', { name: c.name }));
     const verdict = evaluate(c, { stamp, diagnosis, tools: [...this.usedTools] }, this.day.diagnosis);
     verdict.effects.forEach((fx) => applyEffects(this.s, fx));
     // Põhjuseta otsus (testid) jääb kontrollimata.
@@ -1248,6 +1257,7 @@ export class DaySession {
     this.closeInbox();
     this.closeTwist();
     this.nurseLog();
+    this.result.agencyNurse = this.awayAtOpening && this.day.twist !== 'ode_haige';
     if (!this.nurseAway) addTrust(this.s, this.result.unseen ? Math.max(TRUST.unseenMax, TRUST.unseen * this.result.unseen) : this.result.rebooked ? 0 : TRUST.cleanDay);
     // Pärast tööaega loeb ainult töö: tühja laua taga oodatud minutid ei tee arsti hilinejaks.
     this.result.leftAt = Math.min(this.minute, Math.max(this.dayLength, this.workedUntil));
@@ -1262,10 +1272,11 @@ export class DaySession {
 
   /** Õhtune märkus õe tööst: mida Maie arsti eest ära tegi või mis tuli arsti juurde, sest teda polnud. Mitte iga päev, et see ei muutuks müraks. */
   private nurseLog(): void {
-    const { day, twist } = this.day;
+    const { day } = this.day;
     if (day < NURSE_FROM_DAY || this.day.dayLength) return;
     if (!this.maieSees) {
-      if (this.colds) this.result.log.push(t(twist === 'ode_haige' ? 'nurse.sickLog' : 'nurse.leftLog', { n: this.colds }));
+      // „Enam ei ole" sobib ainult siis, kui Maie on läinud ega ole lubanud tagasi tulla.
+      if (this.colds) this.result.log.push(t(maieLeft(this.s) ? 'nurse.leftLog' : 'nurse.sickLog', { n: this.colds }));
       return;
     }
     applyEffects(this.s, { listSize: NURSE_SHIFT.list });

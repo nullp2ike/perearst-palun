@@ -43,7 +43,7 @@ export const en: Record<keyof typeof source, string> = {
   'elmar.d24.reply.kiirabi': 'An ambulance… All right. Tell the neighbour the dog eats twice a day.',
   'elmar.d24.reply.kinnita': 'Thank you. I’ll go home, the dog’s waiting. *coughs for a long time*',
   'elmar.d24.reply.keeldu': 'Nothing at all? Then I’ll go. I’ll breathe somehow.',
-  'elmar.note_vaktsineeritud': 'Elmar Vahtra called Maie: “Tell the doctor I had that vaccine. Missed the bus, but another one came.”',
+  'elmar.note_vaktsineeritud': 'Elmar Vahtra left a voice message: “Tell the doctor I had that vaccine. Missed the bus, but another one came.”',
   'elmar.fate.vaktsineeritud': 'Elmar Vahtra didn’t fall ill that winter. He walks the dog twice round the block every day, and at the bus stop he sends other people off to get vaccinated: “These doses are meant for you.”',
   'elmar.fate.ravita': 'Elmar went home and collapsed in his kitchen two days later. The neighbour called an ambulance. He survived, but the dog lives with the neighbour now.',
   'elmar.fate.solvunud': 'Elmar never came back to you. He said that if people were going to frighten him, he’d rather do without a doctor altogether.',

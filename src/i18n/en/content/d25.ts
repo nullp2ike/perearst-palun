@@ -168,7 +168,7 @@ export const d25: Record<keyof typeof source, string> = {
   'd25.resistance.kaust.desc': 'You copy, number, and write one sentence on every page. Mia helps with stickers. Some of the stickers are unicorns.',
   'd25.resistance.saun.label': 'Go to the sauna with the family',
   'd25.resistance.saun.desc': 'For the first time this January, you don’t think about flu. For two hours. Then someone coughs in the changing room.',
-  'd25.eveningNote': 'Friday evening. Across the road, the branch’s windows are dark. The light in your waiting room is still on at seven. Next Friday: the Riigikogu.',
+  'd25.eveningNote': 'Friday evening. Across the road, the branch’s windows are dark. The lamp over your practice door is on, as always. Next Friday: the Riigikogu.',
   'd25.raissa.companion': 'Artjom (grandson)',
   'd25.raissa.wants': 'cough medicine',
   'd25.raissa.lines.0.text': 'Hi. Gran only speaks Russian, so I’m translating. She’s got a bit of a cough. Cough medicine, please.',

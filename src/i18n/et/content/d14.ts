@@ -184,7 +184,7 @@ export const d14 = {
   'd14.resistance.apiblogi.desc': '„Äpp ütles kummelitee. Patsient sai infarkti." Nimed ei ole sees, väljatrükid on.',
   'd14.resistance.mia.label': 'Too Mia praksisesse ootesaali pilte joonistama',
   'd14.resistance.mia.desc': 'Ootesaali seinale tulevad Maie, sina ja üks väga suur süstal. Patsiendid pildistavad.',
-  'd14.eveningNote': 'Õde Maie: „Doktor Kuusk ütles, et parim diagnostikaaparaat on kaks kõrva ja üks tool. Äppidel pole tooli."',
+  'd14.eveningNote': 'Õde Maie helistab kodust, nina kinni: „Doktor Kuusk ütles, et parim diagnostikaaparaat on kaks kõrva ja üks tool. Äppidel pole tooli."',
   'd14.karmo.wants': 'kolesteroolirohi',
   'd14.karmo.walkIn.triage': 'Noormees, Karmo Vellet, 29, ilma ajata. Tegi MegaKliinikus „tervisepaketi", paberil on kolesterool 6,2. Luges internetist ja kardab nüüd infarkti. Kaebusi pole, rõhk 126/80. Ütleb, et süda on rahulik — „praegu".',
   'd14.karmo.walkIn.bookedReply': 'Järgmisel tööpäeval? Aga kui ma vahepeal… Okei. Okei. Ma ei googelda enam. Täna.',

@@ -176,7 +176,7 @@ export const d21 = {
   'd21.calls.0.ignore.note': 'Triin helistas. Sõnum: „Mind kõrvaldati töölt. Helistage, kui saate."',
   'd21.resistance.laupaev.label': 'Ava laupäeval gripivastuvõtt',
   'd21.resistance.laupaev.desc': 'Neli tundi, nelikümmend patsienti, üks kohvimasin. Üle tee on laupäeviti kinni.',
-  'd21.eveningNote': 'Ootesaalis köhis täna 31 inimest. Sa lugesid üle. Kraadiklaase jätkus täpselt.',
+  'd21.eveningNote': 'Telefonis köhis täna 31 inimest. Sa lugesid üle. Ootesaalis jätkus kraadiklaase täpselt.',
   'd21.aavo.wants': 'midagi kõrvetiste vastu',
   'd21.aavo.walkIn.triage': 'Mees, Aavo Rohtla, 61, ilma ajata. Istub ootesaalis, käsi rinnal, otsaesine märg, kahvatu. Ütleb, et need on kõrvetised, sõi hommikul rasvast, ja ootab rahulikult, kuni ajaga inimesed on vastu võetud.',
   'd21.aavo.walkIn.wrongReason': 'Valu rinnus, higine ja kahvatu: elu võib olla ohus. Sellist inimest ei saadeta ootama ega koju.',

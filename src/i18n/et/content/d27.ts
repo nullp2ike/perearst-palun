@@ -182,7 +182,7 @@ export const d27 = {
   'd27.calls.1.ignore.note': 'Maie helistas. Sõnum: „Siin Maie. Helistage, kui saate. Palun."',
   'd27.resistance.kone.label': 'Kirjuta kuulamiseks 15-minutiline kõne',
   'd27.resistance.kone.desc': 'Esimene versioon on 40 minutit. Teine 25. Kolmas 15, aga ilma ühegi naljata. Neljas 15, ühe naljaga. Alles jääb neljas.',
-  'd27.eveningNote': 'Õhtul seisab su laual kaks kausta: patsientide kaardid ja tõendid Riigikogu jaoks. Mõlemad on paksud. Ühes on inimesed, teises nende kaitse.',
+  'd27.eveningNote': 'Õhtul seisab su laual kaks kausta: patsientide kaardid ja tõendid Riigikogu jaoks. Ühes on inimesed, teises nende kaitse.',
   // Vaimne tervis
   'd27.aleks.companion': 'Aleksi õde Brigitta',
   'd27.aleks.wants': 'unerohi',

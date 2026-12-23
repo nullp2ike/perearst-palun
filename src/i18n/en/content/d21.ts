@@ -177,7 +177,7 @@ export const d21: Record<keyof typeof source, string> = {
   'd21.calls.0.ignore.note': 'Triin called. Message: “I’ve been suspended. Call me when you can.”',
   'd21.resistance.laupaev.label': 'Hold a Saturday flu clinic',
   'd21.resistance.laupaev.desc': 'Four hours, forty patients, one coffee machine. The place across the road is shut on Saturdays.',
-  'd21.eveningNote': 'Thirty-one people coughed in the waiting room today. You counted. There were exactly enough thermometers.',
+  'd21.eveningNote': 'Thirty-one people coughed down the phone today. You counted. In the waiting room there were exactly enough thermometers.',
   'd21.aavo.wants': 'something for heartburn',
   'd21.aavo.walkIn.triage': 'A man, Aavo Rohtla, 61, no appointment. Sitting in the waiting room with his hand on his chest, forehead damp, pale. Says it’s heartburn, he ate something fatty this morning, and he’s happy to wait until the booked patients are done.',
   'd21.aavo.walkIn.wrongReason': 'Chest pain, sweaty and pale: his life may be in danger. Someone like that is not sent off to wait, or home.',

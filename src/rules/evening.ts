@@ -16,6 +16,12 @@ import { CAMPAIGN_FLAG, countsAtHearing } from './forecast';
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
 export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis', 'artikkel_ilmus', 'ohtune_vastuvott', 'avaldused_teatatud', 'apiblogi', 'keeldus_teist_korda', 'leida_jaab', 'leida_myys', 'kertu_toetatud', 'kiirretsept_teatatud', 'maie_palk', 'maie_lahkus', 'triin_kaitse', 'triin_appi', 'oie_paastetud', 'kart_keeldutud', 'kaust_korras', 'mihkel_abi', 'keeldus_kolmandat_korda', 'tugigrupp', 'maie_tagasi', 'maie_tunnistab', 'kone_valmis', 'artikkel_teine', 'kart_head_onne', 'noustatud_urve', 'noustatud_allan', 'noustatud_kalev', 'noustatud_mattias', 'noustatud_tiia', 'ti_pimesi'] as const;
 
+/**
+ * Teated, mis samal õhtul oleksid võimatud: „kolm päeva suitsuta" nõustamise õhtul, asendusõde lahkumisavalduse päeval
+ * või Maie tagasi enne, kui ta tööle tuli. Need tulevad järgmise tööpäeva õhtul.
+ */
+export const NEXT_DAY_NOTES: ReadonlySet<string> = new Set<(typeof FLAG_NOTES)[number]>(['maie_lahkus', 'maie_tagasi', 'noustatud_urve', 'noustatud_mattias', 'noustatud_tiia']);
+
 /** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
 const NOTES: { flag: string; from?: number; text: () => string }[] = [...DILEMMA_NOTES, ...FLAG_NOTES.map((flag) => ({ flag, text: () => t(`flagNote.${flag}`) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
 
@@ -23,10 +29,13 @@ const NOTES: { flag: string; from?: number; text: () => string }[] = [...DILEMMA
 export function takeEveningNotes(s: GameState): string[] {
   const out: string[] = [];
   for (const { flag, from, text } of NOTES) {
-    if (s.day >= (from ?? 0) && s.flags.includes(flag) && !s.flags.includes(`teatatud:${flag}`)) {
-      out.push(text());
-      s.flags.push(`teatatud:${flag}`);
+    if (s.day < (from ?? 0) || !s.flags.includes(flag) || s.flags.includes(`teatatud:${flag}`)) continue;
+    if (NEXT_DAY_NOTES.has(flag) && !s.flags.includes(`ootel:${flag}`)) {
+      s.flags.push(`ootel:${flag}`);
+      continue;
     }
+    out.push(text());
+    s.flags.push(`teatatud:${flag}`);
   }
   return [...out, ...dateCallNotes(s)];
 }
@@ -37,7 +46,7 @@ export interface Ledger {
 }
 
 export function ledger(s: GameState, r: DayResult, day: DayContent): Ledger {
-  const expenses = dailyExpenses(s);
+  const expenses = dailyExpenses(s, r.agencyNurse);
   if (r.ownTests) expenses.splice(3, 0, { id: 'uuringud', label: t('ledger.ownTests'), amount: -r.ownTests });
   if (r.aiFees) expenses.splice(3, 0, { id: 'ti', label: t('ledger.aiFees'), amount: -r.aiFees });
   if (r.agencyFee) expenses.splice(expenses.findIndex((l) => l.id === 'ode') + 1, 0, { id: 'asendus', label: t('ledger.agencyDay'), amount: -r.agencyFee });
@@ -138,7 +147,7 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
   }
   if (done.some(countsAtHearing) && !s.flags.includes(CAMPAIGN_FLAG)) s.flags.push(CAMPAIGN_FLAG);
   const free = hours - actionsHours(done, ids);
-  const notes = [...settlePromises(s, { at: 'night', free }), ...applyFamily(s, choice)];
+  const notes = [...settlePromises(s, { at: 'night', free }), ...applyFamily(s, choice, r.agencyNurse)];
   const poached = applyPoaching(s, day.poaching, r.unseen + r.left);
   if (poached) notes.push(poached);
   // Ost hakkab mõjuma homsest.

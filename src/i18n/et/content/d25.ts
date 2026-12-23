@@ -167,7 +167,7 @@ export const d25 = {
   'd25.resistance.kaust.desc': 'Kopeerid, nummerdad, kirjutad igale lehele ühe lause. Mia aitab kleepsudega. Mõned kleepsud on ükssarvikud.',
   'd25.resistance.saun.label': 'Mine perega sauna',
   'd25.resistance.saun.desc': 'Esimest korda jaanuaris ei mõtle sa gripile. Kaks tundi. Siis hakkab keegi eesruumis köhima.',
-  'd25.eveningNote': 'Reede õhtu. Üle tee on filiaali aknad pimedad. Sinu ootesaalis põleb tuli veel kell seitse. Järgmisel reedel on Riigikogu.',
+  'd25.eveningNote': 'Reede õhtu. Üle tee on filiaali aknad pimedad. Sinu praksise ukse kohal põleb lamp, nagu alati. Järgmisel reedel on Riigikogu.',
   'd25.raissa.companion': 'lapselaps Artjom',
   'd25.raissa.wants': 'köharohi',
   'd25.raissa.lines.0.text': 'Tere. Vanaema räägib ainult vene keelt, ma tõlgin. Tal on natuke köha. Köharohtu palun.',

@@ -91,7 +91,7 @@ export const d30: Record<keyof typeof source, string> = {
   'd30.calls.0.options.0.label': 'Tell Mia I’ve got the shield with me.',
   'd30.calls.0.options.0.reply': '“I will.” Kai laughs. “And come home. However it goes.”',
   'd30.calls.0.ignore.note': 'Kai called. Message: “Mia drew you a shield. We’re watching. Come home.”',
-  'd30.eveningNote': 'At 12:00 you lock the door. Mia’s drawing is on the waiting room wall. At 13:00: Toompea.',
+  'd30.eveningNote': 'You lock the door. Mia’s drawing is on the waiting room wall. At 13:00: Toompea.',
   'd30.edgar.ai': 'Health record: zopiclone. Tramadol (an opioid) with sleeping pills suppresses breathing.',
   'd30.vaike.ai': 'Request complete: patient Indrek Kask, reason flu, start date today. Typical during an epidemic.',
   'd30.priidik.wants': 'a new inhaler',

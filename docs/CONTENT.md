@@ -294,7 +294,7 @@ From day 10 (rule 3 and memo 3) a patient who came for something else can be cou
 
 - It uses the same `hesitant` field as the vaccine, with `topic: 'suitsetamine' | 'alkohol' | 'toitumine' | 'liikumine'`. The desk shows a 💬 button; the doctor opens politely (`counsel.line.*`), the patient states an objection (`worry`), and the player picks one of three replies.
 - The convincing reply follows motivational interviewing: it asks permission, asks the patient's own reasons, normalises failed attempts and agrees one small step the patient chooses. The irritating one lectures, scares, orders or threatens to tell a parent (list −3). The neutral one is an empty phrase („Suitsetamine on kahjulik, te teate ise").
-- Counselling takes `COST.counsel` and earns `COUNSEL_FEE` (5 €, less than the real fee to keep balance) whatever the outcome. A convinced patient sets `flag`, and an evening note (`FLAG_NOTES`, `flagNote.*`) shows how they are doing.
+- Counselling takes `COST.counsel` and earns `COUNSEL_FEE` (5 €, less than the real fee to keep balance) whatever the outcome. A convinced patient sets `flag`, and an evening note (`FLAG_NOTES`, `flagNote.*`) shows how they are doing. If the note says time has passed („kolm päeva"), list the flag in `NEXT_DAY_NOTES`.
 - The counselling is never what the stamp depends on: decide the case by the usual rules.
 - Cases: Urve (smoking, day 10), Allan (exercise, day 11), Kalev (alcohol, day 18), Mattias, 16 (vaping, day 20), Tiia (eating; she wants Ozempic on a subsidised prescription without diabetes, day 28).
 
@@ -398,6 +398,17 @@ When the evening audit risk is `AUDIT.threshold` (50) or more, the next morning 
 - **Bribes add up** (`bribeRisk`): each bribe already taken adds `AUDIT.bribeHabit` (5) to the next one's audit risk. Small thank-yous don't count. The evening gift list shows the extra. So one or two bribes can go unnoticed, three on day 6 bring an audit with a warning, and taking every bribe loses the licence at the second audit (`tests/audit.test.ts` checks this).
   - **Flags:** `auditeeritud`, plus `audit_puhas` or `audit_leiti`.
 
+## Evening lines
+
+The evening card „Päeva sündmused" puts the day's fixed sentence (`dN.eveningNote`), the story notes, promises, hints and the day log in one list. They are read together, so no line may contradict another line, the numbers in the ledger or what the player did (`tests/eveningLines.test.ts` plays whole games and checks).
+
+- **The fixed sentence is always true.** It appears whatever happened that day: no patient counts, no „you saw nine patients", no time you went home. Maie isn't in it from day 17 (she may have left), and on day 14 she phones from home.
+- **One line per topic.** If two things can both happen, write one sentence that covers both, such as `sameDay.mixedLog`.
+- **Log what happened, not what was planned.** „Squeezed in" is logged when the walk-in is seen, not when they are let in.
+- **Notes that say time has passed** („three days", „she came in at seven") go in `NEXT_DAY_NOTES`: they appear on the next working day's evening.
+- **Not „tomorrow".** The next working day can be five days away: write „järgmisel tööpäeval".
+- **Maie** is quoted only when she's at work (`nurseAway`). If a line can come after she has left, write it without her: patients leave a voice message, the postman brings the news about the hearing.
+
 ## Every flag must lead somewhere
 
 `tests/content.test.ts` ("iga lipp, mida sisu seab, viib kuhugi") fails if a flag that content sets is never read. The flag has to be used by at least one of:
@@ -453,7 +464,7 @@ In Estonia the family nurse sees patients independently: colds, fever, stomach b
 - **Readings on paper:** a document with `readings` lists what Maie has already measured. The doctor may measure again, but needn't; the simulator doesn't.
 
 ## Nurse Maie: MegaKliinik's offer (days 16–17)
-On day 17 MegaKliinik offers Maie a job. With high trust she tells the doctor on day 16 and stays for 30 € a day; with very low trust she asks for 45 € (`effects.nurseWage`). Matching the offer always sets `maie_palk`: normally her salary rises from 25 € to 35 € a day. Letting her go, or ignoring the knock, sets `maie_lahkus`: an agency nurse costs 30 € a day, adds +2 burnout every workday and never comments on patients (`maieNote` is hidden). The amounts are `NURSE` in `src/rules/economy.ts`.
+On day 17 MegaKliinik offers Maie a job. With high trust she tells the doctor on day 16 and stays for 30 € a day; with very low trust she asks for 45 € (`effects.nurseWage`). Matching the offer always sets `maie_palk`: normally her salary rises from 25 € to 35 € a day. Letting her go, or ignoring the knock, sets `maie_lahkus`: an agency nurse costs 30 € a day, adds +2 burnout every workday and never comments on patients (`maieNote` is hidden). The agency starts the next working day: on the day itself Maie still worked, so the evening pays her (`DayResult.agencyNurse`). The amounts are `NURSE` in `src/rules/economy.ts`.
 
 Paid services: a health certificate (the gun-licence certificate from day 18) earns 15 € through `onCorrect: { money: 15 }` when the decision is right.
 
@@ -499,7 +510,7 @@ A new special day needs: the value in `Twist`, its rules in `session.ts`, a `twi
 - **New rules, one a day:** food-handler certificates (day 27, 15 € each), drug interactions (day 28: warfarin with a painkiller, or an opioid with another opioid or a sleeping pill, means KEELDU), and specialists who take patients without a referral (day 29: psychiatrist, gynaecologist, eye doctor, dermatologist mean KEELDU). January's budget is used up, so the last week has no case where a referral is the right answer.
 - **Shorter day:** `DayContent.dayLength` (minutes) overrides the 8-hour day. Day 30 is 08:00–12:00 with three patients and Raivo, and the hearing runs straight after it.
 - **Epidemic fee:** stays at 4 € a correct visit until the end of January.
-- **Maie:** if she left on day 17, she can come back on day 27 (`maie_tagasi`: the raised salary, no agency burnout). If her salary was raised, she offers to testify (`maie_tunnistab` gives the `maie` witness against the new `personal` claim).
+- **Maie:** if she left on day 17, she can come back on day 27 (`maie_tagasi`: from the next working day, for her old salary as she offers, no agency burnout). If her salary was raised, she offers to testify (`maie_tunnistab` gives the `maie` witness against the new `personal` claim).
 - **Arc finales:** Urmas (day 26, post-infarct depression), Oliver (day 27, a bakery job), Endel (day 28, Tramadol on top of his buprenorphine treatment) and Raivo (day 30, on his way to Toompea). Each sets a flag that picks the arc's first fate.
 
 ## Mental health (days 26–30, 📘 Teatmik)

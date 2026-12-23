@@ -422,7 +422,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['Reload', 'a finished workday is saved with its evening: reloading the page reopens the same evening instead of replaying the day'],
       ['🏛 Counts at the hearing', 'tag on every action that wins an ally, produces hearing evidence or a witness, or sets a vote flag (press, Kertu\'s second article, speech, folder); the hint line explains the mark. Marked with 🏛 in the day list'],
       ['Kertu\'s reminder', 'day 10: journalist Kertu phones only if the doctor has not yet chosen a single 🏛 evening action (allies or witnesses from phone calls don\'t count). She explains that desk work doesn\'t reach the Riigikogu and points at the 🏛 actions; asking her for help gives +1 ally. The first 🏛 action sets the flag ohtu_kuulamisele'],
-      ['Maie on the hearing', `on the evenings of days ${HEARING_CHECKPOINTS.join(', ')} nurse Maie says how the hearing looks, without numbers, from the same tally as the vote (a flawless hearing on that evening\'s state): far (more than ${HEARING_FAR} below ${VOTE.majority}), close, or majority reached`],
+      ['Maie on the hearing', `on the evenings of days ${HEARING_CHECKPOINTS.join(', ')} nurse Maie (the postman, if she has left) says how the hearing looks, without numbers, from the same tally as the vote (a flawless hearing on that evening\'s state): far (more than ${HEARING_FAR} below ${VOTE.majority}), close, or majority reached`],
       ['Rest', `unused hours are rest: burnout −1 per ${EVENING.restHoursPerPoint} h, applied after the ending check`],
       ['Card', '"Pärast tööd": when you got home, free hours, a meter, and one-line explanations of Tõendid, Liitlased, Nimistu and Auditirisk'],
     ]],
@@ -558,7 +558,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['What', 'some patients who came for something else can be counselled about smoking, alcohol, eating or exercise (rule and memo on day 10). Tervisekassa really pays family doctors for brief tobacco and alcohol counselling'],
       ['Cost', `${COST.counsel} game min; Tervisekassa pays ${COUNSEL_FEE} € whatever the outcome (a separately billed service). A convinced patient counts toward the quality bonus`],
       ['Replies', 'the patient states an objection; one reply follows motivational interviewing (asks, listens, agrees a small step) and convinces, one lectures, scares or threatens and irritates (list −3), one is an empty phrase and changes nothing'],
-      ['Convinced', 'sets a flag; that evening a note shows how they are doing'],
+      ['Convinced', 'sets a flag; an evening note shows how they are doing: Allan and Kalev the same day, Urve, Mattias and Tiia on the next working day'],
       ...counselled.map(({ day, c }) => [`D${day}`, `${c.name}: ${TOPIC[c.hesitant!.topic]}`] as [string, string]),
     ]],
     ['Computer work (PADI, e-konsult)', [
@@ -593,7 +593,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       [`Colleague (${TRUST.levels[0]}+)`, `tells what she noticed in the waiting room about ${cases.filter((x) => x.c.maieHint).length} patients: true, never the answer`],
       [`Partner (${TRUST.levels[1]}+)`, `once a day measures one thing herself, no time cost: ${NURSE_TOOLS.map((x) => TOOL_LABEL[x].name).join(', ')}`],
       [`Friend (${TRUST.levels[2]}+)`, `once a day „Maie, mis sa arvad?" (${THINK_MINUTES} min): points to the paper, record, exam or question worth a second look, or to the rules`],
-      ['MegaKliinik\'s offer', `trust ${TRUST_EARLY}+: she tells a day early (day 16) and stays for ${NURSE.raisedFriend} € a day · otherwise day 17: ${NURSE.raised} € · below ${TRUST_LOW}: ${NURSE.raisedStranger} €. Refusing on day 17 or ignoring her loses her (and her help)`],
+      ['MegaKliinik\'s offer', `trust ${TRUST_EARLY}+: she tells a day early (day 16) and stays for ${NURSE.raisedFriend} € a day · otherwise day 17: ${NURSE.raised} € · below ${TRUST_LOW}: ${NURSE.raisedStranger} €. Refusing on day 17 or ignoring her loses her (and her help) from the next day; if she comes back (day 27 call), she starts on day 28 for ${NURSE.base} €`],
       ...COFFEE_TALKS.map((x) => [`Talk: ${x.id} (day ${x.from}+${x.recallFrom ? `, recall ${x.recallFrom}+` : ''})`, `${x.tell.text} → ${x.recall.options.find((o) => o.result === 'hea')!.text}`] as [string, string]),
     ]],
     ['Mental health (📘 Teatmik)', [

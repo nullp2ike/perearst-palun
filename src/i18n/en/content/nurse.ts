@@ -43,7 +43,7 @@ export const nurse: Record<keyof typeof source, string> = {
   'ode.thanks.1': 'Approved, very good. I’ll call the next one in.',
   'ode.refused': 'You’re refusing? All right. But you’ll phone them yourself, won’t you?',
   'ode.referred': 'An X-ray. Right, I’ll send them straight away.',
-  'ode.invited': 'Right, I’ll book them in with you for tomorrow.',
+  'ode.invited': 'Right, I’ll book them in with you.',
 
   'ode.line': 'Hello. I saw Nurse Maie yesterday, and now you’ve asked me in as well. Is something wrong?',
   'ode.palavik.line': 'Hello. Maie booked me in with you because the fever just wouldn’t come down. It’s a bit better today.',
@@ -57,7 +57,7 @@ export const nurse: Record<keyof typeof source, string> = {
   'ode.visit.saatekiri': 'An X-ray? So Maie heard right.',
 
   'nurse.log.0': 'Nurse Maie saw {n} people herself today: colds, stomach bugs and one ear with a pea in it.',
-  'nurse.log.1': 'Nurse Maie saw {n} people herself today: colds, blood pressure checks and dressings. None of them even reached you.',
+  'nurse.log.1': 'Nurse Maie saw {n} people herself today: colds, blood pressure checks and dressings. Otherwise they’d all have been sitting outside your door.',
   'nurse.log.2': 'Nurse Maie saw {n} people herself today, mostly coughs and colds. Everyone got advice, and some got tea.',
   'nurse.log.3': 'Nurse Maie saw {n} people herself today: coughs, diabetes checks and one tick that turned out to be a mole.',
   'nurse.namedLog': 'Nurse Maie saw {n} people herself today. {names} was one of them: an ordinary cold, no doctor needed.',

@@ -147,7 +147,7 @@ export const d17: Record<keyof typeof source, string> = {
   'd17.resistance.lasteaed.desc': 'Twenty parents, two teachers and one grandfather with a great many questions. Nobody mentions MegaClinic. Everybody’s thinking about it.',
   'd17.resistance.tort.label': 'Bring Maie a cake tomorrow',
   'd17.resistance.tort.desc': 'It says “30 years + 1 day”. Maie says it’s too sweet. She has three slices.',
-  'd17.eveningNote': 'The practice is quiet by evening. On the desk is the thermos that has always been there. You’ve never once wondered who fills it every day.',
+  'd17.eveningNote': 'Consulting hours are over. On the desk is the thermos that has always been there. You’ve never once wondered who fills it every day.',
   'd17.merilin.wants': 'sick note',
   'd17.merilin.walkIn.triage': 'Young woman, Merilin Tuisk, walk-in. Says she only needs a sick note and doesn’t want to bother anyone, she can come back next week. Sweaty, coughing. Fell ill last night. I took her temperature: 38.8. My own queue is out the door today.',
   'd17.merilin.walkIn.wrongReason': 'Temperature 38.8 °C, fell ill yesterday: an acute illness. She needed to see the doctor the same day. Sick notes aren’t backdated.',

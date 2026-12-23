@@ -185,7 +185,7 @@ export const d14: Record<keyof typeof source, string> = {
   'd14.resistance.apiblogi.desc': '“The app said chamomile tea. The patient was having a heart attack.” Names left out, printouts left in.',
   'd14.resistance.mia.label': 'Bring Mia to the practice to draw pictures in the waiting room',
   'd14.resistance.mia.desc': 'Up on the waiting-room wall go Maie, you and one very big syringe. Patients take photos.',
-  'd14.eveningNote': 'Nurse Maie: “Dr Kuusk used to say the best diagnostic device is two ears and a chair. Apps don’t have a chair.”',
+  'd14.eveningNote': 'Nurse Maie phones from home with a blocked nose: “Dr Kuusk used to say the best diagnostic device is two ears and a chair. Apps don’t have a chair.”',
   'd14.karmo.wants': 'cholesterol medicine',
   'd14.karmo.walkIn.triage': 'A young man, Karmo Vellet, 29, walk-in. Had a “health package” done at MegaClinic; the printout says cholesterol 6.2. He read up on the internet and is now afraid of a heart attack. No symptoms, blood pressure 126/80. Says his heart is calm — “for now”.',
   'd14.karmo.walkIn.bookedReply': 'The next working day? But what if in the meantime I… OK. OK. I’ll stop googling. For today.',

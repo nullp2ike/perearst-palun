@@ -19,6 +19,7 @@ import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
 import { linksForTopics, REAL_LIFE, type RealLink } from '../content/realLife';
 import { countsAtHearing, hearingOutlook } from '../rules/forecast';
+import { maieLeft } from '../rules/maie';
 
 /** Vea all: päris juhised samal teemal. */
 const linkRow = (links: RealLink[]) => (links.length ? `<div class="lc-links">📘 ${esc(t('evening.realFor'))} ${links.map(link).join(' · ')}</div>` : '');
@@ -106,7 +107,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const actions = availableActions(day, s);
     const lastDay = day.day >= DAYS.length;
     const hours = eveningHours(day, s, r);
-    // Kuulamine: kas mõni tegevus loeb seal (märk 🏛) ja vahekokkuvõtte õhtul õe Maie hinnang seisule.
+    // Kuulamine: kas mõni tegevus loeb seal (märk 🏛) ja vahekokkuvõtte õhtul Maie hinnang seisule (postiljoni oma, kui Maie on lahkunud).
     const outlook = hearingOutlook(day.day, s);
     const marked = actions.some(countsAtHearing);
 
@@ -130,7 +131,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           <div class="resist card">
             <h3>${esc(t(lastDay ? 'evening.lastAfterWork' : 'evening.afterWork'))}</h3>
             <p class="aw-intro">${esc(t(lastDay ? 'evening.lastHomeAt' : 'evening.homeAt', { time: fmtClock(hours.leftAt), n: hours.total }))}${hours.late ? ` <span class="aw-why">${esc(t('evening.lateHours', { n: hours.late }))}</span>` : ''}${hours.clinic ? ` <span class="aw-why">${esc(t('evening.clinicHours', { n: hours.clinic }))}</span>` : ''}</p>
-            ${outlook ? `<p class="aw-outlook ${outlook}">${esc(t(`evening.outlook.${outlook}`))}</p>` : ''}
+            ${outlook ? `<p class="aw-outlook ${outlook}">${esc(t(maieLeft(s) ? 'evening.outlook.post' : 'evening.outlook.maie', { text: t(`evening.outlook.${outlook}`) }))}</p>` : ''}
             ${actions.length ? `<p class="aw-hint">${esc(t('evening.chooseHint'))}${marked ? ` ${esc(t('evening.hearingLegend'))}` : ''}</p><div class="aw-meter"></div><div class="res-actions">${actions.map((a) => `<button type="button" class="ra" data-a="${a.id}" aria-pressed="false"><b>${esc(a.label)}</b><small>${esc(a.desc)}</small>${actionTags(a, s)}</button>`).join('')}</div>` : `<p class="muted">${esc(t(lastDay ? 'evening.lastNoActions' : 'evening.noActions'))}</p>`}
             <div class="aw-rest"></div>
             <div class="res-stats"></div>

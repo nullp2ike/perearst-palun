@@ -1490,7 +1490,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     if (ses.newHelp) say('maie', t(`maie.new.${ses.newHelp}`));
     if (ses.taught) say('resident', t(`twist.resident_tagasi.${ses.taught}`));
     const back = queue.filter((p) => ses.waitedDays(p) > 0).length;
-    if (back) say('maie', t('reschedule.backLog', { n: back }));
+    if (back) say('maie', t('reschedule.back', { n: back }));
     const dv = ses.delivery;
     if (dv?.sick) say('maie', t('vaccine.sick', { name: dv.sick }));
     if (dv) say('maie', t('vaccine.morning', { n: dv.doses, served: dv.served.length ? t('vaccine.morningServed', { n: dv.served.length }) : t('vaccine.morningNone') }));

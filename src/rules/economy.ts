@@ -69,23 +69,25 @@ export function isMonthEnd(date: string, next: string | undefined): boolean {
   return !next || next.slice(0, 7) !== date.slice(0, 7);
 }
 
-/** Õe palk: Maie tavapalk, tõstetud palk (kui jäi: usaldusega vähem, ilma selleta rohkem) või agentuuri õde (kui lahkus). */
+/** Õe palk: Maie tavapalk (sama palga eest tuleb ta ka tagasi), tõstetud palk (kui jäi: usaldusega vähem, ilma selleta rohkem) või agentuuri õde (kui lahkus). */
 export const NURSE = { base: 25, raised: 35, raisedFriend: 30, raisedStranger: 45, agency: 30, agencyBurnout: 2 };
 
-function nurseLine(s: GameState): LedgerLine {
-  if (s.flags.includes('maie_tagasi')) return { id: 'ode', label: t('ledger.nurseRaised'), amount: -NURSE.raised };
-  if (s.flags.includes('maie_lahkus')) return { id: 'ode', label: t('ledger.nurseAgency'), amount: -NURSE.agency };
+/** Kas Maie koha peal on agentuuri õde. Lahkumise ja naasmise päeval otsustab `DayResult.agencyNurse`: kes hommikul tööle tuli. */
+const agencyHired = (s: GameState) => s.flags.includes('maie_lahkus') && !s.flags.includes('maie_tagasi');
+
+function nurseLine(s: GameState, agency: boolean): LedgerLine {
+  if (agency) return { id: 'ode', label: t('ledger.nurseAgency'), amount: -NURSE.agency };
   if (s.flags.includes('maie_palk')) return { id: 'ode', label: t('ledger.nurseRaised'), amount: -(s.nurseWage ?? NURSE.raised) };
   return { id: 'ode', label: t('ledger.nurse'), amount: -NURSE.base };
 }
 
 export const HEATING = 10;
 
-export function dailyExpenses(s: GameState): LedgerLine[] {
+export function dailyExpenses(s: GameState, agency = agencyHired(s)): LedgerLine[] {
   const lines: LedgerLine[] = [
     { id: 'laen', label: t('ledger.loan'), amount: -45 },
     { id: 'rent', label: t('ledger.rent'), amount: -20 },
-    nurseLine(s),
+    nurseLine(s, agency),
     { id: 'kute', label: t('ledger.heating'), amount: -HEATING, optional: true },
     { id: 'toit', label: t('ledger.food'), amount: -12, optional: true },
   ];
@@ -104,7 +106,7 @@ export interface EveningChoice {
 }
 
 /** Rakendab õhtused valikud perele ja läbipõlemisele. Tagastab kirjelduse. */
-export function applyFamily(s: GameState, ch: EveningChoice): string[] {
+export function applyFamily(s: GameState, ch: EveningChoice, agency = agencyHired(s)): string[] {
   const notes: string[] = [];
   const f = s.family;
   // Rohtu saab anda ainult lapsele, kes oli juba haige (arvel on siis rohtude rida).
@@ -134,7 +136,7 @@ export function applyFamily(s: GameState, ch: EveningChoice): string[] {
     }
   }
   // Iga tööpäev väsitab; ilma Maieta veel rohkem.
-  s.burnout = Math.min(100, s.burnout + perksOf(s).dailyBurnout + (s.flags.includes('maie_lahkus') && !s.flags.includes('maie_tagasi') ? NURSE.agencyBurnout : 0));
+  s.burnout = Math.min(100, s.burnout + perksOf(s).dailyBurnout + (agency ? NURSE.agencyBurnout : 0));
   return notes;
 }
 
