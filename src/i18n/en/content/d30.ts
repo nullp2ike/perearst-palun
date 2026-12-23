@@ -2,7 +2,7 @@
 // Day 30: one-off patients, memo, newspaper, calls.
 import type { d30 as source } from '../../et/content/d30';
 export const d30: Record<keyof typeof source, string> = {
-  'd30.rules.1': 'Today consulting hours are 08:00–12:00 only. The Riigikogu hearing starts at 13:00. All earlier rules still apply.',
+  'd30.rules.1': 'Today consulting hours are 08:00–12:00 only. There is no computer time afterwards, so answer PADI messages between patients. The Riigikogu hearing starts at 13:00. All earlier rules still apply.',
   'd30.weekday': 'Friday',
   'd30.newspaper.masthead': 'DAILY PLUS',
   'd30.newspaper.headline': 'TODAY ON TOOMPEA: FAMILY DOCTOR VS MEGACLINIC',
@@ -12,7 +12,7 @@ export const d30: Record<keyof typeof source, string> = {
   'd30.newspaper.side.2': 'The ministry: “We are neutral.” The ministry’s adviser will sit next to MegaClinic at the hearing.',
   'd30.newspaper.side.3': 'Weather: clear, cold and windy. On Toompea, all three at once.',
   'd30.memoTitle': 'The last morning before the hearing',
-  'd30.memo.0': 'Consulting hours are in the morning only today. The waiting room is quiet — many people came only to wish you luck.',
+  'd30.memo.0': 'Consulting hours are in the morning only today and there is no separate computer time: answer PADI messages between patients. The waiting room is quiet — many people came only to wish you luck.',
   'd30.memo.1': 'All earlier rules still apply.',
   'd30.memo.2': 'At 12:00, lock the door. At 13:00, you speak.',
   'd30.aili.wants': 'sick note',

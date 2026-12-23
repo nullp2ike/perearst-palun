@@ -130,7 +130,7 @@ export const d13: Record<keyof typeof source, string> = {
   'd13.viive.followUps.1.answer': 'After the mushroom season. I was in the forest every day. I was picking off ticks like blueberries.',
   'd13.viive.followUps.2.question': 'Have you had anything on your skin?',
   'd13.viive.followUps.2.answer': 'In October I had a red ring on my shin. It kept growing. Nice and round, like a plate. Then it went away.',
-  'd13.viive.wrongReason': 'Ticks, a growing red ring and months of joint pain: suspected Lyme disease. She needs a blood test → REFERRAL (Cause unknown).',
+  'd13.viive.wrongReason': 'Ticks, a growing red ring and months of joint pain: suspected Lyme disease. She needs a blood test → REFERRAL (Cause unclear).',
   'd13.viive.reply.kinnita': 'Thank you. I’ll rest. And see whose turn it is tomorrow.',
   'd13.viive.reply.keeldu': 'Then I’ll go across the road. At least they have a prize draw.',
   'd13.viive.reply.saatekiri': 'A tick? From October? And I’ve been blaming the weather.',

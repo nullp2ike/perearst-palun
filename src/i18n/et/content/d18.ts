@@ -191,7 +191,7 @@ export const d18 = {
   'd18.alar.followUps.1.answer': 'Ei. Ei kõverda ega astu. Naaber tõi mind kelguga.',
   'd18.alar.followUps.2.question': 'Kaua te juba tantsinud olete?',
   'd18.alar.followUps.2.answer': 'Pensionist saadik. Enne ei olnud partnerit, nüüd ei ole põlve.',
-  'd18.alar.wrongReason': 'Üks kuum, punane ja paistes liiges ning palavik 38,7 °C: liigeses võib olla mädapõletik, mis rikub selle paari päevaga → KIIRABI (Põhjus teadmata). Valuvaigistist ei piisa.',
+  'd18.alar.wrongReason': 'Üks kuum, punane ja paistes liiges ning palavik 38,7 °C: liigeses võib olla mädapõletik, mis rikub selle paari päevaga → KIIRABI (Põhjus selgusetu). Valuvaigistist ei piisa.',
   'd18.alar.reply.kiirabi': 'Kiirabiga? Naaber ootab kelguga ukse taga! …Hea küll. Valss jääb järgmiseks laupäevaks.',
   'd18.alar.reply.kinnita': 'Aitäh! Laupäeval siis ühe jalaga.',
   'd18.alar.reply.keeldu': 'Siis tantsin istudes.',

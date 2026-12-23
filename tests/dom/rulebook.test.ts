@@ -5,7 +5,8 @@ import { DAYS } from '../../src/content/days';
 import { runDesk } from '../../src/scenes/desk';
 import { runMorning } from '../../src/scenes/morning';
 import { topicsOf } from '../../src/content/ruleTopics';
-import { needsAudit, withAuditLimit } from '../../src/rules/audit';
+import { needsAudit } from '../../src/rules/audit';
+import { briefing } from '../../src/rules/briefing';
 import { newGame, type GameState } from '../../src/state/gameState';
 
 let root: HTMLElement;
@@ -89,7 +90,7 @@ describe('auditi piir', () => {
     }
     // Kohatäidet ei näe mängija kunagi ja ükski teade ega reegel ei ütle kindlat numbrit.
     for (const d of DAYS) for (const text of [...d.memo, ...d.rules]) {
-      expect(withAuditLimit(text, {})).not.toMatch(/[{}]/);
+      expect(briefing(text, {}, d)).not.toMatch(/[{}]/);
       if (/auditirisk/i.test(text)) expect(text).toContain('{audit}');
     }
   });

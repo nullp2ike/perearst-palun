@@ -2,7 +2,7 @@
 // Day 22: one-off patients, memo, newspaper, calls.
 import type { d22 as source } from '../../et/content/d22';
 export const d22: Record<keyof typeof source, string> = {
-  'd22.rules.1': 'New tool: the pulse oximeter. Blood oxygen saturation (SpO₂) below 92% → AMBULANCE, diagnosis “Pneumonia”, even if the patient seems to be getting better.',
+  'd22.rules.1': 'Pulse oximeter: blood oxygen saturation (SpO₂) below 92% → AMBULANCE, diagnosis “Pneumonia”, even if the patient seems to be getting better.',
   'd22.weekday': 'Tuesday',
   'd22.newspaper.masthead': 'DAILY PLUS',
   'd22.newspaper.headline': 'Hospitals: patients with flu complications are arriving too late',

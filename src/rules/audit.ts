@@ -64,9 +64,6 @@ export function needsAudit(s: GameState): boolean {
   return s.auditRisk >= perksOf(s).auditAt;
 }
 
-/** Reegli või hommikuse teate tekst: `{audit}` on selle arsti auditi piir (sõltub arstist ja raamatupidajast). */
-export const withAuditLimit = (text: string, s: Pick<GameState, 'persona' | 'investments'>): string => text.replace('{audit}', String(perksOf(s).auditAt));
-
 const PRIORITY: Record<FindingKind, number> = { altkaemaks: 3, kiirabi: 2, vale_otsus: 1 };
 
 function kindOf(r: DecisionRecord): FindingKind | undefined {

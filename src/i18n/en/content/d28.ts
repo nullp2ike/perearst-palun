@@ -248,7 +248,7 @@ export const d28: Record<keyof typeof source, string> = {
   'd28.harri.followUps.1.answer': 'I am smiling! …My wife says only half of me is. And that I’m talking as if it’s Christmas.',
   'd28.harri.followUps.2.question': 'What colour will the curtains be?',
   'd28.harri.followUps.2.answer': 'Beige. My wife calls it “oat”.',
-  'd28.harri.wrongReason': 'Sudden dizziness with a drooping mouth, slurred speech and a weak hand: a stroke. Every minute counts → AMBULANCE (Cause unknown).',
+  'd28.harri.wrongReason': 'Sudden dizziness with a drooping mouth, slurred speech and a weak hand: a stroke. Every minute counts → AMBULANCE (Cause unclear).',
   'd28.harri.reply.kiirabi': 'An ambulance? What about the curtains? …My wife says the curtains can wait.',
   'd28.harri.reply.kinnita': 'Thank you. I’ll go home and lie down.',
   'd28.harri.reply.keeldu': 'I see. Darling, where’s my coat?',

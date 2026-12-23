@@ -1,5 +1,5 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
-import { perksOf, type Perks } from './doctors';
+import { freeWarnings, perksOf, type Perks } from './doctors';
 import { sumOf } from './investments';
 import { fulfilPromise, makePromise, settlePromises } from './promises';
 import { homeContacts, kaiLine, maieExtra, miaLine, patientLine, todaysExtraCall, type ExtraCall } from '../content/outcalls';
@@ -45,9 +45,9 @@ export const COUNSEL_FEE = 5;
 const RAPID_NEGATIVE: Partial<Record<Tool, { result: string; fact: string }>> = { kiirtest: FLU_NEGATIVE, streptotest: STREP_NEGATIVE };
 /** Nii mitmest vahendist alates on need madalas telefonis sahtlis (riba oleks kaherealine). */
 export const TOOL_DRAWER_FROM = 5;
-/** Mitu mängu-minutit vahend võtab (kiirtest kauem). */
-export function toolMinutes(tool: Tool): number {
-  return RAPID_NEGATIVE[tool] ? COST.rapidTest : COST.tool;
+/** Mitu mängu-minutit vahend võtab (kiirtest kauem); `factor` on arsti ja aparaadi kordaja. */
+export function toolMinutes(tool: Tool, factor = 1): number {
+  return Math.ceil((RAPID_NEGATIVE[tool] ? COST.rapidTest : COST.tool) * factor);
 }
 /** Kui kaua telefon heliseb, enne kui kõne jääb vastamata (mängu-minutites). */
 export const RING_MINUTES = 40;
@@ -502,7 +502,7 @@ export class DaySession {
     // Kirja vale vastus on rikkumine, aga trahvi ei too: trahv käib vastuvõtul tehtud vigade kohta.
     const inspector = this.day.twist === 'kontroll' && !message;
     const counted = this.result.citations.filter((x) => !this.messageCitations.has(x)).length;
-    const free = DIFFICULTY[difficultyOf(this.s)].freeWarnings + this.perks.warnings;
+    const free = freeWarnings(this.s);
     const fine = message ? 0 : inspector ? TWIST.inspectorFine : citationFine(counted, free);
     if (inspector) applyEffects(this.s, { auditRisk: TWIST.inspectorRisk });
     const citation: Citation = { name, reason, fine, topics };
@@ -717,7 +717,7 @@ export class DaySession {
 
   /** Mitu minutit see uuring sellel arstil võtab. */
   toolMinutes(tool: Tool): number {
-    return Math.ceil(toolMinutes(tool) * this.perks.tools * (this.taught === 'oppis' ? TWIST.residentTools : 1));
+    return toolMinutes(tool, this.perks.tools * (this.taught === 'oppis' ? TWIST.residentTools : 1));
   }
 
   /** Uurimisvahend. `undefined`, kui seda vahendit on sellel patsiendil juba kasutatud (või kui laual on kiri). */

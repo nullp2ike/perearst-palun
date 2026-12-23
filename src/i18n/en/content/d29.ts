@@ -2,7 +2,7 @@
 // Day 29: one-off patients, memo, newspaper, calls.
 import type { d29 as source } from '../../et/content/d29';
 export const d29: Record<keyof typeof source, string> = {
-  'd29.rules.1': 'No referral is needed for a psychiatrist, gynaecologist, ophthalmologist or dermatologist — the patient can go directly → REFUSE. An unnecessary referral takes a place in the specialist queue that someone else needs. (Referral to the mental health nurse, eating disorders, memory problems and psychosis: the day 26 rules apply.)',
+  'd29.rules.1': 'No referral is needed for a psychiatrist, gynaecologist, ophthalmologist or dermatologist — the patient can go directly → REFUSE. An unnecessary referral takes a place in the specialist queue that someone else needs. (Still in force: referral to the mental health nurse, the rules on eating disorders, memory problems and psychosis, and shingles near the eye → REFERRAL the same day.)',
   'd29.weekday': 'Thursday',
   'd29.newspaper.masthead': 'DAILY PLUS',
   'd29.newspaper.headline': 'Toompea decides tomorrow: will the family doctor stay a family doctor?',

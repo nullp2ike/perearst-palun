@@ -14,7 +14,7 @@ export const d21 = {
   'd21.newspaper.side.3': 'Ilmateade: külm ja niiske. Ideaalne viirusele.',
   'd21.memoTitle': 'Terviseamet · Gripiepideemia',
   'd21.memo.0': 'Gripiepideemia on välja kuulutatud. Ootesaal on täis.',
-  'd21.memo.4': 'Uus vahend: gripi kiirtest. Kraadiklaas ei erista grippi teistest viirustest, test eristab. Aga test võtab 8 minutit: kasutage seda siis, kui tulemus muudab ravi, mitte iga nohu puhul.',
+  'd21.memo.4': 'Uus vahend: gripi kiirtest. Kraadiklaas ei erista grippi teistest viirustest, test eristab. Aga test võtab {rapid} minutit: kasutage seda siis, kui tulemus muudab ravi, mitte iga nohu puhul.',
   'd21.memo.1': 'Viirusevastane ravim ei ole kõigile: ainult riskirühmale (65+, rasedad, kroonilised südame- ja kopsuhaiged) ja ainult esimese 48 tunni jooksul.',
   'd21.memo.2': 'Ülejäänutele: leht, puhkus, vedelik. Küsige, millal haigus algas.',
   'd21.memo.5': 'Epideemia ajal kestab vastuvõtt tund kauem, 15:00-ni. PADI kirjadele jääb üks tund.',
@@ -265,5 +265,5 @@ export const d21 = {
   'd21.madli.reply.keeldu': 'Selge. Siis maks.',
   'd21.madli.digilugu.0': 'Günekoloog: tugev menstruatsioon, muud haigust ei leitud',
   'd21.madli.digilugu.1': 'Analüüs: hemoglobiin 106 g/l (naisel norm 117–153), ferritiin 6 µg/l (madal)',
-  'd21.rules.4': 'Rauapuudus: tugeva menstruatsiooniga noorel naisel → rauatabletid: KINNITA. Mehel või üle 50-aastasel → kõigepealt otsi verejooksu: SAATEKIRI mao ja soole uuringule.',
+  'd21.rules.4': 'Rauapuudus: tugeva menstruatsiooniga noorel naisel → rauatabletid: KINNITA. Mehel või üle 50-aastasel → kõigepealt otsi verejooksu: SAATEKIRI gastroenteroloogile (mao ja soole uuring).',
 };

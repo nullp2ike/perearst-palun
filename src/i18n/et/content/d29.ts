@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day29.ts
 // Päev 29: üksikpatsiendid, memo, ajaleht, kõned.
 export const d29 = {
-  'd29.rules.1': 'Psühhiaatri, günekoloogi, silmaarsti ja nahaarsti juurde saatekirja vaja ei ole — patsient pöördub otse → KEELDU. Asjatu saatekiri võtab eriarsti järjekorras koha, mida keegi teine vajab. (Saatekiri vaimse tervise õele, söömishäire, mäluhäire ja psühhoos: kehtivad 26. päeva reeglid.)',
+  'd29.rules.1': 'Psühhiaatri, günekoloogi, silmaarsti ja nahaarsti juurde saatekirja vaja ei ole — patsient pöördub otse → KEELDU. Asjatu saatekiri võtab eriarsti järjekorras koha, mida keegi teine vajab. (Endiselt kehtivad: saatekiri vaimse tervise õele, söömishäire, mäluhäire ja psühhoosi reeglid ning vöötohatis silma juures → SAATEKIRI samal päeval.)',
   'd29.weekday': 'Neljapäev',
   'd29.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd29.newspaper.headline': 'Homme otsustab Toompea: kas perearst jääb perearstiks?',

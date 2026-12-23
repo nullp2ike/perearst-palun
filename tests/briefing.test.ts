@@ -1,0 +1,115 @@
+// Hommikused teated, käsiraamatu reeglid ja diagnostikatabel räägivad sama juttu, mida mäng teeb.
+import { describe, expect, it } from 'vitest';
+import { DAYS } from '../src/content/days';
+import { chartOn, DIAGNOSIS_LABEL, STAMP_LABEL } from '../src/content/reference';
+import type { DayContent, PatientCase } from '../src/content/types';
+import { et } from '../src/i18n/et';
+import { en } from '../src/i18n/en';
+import { allCases } from '../src/rules/alternates';
+import { briefing } from '../src/rules/briefing';
+import { DOCTOR_IDS } from '../src/rules/doctors';
+import { referralKind } from '../src/rules/evaluate';
+import { visitsEnd } from '../src/rules/inbox';
+import { DaySession } from '../src/rules/session';
+import { newGame, type GameState } from '../src/state/gameState';
+
+const day = (n: number) => DAYS[n - 1];
+const quiet = (d: DayContent): DayContent => ({ ...d, calls: [], patients: d.patients.filter((p) => !p.walkIn && !p.remote && !p.ifFlag && !p.ifNotFlag) });
+const memo = (n: number, s: Partial<GameState>) => day(n).memo.map((m) => briefing(m, s, day(n))).join('\n');
+const rules = (n: number, s: Partial<GameState> = {}) => day(n).rules.map((r) => briefing(r, s, day(n)));
+const cases: { c: PatientCase; d: DayContent }[] = DAYS.flatMap((d) => allCases(d).map((c) => ({ c, d })));
+
+describe('teated ja reeglid selle mängija arvudega', () => {
+  it.each([undefined, ...DOCTOR_IDS])('küsimused, hoiatused ja kiirtesti aeg on samad mis mängus (%s)', (persona) => {
+    for (const difficulty of ['tavaline', 'rahulik'] as const)
+      for (const investments of [[], ['aparaat']] as GameState['investments'][]) {
+        const s: GameState = { ...newGame(1), persona, difficulty, investments, day: 3 };
+        const ses = new DaySession(s, quiet(day(3)));
+        const first = memo(1, s);
+        ses.next();
+        expect(first).toContain(ses.followUpsLeft === 2 ? 'esitada kaks lisaküsimust' : 'esitada ühe lisaküsimuse');
+        for (const n of [16, 21]) expect(memo(n, s)).toContain(`${ses.toolMinutes('kiirtest')} minutit`);
+        expect(ses.toolMinutes('streptotest')).toBe(ses.toolMinutes('kiirtest'));
+        // Kõik valesti: nii mitu hoiatust, kui esimese päeva teade lubas, ja siis trahv.
+        const wrong: number[] = [];
+        for (let c = ses.current; c; c = ses.next() ? ses.current : null) {
+          const stamp = c.correct.includes('keeldu') ? 'kinnita' : 'keeldu';
+          const r = ses.decide(stamp, 'viirus');
+          if (r?.citation) wrong.push(r.citation.fine);
+        }
+        const words = ['', 'saate ühe hoiatuse', 'saate kaks hoiatust', 'saate kolm hoiatust'];
+        expect(wrong.some((f) => f > 0)).toBe(true);
+        expect(first).toContain(words[wrong.filter((f) => !f).length]);
+      }
+  });
+
+  it('kui Maiet tööl ei ole, ei luba käsiraamat tema vastuvõttu ega märkmeid', () => {
+    const about = (n: number, flags: string[]) => rules(n, { flags }).filter((r) => r.includes('Õde Maie'));
+    expect(about(20, []).join()).toContain('võtab külmetused');
+    for (const [n, flags] of [[20, ['maie_lahkus']], [14, []]] as [number, string[]][]) {
+      expect(about(n, flags).join()).not.toContain('võtab külmetused');
+      expect(about(n, flags)).toHaveLength(2);
+      for (const r of about(n, flags)) expect(r).toContain('praegu tööl ei ole');
+    }
+    expect(about(24, ['maie_lahkus', 'maie_tagasi']).join()).toContain('võtab külmetused');
+  });
+
+  it('ükski kohatäide ei jää täitmata, kummaski keeles pole teateid ega reegleid võõra kohatäitega', () => {
+    for (const d of DAYS) for (const text of [...d.memo, ...d.rules]) expect(briefing(text, {}, d)).not.toMatch(/[{}]/);
+    const marks = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
+    for (const [k, v] of Object.entries(et)) if (/^d\d+\.(memo|rules)\./.test(k)) expect(marks(en[k as keyof typeof en] ?? ''), k).toBe(marks(v));
+  });
+});
+
+describe('reeglid, mis jäävad käsiraamatusse kuu lõpuni', () => {
+  it('ei ütle „täna", „homme" ega „uus vahend" (välja arvatud viimase päeva reegel)', () => {
+    for (const r of rules(29)) expect(r).not.toMatch(/\b(täna|tänasest|homme)\b|^Uus (vahend|erand)/i);
+  });
+
+  it('nimetavad diagnoosi nii, nagu see nupul kirjas on', () => {
+    const labels = Object.values(DIAGNOSIS_LABEL);
+    const texts = [...DAYS.flatMap((d) => [...d.memo, ...rules(d.day)]), ...cases.map(({ c }) => c.wrongReason)];
+    for (const x of texts) {
+      for (const [, name] of x.matchAll(/diagnoo(?:s|siga|sist|sivalik) „([^"]+)"/g)) expect(labels.some((l) => l.startsWith(name)), x).toBe(true);
+      expect(x).not.toMatch(/Põhjus teadmata/);
+    }
+  });
+
+  it('silmaarsti saatekiri vöötohatise korral ja „saatekirja pole vaja" ei räägi teineteisele vastu', () => {
+    expect(rules(29).find((r) => r.includes('silmaarsti ja nahaarsti'))).toContain('vöötohatis silma juures');
+  });
+
+  it('eriarsti juurde saadetav uuring ei näi uuringufondi uuringuna', () => {
+    for (const id of ['d17-koit', 'd21-uno']) expect(referralKind(cases.find(({ c }) => c.id === id)!.c)).toBe('eriarst');
+    expect(rules(21).filter((r) => /unearsti juurde|gastroenteroloogile/.test(r))).toHaveLength(2);
+  });
+});
+
+describe('diagnostikatabel', () => {
+  it('iga tabelis oleva diagnoosiga õige tempel on selle päeva tabelireas kirjas', () => {
+    const missing = cases
+      .filter(({ c, d }) => c.diagnosis && d.diagnosis && !c.correct.includes('keeldu'))
+      .flatMap(({ c, d }) => {
+        const row = chartOn(d).find((r) => r.dx === c.diagnosis);
+        return row && c.correct.some((s) => row.action.includes(STAMP_LABEL[s])) ? [] : [`${c.id}: ${c.correct.join('/')} · ${c.diagnosis} · ${row?.action ?? 'rida puudub'}`];
+      });
+    expect(missing).toEqual([]);
+  });
+});
+
+describe('lubatud raha ja kellaajad', () => {
+  it('tervisetõendi 15 € tuleb ka siis, kui tõendit ei anta (teise nimistu patsienti ei vaadata läbi)', () => {
+    const certificates = cases.filter(({ c, d }) => d.day >= 18 && /^(relvaloa|toidukäitleja) tervisetõend/.test(c.wants) && !/nimistus ja ägedat/.test(c.wrongReason));
+    expect(certificates.length).toBeGreaterThan(10);
+    expect(certificates.filter(({ c }) => c.onCorrect?.money !== 15).map(({ c }) => c.id)).toEqual([]);
+  });
+
+  it('kus arvutitööks aega ei ole, ütlevad seda ka teade ja reegel', () => {
+    for (const d of DAYS.filter((x) => x.day >= 6)) {
+      const none = visitsEnd(d, d.dayLength ?? 480) >= (d.dayLength ?? 480);
+      expect(none, `päev ${d.day}`).toBe(d.day === 30);
+    }
+    expect(memo(30, {})).toContain('eraldi arvutitööd ei ole');
+    expect(rules(30).at(-1)).toContain('patsientide vahel');
+  });
+});

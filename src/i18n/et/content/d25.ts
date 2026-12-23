@@ -11,7 +11,7 @@ export const d25 = {
   'd25.newspaper.side.1': 'Lõuna Kaja: endine MegaKliiniku õde on valmis Riigikogus rääkima. Nime ei avaldata. Veel.',
   'd25.newspaper.side.2': 'Riigikogu sotsiaalkomisjon kinnitas: kuulamine toimub 29. jaanuaril, ka siis, kui pooled saadikud on haiged.',
   'd25.newspaper.side.3': 'Ilmateade: nädalavahetusel päike. Esimest korda jaanuaris. Keegi ei usu.',
-  'd25.memoTitle': 'Terviseamet · Epideemia lõpp ja vaktsineerimine',
+  'd25.memoTitle': 'Terviseamet · Epideemia taandub, vaktsineerimine jätkub',
   'd25.memo.0': 'Epideemia tipp on möödas. Paljud tulevad nüüd hilinenult vaktsiini saama.',
   'd25.memo.1': 'Vaktsiini ei tehta palavikuga või ägedalt haigele inimesele → KEELDU, tulgu tagasi, kui on terve.',
   'd25.memo.3': 'Gripi kiirtest jätab osa grippe leidmata. Kui pereliikmel on gripp kinnitatud, uskuge palavikku, mitte testi.',

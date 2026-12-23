@@ -2,7 +2,7 @@
 export const d5 = {
   'd5.siiri.documents.1.name': 'Siiri Kuldkepp (poja eest)',
   'd5.rules.1': 'Infarkti kahtlusel (valu rinnus, kiirgub kätte, kahvatu, higine) → KIIRABI kohe. Ka siis, kui patsient ise midagi muud palub.',
-  'd5.rules.2': 'Kiirabi kutsumine ilma põhjuseta → trahv.',
+  'd5.rules.2': 'Kiirabi kutsumine ilma põhjuseta on viga. Kiirabikutseid vaatab ka audiitor.',
   'd5.rules.3': 'Antibiootikumi viirushaigusele ei määrata.',
   'd5.weekday': 'Reede',
   'd5.newspaper.masthead': 'PÄEVALEHT PLUSS',
@@ -19,7 +19,7 @@ export const d5 = {
   'd5.memo.1': 'Uus diagnoos: Infarkti kahtlus.',
   'd5.memo.2': 'Reedeti on järjekord pikem. Terviseamet soovib teile jõudu.',
   'd5.memo.3': 'Esmaspäevast on tööpäev jagatud: vastuvõtt 8–14, siis arvutitöö. Perearstiabi digiplatvormil (PADI) saadavad patsiendid kirju, pilte ja retseptisoove. Paljud ei peagi kohale tulema.',
-  'd5.memo.4': 'Hea vastus hoiab patsiendil tee kokku ja jutt levib. Vastamata kirja saatja tuleb homme pahasena kohale. Ägedat kirja ei tohi jätta ootama. Kella neljast on ületunnid — need väsitavad.',
+  'd5.memo.4': 'Hea vastus hoiab patsiendil tee kokku ja jutt levib. Vastamata kirja saatja tuleb järgmisel tööpäeval pahasena kohale. Ägedat kirja ei tohi jätta ootama. Kella neljast on ületunnid — need väsitavad.',
   'd5.memo.5': 'Haiglast tulnud patsiendi lehte pikendab perearst. Vaadake haigla väljavõtte kuupäeva: kui see on möödas ja uut haigust ei ole, lehte ei pikendata.',
   'd5.mart.wants': 'kiire abi (süda!)',
   'd5.mart.lines.0.text': 'Doktor, mul on süda! Süda! Nüüd ma saan ilma järjekorrata, eks?',

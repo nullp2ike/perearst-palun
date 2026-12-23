@@ -205,5 +205,5 @@ export const d17 = {
   'd17.koit.reply.saatekiri': 'Uneuuring? Ma pean magama ja keegi teine teeb töö ära? Võtan.',
   'd17.koit.reply.kinnita': 'Aitäh! Naine kolib siis varsti rõdule.',
   'd17.koit.reply.keeldu': 'Hea küll. Magan siis edasi foori taga.',
-  'd17.rules.3': 'Uneapnoe: norskab, hingamine jääb magades seisma ja päeval jääb magama → SAATEKIRI uneuuringule. Unerohtu ei anna.',
+  'd17.rules.3': 'Uneapnoe: norskab, hingamine jääb magades seisma ja päeval jääb magama → SAATEKIRI unearsti juurde uneuuringule. Unerohtu ei anna.',
 };

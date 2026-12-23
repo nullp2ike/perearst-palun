@@ -12,7 +12,7 @@ export const d25: Record<keyof typeof source, string> = {
   'd25.newspaper.side.1': 'Local paper Lõuna Kaja: a former MegaClinic nurse is ready to speak before the Riigikogu. Name withheld. For now.',
   'd25.newspaper.side.2': 'The Riigikogu’s social affairs committee confirms the hearing will go ahead on 29 January, even if half the MPs are ill.',
   'd25.newspaper.side.3': 'Weather: sunshine at the weekend. The first this January. Nobody believes it.',
-  'd25.memoTitle': 'Health Board · End of the epidemic and vaccination',
+  'd25.memoTitle': 'Health Board · The epidemic is easing, vaccination continues',
   'd25.memo.0': 'The epidemic has peaked. Many people are now coming in late for their vaccine.',
   'd25.memo.1': 'No vaccine for anyone with a fever or an acute illness → REFUSE; they can come back once they’re well.',
   'd25.memo.3': 'The flu rapid test misses some cases. If a family member has confirmed flu, trust the fever, not the test.',

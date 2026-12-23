@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day22.ts
 // Päev 22: üksikpatsiendid, memo, ajaleht, kõned.
 export const d22 = {
-  'd22.rules.1': 'Uus vahend: oksümeeter (pulssoksümeeter). Hapnikusisaldus veres (SpO₂) alla 92% → KIIRABI, diagnoos „Kopsupõletik", ka siis, kui patsient tundub kosuv.',
+  'd22.rules.1': 'Oksümeeter (pulssoksümeeter): hapnikusisaldus veres (SpO₂) alla 92% → KIIRABI, diagnoos „Kopsupõletik", ka siis, kui patsient tundub kosuv.',
   'd22.weekday': 'Teisipäev',
   'd22.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd22.newspaper.headline': 'Haiglad: gripi tüsistustega patsiendid jõuavad kohale liiga hilja',

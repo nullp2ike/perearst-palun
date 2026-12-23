@@ -748,6 +748,15 @@ export const ui: Record<keyof typeof source, string> = {
   'twist.kontroll.noted': 'The inspector in the corner writes something down.',
   'twist.kontroll.dirtyLog': 'Mistakes the inspector noted: {n}. Audit risk +{risk}.',
   'twist.kontroll.cleanLog': 'The inspector didn’t have to issue a single fine and left satisfied. Audit risk −{risk}.',
+
+  // Memos and rules with this player's own numbers (src/rules/briefing.ts)
+  'briefing.questions.1': 'one follow-up question',
+  'briefing.questions.2': 'two follow-up questions',
+  'briefing.warnings.1': 'one warning',
+  'briefing.warnings.2': 'two warnings',
+  'briefing.warnings.3': 'three warnings',
+  'briefing.noNurse.visits': 'Nurse Maie isn’t at work at the moment. The agency nurse holds no appointments, so all the colds Maie would have seen come to you.',
+  'briefing.noNurse.records': 'Nurse Maie isn’t at work at the moment, so there are no records from her in PADI.',
   'desk.paperCard': '📁 Fetch paper file ({min} min)',
   'desk.dlPowerOut': 'No power. The health record is down until 12:00.',
   'desk.dlPaper': 'Paper file from the archive: {name}',

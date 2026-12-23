@@ -54,7 +54,8 @@ export const DIAGNOSIS_LABEL: Record<Diagnosis, string> = {
 };
 
 /** Ministeeriumi „lihtsustatud diagnostikatabel" (memo, päev 3). */
-export const DIAGNOSIS_CHART: { dx: Diagnosis; signs: string; action: string }[] = [
+type ChartRow = { dx: Diagnosis; signs: string; action: string };
+export const DIAGNOSIS_CHART: ChartRow[] = [
   { dx: 'terve', signs: t('ref.dxChart.0.signs'), action: t('ref.dxChart.0.action') },
   { dx: 'viirus', signs: t('ref.dxChart.1.signs'), action: t('ref.dxChart.1.action') },
   { dx: 'gripp', signs: t('ref.dxChart.2.signs'), action: t('ref.dxChart.2.action') },
@@ -68,6 +69,19 @@ export const DIAGNOSIS_CHART: { dx: Diagnosis; signs: string; action: string }[]
   { dx: 'arevus', signs: t('ref.dxChart.11.signs'), action: t('ref.dxChart.11.action') },
   { dx: 'psyyhika', signs: t('ref.dxChart.12.signs'), action: t('ref.dxChart.12.action') },
 ];
+
+/** Read, mida hilisem reegel täiendab: sellest päevast kehtib uus tekst. */
+const CHART_LATER: (ChartRow & { from: number })[] = [
+  { from: 7, dx: 'pohjus_tundmatu', signs: t('ref.dxChart.later.pohjus_tundmatu.signs'), action: t('ref.dxChart.later.pohjus_tundmatu.action') },
+  { from: 22, dx: 'kopsupoletik', signs: t('ref.dxChart.later.kopsupoletik.signs'), action: t('ref.dxChart.later.kopsupoletik.action') },
+  { from: 25, dx: 'gripp', signs: t('ref.dxChart.later.gripp.signs'), action: t('ref.dxChart.2.action') },
+];
+
+/** Diagnostikatabel sellel päeval: ainult päeva diagnoosid ja kehtiv tekst. */
+export function chartOn(day: { day: number; diagnosis?: boolean; diagnoses?: Diagnosis[] }): ChartRow[] {
+  if (!day.diagnosis) return [];
+  return DIAGNOSIS_CHART.filter((r) => !day.diagnoses || day.diagnoses.includes(r.dx)).map((r) => CHART_LATER.find((x) => x.dx === r.dx && x.from <= day.day) ?? r);
+}
 
 export const ID_CODE_HELP = [
   t('ref.idHelp.0'),

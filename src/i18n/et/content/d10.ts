@@ -137,7 +137,7 @@ export const d10 = {
   'd10.eha.followUps.1.answer': 'Viimasel ajal natuke punast. Ma arvasin, et see on peedisupist.',
   'd10.eha.followUps.2.question': 'Kui kaua see köha on kestnud?',
   'd10.eha.followUps.2.answer': 'Jaanipäevast. Või oli see võilillede ajal? Seelikud on vahepeal ka suureks jäänud, ma ei teagi, miks.',
-  'd10.eha.wrongReason': 'Pool aastat köha, verd rögas ja kaal langeb: see ei ole külmetus. Vaja on kopsuröntgenit → SAATEKIRI (Põhjus teadmata).',
+  'd10.eha.wrongReason': 'Pool aastat köha, verd rögas ja kaal langeb: see ei ole külmetus. Vaja on kopsuröntgenit → SAATEKIRI (Põhjus selgusetu).',
   'd10.eha.reply.kinnita': 'Aitäh. Tee aitab. Peedisuppi ma enam ei söö.',
   'd10.eha.reply.keeldu': 'Hea küll. Köhin siis tööl edasi. Head uut aastat kõigile.',
   'd10.eha.reply.saatekiri': 'Röntgen? Köha pärast? …Te vaatate mind väga tõsiselt. Olgu. Lähen kohe.',

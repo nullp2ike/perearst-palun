@@ -115,6 +115,7 @@ export const day27: DayContent = {
         { question: t('d27.anneli.followUps.2.question'), answer: t('d27.anneli.followUps.2.answer'), value: 'abi', key: true },
       ],
       wrongReason: t('d27.anneli.wrongReason'),
+      onCorrect: { money: 15 },
       onWrong: { auditRisk: 12 },
       reply: { kinnita: t('d27.anneli.reply.kinnita'), keeldu: t('d27.anneli.reply.keeldu') },
     },

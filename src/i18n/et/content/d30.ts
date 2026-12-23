@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day30.ts
 // Päev 30: üksikpatsiendid, memo, ajaleht, kõned.
 export const d30 = {
-  'd30.rules.1': 'Täna on vastuvõtt ainult 08:00–12:00. Kell 13 algab Riigikogu kuulamine. Kõik varasemad reeglid kehtivad.',
+  'd30.rules.1': 'Täna on vastuvõtt ainult 08:00–12:00. Pärast seda arvutitööd ei ole: vasta PADI kirjadele patsientide vahel. Kell 13 algab Riigikogu kuulamine. Kõik varasemad reeglid kehtivad.',
   'd30.weekday': 'Reede',
   'd30.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd30.newspaper.headline': 'TÄNA TOOMPEAL: PEREARST VS. MEGAKLIINIK',
@@ -11,7 +11,7 @@ export const d30 = {
   'd30.newspaper.side.2': 'Ministeerium: „Me oleme neutraalsed." Ministeeriumi nõunik istub kuulamisel MegaKliiniku kõrval.',
   'd30.newspaper.side.3': 'Ilmateade: selge, külm ja tuuline. Toompeal on kõik kolm korraga.',
   'd30.memoTitle': 'Viimane hommik enne kuulamist',
-  'd30.memo.0': 'Täna on vastuvõtt ainult hommikupoolikul. Ootesaalis on vähe inimesi — paljud tulid ainult head õnne soovima.',
+  'd30.memo.0': 'Täna on vastuvõtt ainult hommikupoolikul ja eraldi arvutitööd ei ole: vastake PADI kirjadele patsientide vahel. Ootesaalis on vähe inimesi — paljud tulid ainult head õnne soovima.',
   'd30.memo.1': 'Kõik varasemad reeglid kehtivad.',
   'd30.memo.2': 'Kell 12 lukustage uks. Kell 13 räägite teie.',
   'd30.aili.wants': 'töövõimetusleht',

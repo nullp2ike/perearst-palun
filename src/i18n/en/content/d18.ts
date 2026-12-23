@@ -192,7 +192,7 @@ export const d18: Record<keyof typeof source, string> = {
   'd18.alar.followUps.1.answer': 'No. I can’t bend it or stand on it. My neighbour brought me on a sledge.',
   'd18.alar.followUps.2.question': 'How long have you been dancing?',
   'd18.alar.followUps.2.answer': 'Since I retired. First I had no partner, now I’ve got no knee.',
-  'd18.alar.wrongReason': 'One hot, red, swollen joint and a fever of 38.7 °C: the joint may be infected, which can destroy it within days → AMBULANCE (Cause unknown). A painkiller isn’t enough.',
+  'd18.alar.wrongReason': 'One hot, red, swollen joint and a fever of 38.7 °C: the joint may be infected, which can destroy it within days → AMBULANCE (Cause unclear). A painkiller isn’t enough.',
   'd18.alar.reply.kiirabi': 'By ambulance? My neighbour’s waiting outside with the sledge! …All right. The waltz can wait till next Saturday.',
   'd18.alar.reply.kinnita': 'Thank you! On one leg this Saturday, then.',
   'd18.alar.reply.keeldu': 'Then I’ll dance sitting down.',

@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day04.ts
 export const d4 = {
   'd4.rules.1': 'Uuringu SAATEKIRI (röntgen, MRT, analüüs) maksab sinu uuringufondist 60 €. Eriarsti saatekiri fondi ei kuluta: eriarsti eest maksab Tervisekassa ise.',
-  'd4.rules.2': 'Saatekiri antakse ainult tabeli järgi (kopsupõletik, selgusetu pikaajaline kaebus). Patsiendi soovi või erakliiniku „soovituse" peale saatekirja ei anta.',
+  'd4.rules.2': 'Saatekiri antakse ainult siis, kui diagnostikatabel või mõni reegel seda ütleb (nt kopsupõletik, selgusetu pikaajaline kaebus). Patsiendi soovi või erakliiniku „soovituse" peale saatekirja ei anta.',
   'd4.rules.3': 'Uuringufond on kuu peale. Kui see on otsas, maksab Tervisekassa uuringu eest ainult kolmveerandi: ülejäänu maksab praksis ise.',
   'd4.weekday': 'Neljapäev',
   'd4.newspaper.masthead': 'PÄEVALEHT PLUSS',

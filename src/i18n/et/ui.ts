@@ -747,6 +747,15 @@ export const ui = {
   'twist.kontroll.noted': 'Kontrollija nurgas kirjutab midagi üles.',
   'twist.kontroll.dirtyLog': 'Kontrollija pani kirja {n} viga. Auditirisk +{risk}.',
   'twist.kontroll.cleanLog': 'Kontrollija ei pidanud ühtegi trahvi tegema ja lahkus rahulolevana. Auditirisk −{risk}.',
+
+  // Teated ja reeglid selle mängija arvudega (src/rules/briefing.ts)
+  'briefing.questions.1': 'ühe lisaküsimuse',
+  'briefing.questions.2': 'kaks lisaküsimust',
+  'briefing.warnings.1': 'ühe hoiatuse',
+  'briefing.warnings.2': 'kaks hoiatust',
+  'briefing.warnings.3': 'kolm hoiatust',
+  'briefing.noNurse.visits': 'Õde Maiet praegu tööl ei ole. Asendusõde oma vastuvõttu ei pea: külmetused, mida muidu nägi Maie, tulevad kõik sinu juurde.',
+  'briefing.noNurse.records': 'Õde Maiet praegu tööl ei ole, seega tema märkmeid PADIsse ei tule.',
   'desk.paperCard': '📁 Too paberkaart ({min} min)',
   'desk.dlPowerOut': 'Elektrit pole. Digilugu ei tööta kuni kella 12-ni.',
   'desk.dlPaper': 'Paberkaart arhiivist: {name}',

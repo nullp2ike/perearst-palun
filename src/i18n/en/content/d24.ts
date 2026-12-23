@@ -2,7 +2,7 @@
 // Day 24: single patients, memo, newspaper, calls.
 import type { d24 as source } from '../../et/content/d24';
 export const d24: Record<keyof typeof source, string> = {
-  'd24.rules.1': 'New exception to the other-list rule (from today): help patients from another list (e.g. MegaClinic’s) with an acute illness (sick note, referral, ambulance).',
+  'd24.rules.1': 'Exception to the other-list rule: help patients from another list (e.g. MegaClinic’s) with an acute illness (sick note, referral, ambulance).',
   'd24.rules.2': 'No prescription renewals or certificates for patients on another list → REFUSE (send them to their own family doctor). Check the patient list lookup.',
   'd24.weekday': 'Thursday',
   'd24.newspaper.masthead': 'DAILY PLUS',

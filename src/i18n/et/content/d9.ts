@@ -53,7 +53,7 @@ export const d9 = {
   'd9.andres.followUps.1.answer': 'Kus sa magad. Neli korda öö jooksul vetsu ja iga kord joon kraanist liitri vett. Kogu aeg on janu. Juba sügisest.',
   'd9.andres.followUps.2.question': 'Kuidas isu on?',
   'd9.andres.followUps.2.answer': 'Söön nagu hobune. Aga püksid ei püsi üleval, kümme kilo on kuhugi läinud. Naine on kade.',
-  'd9.andres.wrongReason': 'Kuid kestnud janu, öised vetsuskäigud ja kümme kadunud kilo: diabeedi kahtlus. Vaja on vereanalüüsi → SAATEKIRI (Põhjus teadmata).',
+  'd9.andres.wrongReason': 'Kuid kestnud janu, öised vetsuskäigud ja kümme kadunud kilo: diabeedi kahtlus. Vaja on vereanalüüsi → SAATEKIRI (Põhjus selgusetu).',
   'd9.andres.reply.kinnita': 'Aitäh. Lähen puhkan. Kraani kõrval.',
   'd9.andres.reply.keeldu': 'Siis ma lähen tööle ja magan seal. Joogivesi on seal ka.',
   'd9.andres.reply.saatekiri': 'Suhkur? Mina ju komme ei söögi. Noh, pühade ajal ei loe.',

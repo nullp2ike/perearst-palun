@@ -206,5 +206,5 @@ export const d17: Record<keyof typeof source, string> = {
   'd17.koit.reply.saatekiri': 'A sleep study? I sleep and someone else does the work? I’m in.',
   'd17.koit.reply.kinnita': 'Thank you! My wife will be moving out to the balcony soon, then.',
   'd17.koit.reply.keeldu': 'All right. I’ll go on sleeping at the traffic lights, then.',
-  'd17.rules.3': 'Sleep apnoea: snores, stops breathing while asleep and nods off during the day → REFERRAL for a sleep study. No sleeping pills.',
+  'd17.rules.3': 'Sleep apnoea: snores, stops breathing while asleep and nods off during the day → REFERRAL to a sleep specialist for a sleep study. No sleeping pills.',
 };

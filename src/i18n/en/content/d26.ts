@@ -3,7 +3,7 @@
 import type { d26 as source } from '../../et/content/d26';
 export const d26: Record<keyof typeof source, string> = {
   'd26.rules.1': 'Depression or exhaustion: the patient fills in the EST-Q questionnaire. Depression or exhaustion score 12 or above → APPROVE (sick note), diagnosis “Depression / exhaustion”.',
-  'd26.rules.2': 'Suicidal thoughts on the questionnaire → AMBULANCE, whatever the score. Scores below 12 and no suicidal thoughts → REFUSE.',
+  'd26.rules.2': 'Suicidal thoughts on the questionnaire → AMBULANCE, whatever the score. All scores (anxiety too) below 12 and no suicidal thoughts → REFUSE.',
   'd26.weekday': 'Monday',
   'd26.newspaper.masthead': 'DAILY PLUS',
   'd26.newspaper.headline': 'After the flu comes the fatigue: family doctors see record numbers of exhausted patients',
@@ -16,7 +16,7 @@ export const d26: Record<keyof typeof source, string> = {
   'd26.rules.4': 'Memory problems (memory test under 3 points, blood tests normal) → REFERRAL to a neurologist. Signs of an eating disorder (rapid weight loss, slow pulse) → REFERRAL to eating disorder treatment; no health certificate. Psychosis (hearing voices, convinced they are being followed) → AMBULANCE.',
   'd26.memoTitle': 'Health Board · Mental health after the epidemic',
   'd26.memo.0': 'After the epidemic, many people will come in exhausted or with mood disorders. Have the patient fill in the EST-Q questionnaire.',
-  'd26.memo.1': 'Depression or exhaustion score 12 or above → sick note and diagnosis “Depression / exhaustion”. Below 12 → REFUSE.',
+  'd26.memo.1': 'Depression or exhaustion score 12 or above → sick note and diagnosis “Depression / exhaustion”. All scores below 12 → REFUSE.',
   'd26.memo.2': 'If the questionnaire says “Suicidal thoughts: Yes” → AMBULANCE. Immediately. Even if the patient is smiling.',
   'd26.memo.4': 'The epidemic is over: consulting hours run until 14:00 again, with computer work after that.',
   'd26.memo.5': 'Not everyone needs a sick note. Alongside the family doctor, the mental health nurse and the psychologist are the first line of help, and a referral to them is free. A panic attack can feel like a heart attack: if the emergency department has checked the heart and there’s no pain now, the right stamp is REFERRAL.',

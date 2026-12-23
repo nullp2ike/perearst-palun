@@ -1,3 +1,4 @@
+import { DIFFICULTY, difficultyOf } from './difficulty';
 import { productOf, sumOf } from './investments';
 import type { GameState } from '../state/gameState';
 
@@ -58,6 +59,9 @@ export function perksOf(s: Pick<GameState, 'persona' | 'investments'>): Perks {
     smallTalk: p.smallTalk + sumOf(s, 'smallTalk'),
   };
 }
+
+/** Mitu viga päevas toob hoiatuse, mitte trahvi (raskus ja arst; kontrollija päeval mitte ühtegi). */
+export const freeWarnings = (s: Pick<GameState, 'persona' | 'investments' | 'difficulty'>): number => DIFFICULTY[difficultyOf(s)].freeWarnings + perksOf(s).warnings;
 
 /** Uue mängu seis valitud arstiga. */
 export function withDoctor(s: GameState, id: DoctorId, name?: string): GameState {

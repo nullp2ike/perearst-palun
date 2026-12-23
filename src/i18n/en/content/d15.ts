@@ -140,7 +140,7 @@ export const d15: Record<keyof typeof source, string> = {
   'd15.egle.followUps.1.answer': 'In September. After the first staff meeting. It hasn’t been better for a single day since.',
   'd15.egle.followUps.2.question': 'Can you swallow normally?',
   'd15.egle.followUps.2.answer': 'Bread gets stuck, since November. And there’s a lump on my neck, I thought it was nerves.',
-  'd15.egle.wrongReason': 'Four months of hoarseness, food getting stuck and a lump on the neck: a long-lasting complaint like this needs an ear, nose and throat specialist → REFERRAL (Cause unknown).',
+  'd15.egle.wrongReason': 'Four months of hoarseness, food getting stuck and a lump on the neck: a long-lasting complaint like this needs an ear, nose and throat specialist → REFERRAL (Cause unclear).',
   'd15.egle.reply.kinnita': 'Thank you. Three days of silence. The children will have to be their own bears.',
   'd15.egle.reply.keeldu': 'Then I’ll go back to the kindergarten and whisper.',
   'd15.egle.reply.saatekiri': 'To a specialist? …I’m glad you asked. I wouldn’t have said anything.',

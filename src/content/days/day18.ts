@@ -293,6 +293,7 @@ export const day18: DayContent = {
         { question: t('d18.reet.followUps.2.question'), answer: t('d18.reet.followUps.2.answer'), value: 'tühi' },
       ],
       wrongReason: t('d18.reet.wrongReason'),
+      onCorrect: { money: 15 },
       onWrong: { auditRisk: 12 },
       reply: { kinnita: t('d18.reet.reply.kinnita'), keeldu: t('d18.reet.reply.keeldu') },
     },

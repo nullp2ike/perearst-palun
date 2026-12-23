@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day24.ts
 // Päev 24: üksikpatsiendid, memo, ajaleht, kõned.
 export const d24 = {
-  'd24.rules.1': 'Uus erand teise nimistu reeglile (alates tänasest): teise nimistu (nt MegaKliiniku) patsienti aitad ägeda haiguse korral (leht, saatekiri, kiirabi).',
+  'd24.rules.1': 'Erand teise nimistu reeglile: teise nimistu (nt MegaKliiniku) patsienti aitad ägeda haiguse korral (leht, saatekiri, kiirabi).',
   'd24.rules.2': 'Teise nimistu patsiendile retsepti pikendust ega tõendit ei anna → KEELDU (suuna oma perearsti juurde). Vaata nimistu päringut.',
   'd24.weekday': 'Neljapäev',
   'd24.newspaper.masthead': 'PÄEVALEHT PLUSS',

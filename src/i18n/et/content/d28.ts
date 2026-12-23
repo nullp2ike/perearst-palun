@@ -247,7 +247,7 @@ export const d28 = {
   'd28.harri.followUps.1.answer': 'Naeratan ju! …Naine ütleb, et ainult ühe poolega. Ja et ma räägin, nagu oleks jõulud.',
   'd28.harri.followUps.2.question': 'Mis värvi kardinad tulevad?',
   'd28.harri.followUps.2.answer': 'Beežid. Naine ütleb „kaer".',
-  'd28.harri.wrongReason': 'Äkki tekkinud pearinglus koos viltuse suu, segase kõne ja nõrga käega: insult. Iga minut loeb → KIIRABI (Põhjus teadmata).',
+  'd28.harri.wrongReason': 'Äkki tekkinud pearinglus koos viltuse suu, segase kõne ja nõrga käega: insult. Iga minut loeb → KIIRABI (Põhjus selgusetu).',
   'd28.harri.reply.kiirabi': 'Kiirabi? Ja kardinad? …Naine ütleb, et kardinad ootavad.',
   'd28.harri.reply.kinnita': 'Aitäh. Lähen koju pikutama.',
   'd28.harri.reply.keeldu': 'Selge. Naine, kus mu mantel on?',

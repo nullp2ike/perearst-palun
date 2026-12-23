@@ -2,7 +2,7 @@
 import type { d4 as source } from '../../et/content/d4';
 export const d4: Record<keyof typeof source, string> = {
   'd4.rules.1': 'A test REFERRAL (X-ray, MRI, lab tests) costs €60 from your test budget. A specialist referral doesn’t touch the budget: the Health Insurance Fund pays the specialist itself.',
-  'd4.rules.2': 'Give a referral only where the diagnosis chart calls for one (pneumonia, unexplained long-term complaint). Not because the patient wants one, and not on a private clinic’s “recommendation”.',
+  'd4.rules.2': 'Give a referral only where the diagnosis chart or a rule calls for one (e.g. pneumonia, unexplained long-term complaint). Not because the patient wants one, and not on a private clinic’s “recommendation”.',
   'd4.rules.3': 'The test budget is monthly. Once it runs out, the Health Insurance Fund pays only three quarters of a test: the practice pays the rest itself.',
   'd4.weekday': 'Thursday',
   'd4.newspaper.masthead': 'DAILY PLUS',

@@ -54,7 +54,7 @@ export const d9: Record<keyof typeof source, string> = {
   'd9.andres.followUps.1.answer': 'Not a chance. Four trips to the toilet a night, and every time I drink a litre straight from the tap. I’m always thirsty. Have been since autumn.',
   'd9.andres.followUps.2.question': 'How’s your appetite?',
   'd9.andres.followUps.2.answer': 'I eat like a horse. But my trousers won’t stay up, ten kilos have gone somewhere. My wife’s jealous.',
-  'd9.andres.wrongReason': 'Months of thirst, trips to the toilet at night and ten kilos gone: suspected diabetes. He needs a blood test → REFERRAL (Cause unknown).',
+  'd9.andres.wrongReason': 'Months of thirst, trips to the toilet at night and ten kilos gone: suspected diabetes. He needs a blood test → REFERRAL (Cause unclear).',
   'd9.andres.reply.kinnita': 'Thanks. I’ll go and rest. Next to the tap.',
   'd9.andres.reply.keeldu': 'Then I’ll go to work and sleep there. They’ve got drinking water too.',
   'd9.andres.reply.saatekiri': 'Sugar? But I don’t even eat sweets. Well, the holidays don’t count.',

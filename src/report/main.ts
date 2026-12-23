@@ -63,7 +63,8 @@ const TWIST_SUMMARY: Record<Twist, string> = {
   kontroll: `Tervisekassa inspector in the room: every visit mistake costs ${TWIST.inspectorFine} € from the first one and adds +${TWIST.inspectorRisk} audit risk; a day without visit mistakes lowers audit risk by ${-TWIST.cleanAudit}. She is drawn in the corner of the room behind the patient (grey suit, glasses, clipboard) and writes after each fined mistake`,
 };
 import { simulate, STRATEGIES } from '../sim/simulate';
-import { AUDIT, withAuditLimit } from '../rules/audit';
+import { AUDIT } from '../rules/audit';
+import { briefing } from '../rules/briefing';
 import { canMiss, NO_SHOW, REASONS } from '../rules/noShow';
 import { moodOf } from '../content/moods';
 import { VACCINE_FROM_DAY, WAIT_FLU } from '../rules/vaccine';
@@ -272,7 +273,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       <h3>Day ${d.day} <small>${esc(d.weekday)} ${esc(d.date.split('-').reverse().join('.'))}</small></h3>
       <p class="paper">${esc(d.newspaper.headline)}</p>
       <h4>Unlocks</h4><p>${unlocks.join(', ') || '—'}</p>
-      <h4>Memo</h4><ul>${d.memo.map((m) => `<li>${esc(withAuditLimit(m, {}))}</li>`).join('')}</ul>
+      <h4>Memo</h4><ul>${d.memo.map((m) => `<li>${esc(briefing(m, {}, d))}</li>`).join('')}</ul>
       <h4>Queue</h4>
       <div class="bar"><span class="b1" style="width:${((dayCases.length - arcN) / dayCases.length) * 100}%"></span><span class="b2" style="width:${(arcN / dayCases.length) * 100}%"></span></div>
       <p class="muted">${dayCases.length - arcN} one-off · ${arcN} arc visits (incl. variants) · ${d.rules.length} rules in force</p>

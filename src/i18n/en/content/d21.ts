@@ -15,7 +15,7 @@ export const d21: Record<keyof typeof source, string> = {
   'd21.newspaper.side.3': 'Weather: cold and damp. Perfect for viruses.',
   'd21.memoTitle': 'Health Board · Flu epidemic',
   'd21.memo.0': 'A flu epidemic has been declared. The waiting room is full.',
-  'd21.memo.4': 'New tool: the flu rapid test. A thermometer can’t tell flu from other viruses; the test can. But it takes 8 minutes: use it when the result changes the treatment, not for every runny nose.',
+  'd21.memo.4': 'New tool: the flu rapid test. A thermometer can’t tell flu from other viruses; the test can. But it takes {rapid} minutes: use it when the result changes the treatment, not for every runny nose.',
   'd21.memo.1': 'The antiviral is not for everyone: only the risk group (65+, pregnant women, people with chronic heart or lung disease) and only within the first 48 hours.',
   'd21.memo.2': 'Everyone else: a sick note, rest, fluids. Ask when the illness started.',
   'd21.memo.5': 'During the epidemic, consulting hours last an hour longer, until 15:00. That leaves one hour for PADI messages.',
@@ -266,5 +266,5 @@ export const d21: Record<keyof typeof source, string> = {
   'd21.madli.reply.keeldu': 'I see. Liver it is.',
   'd21.madli.digilugu.0': 'Gynaecologist: heavy periods, no other illness found',
   'd21.madli.digilugu.1': 'Test: haemoglobin 106 g/L (normal for women 117–153), ferritin 6 µg/L (low)',
-  'd21.rules.4': 'Low iron: a young woman with heavy periods → iron tablets: APPROVE. A man, or anyone over 50 → look for bleeding first: REFERRAL for stomach and bowel tests.',
+  'd21.rules.4': 'Low iron: a young woman with heavy periods → iron tablets: APPROVE. A man, or anyone over 50 → look for bleeding first: REFERRAL to a gastroenterologist (stomach and bowel tests).',
 };

@@ -2,7 +2,7 @@
 // Päev 26: üksikpatsiendid, memo, ajaleht, kõned.
 export const d26 = {
   'd26.rules.1': 'Depressioon või kurnatus: patsient täidab EEK-2 küsimustiku. Depressiooni või kurnatuse skoor 12 või üle → KINNITA (leht), diagnoos „Depressioon / kurnatus".',
-  'd26.rules.2': 'Enesetapumõtted küsimustikus → KIIRABI, ükskõik milline on skoor. Skoorid alla 12 ja enesetapumõtteid pole → KEELDU.',
+  'd26.rules.2': 'Enesetapumõtted küsimustikus → KIIRABI, ükskõik milline on skoor. Kõik skoorid (ka ärevus) alla 12 ja enesetapumõtteid pole → KEELDU.',
   'd26.weekday': 'Esmaspäev',
   'd26.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd26.newspaper.headline': 'Pärast grippi tuleb väsimus: perearstide juurde jõuab rekordarv kurnatud patsiente',
@@ -15,7 +15,7 @@ export const d26 = {
   'd26.rules.4': 'Mäluhäire (mälutest alla 3 punkti, analüüsid korras) → SAATEKIRI neuroloogile. Söömishäire märgid (kiire kaalulangus, aeglane pulss) → SAATEKIRI söömishäirete ravisse, tervisetõendit ei anta. Psühhoos (hääled, veendumus, et jälitatakse) → KIIRABI.',
   'd26.memoTitle': 'Terviseamet · Vaimne tervis pärast epideemiat',
   'd26.memo.0': 'Pärast epideemiat tulevad paljud kurnatuse ja meeleoluhäirega. Laske patsiendil täita EEK-2 küsimustik.',
-  'd26.memo.1': 'Depressiooni või kurnatuse skoor 12 või üle → leht ja diagnoos „Depressioon / kurnatus". Alla 12 → KEELDU.',
+  'd26.memo.1': 'Depressiooni või kurnatuse skoor 12 või üle → leht ja diagnoos „Depressioon / kurnatus". Kõik skoorid alla 12 → KEELDU.',
   'd26.memo.2': 'Kui küsimustikus on vastus „Enesetapumõtted: Jah" → KIIRABI. Kohe. Ka siis, kui patsient naeratab.',
   'd26.memo.4': 'Epideemia on läbi: vastuvõtt on jälle 14:00-ni, pärast seda arvutitöö.',
   'd26.memo.5': 'Kõik ei vaja lehte. Vaimse tervise õde ja psühholoog on perearsti kõrval esimene abi ja saatekiri nende juurde on tasuta. Ärevushoog võib tunduda nagu infarkt: kui EMO on südame üle vaadanud ja praegu valu pole, on õige SAATEKIRI.',

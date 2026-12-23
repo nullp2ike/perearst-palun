@@ -139,7 +139,7 @@ export const d15 = {
   'd15.egle.followUps.1.answer': 'Septembris. Pärast esimest koosolekut. Vahepeal ei ole päevagi parem olnud.',
   'd15.egle.followUps.2.question': 'Kas neelata saate normaalselt?',
   'd15.egle.followUps.2.answer': 'Leib jääb kinni, juba novembrist. Ja kaela peal on mingi muhk, ma mõtlesin, et see on närvidest.',
-  'd15.egle.wrongReason': 'Neli kuud kähe hääl, toit jääb kinni ja kaelal on muhk: pikaajaline kaebus vajab kõrva-nina-kurguarsti → SAATEKIRI (Põhjus teadmata).',
+  'd15.egle.wrongReason': 'Neli kuud kähe hääl, toit jääb kinni ja kaelal on muhk: pikaajaline kaebus vajab kõrva-nina-kurguarsti → SAATEKIRI (Põhjus selgusetu).',
   'd15.egle.reply.kinnita': 'Aitäh. Kolm päeva vaikust. Lapsed peavad ise karud olema.',
   'd15.egle.reply.keeldu': 'Siis ma lähen tagasi lasteaeda ja sosistan.',
   'd15.egle.reply.saatekiri': 'Eriarsti juurde? …Hästi, et te küsisite. Mina ei oleks öelnud.',

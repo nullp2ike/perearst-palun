@@ -138,7 +138,7 @@ export const d10: Record<keyof typeof source, string> = {
   'd10.eha.followUps.1.answer': 'A bit of red lately. I thought it was the beetroot soup.',
   'd10.eha.followUps.2.question': 'How long have you had this cough?',
   'd10.eha.followUps.2.answer': 'Since Midsummer. Or was it when the dandelions were out? My skirts have got too big as well. I don’t know why.',
-  'd10.eha.wrongReason': 'Six months of coughing, blood in the phlegm and losing weight: that’s not a cold. She needs a chest X-ray → REFERRAL (Cause unknown).',
+  'd10.eha.wrongReason': 'Six months of coughing, blood in the phlegm and losing weight: that’s not a cold. She needs a chest X-ray → REFERRAL (Cause unclear).',
   'd10.eha.reply.kinnita': 'Thank you. Tea will help. No more beetroot soup.',
   'd10.eha.reply.keeldu': 'All right. I’ll carry on coughing at work, then. Happy New Year, everyone.',
   'd10.eha.reply.saatekiri': 'An X-ray? For a cough? …You look very serious. All right. I’ll go straight away.',

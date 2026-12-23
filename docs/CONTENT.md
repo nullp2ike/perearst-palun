@@ -378,9 +378,20 @@ The campaign ends with a Riigikogu committee hearing on lifting the ownership re
 
 `tests/content.test.ts` checks that every evidence item, witness and attack condition has a source in the content, and that every normal claim can be answered. `npm run sim` prints the vote for each simulated player. There are several ways to win: flawless desk work plus copied documents wins narrowly without evening actions, evenings spent on the hearing win without copied documents, and the activist (both) wins comfortably. Desk work alone loses. `tests/balance.test.ts` checks that the activist starts the debate below the majority and ends at or below 80, that the careful desk player with documents wins by at most 4 and loses with two wrong answers, and that the evening campaign wins without documents. Two flags from the last week also add votes: `artikkel_teine` (Kertu's second article, `VOTE.media2`) and `kone_valmis` (the prepared speech, `VOTE.speech`).
 
+## Memos and rules
+
+`briefing` in `src/rules/briefing.ts` turns a memo or handbook rule into what is true for this player. Never write a number that depends on the doctor, a purchase or the difficulty; use a placeholder:
+
+- `{audit}`: audit limit in %; `{questions}`: "ühe lisaküsimuse" / "kaks lisaküsimust"; `{warnings}`: warnings a day before fines; `{rapid}`: minutes for a rapid test.
+- The two rules about Maie's own appointments and records change while she is ill or has left.
+- A rule stays in the handbook to day 30, so don't write "today", "new" or "from today" in it (day 30's own rule may), and name the diagnosis exactly as on its button.
+- When a rule changes what a diagnosis chart row says, add the new row to `CHART_LATER` in `src/content/reference.ts`.
+- When a later rule seems to forbid what an earlier one asks for (referral to an eye doctor, day 19 and day 29), say in the later one what still applies.
+- `tests/briefing.test.ts` compares the memos and rules with the game's own numbers.
+
 ## Tervisekassa audit
 
-When the evening audit risk reaches the doctor's limit (`perksOf(s).auditAt`: 50, but 35 or 65 for two of the doctors, and 15 more with the accountant), on the next working morning an inspector visits after the newspaper and before the first patient (`src/rules/audit.ts`, scene `src/scenes/audit.ts`, texts `src/content/audit/et.ts`). In memos and rules write the limit as `{audit}`: `withAuditLimit` fills in this doctor's number. To try it, open the game with `?audit`. It doesn't touch the save.
+When the evening audit risk reaches the doctor's limit (`perksOf(s).auditAt`: 50, but 35 or 65 for two of the doctors, and 15 more with the accountant), on the next working morning an inspector visits after the newspaper and before the first patient (`src/rules/audit.ts`, scene `src/scenes/audit.ts`, texts `src/content/audit/et.ts`). In memos and rules write the limit as `{audit}` (see "Memos and rules"). To try it, open the game with `?audit`. It doesn't touch the save.
 
 - **What's reviewed:** every decision goes into `GameState.history`. The inspector looks only at spending:
   - accepted bribes (always first)

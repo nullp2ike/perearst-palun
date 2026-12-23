@@ -3,7 +3,7 @@ import type { d5 as source } from '../../et/content/d5';
 export const d5: Record<keyof typeof source, string> = {
   'd5.siiri.documents.1.name': 'Siiri Kuldkepp (for her son)',
   'd5.rules.1': 'Suspected heart attack (chest pain radiating to the arm, pale, sweaty) → AMBULANCE at once. Even if the patient is asking for something else.',
-  'd5.rules.2': 'Calling an ambulance without good reason → a fine.',
+  'd5.rules.2': 'Calling an ambulance without good reason is a mistake. Auditors check ambulance calls too.',
   'd5.rules.3': 'No antibiotics for viral illness.',
   'd5.weekday': 'Friday',
   'd5.newspaper.masthead': 'DAILY PLUS',
@@ -20,7 +20,7 @@ export const d5: Record<keyof typeof source, string> = {
   'd5.memo.1': 'New diagnosis: Suspected heart attack.',
   'd5.memo.2': 'The waiting room is fuller on Fridays. The Health Board wishes you strength.',
   'd5.memo.3': 'From Monday the working day is split in two: consulting hours 8:00–14:00, then computer work. On the family practice digital platform (PADI), patients send messages, photos and prescription requests. Many of them don’t need to come in at all.',
-  'd5.memo.4': 'A good answer saves the patient a trip, and word gets around. If a message goes unanswered, the patient turns up tomorrow, annoyed. An urgent message must not be left waiting. From four o’clock it’s overtime — and overtime wears you out.',
+  'd5.memo.4': 'A good answer saves the patient a trip, and word gets around. If a message goes unanswered, the patient turns up on the next working day, annoyed. An urgent message must not be left waiting. From four o’clock it’s overtime — and overtime wears you out.',
   'd5.memo.5': 'When a patient comes back from hospital, the family doctor extends the sick note. Check the date on the discharge letter: if it has passed and there is no new illness, do not extend it.',
   'd5.mart.wants': 'urgent help (heart!)',
   'd5.mart.lines.0.text': 'Doctor, it’s my heart! My heart! So I get to jump the queue, right?',
