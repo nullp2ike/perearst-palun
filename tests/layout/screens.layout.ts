@@ -551,8 +551,8 @@ async function* walkEnd(page: Page): AsyncGenerator<string> {
     await mount(page, 'evening', d);
     await page.waitForSelector('.evening .fam-face svg');
     yield `õhtu ${d}`;
-    // Pikima selgitusega arv (tõendid) ja audiitori piir.
-    if (d === EVENING_DAYS[0]) for (const n of [1, 4]) if (await click(page, `.rs:nth-child(${n})`)) {
+    // Pikima selgitusega arv (tõendid) ja audiitori piir. Esimesel õhtul tõendeid ja liitlasi veel pole.
+    if (d === 15) for (const n of [1, 4]) if (await click(page, `.rs:nth-child(${n})`)) {
       yield `õhtu ${d}: arvu selgitus ${n}`;
       await click(page, '.btn-stat-close');
     }

@@ -276,10 +276,11 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       return copy.burnout;
     }
 
-    // Neli arvu: selgitus avaneb puudutusest, et kaardile jääks ruumi valikutele.
-    const stats: [label: string, value: string | number, help: () => string][] = [
-      [t('evening.evidence'), s.evidence, () => t('evening.evidenceHelp')],
-      [t('evening.allies'), s.allies, () => t('evening.alliesHelp')],
+    // Kuni neli arvu: selgitus avaneb puudutusest, et kaardile jääks ruumi valikutele. Tõendid ja liitlased ilmuvad
+    // koos esimese tõendi või liitlasega: enne pole mängijal nende nulliga midagi peale hakata.
+    const stats: Stat[] = [
+      ...(s.evidence ? [[t('evening.evidence'), s.evidence, () => t('evening.evidenceHelp')] as Stat] : []),
+      ...(s.allies || s.hadAllies ? [[t('evening.allies'), s.allies, () => t('evening.alliesHelp')] as Stat] : []),
       [t('evening.list'), s.listSize, () => t('evening.listHelp')],
       // Audiitori piir sõltub arstist ja raamatupidajast (ka sellest, kelle palkad täna).
       [t('evening.audit'), `${s.auditRisk}%`, () => (lastDay ? t('evening.auditHelpLast') : t('evening.auditHelp', { n: perksOf(invest ? { ...s, investments: [...owned(s), invest] } : s).auditAt }))],
@@ -312,6 +313,9 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     });
   });
 }
+
+/** Õhtune arv kaardi all: nimi, väärtus ja selgitus. */
+type Stat = [label: string, value: string | number, help: () => string];
 
 /** Ühe arvu selgitus (tõendid, liitlased, nimistu, auditirisk). Sulgub nupust või kõrvale puudutades. */
 function openStat(root: HTMLElement, from: HTMLElement, title: string, help: string) {

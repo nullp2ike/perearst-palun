@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { isStandby } from '../../src/content/standby';
 import { DAYS } from '../../src/content/days';
-import type { DayContent, PatientCase, Tool } from '../../src/content/types';
+import type { DayContent, Effects, PatientCase, Tool } from '../../src/content/types';
 import { voteEnding } from '../../src/rules/vote';
 import type { DayResult } from '../../src/rules/session';
 import { runDesk } from '../../src/scenes/desk';
@@ -17,7 +17,7 @@ import { INVESTMENTS } from '../../src/rules/investments';
 import { simulateHearing } from '../../src/sim/simulate';
 import { simulate, STRATEGIES } from '../../src/sim/simulate';
 import { LATE_BURNOUT, remoteView } from '../../src/rules/inbox';
-import { clearSave, load, newGame, save, SAVE_KEY } from '../../src/state/gameState';
+import { applyEffects, clearSave, load, newGame, save, SAVE_KEY } from '../../src/state/gameState';
 import { t } from '../../src/i18n';
 import { TOOL_DRAWER_FROM, toolMinutes } from '../../src/rules/session';
 import { TOOL_LABEL } from '../../src/content/reference';
@@ -386,6 +386,7 @@ describe('õhtustseen', () => {
 
   it('pärast tööd: tunnid näha, valik võtab aega ja mis ei mahu, on keelatud', () => {
     const s = newGame();
+    applyEffects(s, { evidence: 2, allies: 1 });
     const day = DAYS.find((d) => d.day === 15)!;
     const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [], leftAt: 480 + 45 };
     runEvening(root, s, day, r);
@@ -394,11 +395,11 @@ describe('õhtustseen', () => {
     expect($('.aw-free')!.textContent).toContain('3 h');
     expect($('.aw-intro .aw-why')!.textContent).toBe('ületöö −1 h');
     // Neli arvu: selgitus on peidus, avaneb puudutusest ja sulgub nupust või kõrvale puudutades.
-    expect([...root.querySelectorAll('.rs')].map((b) => b.getAttribute('aria-label'))).toEqual(['📁 Tõendid: 0', '🤝 Liitlased: 0', `👥 Nimistu: ${s.listSize}`, '⚠️ Auditirisk: 0%']);
+    expect([...root.querySelectorAll('.rs')].map((b) => b.getAttribute('aria-label'))).toEqual(['📁 Tõendid: 2', '🤝 Liitlased: 1', `👥 Nimistu: ${s.listSize}`, '⚠️ Auditirisk: 0%']);
     expect($('.res-stats')!.textContent).not.toContain('Kolleegid');
     const allies = root.querySelectorAll<HTMLButtonElement>('.rs')[1];
     allies.click();
-    expect($('.stat-modal h2')!.textContent).toContain('Liitlased: 0');
+    expect($('.stat-modal h2')!.textContent).toContain('Liitlased: 1');
     expect($('.stat-modal')!.textContent).toContain('Kolleegid');
     $('.btn-stat-close')!.click();
     expect($('.stat-modal')).toBeNull();
@@ -418,6 +419,23 @@ describe('õhtustseen', () => {
     sat.click();
     expect(cinema.disabled).toBe(false);
     expect($('.aw-rest')!.textContent).toContain('−1');
+  });
+
+  it('pärast tööd: tõendid ja liitlased ilmuvad alles siis, kui neid on; kaotatud liitlane jääb nulliga näha', () => {
+    const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [], leftAt: 480 };
+    const shown = (...fx: Effects[]) => {
+      const s = newGame();
+      fx.forEach((e) => applyEffects(s, e));
+      root.innerHTML = '';
+      runEvening(root, s, DAYS[0], r);
+      return [...root.querySelectorAll('.rs span')].map((x) => x.textContent!.replace(/^\S+ /, ''));
+    };
+    expect(shown()).toEqual(['Nimistu', 'Auditirisk']);
+    expect(shown({ evidence: 1 })).toEqual(['Tõendid', 'Nimistu', 'Auditirisk']);
+    expect(shown({ allies: 1 })).toEqual(['Liitlased', 'Nimistu', 'Auditirisk']);
+    expect(shown({ allies: -1 })).toEqual(['Nimistu', 'Auditirisk']);
+    expect(shown({ allies: 1 }, { allies: -1 })).toEqual(['Liitlased', 'Nimistu', 'Auditirisk']);
+    expect($('.rs b')!.textContent).toBe('0');
   });
 
   it('pärast tööd: lubadus, läbipõlemise kokkuvõte ja audiitori piir ütlevad sama mis mängu reeglid', async () => {

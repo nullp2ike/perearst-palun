@@ -56,6 +56,8 @@ export interface GameState {
   auditRisk: number; // 0..100
   evidence: number;
   allies: number;
+  /** Arstil on kunagi liitlasi olnud: õhtul jääb arv näha ka siis, kui viimane läks ära. */
+  hadAllies?: true;
   budget: number; // uuringufondi kuu osa (€): röntgen, MRT, analüüsid. Eriarsti saatekiri seda ei kuluta.
   flags: string[];
   /** Tasuta gripivaktsiini doosid kapis (riskirühmale). */
@@ -185,6 +187,7 @@ export function applyEffects(s: GameState, e: Effects | undefined): void {
   if (e.auditRisk) s.auditRisk = clamp(s.auditRisk + e.auditRisk, 0, 100);
   if (e.evidence) s.evidence += e.evidence;
   if (e.allies) s.allies = Math.max(0, s.allies + e.allies);
+  if (s.allies) s.hadAllies = true;
   if (e.budget) s.budget += e.budget;
   if (e.trust) addTrust(s, e.trust);
   if (e.nurseWage) s.nurseWage = e.nurseWage;
