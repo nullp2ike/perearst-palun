@@ -427,7 +427,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['Kertu\'s reminder', 'day 10: journalist Kertu phones only if the doctor has not yet chosen a single 🏛 evening action (allies or witnesses from phone calls don\'t count). She explains that desk work doesn\'t reach the Riigikogu and points at the 🏛 actions; asking her for help gives +1 ally. The first 🏛 action sets the flag ohtu_kuulamisele'],
       ['Maie on the hearing', `on the evenings of days ${HEARING_CHECKPOINTS.join(', ')} nurse Maie (the postman, if she has left) says how the hearing looks, without numbers, from the same tally as the vote (a flawless hearing on that evening\'s state): far (more than ${HEARING_FAR} below ${VOTE.majority}; with 3+ allies and no evidence she says the folder is empty), close, or majority reached`],
       ['Rest', `unused hours are rest: burnout −1 per ${EVENING.restHoursPerPoint} h, applied after the ending check`],
-      ['Card', '"Pärast tööd": when you left work, free hours, a meter, burnout now and on the next working day, and one-line explanations of Tõendid, Liitlased, Nimistu and Auditirisk (with this doctor\'s own audit limit)'],
+      ['Card', '"Pärast tööd": when you left work, free hours, a meter, what the unused hours take off burnout, and one-line explanations of Tõendid and Liitlased (each only once the doctor has had some), Nimistu and Auditirisk (with this doctor\'s own audit limit)'],
     ]],
     ['Gifts', [
       ['On the desk', 'an accepted gift stays on the desk among the papers for the rest of the day (its icon); it can be dragged, and tapping a gift or a paper brings it to the front'],
