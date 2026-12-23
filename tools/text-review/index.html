@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Text review</title>
-<meta name="claude:search" content="A proofreading tool for the game Mis mureks? (What’s the Trouble?). It shows every text of the game in Estonian and English side by side, sorted by day, patient and screen. The reader marks lines that need a fix, writes a note or a better wording, ticks off scenes as checked and sees which ones are left. Green desk colours, white paper cards and red FIX stamps. Also: translation review, localisation checker, proofreading list.">
+<meta name="claude:search" content="A proofreading tool for the game Mis mureks? (What’s the Trouble?). It shows every text of the game in Estonian and English side by side, sorted by day, patient and screen. The reader marks lines that need a fix, writes a note or a better wording, ticks the lines that are OK and sees how many are left. Green desk colours, white paper cards, green OK and red FIX stamps. Also: translation review, localisation checker, proofreading list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
 <style>
@@ -46,18 +46,20 @@ main h2{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:800;letter-sp
 .row{border-top:1px solid var(--rule);padding:10px 18px}
 .lab{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
 .lab b{display:block;width:fit-content;background:var(--yel);color:var(--ink);font-weight:600;border-radius:5px;padding:0 6px;margin-top:2px}
-.cell{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:2px 8px;border-radius:8px;padding:2px 0 2px 8px;margin-left:-8px}
+.cell{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px;gap:2px;border-radius:8px;padding:2px 0 2px 8px;margin-left:-8px}
 .cell p{margin:0;padding:9px 0;white-space:pre-line;overflow-wrap:break-word}
 .cell var{font-style:normal;background:light-dark(#dbe9f7,#22384d);border-radius:4px;padding:0 4px}
 .cell.on{background:var(--tint)}
 .cell .old{color:var(--soft);padding-bottom:0}
 .cell .old s{text-decoration-thickness:1px}
-.flag{border:0;background:none;min-height:44px;width:56px;padding:0;color:var(--soft);display:grid;place-items:center;align-self:start}
-.flag svg{width:20px;height:20px;opacity:.65}
-.flag:hover svg{opacity:1;color:var(--red)}
-.flag:disabled{opacity:.35;cursor:default}
-.flag span{display:none;border:2.5px solid var(--red);color:var(--red);border-radius:5px;padding:1px 6px;font-weight:800;font-size:15px;line-height:1.2;transform:rotate(-7deg)}
-.on .flag span{display:block}.on .flag svg{display:none}
+.cell p{padding-right:6px}
+.flag,.tick{border:0;background:none;min-height:44px;width:46px;padding:0;color:var(--soft);display:grid;place-items:center;align-self:start}
+.flag svg,.tick svg{width:20px;height:20px;opacity:.65}
+.flag:hover svg{opacity:1;color:var(--red)}.tick:hover svg{opacity:1;color:var(--good)}
+.flag:disabled,.tick:disabled{opacity:.35;cursor:default}
+.flag span,.tick span{display:none;border:2.5px solid;border-radius:5px;padding:1px 5px;font-weight:800;font-size:15px;line-height:1.2;transform:rotate(-7deg)}
+.flag span{color:var(--red)}.tick span{color:var(--good)}
+.flag[aria-pressed=true] span,.tick[aria-pressed=true] span{display:block}.flag[aria-pressed=true] svg,.tick[aria-pressed=true] svg{display:none}
 .edit{grid-column:1/-1;padding:0 8px 10px 0;display:grid;gap:8px}
 .edit label{font-size:14px;font-weight:600}
 .edit textarea{width:100%;min-height:72px;field-sizing:content;resize:vertical;border:1px solid light-dark(#c9a79f,#80574e);border-radius:8px;background:var(--field);padding:9px 11px;font-size:16px;line-height:1.45}
@@ -71,8 +73,8 @@ main h2{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:800;letter-sp
 .scene summary{padding:12px 18px;min-height:44px;color:var(--soft);font-size:15px;cursor:pointer}
 .scene footer{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .done{border:2px solid var(--good);color:var(--good);background:none;border-radius:10px;min-height:46px;padding:0 16px;font-weight:600}
-.done[aria-pressed=true]{background:var(--good);color:light-dark(#fff,#10251a)}
 .done:disabled{opacity:.45;cursor:default}
+.done.all{background:var(--good);color:light-dark(#fff,#10251a);opacity:1}
 .plain{border:2px solid var(--rule);background:var(--card);border-radius:10px;min-height:46px;padding:0 16px;font-weight:600}
 .empty{background:var(--card);border-radius:14px;padding:32px 24px;font-size:18px}
 .empty p{margin:0 0 6px;max-width:60ch}
@@ -93,8 +95,9 @@ main h2{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:800;letter-sp
  .row.one{grid-template-columns:128px minmax(0,1fr)}
  .lab{padding-top:12px}
 }
+@media(max-width:600px){.row,.scene footer,.scene summary,.scene>header{padding-left:14px;padding-right:8px}}
 @media(max-width:1099px){.cell[data-l=en] p{color:light-dark(#34516e,#b9d0e8)}}
-@media(prefers-reduced-motion:no-preference){.on .flag span{animation:stamp .16s ease-out}@keyframes stamp{from{transform:rotate(-7deg) scale(1.7);opacity:0}}}
+@media(prefers-reduced-motion:no-preference){[aria-pressed=true]>span{animation:stamp .16s ease-out}@keyframes stamp{from{transform:rotate(-7deg) scale(1.7);opacity:0}}}
 </style>
 </head>
 <body>
@@ -110,7 +113,7 @@ main h2{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:800;letter-sp
   <div class="seg" id="langs" role="group" aria-label="Language">
    <button data-l="both" aria-pressed="true">Both</button><button data-l="et" aria-pressed="false">Estonian</button><button data-l="en" aria-pressed="false">English</button>
   </div>
-  <button class="big" id="next" disabled>Next unchecked scene</button>
+  <button class="big" id="next" disabled>Next unreviewed text</button>
  </div>
 </div>
 <p id="state" role="status">Loading your marks…</p>
@@ -126,18 +129,19 @@ main h2{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:800;letter-sp
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const NAMES = { et: 'Estonian', en: 'English', both: 'text' };
+const TICK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 10.5l4.3 4.3L16.5 5.5"/></svg><span>OK</span>';
 const FLAG = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 18V3h11l-2.5 3.7L15 10.5H4"/></svg><span>FIX</span>';
 const PAGE = 60;
 
 let scenes = [], texts = [];
 const byKey = new Map(), byGroup = new Map(), sectionOf = new Map(), groupOf = new Map();
-const marks = new Map(), checks = new Map(); // saved state, with this page's own changes already in it
-const cells = new Map();                     // mark id → repaint function of the cell on screen
+const marks = new Map(), oks = new Map(); // saved state, with this page's own changes already in it
+const cells = new Map(), labels = new Map(), painters = new Map(); // repaint functions of what is on screen: texts, line labels, scene buttons
 let ui = { view: 'read', sec: '', lang: 'both', q: '' };
 let db = null, canWrite = false, limit = PAGE;
 
 // ---- small helpers
-/** Short fingerprint of a text: tells whether a line has changed since it was checked. */
+/** Short fingerprint of a text: tells whether a line has changed since it was reviewed. */
 const print = (k, text) => { let h = 2166136261; const s = k + '\n' + text; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
 const langsOf = () => (ui.lang === 'both' ? ['et', 'en'] : [ui.lang]);
 const parts = (r) => (r.et === r.en ? ['both'] : langsOf());
@@ -147,19 +151,12 @@ const split = (id) => { const i = id.lastIndexOf(':'); return [id.slice(0, i), i
 const isOpen = (m) => m.status !== 'answered';
 const list = (open) => [...marks].filter(([id, m]) => isOpen(m) === open && byKey.has(split(id)[0]));
 
-/** none, changed (some line is new or different) or done, for the languages on screen. */
-function stateOf(g) {
-  const c = checks.get(g);
-  let any = false, all = true;
-  for (const l of langsOf()) {
-    if (!c?.[l]) { all = false; continue; }
-    any = true;
-    const seen = new Set(c[l]);
-    if (byGroup.get(g).some((r) => !seen.has(r['h' + l]))) all = false;
-  }
-  return all ? 'done' : any && langsOf().every((l) => c?.[l]) ? 'changed' : 'none';
-}
-const changed = (r) => { const c = checks.get(r.g); return langsOf().some((l) => c?.[l] && !c[l].includes(r['h' + l])); };
+// A reviewed text is kept as { key print: text print } for its scene and language, so a text that has changed since then shows.
+const okOf = (r, l) => oks.get(r.g)?.[l]?.[r.kh];
+const isOk = (r, l) => (l === 'both' ? ['et', 'en'] : [l]).every((x) => okOf(r, x) === r['h' + x]);
+const changed = (r) => langsOf().some((l) => okOf(r, l) && okOf(r, l) !== r['h' + l]);
+/** Reviewed: every text of the line on screen is either OK or marked for fixing. */
+const isDone = (r) => parts(r).every((l) => isOk(r, l) || (marks.has(idOf(r, l)) && isOpen(marks.get(idOf(r, l)))));
 
 // ---- saving: one write at a time for a document, the newest state wins
 const queue = new Map(), busy = new Set(), failed = new Map();
@@ -172,8 +169,9 @@ async function flush(path) {
     paintPath(path);
     for (let attempt = 0; ; attempt++) {
       try {
-        const ref = db.doc(path);
-        await (data ? ref.set(data) : ref.delete());
+        const ref = db.doc(path), g = path.startsWith('reviewed/') && path.slice(9);
+        // Ticks are merged into the saved ones, so two people can work on one scene.
+        if (g) { await (stored.has(g) ? ref.update(data) : ref.set(oks.get(g))); stored.add(g); } else await (data ? ref.set(data) : ref.delete());
         failed.delete(path);
         break;
       } catch (e) {
@@ -186,7 +184,12 @@ async function flush(path) {
   busy.delete(path);
   paintPath(path);
 }
+const stored = new Set(); // scenes that already have saved ticks
 function save(path, data) { failed.delete(path); queue.set(path, data); flush(path); }
+function saveOk(g, patch) {
+  const path = 'reviewed/' + g, before = queue.get(path) ?? failed.get(path)?.data;
+  save(path, before ? { et: { ...before.et, ...patch.et }, en: { ...before.en, ...patch.en } } : patch);
+}
 const unsettled = (path) => queue.has(path) || busy.has(path) || failed.has(path) || timers.has(path);
 const timers = new Map(); // notes being typed
 function saveSoon(path, id) {
@@ -202,7 +205,13 @@ function saveNow(path, id) {
 function paintPath(path) {
   const [kind, ...rest] = path.split('/');
   if (kind === 'marks') cells.get(rest.join('/'))?.();
-  else if (failed.has(path)) say('Your check mark was not saved. Press it again to retry.');
+  else {
+    const bad = [...failed.keys()].filter((p) => p.startsWith('reviewed/'));
+    if (!bad.length) { if ($('state').dataset.bad) say(); return; }
+    const again = el('button', 'txt', 'Try again');
+    again.onclick = () => bad.forEach((p) => save(p, failed.get(p).data));
+    say('Some OK marks are not saved. '); $('state').append(again); $('state').dataset.bad = '1';
+  }
 }
 addEventListener('visibilitychange', () => { if (document.hidden) for (const path of [...timers.keys()]) saveNow(path, path.slice(6)); });
 
@@ -223,35 +232,54 @@ function setMark(id, m) {
   clearTimeout(timers.get(path)); timers.delete(path);
   save(path, m ?? null);
   cells.get(id)?.();
+  painters.get(byKey.get(split(id)[0])?.g)?.();
   counts();
 }
 function toggleMark(r, l) {
   const id = idOf(r, l), was = marks.get(id);
-  if (!was) { setMark(id, { text: textOf(r, l), note: '', status: 'open', at: new Date().toISOString() }); return true; }
+  if (!was) {
+    if (isOk(r, l)) setOk([[r, l]], false);
+    setMark(id, { text: textOf(r, l), note: '', status: 'open', at: new Date().toISOString() });
+    return true;
+  }
   setMark(id, null);
   if (was.note) toast('Mark and note removed.', () => setMark(id, was));
   return false;
 }
-function toggleCheck(g) {
-  const c = { ...(checks.get(g) ?? {}) }, on = stateOf(g) !== 'done';
-  for (const l of langsOf()) { if (on) c[l] = byGroup.get(g).map((r) => r['h' + l]); else delete c[l]; }
-  c.at = new Date().toISOString();
-  const keep = c.et || c.en;
-  if (keep) checks.set(g, c); else checks.delete(g);
-  save('checks/' + g, keep ? c : null);
-  paintScene(g);
+function setOk(items, on) {
+  const patches = new Map();
+  for (const [r, l] of items) {
+    if (!patches.has(r.g)) patches.set(r.g, { et: {}, en: {} });
+    for (const x of l === 'both' ? ['et', 'en'] : [l]) patches.get(r.g)[x][r.kh] = on ? r['h' + x] : '';
+  }
+  for (const [g, patch] of patches) {
+    const was = oks.get(g);
+    oks.set(g, { et: { ...was?.et, ...patch.et }, en: { ...was?.en, ...patch.en } });
+    saveOk(g, patch);
+    paintScene(g);
+  }
   counts();
 }
+/** Marks texts as OK. A mark for fixing on them is closed; Undo brings everything back. */
+function approve(items, note) {
+  const closed = items.map(([r, l]) => [idOf(r, l), marks.get(idOf(r, l))]).filter(([, m]) => m);
+  closed.forEach(([id]) => setMark(id, null));
+  setOk(items, true);
+  if (note || closed.some(([, m]) => m.note || !isOpen(m))) toast(note ?? 'Marked OK. The note was removed.', () => { setOk(items, false); closed.forEach(([id, m]) => setMark(id, m)); });
+}
+const toggleOk = (r, l) => (isOk(r, l) ? setOk([[r, l]], false) : approve([[r, l]]));
 
 // ---- drawing
 function fillText(p, text) {
   p.replaceChildren(...text.split(/(\{\w+\})/).map((s) => (/^\{\w+\}$/.test(s) ? Object.assign(el('var', '', s), { title: 'The game fills this in' }) : s)));
 }
 function cell(r, l) {
-  const id = idOf(r, l), box = el('div', 'cell'), p = el('p'), flag = el('button', 'flag');
+  const id = idOf(r, l), box = el('div', 'cell'), p = el('p'), flag = el('button', 'flag'), tick = el('button', 'tick');
   box.dataset.l = l;
   p.lang = l === 'both' ? '' : l;
-  flag.innerHTML = FLAG;
+  flag.innerHTML = FLAG; tick.innerHTML = TICK;
+  tick.setAttribute('aria-label', `This ${l === 'both' ? 'text' : NAMES[l] + ' text'} is OK`);
+  tick.title = 'OK';
   flag.setAttribute('aria-label', `This ${l === 'both' ? 'text' : NAMES[l] + ' text'} needs a fix`);
   flag.title = 'Needs a fix';
   let edit = null, note, saved, old = null, ans = null;
@@ -260,6 +288,9 @@ function cell(r, l) {
     box.classList.toggle('on', !!m && isOpen(m));
     flag.setAttribute('aria-pressed', String(!!m && isOpen(m)));
     flag.disabled = !canWrite || (!!m && !isOpen(m));
+    tick.setAttribute('aria-pressed', String(isOk(r, l)));
+    tick.disabled = !canWrite;
+    labels.get(r.k)?.();
     old?.remove(); ans?.remove(); old = ans = null;
     if (m && m.text !== now) {
       old = el('p', 'old'); old.append(isOpen(m) ? 'You marked: ' : 'Before: ', el('s', '', m.text));
@@ -271,7 +302,7 @@ function cell(r, l) {
       if (m.answer) { const a = el('div'); a.append(el('strong', '', 'Claude'), m.answer); ans.append(a); }
       const bar = el('div', 'line'), ok = el('button', 'plain', 'Good now'), no = el('button', 'txt', 'Still needs a fix');
       ok.disabled = no.disabled = !canWrite;
-      ok.onclick = () => { setMark(id, null); toast('Mark closed.', () => setMark(id, m)); };
+      ok.onclick = () => approve([[r, l]]);
       no.onclick = () => setMark(id, { ...m, status: 'open', text: now, at: new Date().toISOString() });
       bar.append(ok, no); ans.append(bar); box.append(ans);
     }
@@ -301,20 +332,22 @@ function cell(r, l) {
   };
   fillText(p, textOf(r, l));
   flag.onclick = () => { if (toggleMark(r, l) && matchMedia('(pointer:fine)').matches) note?.focus(); };
-  box.append(p, flag);
+  tick.onclick = () => toggleOk(r, l);
+  box.append(p, tick, flag);
   cells.set(id, paint);
   paint();
   return box;
 }
 function row(r, only) {
   const ls = only ?? parts(r), d = el('div', 'row' + (ls.length === 1 ? ' one' : '')), lab = el('div', 'lab', r.l);
-  if (ui.view === 'read' && !ui.q && changed(r)) lab.append(el('b', '', 'Changed'));
+  const flagged = el('b', '', 'Changed');
+  labels.set(r.k, () => { if (changed(r)) lab.append(flagged); else flagged.remove(); });
   d.dataset.k = r.k;
   d.append(lab, ...ls.map((l) => cell(r, l)));
   return d;
 }
-const painters = new Map(); // group on screen → repaint its check button
-function paintScene(g) { painters.get(g)?.(); }
+/** Repaints the texts and the button of a scene, where they are on screen. */
+function paintScene(g) { for (const r of byGroup.get(g) ?? []) for (const l of ['et', 'en', 'both']) cells.get(idOf(r, l))?.(); painters.get(g)?.(); }
 /** One patient, call or screen. `rows` limits it to some lines (search results and marked lines). */
 function scene(g, rows) {
   const info = groupOf.get(g), s = el('section', 'scene'), h = el('header');
@@ -339,8 +372,17 @@ function scene(g, rows) {
     s.append(d);
   }
   const f = el('footer'), b = el('button', 'done');
-  const paint = () => { const st = stateOf(g); b.setAttribute('aria-pressed', String(st === 'done')); b.textContent = st === 'done' ? 'Checked' : st === 'changed' ? 'Mark as checked again' : 'Mark as checked'; b.disabled = !canWrite; };
-  b.onclick = () => toggleCheck(g);
+  const left = () => all.filter((r) => !isDone(r));
+  const paint = () => {
+    const n = left().length;
+    b.textContent = !n ? 'All reviewed' : n === all.length ? 'Mark all as OK' : `Mark the other ${n === 1 ? 'line' : n + ' lines'} as OK`;
+    b.classList.toggle('all', !n);
+    b.disabled = !canWrite || !n;
+  };
+  b.onclick = () => {
+    const rows = left(), items = rows.flatMap((r) => parts(r).filter((l) => !isOk(r, l) && !(marks.has(idOf(r, l)) && isOpen(marks.get(idOf(r, l))))).map((l) => [r, l]));
+    approve(items, `${rows.length} ${rows.length === 1 ? 'line' : 'lines'} marked OK.`);
+  };
   f.append(b); s.append(f);
   painters.set(g, paint); paint();
   return s;
@@ -360,7 +402,7 @@ const empty = (...lines) => { const d = el('div', 'empty'); d.append(...lines.ma
 
 function draw(keep) {
   for (const path of [...timers.keys()]) saveNow(path, path.slice(6));
-  cells.clear(); painters.clear();
+  cells.clear(); labels.clear(); painters.clear();
   const main = $('main'), y = scrollY;
   const top = (title, lead) => { const a = [el('h2', '', title)]; if (lead) a.push(el('p', 'lead', lead)); return a; };
   if (ui.q) {
@@ -389,7 +431,7 @@ function draw(keep) {
     const f = el('div', 'line');
     if (scenes[i - 1]) { const b = el('button', 'plain', '← ' + scenes[i - 1].title); b.onclick = () => go(scenes[i - 1].id); f.append(b); }
     if (scenes[i + 1]) { const b = el('button', 'plain', scenes[i + 1].title + ' →'); b.onclick = () => go(scenes[i + 1].id); f.append(b); }
-    main.replaceChildren(...top(s.title, 'Press the flag beside a text that needs a fix. When the rest of a scene is fine, mark it as checked.'), ...s.groups.map((g) => scene(g.id)), f);
+    main.replaceChildren(...top(s.title, 'Press the tick when a text is OK and the flag when it needs a fix. The button at the end of a scene ticks the rest.'), ...s.groups.map((g) => scene(g.id)), f);
   }
   document.querySelectorAll('#views button').forEach((b) => b.setAttribute('aria-pressed', String(!ui.q && b.dataset.v === ui.view)));
   document.querySelectorAll('#langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === ui.lang)));
@@ -399,19 +441,19 @@ function draw(keep) {
 function counts() {
   if (!scenes.length) return;
   let done = 0;
+  const num = (n) => n.toLocaleString('en-GB');
   const flagged = new Map();
   for (const [id] of list(true)) { const s = sectionOf.get(byKey.get(split(id)[0]).g).id; flagged.set(s, (flagged.get(s) ?? 0) + 1); }
   for (const s of scenes) {
-    const n = s.groups.filter((g) => stateOf(g.id) === 'done').length, f = flagged.get(s.id) ?? 0;
+    const n = s.lines.filter(isDone).length, f = flagged.get(s.id) ?? 0, of = `${n}/${s.lines.length}`;
     done += n;
-    const num = `${n}/${s.groups.length}`;
-    s.opt.textContent = `${s.title} (${num} checked${f ? `, ${f} to fix` : ''})`;
-    s.btn.lastElementChild.replaceChildren(...(f ? [el('b', '', `${f} to fix`), ' · '] : []), num);
+    s.opt.textContent = `${s.title} (${of} reviewed${f ? `, ${f} to fix` : ''})`;
+    s.btn.lastElementChild.replaceChildren(...(f ? [el('b', '', `${f} to fix`), ' · '] : []), of);
     const cur = ui.view === 'read' && !ui.q && s.id === ui.sec;
     if (cur) { s.btn.setAttribute('aria-current', 'true'); $('pick').value = s.id; } else s.btn.removeAttribute('aria-current');
   }
-  const total = groupOf.size, what = ui.lang === 'both' ? '' : ` in ${NAMES[ui.lang]}`;
-  $('progress').textContent = `${done} of ${total} scenes checked${what}`;
+  const total = texts.length, what = ui.lang === 'both' ? '' : ` in ${NAMES[ui.lang]}`;
+  $('progress').textContent = `${num(done)} of ${num(total)} lines reviewed${what}`;
   $('fill').style.width = `${(100 * done) / total}%`;
   $('nopen').textContent = list(true).length || '';
   $('nans').textContent = list(false).length || '';
@@ -431,10 +473,9 @@ function openScene(g, k) {
   (k && s.querySelector(`[data-k="${CSS.escape(k)}"]`) || s).scrollIntoView({ block: k ? 'center' : 'start' });
 }
 $('next').onclick = () => {
-  const all = scenes.flatMap((s) => s.groups.map((g) => g.id));
-  const from = all.indexOf(scenes.find((s) => s.id === ui.sec)?.groups[0].id);
-  const g = [...all.slice(from), ...all.slice(0, from)].find((x) => stateOf(x) !== 'done');
-  if (g) openScene(g);
+  const from = texts.indexOf(scenes.find((s) => s.id === ui.sec).lines[0]);
+  const r = [...texts.slice(from), ...texts.slice(0, from)].find((x) => !isDone(x));
+  if (r) openScene(r.g, r.k);
 };
 $('views').onclick = (e) => { const v = e.target.closest('button')?.dataset.v; if (v) go(ui.sec, v); };
 $('langs').onclick = (e) => { const l = e.target.closest('button')?.dataset.l; if (l) { ui.lang = l; remember(); draw(true); } };
@@ -444,7 +485,7 @@ $('pick').onchange = () => go($('pick').value);
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== ui.sec && scenes.some((s) => s.id === h)) go(h); });
 
 // ---- loading
-function say(text) { $('state').textContent = text ?? ''; $('state').hidden = !text; }
+function say(text) { delete $('state').dataset.bad; $('state').textContent = text ?? ''; $('state').hidden = !text; }
 async function read(url, onBytes) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
@@ -457,21 +498,22 @@ async function connect() {
   db = window.claude?.use ? await window.claude.use('db').catch(() => null) : null;
   if (!db) return say('Marks can’t be saved here. Open this page on claude.ai while signed in to mark texts.');
   let readOnly = false;
-  const got = { marks: false, checks: false }, cached = { marks: false, checks: false };
+  const got = { marks: false, reviewed: false }, cached = { marks: false, reviewed: false };
   const ready = () => {
-    if (!got.marks || !got.checks) return;
+    if (!got.marks || !got.reviewed) return;
     clearTimeout(slow);
     say(readOnly ? 'You can read the texts but not mark them. Ask the owner to share the page with you as a Contributor.' : '');
     unlock(!readOnly);
   };
   window.claude.use('user').then((u) => u?.can('data.write')).then((may) => { readOnly = may === false; ready(); }, () => {});
   const slow = setTimeout(() => {
-    if (cached.marks && cached.checks) { got.marks = got.checks = true; ready(); } else say('Your saved marks can’t be reached yet. You can read; marking opens as soon as they load.');
+    if (cached.marks && cached.reviewed) { got.marks = got.reviewed = true; ready(); } else say('Your saved marks can’t be reached yet. You can read; marking opens as soon as they load.');
   }, 10000);
   const watch = (name, store, onChange) => db.collection(name).onSnapshot((snap) => {
     const there = new Set(), touched = [];
     for (const d of snap.docs) {
       there.add(d.id);
+      if (name === 'reviewed') stored.add(d.id);
       if (unsettled(`${name}/${d.id}`)) continue;
       const data = d.data();
       if (JSON.stringify(store.get(d.id)) !== JSON.stringify(data)) { store.set(d.id, { ...data }); touched.push(d.id); }
@@ -488,7 +530,7 @@ async function connect() {
     else ids.forEach((id) => cells.get(id)?.());
     counts();
   });
-  watch('checks', checks, (ids) => { if (ui.view === 'read' && !ui.q && document.activeElement?.tagName !== 'TEXTAREA' && !canWrite) draw(true); else ids.forEach(paintScene); counts(); });
+  watch('reviewed', oks, (gs) => { gs.forEach(paintScene); counts(); });
 }
 async function start(back) {
   try {
@@ -498,8 +540,9 @@ async function start(back) {
     return;
   }
   for (const s of scenes) for (const g of s.groups) { groupOf.set(g.id, g); sectionOf.set(g.id, s); byGroup.set(g.id, []); }
-  for (const r of texts) { r.het = print(r.k, r.et); r.hen = print(r.k, r.en); byKey.set(r.k, r); byGroup.get(r.g).push(r); }
+  for (const r of texts) { r.het = print(r.k, r.et); r.hen = print(r.k, r.en); r.kh = print('', r.k); byKey.set(r.k, r); byGroup.get(r.g).push(r); }
   for (const s of scenes) {
+    s.lines = s.groups.flatMap((g) => byGroup.get(g.id));
     s.opt = el('option'); s.opt.value = s.id; $('pick').append(s.opt);
     s.btn = el('button'); s.btn.append(el('span', '', s.title), el('small')); s.btn.onclick = () => go(s.id); $('toc').append(s.btn);
   }
