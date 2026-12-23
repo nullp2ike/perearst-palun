@@ -134,7 +134,8 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           </div>
           <div class="resist card">
             <h3>${esc(t(lastDay ? 'evening.lastAfterWork' : 'evening.afterWork'))}</h3>
-            <p class="aw-intro">${esc(t(lastDay ? 'evening.lastHomeAt' : 'evening.homeAt', { time: fmtClock(hours.leftAt), n: hours.total }))}${hours.late && !lastDay ? ` <span class="aw-why">${esc(t('evening.lateHours', { n: hours.late }))}</span>` : ''}${hours.clinic ? ` <span class="aw-why">${esc(t('evening.clinicHours', { n: hours.clinic }))}</span>` : ''}</p>
+            <p class="aw-intro"><span>${esc(t(lastDay ? 'evening.lastHomeAt' : 'evening.homeAt', { time: fmtClock(hours.leftAt) }))}</span>${lastDay ? '' : `${hours.late ? ` <span class="aw-why">${esc(t('evening.lateHours', { n: hours.late }))}</span>` : ''}${hours.clinic ? ` <span class="aw-why">${esc(t('evening.clinicHours', { n: hours.clinic }))}</span>` : ''}`}</p>
+            ${lastDay ? '' : `<p class="aw-free">${esc(t('evening.freeTonight', { n: hours.total }))}</p>`}
             ${outlook ? `<p class="aw-outlook ${outlook}">${esc(t(maieLeft(s) ? 'evening.outlook.post' : 'evening.outlook.maie', { text: t(`evening.outlook.${outlook}`) }))}</p>` : ''}
             ${freePromises.map((id) => `<p class="aw-promise">🤝 ${esc(t('promise.freeHour', { text: t(`promise.${id}.meelde`) }))}</p>`).join('')}
             ${actions.length ? `<p class="aw-hint"><span class="aw-plan"></span>${marked ? ` ${esc(t('evening.hearingLegend'))}` : ''}</p><div class="aw-meter"></div><div class="res-actions">${actions.map((a) => `<button type="button" class="ra" data-a="${a.id}" aria-pressed="false"><b>${esc(a.label)}</b><small>${esc(a.desc)}</small>${actionTags(a, s)}</button>`).join('')}</div>` : `<p class="muted aw-plan"></p>`}
@@ -155,7 +156,6 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const totalEl = scene.querySelector('.ledger-total')!;
     const famEl = scene.querySelector('.fam-status')!;
     const faceEl = scene.querySelector('.fam-face')!;
-    const resEl = scene.querySelector('.res-stats')!;
     const meterEl = scene.querySelector('.aw-meter');
     const restEl = scene.querySelector('.aw-rest');
     const planEl = scene.querySelector('.aw-plan')!;
@@ -213,14 +213,6 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           day.day < DAYS.length ? ` <span class="burn-next">${esc(t('evening.burnoutTomorrow', { n: burnoutTomorrow() }))}</span>` : ''
         }</div>`,
       ].join('');
-      const stat = (label: string, help: Parameters<typeof t>[0], vars?: Parameters<typeof t>[1]) => `<div class="rs"><div>${label}</div><small>${esc(t(help, vars))}</small></div>`;
-      // Audiitori piir sõltub arstist ja raamatupidajast (ka sellest, kelle palkad täna).
-      const { auditAt } = perksOf(invest ? { ...s, investments: [...owned(s), invest] } : s);
-      resEl.innerHTML =
-        stat(t('evening.evidence', { n: s.evidence }), 'evening.evidenceHelp') +
-        stat(t('evening.allies', { n: s.allies }), 'evening.alliesHelp') +
-        stat(t('evening.list', { n: s.listSize }), 'evening.listHelp') +
-        stat(t('evening.audit', { n: s.auditRisk }), lastDay ? 'evening.auditHelpLast' : 'evening.auditHelp', { n: auditAt });
       // Vaba aeg: kui palju jääb, mis enam ei mahu ja kui palju sellest saab puhkus.
       const left = hours.total - actionsHours(actions, chosenActions) - (invest ? INVESTMENTS[invest].hours : 0);
       if (meterEl) meterEl.innerHTML = `<span class="aw-dots" aria-hidden="true">${Array.from({ length: hours.total }, (_, i) => `<i class="${i < left ? 'free' : 'used'}"></i>`).join('')}</span> ${esc(t('evening.hoursLeft', { left, total: hours.total }))}`;
@@ -284,6 +276,23 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       return copy.burnout;
     }
 
+    // Neli arvu: selgitus avaneb puudutusest, et kaardile jääks ruumi valikutele.
+    const stats: [label: string, value: string | number, help: () => string][] = [
+      [t('evening.evidence'), s.evidence, () => t('evening.evidenceHelp')],
+      [t('evening.allies'), s.allies, () => t('evening.alliesHelp')],
+      [t('evening.list'), s.listSize, () => t('evening.listHelp')],
+      // Audiitori piir sõltub arstist ja raamatupidajast (ka sellest, kelle palkad täna).
+      [t('evening.audit'), `${s.auditRisk}%`, () => (lastDay ? t('evening.auditHelpLast') : t('evening.auditHelp', { n: perksOf(invest ? { ...s, investments: [...owned(s), invest] } : s).auditAt }))],
+    ];
+    scene.querySelector('.res-stats')!.append(
+      ...stats.map(([label, value, help]) => {
+        const name = `${label}: ${value}`;
+        const b = el<HTMLButtonElement>(`<button type="button" class="rs" aria-haspopup="dialog" aria-label="${esc(name)}"><span>${esc(label)}</span><b>${esc(String(value))}</b><i>i</i></button>`);
+        b.addEventListener('click', () => openStat(scene, b, name, help()));
+        return b;
+      }),
+    );
+
     scene.querySelector('.btn-journal')?.addEventListener('click', () => openJournal(scene, s));
 
     scene.querySelector('.btn-sleep')!.addEventListener('click', () => {
@@ -302,6 +311,17 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       } else resolve();
     });
   });
+}
+
+/** Ühe arvu selgitus (tõendid, liitlased, nimistu, auditirisk). Sulgub nupust või kõrvale puudutades. */
+function openStat(root: HTMLElement, from: HTMLElement, title: string, help: string) {
+  const m = modal(root, `<h2>${esc(title)}</h2><p>${esc(help)}</p><button class="btn btn-big btn-stat-close">${esc(t('desk.close'))}</button>`, 'stat-modal');
+  const close = () => {
+    m.close();
+    from.focus({ preventScroll: true });
+  };
+  m.box.querySelector('.btn-stat-close')!.addEventListener('click', close);
+  m.box.parentElement!.addEventListener('click', (e) => e.target === e.currentTarget && close());
 }
 
 /** Teatmik: vastuvõtul kohatud vaimse tervise teemad. */

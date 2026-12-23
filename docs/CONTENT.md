@@ -433,8 +433,9 @@ The evening card „Päeva sündmused" puts the day's fixed sentence (`dN.evenin
 The card „Pärast tööd" puts the time, the choices, a hint and four numbers next to each other, so they may not contradict each other either (`tests/afterWork.test.ts`).
 
 - **The hint follows the list** (`eveningPlan` in `src/rules/evening.ts`): „Kõike ei jõua" only when the hours don't fit, „pole midagi erilist ette võtta" only when there's nothing to choose or buy.
-- **The hours add up:** 4 h minus every line shown is the free time. With the evening clinic you leave work at 20:00, not at 16:00.
+- **The hours add up:** 4 h minus every red label beside the leaving time (overtime, evening clinic) is the free time. With the evening clinic you leave work at 20:00, not at 16:00.
 - **An action's hours are spent tonight.** Write what happens tonight. If the work itself is on Saturday, say what tonight's hours are for and set `saturday: true`: the night note then doesn't say the weekend was free.
+- **The four counts** (evidence, allies, list, audit risk) are buttons: what a count means is in the window that opens on tap (`evening.*Help`), so it doesn't take room on the card.
 - **Tags show the real effect:** burnout and audit risk can't fall below 0.
 - **A promise kept by a free hour** (check `free`) needs a reminder, `promise.<id>.meelde`, and a place in `FREE_PROMISES`.
 - **Maie:** once she has left, nothing for her is offered. The action texts and `inv.*.night` don't show her at work unless the action is only there while she is.

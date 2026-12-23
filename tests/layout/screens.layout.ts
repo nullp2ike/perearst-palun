@@ -544,6 +544,11 @@ async function* walkEnd(page: Page): AsyncGenerator<string> {
     await mount(page, 'evening', d);
     await page.waitForSelector('.evening .fam-face svg');
     yield `õhtu ${d}`;
+    // Pikima selgitusega arv (tõendid) ja audiitori piir.
+    if (d === EVENING_DAYS[0]) for (const n of [1, 4]) if (await click(page, `.rs:nth-child(${n})`)) {
+      yield `õhtu ${d}: arvu selgitus ${n}`;
+      await click(page, '.btn-stat-close');
+    }
     if (await click(page, '.res-actions .ra:not(:disabled)')) yield `õhtu ${d}: valik tehtud`;
     if (await click(page, '.ra.inv:not(:disabled)')) yield `õhtu ${d}: investeering valitud`;
     if (d === 5) {

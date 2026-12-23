@@ -391,8 +391,23 @@ describe('õhtustseen', () => {
     runEvening(root, s, day, r);
     expect($('.resist h3')!.textContent).toBe('Pärast tööd');
     expect($('.aw-intro')!.textContent).toContain('16:45');
-    expect($('.aw-intro')!.textContent).toContain('3 h');
-    expect($('.res-stats')!.textContent).toContain('Kolleegid');
+    expect($('.aw-free')!.textContent).toContain('3 h');
+    expect($('.aw-intro .aw-why')!.textContent).toBe('ületöö −1 h');
+    // Neli arvu: selgitus on peidus, avaneb puudutusest ja sulgub nupust või kõrvale puudutades.
+    expect([...root.querySelectorAll('.rs')].map((b) => b.getAttribute('aria-label'))).toEqual(['📁 Tõendid: 0', '🤝 Liitlased: 0', `👥 Nimistu: ${s.listSize}`, '⚠️ Auditirisk: 0%']);
+    expect($('.res-stats')!.textContent).not.toContain('Kolleegid');
+    const allies = root.querySelectorAll<HTMLButtonElement>('.rs')[1];
+    allies.click();
+    expect($('.stat-modal h2')!.textContent).toContain('Liitlased: 0');
+    expect($('.stat-modal')!.textContent).toContain('Kolleegid');
+    $('.btn-stat-close')!.click();
+    expect($('.stat-modal')).toBeNull();
+    expect(document.activeElement).toBe(allies);
+    allies.click();
+    $('.stat-modal')!.click();
+    expect($('.stat-modal')).not.toBeNull();
+    $('.modal-backdrop')!.click();
+    expect($('.stat-modal')).toBeNull();
     const sat = $<HTMLButtonElement>('[data-a="d15-laupaev"]')!;
     const cinema = $<HTMLButtonElement>('[data-a="d15-kino"]')!;
     expect(sat.textContent).toContain('⏱ 3 h');
@@ -418,16 +433,23 @@ describe('õhtustseen', () => {
     // Sama arv mis kaardil „Kodu".
     const next = /(\d+)%$/.exec($('.burn-next')!.textContent!)![1];
     expect($('.aw-rest small')!.textContent).toContain(`praegu 10%, järgmisel tööpäeval ${next}%`);
-    expect($('.res-stats')!.textContent).toContain('50% või üle selle');
+    const auditHelp = () => {
+      $('.rs:last-child')!.click();
+      const text = $('.stat-modal p')!.textContent!;
+      $('.btn-stat-close')!.click();
+      return text;
+    };
+    expect(auditHelp()).toContain('50% või üle selle');
     $<HTMLButtonElement>('[data-inv="raamatupidaja"]')!.click();
-    expect($('.res-stats')!.textContent).toContain('65% või üle selle');
+    expect(auditHelp()).toContain('65% või üle selle');
     // Viimasel päeval pole järgmist tööpäeva ega puhkust.
     root.innerHTML = '';
     const last = newGame();
     last.day = 30;
     runEvening(root, last, DAYS[29], r);
     expect($('.aw-rest')).toBeNull();
-    expect($('.res-stats')!.textContent).toContain('võtab sinult kuulamisel hääli');
+    expect($('.aw-free')).toBeNull();
+    expect(auditHelp()).toContain('võtab sinult kuulamisel hääli');
   });
 
   it('vastu võetud kink on õhtul oma kaardil koos mõjuga', () => {

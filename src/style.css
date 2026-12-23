@@ -442,8 +442,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .fam-row { flex-direction: column; align-items: stretch; gap: 12px; }
 .mobile .fam-face { width: 100%; }
 .mobile .fam-status { font-size: 16px; line-height: 1.7; }
-.aw-intro { font-weight: 600; }
-.aw-why { font-weight: 400; color: var(--red); }
+.resist .aw-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.aw-free { font-weight: 600; }
+.aw-why { padding: 1px 8px; border-radius: 99px; background: #fbeeec; color: var(--red); font-size: 13px; white-space: nowrap; }
 .aw-hint { color: #6b6b6b; font-size: 13px; }
 .aw-meter { display: flex; align-items: center; gap: 8px; font-weight: 700; margin: 6px 0 8px; }
 .aw-dots { display: inline-flex; gap: 4px; }
@@ -453,8 +454,14 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .aw-rest.good > div { color: var(--green-d); font-weight: 600; }
 .aw-promise { margin: 6px 0; font-size: 13.5px; font-weight: 600; }
 .aw-promise.bad { color: var(--red); }
-.res-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding-top: 8px; border-top: 1px solid #e2d8c2; }
-.res-stats .rs small { display: block; color: #6b6b6b; font-size: 11.5px; line-height: 1.3; }
+.res-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 10px; border-top: 1px solid #e2d8c2; }
+.rs { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 44px; padding: 5px 10px; font: inherit; line-height: 1.25; color: inherit; text-align: left; background: var(--beige); border: 0; border-radius: 8px; cursor: pointer; }
+.rs span { grid-column: 1 / -1; font-size: 13px; }
+.rs b { font-size: 16px; }
+.rs i { width: 16px; height: 16px; border: 1.5px solid currentColor; border-radius: 50%; font: italic 700 11px/13px Georgia, serif; text-align: center; opacity: 0.55; }
+.stat-modal { max-width: 420px; }
+.stat-modal h2 { margin-top: 0; }
+.stat-modal p { line-height: 1.45; }
 .ra { display: block; width: 100%; text-align: left; font: inherit; color: inherit; padding: 8px 10px; border-radius: 8px; background: var(--beige); border: 2px solid transparent; margin-bottom: 6px; cursor: pointer; }
 .ra small { display: block; margin: 2px 0 4px; }
 .ra.on { border-color: var(--green-d); background: #e1ecdf; }
