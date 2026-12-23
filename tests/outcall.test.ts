@@ -77,7 +77,7 @@ describe('arsti enda kõned', () => {
     expect(on(3)).toEqual(['maie', 'kai']);
     expect(on(4)).toEqual(['maie', 'mia', 'eri']);
     // Kodune mure: näha on ka see, kelle mure on.
-    expect(homeContacts(4, { hungry: 0, cold: 1, childSick: false })).toEqual(['kai', 'mia']);
+    expect(homeContacts(4, { hungry: 0, cold: 2, childSick: false })).toEqual(['kai', 'mia']);
     expect(homeContacts(3, { hungry: 0, cold: 0, childSick: true })).toEqual(['kai', 'mia']);
   });
 

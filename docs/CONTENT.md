@@ -481,6 +481,16 @@ Every day from day 2 has at least one alternate patient, so a replay meets diffe
 - **Losing trust**: brushing her off, bribes, acute patients left without help. Use `effects.trust` for calls and evening actions.
 - Nobody has to drink coffee: a good doctor who never does still keeps her on the normal terms (`tests/maie.test.ts`).
 
+## Kai and Mia: the bond with the family
+`GameState.bond` (0–100, starts at `BOND_START`) is hidden too. All numbers are in `src/rules/family.ts` (`BOND`, `COLD`). The player sees the bond only in Kai's and Mia's faces and words on the Kodu card and in what they do.
+- **Everyday life keeps it, moments build it.** A free evening and a call home add a little, but only up to `BOND.ease`. Overtime, evenings filled with work, a cold house and hunger wear it down. For everything else use `effects.bond`: about +4 to +9 for being there, −2 or −3 for an honest no, −4 or more for silence, the most for a broken promise. An evening action with `effects.bond` above 0 counts as time with the family.
+- **Close** (`BOND.levels[2]`): Kai takes over the bills, weekends rest more, and Kai buys the food when money is short. **Distant** (below `KAI_CALLS`): Kai stops calling, a call home doesn't calm you and weekends rest less. **Below `BOND.levels[0]`** Kai warns first (a suitcase in the hall, and what would help) and leaves only if nothing gets better in `BOND.patience` working days. Never let them leave without that warning.
+- **Kai's calls** after day 8 have `minBond: KAI_CALLS` and a `silent` line for the evening log: what the player missed because Kai didn't call. Mia calls whatever the bond is.
+- **Kai isn't always warm.** An evening line that shows Kai being tender needs a second version for a distant Kai (`flagNote.<flag>.kauge`, `DayContent.eveningNoteDistant`). Leave out Kai's gender: no "he" or "she" in English.
+- **The Kodu card** (`homeFaces`) shows trouble first, then today, then the bond. A new moment with Mia that can go well or badly the same day belongs in `MIA_TODAY`, and a promise to her that is settled at night in `MIA_WAITS`.
+- **An evening action nobody promised** can still have a price: `missed` (night line and effects) when it wasn't done, `note` when it was. A promise tells its own story instead.
+- **At the end** the last evening sets `kodu_hea`, `kodu_tavaline` or `kodu_nork` (`HOME_FLAGS`). Kai's fate depends only on that. Mia's does when the bond is close or distant; in between it is the single moment she remembers.
+
 ## Nurse Maie's own appointments
 In Estonia the family nurse sees patients independently: colds, fever, stomach bugs, blood pressure checks, vaccinations, chronic-disease checks. She involves the doctor when something worries her: a fever for more than 3 days, a long cough, breathlessness, crackles. The doctor answers for the sick note. Sources: Tervisekassa „Pereõenduse tegevusjuhend" (2021) and Terviseportaal (both linked in `REAL_LIFE` from day 4). The code is in `src/rules/nurse.ts` and `src/content/nurse.ts`.
 

@@ -288,7 +288,7 @@ describe('õhtustseen', () => {
     expect($('.fam-face')!.getAttribute('aria-label')).toBe('Sina, Kai ja Mia kodus');
     const warm = art.outerHTML;
     root.innerHTML = '';
-    s.family = { hungry: 0, cold: 1, childSick: true };
+    s.family = { hungry: 0, cold: 2, childSick: true };
     runEvening(root, s, day, r);
     expect($('.fam-face .family-art')!.outerHTML, 'külm ja haige laps muudavad pilti').not.toBe(warm);
     expect($('.fam-face .family-art')!.outerHTML).toContain('#eaf4fb');

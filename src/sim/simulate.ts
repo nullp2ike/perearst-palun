@@ -501,6 +501,8 @@ export const STRATEGIES: Strategy[] = [
   { ...sometimesRight(0.8), name: '80% right, expert with AI', ai: 'expert' },
   { ...sometimesRight(0.8), name: '80% right, follows the AI blindly', ai: 'follow' },
   { ...CAREFUL, name: 'perfect, skips food and heating', evening: () => ({ kute: false, toit: false, rohud: false }) },
+  // Pere jäetud unarusse, aga söök on laual: Kai kõned vastamata, ahi köeb üle päeva ja kõik õhtud lähevad tööle.
+  { ...CAREFUL, name: 'perfect, neglects the family', call: (call) => (/^(Kai|Mia) /.test(call.caller) ? undefined : prudentCall(call)), evening: (s) => ({ kute: s.day % 2 === 0, toit: true, rohud: true }), resistance: (actions, s, hours) => activistEvening(actions.filter((a) => !a.effects.bond), s, hours) },
   { ...CAREFUL, name: 'approves everything (10 s)', thinkSec: 10, walkIn: () => 'vastu', stamp: () => 'kinnita', diagnosis: () => 'viirus', checks: false, followUp: () => undefined, persuade: undefined },
   { ...CAREFUL, name: 'refuses everything (10 s)', thinkSec: 10, walkIn: () => 'aeg', stamp: () => 'keeldu', checks: false, followUp: () => undefined, persuade: undefined },
   { ...sometimesRight(0.5, 10), name: 'coin-flipper (10 s)', checks: false },

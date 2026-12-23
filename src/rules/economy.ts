@@ -1,6 +1,7 @@
 import { perksOf } from './doctors';
 import { sumOf } from './investments';
-import { emptyMonth, type GameState, type MonthStats } from '../state/gameState';
+import { BOND, bondLevel, COLD, isCold, kaiBuysFood, LEFT_FLAG } from './family';
+import { addBond, emptyMonth, type GameState, type MonthStats } from '../state/gameState';
 import { localeTag, t } from '../i18n';
 
 /**
@@ -82,6 +83,7 @@ function nurseLine(s: GameState, agency: boolean): LedgerLine {
 }
 
 export const HEATING = 10;
+export const FOOD = 12;
 
 export function dailyExpenses(s: GameState, agency = agencyHired(s)): LedgerLine[] {
   const lines: LedgerLine[] = [
@@ -89,7 +91,7 @@ export function dailyExpenses(s: GameState, agency = agencyHired(s)): LedgerLine
     { id: 'rent', label: t('ledger.rent'), amount: -20 },
     nurseLine(s, agency),
     { id: 'kute', label: t('ledger.heating'), amount: -HEATING, optional: true },
-    { id: 'toit', label: t('ledger.food'), amount: -12, optional: true },
+    kaiBuysFood(s) ? { id: 'toit', label: t('ledger.foodKai'), amount: 0 } : { id: 'toit', label: t('ledger.food'), amount: -FOOD, optional: true },
   ];
   const { studyLoan } = perksOf(s);
   if (studyLoan) lines.splice(3, 0, { id: 'oppelaen', label: t('ledger.studyLoan'), amount: -studyLoan });
@@ -115,13 +117,18 @@ export function applyFamily(s: GameState, ch: EveningChoice, agency = agencyHire
   else {
     f.hungry++;
     s.burnout = Math.min(100, s.burnout + 8);
+    addBond(s, BOND.hungry);
     notes.push(f.hungry > 1 ? t('family.hungryLong') : t('family.hungry'));
   }
-  if (ch.kute) f.cold = 0;
-  else {
-    f.cold++;
+  if (ch.kute) {
+    if (isCold(f)) notes.push(t('family.warming'));
+    f.cold = Math.max(0, f.cold - COLD.warm);
+  } else {
+    f.cold = Math.min(COLD.sick + 1, f.cold + COLD.evening);
+    s.burnout = Math.min(100, s.burnout + COLD.burnout);
+    addBond(s, BOND.cold);
     notes.push(t('family.cold'));
-    if (f.cold >= 2 && !f.childSick) {
+    if (f.cold >= COLD.sick && !f.childSick) {
       f.childSick = true;
       notes.push(t('family.childGotSick'));
     }
@@ -132,6 +139,7 @@ export function applyFamily(s: GameState, ch: EveningChoice, agency = agencyHire
       notes.push(t('family.childHealing'));
     } else {
       s.burnout = Math.min(100, s.burnout + 10);
+      addBond(s, BOND.sick);
       notes.push(t('family.childSick'));
     }
   }
@@ -157,10 +165,12 @@ export const SATURDAY_FLAG = 'laupaev_tool';
 export function applyRest(s: GameState, date: string, next: string | undefined): string | undefined {
   const off = daysOffBetween(date, next);
   if (!off) return undefined;
-  s.burnout = Math.max(0, s.burnout - off * REST_PER_DAY_OFF);
   const worked = s.flags.includes(SATURDAY_FLAG);
   if (worked) s.flags = s.flags.filter((f) => f !== SATURDAY_FLAG);
-  return t(off > 2 ? 'family.restLong' : worked ? 'family.restWorked' : 'family.rest', { n: off });
+  // Tavaline nädalavahetus on just nii puhkav, kui kodus on hea olla.
+  const level = off > 2 || worked ? 2 : bondLevel(s);
+  s.burnout = Math.max(0, s.burnout - off * (REST_PER_DAY_OFF + (level === 3 ? BOND.rest.close : level < 2 ? BOND.rest.distant : 0)));
+  return t(off > 2 ? 'family.restLong' : worked ? 'family.restWorked' : level === 3 && !s.family.childSick ? 'family.restClose' : level < 2 ? 'family.restDistant' : 'family.rest', { n: off });
 }
 
 /**
@@ -220,6 +230,7 @@ export const ENDING_RULES: { ending: string; stat: string; test: string; hit: (s
   { ending: 'labipolemine', stat: 'Läbipõlemine', test: '≥ 100', hit: (s) => s.burnout >= BURNOUT_LIMIT },
   { ending: 'pankrot', stat: 'Raha', test: '< −60 €', hit: (s) => s.money < BANKRUPT_BELOW },
   { ending: 'pere_lahkus', stat: 'Pere nälgib', test: '≥ 3 päeva järjest', hit: (s) => s.family.hungry >= 3 },
+  { ending: 'pere_lahkus', stat: 'Side perega', test: `ei parane ${BOND.patience} päevaga pärast hoiatust`, hit: (s) => s.flags.includes(LEFT_FLAG) },
   { ending: 'nimistu_kadunud', stat: 'Nimistu', test: '< 900 patsienti', hit: (s) => s.listSize < LIST_LOST_BELOW },
 ];
 

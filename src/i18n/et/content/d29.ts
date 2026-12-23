@@ -170,6 +170,7 @@ export const d29 = {
   'd29.resistance.uni.label': 'Mine täna kell üheksa magama',
   'd29.resistance.uni.desc': 'Mia loeb sulle muinasjutu. Seal on lohe, kes kardab rahva ees rääkida. Lõpuks ta räägib. Sa jääd magama enne lõppu.',
   'd29.eveningNote': 'Homme kell 13 on Toompea. Kai triigib su ainsa pintsaku. Mia joonistab sulle pildi: maja, uks ja termos.',
+  'd29.eveningNoteDistant': 'Homme kell 13 on Toompea. Oma ainsa pintsaku triigid ise, üks varrukas jääb kortsu. Mia joonistab sulle pildi: maja, uks ja termos.',
   'd29.peeter.ai': 'Digiloos: mehaaniline südameklapp, varfariin pidevalt. Aspiriin suures doosis koos varfariiniga: verejooksu oht.',
   'd29.liis.ai': 'Ärevushäire, EEK-2 ärevus 15. Digiloos on soovitatud psühhiaatri konsultatsiooni. Eriarsti vastuvõtuks on vaja perearsti saatekirja.',
   'd29.marge.remote': 'Tere! Palun saatekiri günekoloogi juurde, iga-aastane kontroll. MegaKliinik küsis saatekirja eest 25 eurot, ma mõtlesin, et teie juures on tasuta. Marge',

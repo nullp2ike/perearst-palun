@@ -24,6 +24,7 @@ import { ENDINGS } from '../content/endings';
 import { endingFilm } from '../scenes/endingFilm';
 import { DIAGNOSIS_LABEL, STAMP_LABEL, TOOL_LABEL } from '../content/reference';
 import type { Effects, Language, PatientCase, PhoneCall, Stamp } from '../content/types';
+import { BOND, COLD } from '../rules/family';
 import { BANKRUPT_BELOW, BASE_FEE, BURNOUT_LIMIT, LIST_LOST_BELOW, CAPITATION_PER_PATIENT, dailyExpenses, ENDING_RULES, EVENING_HOURS_BURNOUT, FUND, NURSE, QUALITY } from '../rules/economy';
 import { citationFine, referralKind, TEST_COST } from '../rules/evaluate';
 import { CALM_HINT, DIFFICULTY } from '../rules/difficulty';
@@ -43,7 +44,7 @@ import { isAcute, MAX_WAIT_DAYS, POSTPONE_PENALTY, RESCHEDULE_FROM_DAY, WAITED_T
 import { EVENING, FLAG_NOTES } from '../rules/evening';
 import { COFFEE_TALKS } from '../content/maie';
 import { COFFEE, NURSE_TOOLS, THINK_MINUTES, TRUST, TRUST_EARLY, TRUST_LOW } from '../rules/maie';
-import { TRUST_START } from '../state/gameState';
+import { BOND_START, TRUST_START } from '../state/gameState';
 import { isUnclear, CLOCK_SPEED, COST, COUNSEL_FEE, OUT_CALL, DAY_LENGTH, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
 import { newGame } from '../state/gameState';
 import { CLAIMS, speaker } from '../content/hearing';
@@ -157,7 +158,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
   const plus = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n)}`;
   const fx = (e?: Effects) => {
     if (!e) return '';
-    const names: Record<string, string> = { money: '€', burnout: 'burnout', listSize: 'list', auditRisk: 'audit', evidence: 'evidence', allies: 'allies', budget: 'budget', trust: 'Maie trust', nurseWage: 'Maie wage' };
+    const names: Record<string, string> = { money: '€', burnout: 'burnout', listSize: 'list', auditRisk: 'audit', evidence: 'evidence', allies: 'allies', budget: 'budget', trust: 'Maie trust', bond: 'family bond', nurseWage: 'Maie wage' };
     return Object.entries(e)
       .filter(([k]) => k !== 'flag')
       .map(([k, v]) => k === 'childSick' ? '<span class="neg">Mia ill</span>' : `<span class="${(k === 'burnout' || k === 'auditRisk') === (Number(v) > 0) ? 'neg' : 'pos'}">${esc(names[k] ?? k)} ${Number(v) > 0 ? '+' : '−'}${Math.abs(Number(v))}</span>`)
@@ -214,9 +215,11 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ${fuList(c)}
     </article>`;
   };
-  const callCard = (call: PhoneCall) => `<article class="visit call iff">
+  /** Kõne, mis sõltub sidemest perega. */
+  const bondNote = (c: PhoneCall) => (c.minBond || c.belowBond ? ` <span class="muted">if the family bond is ${c.minBond ? `${c.minBond} or more` : `below ${c.belowBond}`}</span>` : '');
+  const callCard = (call: PhoneCall): string => `<article class="visit call iff">
       <div class="vh"><span class="face ph">☎</span><div><b>${esc(call.caller)}</b><br><small class="muted">${esc(call.topic)}</small></div></div>
-      ${call.ifFlag ? `<div class="cond">if ${flagChip(call.ifFlag, 'read')}</div>` : ''}
+      ${call.ifFlag ? `<div class="cond">if ${flagChip(call.ifFlag, 'read')}</div>` : ''}${bondNote(call)}
       <ul class="out">${call.options.map((o) => `<li><span class="how">„${esc(o.label)}"</span> ${o.effects?.flag ? flagChip(o.effects.flag, 'set') : ''} ${fx(o.effects)}${o.endsDay ? ' <span class="warn">closes the practice for the day</span>' : ''}</li>`).join('')}<li><span class="how">ignored</span> ${fx(call.ignore.effects)}</li></ul>
     </article>`;
   const dayHead = DAYS.map((d) => `<div class="lh">Day ${d.day}<small>${esc(d.weekday)}</small></div>`).join('');
@@ -284,7 +287,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ${d.alternates?.length ? `<p>🔀 Alternates (the seed picks one of each pair): ${d.alternates.map((a) => `${esc(a.name)} ⇄ ${esc(d.patients.find((p) => p.id === a.alternateOf)?.name)}`).join(', ')}</p>` : ''}
       ${d.reserve?.length ? `<p>📦 In reserve, not in the game: ${d.reserve.map((c) => `${esc(c.name)} (${esc(c.wants)})`).join(', ')}</p>` : ''}
       ${d.twist ? `<p class="warn">${TWIST_ICON[d.twist]} Special day: ${esc(TWIST_SUMMARY[d.twist])}</p>` : ''}
-      <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)} <span class="muted">· ${esc(c.topic)}</span>${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${c.ifIdle ? ' <span class="muted">only if nothing counts for the hearing yet (no allies, no evidence, witness or vote flags)</span>' : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}${c.options.some((o) => o.endsDay) ? ' <span class="warn">can close the practice early</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
+      <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)} <span class="muted">· ${esc(c.topic)}</span>${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${bondNote(c)}${c.ifIdle ? ' <span class="muted">only if nothing counts for the hearing yet (no allies, no evidence, witness or vote flags)</span>' : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}${c.options.some((o) => o.endsDay) ? ' <span class="warn">can close the practice early</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
       ${d.resistance?.length ? `<h4>Evening actions</h4><ul>${d.resistance.map((r) => `<li>${countsAtHearing(r) ? '🏛 ' : ''}${esc(r.label)} (${r.hours} h${r.cost ? `, ${r.cost} €` : ''})</li>`).join('')}</ul>` : ''}
     </article>`;
   }).join('');
@@ -418,7 +421,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
     ['After work (evening actions)', [
       ['Free time', `${EVENING.hours} h if you leave by 16:00; each started hour past 16:00 takes one away (the first ${PROMISE_GRACE} min don't count), at least ${EVENING.minHours} h is left`],
       ['Evening clinic', `with evening hours open (day 11 action), Tuesday and Thursday evenings have ${EVENING.clinicHours} h less: you leave work at ${fmtClock(EVENING.clinicEnd)}. The hairdresser (17:00) and the library (20:00) don't come up on those days`],
-      ['Family picture', 'the Kodu (home) card shows the doctor, partner Kai and child Mia on the sofa. The doctor\'s face follows burnout; Kai and Mia smile when all is well, look sad when the family is hungry or cold, Mia is pale and Kai worried when Mia is sick, and the room turns cold blue with a frosted window when heating is unpaid. Kai\'s look depends on the doctor chosen at the start; Mia has the doctor\'s hair and skin'],
+      ['Family picture', 'the Kodu (home) card shows the doctor, partner Kai and child Mia on the sofa. The doctor\'s face follows burnout; Kai\'s and Mia\'s faces and words show trouble first (hungry, cold, Mia sick, a suitcase in the hall), then what happened today (you came, you missed it, you were late, Mia is waiting because you promised), then the bond with the family. Unticking heating or food shows at once. A rested doctor doesn\'t grin next to a sad child. Kai\'s look depends on the doctor chosen at the start; Mia has the doctor\'s hair and skin'],
       ['Actions', 'each takes 0–3 h (0 = money only); actions that no longer fit are disabled. Tags show time, cost and effects on allies, evidence, list, burnout and audit risk (what really happens: burnout and audit risk stop at 0); story flags stay hidden. The hint says „Kõike ei jõua" only when the hours don\'t fit; with no actions it points to the investments, if something can be bought'],
       ['Saturday work', `${DAYS.flatMap((d) => (d.resistance ?? []).filter((a) => a.saturday).map((a) => `day ${d.day}: ${a.label}`)).join(' · ')}. Tonight\'s hours are for preparing; the weekend note then says you worked on Saturday`],
       ['Promised free hour', `${FREE_PROMISES.map((id) => t(`promise.${id}.meelde`)).join(' ')} The card reminds you to keep 1 h free that evening`],
@@ -428,6 +431,20 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['Maie on the hearing', `on the evenings of days ${HEARING_CHECKPOINTS.join(', ')} nurse Maie (the postman, if she has left) says how the hearing looks, without numbers, from the same tally as the vote (a flawless hearing on that evening\'s state): far (more than ${HEARING_FAR} below ${VOTE.majority}; with 3+ allies and no evidence she says the folder is empty), close, or majority reached`],
       ['Rest', `unused hours are rest: burnout −1 per ${EVENING.restHoursPerPoint} h, applied after the ending check`],
       ['Card', '"Pärast tööd": when you left work, free hours, a meter, what the unused hours take off burnout, and one-line explanations of Tõendid and Liitlased (each only once the doctor has had some), Nimistu and Auditirisk (with this doctor\'s own audit limit)'],
+    ]],
+    ['Bond with the family', [
+      ['What', `hidden number 0–100 (starts at ${BOND_START}), never shown: the player sees it in Kai\'s and Mia\'s faces and words on the Kodu card and in what they do`],
+      ['Everyday life', `an evening with at least ${BOND.homeHours} free hours ${plus(BOND.home)} and phoning home ${plus(BOND.call)}, but only up to ${BOND.ease}: a close family takes real moments. Every hour filled with other things ${plus(BOND.busy)} · each hour of overtime ${plus(BOND.late)} · no heating ${plus(BOND.cold)} · no dinner ${plus(BOND.hungry)} · Mia sick without medicine ${plus(BOND.sick)}`],
+      ['Moments', DAYS.flatMap((d) => [
+        ...d.calls.filter((c) => c.options.some((o) => o.effects?.bond || o.promise) && (c.ignore.effects?.bond ?? 0) < 0).map((c) => `day ${d.day}: ${c.topic}`),
+        ...(d.resistance ?? []).filter((a) => a.effects.bond).map((a) => `day ${d.day} evening: ${a.label} (${plus(a.effects.bond!)})`),
+      ]).join(' · ')],
+      [`Close (${BOND.levels[2]}+)`, `Kai takes over the bills and the laundry: burnout ${plus(BOND.calm)} every evening, ${plus(BOND.rest.close)} more rest per weekend day off, and when there is less than ${BOND.tight} € in the evening Kai buys the food. If you go to Mia\'s winter show on day 25, Kai finishes the evidence folder that night`],
+      [`Distant (below ${BOND.levels[1]})`, `from day 13 Kai no longer calls you at work: the evening log says what you missed. Phoning home doesn\'t calm you, and a weekend day off rests ${-BOND.rest.distant} less. Mia still calls herself (days 22 and 30)`],
+      [`Suitcase (below ${BOND.levels[0]})`, `Kai puts a suitcase in the hall and says what would help. If nothing gets better in ${BOND.patience} working days, they move out (ending „${ENDINGS.pere_lahkus.title}"); any improvement gives another ${BOND.patience} days`],
+      ['Cold house', `a cold evening costs burnout ${plus(COLD.burnout)} at once and the house needs two warm evenings to recover: leaving the heating off every other evening makes Mia ill too`],
+      ['Day 25', `Mia\'s winter show takes 3 h and the evidence folder 2 h: both don\'t fit into the evening`],
+      ['The end', 'the last evening sets one of the flags kodu_hea, kodu_tavaline and kodu_nork, which decide Kai\'s fate and, when the bond is close or distant, Mia\'s'],
     ]],
     ['Gifts', [
       ['On the desk', 'an accepted gift stays on the desk among the papers for the rest of the day (its icon); it can be dragged, and tapping a gift or a paper brings it to the front'],

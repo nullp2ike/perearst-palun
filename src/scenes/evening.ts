@@ -14,6 +14,7 @@ import { sfx } from '../audio';
 import type { GameState } from '../state/gameState';
 import { el, esc, fmtClock, fmtMoney, growCard, isMobile, modal, pager, sourceLink as link } from '../ui';
 import { getLocale, t } from '../i18n';
+import { bondLevel, homeFaces, isCold } from '../rules/family';
 import { canInvest, INVESTMENTS, investmentList, investmentOffers, owned, type InvestmentId } from '../rules/investments';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
@@ -101,6 +102,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const fresh = REAL_LIFE.filter((l) => l.from === day.day);
     const met = guidesMet(s.history, findCase, day.day);
     r.log.unshift(...takeEveningNotes(s).reverse());
+    const eveningNote = (bondLevel(s) < 2 && day.eveningNoteDistant) || day.eveningNote;
     const books = ledger(s, r, day);
     const { income, expenses } = books;
     const choice: EveningChoice = { kute: true, toit: true, rohud: true };
@@ -143,7 +145,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
             <div class="res-stats"></div>
           </div>
           ${investCard(s)}
-          ${r.log.length || day.eveningNote ? `<div class="card log"><h3>${esc(t('evening.events'))}</h3>${day.eveningNote ? `<p>${esc(day.eveningNote)}</p>` : ''}${r.log.map((l) => `<p>• ${esc(l)}</p>`).join('')}</div>` : ''}
+          ${r.log.length || eveningNote ? `<div class="card log"><h3>${esc(t('evening.events'))}</h3>${eveningNote ? `<p>${esc(eveningNote)}</p>` : ''}${r.log.map((l) => `<p>• ${esc(l)}</p>`).join('')}</div>` : ''}
           ${fresh.length || met.length ? `<div class="card real"><h3>${esc(t('evening.realTitle'))}</h3>${fresh.length ? `<p class="muted small">${esc(t('evening.realNote'))}</p><ul>${fresh.map((l) => `<li>${link(l)}</li>`).join('')}</ul>` : ''}${met.length ? `<p class="muted small">${esc(t('guide.today'))}</p><ul class="real-guides">${met.map(({ guide, names, nhs }) => `<li>${guideLinks(guide, nhs).map(link).join(' · ')} <small>${esc(names.join(', '))}</small></li>`).join('')}</ul>${getLocale() === 'en' ? `<p class="muted small">${esc(t('guide.nhsNote'))}</p>` : ''}` : ''}</div>` : ''}
           ${s.seenConditions.length ? `<button class="btn btn-journal">${esc(t('mh.journalButton', { n: s.seenConditions.length }))}</button>` : ''}
           <button class="btn btn-big btn-sleep">${esc(t(lastDay ? 'evening.toHearing' : 'evening.sleep'))}</button>
@@ -195,20 +197,20 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           linesEl.querySelector<HTMLInputElement>(`[data-opt="${cb.dataset.opt}"]`)?.focus();
         }),
       );
-      const f = s.family;
-      // Perepilt: näod käivad sama seisuga kaasas, mida kõrval olevad read ütlevad.
-      const low = f.hungry > 0 || f.cold > 0;
+      // Perepilt: näod käivad kaasas sellega, mida kõrval olevad read ütlevad (tänane päev, mured ja side perega).
+      const home = homeFaces(s, choice, { bond: s.bond - (r.startBond ?? s.bond), late: hours.late });
       faceEl.innerHTML = familySvg({
-        doctor: { look: doctorLook(s.doctor), mood: burnoutMood(s.burnout) },
-        partner: { look: partnerLook(s.doctor), mood: f.childSick ? 'arev' : low ? 'kurb' : 'roomus' },
-        child: { look: childLook(s.doctor, f.childSick), mood: f.childSick ? 'haige' : low ? 'kurb' : 'roomus' },
-        cold: f.cold > 0,
+        // Ka puhanud arst ei naerata, kui Kai või Mia on kurb.
+        doctor: { look: doctorLook(s.doctor), mood: burnoutMood(s.burnout) === 'roomus' && [home.kai, home.mia].some((x) => x.mood !== 'roomus') ? 'rahulik' : burnoutMood(s.burnout) },
+        partner: { look: partnerLook(s.doctor), mood: home.kai.mood },
+        child: { look: childLook(s.doctor, s.family.childSick), mood: home.mia.mood },
+        cold: isCold(s.family) || !choice.kute,
       });
       faceEl.setAttribute('role', 'img');
       faceEl.setAttribute('aria-label', t('evening.familyPicture'));
       famEl.innerHTML = [
-        `<div>${esc(t('evening.partner', { state: f.hungry ? t('evening.hungry') : t('evening.ok') }))}</div>`,
-        `<div>${esc(t('evening.child', { state: f.childSick ? t('evening.sick') : f.cold ? t('evening.cold') : t('evening.ok') }))}</div>`,
+        `<div>${esc(t('evening.partner', { state: t(home.kai.text) }))}</div>`,
+        `<div>${esc(t('evening.child', { state: t(home.mia.text) }))}</div>`,
         `<div class="fam-burn">${esc(t('evening.burnout'))} <meter min="0" max="100" low="50" high="80" optimum="0" value="${s.burnout}"></meter> ${s.burnout}%</div>`,
       ].join('');
       // Vaba aeg: kui palju jääb, mis enam ei mahu ja kui palju sellest saab puhkus.

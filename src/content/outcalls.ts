@@ -1,6 +1,7 @@
 // Arsti enda kõned: kellele saab täna helistada ja mida öeldakse. Kai ja Mia vahetuvad päeviti (iga kord uus jutt),
 // paarispäevadel saab helistada veel kellelegi, kellega tuleb midagi otsustada. Tekstid: src/i18n/*/content/outcalls.ts.
 import { t } from '../i18n';
+import { isCold } from '../rules/family';
 import { hash } from '../rules/hash';
 import type { GameState } from '../state/gameState';
 import type { PromiseId } from './promises';
@@ -80,7 +81,7 @@ export function todaysExtraCall(day: number, seed = 0, maieAway = false): ExtraC
 
 /** Kes on täna kodus telefoni juures: paarituil päevil Kai, paarispäevil Mia; kui kodus on mure, siis ka see, kelle mure on. */
 export function homeContacts(day: number, f: GameState['family']): ('kai' | 'mia')[] {
-  const kai = day % 2 === 1 || f.cold > 0 || f.hungry > 0;
+  const kai = day % 2 === 1 || isCold(f) || f.hungry > 0;
   const mia = day % 2 === 0 || !!f.childSick;
   return [...(kai ? (['kai'] as const) : []), ...(mia ? (['mia'] as const) : [])];
 }
@@ -88,6 +89,9 @@ export function homeContacts(day: number, f: GameState['family']): ('kai' | 'mia
 export const HOME_LINES = 15;
 const homeLine = (day: number) => Math.floor((day - 1) / 2) % HOME_LINES;
 export const kaiLine = (day: number): string => t(`outcall.kaiOk.${homeLine(day)}` as 'outcall.kaiOk.0');
+/** Nõrga sideme korral on Kai jutt lühike. */
+export const COOL_LINES = 3;
+export const kaiCoolLine = (day: number): string => t(`outcall.kaiCool.${homeLine(day) % COOL_LINES}` as 'outcall.kaiCool.0');
 export const miaLine = (day: number): string => t(`outcall.miaOk.${homeLine(day)}` as 'outcall.miaOk.0');
 export const MAIE_EXTRAS = 10;
 export const maieExtra = (day: number): string => t(`outcall.maieExtra.${(day - 1) % MAIE_EXTRAS}` as 'outcall.maieExtra.0');

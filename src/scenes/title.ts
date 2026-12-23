@@ -15,7 +15,8 @@ import { languageButton } from './language';
 import { monthHtml, wireMonth } from './monthChart';
 import { testerMode } from '../debug/access';
 import type { DebugStart } from '../debug/types';
-import { doctorInfo, DOCTORS } from '../content/doctor';
+import { childLook, doctorInfo, DOCTORS, partnerLook } from '../content/doctor';
+import type { Look } from '../content/types';
 import type { DoctorId } from '../rules/doctors';
 import type { Difficulty } from '../rules/difficulty';
 
@@ -217,6 +218,9 @@ function foundLine(found: Found): string {
 /** Mängija valik lõpus: varasema päeva hommik (soovi korral rahulikus tempos) või `undefined` = uus mäng. */
 export type EndingChoice = { day: number; calm: boolean } | undefined;
 
+/** Kai ja Mia on lõpus samad inimesed mis kodu kaardil: nende välimus sõltub arstist. */
+const FAMILY_LOOKS: Record<string, ((doctor: number | undefined) => Look) | undefined> = { kai: partnerLook, mia: (i) => childLook(i) };
+
 /** `found`: mida see lõpp lõppude kogusse lisas (vt collection.ts); `undefined` eelvaates ja testija valikutes. */
 export function runEnding(root: HTMLElement, id: string, s: GameState, days: number[] = [], found?: Found): Promise<EndingChoice> {
   // Aeg sai otsa (palju abita jäänud patsiente): pakutakse jätkamist rahulikus tempos.
@@ -243,7 +247,7 @@ export function runEnding(root: HTMLElement, id: string, s: GameState, days: num
           <div class="fates${fates.length === 1 ? ' single' : ''}">
             <div class="fates-track" tabindex="0" role="group" aria-label="${esc(t('ending.fatesTitle'))}">${fates
               .map(
-                ({ fate, outcome }) => `<div class="fate fate-${outcome.tone}"><div class="fate-face">${patientSvg(fate.look)}</div><div><b>${esc(fate.who)}</b><p>${esc(outcome.text)}</p></div></div>`,
+                ({ fate, outcome }) => `<div class="fate fate-${outcome.tone}"><div class="fate-face">${patientSvg(FAMILY_LOOKS[fate.id]?.(s.doctor) ?? fate.look)}</div><div><b>${esc(fate.who)}</b><p>${esc(outcome.text)}</p></div></div>`,
               )
               .join('')}</div>
             ${fates.length > 1 ? `<div class="fates-nav">

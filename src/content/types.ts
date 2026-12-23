@@ -51,6 +51,8 @@ export interface Effects {
   vaccines?: number;
   /** Usaldus õde Maiega (peidus, vt rules/maie.ts). */
   trust?: number;
+  /** Side perega (peidus, vt rules/family.ts). */
+  bond?: number;
   /** Maie uus päevapalk (€), kui ta jääb (lipp `maie_palk`). */
   nurseWage?: number;
   /** Laps jääb haigeks (kodukaart, rohtude rida õhtul). */
@@ -347,6 +349,11 @@ export interface PhoneCall {
   /** Kõne tuleb ainult siis, kui Maie usaldus on hommikul vähemalt / alla selle (vt rules/maie.ts). */
   minTrust?: number;
   belowTrust?: number;
+  /** Kõne tuleb ainult siis, kui side perega on hommikul vähemalt / alla selle (vt rules/family.ts). */
+  minBond?: number;
+  belowBond?: number;
+  /** Õhtune rida, kui Kai jättis nõrga sideme pärast helistamata. */
+  silent?: string;
 }
 
 export interface Newspaper {
@@ -375,6 +382,8 @@ export interface DayContent {
   calls: PhoneCall[];
   /** Õhtused perekonnasündmused jms. */
   eveningNote?: string;
+  /** Sama märkus, kui side perega on nõrk. */
+  eveningNoteDistant?: string;
   /** MegaKliiniku filiaal meelitab sel õhtul üle nii mitu nimistupatsienti (enne kaitseid). */
   poaching?: number;
   /** Tervisekassa päeva lisatasu (nt epideemia ajal, kui ootesaal on täis). */
@@ -415,6 +424,10 @@ export interface ResistanceAction {
   minEvidence?: number;
   /** Tegevus täidab varasema lubaduse. */
   keeps?: PromiseId;
+  /** Öine rida, kui see tehti ilma lubaduseta (peetud lubadus räägib sama ise). */
+  note?: string;
+  /** Mis juhtub, kui see jäi tegemata ja seda polnud ka lubatud (murtud lubadus räägib enda eest ise). */
+  missed?: { note: string; effects: Effects };
   /** Töö jääb laupäevale (täna õhtul kulub aeg ettevalmistusele): öine teade ei ütle siis, et nädalavahetus oli vaba. */
   saturday?: boolean;
 }

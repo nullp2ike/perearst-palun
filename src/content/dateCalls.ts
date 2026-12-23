@@ -19,7 +19,7 @@ interface DateCallRule {
 export const DATE_CALLS = {
   merle: { hint: 4, day: 6, voice: { sex: 'N', age: 'noor' }, effects: { listSize: 2, burnout: -1 }, late: { listSize: 1 } },
   virve: { hint: 8, day: 12, voice: { sex: 'N', age: 'kesk' }, effects: { listSize: 2, burnout: -2 }, late: { listSize: 1 } },
-  hermiine: { hint: 11, day: 14, voice: { sex: 'N', age: 'vana' }, effects: { burnout: -4 }, late: { burnout: -1 } },
+  hermiine: { hint: 11, day: 14, voice: { sex: 'N', age: 'vana' }, effects: { burnout: -4, bond: 2 }, late: { burnout: -1 } },
   urmas: { hint: 9, day: 16, ifFlag: 'urmas_paastetud', voice: { sex: 'M', age: 'kesk' }, effects: { listSize: 2, burnout: -2 }, late: { listSize: 1 } },
   endel: { hint: 20, day: 23, ifFlag: 'endel_ravile', voice: { sex: 'M', age: 'vana' }, effects: { burnout: -4 }, late: { burnout: -1 } },
   arvo: { hint: 18, day: 27, voice: { sex: 'M', age: 'kesk' }, effects: { listSize: 2, burnout: -2 }, late: { listSize: 1 } },

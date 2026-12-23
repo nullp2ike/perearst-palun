@@ -1,7 +1,7 @@
 /** Testija valikud uue mängu ekraanil (vt debug/panel.ts, debug/build.ts). Kerge fail: laaditakse kohe. */
 export type DebugMode = 'day' | 'hearing' | 'ending';
 
-export const DEBUG_STATS = ['money', 'burnout', 'auditRisk', 'listSize', 'budget', 'evidence', 'allies', 'vaccines', 'trust'] as const;
+export const DEBUG_STATS = ['money', 'burnout', 'auditRisk', 'listSize', 'budget', 'evidence', 'allies', 'vaccines', 'trust', 'bond'] as const;
 export type DebugStat = (typeof DEBUG_STATS)[number];
 
 export interface DebugStart {

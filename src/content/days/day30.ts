@@ -1,6 +1,7 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, sickNote } from '../helpers';
+import { KAI_CALLS } from '../../rules/family';
 import type { DayContent, Look } from '../types';
 import { RULES_D29 } from './day29';
 
@@ -156,6 +157,20 @@ export const day30: DayContent = {
         { label: t('d30.calls.0.options.0.label'), reply: t('d30.calls.0.options.0.reply'), effects: { burnout: -4 } },
       ],
       ignore: { note: t('d30.calls.0.ignore.note') },
+      cost: 5,
+      minBond: KAI_CALLS,
+    },
+    // Kai enam ei helista: Mia teeb seda ise.
+    {
+      belowBond: KAI_CALLS,
+      atMinute: 150,
+      caller: t('d30.calls.1.caller'),
+      topic: t('d30.calls.1.topic'),
+      text: t('d30.calls.1.text'),
+      options: [
+        { label: t('d30.calls.1.options.0.label'), reply: t('d30.calls.1.options.0.reply'), effects: { burnout: -2 } },
+      ],
+      ignore: { note: t('d30.calls.1.ignore.note') },
       cost: 5,
     },
   ],

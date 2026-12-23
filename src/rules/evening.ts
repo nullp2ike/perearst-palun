@@ -7,15 +7,16 @@ import { dateCallNotes } from '../content/dateCalls';
 import { isClinicWeekday } from '../content/helpers';
 import type { DayContent, ResistanceAction } from '../content/types';
 import { t } from '../i18n';
-import { fulfilPromise, PROMISE_GRACE, promiseActions, settlePromises } from './promises';
+import { fulfilPromise, PROMISE_GRACE, promiseActions, promisePending, settlePromises } from './promises';
 import { applyEffects, type GameState } from '../state/gameState';
 import { applyFamily, applyNewMonth, isMonthEnd, applyPoaching, applyRest, checkEnding, dailyExpenses, dailyIncome, SATURDAY_FLAG, type EveningChoice, type LedgerLine } from './economy';
 import { DAY_LENGTH, type DayResult } from './session';
+import { bondLevel, kaiBuysFood, settleHome } from './family';
 import { canInvest, INVESTMENTS, investmentOffers, type InvestmentId } from './investments';
 import { CAMPAIGN_FLAG, countsAtHearing } from './forecast';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
-export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis', 'artikkel_ilmus', 'ohtune_vastuvott', 'avaldused_teatatud', 'apiblogi', 'keeldus_teist_korda', 'leida_jaab', 'leida_myys', 'kertu_toetatud', 'kiirretsept_teatatud', 'maie_palk', 'maie_lahkus', 'triin_kaitse', 'triin_appi', 'oie_paastetud', 'kart_keeldutud', 'kaust_korras', 'mihkel_abi', 'keeldus_kolmandat_korda', 'tugigrupp', 'maie_tagasi', 'maie_tunnistab', 'kone_valmis', 'artikkel_teine', 'kart_head_onne', 'noustatud_urve', 'noustatud_allan', 'noustatud_kalev', 'noustatud_mattias', 'noustatud_tiia', 'ti_pimesi'] as const;
+export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mia_lumi_kaisid', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis', 'artikkel_ilmus', 'ohtune_vastuvott', 'avaldused_teatatud', 'apiblogi', 'keeldus_teist_korda', 'leida_jaab', 'leida_myys', 'kertu_toetatud', 'kiirretsept_teatatud', 'maie_palk', 'maie_lahkus', 'triin_kaitse', 'triin_appi', 'oie_paastetud', 'kart_keeldutud', 'kaust_korras', 'mihkel_abi', 'keeldus_kolmandat_korda', 'tugigrupp', 'maie_tagasi', 'maie_tunnistab', 'kone_valmis', 'artikkel_teine', 'kart_head_onne', 'noustatud_urve', 'noustatud_allan', 'noustatud_kalev', 'noustatud_mattias', 'noustatud_tiia', 'ti_pimesi'] as const;
 
 /**
  * Teated, mis samal õhtul oleksid võimatud: „kolm päeva suitsuta" nõustamise õhtul, asendusõde lahkumisavalduse päeval
@@ -23,8 +24,12 @@ export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_k
  */
 export const NEXT_DAY_NOTES: ReadonlySet<string> = new Set<(typeof FLAG_NOTES)[number]>(['maie_lahkus', 'maie_tagasi', 'noustatud_urve', 'noustatud_mattias', 'noustatud_tiia']);
 
+/** Märkmed, kus Kai on soe: nõrga sideme korral räägib neist teine tekst (`flagNote.<lipp>.kauge`). */
+const DISTANT_NOTES = ['keeldus_loobumast', 'kone_valmis'] as const;
+const isDistantNote = (flag: string): flag is (typeof DISTANT_NOTES)[number] => (DISTANT_NOTES as readonly string[]).includes(flag);
+
 /** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
-const NOTES: { flag: string; from?: number; text: () => string }[] = [...DILEMMA_NOTES, ...FLAG_NOTES.map((flag) => ({ flag, text: () => t(`flagNote.${flag}`) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
+const NOTES: { flag: string; from?: number; text: (s: GameState) => string }[] = [...DILEMMA_NOTES, ...FLAG_NOTES.map((flag) => ({ flag, text: (s: GameState) => (isDistantNote(flag) && bondLevel(s) < 2 ? t(`flagNote.${flag}.kauge`) : t(`flagNote.${flag}`)) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
 
 /** Uued õhtused märkmed (iga märge tuleb üks kord). Märgib need teatatuks. Kuupäevakõnede vihjed käivad siit samuti. */
 export function takeEveningNotes(s: GameState): string[] {
@@ -35,11 +40,14 @@ export function takeEveningNotes(s: GameState): string[] {
       s.flags.push(`ootel:${flag}`);
       continue;
     }
-    out.push(text());
+    out.push(text(s));
     s.flags.push(`teatatud:${flag}`);
   }
   return [...out, ...dateCallNotes(s)];
 }
+
+/** Kuulamise jaoks korda seatud tõendite kaust (päev 25, vt rules/vote.ts). */
+const FOLDER_FLAG = 'kaust_korras';
 
 export interface Ledger {
   income: LedgerLine[];
@@ -153,8 +161,10 @@ export function closingBalance(s: GameState, l: Ledger, choice: EveningChoice, a
 
 /** „Mine magama": raha, vastupanu tegevused, investeering ja pere. Tagastab öised teated. */
 export function settleEvening(s: GameState, day: DayContent, r: DayResult, choice: EveningChoice, chosen: ReadonlySet<string>, invest?: InvestmentId): string[] {
-  const total = eveningHours(day, s, r).total;
+  const { total, late } = eveningHours(day, s, r);
   const books = ledger(s, r, day);
+  // Kai otsus toidu osta sõltub rahast enne arveldust (sama mis arvel).
+  const fed = choice.toit || kaiBuysFood(s);
   // Ost peab mahtuma õhtusse ja säästudesse (stseen ei lase muud valida); ülejäänud aeg jääb tegevustele.
   // Ka valitud tegevused maksavad: mõlema jaoks peab raha jätkuma.
   const offers = availableActions(day, s);
@@ -173,7 +183,22 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
   if (done.some(countsAtHearing) && !s.flags.includes(CAMPAIGN_FLAG)) s.flags.push(CAMPAIGN_FLAG);
   if (done.some((a) => a.saturday)) applyEffects(s, { flag: SATURDAY_FLAG });
   const free = hours - actionsHours(done, ids);
-  const notes = [...settlePromises(s, { at: 'night', free }), ...applyFamily(s, choice, r.agencyNurse)];
+  const notes: string[] = [];
+  for (const { id, keeps, note, missed } of offers) {
+    if (keeps && promisePending(s, keeps)) continue;
+    if (ids.has(id)) notes.push(...(note ? [note] : []));
+    else if (missed) {
+      applyEffects(s, missed.effects);
+      notes.push(missed.note);
+    }
+  }
+  notes.push(...settlePromises(s, { at: 'night', free }), ...applyFamily(s, { ...choice, toit: fed }, r.agencyNurse));
+  // Pere ees peetud sõna tuleb tagasi: kes läks laste peole, selle kausta paneb lähedane Kai ise kokku.
+  if (offers.some((a) => a.effects.flag === FOLDER_FLAG) && !s.flags.includes(FOLDER_FLAG) && done.some((a) => a.keeps === 'mia_lumi') && bondLevel(s) === 3) {
+    applyEffects(s, { flag: FOLDER_FLAG });
+    notes.push(t('family.folder'));
+  }
+  notes.push(...settleHome(s, { late, free, together: done.some((a) => (a.effects.bond ?? 0) > 0), last: !nextDate(day) }));
   const poached = applyPoaching(s, day.poaching, r.unseen + r.left);
   if (poached) notes.push(poached);
   // Ost hakkab mõjuma homsest.

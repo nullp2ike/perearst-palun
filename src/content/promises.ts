@@ -29,29 +29,32 @@ interface PromiseRule {
 }
 
 export const PROMISES = {
-  kai_lasteaed: { by: 1, check: { kind: 'leftBy', minute: 480 }, kept: { burnout: -4 }, broken: { burnout: 6 } },
+  kai_lasteaed: { by: 1, check: { kind: 'leftBy', minute: 480 }, kept: { burnout: -4, bond: 4 }, broken: { burnout: 6, bond: -6 } },
   tk_lehed: { by: 4, check: { kind: 'sickNotes', from: 3 }, kept: { auditRisk: -3 }, broken: { auditRisk: 4 } },
   juhatus: { by: 5, check: { kind: 'call' }, kept: { burnout: -1 }, broken: { burnout: 1 } },
   leida_toendid: { by: 5, check: { kind: 'evidence' }, kept: { burnout: -2 }, broken: { allies: -1 } },
   tk_enam: { by: 10, check: { kind: 'sickNotes', from: 7 }, kept: { auditRisk: -5 }, broken: { auditRisk: 8 } },
   leida_puhad: { by: 7, check: { kind: 'acute' }, kept: { burnout: -2 }, broken: { listSize: -5, burnout: 2 } },
   leida_kiri: { by: 13, check: { kind: 'action' }, kept: { burnout: -2 }, broken: { allies: -1, listSize: -4 } },
-  mia_roosa: { by: 13, check: { kind: 'free' }, kept: { burnout: -3 }, broken: { burnout: 4 } },
+  mia_roosa: { by: 13, check: { kind: 'free' }, kept: { burnout: -3, bond: 4 }, broken: { burnout: 4, bond: -6 } },
   leida_ohtu: { by: 17, check: { kind: 'action' }, kept: { burnout: -2 }, broken: { allies: -1, burnout: 3 }, action: { from: 16, hours: 2, effects: { listSize: 2, burnout: 3 } } },
   kertu_utlus: { by: 18, check: { kind: 'action' }, kept: { burnout: -2 }, broken: { allies: -1 }, action: { from: 17, hours: 1, effects: { burnout: 1 } } },
+  kai_koor: { by: 18, check: { kind: 'leftBy', minute: 510 }, kept: { burnout: -3, bond: 7 }, broken: { burnout: 4, bond: -8 } },
+  hambahaldjas: { by: 22, check: { kind: 'free' }, kept: { burnout: -2, bond: 5 }, broken: { burnout: 3, bond: -6 } },
+  mia_lumi: { by: 25, check: { kind: 'action' }, kept: { bond: 3 }, broken: { burnout: 4, bond: -10 } },
   triin_abi: { by: 21, check: { kind: 'call' }, kept: { burnout: -2 }, broken: { allies: -1, burnout: 3 } },
   riskiryhm: { by: 22, check: { kind: 'action' }, kept: {}, broken: { listSize: -5, burnout: 3 }, action: { from: 22, hours: 1, effects: { listSize: 5, burnout: 3 } } },
   agedad: { by: 24, check: { kind: 'acute' }, kept: { burnout: -2 }, broken: { burnout: 3 } },
   ema: { check: { kind: 'free' }, kept: { burnout: -3 }, broken: { burnout: 2 } },
   raamatukogu: { check: { kind: 'free' }, kept: { listSize: 7, burnout: 3 }, broken: { listSize: -3 } },
   juuksur: { check: { kind: 'leftBy', minute: 540 }, kept: { burnout: -5, money: -15 }, broken: { burnout: 2 } },
-  kringel: { check: { kind: 'free' }, kept: { burnout: -2 }, broken: { burnout: 3 } },
+  kringel: { check: { kind: 'free' }, kept: { burnout: -2, bond: 3 }, broken: { burnout: 3, bond: -3 } },
 } satisfies Record<string, PromiseRule>;
 
 export type PromiseId = keyof typeof PROMISES;
 export const PROMISE_IDS = Object.keys(PROMISES) as PromiseId[];
 /** Lubadused, mille täidab vaba õhtutund (`free`). Meeldetuletus: `promise.<id>.meelde`. */
-export const FREE_PROMISES = ['mia_roosa', 'ema', 'raamatukogu', 'kringel'] as const satisfies PromiseId[];
+export const FREE_PROMISES = ['mia_roosa', 'hambahaldjas', 'ema', 'raamatukogu', 'kringel'] as const satisfies PromiseId[];
 export type FreePromise = (typeof FREE_PROMISES)[number];
 export const promiseRule = (id: PromiseId): PromiseRule => PROMISES[id];
 

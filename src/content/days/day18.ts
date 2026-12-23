@@ -1,6 +1,7 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, rxRequest } from '../helpers';
+import { KAI_CALLS } from '../../rules/family';
 import type { DayContent, Look } from '../types';
 import { RULES_D17 } from './day17';
 
@@ -338,6 +339,20 @@ export const day18: DayContent = {
         { label: t('d18.calls.0.options.1.label'), reply: t('d18.calls.0.options.1.reply'), effects: { burnout: 4 } },
       ],
       ignore: { note: t('d18.calls.0.ignore.note') },
+      cost: 5,
+    },
+    {
+      minBond: KAI_CALLS,
+      silent: t('d18.calls.1.silent'),
+      atMinute: 240,
+      caller: t('d18.calls.1.caller'),
+      topic: t('d18.calls.1.topic'),
+      text: t('d18.calls.1.text'),
+      options: [
+        { label: t('d18.calls.1.options.0.label'), reply: t('d18.calls.1.options.0.reply'), promise: 'kai_koor' },
+        { label: t('d18.calls.1.options.1.label'), reply: t('d18.calls.1.options.1.reply'), effects: { burnout: 1, bond: -3 } },
+      ],
+      ignore: { note: t('d18.calls.1.ignore.note'), effects: { burnout: 2, bond: -4 } },
       cost: 5,
     },
   ],

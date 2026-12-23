@@ -454,7 +454,7 @@ export const day21: DayContent = {
       saturday: true,
       label: t('d21.resistance.laupaev.label'),
       desc: t('d21.resistance.laupaev.desc'),
-      effects: { listSize: 15, burnout: 4 },
+      effects: { listSize: 15, burnout: 4, bond: -3 },
     },
   ],
   poaching: 25,

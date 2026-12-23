@@ -372,10 +372,11 @@ export const day29: DayContent = {
       hours: 2,
       label: t('d29.resistance.uni.label'),
       desc: t('d29.resistance.uni.desc'),
-      effects: { burnout: -5 },
+      effects: { burnout: -5, bond: 3 },
     },
   ],
   poaching: 25,
   epidemicPay: 25,
   eveningNote: t('d29.eveningNote'),
+  eveningNoteDistant: t('d29.eveningNoteDistant'),
 };

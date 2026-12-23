@@ -511,7 +511,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         'phone-modal',
       );
       // Hääl tuleb helistaja eesnimest („Kai (kodu)", „Kertu Ploom, Lõuna Kaja" → Kai, Kertu): sama inimene kõlab igal kõnel samamoodi.
-      const callerVoice = { ...voiceFor(callerName(call.caller)), phone: true };
+      // Mia on laps, ka siis, kui ta ise helistab.
+      const who = callerName(call.caller);
+      const callerVoice = { ...voiceFor(who, who === 'Mia' ? { age: 'laps', sex: 'N' } : undefined), phone: true };
       babble(call.text, callerVoice);
       m.box.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) =>
         b.addEventListener('click', () => {

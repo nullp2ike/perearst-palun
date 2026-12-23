@@ -142,6 +142,7 @@ export const d13: Record<keyof typeof source, string> = {
   'd13.calls.0.options.1.label': 'Tell her I’ll explain tonight.',
   'd13.calls.0.options.1.reply': 'She’ll wait. She’s drawing you a pink house with a big cross on top.',
   'd13.calls.0.ignore.note': 'Kai called. Message: “Mia is asking if the pink house is a bad guy.”',
+  'd13.calls.0.silent': 'Kai didn’t call. Mia spent the whole day drawing a pink house and nobody told you why.',
   'd13.resistance.terviseamet.label': 'Send the forged applications to the Health Board',
   'd13.resistance.terviseamet.desc': 'The forged application, the dates, the collection points. The Health Board registers the complaint. Some applications are cancelled.',
   'd13.resistance.kirjad.label': 'Send your patients a letter: “Nobody is closing our practice”',

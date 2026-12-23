@@ -2,6 +2,7 @@ import { t } from '../../i18n';
 import { FLU_NEGATIVE, FLU_POSITIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, referralRequest, rxRenewal, rxRequest, sickNote } from '../helpers';
+import { KAI_CALLS } from '../../rules/family';
 import type { DayContent, Look } from '../types';
 import { RULES_D24 } from './day24';
 
@@ -419,6 +420,20 @@ export const day25: DayContent = {
       ignore: { note: t('d25.calls.0.ignore.note'), effects: { flag: 'triin_vaikib' } },
       cost: 10,
     },
+    {
+      minBond: KAI_CALLS,
+      silent: t('d25.calls.1.silent'),
+      atMinute: 330,
+      caller: t('d25.calls.1.caller'),
+      topic: t('d25.calls.1.topic'),
+      text: t('d25.calls.1.text'),
+      options: [
+        { label: t('d25.calls.1.options.0.label'), reply: t('d25.calls.1.options.0.reply'), promise: 'mia_lumi' },
+        { label: t('d25.calls.1.options.1.label'), reply: t('d25.calls.1.options.1.reply'), effects: { burnout: 2, bond: -3 } },
+      ],
+      ignore: { note: t('d25.calls.1.ignore.note'), effects: { burnout: 3, bond: -5 } },
+      cost: 5,
+    },
   ],
   resistance: [
     {
@@ -429,12 +444,23 @@ export const day25: DayContent = {
       effects: { burnout: 2, flag: 'kaust_korras' },
     },
     {
+      // Meelega kolm tundi: kausta ja peo vahel peab valima (neljast tunnist ei jätku mõlemaks).
+      id: 'd25-lumi',
+      hours: 3,
+      keeps: 'mia_lumi',
+      label: t('d25.resistance.lumi.label'),
+      desc: t('d25.resistance.lumi.desc'),
+      effects: { burnout: -4, bond: 9, flag: 'mia_lumi_kaisid' },
+      note: t('promise.mia_lumi.peetud'),
+      missed: { note: t('d25.resistance.lumi.missed'), effects: { bond: -4 } },
+    },
+    {
       id: 'd25-saun',
       hours: 2,
       label: t('d25.resistance.saun.label'),
       desc: t('d25.resistance.saun.desc'),
       cost: 15,
-      effects: { burnout: -6 },
+      effects: { burnout: -6, bond: 5 },
     },
   ],
   poaching: 15,

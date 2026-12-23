@@ -103,6 +103,7 @@ describe('sisu valideerimine', () => {
 // ---------- Korduvad patsiendid ja saatused ----------
 import { FATES, resolveFates } from '../src/content/fates';
 import type { Effects } from '../src/content/types';
+import { HOME_FLAGS } from '../src/rules/family';
 
 function settableFlags(): Map<string, string[]> {
   // lipp → kust seda saab seada (diagnostika jaoks)
@@ -110,6 +111,7 @@ function settableFlags(): Map<string, string[]> {
   const add = (e: Effects | undefined, src: string) => {
     if (e?.flag) m.set(e.flag, [...(m.get(e.flag) ?? []), src]);
   };
+  HOME_FLAGS.forEach((flag) => add({ flag }, 'viimane õhtu')); // src/rules/family.ts settleHome
   Object.values(TAUGHT_FLAG).forEach((flag) => add({ flag }, 'resident Ats')); // päev 11 (src/rules/session.ts closeTwist)
   for (const d of DAYS) {
     for (const p of allCases(d)) {

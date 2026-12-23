@@ -2,6 +2,7 @@ import { HAIR, SKIN } from '../art/patient';
 import { t } from '../i18n';
 import { ARCS } from './arcs';
 import { RESIDENT_LOOK } from '../art/inspector';
+import { partnerLook } from './doctor';
 import { TAUGHT_FLAG } from './resident';
 import type { Arc, FateOutcome } from './arcs/types';
 
@@ -17,10 +18,24 @@ export const FATES: Fate[] = [
     who: t('fate.mia.who'),
     look: { sex: 'N', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#e88aa8' },
     outcomes: [
+      // Kogu kuu: kuidas kodus lõpuks oli (rules/family.ts `HOME_FLAGS`). Tavalise sideme korral räägib üksik hetk.
+      { when: ['kodu_hea', 'mia_lumi_kaisid'], text: t('fate.mia.lumi'), tone: 'good' },
+      { when: ['kodu_hea'], text: t('fate.mia.hea'), tone: 'good' },
+      { when: ['kodu_nork'], text: t('fate.mia.nork'), tone: 'bad' },
       { when: ['mia_pidu_kaisid'], text: t('fate.mia.pidu'), tone: 'good' },
       { when: ['mia_toodud'], text: t('fate.mia.toodud'), tone: 'good' },
       { when: ['mia_ema'], text: t('fate.mia.ema'), tone: 'neutral' },
       { when: ['mia_unustatud'], text: t('fate.mia.unustatud'), tone: 'bad' },
+    ],
+  },
+  {
+    id: 'kai',
+    who: t('fate.kai.who'),
+    look: partnerLook(0),
+    outcomes: [
+      { when: ['kodu_hea'], text: t('fate.kai.hea'), tone: 'good' },
+      { when: ['kodu_tavaline'], text: t('fate.kai.tavaline'), tone: 'neutral' },
+      { when: ['kodu_nork'], text: t('fate.kai.nork'), tone: 'bad' },
     ],
   },
   // Resident Ats: mida ta sinult päeval 11 õppis (content/resident.ts).

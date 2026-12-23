@@ -9,8 +9,13 @@ import type { DayResult } from '../rules/session';
 
 export interface FamilyState {
   hungry: number; // päevi järjest söömata
+  /** Kui läbi külmunud maja on (vt `COLD` failis rules/family.ts). */
   cold: number;
   childSick: boolean;
+  /** Kai hoiatas, et kolib ära: mis päeval ja milline side siis oli. */
+  warned?: { day: number; bond: number };
+  /** Sideme tase, mille kohta öine teade viimati käis (puudub = tavaline). */
+  told?: number;
 }
 
 /** Üks otsus, mida Tervisekassa audit saab hiljem üle vaadata. */
@@ -101,6 +106,8 @@ export interface GameState {
   seed: number;
   /** Usaldus õde Maiega 0..100 (vt rules/maie.ts); mängijale numbrit ei näidata. */
   trust: number;
+  /** Side perega 0..100 (vt rules/family.ts); mängijale numbrit ei näidata. */
+  bond: number;
   /** Kohvijutud Maiega: mis päeval ta rääkis ja kas seda on hiljem meenutatud. */
   coffee: Record<string, { day: number; recalled?: true }>;
   /** Kõrgeim usalduse tase, mille abi Maie on juba pakkunud. */
@@ -168,6 +175,7 @@ export function newGame(seed = 0): GameState {
     history: [],
     audits: 0,
     trust: TRUST_START,
+    bond: BOND_START,
     coffee: {},
     seed,
   };
@@ -177,8 +185,12 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v
 
 export const addTrust = (s: GameState, n: number) => void (s.trust = clamp(s.trust + (n > 0 ? n * perksOf(s).trustGain : n), 0, 100));
 
+export const addBond = (s: GameState, n: number) => void (s.bond = clamp(s.bond + n, 0, 100));
+
 /** Uuele arstile annab Maie võimaluse. */
 export const TRUST_START = 10;
+/** Pere kolis kaasa ja loodab parimat. */
+export const BOND_START = 50;
 export function applyEffects(s: GameState, e: Effects | undefined): void {
   if (!e) return;
   if (e.money) s.money += e.money;
@@ -190,6 +202,7 @@ export function applyEffects(s: GameState, e: Effects | undefined): void {
   if (s.allies) s.hadAllies = true;
   if (e.budget) s.budget += e.budget;
   if (e.trust) addTrust(s, e.trust);
+  if (e.bond) addBond(s, e.bond);
   if (e.nurseWage) s.nurseWage = e.nurseWage;
   if (e.vaccines) s.vaccines = Math.max(0, s.vaccines + e.vaccines);
   if (e.childSick) s.family.childSick = true;

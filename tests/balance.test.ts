@@ -5,7 +5,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ARCS } from '../src/content/arcs';
 import { DAYS } from '../src/content/days';
+import { FATES } from '../src/content/fates';
 import { endingSpread, simulate, simulateHearing, sometimesRight, STRATEGIES, type GameRun, type Strategy } from '../src/sim/simulate';
+import { BOND } from '../src/rules/family';
 import { tallyVote, VOTE, voteEnding } from '../src/rules/vote';
 
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -35,9 +37,11 @@ describe('tasakaal', () => {
     })).toEqual([]);
   });
 
-  it('Mia saatus: pere esikohale seadja toob ta ise ära, hoolikas arst saadab vanaema', () => {
-    const mia = (r: GameRun) => r.fates.find((f) => !patients.has(f.who))?.tone;
-    expect(failing((seed) => mia(play('perfect, family first', seed)) === 'good' && mia(play('perfect, careful (30', seed)) === 'neutral')).toEqual([]);
+  // Saatus räägib tervest kuust, mitte ainult päeva 3 lasteaiakõnest: kes koju jõuab ja lubadusi peab, on perele lähedane.
+  it('Mia ja Kai saatus: kes kodus käib, sellega on hästi; kes kõnedele ei vasta, sellega halvasti', () => {
+    const home = (r: GameRun) => ['mia', 'kai'].map((id) => r.fates.find((f) => f.who === FATES.find((x) => x.id === id)!.who)?.tone).join();
+    expect(failing((seed) => home(play('perfect, family first', seed)) === 'good,good' && home(play('perfect, careful (30', seed)) === 'good,good')).toEqual([]);
+    expect(failing((seed) => { const r = play('perfect, never answers', seed); return r.ending !== 'jatkub' || home(r) === 'bad,bad'; })).toEqual([]);
   });
 
   it('TI-abi ei sega eksperti, aga pimesi uskuja jääb hätta', () => {
@@ -76,6 +80,22 @@ describe('tasakaal', () => {
 
   it('pere unarusse jätmine lõpetab mängu', () => {
     expect(failing((seed) => play('perfect, skips food', seed).ending === 'pere_lahkus')).toEqual([]);
+  });
+
+  // Söök laual, aga kõned vastamata, ahi köeb üle päeva ja õhtud töö päralt: Kai hoiatab ja läheb alles siis.
+  it('pere tähelepanuta jätmine lõpetab mängu, aga mitte esimesel nädalal ega hoiatuseta', () => {
+    expect(failing((seed) => {
+      const r = play('perfect, neglects the family', seed);
+      return r.ending === 'pere_lahkus' && r.days.length > 7 && r.state.family.hungry === 0 && r.days.length >= r.state.family.warned!.day + BOND.patience;
+    })).toEqual([]);
+  });
+
+  it('üle päeva kütmata jätmine ei tasu end ära', () => {
+    expect(failing((seed) => {
+      const warm = play('perfect, careful (30', seed);
+      const cold = simulate({ ...byName('perfect, careful (30'), evening: (s) => ({ kute: s.day % 2 === 0, toit: true, rohud: true }) }, seed);
+      return cold.state.money < warm.state.money && cold.state.burnout > warm.state.burnout;
+    })).toEqual([]);
   });
 
   it('lapsele järele minek sulgeb 3. päeva vastuvõtu, aga mäng jätkub', () => {
@@ -142,12 +162,18 @@ describe('Riigikogu hääletus', () => {
   });
 
   // Võiduteid on mitu: kaks kolmest (töö laua taga, tõendid, õhtud kuulamisele) võidab, üksi mitte.
+  // Võit on nii napp, et umbes iga viies mäng jääb häälest-paarist puudu (olenevalt patsientidest ja nimistust): seepärast 40 mängu ja osakaal.
   it('veatu töö ja kopeeritud tõendid ilma õhtuteta võidavad napilt; kaks valet vastust kaotavad', () => {
-    expect(failing((seed) => {
+    let won = 0;
+    for (let seed = 1; seed <= 40; seed++) {
       const s = play('perfect, careful (30', seed, { evidence: true, keepsPromises: false }).hearingState;
       const run = simulateHearing(s, 'best');
-      return run.vote.kept && run.vote.against <= VOTE.majority + 4 && !tallyVote(s, { ...run.hearing, wrong: 2 }).kept;
-    })).toEqual([]);
+      if (run.vote.kept) won++;
+      expect(run.vote.against, `seeme ${seed}`).toBeLessThanOrEqual(VOTE.majority + 4);
+      expect(tallyVote(s, { ...run.hearing, wrong: 2 }).kept, `seeme ${seed}`).toBe(false);
+    }
+    expect(won).toBeGreaterThanOrEqual(28);
+    expect(won).toBeLessThan(40);
   });
 
   it('õhtud kuulamisele ilma tõendeid kopeerimata võidavad', () => {

@@ -1,6 +1,7 @@
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, sickNote } from '../helpers';
+import { KAI_CALLS } from '../../rules/family';
 import type { DayContent, Look } from '../types';
 import { RULES_D12 } from './day12';
 
@@ -276,11 +277,13 @@ export const day13: DayContent = {
       topic: t('d13.calls.0.topic'),
       text: t('d13.calls.0.text'),
       options: [
-        { label: t('d13.calls.0.options.0.label'), reply: t('d13.calls.0.options.0.reply'), effects: { burnout: -2 } },
+        { label: t('d13.calls.0.options.0.label'), reply: t('d13.calls.0.options.0.reply'), effects: { burnout: -2, bond: 2 } },
         { label: t('d13.calls.0.options.1.label'), reply: t('d13.calls.0.options.1.reply'), promise: 'mia_roosa' },
       ],
-      ignore: { note: t('d13.calls.0.ignore.note') },
+      ignore: { note: t('d13.calls.0.ignore.note'), effects: { bond: -2 } },
       cost: 5,
+      minBond: KAI_CALLS,
+      silent: t('d13.calls.0.silent'),
     },
   ],
   resistance: [

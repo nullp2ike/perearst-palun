@@ -393,7 +393,7 @@ export const day20: DayContent = {
       label: t('d20.resistance.pere.label'),
       desc: t('d20.resistance.pere.desc'),
       cost: 20,
-      effects: { burnout: -6 },
+      effects: { burnout: -6, bond: 6 },
     },
   ],
   poaching: 40,

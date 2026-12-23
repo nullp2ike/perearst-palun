@@ -78,6 +78,9 @@ How lists actually change hands (Tervisekassa): a list is never sold. A vacated 
 ## Trust with Nurse Maie
 The doctor can get closer to Maie by having coffee with her, remembering what she said and respecting her work. Trust is hidden. It pays back in limited help (hints, one free measurement a day, one "what do you think?" a day) and an easier day 17. Coffee costs real clock time, and her help points, never decides, so hard days stay hard. Rules: docs/CONTENT.md "Nurse Maie: trust".
 
+## Bond with the family
+Kai and Mia moved here because of the doctor's job, and they notice who comes home. The bond is hidden and shows in their faces, words and phone calls. Being there pays back when it is needed most: a close Kai takes some of the tiredness and buys the food when money runs out. A distant one stops calling, and after a clear warning they leave. On day 25 Mia's winter show and the evidence folder for the hearing don't fit into the same evening. Rules: docs/CONTENT.md "Kai and Mia: the bond with the family".
+
 ## Investments
 The evening has one card, „Investeeri praksisesse". It lists all four purchases, also those the player can't afford yet, so there is something to save for. One purchase an evening, each with a lasting benefit and a lasting cost (see CONTENT.md). It makes money a choice instead of a score.
 

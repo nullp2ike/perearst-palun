@@ -110,7 +110,7 @@ window.__mount = async (kind, n) => {
   if (kind === 'evening') {
     const s = await before(n);
     // Raske õhtu: vead trahvidega, kingid, sündmused, külm ja näljane pere. Nii on kõik kaardid pikimad.
-    s.family = { hungry: 2, cold: 1, childSick: true };
+    s.family = { hungry: 2, cold: 2, childSick: true };
     s.burnout = 85;
     // Pikima tugevuse ja nõrkusega arst.
     s.persona = 'kohalik';
@@ -119,6 +119,8 @@ window.__mount = async (kind, n) => {
     s.investments = n === 15 ? ['ootesaal', 'raamatupidaja'] : [];
     // Kuulamise vahekokkuvõtte õhtul pikim Maie lause („kaugel"): liitlasi ega tõendeid pole.
     if (n === 25) { s.flags = []; s.allies = 0; }
+    // Samal õhtul kauge pere pikad laused ja lubatud talvepidu.
+    if (n === 25) { s.family = { hungry: 0, cold: 0, childSick: false }; s.bond = 20; s.flags.push('lubadus:mia_lumi'); }
     // Pikim meeldetuletus lubadusest, mis vajab vaba tundi.
     s.flags.push('lubadus:raamatukogu');
     const long = DAYS[n - 1].patients.slice(0, 3);

@@ -1,8 +1,9 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
 import { freeWarnings, perksOf, type Perks } from './doctors';
 import { sumOf } from './investments';
+import { BOND, bondLevel, isCold, nudgeBond } from './family';
 import { fulfilPromise, makePromise, settlePromises } from './promises';
-import { homeContacts, kaiLine, maieExtra, miaLine, patientLine, todaysExtraCall, type ExtraCall } from '../content/outcalls';
+import { homeContacts, kaiCoolLine, kaiLine, maieExtra, miaLine, patientLine, todaysExtraCall, type ExtraCall } from '../content/outcalls';
 import { DATE_CALL_IDS, dateCallTalk, dateCallWho, openDateCalls, type DateCallId } from '../content/dateCalls';
 import type { ConditionId } from '../content/mentalHealth';
 import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply, RefusalReason } from '../content/types';
@@ -117,6 +118,8 @@ export interface DayResult {
   resident?: { caught: number; followed: number };
   /** Raha päeva alguses: õhtune vahe (patsientide tasud, kõned, kingid) näidatakse eraldi real. */
   startMoney?: number;
+  /** Side perega hommikul: kodu kaart näitab, kuidas tänane päev sinna mõjus. */
+  startBond?: number;
   /** Täna hommikul makstud auditi trahv (juba `startMoney` sees). */
   auditFine?: number;
   /** Arvutitöö: kaugelt lahendatud kirjad, vastuvõtule kutsutud, pärast kella nelja avatud ja vastamata jäänud kirjad. */
@@ -254,6 +257,8 @@ export class DaySession {
   /** Lihtsad külmetused, mis jõudsid täna arstini. */
   private colds = 0;
   private hadCoffee = false;
+  /** Read kõnedest, mille Kai jättis nõrga sideme pärast tegemata. */
+  private readonly silent: string[];
   private measured = false;
   private thought = false;
   /** Elekter tuli tagasi (sündmus on antud). */
@@ -265,11 +270,13 @@ export class DaySession {
   ) {
     this.perks = perksOf(s);
     // Uus madrats: tööpäev algab natuke hiljem.
-    this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)) && (!c.ifIdle || hearingIdle(s)) && s.trust >= (c.minTrust ?? 0) && s.trust < (c.belowTrust ?? Infinity));
+    this.calls = day.calls.filter((c) => (!c.ifFlag || s.flags.includes(c.ifFlag)) && (!c.ifNotFlag || !s.flags.includes(c.ifNotFlag)) && (!c.ifIdle || hearingIdle(s)) && s.trust >= (c.minTrust ?? 0) && s.trust < (c.belowTrust ?? Infinity) && s.bond >= (c.minBond ?? 0) && s.bond < (c.belowBond ?? Infinity));
+    this.silent = day.calls.flatMap((c) => (c.silent && s.bond < (c.minBond ?? 0) ? [c.silent] : []));
     this.awayAtOpening = nurseAwayOn(day, s);
     this.maie = this.awayAtOpening ? 0 : maieLevel(s);
     if (this.maie > (s.maieLevel ?? 0)) this.newHelp = s.maieLevel = this.maie;
     this.result.startMoney = s.money;
+    this.result.startBond = s.bond;
     // Hommikune auditi trahv: õhtu algsaldo näitab raha enne trahvi ja trahv on eraldi real.
     if (s.auditFine) this.result.auditFine = s.auditFine;
     delete s.auditFine;
@@ -1018,15 +1025,18 @@ export class DaySession {
       label = t(this.nurseAway ? 'desk.agencyNurse' : 'desk.nurse');
       this.spend(OUT_CALL.nurseCost);
     } else if (to === 'kai') {
-      const worry = f.hungry > 0 || f.cold > 0;
-      reply = worry ? t(f.cold > 0 ? 'outcall.kaiCold' : 'outcall.kaiHungry') : kaiLine(this.day.day);
+      const worry = f.hungry > 0 || isCold(f);
+      const distant = !worry && bondLevel(this.s) < 2;
+      reply = worry ? t(isCold(f) ? 'outcall.kaiCold' : 'outcall.kaiHungry') : distant ? kaiCoolLine(this.day.day) : kaiLine(this.day.day);
       label = t('outcall.kai');
-      applyEffects(this.s, { burnout: worry ? OUT_CALL.homeWorry : OUT_CALL.homeRelief });
+      applyEffects(this.s, { burnout: worry ? OUT_CALL.homeWorry : distant ? 0 : OUT_CALL.homeRelief });
+      nudgeBond(this.s, BOND.call);
       this.spend(OUT_CALL.homeCost);
     } else if (to === 'mia') {
       reply = f.childSick ? t('outcall.miaSick') : miaLine(this.day.day);
       label = t('outcall.mia');
       applyEffects(this.s, { burnout: f.childSick ? OUT_CALL.homeWorry : OUT_CALL.homeRelief });
+      nudgeBond(this.s, BOND.call);
       this.spend(OUT_CALL.homeCost);
     } else if (extra) {
       reply = extra.reply;
@@ -1277,6 +1287,7 @@ export class DaySession {
     else if (fitted > 0) this.result.log.push(t('sameDay.log', { n: fitted }));
     else if (extras.length) this.result.log.push(t('sameDay.leftLog', { n: extras.length }));
     if (this.result.answeredRight) this.result.log.push(t('inbox.answeredLog', { n: this.result.answeredRight, list: this.result.answeredRight * ANSWERED_REWARD }));
+    this.result.log.push(...this.silent);
     this.closeInbox();
     this.closeTwist();
     this.nurseLog();

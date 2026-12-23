@@ -196,9 +196,9 @@ export const day01: DayContent = {
       text: t('d1.calls.0.text'),
       options: [
         { label: t('d1.calls.0.options.0.label'), reply: t('d1.calls.0.options.0.reply'), effects: { burnout: 2 }, promise: 'kai_lasteaed' },
-        { label: t('d1.calls.0.options.1.label'), reply: t('d1.calls.0.options.1.reply'), effects: { burnout: 5 } },
+        { label: t('d1.calls.0.options.1.label'), reply: t('d1.calls.0.options.1.reply'), effects: { burnout: 5, bond: -2 } },
       ],
-      ignore: { note: t('d1.calls.0.ignore.note'), effects: { burnout: 6 } },
+      ignore: { note: t('d1.calls.0.ignore.note'), effects: { burnout: 6, bond: -4 } },
       cost: 6,
     },
   ],

@@ -359,7 +359,7 @@ export const day15: DayContent = {
       saturday: true,
       label: t('d15.resistance.laupaev.label'),
       desc: t('d15.resistance.laupaev.desc'),
-      effects: { listSize: 20, burnout: 8 },
+      effects: { listSize: 20, burnout: 8, bond: -3 },
     },
     {
       id: 'd15-kino',
@@ -367,7 +367,7 @@ export const day15: DayContent = {
       label: t('d15.resistance.kino.label'),
       desc: t('d15.resistance.kino.desc'),
       cost: 25,
-      effects: { burnout: -6 },
+      effects: { burnout: -6, bond: 6 },
     },
   ],
   poaching: 25,

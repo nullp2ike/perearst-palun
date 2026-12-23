@@ -171,6 +171,7 @@ export const d29: Record<keyof typeof source, string> = {
   'd29.resistance.uni.label': 'Go to bed at nine tonight',
   'd29.resistance.uni.desc': 'Mia reads you a bedtime story. In it there’s a dragon who’s afraid of speaking in front of a crowd. In the end the dragon speaks. You fall asleep before the end.',
   'd29.eveningNote': 'Tomorrow at 13:00 it’s Toompea. Kai irons your only suit. Mia draws you a picture: a house, a door and a thermos.',
+  'd29.eveningNoteDistant': 'Tomorrow at 13:00 it’s Toompea. You iron your only suit yourself, and one sleeve stays creased. Mia draws you a picture: a house, a door and a thermos.',
   'd29.peeter.ai': 'Health record: mechanical heart valve, warfarin long-term. High-dose aspirin with warfarin: risk of bleeding.',
   'd29.liis.ai': 'Anxiety disorder, EST-Q anxiety 15. The health record recommends a psychiatric consultation. A specialist appointment requires a family doctor’s referral.',
   'd29.marge.remote': 'Hello! A referral to a gynaecologist please, annual check-up. MegaClinic wanted €25 for the referral, I thought it was free with you. Marge',

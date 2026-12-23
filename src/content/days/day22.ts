@@ -346,6 +346,18 @@ export const day22: DayContent = {
       ignore: { note: t('d22.calls.0.ignore.note') },
       cost: 6,
     },
+    {
+      atMinute: 310,
+      caller: t('d22.calls.1.caller'),
+      topic: t('d22.calls.1.topic'),
+      text: t('d22.calls.1.text'),
+      options: [
+        { label: t('d22.calls.1.options.0.label'), reply: t('d22.calls.1.options.0.reply'), promise: 'hambahaldjas' },
+        { label: t('d22.calls.1.options.1.label'), reply: t('d22.calls.1.options.1.reply'), effects: { bond: -2 } },
+      ],
+      ignore: { note: t('d22.calls.1.ignore.note'), effects: { burnout: 1, bond: -3 } },
+      cost: 4,
+    },
   ],
   resistance: [
     {

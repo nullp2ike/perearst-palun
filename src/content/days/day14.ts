@@ -409,7 +409,7 @@ export const day14: DayContent = {
       hours: 1,
       label: t('d14.resistance.mia.label'),
       desc: t('d14.resistance.mia.desc'),
-      effects: { burnout: -5, listSize: 5 },
+      effects: { burnout: -5, listSize: 5, bond: 4 },
     },
   ],
   poaching: 25,
