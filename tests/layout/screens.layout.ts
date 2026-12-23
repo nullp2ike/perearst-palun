@@ -46,7 +46,7 @@ function sit(name: string, fn: () => Promise<void>, { cost = 1, heavy = false } 
   const machine = load.indexOf(Math.min(...load));
   load[machine] += cost;
   const mine = !SHARD || machine === SHARD[0] - 1;
-  (mine && !(heavy && QUICK) ? it : it.skip)(name, fn);
+  (mine && !(heavy && QUICK) ? it : it.skip)(name, () => survivingCrash(name, fn));
 }
 /** Suur kiri (sätetes): lehel enne laadimist. */
 const BIG_TEXT_JS = `localStorage.setItem('perearst-palun-text', '1');`;
@@ -308,9 +308,28 @@ beforeAll(async () => {
   await server.listen();
   const addr = server.httpServer!.address();
   base = `http://127.0.0.1:${typeof addr === 'object' && addr ? addr.port : 5173}/`;
-  // LAYOUT_BROWSER=webkit käivitab sama kontrolli Safari mootoriga (iPhone'i brauser); vaikimisi Chromium.
-  browser = process.env.LAYOUT_BROWSER === 'webkit' ? await webkit.launch() : await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+  browser = await launch();
 });
+
+/** LAYOUT_BROWSER=webkit käivitab sama kontrolli Safari mootoriga (iPhone'i brauser); vaikimisi Chromium. */
+const launch = () => (process.env.LAYOUT_BROWSER === 'webkit' ? webkit.launch() : chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined }));
+
+let relaunch: Promise<void> | null = null;
+/**
+ * Kui brauser ise kokku jookseb (WebKit teeb seda koormatud masinas väga harva), ei ütle see paigutuse kohta midagi:
+ * see üks kontroll käib uues brauseris ühe korra uuesti. Paigutuse vead, puuduvad paberid ja ajalõpud ei kordu kunagi,
+ * ja kui meie leht jooksutab brauseri kokku ka teisel korral, on kontroll punane.
+ */
+async function survivingCrash(name: string, fn: () => Promise<void>): Promise<void> {
+  try {
+    await fn();
+  } catch (e) {
+    if (!/browser has been closed|Target crashed/.test(String(e))) throw e;
+    console.warn(`::warning::Brauser jooksis kokku, kontrollin uuesti: ${name}`);
+    if (!browser.isConnected()) await (relaunch ??= launch().then((b) => { browser = b; }).finally(() => { relaunch = null; }));
+    await fn();
+  }
+}
 
 afterAll(async () => {
   await browser?.close();
