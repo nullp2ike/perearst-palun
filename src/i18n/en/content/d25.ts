@@ -259,4 +259,10 @@ export const d25: Record<keyof typeof source, string> = {
   'd25.olavi.reply.kinnita': 'Thank you! Does it come in strawberry?',
   'd25.olavi.reply.keeldu': 'All right. The neighbours can buy an alarm clock.',
   'd25.rules.3': 'A smoker who’s been coughing for months and gets breathless on the stairs → suspected COPD: REFERRAL for a breathing test (spirometry), not cough medicine.',
+  'd25.patrik.wants': 'flu medicine',
+  'd25.patrik.remote': 'Hello! Flu, like everyone else. My temperature is 39.6 and my head hurts so much that I’ve taped over the light in the fridge. My neck is stiff too, I must have slept badly: I can’t look down to put my socks on. Some flu medicine, please. Patrik Lumi',
+  'd25.patrik.wrongReason': 'A high fever, a bad headache and a stiff neck: this may be meningitis, not flu. Every hour counts: 112 at once → AMBULANCE.',
+  'd25.patrik.reply.kiirabi': 'An ambulance? For my neck? …All right, I’ll unlock the door. But please leave the lights off.',
+  'd25.patrik.reply.kinnita': 'Thank you! I’ll pull the blanket over my head.',
+  'd25.patrik.reply.keeldu': 'All right. It’s better in the dark anyway.',
 };

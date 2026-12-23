@@ -343,6 +343,27 @@ export const day20: DayContent = {
       onWrong: { listSize: -4, burnout: 3 },
       reply: { kinnita: t('d20.rita.reply.kinnita'), saatekiri: t('d20.rita.reply.saatekiri'), keeldu: t('d20.rita.reply.keeldu') },
     },
+    {
+      id: 'd20-heiti',
+      name: 'Heiti Kopli',
+      look: { sex: 'M', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#7d4f50' },
+      wants: t('d19.veiko.wants'),
+      remote: { text: t('d20.heiti.remote') },
+      lines: [{ text: t('d20.heiti.lines.0.text') }, { text: t('d20.heiti.lines.1.text') }],
+      documents: [
+        {
+          kind: 'muu', title: t('d21.elfriide.photo.title'), fields: [
+            { label: t('d21.elfriide.photo.0.label'), value: t('d20.heiti.photo.place'), fact: 'foto.koht' },
+            { label: t('d21.elfriide.photo.1.label'), value: t('d20.heiti.photo.shape'), fact: 'foto.kuju' },
+          ],
+        },
+      ],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d20.heiti.wrongReason'),
+      onWrong: { auditRisk: 5 },
+      reply: { keeldu: t('d20.heiti.reply.keeldu'), kinnita: t('d20.heiti.reply.kinnita') },
+    },
   ],
   calls: [
     {

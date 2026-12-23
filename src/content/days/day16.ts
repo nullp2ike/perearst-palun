@@ -329,6 +329,23 @@ export const day16: DayContent = {
       onWrong: { listSize: -4, auditRisk: 6 },
       reply: { keeldu: t('d16.ahti.reply.keeldu'), kinnita: t('d16.ahti.reply.kinnita') },
     },
+    {
+      id: 'd16-eliise',
+      name: 'Eliise Raudkats',
+      look: { sex: 'N', age: 'noor', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#9c6644' },
+      wants: t('d18.teele.wants'),
+      remote: { text: t('d16.eliise.remote') },
+      lines: [{ text: t('d16.eliise.lines.0.text') }, { text: t('d16.eliise.lines.1.text') }],
+      documents: [],
+      digilugu: [
+        { date: '2027-01-05', text: t('d16.eliise.digilugu.0.text'), fact: 'dl.soltuvus' },
+      ],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d16.eliise.wrongReason'),
+      onWrong: { listSize: -3, auditRisk: 5 },
+      reply: { keeldu: t('d16.eliise.reply.keeldu'), kinnita: t('d16.eliise.reply.kinnita') },
+    },
   ],
   calls: [
     {

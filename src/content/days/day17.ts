@@ -2,6 +2,7 @@ import { t } from '../../i18n';
 import { STREP_NEGATIVE } from '../reference';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, rxRequest, sickNote } from '../helpers';
+import { makeIdCode } from '../../rules/idCode';
 import type { DayContent, Look } from '../types';
 import { RULES_D16 } from './day16';
 import { NURSE } from '../../rules/economy';
@@ -273,6 +274,25 @@ export const day17: DayContent = {
       wrongReason: t('d17.sulev.wrongReason'),
       onWrong: { auditRisk: 5, listSize: -2 },
       reply: { keeldu: t('d17.sulev.reply.keeldu'), kinnita: t('d17.sulev.reply.kinnita') },
+    },
+    {
+      id: 'd17-marek',
+      name: 'Marek Sillaste',
+      look: { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#264653', beard: true },
+      wants: t('d17.marek.wants'),
+      remote: { text: t('d17.marek.remote'), atMinute: 180 },
+      lines: [{ text: t('d17.marek.lines.0.text') }, { text: t('d17.marek.lines.1.text') }],
+      documents: [],
+      dlSubject: { name: 'Henri Sillaste', code: makeIdCode('M', '2011-09-23', 271) },
+      digilugu: [
+        { date: '2027-01-04', text: t('d17.marek.digilugu.0.text') },
+        { date: '2027-01-05', text: t('d17.marek.digilugu.1.text'), fact: 'dl.hooldusleht' },
+      ],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d17.marek.wrongReason'),
+      onWrong: { auditRisk: 6 },
+      reply: { keeldu: t('d17.marek.reply.keeldu'), kinnita: t('d17.marek.reply.kinnita') },
     },
   ],
   // Päris patsiendid, kes ootavad oma aega: mängu nad praegu ei tule, aga neid saab siit tagasi võtta.

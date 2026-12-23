@@ -211,4 +211,12 @@ export const d15: Record<keyof typeof source, string> = {
   'd15.ragnar.wrongReason': 'New back pain without warning signs: no X-ray or MRI. Moving about and time will help.',
   'd15.ragnar.reply.saatekiri': 'Wonderful! I’ll frame the picture and hang it over the wardrobe. Once I get the wardrobe upright.',
   'd15.ragnar.reply.keeldu': 'Move about? With this back? …Fine. I’ll walk home, then. The car can have its diagnostics.',
+  'd15.ursula.wants': 'diabetes medicine',
+  'd15.ursula.remote': 'Hello! My results are in the health record, and both are red. My mother has diabetes, my brother has diabetes, and now so do I. Please prescribe me the same medicine, then we can swap boxes. Ursula Heinsoo',
+  'd15.ursula.lines.0.text': 'Hello. I wrote about my blood sugar, but no answer came.',
+  'd15.ursula.lines.1.text': 'Both numbers are red. Please give me the same medicine my mother and brother take.',
+  'd15.ursula.digilugu.0.text': 'Blood test: fasting glucose 6.5 mmol/l (normal up to 6.0). HbA1c 6.2% (normal up to 6.0%)',
+  'd15.ursula.wrongReason': 'Fasting glucose 6.5 (limit 7.0) and HbA1c 6.2% (limit 6.5%): both are above normal but below the limit for diabetes. No medicine, exercise and diet help → REFUSE.',
+  'd15.ursula.reply.keeldu': 'Not diabetes yet? Then I’m officially the athlete of the family.',
+  'd15.ursula.reply.kinnita': 'Thank you! Mum will be pleased, now we have something in common.',
 };

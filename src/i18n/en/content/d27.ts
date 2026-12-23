@@ -291,4 +291,12 @@ export const d27: Record<keyof typeof source, string> = {
   'd27.meinhard.photo.1.label': 'Skin',
   'd27.meinhard.photo.1.value': 'red line, skin not broken, no blood',
   'd27.rules.3': 'Animal bite: a deep tooth mark, especially on the hand → antibiotic: APPROVE. Skin not broken, or a scratch that doesn’t bleed → REFUSE, even if the tetanus vaccination needs updating.',
+  'd27.evald.wants': 'a referral to a neurologist',
+  'd27.evald.remote': 'Hello! Yesterday I spent half an hour looking for my glasses. They were in the fridge, next to the cheese. I’ve done the memory test, and the result should be in the health record. Please refer me to a neurologist before I forget that I asked. Evald Nurmis',
+  'd27.evald.lines.0.text': 'Hello. I wrote about a neurologist. No answer came. Or else I’ve forgotten it.',
+  'd27.evald.lines.1.text': 'My glasses were in the fridge. Do I need a specialist now?',
+  'd27.evald.digilugu.0.text': 'Memory test (Mini-Cog), age 74: 4 points out of 5. Blood tests normal',
+  'd27.evald.wrongReason': 'The memory test was 4 points out of 5. A result under 3 points goes to a neurologist: for now it’s enough to repeat the test later → REFUSE.',
+  'd27.evald.reply.keeldu': 'Four out of five! I never got marks like that at school. I’ll go and tell the cheese.',
+  'd27.evald.reply.saatekiri': 'Thank you! I’ll keep the referral somewhere safe. In the fridge.',
 };

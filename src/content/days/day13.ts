@@ -251,6 +251,23 @@ export const day13: DayContent = {
       onWrong: { listSize: -3 },
       reply: { ekonsult: t('d13.eda.reply.ekonsult'), saatekiri: t('d13.eda.reply.saatekiri'), keeldu: t('d13.eda.reply.keeldu') },
     },
+    {
+      id: 'd13-gunnar',
+      name: 'Gunnar Valgepea',
+      look: { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'kiilas', shirt: '#6b705c' },
+      wants: t('d7.meeli.wants'),
+      remote: { text: t('d13.gunnar.remote') },
+      lines: [{ text: t('d13.gunnar.lines.0.text') }, { text: t('d13.gunnar.lines.1.text') }],
+      documents: [],
+      digilugu: [
+        { date: '2026-12-29', text: t('d13.gunnar.digilugu.0.text'), fact: 'dl.score2' },
+      ],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d13.gunnar.wrongReason'),
+      onWrong: { auditRisk: 5 },
+      reply: { keeldu: t('d13.gunnar.reply.keeldu'), kinnita: t('d13.gunnar.reply.kinnita') },
+    },
   ],
   calls: [
     {

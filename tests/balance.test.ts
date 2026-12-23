@@ -40,12 +40,17 @@ describe('tasakaal', () => {
     expect(failing((seed) => mia(play('perfect, family first', seed)) === 'good' && mia(play('perfect, careful (30', seed)) === 'neutral')).toEqual([]);
   });
 
-  it('TI-abi aitab eksperti, aga pimesi uskuja jääb hätta', () => {
-    const kept = (ai?: 'expert' | 'follow') => endingSpread({ ...sometimesRight(0.8), ai }, 200).jatkub ?? 0;
-    const plain = kept();
-    // Ekspert ei jää plain-mängijale alla (10% varu: 200 mängu juures on vahe müra, 400 juures on nad võrdsed).
-    expect(kept('expert')).toBeGreaterThanOrEqual(plain * 0.9);
-    expect(kept('follow')).toBeLessThan(plain * 0.7);
+  it('TI-abi ei sega eksperti, aga pimesi uskuja jääb hätta', () => {
+    // Keskmine päevade arv, mitte ellujäänute arv: 200 mängu juures jõuab lõpuni ainult paarkümmend ja nende arv kõigub
+    // juhuslikult kolmandiku võrra, päevade keskmine aga ainult protsendi või paari.
+    const days = (ai?: 'expert' | 'follow') => {
+      let n = 0;
+      for (let seed = 1; seed <= 200; seed++) n += simulate({ ...sometimesRight(0.8), ai }, seed).days.length;
+      return n / 200;
+    };
+    const plain = days();
+    expect(days('expert')).toBeGreaterThanOrEqual(plain * 0.98);
+    expect(days('follow')).toBeLessThan(plain * 0.93);
   }, 60_000);
 
   it('arvutitöö: kirjadele vastamata jääb nimistu kaotsi, kell neli koju minnes mitte', () => {

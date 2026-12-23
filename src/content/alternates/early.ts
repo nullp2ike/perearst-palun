@@ -14,6 +14,8 @@ const TERJE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, 
 const AIVO: Look = { sex: 'M', age: 'noor', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#7a5c3d', beard: true };
 const KAIDI: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#8e5572' };
 const INDREK: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#4a4a4a', hat: '#e8b54a' };
+const LOREIDA: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#b56576', glasses: true };
+const ARNO: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#33658a' };
 
 export const EARLY: Record<number, PatientCase[]> = {
   2: [
@@ -204,6 +206,40 @@ export const EARLY: Record<number, PatientCase[]> = {
       onWrong: { auditRisk: 10 },
       reply: { keeldu: t('a7.terje.reply.keeldu') },
     },
+    {
+      id: 'alt7-loreida',
+      acute: false,
+      alternateOf: 'd7-asko',
+      name: 'Loreida Kukemelk',
+      look: LOREIDA,
+      wants: t('d7.asko.wants'),
+      lines: [
+        { text: t('a7.loreida.lines.0.text') },
+        { text: t('a7.loreida.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Loreida Kukemelk', sex: 'N', born: '1953-05-02', expires: '02.05.2030', photo: photoOf(LOREIDA) }),
+        { kind: 'avaldus', title: t('d7.asko.documents.1.title'), fields: [{ label: t('d7.asko.documents.1.fields.0.label'), value: 'Loreida Kukemelk', fact: 'avaldus.nimi' }, { label: t('d7.asko.documents.1.fields.1.label'), value: 'B', fact: 'avaldus.kategooria' }] },
+      ],
+      digilugu: [
+        { date: '2016-10-04', text: t('a7.loreida.digilugu.0.text') },
+      ],
+      exam: {
+        nagemine: { result: t('a7.loreida.exam.nagemine.result'), fact: 'exam.nagemine' },
+        vererohk: { result: t('a7.loreida.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('vaba.exam.lungs') },
+        kraadiklaas: { result: t('a7.loreida.exam.kraadiklaas.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('a7.loreida.followUps.0.question'), answer: t('a7.loreida.followUps.0.answer'), value: 'abi' },
+        { question: t('a7.loreida.followUps.1.question'), answer: t('a7.loreida.followUps.1.answer'), value: 'abi' },
+        { question: t('a7.loreida.followUps.2.question'), answer: t('a7.loreida.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('a7.loreida.wrongReason'),
+      onWrong: { auditRisk: 10 },
+      reply: { keeldu: t('a7.loreida.reply.keeldu'), kinnita: t('a7.loreida.reply.kinnita') },
+    },
   ],
   8: [
     {
@@ -300,6 +336,36 @@ export const EARLY: Record<number, PatientCase[]> = {
       wrongReason: t('a10.indrek.wrongReason'),
       onWrong: { auditRisk: 12 },
       reply: { keeldu: t('a10.indrek.reply.keeldu') },
+    },
+    {
+      id: 'alt10-arno',
+      acute: false,
+      alternateOf: 'd10-helgi',
+      name: 'Arno Lepmets',
+      look: ARNO,
+      wants: t('a10.arno.wants'),
+      lines: [
+        { text: t('a10.arno.lines.0.text') },
+        { text: t('a10.arno.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Arno Lepmets', sex: 'M', born: '1969-06-08', expires: '11.09.2029', photo: photoOf(ARNO) }),
+        { kind: 'avaldus', title: t('d10.helgi.documents.1.title'), fields: [{ label: t('d10.helgi.documents.1.fields.0.label'), value: 'Arno Lepmets', fact: 'avaldus.nimi' }, { label: t('d10.helgi.documents.1.fields.1.label'), value: 'Harald Lepmets', fact: 'paring.kelle' }, { label: t('d10.helgi.documents.1.fields.2.label'), value: t('d10.helgi.documents.1.fields.2.value') }] },
+      ],
+      dlSubject: { name: 'Harald Lepmets', code: makeIdCode('M', '1941-10-19', 311) },
+      digilugu: [
+        { date: '2026-02-16', text: t('a10.arno.digilugu.0.text'), fact: 'dl.volitus' },
+        { date: '2026-09-03', text: t('a10.arno.digilugu.1.text') },
+      ],
+      correct: ['kinnita'],
+      followUps: [
+        { question: t('a10.arno.followUps.0.question'), answer: t('a10.arno.followUps.0.answer'), value: 'abi' },
+        { question: t('a10.arno.followUps.1.question'), answer: t('a10.arno.followUps.1.answer'), value: 'tühi' },
+        { question: t('a10.arno.followUps.2.question'), answer: t('a10.arno.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('a10.arno.wrongReason'),
+      onWrong: { listSize: -5, burnout: 2 },
+      reply: { kinnita: t('a10.arno.reply.kinnita'), keeldu: t('a10.arno.reply.keeldu') },
     },
   ],
 };

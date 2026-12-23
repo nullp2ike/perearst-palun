@@ -226,4 +226,11 @@ export const d16: Record<keyof typeof source, string> = {
   'd16.ahti.reply.keeldu': 'Got it. No more energy drinks. The watch has just told me I’m calm.',
   'd16.ahti.reply.kinnita': 'Great! The watch sends you a heart.',
   'd16.ahti.digilugu.0': 'ECG (Nurse Maie): regular sinus rhythm, 74 beats a minute. Stroke risk score CHA₂DS₂-VA 0 points (age 34, no other illnesses)',
+  'd16.eliise.remote': 'Hello! I want to quit smoking. I smoke in the evenings on the balcony, when my neighbour is out there too. The neighbour moves away at the end of the month, so the timing would be right. Can you prescribe me the tablets that worked for others? Eliise Raudkats',
+  'd16.eliise.lines.0.text': 'Hello. I wrote about quitting smoking, but no answer came.',
+  'd16.eliise.lines.1.text': 'My neighbour is already packing. Can I have those tablets?',
+  'd16.eliise.digilugu.0.text': 'Nurse Maie: 2–3 cigarettes a day, the first not until evening. Fagerström test 1 point: mild dependence',
+  'd16.eliise.wrongReason': 'The health record shows mild nicotine dependence: varenicline isn’t given then → REFUSE. The free counselling service helps.',
+  'd16.eliise.reply.keeldu': 'A counsellor? All right. As long as there’s no balcony.',
+  'd16.eliise.reply.kinnita': 'Thank you! My neighbour gets my ashtray as a leaving present.',
 };

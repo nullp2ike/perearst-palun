@@ -211,4 +211,11 @@ export const d26: Record<keyof typeof source, string> = {
   'd26.egon.reply.keeldu': 'So my neighbour was right. I’ll be hearing about it until spring.',
   'd26.egon.digilugu.0': 'Health check (age 57): blood pressure 142/88, non-smoker, total cholesterol 7.0 mmol/L. SCORE2: 10-year risk of heart disease 8%. Advised on exercise and diet',
   'd26.egon.digilugu.1': 'Follow-up check: walks 6 km every day, eats more healthily, weight down 7 kg. Blood pressure 134/84, total cholesterol 6.7 mmol/L. SCORE2: 7%',
+  'd26.lisandra.wants': 'medicine to quit vaping',
+  'd26.lisandra.remote': 'Hello! I’m 17 and I want to quit vaping. The first one is before I brush my teeth, and by second break I’m climbing the walls. My teacher quit smoking with tablets. Can I have them too? I’ve told Mum, she didn’t even shout. Lisandra Vahur',
+  'd26.lisandra.lines.0.text': 'Hello. I wrote about vaping, but no answer came.',
+  'd26.lisandra.lines.1.text': 'I’m 17 and I want to quit. My teacher got tablets. Can I have them too?',
+  'd26.lisandra.wrongReason': 'Varenicline isn’t given to anyone under 18, however strong the dependence → REFUSE. The free counselling service helps.',
+  'd26.lisandra.reply.keeldu': 'A counsellor? Fine. But if they call me “young lady”, I’m leaving.',
+  'd26.lisandra.reply.kinnita': 'Mega! …Sorry, wrong word. Great!',
 };

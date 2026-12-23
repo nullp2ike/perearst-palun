@@ -318,6 +318,23 @@ export const day15: DayContent = {
       onWrong: { listSize: -3 },
       reply: { kinnita: t('d15.eda.reply.kinnita'), keeldu: t('d15.eda.reply.keeldu'), saatekiri: t('d15.eda.reply.saatekiri') },
     },
+    {
+      id: 'd15-ursula',
+      name: 'Ursula Heinsoo',
+      look: { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#4d7c8a', glasses: true },
+      wants: t('d15.ursula.wants'),
+      remote: { text: t('d15.ursula.remote') },
+      lines: [{ text: t('d15.ursula.lines.0.text') }, { text: t('d15.ursula.lines.1.text') }],
+      documents: [],
+      digilugu: [
+        { date: '2027-01-06', text: t('d15.ursula.digilugu.0.text'), fact: 'dl.glykoos' },
+      ],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d15.ursula.wrongReason'),
+      onWrong: { auditRisk: 5 },
+      reply: { keeldu: t('d15.ursula.reply.keeldu'), kinnita: t('d15.ursula.reply.kinnita') },
+    },
   ],
   calls: [
     {

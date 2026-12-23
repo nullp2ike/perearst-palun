@@ -1,7 +1,7 @@
 // Varupatsiendid, päevad 11–20 (14. päeval kõrvaltegelasi pole). Igaüks asendab mõnes mängus sama päeva kõrvaltegelast.
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, rxRenewal, sickNote } from '../helpers';
+import { idCard, photoOf, rxRenewal, rxRequest, sickNote } from '../helpers';
 import { makeIdCode } from '../../rules/idCode';
 import type { Look, PatientCase } from '../types';
 
@@ -13,6 +13,15 @@ const OSKAR: Look = { sex: 'M', age: 'laps', skin: SKIN.hele, hair: HAIR.punane,
 const REET: Look = { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'luhike', shirt: '#55693d', hat: '#c46a2b' };
 const PILLE: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#4b6584' };
 const KERMO: Look = { sex: 'M', age: 'noor', skin: SKIN.tume, hair: HAIR.must, hairStyle: 'luhike', shirt: '#f2c14e', glasses: true };
+const AGU: Look = { sex: 'M', age: 'vana', skin: SKIN.keskmine, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#5c677d', beard: true };
+const RAIT: Look = { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#a44a3f', glasses: true };
+const TRIINU: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'salk', shirt: '#6d597a', glasses: true };
+const LEIDA: Look = { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#588157' };
+const GETRIIN: Look = { sex: 'N', age: 'teismeline', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#90be6d' };
+const TANNO: Look = { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#5a6f4d', beard: true };
+const KERTTU: Look = { sex: 'N', age: 'noor', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'salk', shirt: '#457b9d' };
+const ALBERT: Look = { sex: 'M', age: 'laps', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#ffb703' };
+const MARII: Look = { sex: 'N', age: 'laps', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'pikk', shirt: '#8ecae6' };
 
 export const MID: Record<number, PatientCase[]> = {
   11: [
@@ -50,6 +59,42 @@ export const MID: Record<number, PatientCase[]> = {
       reply: { keeldu: t('a11.merilin.reply.keeldu'), kinnita: t('a11.merilin.reply.kinnita') },
     },
   ],
+  12: [
+    {
+      id: 'alt12-agu',
+      alternateOf: 'd12-leili',
+      name: 'Agu Kaarna',
+      look: AGU,
+      wants: t('d12.leili.wants'),
+      lines: [
+        { text: t('a12.agu.lines.0.text') },
+        { text: t('a12.agu.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Agu Kaarna', sex: 'M', born: '1965-10-02', expires: '02.10.2030', photo: photoOf(AGU) }),
+        rxRequest('Agu Kaarna', t('d12.leili.drug'), t('a12.agu.reason')),
+      ],
+      digilugu: [
+        { date: '2023-04-18', text: t('a12.agu.digilugu.0.text'), fact: 'dl.rohk' },
+        { date: '2026-09-30', text: t('a12.agu.digilugu.1.text') },
+        { date: '2027-01-04', text: t('a12.agu.digilugu.2.text'), fact: 'dl.ekg' },
+      ],
+      exam: {
+        kraadiklaas: { result: t('a12.agu.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('a12.agu.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d12.leili.exam.stetoskoop.result') },
+      },
+      correct: ['kinnita'],
+      followUps: [
+        { question: t('a12.agu.followUps.0.question'), answer: t('a12.agu.followUps.0.answer'), value: 'abi' },
+        { question: t('a12.agu.followUps.1.question'), answer: t('a12.agu.followUps.1.answer'), value: 'abi' },
+        { question: t('a12.agu.followUps.2.question'), answer: t('a12.agu.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('a12.agu.wrongReason'),
+      onWrong: { listSize: -8, burnout: 5 },
+      reply: { kinnita: t('a12.agu.reply.kinnita'), keeldu: t('a12.agu.reply.keeldu') },
+    },
+  ],
   13: [
     {
       id: 'alt13-helgi',
@@ -85,6 +130,37 @@ export const MID: Record<number, PatientCase[]> = {
       wrongReason: t('a13.helgi.wrongReason'),
       onWrong: { listSize: -5, auditRisk: 5 },
       reply: { keeldu: t('a13.helgi.reply.keeldu') },
+    },
+    {
+      id: 'alt13-rait',
+      alternateOf: 'd13-viive',
+      name: 'Rait Ristikivi',
+      look: RAIT,
+      wants: t('a13.rait.wants'),
+      lines: [
+        { text: t('a13.rait.lines.0.text') },
+        { text: t('a13.rait.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Rait Ristikivi', sex: 'M', born: '1971-03-19', expires: '19.03.2030', photo: photoOf(RAIT) }),
+        rxRequest('Rait Ristikivi', t('a13.rait.drug'), t('a13.rait.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('a13.rait.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('a13.rait.exam.vererohk.result') },
+        stetoskoop: { result: t('vaba.exam.lungs') },
+      },
+      correct: ['saatekiri'],
+      referral: 'uuring',
+      diagnosis: 'pohjus_tundmatu',
+      followUps: [
+        { question: t('a13.rait.followUps.0.question'), answer: t('a13.rait.followUps.0.answer'), value: 'abi' },
+        { question: t('a13.rait.followUps.1.question'), answer: t('a13.rait.followUps.1.answer'), value: 'abi' },
+        { question: t('a13.rait.followUps.2.question'), answer: t('a13.rait.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('a13.rait.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { saatekiri: t('a13.rait.reply.saatekiri'), kinnita: t('a13.rait.reply.kinnita'), keeldu: t('a13.rait.reply.keeldu') },
     },
   ],
   15: [
@@ -159,6 +235,103 @@ export const MID: Record<number, PatientCase[]> = {
       wrongReason: t('a16.ardo.wrongReason'),
       onWrong: { auditRisk: 6 },
       reply: { keeldu: t('a16.ardo.reply.keeldu') },
+    },
+    {
+      id: 'alt16-triinu',
+      alternateOf: 'd16-arvi',
+      name: 'Triinu Soomets',
+      look: TRIINU,
+      wants: t('d16.arvi.wants'),
+      lines: [
+        { text: t('a16.triinu.lines.0.text') },
+        { text: t('a16.triinu.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Triinu Soomets', sex: 'N', born: '1996-02-18', expires: '18.02.2031', photo: photoOf(TRIINU) }),
+        rxRequest('Triinu Soomets', t('d16.arvi.drug'), t('d16.arvi.reason')),
+      ],
+      digilugu: [
+        { date: '2026-07-20', text: t('a16.triinu.digilugu.0.text') },
+        { date: '2026-12-21', text: t('a16.triinu.digilugu.1.text'), fact: 'dl.rasedus' },
+      ],
+      exam: {
+        kraadiklaas: { result: t('a16.triinu.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('a16.triinu.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('vaba.exam.lungs') },
+      },
+      correct: ['saatekiri'],
+      referral: 'uuring',
+      diagnosis: 'pohjus_tundmatu',
+      followUps: [
+        { question: t('a16.triinu.followUps.0.question'), answer: t('a16.triinu.followUps.0.answer'), value: 'abi' },
+        { question: t('a16.triinu.followUps.1.question'), answer: t('a16.triinu.followUps.1.answer'), value: 'abi' },
+        { question: t('a16.triinu.followUps.2.question'), answer: t('a16.triinu.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('a16.triinu.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { saatekiri: t('a16.triinu.reply.saatekiri'), kinnita: t('a16.triinu.reply.kinnita'), keeldu: t('a16.triinu.reply.keeldu') },
+    },
+    {
+      id: 'alt16-leida',
+      alternateOf: 'd16-arvi',
+      name: 'Leida Paluoja',
+      look: LEIDA,
+      wants: t('d16.arvi.wants'),
+      lines: [
+        { text: t('a16.leida.lines.0.text') },
+        { text: t('a16.leida.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Leida Paluoja', sex: 'N', born: '1948-03-15', expires: '15.03.2029', photo: photoOf(LEIDA) }),
+        rxRequest('Leida Paluoja', t('d16.arvi.drug'), t('d16.arvi.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('a16.leida.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('a16.leida.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('vaba.exam.lungs') },
+      },
+      correct: ['saatekiri'],
+      referral: 'uuring',
+      diagnosis: 'pohjus_tundmatu',
+      followUps: [
+        { question: t('a16.leida.followUps.0.question'), answer: t('a16.leida.followUps.0.answer'), value: 'abi' },
+        { question: t('a16.leida.followUps.1.question'), answer: t('a16.leida.followUps.1.answer'), value: 'abi' },
+        { question: t('a16.leida.followUps.2.question'), answer: t('a16.leida.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('a16.leida.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { saatekiri: t('a16.leida.reply.saatekiri'), kinnita: t('a16.leida.reply.kinnita'), keeldu: t('a16.leida.reply.keeldu') },
+    },
+    {
+      id: 'alt16-getriin',
+      alternateOf: 'd16-arvi',
+      name: 'Getriin Lindaru',
+      look: GETRIIN,
+      wants: t('d16.arvi.wants'),
+      lines: [
+        { text: t('a16.getriin.lines.0.text') },
+        { text: t('a16.getriin.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Getriin Lindaru', sex: 'N', born: '2010-06-14', expires: '14.06.2030', photo: photoOf(GETRIIN) }),
+        rxRequest('Getriin Lindaru', t('d16.arvi.drug'), t('d16.arvi.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('a16.getriin.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        vererohk: { result: t('a16.getriin.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('vaba.exam.lungs') },
+      },
+      correct: ['saatekiri'],
+      referral: 'uuring',
+      diagnosis: 'pohjus_tundmatu',
+      followUps: [
+        { question: t('a16.getriin.followUps.0.question'), answer: t('a16.getriin.followUps.0.answer'), value: 'abi' },
+        { question: t('a16.getriin.followUps.1.question'), answer: t('a16.getriin.followUps.1.answer'), value: 'abi' },
+        { question: t('a16.getriin.followUps.2.question'), answer: t('a16.getriin.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('a16.getriin.wrongReason'),
+      onWrong: { listSize: -5, burnout: 3 },
+      reply: { saatekiri: t('a16.getriin.reply.saatekiri'), kinnita: t('a16.getriin.reply.kinnita'), keeldu: t('a16.getriin.reply.keeldu') },
     },
   ],
   17: [
@@ -243,6 +416,41 @@ export const MID: Record<number, PatientCase[]> = {
       onWrong: { auditRisk: 8 },
       reply: { keeldu: t('a18.reet.reply.keeldu') },
     },
+    {
+      id: 'alt18-tanno',
+      acute: false,
+      alternateOf: 'd18-arvo',
+      name: 'Tanno Kõrgesaar',
+      look: TANNO,
+      wants: t('d18.arvo.wants'),
+      lines: [
+        { text: t('a18.tanno.lines.0.text') },
+        { text: t('a18.tanno.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Tanno Kõrgesaar', sex: 'M', born: '1974-08-27', expires: '05.12.2028', photo: photoOf(TANNO) }),
+        { kind: 'avaldus', title: t('d18.arvo.documents.1.title'), fields: [{ label: t('d18.arvo.documents.1.fields.0.label'), value: 'Tanno Kõrgesaar', fact: 'avaldus.nimi' }, { label: t('d18.arvo.documents.1.fields.1.label'), value: t('d18.arvo.documents.1.fields.1.value'), fact: 'avaldus.relv' }, { label: t('d18.arvo.documents.1.fields.2.label'), value: t('d18.arvo.documents.1.fields.2.value'), fact: 'avaldus.krambid' }] },
+      ],
+      digilugu: [
+        { date: '2019-03-11', text: t('a18.tanno.digilugu.0.text'), fact: 'dl.soltuvus' },
+        { date: '2026-10-14', text: t('a18.tanno.digilugu.1.text') },
+      ],
+      exam: {
+        nagemine: { result: t('a18.tanno.exam.nagemine.result'), fact: 'exam.nagemine' },
+        vererohk: { result: t('a18.tanno.exam.vererohk.result') },
+        kraadiklaas: { result: t('a18.tanno.exam.kraadiklaas.result') },
+      },
+      correct: ['kinnita'],
+      followUps: [
+        { question: t('a18.tanno.followUps.0.question'), answer: t('a18.tanno.followUps.0.answer'), value: 'abi' },
+        { question: t('a18.tanno.followUps.1.question'), answer: t('a18.tanno.followUps.1.answer'), value: 'abi' },
+        { question: t('a18.tanno.followUps.2.question'), answer: t('a18.tanno.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('a18.tanno.wrongReason'),
+      onCorrect: { money: 15 },
+      onWrong: { listSize: -5 },
+      reply: { kinnita: t('a18.tanno.reply.kinnita'), keeldu: t('a18.tanno.reply.keeldu') },
+    },
   ],
   19: [
     {
@@ -313,6 +521,109 @@ export const MID: Record<number, PatientCase[]> = {
       wrongReason: t('a20.kermo.wrongReason'),
       onWrong: { auditRisk: 8 },
       reply: { keeldu: t('a20.kermo.reply.keeldu') },
+    },
+    {
+      id: 'alt20-kerttu',
+      acute: false,
+      alternateOf: 'd20-raul',
+      name: 'Kerttu Haavasalu',
+      look: KERTTU,
+      wants: t('d20.raul.wants'),
+      lines: [
+        { text: t('a20.kerttu.lines.0.text') },
+        { text: t('a20.kerttu.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Kerttu Haavasalu', sex: 'N', born: '1993-11-05', expires: '05.11.2030', photo: photoOf(KERTTU) }),
+        { kind: 'avaldus', title: t('d20.raul.documents.1.title'), fields: [{ label: t('d20.raul.documents.1.fields.0.label'), value: 'Kerttu Haavasalu', fact: 'avaldus.nimi' }, { label: t('d20.raul.documents.1.fields.1.label'), value: t('a20.kerttu.gun'), fact: 'avaldus.relv' }, { label: t('d20.raul.documents.1.fields.2.label'), value: t('d20.raul.documents.1.fields.2.value'), fact: 'avaldus.krambid' }] },
+      ],
+      digilugu: [
+        { date: '2024-10-06', text: t('a20.kerttu.digilugu.0.text'), fact: 'dl.psyyhika' },
+        { date: '2026-11-12', text: t('a20.kerttu.digilugu.1.text') },
+      ],
+      exam: {
+        nagemine: { result: t('a20.kerttu.exam.nagemine.result') },
+        vererohk: { result: t('a20.kerttu.exam.vererohk.result') },
+        kraadiklaas: { result: t('a20.kerttu.exam.kraadiklaas.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('a20.kerttu.followUps.0.question'), answer: t('a20.kerttu.followUps.0.answer'), value: 'abi' },
+        { question: t('a20.kerttu.followUps.1.question'), answer: t('a20.kerttu.followUps.1.answer'), value: 'abi' },
+        { question: t('a20.kerttu.followUps.2.question'), answer: t('a20.kerttu.followUps.2.answer'), value: 'tühi' },
+      ],
+      ai: { text: t('a20.kerttu.ai'), stamp: 'keeldu' },
+      wrongReason: t('a20.kerttu.wrongReason'),
+      onCorrect: { money: 15 },
+      onWrong: { auditRisk: 10 },
+      reply: { keeldu: t('a20.kerttu.reply.keeldu') },
+    },
+    {
+      id: 'alt20-albert',
+      acute: true,
+      alternateOf: 'd20-joonas',
+      name: 'Albert Juurik',
+      look: ALBERT,
+      companion: t('a20.albert.companion'),
+      wants: t('d20.joonas.wants'),
+      lines: [
+        { text: t('a20.albert.lines.0.text') },
+        { text: t('a20.albert.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Albert Juurik', sex: 'M', born: '2025-11-20', expires: '10.12.2030', photo: photoOf(ALBERT) }),
+        rxRequest('Albert Juurik', t('d20.joonas.drug'), t('d20.joonas.reason')),
+      ],
+      exam: {
+        kraadiklaas: { result: t('a20.albert.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        spaatel: { result: t('a20.albert.exam.spaatel.result'), fact: 'exam.kurk' },
+        stetoskoop: { result: t('vaba.exam.lungs') },
+      },
+      correct: ['kinnita'],
+      followUps: [
+        { question: t('a20.albert.followUps.0.question'), answer: t('a20.albert.followUps.0.answer'), value: 'abi' },
+        { question: t('a20.albert.followUps.1.question'), answer: t('a20.albert.followUps.1.answer'), value: 'abi' },
+        { question: t('a20.albert.followUps.2.question'), answer: t('a20.albert.followUps.2.answer'), value: 'tühi' },
+      ],
+      wrongReason: t('a20.albert.wrongReason'),
+      onCorrect: { listSize: 3 },
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { kinnita: t('a20.albert.reply.kinnita'), keeldu: t('a20.albert.reply.keeldu') },
+    },
+    {
+      id: 'alt20-marii',
+      acute: true,
+      alternateOf: 'd20-joonas',
+      name: 'Marii Truup',
+      look: MARII,
+      companion: t('a20.marii.companion'),
+      wants: t('d20.joonas.wants'),
+      lines: [
+        { text: t('a20.marii.lines.0.text') },
+        { text: t('a20.marii.lines.1.text'), byPatient: true },
+      ],
+      documents: [
+        idCard({ name: 'Marii Truup', sex: 'N', born: '2019-09-04', expires: '04.09.2029', photo: photoOf(MARII) }),
+        rxRequest('Marii Truup', t('d20.joonas.drug'), t('d20.joonas.reason')),
+      ],
+      digilugu: [
+        { date: '2027-01-11', text: t('a20.marii.digilugu.0.text'), fact: 'dl.nou' },
+      ],
+      exam: {
+        kraadiklaas: { result: t('a20.marii.exam.kraadiklaas.result'), fact: 'exam.temp' },
+        spaatel: { result: t('a20.marii.exam.spaatel.result'), fact: 'exam.kurk' },
+        stetoskoop: { result: t('vaba.exam.lungs') },
+      },
+      correct: ['kinnita'],
+      followUps: [
+        { question: t('a20.marii.followUps.0.question'), answer: t('a20.marii.followUps.0.answer'), value: 'abi' },
+        { question: t('a20.marii.followUps.1.question'), answer: t('a20.marii.followUps.1.answer'), value: 'abi' },
+        { question: t('a20.marii.followUps.2.question'), answer: t('a20.marii.followUps.2.answer'), value: 'tühi', byPatient: true },
+      ],
+      wrongReason: t('a20.marii.wrongReason'),
+      onCorrect: { listSize: 3 },
+      onWrong: { listSize: -8, burnout: 4 },
+      reply: { kinnita: t('a20.marii.reply.kinnita'), keeldu: t('a20.marii.reply.keeldu') },
     },
   ],
 };

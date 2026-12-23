@@ -353,6 +353,19 @@ export const day25: DayContent = {
       onWrong: { auditRisk: 3 },
       reply: { keeldu: t('d25.elvi.reply.keeldu'), saatekiri: t('d25.elvi.reply.saatekiri') },
     },
+    {
+      id: 'd25-patrik',
+      name: 'Patrik Lumi',
+      look: { sex: 'M', age: 'noor', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'salk', shirt: '#3a5a40', pale: true },
+      wants: t('d25.patrik.wants'),
+      remote: { text: t('d25.patrik.remote'), atMinute: 75 },
+      lines: [],
+      documents: [],
+      correct: ['kiirabi'],
+      wrongReason: t('d25.patrik.wrongReason'),
+      onWrong: { listSize: -15, burnout: 10, auditRisk: 8 },
+      reply: { kiirabi: t('d25.patrik.reply.kiirabi'), kinnita: t('d25.patrik.reply.kinnita'), keeldu: t('d25.patrik.reply.keeldu') },
+    },
   ],
   // Päris patsiendid, kes ootavad oma aega: mängu nad praegu ei tule, aga neid saab siit tagasi võtta.
   reserve: [

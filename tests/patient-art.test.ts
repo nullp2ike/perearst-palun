@@ -8,7 +8,7 @@ const patients = DAYS.flatMap((d) => d.patients);
 
 describe('patsiendi portree', () => {
   it('iga meeleolu kuulub olemasolevale patsiendile', () => {
-    const ids = new Set(patients.map((p) => p.id));
+    const ids = new Set(DAYS.flatMap(allCases).map((p) => p.id));
     expect([...Object.keys(MOODS), ...Object.keys(REACTIONS)].filter((id) => !ids.has(id))).toEqual([]);
   });
 

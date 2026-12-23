@@ -44,6 +44,11 @@ Add it to the day's `RULES_D<N>` and its text to `src/i18n/et/content/d<N>.ts`. 
 New rules appear under „Täna uus" on their day by themselves. If the rule has an official source, add the page to
 `src/content/realLife.ts` (only pages you have opened and checked).
 
+Every decision and every number in a rule needs a patient it decides: "under 18 → REFUSE" needs someone of 17. Give each part a row in
+`tests/ruleCoverage.test.ts` (rule key, what the patient tests, the right stamp, patient ids); the test fails for a rule without one.
+If a rule is about a tool, money or the timetable, write there where it's tested instead. To add a patient without making the day longer, use an
+alternate, a message (it replaces a routine one) or `STANDBY`.
+
 ## Adding a recurring character (arc)
 
 1. Copy an existing folder, e.g. `src/content/arcs/lisete/`.
@@ -461,7 +466,7 @@ On about one day in five (never days 1–2), one patient is called but doesn't t
 - A game without `persona` (most tests) has no strengths or weaknesses: `BASE`.
 
 ## Shuffled patients (alternates)
-Every day from day 2 has one or two alternate patients, so a replay meets different people. The game's `seed` picks, per day, either the original side character or its alternate (about half the games each); seed 0, the default in tests, always plays the original day. The code is in `src/rules/alternates.ts`, the patients in `src/content/alternates/` (`early.ts`, `mid.ts`, `late.ts`, and `foreign.ts` for other languages) with texts in `src/i18n/{et,en}/content/alt*.ts`.
+Every day from day 2 has at least one alternate patient, so a replay meets different people. The game's `seed` picks, per day, either the original side character or one of its alternates, each equally often; seed 0, the default in tests, always plays the original day. The code is in `src/rules/alternates.ts`, the patients in `src/content/alternates/` (`early.ts`, `mid.ts`, `late.ts`, and `foreign.ts` for other languages) with texts in `src/i18n/{et,en}/content/alt*.ts`.
 - An alternate sets `alternateOf` to the id of one side character of the same day and mirrors it: the same correct stamps, diagnosis, referral kind and condition, the same day's rules and only that day's tools, a similar `onWrong`. Only the person and the story change.
 - Both the alternate and its original must be side characters (`canMiss`): no walk-ins, messages, flags, evidence, allies or bribes. KIIRABI only replaces KIIRABI.
 - Ids are `alt<day>-<name>`, text keys `a<day>.<name>.*`. Names must not repeat any patient or arc character, and avoid a surname that a recurring family already uses. Keep men and women balanced.

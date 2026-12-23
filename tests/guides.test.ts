@@ -49,6 +49,8 @@ describe('uued haigused: sama kaebus, erinev otsus', () => {
     ['d12-leili', 'kinnita'], ['d16-ahti', 'keeldu'], ['d17-koit', 'saatekiri'], ['d23-onne', 'saatekiri'], ['d23-ervin', 'kiirabi'], ['d27-mairi', 'kinnita'], ['d28-harri', 'kiirabi'], ['d27-meinhard', 'keeldu'],
     ['d10-moonika', 'keeldu'], ['d18-enno', 'kiirabi'], ['d18-alar', 'kiirabi'], ['d20-rita', 'kinnita'], ['d24-helmut', 'kinnita'], ['d22-urmet', 'keeldu'], ['d25-evely', 'kinnita'],
     ['d7-meeli', 'keeldu'], ['d10-ylar', 'kinnita'], ['d26-egon', 'kinnita'], ['d24-helle', 'keeldu'], ['d28-rudolf', 'keeldu'],
+    ['d13-gunnar', 'keeldu'], ['d15-ursula', 'keeldu'], ['d16-eliise', 'keeldu'], ['d26-lisandra', 'keeldu'], ['d20-heiti', 'keeldu'], ['d25-patrik', 'kiirabi'], ['d27-evald', 'keeldu'],
+    ['alt7-loreida', 'keeldu'], ['alt16-triinu', 'saatekiri'], ['alt16-leida', 'saatekiri'], ['alt18-tanno', 'kinnita'], ['alt20-kerttu', 'keeldu'], ['alt20-albert', 'kinnita'], ['alt20-marii', 'kinnita'], ['alt22-endrik', 'saatekiri'], ['alt23-diana', 'keeldu'], ['alt23-veljo', 'saatekiri'], ['alt28-guido', 'kinnita'], ['alt12-agu', 'kinnita'], ['alt13-rait', 'saatekiri'], ['alt16-getriin', 'saatekiri'], ['alt23-tauri', 'saatekiri'], ['alt25-anette', 'saatekiri'],
   ] as const)('%s → %s', (id, stamp) => {
     const c = findCase(id)!;
     for (const x of ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'] as const) expect(evaluate(c, { stamp: x, diagnosis: c.diagnosis }, true).correct, x).toBe(x === stamp);

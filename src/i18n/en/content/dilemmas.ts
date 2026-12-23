@@ -132,6 +132,8 @@ export const dilemmas: Record<keyof typeof source, string> = {
   'resident.tagasi.d25-evely.vale': 'A cold. No antibiotics for a cold. I have that in my notebook in capitals.',
   'resident.tagasi.d25-olavi.oige': 'I asked about smoking and stairs, and he had to catch his breath to answer. Syrup won’t fix that. He needs a breathing test.',
   'resident.tagasi.d25-olavi.vale': 'No fever, no pneumonia. The syrup is sweet and harmless. The last doctor always gave it to him.',
+  'resident.tagasi.alt25-anette.oige': 'On another practice’s list, but nine days of diarrhoea is acute. Before any medicine I want to know which bug lives in there.',
+  'resident.tagasi.alt25-anette.vale': 'She’s drinking, she has no fever and her blood pressure is fine. People take loperamide on holiday. What is there to test?',
   'resident.tagasi.d25-kalju.oige': 'The test is negative, but his wife has confirmed flu and it only started last night. I believe the fever.',
   'resident.tagasi.d25-kalju.vale': 'The rapid test is negative. I don’t argue with tests.',
   'resident.tagasi.d25-elvi.oige': 'She already has an orthopaedic appointment in the health record, in March. I showed her the date. She wasn’t thrilled.',

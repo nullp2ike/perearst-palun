@@ -14,10 +14,14 @@ export function todaysCases(day: DayContent, seed: number): PatientCase[] {
   });
 }
 
-/** Testide jaoks: päev, kus iga varupatsient on oma algse juhtumi asemel. */
-export function withAllAlternates(day: DayContent): DayContent {
-  const alts = day.alternates ?? [];
-  return { ...day, patients: day.patients.map((p) => alts.find((a) => a.alternateOf === p.id) ?? p), alternates: [] };
+/**
+ * Testide jaoks: päev, kus iga varupatsient on oma algse juhtumi asemel. Kui ühel algsel on mitu varupatsienti,
+ * tuleb selliseid päevi mitu; kõik koos näitavad iga varupatsienti vähemalt korra.
+ */
+export function alternateDays(day: DayContent): DayContent[] {
+  const of = (id: string) => (day.alternates ?? []).filter((a) => a.alternateOf === id);
+  const rounds = Math.max(0, ...day.patients.map((p) => of(p.id).length));
+  return Array.from({ length: rounds }, (_, i) => ({ ...day, patients: day.patients.map((p) => of(p.id)[i] ?? of(p.id)[0] ?? p), alternates: [] }));
 }
 
 /** Päeva kõik võimalikud juhtumid (algsed ja varupatsiendid): id järgi otsimiseks. */

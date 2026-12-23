@@ -149,6 +149,11 @@ export const CASE_NHS: Record<string, NhsId> = {
   'd17-koit': 'apnoe',
   'd18-alar': 'madaliiges',
   'd18-teele': 'suitsRase',
+  'alt16-triinu': 'kusi',
+  'alt16-leida': 'kusi',
+  'alt16-getriin': 'kusi',
+  'alt20-albert': 'korv',
+  'alt20-marii': 'korv',
 };
 
 /** Seaduste ametlikud tõlked: `consolide/current` avab alati kehtiva sõnastuse. */

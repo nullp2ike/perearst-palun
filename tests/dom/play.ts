@@ -5,7 +5,7 @@ import { DAYS } from '../../src/content/days';
 import type { DayContent, PatientCase } from '../../src/content/types';
 import { refusalChoices, refusalReasons } from '../../src/content/refusals';
 import { NO_INTERPRETER } from '../../src/content/helpers';
-import { allCases, todaysCases, withAllAlternates } from '../../src/rules/alternates';
+import { allCases, alternateDays, todaysCases } from '../../src/rules/alternates';
 import { sameDayPool } from '../../src/rules/sameDay';
 import { extraMessages } from '../../src/content/messages';
 import { returningCaller, todaysMessages } from '../../src/rules/echo';
@@ -290,12 +290,12 @@ export function describeDays(days: DayContent[]) {
         expect(r.unseen).toBe(0);
       }
       // Varupatsiendid: päev veel kord, iga varupatsient oma algse juhtumi asemel.
-      if (day.alternates?.length) {
+      for (const other of alternateDays(day)) {
         resetStage();
         const s = newGame();
         s.day = day.day;
         s.flags.push(...away);
-        const r = await playDesk(s, withAllAlternates(day), (c) => visited.add(c.id));
+        const r = await playDesk(s, other, (c) => visited.add(c.id));
         expect(r.citations, 'varupatsientidega veatu mängu korral pole trahve').toEqual([]);
         expect(r.unseen).toBe(0);
       }

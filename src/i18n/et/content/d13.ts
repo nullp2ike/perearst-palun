@@ -195,4 +195,11 @@ export const d13 = {
   'd13.eda.reply.saatekiri': 'Neli kuud siis. Selleks ajaks olen ma nii väsinud, et ei jaksa minna.',
   'd13.eda.reply.keeldu': 'Selge. Siis ma lihtsalt olen väsinud.',
   'd13.rules.5': 'Seljavalu ilma ohumärkideta: röntgenit ega MRT-d ei tehta → KEELDU. Ohumärgid (uriin ei tule, jalgevahe on tuim, jalg jääb nõrgaks) → KIIRABI.',
+  'd13.gunnar.remote': 'Tere! Tervisekontrolli vastus on digiloos: risk 7%. Õlle kohta oleks see kange, südame kohta ei oska öelda. Naine arvab, et peaksin rohkem liikuma. Mina arvan, et peaksin saama tableti. Kumb võidab? Gunnar Valgepea',
+  'd13.gunnar.lines.0.text': 'Tere. Kirjutasin oma seitsmest protsendist, aga vastust ei tulnud.',
+  'd13.gunnar.lines.1.text': 'Naine tahab, et ma liiguksin. Mina tahan tabletti. Otsustage teie.',
+  'd13.gunnar.digilugu.0.text': 'Tervisekontroll (55 a): vererõhk 136/86, ei suitseta, üldkolesterool 6,4 mmol/l. SCORE2: südamehaiguse risk 10 aasta jooksul 7%. Liigub vähe, elustiilinõustamist pole olnud',
+  'd13.gunnar.wrongReason': 'SCORE2 risk 7% jääb 5–9% vahele ja elustiili muutmist pole digiloo järgi veel proovitud: kõigepealt liikumine ja toit, mitte kolesteroolirohi → KEELDU.',
+  'd13.gunnar.reply.keeldu': 'Selge, naine võitis. Ta juba otsib mulle kepikõnnikeppe.',
+  'd13.gunnar.reply.kinnita': 'Aitäh! Ütlen naisele, et jalutuskäik jääb ära.',
 };

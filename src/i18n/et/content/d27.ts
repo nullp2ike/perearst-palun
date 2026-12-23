@@ -290,4 +290,12 @@ export const d27 = {
   'd27.meinhard.photo.1.label': 'Nahk',
   'd27.meinhard.photo.1.value': 'punane triip, nahk terve, verd pole',
   'd27.rules.3': 'Loomahammustus: sügav hambajälg, eriti käes → antibiootikum: KINNITA. Nahk on terve või kriim ei veritse → KEELDU, ka siis, kui teetanuse vaktsiin vajab uuendamist.',
+  'd27.evald.wants': 'saatekiri neuroloogi juurde',
+  'd27.evald.remote': 'Tere! Otsisin eile pool tundi prille. Need olid külmkapis juustu kõrval. Mälutest on tehtud ja vastus peaks digiloos olema. Palun saatekirja neuroloogi juurde, enne kui unustan, et seda küsisin. Evald Nurmis',
+  'd27.evald.lines.0.text': 'Tere. Kirjutasin neuroloogi pärast. Vastust ei tulnud. Või unustasin selle ära.',
+  'd27.evald.lines.1.text': 'Prillid olid külmkapis. Kas nüüd on vaja eriarsti?',
+  'd27.evald.digilugu.0.text': 'Mälutest (Mini-Cog), 74 a: 4 punkti 5-st. Vereanalüüsid korras',
+  'd27.evald.wrongReason': 'Mälutest oli 4 punkti 5-st. Neuroloogi juurde saadetakse, kui tulemus on alla 3 punkti: praegu piisab sellest, et test tehakse hiljem uuesti → KEELDU.',
+  'd27.evald.reply.keeldu': 'Neli viiest! Koolis ma nii head hinnet ei saanud. Lähen räägin juustule.',
+  'd27.evald.reply.saatekiri': 'Aitäh! Panen saatekirja kindlasse kohta. Külmkappi.',
 };

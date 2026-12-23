@@ -21,7 +21,7 @@ export const MOODS: Record<string, Mood> = {
   'd4-ulle': 'vihane', 'd13-raivo': 'vihane', 'd24-ylo': 'vihane',
   // Kurvad või kurnatud
   'd1-rasmus': 'kurb', 'd4-gert': 'kurb', 'd4-jaanus-b': 'kurb', 'd8-pille': 'kurb', 'd13-kadri': 'kurb',
-  'd24-helve': 'kurb', 'd26-kaire': 'kurb', 'd26-mihkel': 'kurb', 'd26-leelo': 'kurb',
+  'alt20-albert': 'kurb', 'alt20-marii': 'kurb', 'd24-helve': 'kurb', 'd26-kaire': 'kurb', 'd26-mihkel': 'kurb', 'd26-leelo': 'kurb',
 };
 
 export function moodOf(p: { id: string; look: Look }): Mood {

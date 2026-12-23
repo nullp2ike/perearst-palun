@@ -207,4 +207,13 @@ export const d17: Record<keyof typeof source, string> = {
   'd17.koit.reply.kinnita': 'Thank you! My wife will be moving out to the balcony soon, then.',
   'd17.koit.reply.keeldu': 'All right. I’ll go on sleeping at the traffic lights, then.',
   'd17.rules.3': 'Sleep apnoea: snores, stops breathing while asleep and nods off during the day → REFERRAL to a sleep specialist for a sleep study. No sleeping pills.',
+  'd17.marek.wants': 'an extension of carer’s leave (7 days)',
+  'd17.marek.remote': 'Hello! Henri (15) broke his leg snowboarding and is lying on the sofa. I gave him a little bell so he could call me. That was a mistake. My carer’s leave ran out yesterday, so one more week, please. Marek Sillaste',
+  'd17.marek.lines.0.text': 'Hello. I wrote about carer’s leave, but no answer came.',
+  'd17.marek.lines.1.text': 'Henri is 15, his leg is in plaster and the bell keeps ringing. One more week, please.',
+  'd17.marek.digilugu.0.text': 'Emergency department: broken shin bone, plaster cast',
+  'd17.marek.digilugu.1.text': 'Carer’s leave 7 days (until 11.01): father Marek Sillaste',
+  'd17.marek.wrongReason': 'Carer’s leave for a child aged 12 or older lasts up to 7 days, and the health record shows those 7 days have been used → REFUSE.',
+  'd17.marek.reply.keeldu': 'I see. Then I’m going to work, and the bell is coming with me.',
+  'd17.marek.reply.kinnita': 'Thank you! …Sorry, I have to go. The bell.',
 };

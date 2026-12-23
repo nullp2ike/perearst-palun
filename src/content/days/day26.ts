@@ -284,6 +284,20 @@ export const day26: DayContent = {
       onWrong: { listSize: -4, burnout: 3 },
       reply: { kinnita: t('d26.egon.reply.kinnita'), keeldu: t('d26.egon.reply.keeldu') },
     },
+    {
+      id: 'd26-lisandra',
+      name: 'Lisandra Vahur',
+      look: { sex: 'N', age: 'teismeline', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'pikk', shirt: '#b5179e' },
+      wants: t('d26.lisandra.wants'),
+      remote: { text: t('d26.lisandra.remote') },
+      lines: [{ text: t('d26.lisandra.lines.0.text') }, { text: t('d26.lisandra.lines.1.text') }],
+      documents: [],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d26.lisandra.wrongReason'),
+      onWrong: { listSize: -4, auditRisk: 8 },
+      reply: { keeldu: t('d26.lisandra.reply.keeldu'), kinnita: t('d26.lisandra.reply.kinnita') },
+    },
   ],
   calls: [
     {

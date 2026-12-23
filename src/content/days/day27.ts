@@ -361,6 +361,23 @@ export const day27: DayContent = {
       onWrong: { auditRisk: 6 },
       reply: { keeldu: t('d27.meinhard.reply.keeldu'), kinnita: t('d27.meinhard.reply.kinnita') },
     },
+    {
+      id: 'd27-evald',
+      name: 'Evald Nurmis',
+      look: { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#577590', glasses: true },
+      wants: t('d27.evald.wants'),
+      remote: { text: t('d27.evald.remote') },
+      lines: [{ text: t('d27.evald.lines.0.text') }, { text: t('d27.evald.lines.1.text') }],
+      documents: [],
+      digilugu: [
+        { date: '2027-01-22', text: t('d27.evald.digilugu.0.text'), fact: 'dl.malutest' },
+      ],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d27.evald.wrongReason'),
+      onWrong: { auditRisk: 5 },
+      reply: { keeldu: t('d27.evald.reply.keeldu'), saatekiri: t('d27.evald.reply.saatekiri') },
+    },
   ],
   // Päris patsiendid, kes ootavad oma aega: mängu nad praegu ei tule, aga neid saab siit tagasi võtta.
   reserve: [

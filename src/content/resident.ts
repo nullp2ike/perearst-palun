@@ -31,14 +31,15 @@ const BACK: Record<string, { oige: Stamp; vale?: Stamp }> = {
   'd25-raissa': { oige: 'kiirabi', vale: 'kinnita' },
   'd25-evely': { oige: 'kinnita', vale: 'keeldu' },
   'd25-olavi': { oige: 'saatekiri', vale: 'kinnita' },
+  'alt25-anette': { oige: 'saatekiri', vale: 'kinnita' },
   'd25-kalju': { oige: 'kinnita', vale: 'keeldu' },
   'd25-elvi': { oige: 'keeldu', vale: 'saatekiri' },
 };
 export const BACK_IDS = Object.keys(BACK);
 /** Kelle kohta ta eksib. Ka hästi õpetatud Ats eksib vahel: allkirja annab ikka arst. */
 export const BACK_WRONG: Record<Taught, string[]> = {
-  oppis: ['d25-olavi'],
-  poolik: ['d25-olavi', 'd25-kalju', 'd25-vello', 'd25-maarja', 'alt25-oliver'],
+  oppis: ['d25-olavi', 'alt25-anette'],
+  poolik: ['d25-olavi', 'alt25-anette', 'd25-kalju', 'd25-vello', 'd25-maarja', 'alt25-oliver'],
   pimesi: BACK_IDS.filter((id) => BACK[id].vale),
 };
 /** Mitu korda kaheksast on huupi otsus õige. */

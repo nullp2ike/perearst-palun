@@ -206,4 +206,13 @@ export const d17 = {
   'd17.koit.reply.kinnita': 'Aitäh! Naine kolib siis varsti rõdule.',
   'd17.koit.reply.keeldu': 'Hea küll. Magan siis edasi foori taga.',
   'd17.rules.3': 'Uneapnoe: norskab, hingamine jääb magades seisma ja päeval jääb magama → SAATEKIRI unearsti juurde uneuuringule. Unerohtu ei anna.',
+  'd17.marek.wants': 'hoolduslehe pikendus (7 päeva)',
+  'd17.marek.remote': 'Tere! Henri (15) murdis lumelauaga jala ja lamab diivanil. Andsin talle kellukese, et ta saaks mind kutsuda. See oli viga. Hooldusleht sai eile läbi, palun veel üks nädal. Marek Sillaste',
+  'd17.marek.lines.0.text': 'Tere. Kirjutasin hoolduslehe pärast, aga vastust ei tulnud.',
+  'd17.marek.lines.1.text': 'Henri on 15, jalg on kipsis ja kelluke heliseb. Palun veel üks nädal.',
+  'd17.marek.digilugu.0.text': 'EMO: sääreluu murd, kips',
+  'd17.marek.digilugu.1.text': 'Hooldusleht 7 p (kuni 11.01): isa Marek Sillaste',
+  'd17.marek.wrongReason': '12-aastase ja vanema lapse põetamiseks saab hoolduslehte kuni 7 päeva ja need 7 päeva on digiloo järgi juba kasutatud → KEELDU.',
+  'd17.marek.reply.keeldu': 'Selge. Siis lähen tööle ja võtan kellukese kaasa.',
+  'd17.marek.reply.kinnita': 'Aitäh! …Vabandust, pean minema. Kelluke.',
 };

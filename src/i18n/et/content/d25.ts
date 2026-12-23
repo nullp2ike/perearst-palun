@@ -258,4 +258,10 @@ export const d25 = {
   'd25.olavi.reply.kinnita': 'Aitäh! Kas maasikamaitselist ka on?',
   'd25.olavi.reply.keeldu': 'Hea küll. Naabrid ostavad äratuskella.',
   'd25.rules.3': 'Suitsetaja, kes on köhinud kuid ja hingeldab trepil → KOK-i kahtlus: SAATEKIRI puhumiskatsele (spiromeetria), mitte köharohi.',
+  'd25.patrik.wants': 'gripirohi',
+  'd25.patrik.remote': 'Tere! Gripp, nagu kõigil. Palavik on 39,6 ja pea lõhub nii, et teipisin külmkapi lambi kinni. Kael on ka kange, vist magasin valesti: sokke jalga pannes alla vaadata ei saa. Palun gripirohtu. Patrik Lumi',
+  'd25.patrik.wrongReason': 'Kõrge palavik, tugev peavalu ja kange kael: see võib olla ajukelmepõletik, mitte gripp. Iga tund loeb: kohe 112 → KIIRABI.',
+  'd25.patrik.reply.kiirabi': 'Kiirabi? Kaela pärast? …Hea küll, teen ukse lahti. Tuld palun mitte põlema panna.',
+  'd25.patrik.reply.kinnita': 'Aitäh! Tõmban teki üle pea.',
+  'd25.patrik.reply.keeldu': 'Hea küll. Pimedas on nagunii parem.',
 };

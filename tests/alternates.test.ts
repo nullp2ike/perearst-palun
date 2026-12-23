@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { ARCS } from '../src/content/arcs';
 import { DAYS } from '../src/content/days';
-import { allCases, todaysCases, withAllAlternates } from '../src/rules/alternates';
+import { allCases, alternateDays, todaysCases } from '../src/rules/alternates';
+import { isAcute } from '../src/rules/reschedule';
 import { canMiss } from '../src/rules/noShow';
 import { DaySession } from '../src/rules/session';
 import { newGame } from '../src/state/gameState';
@@ -27,6 +28,8 @@ describe('varupatsiendid: sisu', () => {
     expect(a.diagnosis).toBe(original!.diagnosis);
     expect(a.referral).toBe(original!.referral);
     expect(a.condition).toBe(original!.condition);
+    // Kiireloomulisus otsustab, kas tegemata jäänu loetakse rikkumiseks või tuleb ta järgmisel hommikul: muidu muutuks ka teiste päev.
+    expect(isAcute(a, d.date), 'sama kiire kui algne').toBe(isAcute(original!, d.date));
     expect(!!a.walkIn || !!a.remote).toBe(false);
     expect(a.id.startsWith(`alt${d.day}-`), 'id kujul altN-nimi').toBe(true);
     // ID-kaardi nimi on patsiendi nimi.
@@ -60,12 +63,13 @@ describe('varupatsiendid: valik', () => {
     day.patients.forEach((p, i) => expect([p.id, ...(day.alternates ?? []).filter((x) => x.alternateOf === p.id).map((x) => x.id)]).toContain(a[i]));
   });
 
-  it('eri seemnetega tuleb mõnikord algne, mõnikord varupatsient (umbes pooleks)', () => {
+  it('eri seemnetega tuleb igaüks umbes võrdselt: algne patsient ja kõik tema varupatsiendid', () => {
     for (const d of DAYS.filter((x) => x.alternates?.length)) {
       for (const alt of d.alternates!) {
         const swaps = Array.from({ length: 200 }, (_, i) => todaysCases(d, i + 1).some((p) => p.id === alt.id)).filter(Boolean).length;
-        expect(swaps, alt.id).toBeGreaterThan(60);
-        expect(swaps, alt.id).toBeLessThan(140);
+        const share = 200 / (1 + d.alternates!.filter((x) => x.alternateOf === alt.alternateOf).length);
+        expect(swaps, alt.id).toBeGreaterThan(share * 0.6);
+        expect(swaps, alt.id).toBeLessThan(share * 1.4);
       }
     }
   });
@@ -79,9 +83,11 @@ describe('varupatsiendid: valik', () => {
     expect(ids.some((id) => (day.alternates ?? []).some((a) => a.id === id))).toBe(true);
   });
 
-  it('testi abifunktsioon paneb kõik varupatsiendid korraga laua taha ja id järgi leiab mõlemad', () => {
-    const all = withAllAlternates(day);
-    expect(all.patients.filter((p) => p.alternateOf)).toHaveLength(day.alternates!.length);
-    expect(allCases(day)).toHaveLength(day.patients.length + day.alternates!.length);
+  it('testi abifunktsioon näitab iga varupatsienti ja id järgi leiab kõik', () => {
+    for (const d of DAYS) {
+      const seen = new Set(alternateDays(d).flatMap((x) => x.patients.filter((p) => p.alternateOf).map((p) => p.id)));
+      expect([...seen].sort()).toEqual((d.alternates ?? []).map((a) => a.id).sort());
+      expect(allCases(d)).toHaveLength(d.patients.length + (d.alternates ?? []).length);
+    }
   });
 });

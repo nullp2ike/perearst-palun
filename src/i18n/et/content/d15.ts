@@ -210,4 +210,12 @@ export const d15 = {
   'd15.ragnar.wrongReason': 'Värske seljavalu ilma ohumärkideta: röntgenit ega MRT-d ei tehta. Aitavad liikumine ja aeg.',
   'd15.ragnar.reply.saatekiri': 'Suurepärane! Raamin pildi ära ja panen kapi kohale. Kui kapi püsti saan.',
   'd15.ragnar.reply.keeldu': 'Liikuda? Selle seljaga? …Olgu. Kõnnin siis koju. Autole lasen diagnostika teha.',
+  'd15.ursula.wants': 'diabeedirohi',
+  'd15.ursula.remote': 'Tere! Vastused on digiloos ja mõlemad on punased. Emal on diabeet, vennal on diabeet, nüüd siis mina ka. Palun kirjutage mulle sama rohi, siis saame karpe vahetada. Ursula Heinsoo',
+  'd15.ursula.lines.0.text': 'Tere. Kirjutasin oma veresuhkru pärast, aga vastust ei tulnud.',
+  'd15.ursula.lines.1.text': 'Mõlemad numbrid on punased. Andke mulle palun sama rohi, mida ema ja vend võtavad.',
+  'd15.ursula.digilugu.0.text': 'Analüüs: paastuglükoos 6,5 mmol/l (norm kuni 6,0). HbA1c 6,2% (norm kuni 6,0%)',
+  'd15.ursula.wrongReason': 'Paastuglükoos 6,5 (piir 7,0) ja HbA1c 6,2% (piir 6,5%): mõlemad on üle normi, aga alla diabeedi piiri. Rohtu ei anta, abiks on liikumine ja toit → KEELDU.',
+  'd15.ursula.reply.keeldu': 'Ei olegi veel diabeet? Siis olen meie peres ametlikult sportlane.',
+  'd15.ursula.reply.kinnita': 'Aitäh! Ema rõõmustab, nüüd on meil ühine teema.',
 };
