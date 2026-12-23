@@ -721,6 +721,15 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     });
 
     // ---------- Ootesaal: uus aeg ----------
+    /** Uus aeg ootesaalis istujale; Maie kinnitus jääb vestlusse (ka jätkates). */
+    function moveToLater(i: number): boolean {
+      const r = ses.reschedule(i);
+      if (!r) return false;
+      if (!r.citation) say(maieLeft ? 'süsteem' : 'maie', t(r.left ? 'reschedule.leftDone' : r.later ? 'sameDay.moved' : 'reschedule.done', { name: r.patient.name }));
+      else if (!restoring) citation(r.citation);
+      return true;
+    }
+
     waitingBtn?.addEventListener('click', () => {
       if (!ses.canReschedule) return;
       const wasPaused = paused;
@@ -746,10 +755,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           b.addEventListener('click', (e) => {
             // Topeltklõpsu teine pool maanduks ümberjoonistatud nimekirjas järgmise patsiendi nupul.
             if (e.detail > 1) return;
-            const r = ses.reschedule(Number(b.dataset.i));
-            if (!r) return;
-            if (r.citation) citation(r.citation);
-            else say(maieLeft ? 'süsteem' : 'maie', t(r.left ? 'reschedule.leftDone' : r.later ? 'sameDay.moved' : 'reschedule.done', { name: r.patient.name }));
+            if (!moveToLater(Number(b.dataset.i))) return;
             render();
             hud();
           }),
@@ -1443,7 +1449,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       say('maie', t('desk.resumed', { time: fmtClock(ses.minute) }));
       const press = (box: ParentNode | null, sel: string) => box?.querySelector<HTMLButtonElement>(sel)?.click();
       let remarked = false;
-      for (const [i, action] of tail.entries()) {
+      // Kõne vahele võib jääda muud: templi järel leiab Maie vaba aja ka siis, kui arst juba telefonis on.
+      let call: PhoneCall | undefined;
+      for (const action of tail) {
         const [name, a, b] = action;
         if (name === 'advance') {
           ses.minute = a as number;
@@ -1451,6 +1459,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         } else if (name === 'next') callNext();
         else if (name === 'openMessage') openMessage((a as number) ?? 0);
         else if (name === 'offerFreeSlot') freeSlot();
+        else if (name === 'reschedule') moveToLater(a as number);
         else if (name === 'giftRemark') {
           remarked = true;
           remarkOnGift();
@@ -1468,11 +1477,9 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           press(vacBox, '.btn-offer');
           press(vacBox, `.vo[data-i="${a}"]`);
         } else if (name === 'callOut') callOut(a as OutCallTo, typeof b !== 'number' ? undefined : a === 'eri' ? b : ses.seenToday[b]);
-        else if (name === 'pickUp') {
-          const call = ses.pickUp();
-          if (!call) continue;
-          answerCall(call, tail[i + 1][1] as number);
-        } else if (name !== 'answer') replay(ses, [action]);
+        else if (name === 'pickUp') call = ses.pickUp();
+        else if (name === 'answer') answerCall(call!, a as number);
+        else replay(ses, [action]);
       }
       phone.classList.toggle('ringing', !!ses.ringing);
       dlToggle?.classList.remove('ping');
