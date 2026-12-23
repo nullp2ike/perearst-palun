@@ -437,12 +437,16 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .pace-pick small { font-weight: 400; line-height: 1.3; opacity: 0.8; }
 .pace-pick[aria-pressed='true'] { outline: 3px solid var(--green-d); outline-offset: -3px; }
 .fam-row { display: flex; align-items: center; gap: 14px; }
+.fam-status { flex: 1; min-width: 0; }
 .fam-face { flex: none; width: 152px; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; }
 .fam-face > svg { display: block; width: 100%; height: 100%; }
 /* Telefonis on kodu omaette leht: perepilt täidab kaardi laiuse, seis on selle all. */
 .mobile .fam-row { flex-direction: column; align-items: stretch; gap: 12px; }
 .mobile .fam-face { width: 100%; }
 .mobile .fam-status { font-size: 16px; line-height: 1.7; }
+/* Nimi, riba ja protsent ühel real: kitsas kohas annab järele riba. */
+.fam-burn { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.fam-burn meter { flex: 0 1 80px; min-width: 40px; }
 .resist .aw-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .aw-free { font-weight: 600; }
 .aw-why { padding: 1px 8px; border-radius: 99px; background: #fbeeec; color: var(--red); font-size: 13px; white-space: nowrap; }
@@ -452,7 +456,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .aw-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--green-d); }
 .aw-dots i.free { background: var(--green); }
 .aw-rest { font-size: 13px; color: #6b6b6b; margin: 2px 0 10px; }
-.aw-rest.good > div { color: var(--green-d); font-weight: 600; }
+.aw-rest.good { color: var(--green-d); font-weight: 600; }
 .aw-promise { margin: 6px 0; font-size: 13.5px; font-weight: 600; }
 .aw-promise.bad { color: var(--red); }
 .res-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 10px; border-top: 1px solid #e2d8c2; }
@@ -1246,7 +1250,6 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mc-worst li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; background: var(--beige); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; line-height: 1.4; }
 .mc-worst li span { display: block; color: #4a463f; }
 .mc-num { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: #fff; font-style: normal; font-weight: 800; font-size: 11px; margin-top: 1px; }
-.burn-next { font-size: .9em; opacity: .85; white-space: nowrap; }
 .hr-line.narrated { font-style: italic; }
 
 /* ---------- Suur kiri (sätetes) ----------

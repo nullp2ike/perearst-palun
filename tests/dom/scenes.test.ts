@@ -273,11 +273,9 @@ describe('õhtustseen', () => {
     runEvening(root, s, last, r);
     expect($('h2')!.textContent).toContain(t('evening.lastTitle', { day: last.day }));
     expect($('.btn-sleep')!.textContent).toBe(t('evening.toHearing'));
-    expect($('.burn-next')).toBeNull();
     root.innerHTML = '';
     runEvening(root, { ...newGame(), day: 5 }, DAYS[4], r);
     expect($('.btn-sleep')!.textContent).toBe(t('evening.sleep'));
-    expect($('.burn-next')).toBeTruthy();
   });
   it('kodu kaardil on perepilt: kolm nägu, külmas toas jäälilled', () => {
     const s = newGame();
@@ -438,7 +436,7 @@ describe('õhtustseen', () => {
     expect($('.rs b')!.textContent).toBe('0');
   });
 
-  it('pärast tööd: lubadus, läbipõlemise kokkuvõte ja audiitori piir ütlevad sama mis mängu reeglid', async () => {
+  it('pärast tööd: lubadus, läbipõlemine ja audiitori piir ütlevad sama mis mängu reeglid', async () => {
     const { makePromise } = await import('../../src/rules/promises');
     const s = newGame();
     s.day = 2;
@@ -448,9 +446,9 @@ describe('õhtustseen', () => {
     runEvening(root, s, DAYS[1], r);
     expect($('.aw-promise')!.textContent).toContain('Lubasid emale õhtul helistada');
     expect($('.resist')!.textContent).not.toContain('pole midagi erilist');
-    // Sama arv mis kaardil „Kodu".
-    const next = /(\d+)%$/.exec($('.burn-next')!.textContent!)![1];
-    expect($('.aw-rest small')!.textContent).toContain(`praegu 10%, järgmisel tööpäeval ${next}%`);
+    // Läbipõlemisest üks arv, praegune: järgmise päeva ennustust ei näidata kummalgi kaardil.
+    expect($('.fam-status')!.textContent).toMatch(/Sinu läbipõlemine:\s+10%$/);
+    expect($('.aw-rest')!.textContent).toBe('Kasutamata aeg on puhkus: läbipõlemine −2.');
     const auditHelp = () => {
       $('.rs:last-child')!.click();
       const text = $('.stat-modal p')!.textContent!;

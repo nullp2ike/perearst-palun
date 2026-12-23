@@ -209,9 +209,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       famEl.innerHTML = [
         `<div>${esc(t('evening.partner', { state: f.hungry ? t('evening.hungry') : t('evening.ok') }))}</div>`,
         `<div>${esc(t('evening.child', { state: f.childSick ? t('evening.sick') : f.cold ? t('evening.cold') : t('evening.ok') }))}</div>`,
-        `<div>${esc(t('evening.burnout'))} <meter min="0" max="100" low="50" high="80" optimum="0" value="${s.burnout}"></meter> ${s.burnout}%${
-          day.day < DAYS.length ? ` <span class="burn-next">${esc(t('evening.burnoutTomorrow', { n: burnoutTomorrow() }))}</span>` : ''
-        }</div>`,
+        `<div class="fam-burn">${esc(t('evening.burnout'))} <meter min="0" max="100" low="50" high="80" optimum="0" value="${s.burnout}"></meter> ${s.burnout}%</div>`,
       ].join('');
       // Vaba aeg: kui palju jääb, mis enam ei mahu ja kui palju sellest saab puhkus.
       const left = hours.total - actionsHours(actions, chosenActions) - (invest ? INVESTMENTS[invest].hours : 0);
@@ -246,7 +244,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       scene.querySelectorAll('.aw-promise').forEach((p) => p.classList.toggle('bad', left < 1));
       const rest = restFrom(left);
       if (restEl) {
-        restEl.innerHTML = `<div>${esc(rest ? t('evening.restNote', { n: rest }) : t('evening.noRest'))}</div><small>${esc(t('evening.burnoutSum', { now: s.burnout, next: burnoutTomorrow() }))}</small>`;
+        restEl.textContent = rest ? t('evening.restNote', { n: rest }) : t('evening.noRest');
         restEl.classList.toggle('good', rest > 0);
       }
       return total;
@@ -268,13 +266,6 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
         render();
       }),
     );
-
-    /** Homne hommikune läbipõlemine nende valikutega: sama arveldus seisu koopia peal (tööpäeva väsimus, pere, puhkus). */
-    function burnoutTomorrow(): number {
-      const copy = structuredClone(s);
-      settleEvening(copy, day, r, choice, chosenActions, invest);
-      return copy.burnout;
-    }
 
     // Kuni neli arvu: selgitus avaneb puudutusest, et kaardile jääks ruumi valikutele. Tõendid ja liitlased ilmuvad
     // koos esimese tõendi või liitlasega: enne pole mängijal nende nulliga midagi peale hakata.
