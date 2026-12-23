@@ -202,4 +202,13 @@ export const d26: Record<keyof typeof source, string> = {
   'd26.aita.reply.keeldu': 'I see. I’ll switch to the drums, then.',
   'd26.aita.digilugu.0': 'Examination: 8 swollen, painful joints (fingers, wrists), morning stiffness 90 min',
   'd26.aita.digilugu.1': 'Test: rheumatoid factor positive, CRP 34 mg/L (normal below 5)',
+  'd26.egon.wants': 'to know whether cholesterol tablets are needed',
+  'd26.egon.remote': 'Hello! I got my health check results and they say my risk is 7%. My neighbour says that’s a small number: the interest on his payday loan is higher. Do I need cholesterol tablets, or can I manage without? Egon Tuulik',
+  'd26.egon.wrongReason': 'His SCORE2 risk is 7%. The health record shows that Egon has walked and eaten better for six months, but that wasn’t enough: now he needs tablets too → APPROVE.',
+  'd26.egon.lines.0.text': 'Hello. I wrote about my risk score but got no reply. So I walked here.',
+  'd26.egon.lines.1.text': 'Do I need cholesterol tablets? My neighbour says seven per cent is nothing.',
+  'd26.egon.reply.kinnita': 'Thank you! I’ll take the tablets and keep walking. The dog gets no say in it anyway.',
+  'd26.egon.reply.keeldu': 'So my neighbour was right. I’ll be hearing about it until spring.',
+  'd26.egon.digilugu.0': 'Health check (age 57): blood pressure 142/88, non-smoker, total cholesterol 7.0 mmol/L. SCORE2: 10-year risk of heart disease 8%. Advised on exercise and diet',
+  'd26.egon.digilugu.1': 'Follow-up check: walks 6 km every day, eats more healthily, weight down 7 kg. Blood pressure 134/84, total cholesterol 6.7 mmol/L. SCORE2: 7%',
 };

@@ -97,7 +97,8 @@ describe('reeglid, mis jäävad käsiraamatusse kuu lõpuni', () => {
       const m = e.text.match(/SCORE2.*?(\d+)%/);
       return m ? [{ c, risk: +m[1] }] : [];
     }));
-    expect(scored.length).toBeGreaterThanOrEqual(2);
+    // Igas vahemikus on vähemalt üks patsient, muidu loeb mängija reeglit, mida vaja ei lähe
+    for (const [a, b] of bands(et['d7.rules.5'])) expect(scored.some(({ risk }) => risk >= a && risk <= b), `${a}–${b}%`).toBe(true);
     for (const { c, risk } of scored) {
       const text = bands(et['d7.rules.5']).find(([a, b]) => risk >= a && risk <= b)![2];
       expect(c.correct.some((s) => text.includes(STAMP_LABEL[s])), c.id).toBe(true);

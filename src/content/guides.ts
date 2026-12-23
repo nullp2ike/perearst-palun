@@ -92,7 +92,7 @@ export const CASE_GUIDES: Record<string, GuideId[]> = {
   'd13-moonika-tagasi': ['migreen'], 'd15-silver-tagasi': ['koht'], 'd19-tiina-tagasi': ['hingamis'], 'd20-koit-tagasi': ['uni'], 'd24-uno-tagasi': ['raud'], 'd25-urmet-tagasi': ['hingamis'], 'd27-helmut-tagasi': ['sepsis'],
   'd24-helmut': ['nahk'], 'd24-sigrid': ['koht'], 'd24-ylo': ['rohk'], 'alt24-kart': ['juhiluba'], 'd24-andres': ['relvaluba'],
   'd25-olavi': ['kok'], 'd25-evely': ['hingamis'], 'd25-lembit': ['uni'],
-  'd26-aita': ['liiges'], 'd26-urmas': ['taastus'],
+  'd26-aita': ['liiges'], 'd26-egon': ['kontroll'], 'd26-urmas': ['taastus'],
   'd27-meinhard': ['nahk'], 'd27-mairi': ['nahk'], 'd27-anneli': ['koht', 'toidukaitleja'], 'd27-raimo': ['nahk', 'toidukaitleja'], 'd27-sander': ['koht', 'toidukaitleja'], 'd27-oliver': ['toidukaitleja'], 'd27-gretel': ['toidukaitleja'], 'd27-egle': ['toidukaitleja'], 'alt27-liisa': ['toidukaitleja'],
   'd28-harri': ['insult'], 'd28-endel': ['selg'], 'd28-helmi': ['malu'], 'd28-tiia': ['kaal'], 'd28-toivo': ['selg'], 'd28-valter': ['viirus'], 'alt28-heino': ['selg'], 'd28-kersti': ['toidukaitleja'], 'alt28-lan': ['toidukaitleja'], 'd28-hilja': ['verevedeldi'],
   'd29-silja': ['astma'], 'd29-janar': ['sunnimark'], 'd29-tarvo': ['selg'], 'd29-peeter': ['verevedeldi'],

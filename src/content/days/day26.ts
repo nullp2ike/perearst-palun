@@ -265,6 +265,25 @@ export const day26: DayContent = {
       onWrong: { listSize: -5, burnout: 3 },
       reply: { ekonsult: t('d26.aita.reply.ekonsult'), saatekiri: t('d26.aita.reply.saatekiri'), keeldu: t('d26.aita.reply.keeldu') },
     },
+    {
+      // SCORE2 5–9% (reegel päevast 7): ravim ainult siis, kui digiloo järgi eluviisi muutmisest ei piisanud. Kiri seda ei ütle.
+      id: 'd26-egon',
+      name: 'Egon Tuulik',
+      look: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.hall, hairStyle: 'salk', shirt: '#4f7a5b' },
+      wants: t('d26.egon.wants'),
+      remote: { text: t('d26.egon.remote') },
+      lines: [{ text: t('d26.egon.lines.0.text') }, { text: t('d26.egon.lines.1.text') }],
+      documents: [],
+      digilugu: [
+        { date: '2026-07-14', text: t('d26.egon.digilugu.0') },
+        { date: '2027-01-20', text: t('d26.egon.digilugu.1'), fact: 'dl.score2' },
+      ],
+      correct: ['kinnita'],
+      acute: false,
+      wrongReason: t('d26.egon.wrongReason'),
+      onWrong: { listSize: -4, burnout: 3 },
+      reply: { kinnita: t('d26.egon.reply.kinnita'), keeldu: t('d26.egon.reply.keeldu') },
+    },
   ],
   calls: [
     {

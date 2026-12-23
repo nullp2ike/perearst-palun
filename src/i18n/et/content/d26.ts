@@ -201,4 +201,13 @@ export const d26 = {
   'd26.aita.reply.keeldu': 'Selge. Lähen siis üle trummidele.',
   'd26.aita.digilugu.0': 'Läbivaatus: 8 paistes ja valusat liigest (sõrmed, randmed), hommikune kangus 90 min',
   'd26.aita.digilugu.1': 'Analüüs: reumatoidfaktor positiivne, CRP 34 mg/l (norm alla 5)',
+  'd26.egon.wants': 'teada, kas kolesteroolirohtu on vaja',
+  'd26.egon.remote': 'Tere! Sain tervisekontrolli vastuse, seal on risk 7%. Naaber ütles, et see on väike number: tema kiirlaenul on intress suurem. Kas kolesteroolirohtu on vaja või saan ilma hakkama? Egon Tuulik',
+  'd26.egon.wrongReason': 'SCORE2 risk on 7%. Digiloo järgi on Egon pool aastat kõndinud ja tervislikumalt söönud, aga sellest ei piisanud: nüüd on vaja ka rohtu → KINNITA.',
+  'd26.egon.lines.0.text': 'Tere. Kirjutasin oma riskiprotsendi kohta, vastust ei tulnud. Tulin siis jala kohale.',
+  'd26.egon.lines.1.text': 'Kas kolesteroolirohtu on vaja? Naaber ütleb, et seitse protsenti pole midagi.',
+  'd26.egon.reply.kinnita': 'Aitäh! Võtan rohu ja kõnnin edasi. Koeral pole nagunii valikut.',
+  'd26.egon.reply.keeldu': 'Naabril oli siis õigus. Seda kuulen ma nüüd kevadeni.',
+  'd26.egon.digilugu.0': 'Tervisekontroll (57 a): vererõhk 142/88, ei suitseta, üldkolesterool 7,0 mmol/l. SCORE2: südamehaiguse risk 10 aasta jooksul 8%. Nõustatud: liikumine ja toit',
+  'd26.egon.digilugu.1': 'Järelkontroll: kõnnib iga päev 6 km, sööb tervislikumalt, kaal 7 kg väiksem. Vererõhk 134/84, üldkolesterool 6,7 mmol/l. SCORE2: 7%',
 };
