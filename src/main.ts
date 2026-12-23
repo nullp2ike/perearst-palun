@@ -103,6 +103,9 @@ function withEnding(s: GameState, end: string | undefined): GameState {
   return end ? { ...s, shownEnding: end } : s;
 }
 
+/** Lõpuekraanil valiti „Uus mäng": tiitel avab kohe arsti valiku. */
+let startNew = false;
+
 /**
  * `persist: false` (eelvaated) ei kirjuta ega kustuta salvestust. `collect`: lõpp ja saatused lähevad lõppude
  * kogusse (ainult päris mängus, mitte eelvaates ega testija valikutega).
@@ -125,6 +128,7 @@ async function play(s: GameState, persist = true, collect = persist && !s.tester
     // Aeg sai otsa ja mängija valis rahuliku tempo: sama hommik, aeglasem kell. Varem valitud rahulik tempo jääb
     // kehtima ka siis, kui ta läheb nüüd tagasi hommikusse, mis salvestati enne seda valikut.
     if (restored && (back?.calm || difficultyOf(s) === 'rahulik')) restored.difficulty = 'rahulik';
+    startNew = !restored;
     if (restored) {
       store(restored);
       return play(restored, persist, collect);
@@ -268,7 +272,8 @@ async function main() {
   for (;;) {
     const saved = load();
     music('intro', 0);
-    const choice = await runTitle(stage, !!saved);
+    const choice = await runTitle(stage, !!saved, startNew);
+    startNew = false;
     if (typeof choice === 'object' && choice.kind === 'debug') {
       await playDebug(choice);
       continue;

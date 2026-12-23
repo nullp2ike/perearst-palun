@@ -114,9 +114,10 @@ export function isMobile(): boolean {
 /**
  * Telefonis: stseeni kaardid ükshaaval, libistades vasakule-paremale (CSS scroll-snap). All on täpid ja nupp
  * „Edasi", mis viimasel lehel asendub `finish` nupuga (nt „Mine magama", „Ava vastuvõtt"). `lastExtra` (nt lisanupp)
- * läheb viimasele lehele. Laual mahub kõik korraga ja seda ei kasutata.
+ * läheb viimasele lehele. `always`: `finish` on põhinupp kõigil lehtedel ja „Edasi" selle kõrval väiksem.
+ * Laual mahub kõik korraga ja seda ei kasutata.
  */
-export function pager(scene: HTMLElement, cards: HTMLElement[], finish: HTMLButtonElement, lastExtra?: HTMLElement | null): void {
+export function pager(scene: HTMLElement, cards: HTMLElement[], finish: HTMLButtonElement, lastExtra?: HTMLElement | null, always = false): void {
   const track = el(`<div class="pg-track"></div>`);
   for (const c of cards) {
     const page = el(`<div class="pg-page"></div>`);
@@ -124,7 +125,7 @@ export function pager(scene: HTMLElement, cards: HTMLElement[], finish: HTMLButt
     track.appendChild(page);
   }
   if (lastExtra) track.lastElementChild!.appendChild(lastExtra);
-  const foot = el(`<div class="pg-foot">
+  const foot = el(`<div class="pg-foot${always ? ' pg-always' : ''}">
       <div class="pg-dots">${cards.map((_, i) => `<button class="pg-dot" aria-label="${esc(t('pager.page', { n: i + 1, total: cards.length }))}"></button>`).join('')}</div>
       <button class="btn btn-big btn-pg-next">${esc(t('pager.next'))}</button>
     </div>`);
@@ -140,7 +141,7 @@ export function pager(scene: HTMLElement, cards: HTMLElement[], finish: HTMLButt
     dots.forEach((d, j) => d.classList.toggle('on', j === i));
     const last = i === cards.length - 1;
     next.classList.toggle('hidden', last);
-    finish.classList.toggle('hidden', !last);
+    finish.classList.toggle('hidden', !last && !always);
   };
   const go = (i: number) => track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
   track.addEventListener('scroll', () => {
@@ -230,11 +231,12 @@ export function autoGrow(host: HTMLElement, targets: () => HTMLElement[], fits: 
 /** `autoGrow` ühele keskel olevale kaardile: kaart kasvab, kuni võtab `room` osa ümbrise kõrgusest. */
 export function growCard(host: HTMLElement, card: HTMLElement, room = 0.94, opts: { max?: number; regrow?: boolean } = {}): void {
   // Mõõdud ekraanil (lava on skaleeritud, suhe mitte). Oma kerimisega kaart ei tohi kerima hakata.
+  // `data-fit`: kaardi osa, mis kerib ainult siis, kui muidu ei mahu (kirja suurendamine ei tohi teda kerima panna).
   // Ka laius: kaart, mille sisu kerib (nt lõppude kogu), mahub alati kõrguselt ega tohi suurenedes üle külgede minna.
   const fits = () => {
     const c = card.getBoundingClientRect();
     const h = host.getBoundingClientRect();
-    return c.height <= h.height * room && c.width <= h.width + 1 && card.scrollHeight <= card.clientHeight + 1;
+    return c.height <= h.height * room && c.width <= h.width + 1 && card.scrollHeight <= card.clientHeight + 1 && [...card.querySelectorAll('[data-fit]')].every((x) => x.scrollHeight <= x.clientHeight + 1);
   };
   autoGrow(host, () => [card], fits, opts);
 }

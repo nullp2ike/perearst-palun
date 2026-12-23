@@ -36,9 +36,12 @@ describe('päevade hommikused seisud', () => {
     document.body.innerHTML = '<div id="stage"></div>';
     const root = document.getElementById('stage')!;
     const done = runEnding(root, 'pankrot', at(5, -900), [1, 2, 3, 4, 5]);
+    root.querySelector<HTMLButtonElement>('.btn-retry')!.click();
     const buttons = root.querySelectorAll<HTMLButtonElement>('.resume-day');
     expect(buttons).toHaveLength(5);
     buttons[2].click();
+    expect([...buttons].map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true', 'false', 'false']);
+    root.querySelector<HTMLButtonElement>('.btn-resume-go')!.click();
     expect(await done).toEqual({ day: 3, calm: false });
   });
 
@@ -46,7 +49,7 @@ describe('päevade hommikused seisud', () => {
     document.body.innerHTML = '<div id="stage"></div>';
     const root = document.getElementById('stage')!;
     const done = runEnding(root, 'pankrot', at(5, -900));
-    expect(root.querySelector('.ending-resume')).toBeNull();
+    expect(root.querySelector('.btn-retry')).toBeNull();
     root.querySelector<HTMLButtonElement>('.btn-again')!.click();
     expect(await done).toBeUndefined();
   });

@@ -145,7 +145,7 @@ export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, 
     await reload(page);
     await page.waitForSelector('.scene.ending');
     expect(await has(page, '.end-film'), 'filmi uuesti ei näidata').toBe(false);
-    await drive(page, '.scene.morning', ['.resume-day[data-day="4"]']);
+    await drive(page, '.scene.morning', ['.resume-day[data-day="4"][aria-pressed="false"]', '.btn-resume-go', '.btn-retry']);
     expect(await saved(page)).toMatchObject({ day: 4 });
     expect((await saved(page))?.shownEnding).toBeUndefined();
   });
@@ -177,7 +177,8 @@ export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, 
     await page.waitForSelector('.scene.hearing');
     await drive(page, '.end-film', ['.hr-start', '.vote-continue', '.hr-next', '.hr-silent']);
     await drive(page, '.scene.ending', FILM);
-    await drive(page, '.scene.title', ['.btn-again']);
+    await drive(page, '.scene.title', ['.btn-pg-next', '.btn-again']);
+    expect(await has(page, '.look-modal'), '„Uus mäng" avab kohe arsti valiku').toBe(true);
     expect(await saved(page), 'lõppenud mängu salvestus on kustutatud').toBeNull();
     expect(await has(page, '.btn-cont')).toBe(false);
     expect(await has(page, '.btn-gallery'), 'lõpp on kogus').toBe(true);

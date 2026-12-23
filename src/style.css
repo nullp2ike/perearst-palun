@@ -500,7 +500,13 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 /* ---------- Lõpp ---------- */
 .ending { display: grid; place-items: center; background: #2a2a2a; }
 .ending.good { background: var(--green-d); }
-.ending-box { width: 760px; max-height: 720px; overflow-y: auto; background: var(--paper); border-radius: 14px; padding: 32px 40px; text-align: center; }
+.ending-box { width: 760px; max-height: 720px; display: flex; flex-direction: column; overflow: hidden; background: var(--paper); border-radius: 14px; }
+.ending-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 32px 40px 24px; }
+.ending-foot { flex: none; padding: 14px 40px 18px; text-align: center; border-top: 2px solid var(--beige); }
+.end-card { text-align: center; }
+.end-next h2 { margin: 18px 0 10px; font-size: 22px; }
+.end-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.end-btns .btn { min-height: 44px; font-size: 16px; padding: 8px 18px; }
 .ending-kicker { letter-spacing: 6px; font-weight: 800; color: #999; }
 .ending h1 { font-size: 38px; margin: 6px 0 14px; }
 .ending p { line-height: 1.5; font-size: 16px; }
@@ -512,18 +518,25 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .badge-return { background: var(--yellow); color: var(--ink); border-radius: 4px; padding: 0 5px; font-size: 11px; }
 
 .fates-title { margin: 18px 0 8px; font-size: 22px; }
-.ending .btn-film { margin-top: 14px; font-size: 14px; padding: 5px 14px; }
-.ending-resume { margin: 18px 0 14px; }
-.ending-resume h2 { margin: 0 0 4px; font-size: 20px; }
-.ending-resume p { margin: 0 0 10px; font-size: 14px; color: #6b6b6b; }
-.resume-days { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+/* Aken „Mis päevast alustad?": suured päevanupud, kinnitus alati näha. */
+.modal-backdrop:has(> .resume-modal) { grid-template-columns: minmax(0, 1fr); }
+.resume-modal { width: min(460px, 100%); box-sizing: border-box; text-align: center; display: flex; flex-direction: column; overflow: hidden; }
+.resume-modal > * { flex: none; }
+.resume-modal > .resume-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 4px; }
+.resume-modal h2 { margin: 0 0 4px; font-size: 20px; }
+.resume-modal .resume-hint { margin: 0 0 12px; font-size: 14px; line-height: 1.4; color: #6b6b6b; }
+.resume-days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
 /* Aeg sai otsa: soovitus jätkata rahulikus tempos (märkeruut kehtib päevanuppudele). */
 .resume-calm { text-align: left; background: #fff6dc; border: 1px solid #e3c266; border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; }
 .resume-calm b { display: block; font-size: 15px; }
-.ending-resume .resume-calm p { margin: 4px 0 6px; color: #4a4434; }
+.resume-modal .resume-calm p { margin: 4px 0 6px; color: #4a4434; }
 .resume-calm-pick { display: flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
 .resume-calm-pick input { width: 20px; height: 20px; flex: none; accent-color: var(--green-d); }
-.resume-day { padding: 6px 10px; font-size: 14px; }
+.resume-day { min-height: 46px; padding: 4px 0; font-size: 17px; font-variant-numeric: tabular-nums; }
+.resume-day[aria-pressed="true"] { background: var(--green-d); color: #fff; }
+.resume-foot { display: flex; gap: 8px; padding-top: 12px; }
+.resume-foot .btn-resume-go { flex: 1; order: 2; padding: 12px 10px; }
+.resume-foot .btn-resume-back { min-height: 44px; }
 /* „Mis neist sai?": üks tegelane korraga, libistades (vt swipeFates). Järgmine kaart paistab servast. */
 .fates { text-align: left; margin-bottom: 16px; }
 .fates-track { position: relative; display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 8px; }
@@ -721,7 +734,18 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .pg-foot .hidden { display: none; }
 
 /* Lõpp */
-.mobile .ending-box { width: 94%; max-height: 96%; padding: 20px 16px; }
+.mobile .pg-page > .end-card { background: var(--paper); border-radius: 14px; padding: 20px 16px; }
+.mobile .end-card .month, .mobile .end-card .fates-title, .mobile .end-next h2 { margin-top: 0; }
+.mobile .end-card .month, .mobile .end-card .fates { margin-bottom: 0; }
+.mobile .end-btns { flex-direction: column; }
+/* Viimase tegelase järel viib sama viibe järgmisele lehele. */
+.mobile .fates-track { overscroll-behavior-x: auto; }
+.mobile .ending .fates .fates-arrow { width: 54px; height: 50px; }
+/* Põhinupp kõigil lehtedel („Proovi uuesti"), „Edasi" selle kõrval tagasihoidlikum. */
+.pg-foot.pg-always { flex-direction: row; flex-wrap: wrap; }
+.pg-always .pg-dots { flex: 0 0 100%; }
+.pg-always .btn-pg-next { order: 2; background: var(--paper); }
+.pg-always .end-main { order: 1; flex: 1; }
 .mobile .ending h1 { font-size: 28px; }
 .mobile .fate { grid-template-columns: 64px 1fr; gap: 12px; padding: 10px 12px; }
 .mobile .fate-face { width: 64px; height: 76px; }

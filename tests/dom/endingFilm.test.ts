@@ -162,6 +162,8 @@ describe('lõpukaart: üks tegelane või mitte ühtegi', () => {
   });
 });
 
+const openRetry = () => root.querySelector<HTMLButtonElement>('.btn-retry')!.click();
+
 describe('aeg sai otsa: jätkamine rahulikus tempos', () => {
   const ranOut = () => {
     const s = newGame();
@@ -171,27 +173,34 @@ describe('aeg sai otsa: jätkamine rahulikus tempos', () => {
 
   it('pakub rahulikku tempot (vaikimisi valitud); päevanupp annab valiku kaasa', async () => {
     const done = runEnding(root, 'pankrot', ranOut(), [3, 7]);
+    openRetry();
     expect(root.querySelector('.resume-calm')?.textContent).toContain('20');
     expect(root.querySelector<HTMLInputElement>('.resume-calm-pick input')!.checked).toBe(true);
     root.querySelector<HTMLButtonElement>('.resume-day[data-day="7"]')!.click();
+    // Päev on alles valitud: mäng jätkub kinnituse järel.
+    expect(root.querySelector('.scene.ending')).not.toBeNull();
+    root.querySelector<HTMLButtonElement>('.btn-resume-go')!.click();
     expect(await done).toEqual({ day: 7, calm: true });
   });
 
   it('märke maha võttes jätkab sama tempoga', async () => {
     const done = runEnding(root, 'nimistu_kadunud', ranOut(), [3]);
+    openRetry();
     root.querySelector<HTMLInputElement>('.resume-calm-pick input')!.click();
-    root.querySelector<HTMLButtonElement>('.resume-day')!.click();
+    root.querySelector<HTMLButtonElement>('.btn-resume-go')!.click();
     expect(await done).toEqual({ day: 3, calm: false });
   });
 
   it('ei paku rahulikus tempos, vigade tõttu kaotades ega ilma päevadeta', () => {
     void runEnding(root, 'pankrot', { ...ranOut(), difficulty: 'rahulik' }, [3]);
+    openRetry();
     expect(root.querySelector('.resume-calm')).toBeNull();
     root.innerHTML = '';
     void runEnding(root, 'pankrot', newGame(), [3]);
+    openRetry();
     expect(root.querySelector('.resume-calm')).toBeNull();
     root.innerHTML = '';
     void runEnding(root, 'pankrot', ranOut(), []);
-    expect(root.querySelector('.resume-calm')).toBeNull();
+    expect(root.querySelector('.btn-retry')).toBeNull();
   });
 });

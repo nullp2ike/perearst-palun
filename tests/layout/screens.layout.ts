@@ -143,7 +143,7 @@ window.__mount = async (kind, n) => {
   if (kind === 'endingCalm') {
     // Aeglane veatu mängija läheb pankrotti, sest patsiendid jäid abita: lõpus pakutakse rahulikku tempot.
     const s = (await sim('perfect, slow')).state;
-    return void (await m('/src/scenes/title.ts')).runEnding(stage, 'pankrot', s, [3, 7, 11]);
+    return void (await m('/src/scenes/title.ts')).runEnding(stage, 'pankrot', s, Array.from({ length: 30 }, (_, i) => i + 1));
   }
   if (kind === 'endfilm') {
     const [id, flag] = String(n).split(':');
@@ -580,8 +580,10 @@ async function* walkEnd(page: Page): AsyncGenerator<string> {
   }
 
   await mount(page, 'endingCalm');
-  await page.waitForSelector('.resume-calm', { state: 'attached' });
-  yield 'lõpp: aeg sai otsa, rahulik tempo';
+  yield 'lõpp: aeg sai otsa';
+  await page.evaluate(`document.querySelector('.btn-retry').click()`);
+  await page.waitForSelector('.resume-modal .resume-calm');
+  yield 'lõpp: päeva valik ja rahulik tempo';
 
   for (const f of (await page.evaluate('window.__films()')) as { spec: string; i: number }[]) {
     await mount(page, 'endfilm', f.spec);

@@ -1,5 +1,6 @@
 import { patientSvg } from '../art/patient';
 import { suggestCalm } from '../rules/difficulty';
+import { retryDay } from '../rules/retry';
 import { runIntro } from './intro';
 import { runEndingFilm } from './endingFilm';
 import { openSettings } from './sound';
@@ -9,7 +10,7 @@ import { collectionCounts, unlockedDoctors, type Found } from '../collection';
 import { ENDINGS, endingText } from '../content/endings';
 import { resolveFates } from '../content/fates';
 import type { GameState } from '../state/gameState';
-import { el, esc, fmtMoney, growCard, modal } from '../ui';
+import { el, esc, fmtMoney, growCard, isMobile, modal, pager } from '../ui';
 import { t } from '../i18n';
 import { languageButton } from './language';
 import { monthHtml, wireMonth } from './monthChart';
@@ -29,7 +30,8 @@ export interface NewGame {
   difficulty: Difficulty;
 }
 
-export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame | 'continue' | DebugStart> {
+/** `pickNow`: mängija vajutas lõpuekraanil „Uus mäng", seega avaneb kohe arsti ja tempo valik. */
+export function runTitle(root: HTMLElement, hasSave: boolean, pickNow = false): Promise<NewGame | 'continue' | DebugStart> {
   return new Promise((resolve) => {
     const scene = el(`
       <div class="scene title">
@@ -115,7 +117,8 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
       });
       m.box.querySelector('.look-back')!.addEventListener('click', m.close);
     };
-    // Topeltklõpsu teine klõps (nt lõpuekraani „Mängi uuesti" järelt) ei tohi vajutada „Uus mäng".
+    if (pickNow && !hasSave) start();
+    // Topeltklõpsu teine klõps (nt lõpuekraani „Uus mäng" järelt) ei tohi vajutada „Uus mäng".
     scene.querySelector('.btn-new')!.addEventListener('click', (e) => {
       if ((e as MouseEvent).detail > 1) return;
       if (!hasSave) return start();
@@ -214,7 +217,6 @@ function foundLine(found: Found): string {
   return parts.filter(Boolean).join(' ');
 }
 
-/** Lõpuekraan. `days`: päevad, mille hommikust saab uuesti proovida; tagastab valitud päeva (või `undefined`: uus algus). */
 /** Mängija valik lõpus: varasema päeva hommik (soovi korral rahulikus tempos) või `undefined` = uus mäng. */
 export type EndingChoice = { day: number; calm: boolean } | undefined;
 
@@ -222,65 +224,117 @@ export type EndingChoice = { day: number; calm: boolean } | undefined;
 const FAMILY_LOOKS: Record<string, ((doctor: number | undefined) => Look) | undefined> = { kai: partnerLook, mia: (i) => childLook(i) };
 
 /** `found`: mida see lõpp lõppude kogusse lisas (vt collection.ts); `undefined` eelvaates ja testija valikutes. */
+/**
+ * Aken „Mis päevast alustad?": soovitatud päev on valitud, teised on suurte nuppudena kõrval. Hilisemad hommikud
+ * kustuvad alles siis, kui mängija valiku kinnitab.
+ */
+function openRetry(scene: HTMLElement, days: number[], suggested: number, calm: number | undefined, done: (c: { day: number; calm: boolean }) => void): void {
+  let day = suggested;
+  const m = modal(
+    scene,
+    `<h2>${esc(t('ending.resumeTitle'))}</h2>
+     <p class="resume-hint">${esc(t('ending.resumeHint'))}</p>
+     <div class="resume-body" data-fit>
+     ${calm !== undefined ? `<div class="resume-calm"><b>${esc(t('ending.calmTitle'))}</b><p>${esc(t('ending.calmText', { n: calm }))}</p><label class="resume-calm-pick"><input type="checkbox" checked> ${esc(t('ending.calmPick'))}</label></div>` : ''}
+     <div class="resume-days" role="group" aria-label="${esc(t('ending.resumeTitle'))}">${days.map((d) => `<button type="button" class="btn resume-day" data-day="${d}" aria-label="${esc(t('ending.resumeDay', { n: d }))}" aria-pressed="${d === day}">${d}</button>`).join('')}</div>
+     </div>
+     <div class="resume-foot">
+       <button type="button" class="btn btn-big btn-resume-go">${esc(t('ending.resumeGo', { n: day }))}</button>
+       <button type="button" class="btn btn-resume-back">${esc(t('title.lookBack'))}</button>
+     </div>`,
+    'resume-modal',
+  );
+  const go = m.box.querySelector<HTMLButtonElement>('.btn-resume-go')!;
+  const picks = [...m.box.querySelectorAll<HTMLButtonElement>('.resume-day')];
+  picks.forEach((b) =>
+    b.addEventListener('click', () => {
+      day = Number(b.dataset.day);
+      picks.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      go.textContent = t('ending.resumeGo', { n: day });
+    }),
+  );
+  // Topeltklõpsu teine klõps (nupu „Proovi uuesti" järelt) ei tohi valikut kinnitada.
+  go.addEventListener('click', (e) => {
+    if (e.detail > 1) return;
+    const pick = m.box.querySelector<HTMLInputElement>('.resume-calm-pick input');
+    m.close();
+    done({ day, calm: !!pick?.checked });
+  });
+  m.box.querySelector('.btn-resume-back')!.addEventListener('click', m.close);
+  picks.find((b) => Number(b.dataset.day) === day)?.scrollIntoView?.({ block: 'nearest' });
+  go.focus({ preventScroll: true });
+}
+
+/**
+ * Lõpuekraan: lugu, kuu graafikud, tegelased ja „Mis edasi?". Telefonis on need lehed nagu õhtul (ui.ts `pager`), laual
+ * üks keritav kaart; põhinupp on alati all. Pärast kaotust on see „Proovi uuesti", muidu „Uus mäng".
+ */
 export function runEnding(root: HTMLElement, id: string, s: GameState, days: number[] = [], found?: Found): Promise<EndingChoice> {
   // Aeg sai otsa (palju abita jäänud patsiente): pakutakse jätkamist rahulikus tempos.
   const calm = days.length ? suggestCalm(s, id) : undefined;
   const e = ENDINGS[id] ?? ENDINGS.jatkub;
   // Saatused eeldavad, et arst jäi praksisesse: varajase lõpu järel neid ei näidata.
   const fates = e.early ? [] : resolveFates(s.flags);
+  const lost = !e.good && days.length > 0;
+  const day = days.length ? retryDay(s, id, days, calm !== undefined) : 0;
   return new Promise((resolve) => {
+    const month = monthHtml(s);
+    const again = (cls: string) => `<button type="button" class="btn ${cls} btn-again">${esc(t('ending.again'))}</button>`;
     const scene = el(`
       <div class="scene ending ${e.good ? 'good' : 'bad'}">
         <div class="ending-box">
-          <div class="ending-kicker">${esc(t('ending.kicker'))}</div>
-          <h1>${esc(e.title)}</h1>
-          <p>${esc(endingText(e, s.flags))}</p>
-          <div class="ending-stats">
-            <div>${t('ending.days', { n: s.day })}</div>
-            <div>${t('ending.patients', { seen: s.stats.seen, correct: s.stats.correct, wrong: s.stats.wrong })}</div>
-            <div>${t('ending.listMoney', { list: s.listSize, money: fmtMoney(s.money) })}</div>
-            <div>${t('ending.evidenceAllies', { evidence: s.evidence, allies: s.allies })}</div>
+          <div class="ending-scroll">
+            <section class="end-card end-story">
+              <div class="ending-kicker">${esc(t('ending.kicker'))}</div>
+              <h1>${esc(e.title)}</h1>
+              <p>${esc(endingText(e, s.flags))}</p>
+              <div class="ending-stats">
+                <div>${t('ending.days', { n: s.day })}</div>
+                <div>${t('ending.patients', { seen: s.stats.seen, correct: s.stats.correct, wrong: s.stats.wrong })}</div>
+                <div>${t('ending.listMoney', { list: s.listSize, money: fmtMoney(s.money) })}</div>
+                <div>${t('ending.evidenceAllies', { evidence: s.evidence, allies: s.allies })}</div>
+              </div>
+              ${found && (found.ending || found.fates || found.doctors) ? `<p class="ending-new">${esc(foundLine(found))}</p>` : ''}
+            </section>
+            ${month ? `<section class="end-card end-month">${month}</section>` : ''}
+            ${fates.length ? `<section class="end-card end-fates"><h2 class="fates-title">${esc(t('ending.fatesTitle'))}</h2>
+            <div class="fates${fates.length === 1 ? ' single' : ''}">
+              <div class="fates-track" tabindex="0" role="group" aria-label="${esc(t('ending.fatesTitle'))}">${fates
+                .map(
+                  ({ fate, outcome }) => `<div class="fate fate-${outcome.tone}"><div class="fate-face">${patientSvg(FAMILY_LOOKS[fate.id]?.(s.doctor) ?? fate.look)}</div><div><b>${esc(fate.who)}</b><p>${esc(outcome.text)}</p></div></div>`,
+                )
+                .join('')}</div>
+              ${fates.length > 1 ? `<div class="fates-nav">
+                <button type="button" class="btn fates-arrow fates-prev" aria-label="${esc(t('ending.fatePrev'))}">‹</button>
+                <div class="fates-mid"><div class="fates-dots">${fates.map(({ outcome }) => `<i class="${outcome.tone}"></i>`).join('')}</div><div class="fates-count" aria-live="polite"></div></div>
+                <button type="button" class="btn fates-arrow fates-next" aria-label="${esc(t('ending.fateNext'))}">›</button>
+              </div>` : ''}
+            </div></section>` : ''}
+            <section class="end-card end-next">
+              <h2>${esc(t('ending.nextTitle'))}</h2>
+              <div class="end-btns">
+                ${lost ? again('') : days.length ? `<button type="button" class="btn btn-retry" aria-haspopup="dialog">${esc(t('ending.earlier'))}</button>` : ''}
+                <button type="button" class="btn btn-film">${esc(t('endfilm.replay'))}</button>
+              </div>
+              <p class="ending-help">${esc(t('mh.endingHelp'))} <a href="https://peaasi.ee/" target="_blank" rel="noopener noreferrer">peaasi.ee</a></p>
+            </section>
           </div>
-          ${found && (found.ending || found.fates || found.doctors) ? `<p class="ending-new">${esc(foundLine(found))}</p>` : ''}
-          ${monthHtml(s)}
-          ${fates.length ? `<h2 class="fates-title">${esc(t('ending.fatesTitle'))}</h2>
-          <div class="fates${fates.length === 1 ? ' single' : ''}">
-            <div class="fates-track" tabindex="0" role="group" aria-label="${esc(t('ending.fatesTitle'))}">${fates
-              .map(
-                ({ fate, outcome }) => `<div class="fate fate-${outcome.tone}"><div class="fate-face">${patientSvg(FAMILY_LOOKS[fate.id]?.(s.doctor) ?? fate.look)}</div><div><b>${esc(fate.who)}</b><p>${esc(outcome.text)}</p></div></div>`,
-              )
-              .join('')}</div>
-            ${fates.length > 1 ? `<div class="fates-nav">
-              <button type="button" class="btn fates-arrow fates-prev" aria-label="${esc(t('ending.fatePrev'))}">‹</button>
-              <div class="fates-mid"><div class="fates-dots">${fates.map(({ outcome }) => `<i class="${outcome.tone}"></i>`).join('')}</div><div class="fates-count" aria-live="polite"></div></div>
-              <button type="button" class="btn fates-arrow fates-next" aria-label="${esc(t('ending.fateNext'))}">›</button>
-            </div>` : ''}
-          </div>` : ''}
-          ${days.length ? `<div class="ending-resume"><h2>${esc(t('ending.resumeTitle'))}</h2><p>${esc(t('ending.resumeHint'))}</p>${
-            calm !== undefined
-              ? `<div class="resume-calm"><b>${esc(t('ending.calmTitle'))}</b><p>${esc(t('ending.calmText', { n: calm }))}</p><label class="resume-calm-pick"><input type="checkbox" checked> ${esc(t('ending.calmPick'))}</label></div>`
-              : ''
-          }<div class="resume-days">${days.map((d) => `<button class="btn resume-day" data-day="${d}">${esc(t('ending.resumeDay', { n: d }))}</button>`).join('')}</div></div>` : ''}
-          <button class="btn btn-big btn-again">${esc(t('ending.again'))}</button>
-          <div><button type="button" class="btn btn-small btn-film">${esc(t('endfilm.replay'))}</button></div>
-          <p class="ending-help">${esc(t('mh.endingHelp'))} <a href="https://peaasi.ee/" target="_blank" rel="noopener noreferrer">peaasi.ee</a></p>
+          <div class="ending-foot">${lost ? `<button type="button" class="btn btn-big btn-retry end-main" aria-haspopup="dialog">${esc(t('ending.retry', { n: day }))}</button>` : again('btn-big end-main')}</div>
         </div>
       </div>`);
     root.appendChild(scene);
+    // Graafikud enne lehtedeks jagamist: tühjad joonised oleksid kõrgemad ja lehe tekst ei kasvaks.
     wireMonth(scene, s);
+    if (isMobile()) pager(scene, [...scene.querySelectorAll<HTMLElement>('.end-card')], scene.querySelector<HTMLButtonElement>('.end-main')!, null, lost);
+    else growCard(scene, scene.querySelector<HTMLElement>('.ending-box')!, 0.96);
     swipeFates(scene);
-    growCard(scene, scene.querySelector<HTMLElement>('.ending-box')!, 0.96);
-    scene.querySelector('.btn-film')!.addEventListener('click', () => void runEndingFilm(root, id, s.flags));
-    scene.querySelector('.btn-again')!.addEventListener('click', () => {
+    const leave = (choice: EndingChoice) => {
       scene.remove();
-      resolve(undefined);
-    });
-    scene.querySelectorAll<HTMLButtonElement>('.resume-day').forEach((b) =>
-      b.addEventListener('click', () => {
-        const pick = scene.querySelector<HTMLInputElement>('.resume-calm-pick input');
-        scene.remove();
-        resolve({ day: Number(b.dataset.day), calm: !!pick?.checked });
-      }),
-    );
+      resolve(choice);
+    };
+    scene.querySelector('.btn-film')!.addEventListener('click', () => void runEndingFilm(root, id, s.flags));
+    // Topeltklõpsu teine klõps (filmi lõpunupu või „Edasi" järelt) ei tohi lõpuekraani sulgeda.
+    scene.querySelector('.btn-again')!.addEventListener('click', (ev) => (ev as MouseEvent).detail > 1 || leave(undefined));
+    scene.querySelector('.btn-retry')?.addEventListener('click', () => openRetry(scene, days, day, calm, leave));
   });
 }

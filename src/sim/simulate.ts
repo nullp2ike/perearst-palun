@@ -333,8 +333,8 @@ export function remainingCalls(ses: DaySession, onEvents: (e: SessionEvent[]) =>
   }
 }
 
-export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean; days?: number; difficulty?: Difficulty; doctor?: DoctorId } = {}): GameRun {
-  const start = newGame(seed);
+export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean; days?: number; difficulty?: Difficulty; doctor?: DoctorId; from?: GameState } = {}): GameRun {
+  const start = opts.from ? structuredClone(opts.from) : newGame(seed);
   const s: GameState = { ...(opts.doctor ? withDoctor(start, opts.doctor) : start), ...(opts.difficulty ? { difficulty: opts.difficulty } : {}) };
   const r = rng(seed);
   const days: DayStats[] = [];
@@ -345,7 +345,8 @@ export function simulate(st: Strategy, seed = 1, opts: { audits?: boolean; days?
     return checkEnding(s);
   };
   let ending: string | undefined;
-  for (let i = 0; i < (opts.days ?? DAYS.length) && !ending; i++) {
+  // `from`: jätkab selle hommiku seisust (nagu lõpuekraani „Proovi uuesti").
+  for (let i = opts.from ? opts.from.day - 1 : 0; i < (opts.days ?? DAYS.length) && !ending; i++) {
     s.day = i + 1;
     // Audit tuleb hommikul enne tööpäeva.
     if (i > 0 && (ending = audit())) break;

@@ -70,7 +70,8 @@ describe('mängu lõpp päris põhitsüklis', () => {
   it('valitud rahulik tempo jääb kehtima ka varasema päeva hommikus', async () => {
     saveSnapshot(at(3));
     await resume(at(5, { shownEnding: 'pankrot', difficulty: 'rahulik' }));
-    click('.resume-day');
+    click('.btn-retry');
+    click('.btn-resume-go');
     await vi.waitFor(() => expect(load()?.day).toBe(3));
     expect(load()!.difficulty).toBe('rahulik');
   });
