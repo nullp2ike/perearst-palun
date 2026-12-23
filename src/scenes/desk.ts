@@ -1089,7 +1089,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         return;
       }
       const idDoc = current.documents.find((d) => d.kind === 'id');
-      const code = current.dlSubject ? `${current.dlSubject.code} (${current.dlSubject.name})` : (idDoc?.fields.find((f) => f.fact === 'id.kood')?.value ?? '—');
+      const code = current.dlSubject ? `${current.dlSubject.code} (${current.dlSubject.name})` : (idDoc?.fields.find((f) => f.fact === 'id.kood')?.value ?? '–');
       const entries = current.digilugu ?? [];
       if (dlToggle) {
         dlToggle.classList.remove('ping');
@@ -1118,7 +1118,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         entries.length
           ? entries
               .map((e) => {
-                const txt = `${fmtDate(e.date)} — ${e.text}`;
+                const txt = t('desk.dlRow', { date: fmtDate(e.date), text: e.text });
                 return `<div class="dl-row">${e.fact ? `<span class="fact" data-fact="${e.fact}" data-label="${esc(txt)}">${esc(txt)}</span>` : esc(txt)}</div>`;
               })
               .join('')

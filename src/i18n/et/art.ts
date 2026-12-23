@@ -16,7 +16,7 @@ export const art = {
   'art.licence': 'TEGEVUSLUBA',
   'art.suspended': 'PEATATUD',
   'art.audit': 'AUDIT',
-  'art.headlineSafe': 'VÄIKEPRAKSISED — KAS TÕESTI OHUTUD?',
+  'art.headlineSafe': 'VÄIKEPRAKSISED – KAS TÕESTI OHUTUD?',
   'art.headlineBribe': 'PEREARST VÕTTIS ALTKÄEMAKSU',
   'art.note': 'Sa hoolid kõigist peale meie.',
   'art.closed': 'SULETUD',

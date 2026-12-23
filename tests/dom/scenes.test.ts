@@ -373,7 +373,7 @@ describe('õhtustseen', () => {
       const a = DAYS[3].resistance!.find((x) => x.id === b.dataset.a)!;
       expect(!!b.querySelector('.ra-hearing'), a.id).toBe(countsAtHearing(a));
     }
-    expect($('.aw-hint')!.textContent).toContain('🏛 märgiga tegevused loevad Riigikogu kuulamisel.');
+    expect($('.aw-hint')!.textContent).toContain('🏛 märgiga tegevused loevad Riigikogu avalikul istungil.');
     expect($('.aw-outlook')).toBeNull();
     // Vahekokkuvõtte õhtul räägib Maie; ilma liitlaste ja tõenditeta on seis kaugel.
     root.innerHTML = '';
@@ -449,7 +449,7 @@ describe('õhtustseen', () => {
     runEvening(root, last, DAYS[29], r);
     expect($('.aw-rest')).toBeNull();
     expect($('.aw-free')).toBeNull();
-    expect(auditHelp()).toContain('võtab sinult kuulamisel hääli');
+    expect(auditHelp()).toContain('võtab sinult avalikul istungil hääli');
   });
 
   it('vastu võetud kink on õhtul oma kaardil koos mõjuga', () => {
@@ -649,7 +649,7 @@ describe('kuulamise reeglid', () => {
     expect(card.querySelector('.hr-have')!.textContent).toBe(`Väiteid: ${ses.claims.length} · Tõendeid: ${ses.evidence.length} · Tunnistajaid: ${ses.availableWitnesses().length}`);
     // Ükski {muutuja} ei jäänud asendamata.
     expect(text).not.toMatch(/[{}]/);
-    expect($('.hr-start')!.textContent).toBe('Alusta kuulamist');
+    expect($('.hr-start')!.textContent).toBe('Alusta istungit');
   });
 
   it('reeglid on kolmel lehel; alustamisnupp tuleb esimesel korral alles viimasel lehel', () => {
@@ -687,7 +687,7 @@ describe('kuulamise reeglid', () => {
     // Teine klõps ei ava teist kaarti.
     $<HTMLButtonElement>('.hr-help')!.click();
     expect(root.querySelectorAll('.hr-intro').length).toBe(1);
-    expect($('.hr-intro .hr-start')!.textContent).toBe('Tagasi kuulamisele');
+    expect($('.hr-intro .hr-start')!.textContent).toBe('Tagasi istungile');
     // Uuesti avades saab kohe tagasi, ilma lehti läbi käimata.
     expect($('.hr-intro .hr-start')!.classList.contains('hidden')).toBe(false);
     expect($('.hr-intro .hr-rules')).not.toBeNull();

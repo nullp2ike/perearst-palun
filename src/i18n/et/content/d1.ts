@@ -71,7 +71,7 @@ export const d1 = {
   'd1.malle.followUps.2.question': 'Kas te olete kindel, et see pole lihtsalt laiskus?',
   'd1.malle.followUps.2.answer': 'Kuidas palun?! Ma pole kaksteist aastat ühtegi päeva puudunud. Ma räägin sellest naabritele.',
   'd1.toomas.followUps.0.question': 'Mis tööd te teete?',
-  'd1.toomas.followUps.0.answer': 'Rekkajuht. Sellise kõhuga rooli ei istu — kahekümne tonniga ei saa niisama tee äärde põigata, kui häda peale tuleb.',
+  'd1.toomas.followUps.0.answer': 'Rekkajuht. Sellise kõhuga rooli ei istu – kahekümne tonniga ei saa niisama tee äärde põigata, kui häda peale tuleb.',
   'd1.toomas.followUps.1.question': 'Mida te eile sõite?',
   'd1.toomas.followUps.1.answer': 'Tankla pirukat. Kaks. Võib-olla kolm.',
   'd1.toomas.followUps.2.question': 'Kas te tohite üldse kõhulahtisusega rooli istuda?',

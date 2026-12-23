@@ -58,7 +58,7 @@ export const et = {
   'jaanus.d4_b.doc3_extra1_label': 'Teema',
   'jaanus.d4_b.doc3_extra1_value': 'Perearstide retseptide suunamine',
   'jaanus.d4_b.doc3_extra2_label': 'Sisu',
-  'jaanus.d4_b.doc3_extra2_value': 'Partnerarstid suunavad patsiendid MegaApteeki — boonus 2 € retsepti kohta',
+  'jaanus.d4_b.doc3_extra2_value': 'Partnerarstid suunavad patsiendid MegaApteeki – boonus 2 € retsepti kohta',
   'jaanus.d4_b.doc3_extra3_label': 'Eesmärk',
   'jaanus.d4_b.doc3_extra3_value': 'Pärast omandipiirangu kaotamist 100% suunamine',
   'jaanus.d4_b.doc3_extra4_label': 'Konfidentsiaalne',

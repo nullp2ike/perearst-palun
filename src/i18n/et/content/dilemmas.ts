@@ -129,7 +129,7 @@ export const dilemmas = {
   'resident.tagasi.d25-raissa.vale': 'Poiss tõlkis kõik ära: natuke köha, muu on enam-vähem korras. Siirup, ja ta jõuab trenni ka.',
   'resident.tagasi.d25-evely.oige': 'Läks paremaks ja siis palju hullemaks, palavik on kõrge ja üks põsk valutab. See ei ole enam tavaline nohu.',
   'resident.tagasi.d25-evely.vale': 'Nohu. Nohule antibiootikumi ei anna. See on mul kaustikus suurte tähtedega.',
-  'resident.tagasi.d25-olavi.oige': 'Küsisin suitsetamise ja trepi kohta ja ta jäi vastates hinge tõmbama. Siirup seda ei ravi. Tal on vaja puhumiskatset.',
+  'resident.tagasi.d25-olavi.oige': 'Küsisin suitsetamise ja trepi kohta ja ta jäi vastates hinge tõmbama. Siirup seda ei ravi. Tal on vaja spirograafiat.',
   'resident.tagasi.d25-olavi.vale': 'Palavikku pole, kopsupõletikku ka mitte. Siirup on magus ja ohutu. Eelmine arst andis alati.',
   'resident.tagasi.alt25-anette.oige': 'Teise nimistu patsient, aga kõht on lahti üheksandat päeva: see on äge. Enne rohtu tahan teada, mis bakter seal elab.',
   'resident.tagasi.alt25-anette.vale': 'Joob, palavikku pole, rõhk on korras. Loperamiidi saab isegi reisile kaasa. Mis siin uurida?',

@@ -15,6 +15,12 @@ describe('i18n', () => {
     for (const [k, v] of Object.entries(et)) expect(v.trim(), k).not.toBe('');
   });
 
+  it('eesti keeles on lühike mõttekriips (vene repliikides jääb pikk) ja Riigikogu üritus on avalik istung', () => {
+    const texts = Object.entries(et).filter(([, v]) => !/[\u0400-\u04ff]/.test(v));
+    expect(texts.filter(([, v]) => v.includes('—')).map(([k]) => k)).toEqual([]);
+    expect(texts.filter(([, v]) => /(?<!üle)kuulami[ns]/i.test(v)).map(([k]) => k)).toEqual([]);
+  });
+
   it('teistes keeltes pole tundmatuid võtmeid', () => {
     for (const [code, { dict }] of Object.entries(LOCALES))
       for (const k of Object.keys(dict)) expect(k in et, `${code}: ${k}`).toBe(true);

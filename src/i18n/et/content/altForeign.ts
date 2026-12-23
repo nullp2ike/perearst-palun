@@ -269,7 +269,7 @@ export const altForeign = {
   'a30.halyna.followUps.2.question': 'Kus te koristate?',
   'a30.halyna.followUps.2.answer': 'У школі, в офісі й у МегаКлініці. Там багато плакатів про здоровий сон.',
   'a30.halyna.followUps.2.translation': 'Koolis, kontoris ja MegaKliinikus. Seal on palju plakateid tervislikust unest.',
-  'a30.halyna.wrongReason': 'EEK-2 depressiooni ja kurnatuse skoor on üle 12 — leht oli õigustatud.',
+  'a30.halyna.wrongReason': 'EEK-2 depressiooni ja kurnatuse skoor on üle 12 – leht oli õigustatud.',
   'a30.halyna.reply.kinnita': 'Дякую. І удачі вам сьогодні.',
   'a30.halyna.replyTranslation.kinnita': 'Aitäh. Ja edu teile täna.',
   'a30.halyna.reply.keeldu': 'Добре. Тоді на роботу. На третю.',

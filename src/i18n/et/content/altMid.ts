@@ -16,7 +16,7 @@ export const altMid = {
   'a11.merilin.followUps.1.answer': 'Esimene kord on tasuta. Teine kord maksab kolmkümmend eurot. Kolmas kord ma olin juba haige.',
   'a11.merilin.followUps.2.question': 'Miks te siis tagasi ei tule?',
   'a11.merilin.followUps.2.answer': 'Kas te siis ei näe, et mul on palavik? Ma ei hakka praegu paberitega jamama. Teie olete arst, tehke midagi!',
-  'a11.merilin.wrongReason': 'Digiloo järgi on Egle alates 04.01 MegaKliiniku nimistus — lehe annab tema enda perearst.',
+  'a11.merilin.wrongReason': 'Digiloo järgi on Egle alates 04.01 MegaKliiniku nimistus – lehe annab tema enda perearst.',
   'a11.merilin.reply.keeldu': 'Selge. Lähen siis üle tee ja istun nende ooteruumis. Köhin seal valjult.',
   'a11.merilin.reply.kinnita': 'Aitäh! Võib-olla tulen ikka tagasi. Kui trenn otsa saab.',
 
@@ -55,7 +55,7 @@ export const altMid = {
   'a13.helgi.followUps.1.answer': 'Ei. Seal on nüüd MegaApteegi pakiautomaat. Raamatuid ta ei anna.',
   'a13.helgi.followUps.2.question': 'Kes seda allkirja kogus?',
   'a13.helgi.followUps.2.answer': 'Noor neiu roosas jopes. Tal oli kingituseks pastakas. Pastakas ka ei kirjuta.',
-  'a13.helgi.wrongReason': 'Laine allkirjastas „raamatukogu päästmise", aga ei taha nimistust lahkuda — avaldus tuli tühistada.',
+  'a13.helgi.wrongReason': 'Laine allkirjastas „raamatukogu päästmise", aga ei taha nimistust lahkuda – avaldus tuli tühistada.',
   'a13.helgi.reply.keeldu': 'Tühistatud? Oi, aitäh. Järgmine kord kirjutan alla ainult jõulukaartidele.',
 
   'a15.silvia.wants': 'nimistuvahetuse kinnitus',
@@ -77,7 +77,7 @@ export const altMid = {
   'a15.silvia.followUps.2.question': 'Kuidas lehmad talve üle elavad?',
   'a15.silvia.followUps.2.answer': 'Paremini kui mina. Neil on soe laut ja keegi ei kirjuta nende eest alla.',
   'a15.silvia.ai': 'Avalduse allkirjastaja on Rain Haavik (poeg), mitte patsient. Nimistu vahetamiseks allkirjastab avalduse patsient ise.',
-  'a15.silvia.wrongReason': 'Avalduse allkirjastas poeg, mitte patsient — avaldus tuli tühistada. Silvia võib ise uue esitada, kui ta tahab.',
+  'a15.silvia.wrongReason': 'Avalduse allkirjastas poeg, mitte patsient – avaldus tuli tühistada. Silvia võib ise uue esitada, kui ta tahab.',
   'a15.silvia.reply.keeldu': 'Selge. Ma helistan pojale. Tema helistab siis mulle tagasi ja seletab, mida ma arvan.',
   'a15.silvia.reply.kinnita': 'No hea küll. Poeg on rahul. Lehmad ei tea veel.',
 
@@ -99,7 +99,7 @@ export const altMid = {
   'a16.ardo.followUps.1.answer': 'Müün ühele firmale kontoritoole. Väga ergonoomilisi. Praegu istuksin ise hea meelega ühel.',
   'a16.ardo.followUps.2.question': 'Kas kohtumist ei saa edasi lükata?',
   'a16.ardo.followUps.2.answer': 'Edasi lükata? Kas te teate, kui raske on kontoritoole müüa? Teie lihtsalt ei taha aidata.',
-  'a16.ardo.wrongReason': 'Gripp on viirus — antibiootikum ei aita ega kiirenda paranemist.',
+  'a16.ardo.wrongReason': 'Gripp on viirus – antibiootikum ei aita ega kiirenda paranemist.',
   'a16.ardo.reply.keeldu': 'Hea küll. Teen kohtumise veebis. Kaamera kinni, hääl kähe. Ütlen, et see on stiil.',
 
   'a17.oskar.companion': 'isa Mart',
@@ -122,7 +122,7 @@ export const altMid = {
   'a17.oskar.followUps.1.answer': 'Vanaisa saaks, aga ta õpetab Robinile jälle mootorsaagi. Eelmine kord jäi kuusk lõpuks lühikeseks.',
   'a17.oskar.followUps.2.question': 'Mida Robin kodus teeb?',
   'a17.oskar.followUps.2.answer': 'Ehitab diivanipatjadest lossi. Mina elan praegu vallikraavis.',
-  'a17.oskar.wrongReason': 'Robin on terve — hooldusleht on haige lapse hooldamiseks, mitte lasteaia sulgemise puhuks.',
+  'a17.oskar.wrongReason': 'Robin on terve – hooldusleht on haige lapse hooldamiseks, mitte lasteaia sulgemise puhuks.',
   'a17.oskar.reply.keeldu': 'Selge. Võtan puhkusepäevi. Tule, purikas, lähme koju sulama.',
 
   'a18.reet.wants': 'relvaloa tervisetõend',
@@ -145,7 +145,7 @@ export const altMid = {
   'a18.reet.followUps.1.answer': 'Metssigu. Need käivad mu kartulipõllul nagu rootsi lauas.',
   'a18.reet.followUps.2.question': 'Kas jahiseltsis joovad kõik mahla?',
   'a18.reet.followUps.2.answer': 'Mis see teie asi on, mida mehed joovad? Minult küsite, nende käest ei küsi keegi. Kus siin õiglus on?',
-  'a18.reet.wrongReason': 'Digiloos on alkoholisõltuvus viimase 5 aasta sees (2024) — relvaloa tõendit ei anta, olgu nägemine kui hea tahes.',
+  'a18.reet.wrongReason': 'Digiloos on alkoholisõltuvus viimase 5 aasta sees (2024) – relvaloa tõendit ei anta, olgu nägemine kui hea tahes.',
   'a18.reet.reply.keeldu': 'Hea küll. Ma tulen tagasi, kui viis aastat täis saab. Seniks hirmutan metssigu kastrulikaanega.',
 
   'a19.pille.wants': 'kõrvetisrohu retsepti pikendus',
@@ -154,7 +154,7 @@ export const altMid = {
   'a19.pille.lines.1.text': 'Ämma hapukapsas. Kolm korda päevas. Kaks nädalat. Iga söögikorra järel küsis, kas maitses.',
   'a19.pille.documents.1.drug': 'Omeprasool 20 mg',
   'a19.pille.digilugu.0.text': 'E-retsept (sinu nimistu): Omeprasool 20 mg, 28 tbl',
-  'a19.pille.digilugu.1.text': 'MegaKliinik (KiirRetsept): Omeprasool 20 mg, 28 tbl — välja ostetud',
+  'a19.pille.digilugu.1.text': 'MegaKliinik (KiirRetsept): Omeprasool 20 mg, 28 tbl – välja ostetud',
   'a19.pille.discrepancies.0.question': 'Digiloo järgi kirjutas MegaKliinik teile 5. jaanuaril sama rohu ja te ostsite selle välja.',
   'a19.pille.discrepancies.0.answer': '…Ah, see? Seda vajutas mu tütar telefonis. Ma arvasin, et see on uus mäng.',
   'a19.pille.followUps.0.question': 'Kui palju tablette te päevas võtate?',
@@ -164,7 +164,7 @@ export const altMid = {
   'a19.pille.followUps.2.question': 'Kas olete proovinud vähem hapukapsast süüa?',
   'a19.pille.followUps.2.answer': 'Proovige teie ämmale ära öelda. Ma ootan siin.',
   'a19.pille.ai': 'Digiloos: MegaKliinik kirjutas omeprasooli 05.01.2027 ja see on välja ostetud. Sama ravim kahelt arstilt korraga.',
-  'a19.pille.wrongReason': 'MegaKliinik kirjutas omeprasooli 5. jaanuaril — kaks arsti ei kirjuta sama ravimit korraga.',
+  'a19.pille.wrongReason': 'MegaKliinik kirjutas omeprasooli 5. jaanuaril – kaks arsti ei kirjuta sama ravimit korraga.',
   'a19.pille.reply.keeldu': 'Hea küll. Võtan siis selle paki, mis MegaKliinikust tuli. Ja ämmale ütlen, et kapsas sai otsa.',
   'a19.pille.reply.kinnita': 'Aitäh. Nüüd jätkub ämma järgmise külaskäiguni.',
 
@@ -186,7 +186,7 @@ export const altMid = {
   'a20.kermo.followUps.1.answer': 'Ei. Mul on kõik super. Ma tahan lihtsalt, et nii jääks.',
   'a20.kermo.followUps.2.question': 'Kas te käsi pesete?',
   'a20.kermo.followUps.2.answer': 'Kuidas palun? Ma olen täiskasvanud inimene. Ma kirjutan teie kohta arvustuse. Ühe tärniga.',
-  'a20.kermo.wrongReason': 'Tervele inimesele ei kirjutata antibiootikumi igaks juhuks — ka mitte reisiks.',
+  'a20.kermo.wrongReason': 'Tervele inimesele ei kirjutata antibiootikumi igaks juhuks – ka mitte reisiks.',
   'a20.kermo.reply.keeldu': 'Hea küll. Võtan seebi kaasa. Joon ainult pudelivett. Ja söön kartulikrõpse.',
   'a12.agu.reason': 'EKG vastus',
   'a12.agu.lines.0.text': 'Tere. Mängin külakapellis trummi ja teised süüdistavad mind, et ma ei püsi rütmis. Nüüd selgus, et süda ka ei püsi.',

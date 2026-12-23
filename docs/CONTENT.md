@@ -376,7 +376,7 @@ The campaign ends with a Riigikogu committee hearing on lifting the ownership re
   - Emergencies caught (correct ambulance calls in person, not remote): +1 per 5, at most +3.
   - Prevention (vaccinations and screenings, `addPrevention`): +1 per 5, at most +2.
   - Audit risk: −1 per 25. `tallyVote` returns the lines the vote board shows, and `voteEnding` picks `piirang_jaab`, `piirang_jaab_labipolenud` or `piirang_kaob`.
-- **Evening actions** that win an ally, set a hearing evidence or witness source flag, or set a `VOTE_FLAGS` flag get the "🏛 Kuulamisel loeb" tag automatically (`countsAtHearing`); a new action needs nothing extra.
+- **Evening actions** that win an ally, set a hearing evidence or witness source flag, or set a `VOTE_FLAGS` flag get the "🏛 Istungil loeb" tag automatically (`countsAtHearing`); a new action needs nothing extra.
 - **Kertu's reminder (day 10):** a call with `ifIdle: true` rings only while `hearingIdle` is true: the doctor has not yet picked a single 🏛 evening action. `settleEvening` sets `ohtu_kuulamisele` (`CAMPAIGN_FLAG`) the first time one is picked. Allies and witnesses from phone calls don't count, because the reminder is about the evenings. Nurse Maie's checkpoint summaries (days 12, 19, 25) follow later for everyone.
 - **Evening actions** can require a flag (`ifFlag`) or a number of pieces of evidence (`minEvidence`). For example, sending evidence to Kertu needs her number and at least one piece of evidence.
 - Every evening action has `hours` (0–3) from the evening's free time (4 h, less after overtime). Family outings and Saturday shifts take 2–3, a post, letter or call 1, money-only gestures 0. A day's actions together should take more than 4 hours when the choice matters, so the player has to pick.

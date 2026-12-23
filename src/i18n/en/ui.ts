@@ -197,6 +197,7 @@ export const ui: Record<keyof typeof source, string> = {
   'desk.dlQuery': 'Query: {code}',
   'desk.dlInsured': 'Health insurance: valid',
   'desk.dlUninsured': 'Health insurance: NONE (since {date})',
+  'desk.dlRow': '{date} — {text}',
   'desk.dlEmpty': 'No entries.',
   'desk.dxHead': '{stamp}: choose a diagnosis',
   'desk.dxBack': '← Back',

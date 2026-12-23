@@ -5,9 +5,9 @@ export const et = {
   'audit.kicker': 'Tervisekassa kontroll',
   'audit.title': 'Audiitor on kohal',
   'audit.intro':
-    'Enne esimest patsienti istub su kabinetis hallis kostüümis naine, kaust süles. „Tervisekassa. Teie auditirisk ületas lubatu. Vaatame paar otsust üle — see ei võta kaua." Maie toob talle kohvi, aga suhkrut ei paku.',
+    'Enne esimest patsienti istub su kabinetis hallis kostüümis naine, kaust süles. „Tervisekassa. Teie auditirisk ületas lubatu. Vaatame paar otsust üle – see ei võta kaua." Maie toob talle kohvi, aga suhkrut ei paku.',
   'audit.introAgency':
-    'Enne esimest patsienti istub su kabinetis hallis kostüümis naine, kaust süles. „Tervisekassa. Teie auditirisk ületas lubatu. Vaatame paar otsust üle — see ei võta kaua." Asendusõde ei tea, kas talle peaks kohvi pakkuma.',
+    'Enne esimest patsienti istub su kabinetis hallis kostüümis naine, kaust süles. „Tervisekassa. Teie auditirisk ületas lubatu. Vaatame paar otsust üle – see ei võta kaua." Asendusõde ei tea, kas talle peaks kohvi pakkuma.',
   'audit.interrupted': 'visiit katkes, otsust ei tehtud',
   'audit.falseOwn': '„See on küll selle patsiendi paber, aga see ei põhjenda teie otsust." Kaja paneb kirja raske rikkumise.',
   'audit.inspector': 'Audiitor Kaja Kask',
@@ -33,7 +33,7 @@ export const et = {
   'audit.payback': 'Kingi väärtus {n} € tuleb trahvile lisaks tagasi maksta.',
   'audit.warning': 'Said altkäemaksu eest hoiatuse: järgmine leitud kink on raske rikkumine ({n} punkti).',
   'audit.openBribes': 'Kaja ei jõudnud seekord kõigi kingitusteni. Need jäävad kausta järgmiseks korraks.',
-  'audit.repeat': 'See pole esimene audit — piir on madalam.',
+  'audit.repeat': 'See pole esimene audit – piir on madalam.',
   'audit.riskAfter': 'Auditirisk langeb {n}-ni.',
   'audit.clean': '„Kõik korras. Ma kirjutan, et teil oli lihtsalt raske nädal." Kaja jätab tassi lauale ja lahkub.',
   'audit.withFines': '„Trahvid tulevad e-postiga. Järgmine kord dokumenteerige paremini."',
@@ -41,5 +41,5 @@ export const et = {
   'audit.revokedAgency': '„Ma pean selle edasi saatma. Teie tegevusluba peatatakse uurimise ajaks." Asendusõde vaatab kella.',
   'audit.continue': 'Tööpäeva juurde',
   'audit.revokedContinue': 'Edasi',
-  'audit.none': '„Huvitav — midagi kahtlast ei leia. Võib-olla tuli see risk lihtsalt telefonikõnedest." Kaja lahkub.',
+  'audit.none': '„Huvitav – midagi kahtlast ei leia. Võib-olla tuli see risk lihtsalt telefonikõnedest." Kaja lahkub.',
 };

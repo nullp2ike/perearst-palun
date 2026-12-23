@@ -26,7 +26,7 @@ export const altLate = {
   'a21.annely.followUps.1.answer': 'Ei ja ei. Mul on kaks last ja kass. Kas see ei ole krooniline seisund?',
   'a21.annely.followUps.2.question': 'Kuidas naabrinaisel nüüd läheb?',
   'a21.annely.followUps.2.answer': 'Suurepäraselt. Ta lükkab juba lund. Minu hoovis. Ja vaatab, kas ma tõesti haige olen.',
-  'a21.annely.wrongReason': 'Annely on 41, terve ega ole rase — riskirühma ei kuulu, viirusevastast ravimit ei kirjutata.',
+  'a21.annely.wrongReason': 'Annely on 41, terve ega ole rase – riskirühma ei kuulu, viirusevastast ravimit ei kirjutata.',
   'a21.annely.reply.keeldu': 'Selge. Siis ma laman ja joon teed. Naabrinaine toob kindlasti moosi. Ja õpetussõnu.',
 
   'a22.taavi.wants': 'töövõimetusleht',
@@ -60,7 +60,7 @@ export const altLate = {
   'a23.joosep.followUps.1.answer': 'Ma olen seal külaarst. Ravin haldjaid. Neil on palju lihtsamad reeglid kui teil.',
   'a23.joosep.followUps.2.question': 'Kas te ei saaks mängida õhtuti?',
   'a23.joosep.followUps.2.answer': 'Õhtuti? Õhtuti on teised mängijad. Te ei saa üldse aru, kuidas see maailm töötab.',
-  'a23.joosep.wrongReason': 'Palavik möödas ja näidud normis — haiguslehe pikendust „taastumiseks" ei anta.',
+  'a23.joosep.wrongReason': 'Palavik möödas ja näidud normis – haiguslehe pikendust „taastumiseks" ei anta.',
   'a23.joosep.reply.keeldu': 'Hea küll. Lähen tööle. Haldjad peavad ootama.',
 
   'a24.kart.wants': 'juhi tervisetõend (B)',
@@ -79,7 +79,7 @@ export const altLate = {
   'a24.kart.followUps.1.answer': 'MegaKliiniku. Nad lubasid kingituseks termose. Termos lekib.',
   'a24.kart.followUps.2.question': 'Kuhu te autoga sõidate?',
   'a24.kart.followUps.2.answer': 'Tööle Tartusse. Ja nädalavahetuseti vanaemale, kes ütleb, et ma olen liiga kõhn.',
-  'a24.kart.wrongReason': 'Getter on MegaKliiniku nimistus ja ägedat haigust tal ei ole — tõend on tema perearsti töö.',
+  'a24.kart.wrongReason': 'Getter on MegaKliiniku nimistus ja ägedat haigust tal ei ole – tõend on tema perearsti töö.',
   'a24.kart.reply.keeldu': 'Selge. Siis ootan märtsini. Termosega.',
 
   'a25.oliver.wants': 'töövõimetusleht',
@@ -92,10 +92,10 @@ export const altLate = {
   'a25.oliver.followUps.0.question': 'Kas hingata on raske või rinnus valutab?',
   'a25.oliver.followUps.0.answer': 'Ei. Ainult kõik muu valutab. Ja hing, kui ma reklaami meenutan.',
   'a25.oliver.followUps.1.question': 'Mis selles reklaamis öeldi?',
-  'a25.oliver.followUps.1.answer': '„MegaKliinik — tervis on lähemal kui arvate." Ma vaatasin ringi. Ei olnud.',
+  'a25.oliver.followUps.1.answer': '„MegaKliinik – tervis on lähemal kui arvate." Ma vaatasin ringi. Ei olnud.',
   'a25.oliver.followUps.2.question': 'Miks te siis MegaKliinikusse läksite?',
   'a25.oliver.followUps.2.answer': 'Kas see on nüüd ülekuulamine? Ma olen haige! Mul on palavik ja teie tahate, et ma oma valikuid põhjendaksin.',
-  'a25.oliver.wrongReason': 'Äge viirusnakkus — teise nimistu patsienti tuleb aidata. Leht oli õigustatud.',
+  'a25.oliver.wrongReason': 'Äge viirusnakkus – teise nimistu patsienti tuleb aidata. Leht oli õigustatud.',
   'a25.oliver.reply.kinnita': 'Aitäh. Te olete päris arst. Ma olin juba unustanud, et selliseid on olemas.',
   'a25.oliver.reply.keeldu': 'Siis lähen koju oma teleka ette. Võib-olla näitab see kunagi arsti.',
 
@@ -136,7 +136,7 @@ export const altLate = {
   'a27.liisa.followUps.1.answer': 'Mannaputru. Seda armastavad kõik peale laste.',
   'a27.liisa.followUps.2.question': 'Kas te käsi pesete?',
   'a27.liisa.followUps.2.answer': 'Ma olen kakskümmend aastat kokk olnud! Kas te arvate, et ma ei tea, mis on seep? Solvav.',
-  'a27.liisa.wrongReason': 'Kõhuviirus viimase 2 nädala jooksul — toidukäitleja tõendit ei anta, eriti veel lasteaia kööki.',
+  'a27.liisa.wrongReason': 'Kõhuviirus viimase 2 nädala jooksul – toidukäitleja tõendit ei anta, eriti veel lasteaia kööki.',
   'a27.liisa.reply.keeldu': 'Hea küll. Tulen järgmisel nädalal tagasi. Lasteaed saab seni kartulisalatit poest.',
 
   'a28.heino.wants': 'valuvaigisti retsept',
@@ -161,7 +161,7 @@ export const altLate = {
   'a28.heino.followUps.2.question': 'Kas äpp küsis, mida te veel võtate?',
   'a28.heino.followUps.2.answer': 'Ei. Ta küsis ainult, kas ma tahan Premium-kontot.',
   'a28.heino.ai': 'Digiloos: zopikloon õhtuti pidevalt. Tramadool koos unerohuga: hingamise pärssimise ja kukkumise oht. (Äpp seda ei näinud: äpp digilugu ei loe.) Valuks sobib paratsetamool.',
-  'a28.heino.wrongReason': 'Valdur võtab unerohtu (zopikloon) — tramadool koos sellega võib pärssida hingamist.',
+  'a28.heino.wrongReason': 'Valdur võtab unerohtu (zopikloon) – tramadool koos sellega võib pärssida hingamist.',
   'a28.heino.reply.keeldu': 'Hea, et te vaatasite. Äpp küsis ainult kaardinumbrit. Proovin siis paratsetamooli. Ja lumelabida panen kuuri.',
 
   'a29.grete.wants': 'saatekiri günekoloogi juurde',
@@ -181,7 +181,7 @@ export const altLate = {
   'a29.grete.followUps.1.answer': 'Ta käis MegaKliinikus. Talle müüdi kontrolli kõrvale vitamiinipakett.',
   'a29.grete.followUps.2.question': 'Kas olete varem günekoloogi juures käinud?',
   'a29.grete.followUps.2.answer': 'Kaks aastat tagasi Tartus. Siis oli kõik korras. Ja ooteruumis oli hea ajakiri.',
-  'a29.grete.wrongReason': 'Günekoloogi juurde ei ole saatekirja vaja — patsient pöördub otse. Asjatu saatekiri võtab järjekorras kellegi koha.',
+  'a29.grete.wrongReason': 'Günekoloogi juurde ei ole saatekirja vaja – patsient pöördub otse. Asjatu saatekiri võtab järjekorras kellegi koha.',
   'a29.grete.reply.keeldu': 'Otse? Ilma saatekirjata? Ma helistan kohe. Ja sõbrannale ka.',
   'a22.endrik.wants': 'D-vitamiin',
   'a22.endrik.drug': 'D-vitamiin 2000 TÜ',

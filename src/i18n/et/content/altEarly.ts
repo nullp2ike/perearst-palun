@@ -14,7 +14,7 @@ export const altEarly = {
   'a2.kaisa.followUps.1.answer': 'Glögi. Kuum jook on ju ravim. Mitu korda päevas.',
   'a2.kaisa.followUps.2.question': 'Kas te tahate lihtsalt puhkust?',
   'a2.kaisa.followUps.2.answer': 'Vau. Ma tulin abi saama ja mind süüdistatakse. Ma kirjutan sellest küla Facebooki-gruppi.',
-  'a2.kaisa.wrongReason': 'Nädalase gripilehega ei lenda keegi järgmisel päeval Lapimaale — jutt ja taotlus ei klappinud ning haigust polnud näha.',
+  'a2.kaisa.wrongReason': 'Nädalase gripilehega ei lenda keegi järgmisel päeval Lapimaale – jutt ja taotlus ei klappinud ning haigust polnud näha.',
   'a2.kaisa.reply.keeldu': 'Hea küll. MegaKliiniku äpp küsib ainult kaardinumbrit. *paneb passi kotti*',
 
   'a3.raigo.wants': 'töövõimetusleht',
@@ -86,7 +86,7 @@ export const altEarly = {
   'a6.evelin.followUps.1.answer': 'Üks päev tainas, üks päev küpsetamine, üks päev glasuur. Kaunistan öösiti.',
   'a6.evelin.followUps.2.question': 'Kas te ise ka piparkooke sööte?',
   'a6.evelin.followUps.2.answer': 'Mina ei söö. Mina loen. Kolmsada. Igal aastal.',
-  'a6.evelin.wrongReason': 'Patsient ütles ise, et köha ega palavikku pole, ja näidud olid normis — piparkoogid ei ole haigus.',
+  'a6.evelin.wrongReason': 'Patsient ütles ise, et köha ega palavikku pole, ja näidud olid normis – piparkoogid ei ole haigus.',
   'a6.evelin.reply.keeldu': 'Selge. Võtan siis puhkusepäeva. Teile toon ka ühe piparkoogi. Katkise.',
   'a6.evelin.reply.kinnita': 'Aitäh! Teile toon terve, südamekujulise.',
 
@@ -108,7 +108,7 @@ export const altEarly = {
   'a7.terje.followUps.1.answer': 'Liiklusmärgid on viimasel ajal udusemad. Ma arvasin, et maanteeamet hoiab värvi pealt kokku.',
   'a7.terje.followUps.2.question': 'Kas te prillidega üldse sõidate?',
   'a7.terje.followUps.2.answer': 'Muidugi! Mis te arvate, et ma olen mingi ohtlik inimene või? Kolmkümmend aastat ilma ühegi kriimuta.',
-  'a7.terje.wrongReason': 'C-kategooria (veoauto) juhil peab nägemine olema vähemalt 0,8 — 0,7 ei piisa.',
+  'a7.terje.wrongReason': 'C-kategooria (veoauto) juhil peab nägemine olema vähemalt 0,8 – 0,7 ei piisa.',
   'a7.terje.reply.keeldu': 'Optiku juurde? …Hea küll. Aga piimale ütlete ise, et ta ootaks.',
 
   'a8.aivo.wants': 'onu vererõhurohu pikendus',
@@ -127,7 +127,7 @@ export const altEarly = {
   'a8.aivo.followUps.1.answer': 'Ta helistab ainult raadiosaatesse. Soovib alati sama laulu.',
   'a8.aivo.followUps.2.question': 'Kas onu üldse teab, et te siin olete?',
   'a8.aivo.followUps.2.answer': 'Ma ei ole mingi varas, kui te seda mõtlete! Räägin küla peal ära, kuidas siin abivalmis sugulasi koheldakse.',
-  'a8.aivo.wrongReason': 'Voldemar Laanevälja digiloos on volitus ainult tütrel — vennapoeg ei saa tema retsepti pikendada.',
+  'a8.aivo.wrongReason': 'Voldemar Laanevälja digiloos on volitus ainult tütrel – vennapoeg ei saa tema retsepti pikendada.',
   'a8.aivo.reply.keeldu': 'Hea küll. Helistan Sirjele Kanaaridele. Küll tal on alles hea meel.',
 
   'a9.kaidi.wants': 'töövõimetusleht (kuni kolmekuningapäevani)',
@@ -144,7 +144,7 @@ export const altEarly = {
   'a9.kaidi.followUps.1.answer': 'Sõin. Siis magasin. Siis sõin magades.',
   'a9.kaidi.followUps.2.question': 'Kas te lihtsalt ei viitsi tööle minna?',
   'a9.kaidi.followUps.2.answer': 'Kuidas te julgete! Ma olen kümme aastat selles nimistus olnud. Kauaks ma siia enam ei jää.',
-  'a9.kaidi.wrongReason': 'Kõik näidud normis — pühadejärgne raskus ei ole haigus.',
+  'a9.kaidi.wrongReason': 'Kõik näidud normis – pühadejärgne raskus ei ole haigus.',
   'a9.kaidi.reply.keeldu': 'Selge. Lähen tööle. Ja ütlen kõigile, et teie pärast.',
 
   'a10.indrek.wants': 'üürniku diagnoos',
@@ -184,7 +184,7 @@ export const altEarly = {
   'a10.arno.wants': 'väljavõte isa haigusloost',
   'a10.arno.lines.0.text': 'Tere. Isa palus oma haigusloo väljavõtte ära tuua. Ise ta ei tule, ta on 85 ja väljas on libe.',
   'a10.arno.lines.1.text': 'Mis seal kirjas peab olema, luges ta mulle telefonis kaks korda ette. Kell kuus hommikul.',
-  'a10.arno.digilugu.0.text': 'Volitus: Arno Lepmets (poeg) — terviseandmed ja retseptid, kehtib kuni 16.02.2028',
+  'a10.arno.digilugu.0.text': 'Volitus: Arno Lepmets (poeg) – terviseandmed ja retseptid, kehtib kuni 16.02.2028',
   'a10.arno.digilugu.1.text': 'Vererõhk 142/80, ramipriil 5 mg',
   'a10.arno.followUps.0.question': 'Kas isa teab, et te siin olete?',
   'a10.arno.followUps.0.answer': 'Teab. Ta istub telefoni kõrval ja ootab, kas ma unustan midagi ära.',
