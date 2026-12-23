@@ -55,7 +55,7 @@ main h2{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:800;letter-sp
 .cell p{padding-right:6px}
 .flag,.tick{border:0;background:none;min-height:44px;width:46px;padding:0;color:var(--soft);display:grid;place-items:center;align-self:start}
 .flag svg,.tick svg{width:20px;height:20px;opacity:.65}
-.flag:hover svg{opacity:1;color:var(--red)}.tick:hover svg{opacity:1;color:var(--good)}
+@media(hover:hover){.flag:hover svg,.tick:hover svg,.pair[aria-pressed=false]:hover svg{opacity:1;color:var(--ink)}}
 .flag:disabled,.tick:disabled{opacity:.35;cursor:default}
 .flag span,.tick span{display:none;border:2.5px solid;border-radius:5px;padding:1px 5px;font-weight:800;font-size:15px;line-height:1.2;transform:rotate(-7deg)}
 .flag span{color:var(--red)}.tick span{color:var(--good)}
@@ -64,7 +64,7 @@ main h2{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:800;letter-sp
 .row.two .cell{grid-column:1/-1}
 .pair{border:0;background:none;min-height:44px;margin-top:-8px;padding:0 13px;display:flex;gap:8px;align-items:center;color:var(--soft);font-size:14px;font-weight:600}
 .pair svg{width:26px;height:20px;opacity:.65}
-.pair:hover svg,.pair[aria-pressed=true] svg{opacity:1}.pair:hover,.pair[aria-pressed=true]{color:var(--good)}
+.pair[aria-pressed=true] svg{opacity:1}.pair[aria-pressed=true]{color:var(--good)}
 .pair[aria-pressed=true] svg{stroke-width:3.2}
 .pair:disabled{opacity:.35;cursor:default}
 .edit{grid-column:1/-1;padding:0 8px 10px 0;display:grid;gap:8px}
