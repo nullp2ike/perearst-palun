@@ -526,7 +526,7 @@ export class DaySession {
    * Maie annab ootesaalis istujale uue aja järgmiseks tööpäevaks. Ägeda murega patsiendi ära saatmine on rikkumine:
    * trahv ja ta läheb mujale.
    */
-  reschedule(index: number): { patient: PatientCase; citation?: Citation; left?: boolean } | undefined {
+  reschedule(index: number): { patient: PatientCase; citation?: Citation; left?: boolean; later?: true } | undefined {
     if (!this.canReschedule) return undefined;
     const p = this.queue[index];
     if (!p) return undefined;
@@ -534,8 +534,9 @@ export class DaySession {
     this.spend(this.rescheduleCost);
     if (this.extras.has(p.id)) {
       this.result.sameDayLeft = (this.result.sameDayLeft ?? 0) + 1;
-      this.result.log.push(t('reschedule.log', { name: p.name }));
-      return { patient: p };
+      // Täna polnud talle midagi lubatud ja homme ta ei tule: „järgmiseks tööpäevaks" oleks vale.
+      this.result.log.push(t('sameDay.movedLog', { name: p.name }));
+      return { patient: p, later: true };
     }
     if (this.isAcute(p)) {
       this.result.unseen++;
@@ -1223,10 +1224,7 @@ export class DaySession {
     // Ootesaalis jäid ka need ilma ajata tulijad, kelle kohta arst ei jõudnud otsustada.
     // Vabale ajale kutsutud said aja ainult siis, kui see vabaneb: kes täna ei jõudnud, saab Maielt aja hiljemaks.
     const extras = this.queue.filter((p) => this.extras.has(p.id));
-    if (extras.length) {
-      this.result.sameDayLeft = (this.result.sameDayLeft ?? 0) + extras.length;
-      this.result.log.push(t('sameDay.leftLog', { n: extras.length }));
-    }
+    if (extras.length) this.result.sameDayLeft = (this.result.sameDayLeft ?? 0) + extras.length;
     const left = [...this.queue.filter((p) => !this.extras.has(p.id)), ...this.waitingWalkIns];
     this.queue.length = 0;
     this.waitingWalkIns.length = 0;
@@ -1242,7 +1240,10 @@ export class DaySession {
     for (const p of left) if (!acute.includes(p)) this.postpone(p);
     if (this.result.rebooked > before) this.result.log.push(t('reschedule.closingLog', { n: this.result.rebooked - before }));
     const fitted = (this.result.sameDay ?? 0) - (this.result.sameDayLeft ?? 0);
-    if (fitted > 0) this.result.log.push(t('sameDay.log', { n: fitted }));
+    // Üks lause: „olid graafikust ees" ja „kõiki vastu võtta ei jõudnud" eraldi ridadel räägiksid teineteisele vastu.
+    if (fitted > 0 && extras.length) this.result.log.push(t('sameDay.mixedLog', { n: fitted + extras.length, seen: fitted }));
+    else if (fitted > 0) this.result.log.push(t('sameDay.log', { n: fitted }));
+    else if (extras.length) this.result.log.push(t('sameDay.leftLog', { n: extras.length }));
     if (this.result.answeredRight) this.result.log.push(t('inbox.answeredLog', { n: this.result.answeredRight, list: this.result.answeredRight * ANSWERED_REWARD }));
     this.closeInbox();
     this.closeTwist();

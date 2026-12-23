@@ -251,7 +251,7 @@ The booked queue is sized for a careful doctor. A quick one used to finish day 1
   - `maieta` (`p.`, Maie sick or gone): three in five are ordinary colds who ask where she is.
 - **Names** come from `FILLER_NAMES` (as many women as men): first names and surnames used nowhere else in the content (`tests/sameDay.test.ts` checks). Within a game nobody comes twice, and a first name doesn't repeat until all have been used.
 - **Faces and voices** are random: paleness doesn't depend on being ill, and the mood is the default, so neither gives away the check. Follow-up questions follow from what they said and rotate, so the helpful one isn't always first.
-- **Left waiting** at the end of the day: Maie finds them a later time, with no citation, no rebooking and no list loss (they were never promised today). Rescheduling one from the waiting room is also free.
+- **Left waiting** at the end of the day: Maie finds them a later time, with no citation, no rebooking and no list loss (they were never promised today). Rescheduling one from the waiting room is also free. The evening sums up the callers in one line (seen, left waiting, or both), so the log never says "ahead of schedule" and "couldn't be seen" side by side.
 - The id (`vaba-<day>-<key>`) rebuilds the same person, so `findCase` and the audit find them. Adding a text variant: add the key in both languages and raise the count in `FILLER_VARIANTS`; the test fails if a key is never used. The layout check walks the longest variant of each opening line on day 22 (`fillerSamples`).
 
 ## Money: no visit fees

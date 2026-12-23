@@ -742,7 +742,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
             const r = ses.reschedule(Number(b.dataset.i));
             if (!r) return;
             if (r.citation) citation(r.citation);
-            else say(maieLeft ? 'süsteem' : 'maie', t(r.left ? 'reschedule.leftDone' : 'reschedule.done', { name: r.patient.name }));
+            else say(maieLeft ? 'süsteem' : 'maie', t(r.left ? 'reschedule.leftDone' : r.later ? 'sameDay.moved' : 'reschedule.done', { name: r.patient.name }));
             render();
             hud();
           }),

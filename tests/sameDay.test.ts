@@ -5,6 +5,7 @@ import { DAYS, findCase } from '../src/content/days';
 import { NURSE_FROM_DAY } from '../src/content/nurse';
 import { FILLER_NAMES, FILLER_PREFIX, fillerCase, fillerKey, LETTER_FROM_DAY, type FillerMode } from '../src/content/sameDay';
 import type { PatientCase } from '../src/content/types';
+import { t } from '../src/i18n';
 import { et } from '../src/i18n/et';
 import { allCases } from '../src/rules/alternates';
 import { evaluate } from '../src/rules/evaluate';
@@ -182,6 +183,47 @@ describe('vabale ajale tulijad: reeglid', () => {
     expect(r.sameDayLeft).toBeGreaterThan(0);
     expect(s2.rebooked.filter((b) => b.caseId.startsWith(FILLER_PREFIX))).toEqual([]);
     expect(ses.finish().citations).toEqual([]);
+    expect(s.rebooked).toEqual([]);
+  });
+
+  it('õhtul on vabale ajale kutsutute kohta üks rida: kõik nähtud, keegi ei mahtunud või mõlemad', () => {
+    // `see`: mitu kutsutut arst vastu võtab, enne kui kell nelja jõuab.
+    const evening = (see: number) => {
+      const s = newGame(1);
+      const ses = new DaySession(s, DAYS[0]);
+      let invited = 0;
+      for (let seen = 0, guard = 0; guard < 40; guard++) {
+        // Teist korda ei kutsuta: loeb ainult esimene kutse.
+        if (!invited) invited = ses.offerFreeSlot().length;
+        if (!ses.queue.length || (ses.isSameDay(ses.queue[0]) && seen++ >= see)) break;
+        if (ses.takeNoShow()) continue;
+        const { patient } = ses.next()!;
+        ses.advance(20);
+        ses.decide(patient.correct[0]);
+      }
+      const { log } = ses.finish();
+      return { invited, lines: log.filter((l) => [/graafikust ees/, /ei mahtunud/].some((x) => x.test(l))) };
+    };
+    const { invited, lines: none } = evening(0);
+    expect(invited).toBeGreaterThan(1);
+    expect(none).toEqual([t('sameDay.leftLog', { n: invited })]);
+    expect(evening(1).lines).toEqual([t('sameDay.mixedLog', { n: invited, seen: 1 })]);
+    expect(evening(invited).lines).toEqual([t('sameDay.log', { n: invited })]);
+  });
+
+  it('ootesaalist ära saadetud kutsutu kohta ei lubata, et ta tuleb järgmisel tööpäeval', () => {
+    const s = Object.assign(newGame(1), { day: 8 });
+    const ses = new DaySession(s, { ...DAYS[7], patients: DAYS[7].patients.slice(0, 1).map((p) => ({ ...p, walkIn: undefined, remote: undefined })), alternates: [], calls: [] });
+    while (ses.queue.length && !ses.isSameDay(ses.queue[0])) {
+      if (ses.takeNoShow()) continue;
+      ses.next();
+      ses.advance(10);
+      ses.decide('keeldu');
+      ses.offerFreeSlot();
+    }
+    const r = ses.reschedule(0)!;
+    expect(r).toMatchObject({ later: true });
+    expect(ses.result.log).toContain(t('sameDay.movedLog', { name: r.patient.name }));
     expect(s.rebooked).toEqual([]);
   });
 
