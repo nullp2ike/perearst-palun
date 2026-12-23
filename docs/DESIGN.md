@@ -82,7 +82,7 @@ The doctor can get closer to Maie by having coffee with her, remembering what sh
 The evening has one card, „Investeeri praksisesse". It lists all four purchases, also those the player can't afford yet, so there is something to save for. One purchase an evening, each with a lasting benefit and a lasting cost (see CONTENT.md). It makes money a choice instead of a score.
 
 ## Meta-game: GP resistance (evening board)
-The evening card is called **Pärast tööd**. Leaving at 16:00 gives 4 free hours; every started hour of overtime takes one away (minimum 1), and the evening clinic takes 2 on Tuesdays and Thursdays. Each action costs 0–3 hours, so you cannot do everything: choose between the fight, the family and rest. Unused hours lower burnout.
+The evening card is called **Pärast tööd**. Leaving at 16:00 gives 4 free hours; every started hour of overtime takes one away (minimum 1; the first 5 minutes don't count), and the evening clinic takes 2 on Tuesdays and Thursdays (you leave work at 20:00). Each action costs 0–3 hours. When not everything fits, you choose between the fight, the family and rest. Unused hours lower burnout.
 - **Allies network**: call other independent GPs; each one needs a favor (cover a shift → burnout).
 - **Evidence file**: patient documents from chain clinics (upsold tests, prescriptions steered to the chain's pharmacy). They are kept in a folder.
 - **Protecting the list**: a trust indicator for each patient segment.

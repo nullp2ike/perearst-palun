@@ -164,7 +164,7 @@ export const d25: Record<keyof typeof source, string> = {
   'd25.calls.0.options.1.label': 'Don’t come. You have your own life. The evidence speaks for itself.',
   'd25.calls.0.options.1.reply': 'Thank you. I don’t know if this is relief or shame. Both, probably.',
   'd25.calls.0.ignore.note': 'Triin called twice. Message: “A journalist asked if I’m coming to the hearing. I don’t know what to do.”',
-  'd25.resistance.kaust.label': 'Spend the weekend sorting out the evidence folder for the hearing',
+  'd25.resistance.kaust.label': 'Sort out the evidence folder for the hearing',
   'd25.resistance.kaust.desc': 'You copy, number, and write one sentence on every page. Mia helps with stickers. Some of the stickers are unicorns.',
   'd25.resistance.saun.label': 'Go to the sauna with the family',
   'd25.resistance.saun.desc': 'For the first time this January, you don’t think about flu. For two hours. Then someone coughs in the changing room.',

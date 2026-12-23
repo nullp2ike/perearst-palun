@@ -6,20 +6,21 @@ import { familySvg } from '../art/family';
 import { childLook, doctorInfo, doctorLook, partnerLook } from '../content/doctor';
 import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
 import { promiseRule } from '../content/promises';
-import { promisePending } from '../rules/promises';
-import { actionsCost, actionsHours, closingBalance, eveningHours, isPaid, ledger, restFrom, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
+import { freeHourPromises, promisePending } from '../rules/promises';
+import { actionsCost, actionsHours, closingBalance, eveningHours, eveningPlan, isPaid, ledger, realEffect, restFrom, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
 import type { DayResult, Gift } from '../rules/session';
 import { giftArt } from '../art/gifts';
 import { sfx } from '../audio';
 import type { GameState } from '../state/gameState';
 import { el, esc, fmtClock, fmtMoney, growCard, isMobile, modal, pager, sourceLink as link } from '../ui';
 import { getLocale, t } from '../i18n';
-import { canInvest, INVESTMENTS, investmentList, owned, type InvestmentId } from '../rules/investments';
+import { canInvest, INVESTMENTS, investmentList, investmentOffers, owned, type InvestmentId } from '../rules/investments';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
 import { linksForTopics, REAL_LIFE, type RealLink } from '../content/realLife';
 import { countsAtHearing, hearingOutlook } from '../rules/forecast';
 import { maieLeft } from '../rules/maie';
+import { perksOf } from '../rules/doctors';
 
 /** Vea all: päris juhised samal teemal. */
 const linkRow = (links: RealLink[]) => (links.length ? `<div class="lc-links">📘 ${esc(t('evening.realFor'))} ${links.map(link).join(' · ')}</div>` : '');
@@ -41,13 +42,15 @@ const signed = (n: number) => (n > 0 ? `+${n}` : `−${-n}`);
 
 /** Mida tegevus näitajatele teeb (lugu edasi viivad lipud jäävad varjatuks). */
 const FX = { allies: 'evening.fx.allies', evidence: 'evening.fx.evidence', listSize: 'evening.fx.listSize', burnout: 'evening.fx.burnout', auditRisk: 'evening.fx.auditRisk' } as const;
+/** Mida kaart õhtu kohta ütleb (`eveningPlan`); lubatud asja puhul räägib selle eest lubaduse rida. */
+const PLAN = { some: 'evening.chooseHint', all: 'evening.chooseAny', tooShort: 'evening.tooShort', invest: 'evening.onlyInvest', none: 'evening.noActions', promised: undefined } as const;
 function actionTags(a: ResistanceAction, s: GameState): string {
   const tags = [`<span class="ra-tag ra-time">${esc(a.hours ? t('evening.hoursTag', { n: a.hours }) : t('evening.moneyOnly'))}</span>`];
   if (a.keeps && promisePending(s, a.keeps)) tags.push(`<span class="ra-tag ra-promise">${esc(t(promiseRule(a.keeps).by! > s.day ? 'promise.tag' : 'promise.tagLast'))}</span>`);
   if (countsAtHearing(a)) tags.push(`<span class="ra-tag ra-hearing">${esc(t('evening.hearingTag'))}</span>`);
   if (a.cost) tags.push(`<span class="ra-tag ra-cost">${esc(fmtMoney(-a.cost))}</span>`);
   for (const k of Object.keys(FX) as (keyof typeof FX)[]) {
-    const n = a.effects[k];
+    const n = realEffect(s, k, a.effects[k] ?? 0);
     if (!n) continue;
     // Läbipõlemise ja auditiriski tõus on halb, teiste näitajate tõus hea.
     const good = k === 'burnout' || k === 'auditRisk' ? n < 0 : n > 0;
@@ -71,7 +74,7 @@ function investCard(s: GameState): string {
   return `<div class="invest card">
     <h3>${esc(t('inv.title'))}</h3>
     ${offers.length ? `<p class="aw-hint">${esc(t('inv.hint'))}</p>` : ''}
-    ${mine.map((id) => `<div class="inv-owned"><b>✓ ${esc(t(`inv.${id}.name`))}</b>${pros(id)}</div>`).join('')}
+    ${mine.map((id) => `<div class="inv-owned"><b>✓ ${esc(t(`inv.${id}.name`))}</b>${id === 'kohvinurk' && maieLeft(s) ? `<span class="inv-con">${esc(t('inv.kohvinurk.left'))}</span>` : pros(id)}</div>`).join('')}
     ${offers.map((id) => `<button type="button" class="ra inv" data-inv="${id}" aria-pressed="false"><b>${esc(t(`inv.${id}.name`))}</b><small>${esc(t(`inv.${id}.desc`))}</small>${pros(id)}<span class="ra-tags"><span class="ra-tag ra-time">${esc(INVESTMENTS[id].hours ? t('evening.hoursTag', { n: INVESTMENTS[id].hours }) : t('evening.moneyOnly'))}</span><span class="ra-tag ra-cost">${esc(fmtMoney(-INVESTMENTS[id].price))}</span><span class="ra-tag inv-no" hidden></span></span></button>`).join('')}
   </div>`;
 }
@@ -110,6 +113,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     // Kuulamine: kas mõni tegevus loeb seal (märk 🏛) ja vahekokkuvõtte õhtul Maie hinnang seisule (postiljoni oma, kui Maie on lahkunud).
     const outlook = hearingOutlook(day.day, s);
     const marked = actions.some(countsAtHearing);
+    const freePromises = freeHourPromises(s.day, s);
 
     const who = s.persona && doctorInfo(s.persona);
     const scene = el(`
@@ -130,10 +134,11 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           </div>
           <div class="resist card">
             <h3>${esc(t(lastDay ? 'evening.lastAfterWork' : 'evening.afterWork'))}</h3>
-            <p class="aw-intro">${esc(t(lastDay ? 'evening.lastHomeAt' : 'evening.homeAt', { time: fmtClock(hours.leftAt), n: hours.total }))}${hours.late ? ` <span class="aw-why">${esc(t('evening.lateHours', { n: hours.late }))}</span>` : ''}${hours.clinic ? ` <span class="aw-why">${esc(t('evening.clinicHours', { n: hours.clinic }))}</span>` : ''}</p>
+            <p class="aw-intro">${esc(t(lastDay ? 'evening.lastHomeAt' : 'evening.homeAt', { time: fmtClock(hours.leftAt), n: hours.total }))}${hours.late && !lastDay ? ` <span class="aw-why">${esc(t('evening.lateHours', { n: hours.late }))}</span>` : ''}${hours.clinic ? ` <span class="aw-why">${esc(t('evening.clinicHours', { n: hours.clinic }))}</span>` : ''}</p>
             ${outlook ? `<p class="aw-outlook ${outlook}">${esc(t(maieLeft(s) ? 'evening.outlook.post' : 'evening.outlook.maie', { text: t(`evening.outlook.${outlook}`) }))}</p>` : ''}
-            ${actions.length ? `<p class="aw-hint">${esc(t('evening.chooseHint'))}${marked ? ` ${esc(t('evening.hearingLegend'))}` : ''}</p><div class="aw-meter"></div><div class="res-actions">${actions.map((a) => `<button type="button" class="ra" data-a="${a.id}" aria-pressed="false"><b>${esc(a.label)}</b><small>${esc(a.desc)}</small>${actionTags(a, s)}</button>`).join('')}</div>` : `<p class="muted">${esc(t(lastDay ? 'evening.lastNoActions' : 'evening.noActions'))}</p>`}
-            <div class="aw-rest"></div>
+            ${freePromises.map((id) => `<p class="aw-promise">🤝 ${esc(t('promise.freeHour', { text: t(`promise.${id}.meelde`) }))}</p>`).join('')}
+            ${actions.length ? `<p class="aw-hint"><span class="aw-plan"></span>${marked ? ` ${esc(t('evening.hearingLegend'))}` : ''}</p><div class="aw-meter"></div><div class="res-actions">${actions.map((a) => `<button type="button" class="ra" data-a="${a.id}" aria-pressed="false"><b>${esc(a.label)}</b><small>${esc(a.desc)}</small>${actionTags(a, s)}</button>`).join('')}</div>` : `<p class="muted aw-plan"></p>`}
+            ${lastDay ? '' : '<div class="aw-rest"></div>'}
             <div class="res-stats"></div>
           </div>
           ${investCard(s)}
@@ -152,7 +157,8 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const faceEl = scene.querySelector('.fam-face')!;
     const resEl = scene.querySelector('.res-stats')!;
     const meterEl = scene.querySelector('.aw-meter');
-    const restEl = scene.querySelector('.aw-rest')!;
+    const restEl = scene.querySelector('.aw-rest');
+    const planEl = scene.querySelector('.aw-plan')!;
     // Telefonis kaardid ükshaaval; vaimse tervise teatmik on õhtu sündmuste juures (viimane leht).
     if (isMobile()) {
       const cards = [...scene.querySelectorAll<HTMLElement>('.ledger, .family, .resist, .invest, .log, .real')];
@@ -205,12 +211,14 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           day.day < DAYS.length ? ` <span class="burn-next">${esc(t('evening.burnoutTomorrow', { n: burnoutTomorrow() }))}</span>` : ''
         }</div>`,
       ].join('');
-      const stat = (label: string, help: Parameters<typeof t>[0]) => `<div class="rs"><div>${label}</div><small>${esc(t(help))}</small></div>`;
+      const stat = (label: string, help: Parameters<typeof t>[0], vars?: Parameters<typeof t>[1]) => `<div class="rs"><div>${label}</div><small>${esc(t(help, vars))}</small></div>`;
+      // Audiitori piir sõltub arstist ja raamatupidajast (ka sellest, kelle palkad täna).
+      const { auditAt } = perksOf(invest ? { ...s, investments: [...owned(s), invest] } : s);
       resEl.innerHTML =
         stat(t('evening.evidence', { n: s.evidence }), 'evening.evidenceHelp') +
         stat(t('evening.allies', { n: s.allies }), 'evening.alliesHelp') +
         stat(t('evening.list', { n: s.listSize }), 'evening.listHelp') +
-        stat(t('evening.audit', { n: s.auditRisk }), 'evening.auditHelp');
+        stat(t('evening.audit', { n: s.auditRisk }), lastDay ? 'evening.auditHelpLast' : 'evening.auditHelp', { n: auditAt });
       // Vaba aeg: kui palju jääb, mis enam ei mahu ja kui palju sellest saab puhkus.
       const left = hours.total - actionsHours(actions, chosenActions) - (invest ? INVESTMENTS[invest].hours : 0);
       if (meterEl) meterEl.innerHTML = `<span class="aw-dots" aria-hidden="true">${Array.from({ length: hours.total }, (_, i) => `<i class="${i < left ? 'free' : 'used'}"></i>`).join('')}</span> ${esc(t('evening.hoursLeft', { left, total: hours.total }))}`;
@@ -238,9 +246,15 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
         b.disabled = !fits;
         b.title = fits ? '' : t('evening.noTime');
       });
+      const canBuy = investmentOffers(s).some((id) => !canInvest(id, before, hours.total));
+      const plan = PLAN[eveningPlan(actions, hours.total, canBuy, !!freePromises.length)];
+      planEl.textContent = lastDay && !actions.length ? t('evening.lastNoActions') : plan ? t(plan) : '';
+      scene.querySelectorAll('.aw-promise').forEach((p) => p.classList.toggle('bad', left < 1));
       const rest = restFrom(left);
-      restEl.textContent = rest ? t('evening.restNote', { n: rest }) : t('evening.noRest');
-      restEl.classList.toggle('good', rest > 0);
+      if (restEl) {
+        restEl.innerHTML = `<div>${esc(rest ? t('evening.restNote', { n: rest }) : t('evening.noRest'))}</div><small>${esc(t('evening.burnoutSum', { now: s.burnout, next: burnoutTomorrow() }))}</small>`;
+        restEl.classList.toggle('good', rest > 0);
+      }
       return total;
     }
     render();

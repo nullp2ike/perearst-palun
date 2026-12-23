@@ -168,7 +168,7 @@ export const d12: Record<keyof typeof source, string> = {
   'd12.calls.0.options.1.reply': 'I understand. None of us has. That’s their plan.',
   'd12.calls.0.ignore.note': 'Leida called and left a message: “I was told my practice is closing. Were you told that too?”',
   'd12.resistance.vaktsiin.label': 'Hold a vaccination day on Saturday',
-  'd12.resistance.vaktsiin.desc': 'Maie brings the thermoses of tea, you bring the syringes. People come, even the ones who were already thinking of going across the road.',
+  'd12.resistance.vaktsiin.desc': 'Tonight you phone round. On Saturday Maie brings the thermoses of tea, you bring the syringes, and people come, even the ones who were already thinking of going across the road.',
   'd12.eveningNote': 'Nurse Maie: “Dr Kuusk once vaccinated the whole village. On horseback. Said the horse had been done too.”',
   'd12.oie.wants': 'blood pressure prescription',
   'd12.oie.walkIn.triage': 'Mrs Õie Kaljurand, 74, walk-in. Says she’s only come for her blood pressure prescription. She’s been coughing since yesterday, by the way; I took her temperature: 38.6. She had to stop twice for a rest on the way up the stairs. Says the cough is nothing and she can just as well come next week.',

@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import { EVENING, eveningHours, settleEvening } from '../src/rules/evening';
+import { PROMISE_GRACE } from '../src/rules/promises';
 import { DAY_LENGTH, type DayResult } from '../src/rules/session';
 import { newGame } from '../src/state/gameState';
 
@@ -10,12 +11,13 @@ const result = (leftAt?: number): DayResult => ({ serviceFees: 0, fines: 0, cita
 const pay = { kute: true, toit: true, rohud: true };
 
 describe('õhtune vaba aeg', () => {
-  it('kell neli lahkudes 4 tundi, iga alustatud hilinemise tund võtab ühe, vähemalt 1 jääb', () => {
+  it('kell neli lahkudes 4 tundi (paar minutit ei loe), iga alustatud hilinemise tund võtab ühe, vähemalt 1 jääb', () => {
     const s = newGame();
     expect(eveningHours(day(3), s, result(DAY_LENGTH)).total).toBe(EVENING.hours);
     expect(eveningHours(day(3), s, result(DAY_LENGTH - 90)).total).toBe(EVENING.hours);
-    expect(eveningHours(day(3), s, result(DAY_LENGTH + 1)).total).toBe(EVENING.hours - 1);
-    expect(eveningHours(day(3), s, result(DAY_LENGTH + 61)).total).toBe(EVENING.hours - 2);
+    expect(eveningHours(day(3), s, result(DAY_LENGTH + PROMISE_GRACE)).total).toBe(EVENING.hours);
+    expect(eveningHours(day(3), s, result(DAY_LENGTH + PROMISE_GRACE + 1)).total).toBe(EVENING.hours - 1);
+    expect(eveningHours(day(3), s, result(DAY_LENGTH + PROMISE_GRACE + 61)).total).toBe(EVENING.hours - 2);
     expect(eveningHours(day(3), s, result(DAY_LENGTH + 600)).total).toBe(EVENING.minHours);
     // Tulemus ilma lahkumise ajata: kell neli.
     expect(eveningHours(day(3), s, result()).total).toBe(EVENING.hours);

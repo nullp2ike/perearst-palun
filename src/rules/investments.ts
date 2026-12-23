@@ -1,6 +1,7 @@
 // Investeeringud: õhtul saab säästude eest osta midagi praksisele. Igaühel on püsiv kasu ja püsiv hind
 // (raha, aeg või tempo), kõige rohkem üks ost õhtus ja tagasi müüa ei saa. Tekstid: `inv.<id>.*` (src/i18n/*/ui.ts).
 import type { GameState } from '../state/gameState';
+import { maieLeft } from './maie';
 
 export const INVESTMENT_IDS = ['aparaat', 'kohvinurk', 'raamatupidaja', 'ootesaal'] as const;
 export type InvestmentId = (typeof INVESTMENT_IDS)[number];
@@ -47,16 +48,20 @@ export function productOf(s: Owner, key: 'tools' | 'trustGain'): number {
   return owned(s).reduce((n, id) => n * (INVESTMENTS[id][key] ?? 1), 1);
 }
 
+type Shopper = Pick<GameState, 'day' | 'investments' | 'flags'>;
+/** Kohvinurka Maiele ei pakuta, kui Maiet enam ei ole. */
+const wanted = (s: Shopper, id: InvestmentId): boolean => !owns(s, id) && !(id === 'kohvinurk' && maieLeft(s));
+
 /** Mida õhtul näidatakse: kõik, mida veel ei ole, ka see, milleks raha ei jätku või mis avaneb hiljem. */
-export function investmentList(s: Pick<GameState, 'day' | 'investments'>): InvestmentId[] {
+export function investmentList(s: Shopper): InvestmentId[] {
   const first = Math.min(...INVESTMENT_IDS.map((id) => INVESTMENTS[id].from));
-  return s.day < first || s.day > LAST_INVEST_DAY ? [] : INVESTMENT_IDS.filter((id) => !owns(s, id));
+  return s.day < first || s.day > LAST_INVEST_DAY ? [] : INVESTMENT_IDS.filter((id) => wanted(s, id));
 }
 
 /** Mida täna õhtul osta saab (raha ja aega vaatab õhtustseen). */
-export function investmentOffers(s: Pick<GameState, 'day' | 'investments'>): InvestmentId[] {
+export function investmentOffers(s: Shopper): InvestmentId[] {
   if (s.day > LAST_INVEST_DAY) return [];
-  return INVESTMENT_IDS.filter((id) => INVESTMENTS[id].from <= s.day && !owns(s, id));
+  return INVESTMENT_IDS.filter((id) => INVESTMENTS[id].from <= s.day && wanted(s, id));
 }
 
 /** Kas ost mahub tänasesse õhtusse: raha ei tohi pärast arveldust miinusesse minna. */

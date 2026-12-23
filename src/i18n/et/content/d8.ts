@@ -123,7 +123,7 @@ export const d8 = {
   'd8.calls.0.options.1.label': 'Töö on pooleli. Ma ei jõua.',
   'd8.calls.0.options.1.reply': '…Ma filmin. Ta küsib, kus sa olid. Ma ütlen, et päästsid kellegi elu. Loodan, et päästsid.',
   'd8.calls.0.ignore.note': 'Kai helistas. Mia jõulupidu algas ja lõppes ilma sinuta.',
-  'd8.resistance.joulud.label': 'Korralik jõuluõhtu perega',
+  'd8.resistance.joulud.label': 'Korralik pühade algus perega',
   'd8.resistance.joulud.desc': 'Verivorst, hapukapsas, piparkoogid. Telefon on sahtlis.',
   'd8.eveningNote': 'Õde Maie jättis lauale sedeli: „Häid pühi, doktor. Doktor Kuusk ütles, et pühade ajal juhtub kõige rohkem. Ta hoidis telefoni sisse lülitatud. Teie ärge hoidke."',
   'd8.daniel.wants': 'töövõimetusleht',

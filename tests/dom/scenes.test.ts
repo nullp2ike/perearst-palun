@@ -315,7 +315,7 @@ describe('õhtustseen', () => {
     expect(total()).toBe(before);
     btn('aparaat').click();
     $('.btn-sleep')!.click();
-    expect($('.night-box')!.textContent).toContain('Muuseum');
+    expect($('.night-box')!.textContent).toContain('Mia kuulas');
     root.querySelector<HTMLButtonElement>('.night-box button')!.click();
     await done;
     expect(s.investments).toEqual(['aparaat']);
@@ -372,6 +372,31 @@ describe('õhtustseen', () => {
     sat.click();
     expect(cinema.disabled).toBe(false);
     expect($('.aw-rest')!.textContent).toContain('−1');
+  });
+
+  it('pärast tööd: lubadus, läbipõlemise kokkuvõte ja audiitori piir ütlevad sama mis mängu reeglid', async () => {
+    const { makePromise } = await import('../../src/rules/promises');
+    const s = newGame();
+    s.day = 2;
+    s.burnout = 10;
+    makePromise(s, 'ema');
+    const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [], leftAt: 480 };
+    runEvening(root, s, DAYS[1], r);
+    expect($('.aw-promise')!.textContent).toContain('Lubasid emale õhtul helistada');
+    expect($('.resist')!.textContent).not.toContain('pole midagi erilist');
+    // Sama arv mis kaardil „Kodu".
+    const next = /(\d+)%$/.exec($('.burn-next')!.textContent!)![1];
+    expect($('.aw-rest small')!.textContent).toContain(`praegu 10%, järgmisel tööpäeval ${next}%`);
+    expect($('.res-stats')!.textContent).toContain('50% või üle selle');
+    $<HTMLButtonElement>('[data-inv="raamatupidaja"]')!.click();
+    expect($('.res-stats')!.textContent).toContain('65% või üle selle');
+    // Viimasel päeval pole järgmist tööpäeva ega puhkust.
+    root.innerHTML = '';
+    const last = newGame();
+    last.day = 30;
+    runEvening(root, last, DAYS[29], r);
+    expect($('.aw-rest')).toBeNull();
+    expect($('.res-stats')!.textContent).toContain('võtab sinult kuulamisel hääli');
   });
 
   it('vastu võetud kink on õhtul oma kaardil koos mõjuga', () => {

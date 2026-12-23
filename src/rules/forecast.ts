@@ -85,11 +85,13 @@ export const HEARING_CHECKPOINTS = [12, 19, 25];
 /** Nii palju enamusest allpool on seis „kaugel". */
 export const HEARING_FAR = 12;
 
-export type HearingOutlook = 'far' | 'close' | 'ahead';
+/** `papers`: samuti kaugel, aga liitlasi on ja puudu on tõendid („pole kedagi rääkimas" oleks vale). */
+export type HearingOutlook = 'far' | 'papers' | 'close' | 'ahead';
+const ENOUGH_ALLIES = 3;
 
 /** Kuidas kuulamine selle õhtu seisuga paistab, kui täna on vahekokkuvõtte päev; muidu undefined. */
 export function hearingOutlook(day: number, s: GameState): HearingOutlook | undefined {
   if (!HEARING_CHECKPOINTS.includes(day)) return undefined;
   const votes = forecastVote(s).against;
-  return votes >= VOTE.majority ? 'ahead' : votes >= VOTE.majority - HEARING_FAR ? 'close' : 'far';
+  return votes >= VOTE.majority ? 'ahead' : votes >= VOTE.majority - HEARING_FAR ? 'close' : !s.evidence && s.allies >= ENOUGH_ALLIES ? 'papers' : 'far';
 }

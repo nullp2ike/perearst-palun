@@ -151,7 +151,7 @@ export const d5: Record<keyof typeof source, string> = {
   'd5.resistance.ajakirjanik.label': 'Send the evidence to journalist Kertu Ploom',
   'd5.resistance.ajakirjanik.desc': 'Lõuna Kaja might run the story. The oligarch’s paper is sure to hit back.',
   'd5.resistance.leida.label': 'Fill in for Dr Leida Tamm on Saturday',
-  'd5.resistance.leida.desc': 'She’ll back you, but you have to cover her consulting hours. Your family will be waiting again.',
+  'd5.resistance.leida.desc': 'She’ll back you, but on Saturday you have to cover her consulting hours. Tonight you find out who’s who among her patients. Your family will be waiting again.',
   'd5.eveningNote': 'The first week is over. Nurse Maie locks the door: “Dr Kuusk held out for nine years. Let’s see how long you last.”',
   'd5.ants.wants': 'prescription (heartburn medicine)',
   'd5.ants.lines.0.text': 'Hello. I’ve only come for some medicine. Heartburn. I’ve no insurance — the work in Finland dried up — so I’ll pay cash.',

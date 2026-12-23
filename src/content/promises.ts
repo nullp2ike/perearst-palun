@@ -50,6 +50,9 @@ export const PROMISES = {
 
 export type PromiseId = keyof typeof PROMISES;
 export const PROMISE_IDS = Object.keys(PROMISES) as PromiseId[];
+/** Lubadused, mille täidab vaba õhtutund (`free`). Meeldetuletus: `promise.<id>.meelde`. */
+export const FREE_PROMISES = ['mia_roosa', 'ema', 'raamatukogu', 'kringel'] as const satisfies PromiseId[];
+export type FreePromise = (typeof FREE_PROMISES)[number];
 export const promiseRule = (id: PromiseId): PromiseRule => PROMISES[id];
 
 /** Õhtused tegevused, mis on olemas ainult lubaduse pärast. */

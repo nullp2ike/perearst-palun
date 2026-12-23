@@ -124,7 +124,7 @@ export const d8: Record<keyof typeof source, string> = {
   'd8.calls.0.options.1.label': 'I’m still in the middle of work. I can’t make it.',
   'd8.calls.0.options.1.reply': '…I’ll film it. She’ll ask where you were. I’ll say you were saving someone’s life. I hope you were.',
   'd8.calls.0.ignore.note': 'Kai called. Mia’s Christmas show started and finished without you.',
-  'd8.resistance.joulud.label': 'A proper Christmas evening with the family',
+  'd8.resistance.joulud.label': 'Start the holidays properly, with the family',
   'd8.resistance.joulud.desc': 'Blood sausage, sauerkraut, gingerbread. The phone stays in the drawer.',
   'd8.eveningNote': 'Nurse Maie has left a note on your desk: “Happy holidays, doctor. Dr Kuusk used to say the holidays are when everything happens. Kept the phone switched on the whole time. Don’t you do that.”',
   'd8.daniel.wants': 'sick note',

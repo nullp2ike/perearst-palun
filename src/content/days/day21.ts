@@ -450,6 +450,7 @@ export const day21: DayContent = {
     {
       id: 'd21-laupaev',
       hours: 3,
+      saturday: true,
       label: t('d21.resistance.laupaev.label'),
       desc: t('d21.resistance.laupaev.desc'),
       effects: { listSize: 15, burnout: 4 },

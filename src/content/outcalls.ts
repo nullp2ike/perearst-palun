@@ -48,6 +48,10 @@ export const extraCall = (id: ExtraCallId): ExtraCall => ({
   options: ([0, 1] as const).map((i) => ({ ...EXTRA_CALLS[id][i], label: t(`eri.${id}.${i}.label`), reply: t(`eri.${id}.${i}.reply`) })),
 });
 
+const EVENING_DATES: ExtraCallId[] = ['juuksur', 'raamatukogu'];
+/** Paarispäevad pärast 11. päeva, mil võib olla õhtune vastuvõtt (teisipäev, neljapäev). Vt `EVENING` (rules/evening.ts). */
+export const CLINIC_DAYS: ReadonlySet<number> = new Set([12, 14, 22, 24]);
+
 /** Paarispäevade lisakõne: igas mängus oma järjekord, mängu jooksul ei kordu keegi. */
 export function todaysExtraCall(day: number, seed = 0): ExtraCall | undefined {
   if (day % 2) return undefined;
@@ -55,6 +59,13 @@ export function todaysExtraCall(day: number, seed = 0): ExtraCall | undefined {
   // Viimasel päeval lubadusi ei anta: pärastlõunal on kuulamine, õhtu tuleb alles pärast seda.
   const calm = order.filter((id) => !EXTRA_CALLS[id].some((o: ExtraOption) => o.promise)).at(-1)!;
   order.push(...order.splice(order.indexOf(calm), 1));
+  // Juuksur ootab kell viis ja raamatukogu kell kaheksa: õhtuse vastuvõtu päevadele neid ei panda.
+  for (const id of EVENING_DATES) {
+    const at = order.indexOf(id);
+    if (!CLINIC_DAYS.has(2 * at + 2)) continue;
+    const swap = order.findIndex((x, i) => !CLINIC_DAYS.has(2 * i + 2) && !EVENING_DATES.includes(x) && i < order.length - 1);
+    [order[at], order[swap]] = [order[swap], order[at]];
+  }
   return extraCall(order[(day / 2 - 1) % order.length]);
 }
 

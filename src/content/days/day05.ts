@@ -354,6 +354,7 @@ export const day05: DayContent = {
     {
       id: 'd5-leida',
       hours: 3,
+      saturday: true,
       label: t('d5.resistance.leida.label'),
       desc: t('d5.resistance.leida.desc'),
       effects: { allies: 1, burnout: 12 },

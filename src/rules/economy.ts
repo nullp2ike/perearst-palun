@@ -150,12 +150,17 @@ export function daysOffBetween(date: string, next: string | undefined): number {
   return Math.max(0, gap - 1);
 }
 
+/** Arst lubas laupäeval tööd teha (`ResistanceAction.saturday`; selle väsimus on tegevuse mõjus). Kehtib järgmise nädalavahetuseni. */
+export const SATURDAY_FLAG = 'laupaev_tool';
+
 /** Vabad päevad puhkavad: läbipõlemine langeb. Tagastab öise teate või undefined. */
 export function applyRest(s: GameState, date: string, next: string | undefined): string | undefined {
   const off = daysOffBetween(date, next);
   if (!off) return undefined;
   s.burnout = Math.max(0, s.burnout - off * REST_PER_DAY_OFF);
-  return t(off > 2 ? 'family.restLong' : 'family.rest', { n: off });
+  const worked = s.flags.includes(SATURDAY_FLAG);
+  if (worked) s.flags = s.flags.filter((f) => f !== SATURDAY_FLAG);
+  return t(off > 2 ? 'family.restLong' : worked ? 'family.restWorked' : 'family.rest', { n: off });
 }
 
 /**

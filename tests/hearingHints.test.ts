@@ -5,6 +5,7 @@ import { EVIDENCE, WITNESSES } from '../src/content/hearing/evidence';
 import { countsAtHearing, forecastVote, HEARING_CHECKPOINTS, HEARING_FAR, hearingOutlook } from '../src/rules/forecast';
 import { tallyVote, VOTE, VOTE_FLAGS } from '../src/rules/vote';
 import { simulate, STRATEGIES } from '../src/sim/simulate';
+import { t } from '../src/i18n';
 import { newGame } from '../src/state/gameState';
 
 const ACTIONS = DAYS.flatMap((d) => d.resistance ?? []);
@@ -56,7 +57,13 @@ describe('Maie vahekokkuvõtted', () => {
 
   it('õhtuteta mängija kuuleb igal korral, et on kaugel; aktivist kuuleb lõpuks, et enamus on koos', () => {
     const at = (name: string, d: number) => hearingOutlook(d, simulate(player(name), 1, { days: d - 1, audits: false }).state);
-    expect(HEARING_CHECKPOINTS.map((d) => at('perfect, careful (30', d))).toEqual(HEARING_CHECKPOINTS.map(() => 'far'));
+    // Telefonist saadud liitlastega on seis sama kaugel, aga puudu on tõendid: vihje nimetab neid ja ka õhtuid.
+    for (const d of HEARING_CHECKPOINTS) expect(['far', 'papers'], `päev ${d}`).toContain(at('perfect, careful (30', d));
+    expect(at('perfect, careful (30', HEARING_CHECKPOINTS[0])).toBe('far');
+    for (const key of ['evening.outlook.far', 'evening.outlook.papers'] as const) {
+      expect(t(key), key).toMatch(/õhtu/i);
+      expect(t(key), key).toContain('kopeerida laua taga');
+    }
     expect(at('perfect, activist', HEARING_CHECKPOINTS[HEARING_CHECKPOINTS.length - 1])).toBe('ahead');
     expect(at('perfect, activist', HEARING_CHECKPOINTS[0])).not.toBe('far');
   });

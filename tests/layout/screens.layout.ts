@@ -119,6 +119,8 @@ window.__mount = async (kind, n) => {
     s.investments = n === 15 ? ['ootesaal', 'raamatupidaja'] : [];
     // Kuulamise vahekokkuvõtte õhtul pikim Maie lause („kaugel"): liitlasi ega tõendeid pole.
     if (n === 25) { s.flags = []; s.allies = 0; }
+    // Pikim meeldetuletus lubadusest, mis vajab vaba tundi.
+    s.flags.push('lubadus:raamatukogu');
     const long = DAYS[n - 1].patients.slice(0, 3);
     const r = {
       serviceFees: 12, fines: 60, unseen: 2, rebooked: 3, left: 1, seen: 9, leftAt: 480 + 9 * 60 + 20, startMoney: s.money - 15, ownTests: 20, aiFees: 3,

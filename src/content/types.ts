@@ -411,4 +411,6 @@ export interface ResistanceAction {
   minEvidence?: number;
   /** Tegevus täidab varasema lubaduse. */
   keeps?: PromiseId;
+  /** Töö jääb laupäevale (täna õhtul kulub aeg ettevalmistusele): öine teade ei ütle siis, et nädalavahetus oli vaba. */
+  saturday?: boolean;
 }

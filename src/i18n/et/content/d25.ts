@@ -163,7 +163,7 @@ export const d25 = {
   'd25.calls.0.options.1.label': 'Ära tule. Sul on oma elu. Tõendid räägivad ka ilma sinuta.',
   'd25.calls.0.options.1.reply': 'Aitäh. Ma ei tea, kas see on kergendus või häbi. Vist mõlemad.',
   'd25.calls.0.ignore.note': 'Triin helistas kaks korda. Sõnum: „Ajakirjanik küsis, kas ma tulen kuulamisele. Ma ei tea, mida teha."',
-  'd25.resistance.kaust.label': 'Pane nädalavahetusel tõendite kaust kuulamiseks korda',
+  'd25.resistance.kaust.label': 'Pane tõendite kaust kuulamiseks korda',
   'd25.resistance.kaust.desc': 'Kopeerid, nummerdad, kirjutad igale lehele ühe lause. Mia aitab kleepsudega. Mõned kleepsud on ükssarvikud.',
   'd25.resistance.saun.label': 'Mine perega sauna',
   'd25.resistance.saun.desc': 'Esimest korda jaanuaris ei mõtle sa gripile. Kaks tundi. Siis hakkab keegi eesruumis köhima.',

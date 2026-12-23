@@ -167,7 +167,7 @@ export const d12 = {
   'd12.calls.0.options.1.reply': 'Saan aru. Kellelgi meist pole. See ongi nende plaan.',
   'd12.calls.0.ignore.note': 'Leida helistas. Ta jättis sõnumi: „Mulle öeldi, et mu praksis suletakse. Kas sulle ka?"',
   'd12.resistance.vaktsiin.label': 'Korralda laupäeval vaktsineerimispäev',
-  'd12.resistance.vaktsiin.desc': 'Maie toob termosed, sina tood süstlad. Inimesed tulevad, isegi need, kes juba mõtlesid üle tee minna.',
+  'd12.resistance.vaktsiin.desc': 'Täna õhtul helistad inimesed läbi. Laupäeval toob Maie termosed ja sina süstlad. Tulevad isegi need, kes juba mõtlesid üle tee minna.',
   'd12.eveningNote': 'Õde Maie: „Doktor Kuusk vaktsineeris kunagi terve küla ära. Hobusega. Ütles, et hobune oli ka vaktsineeritud."',
   'd12.oie.wants': 'vererõhurohu retsept',
   'd12.oie.walkIn.triage': 'Proua Õie Kaljurand, 74, ilma ajata. Tuli ainult vererõhurohu retsepti pärast, ütleb ise. Muuseas köhib eilsest, mõõtsin palavikku: 38,6. Trepist üles tulles pidi kaks korda puhkama. Ütleb, et köha pole hull ja ta võib ka järgmisel nädalal tulla.',

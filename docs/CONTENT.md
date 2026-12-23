@@ -225,6 +225,7 @@ Leaving time counts work only: waiting at an empty desk after 16:00 doesn't make
 In the evening the player can spend savings on the practice: four purchases, one an evening, no returns. There are no home purchases. Rules and numbers are in `src/rules/investments.ts`, texts are `inv.<id>.*` in `ui.ts` (name, desc, pro, con, night).
 
 - The card shows every purchase still missing from day 2 on (`investmentList`), also those the player can't afford (tag "€26 short") and those that open later ("available from day 9"). Only `investmentOffers` can be bought.
+- The coffee corner for Maie isn't offered once she has left (`maieLeft`); if it's already bought, the card says she's gone.
 - Every investment needs a lasting benefit **and** a lasting cost: money each day (`upkeep`) or time (`smallTalk`, `coffee`). The card shows both with numbers, so the player can weigh them.
 - It works from the next day. `perksOf` adds the effects to the doctor's own perks; `dailyExpenses`, `poachingLoss` and `DaySession` read the rest.
 - A purchase must leave the closing balance at 0 € or more and fit into the free hours it needs that evening. Tomorrow's upkeep is the player's risk: buying everything early makes an imperfect player go bankrupt more often.
@@ -408,6 +409,17 @@ The evening card „Päeva sündmused" puts the day's fixed sentence (`dN.evenin
 - **Notes that say time has passed** („three days", „she came in at seven") go in `NEXT_DAY_NOTES`: they appear on the next working day's evening.
 - **Not „tomorrow".** The next working day can be five days away: write „järgmisel tööpäeval".
 - **Maie** is quoted only when she's at work (`nurseAway`). If a line can come after she has left, write it without her: patients leave a voice message, the postman brings the news about the hearing.
+
+## After work card
+
+The card „Pärast tööd" puts the time, the choices, a hint and four numbers next to each other, so they may not contradict each other either (`tests/afterWork.test.ts`).
+
+- **The hint follows the list** (`eveningPlan` in `src/rules/evening.ts`): „Kõike ei jõua" only when the hours don't fit, „pole midagi erilist ette võtta" only when there's nothing to choose or buy.
+- **The hours add up:** 4 h minus every line shown is the free time. With the evening clinic you leave work at 20:00, not at 16:00.
+- **An action's hours are spent tonight.** Write what happens tonight. If the work itself is on Saturday, say what tonight's hours are for and set `saturday: true`: the night note then doesn't say the weekend was free.
+- **Tags show the real effect:** burnout and audit risk can't fall below 0.
+- **A promise kept by a free hour** (check `free`) needs a reminder, `promise.<id>.meelde`, and a place in `FREE_PROMISES`.
+- **Maie:** once she has left, nothing for her is offered. The action texts and `inv.*.night` don't show her at work unless the action is only there while she is.
 
 ## Every flag must lead somewhere
 

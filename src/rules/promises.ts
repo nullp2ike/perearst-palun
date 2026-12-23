@@ -2,7 +2,7 @@
 // lõpuks `…:peetud` või `…:murtud`. Iga lubadus lõpeb täpselt ühe õhtuse reaga.
 import { findCase } from '../content/days';
 import { isSickNote } from '../content/helpers';
-import { promiseAction, promiseRule, PROMISE_IDS, type PromiseId } from '../content/promises';
+import { FREE_PROMISES, promiseAction, promiseRule, PROMISE_IDS, type FreePromise, type PromiseId } from '../content/promises';
 import type { ResistanceAction } from '../content/types';
 import { t } from '../i18n';
 import { applyEffects, type GameState } from '../state/gameState';
@@ -33,6 +33,10 @@ export const promiseActions = (day: number, s: Flags): ResistanceAction[] =>
     const { action, by } = promiseRule(id);
     return action && promisePending(s, id) && day >= action.from && day <= by! ? [promiseAction(id)!] : [];
   });
+
+/** Täna õhtuks antud lubadused, mille jaoks peab vähemalt tund vabaks jääma: kaart „Pärast tööd" tuletab neid meelde. */
+export const freeHourPromises = (day: number, s: Flags): FreePromise[] =>
+  FREE_PROMISES.filter((id) => promisePending(s, id) && day >= (promiseRule(id).by ?? 0));
 
 /** `leftAt`: millal arst töölt läks; `unseen`: abita jäänud ägedad (päeva lõpus). `free`: kasutamata õhtutunnid (magama minnes). */
 export type PromiseMoment = { at: 'closing'; leftAt: number; unseen: number } | { at: 'night'; free: number };

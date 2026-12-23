@@ -2,6 +2,9 @@ import { makeIdCode, type Sex } from '../rules/idCode';
 import type { DayContent, DocField, Document, Language, Look } from './types';
 import { getLocale, t } from '../i18n';
 
+/** Teisipäev või neljapäev: siis on õhtune vastuvõtt (kui see on avatud) lahti kella kaheksani. */
+export const isClinicWeekday = (date: string): boolean => [2, 4].includes(new Date(`${date}T12:00:00`).getDay());
+
 export interface IdOpts {
   name: string;
   sex: Sex;

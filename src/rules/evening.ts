@@ -4,11 +4,12 @@ import { ARCS } from '../content/arcs';
 import { DILEMMA_NOTES } from '../content/dilemmas';
 import { DAYS } from '../content/days';
 import { dateCallNotes } from '../content/dateCalls';
+import { isClinicWeekday } from '../content/helpers';
 import type { DayContent, ResistanceAction } from '../content/types';
 import { t } from '../i18n';
-import { fulfilPromise, promiseActions, settlePromises } from './promises';
+import { fulfilPromise, PROMISE_GRACE, promiseActions, settlePromises } from './promises';
 import { applyEffects, type GameState } from '../state/gameState';
-import { applyFamily, applyNewMonth, isMonthEnd, applyPoaching, applyRest, checkEnding, dailyExpenses, dailyIncome, type EveningChoice, type LedgerLine } from './economy';
+import { applyFamily, applyNewMonth, isMonthEnd, applyPoaching, applyRest, checkEnding, dailyExpenses, dailyIncome, SATURDAY_FLAG, type EveningChoice, type LedgerLine } from './economy';
 import { DAY_LENGTH, type DayResult } from './session';
 import { canInvest, INVESTMENTS, investmentOffers, type InvestmentId } from './investments';
 import { CAMPAIGN_FLAG, countsAtHearing } from './forecast';
@@ -67,7 +68,7 @@ export function availableActions(day: DayContent, s: GameState): ResistanceActio
   return [...promiseActions(s.day, s), ...(day.resistance ?? [])].filter((a) => (!a.ifFlag || s.flags.includes(a.ifFlag)) && s.evidence >= (a.minEvidence ?? 0));
 }
 
-/** Õhtune vaba aeg: kell neli lahkudes 4 tundi, iga hilinetud (alustatud) tund võtab ühe ära. */
+/** Õhtune vaba aeg: kell neli lahkudes 4 tundi, iga hilinetud (alustatud) tund võtab ühe ära. Mõni minut üle nelja ei loe, nagu lubaduste juures. */
 export const EVENING = {
   /** Vaba aeg, kui lahkud kell 16 või varem. */
   hours: 4,
@@ -75,14 +76,16 @@ export const EVENING = {
   minHours: 1,
   /** Õhtune vastuvõtt (teisipäeval ja neljapäeval kuni 20) võtab nii mitu tundi. */
   clinicHours: 2,
+  /** Millal õhtune vastuvõtt lõpeb (mänguminutites, 0 = 08:00). */
+  clinicEnd: 720,
   /** Kasutamata vaba aeg on puhkus: iga kahe tunni eest väheneb läbipõlemine ühe võrra. */
   restHoursPerPoint: 2,
 };
 
 export interface EveningHours {
-  /** Kell mitu (mänguminutites, 0 = 08:00) arst töölt lahkus. */
+  /** Kell mitu (mänguminutites, 0 = 08:00) arst töölt lahkus. Õhtuse vastuvõtu päeval pärast seda. */
   leftAt: number;
-  /** Mitu tundi võttis hilinemine. */
+  /** Mitu tundi võttis hilinemine (nii, et 4 tundi miinus kõik read ongi `total`). */
   late: number;
   /** Mitu tundi võttis õhtune vastuvõtt. */
   clinic: number;
@@ -91,16 +94,33 @@ export interface EveningHours {
 
 /** Kas täna on õhtune vastuvõtt (teisipäev või neljapäev, kui see on avatud). */
 function clinicEvening(day: DayContent, s: GameState): boolean {
-  const wd = new Date(`${day.date}T12:00:00`).getDay();
-  return s.flags.includes('ohtune_vastuvott') && (wd === 2 || wd === 4);
+  return s.flags.includes('ohtune_vastuvott') && isClinicWeekday(day.date);
 }
 
 /** Mitu tundi on täna õhtul vaba aega. */
 export function eveningHours(day: DayContent, s: GameState, r: DayResult): EveningHours {
-  const leftAt = r.leftAt ?? DAY_LENGTH;
-  const late = Math.ceil(Math.max(0, leftAt - DAY_LENGTH) / 60);
+  const deskAt = r.leftAt ?? DAY_LENGTH;
+  const late = Math.ceil(Math.max(0, deskAt - DAY_LENGTH - PROMISE_GRACE) / 60);
   const clinic = clinicEvening(day, s) ? EVENING.clinicHours : 0;
-  return { leftAt, late, clinic, total: Math.max(EVENING.minHours, EVENING.hours - late - clinic) };
+  const total = Math.max(EVENING.minHours, EVENING.hours - late - clinic);
+  const leftAt = clinic ? EVENING.clinicEnd + (late ? deskAt - DAY_LENGTH : 0) : deskAt;
+  return { leftAt, late: Math.min(late, EVENING.hours - clinic - total), clinic, total };
+}
+
+/**
+ * Mida kaart „Pärast tööd" valikute kohta ütleb: kõike ei jõua, kõik mahub, midagi ei mahu; valikuteta õhtul, et saab
+ * investeerida või et midagi pole ette võtta. Lubatud asi (`promised`) on ise õhtu plaan.
+ */
+export type EveningPlan = 'some' | 'all' | 'tooShort' | 'invest' | 'promised' | 'none';
+export function eveningPlan(actions: ResistanceAction[], total: number, canBuy: boolean, promised: boolean): EveningPlan {
+  if (!actions.length) return promised ? 'promised' : canBuy ? 'invest' : 'none';
+  if (actions.every((a) => a.hours > total)) return 'tooShort';
+  return actions.reduce((sum, a) => sum + a.hours, 0) > total ? 'some' : 'all';
+}
+
+/** Mida tegevus näitajaga päriselt teeb: läbipõlemine ja auditirisk ei lange alla nulli. */
+export function realEffect(s: GameState, key: 'allies' | 'evidence' | 'listSize' | 'burnout' | 'auditRisk', n: number): number {
+  return key === 'burnout' || key === 'auditRisk' ? Math.max(n, -s[key]) : n;
 }
 
 /** Läbipõlemise vähenemine kasutamata tundidest. */
@@ -146,6 +166,7 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
     fulfilPromise(s, a.keeps);
   }
   if (done.some(countsAtHearing) && !s.flags.includes(CAMPAIGN_FLAG)) s.flags.push(CAMPAIGN_FLAG);
+  if (done.some((a) => a.saturday)) s.flags.push(SATURDAY_FLAG);
   const free = hours - actionsHours(done, ids);
   const notes = [...settlePromises(s, { at: 'night', free }), ...applyFamily(s, choice, r.agencyNurse)];
   const poached = applyPoaching(s, day.poaching, r.unseen + r.left);
