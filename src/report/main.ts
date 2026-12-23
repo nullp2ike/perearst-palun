@@ -11,7 +11,7 @@ import { INVESTMENT_IDS, INVESTMENTS, LAST_INVEST_DAY } from '../rules/investmen
 import { EXTRA_MESSAGES, messagesPerDay } from '../content/messages';
 import { isStandby, MIN_BOOKED, STANDBY } from '../content/standby';
 import { DOCTORS } from '../content/doctor';
-import { BASE } from '../rules/doctors';
+import { BASE, PERKS } from '../rules/doctors';
 import { REFUSAL_FROM_DAY, REFUSAL_LABEL, refusalReasons, REFUSALS } from '../content/refusals';
 import { REFUSAL_RISK } from '../rules/session';
 import { fmtClock } from '../ui';
@@ -63,7 +63,7 @@ const TWIST_SUMMARY: Record<Twist, string> = {
   kontroll: `Tervisekassa inspector in the room: every visit mistake costs ${TWIST.inspectorFine} € from the first one and adds +${TWIST.inspectorRisk} audit risk; a day without visit mistakes lowers audit risk by ${-TWIST.cleanAudit}. She is drawn in the corner of the room behind the patient (grey suit, glasses, clipboard) and writes after each fined mistake`,
 };
 import { simulate, STRATEGIES } from '../sim/simulate';
-import { AUDIT } from '../rules/audit';
+import { AUDIT, withAuditLimit } from '../rules/audit';
 import { canMiss, NO_SHOW, REASONS } from '../rules/noShow';
 import { moodOf } from '../content/moods';
 import { VACCINE_FROM_DAY, WAIT_FLU } from '../rules/vaccine';
@@ -272,7 +272,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       <h3>Day ${d.day} <small>${esc(d.weekday)} ${esc(d.date.split('-').reverse().join('.'))}</small></h3>
       <p class="paper">${esc(d.newspaper.headline)}</p>
       <h4>Unlocks</h4><p>${unlocks.join(', ') || '—'}</p>
-      <h4>Memo</h4><ul>${d.memo.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+      <h4>Memo</h4><ul>${d.memo.map((m) => `<li>${esc(withAuditLimit(m, {}))}</li>`).join('')}</ul>
       <h4>Queue</h4>
       <div class="bar"><span class="b1" style="width:${((dayCases.length - arcN) / dayCases.length) * 100}%"></span><span class="b2" style="width:${(arcN / dayCases.length) * 100}%"></span></div>
       <p class="muted">${dayCases.length - arcN} one-off · ${arcN} arc visits (incl. variants) · ${d.rules.length} rules in force</p>
@@ -443,7 +443,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['Cases that can wait', `${cases.filter((x) => !x.c.walkIn && !isAcute(x.c, DAYS.find((d) => d.day === x.day)!.date)).length} of ${cases.filter((x) => !x.c.walkIn).length} booked cases`],
     ]],
     ['Tervisekassa audit', [
-      ['When', `next morning after the evening audit risk reaches ${BASE.auditAt}`],
+      ['When', `next working morning after the evening audit risk reaches ${BASE.auditAt} (${Object.entries(PERKS).flatMap(([id, p]) => (p.auditAt ? [`${t(`doctor.${id as keyof typeof PERKS}.title`)}: ${p.auditAt}`] : [])).join(', ')}; the accountant adds ${INVESTMENTS.raamatupidaja.auditAt}). The day 6 memo, the handbook rule and the evening card show this doctor's own limit`],
       ['Depth', AUDIT.depth.map(([min, n]) => `${n} findings at risk ≥ ${min}`).join(', ')],
       ['Looks at', 'bribes, ambulance calls, wrong sick notes or referrals (not wrong refusals; overspending the uuringufond is not a violation)'],
       ['Answers', `justify with the right exam/record → dropped; admit → ${AUDIT.fineAdmit} € (bribe ${AUDIT.fineBribe} € plus the gift's money paid back); false justification → ${AUDIT.fineFalse} €`],

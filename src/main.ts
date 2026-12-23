@@ -141,7 +141,7 @@ async function play(s: GameState, persist = true, collect = persist && !s.tester
         store(s);
         // Igal päeval oma lugu (stiil loo etapi järgi); laua taga vaiksemalt, et tekst jääks põhiliseks.
         music(dayStyle(day.day), day.day, 0.85);
-        await runMorning(stage, day);
+        await runMorning(stage, day, s);
         const audited = await auditIfNeeded(s, store);
         if (audited) return finish(audited);
       }

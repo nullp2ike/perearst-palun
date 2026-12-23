@@ -28,7 +28,7 @@ const quiet = (d: DayContent): DayContent => ({ ...d, calls: [], patients: d.pat
 describe('erilised päevad', () => {
   it.each(['elekter', 'ode_haige', 'kontroll', 'resident', 'resident_tagasi'])('hommikune teade selgitab päeva (%s)', (tw) => {
     const d = dayOf(tw);
-    void runMorning(root, d);
+    void runMorning(root, d, {});
     const box = $('.memo-twist')!;
     expect(box.textContent).toContain(t(`twist.${tw}.title` as 'twist.elekter.title'));
     expect(box.classList.contains(`tw-${tw}`)).toBe(true);
@@ -43,7 +43,7 @@ describe('erilised päevad', () => {
 
   it('tavapäeval erilise päeva kasti ega märki pole', () => {
     const d = DAYS.find((x) => x.day === 13)!;
-    void runMorning(root, d);
+    void runMorning(root, d, {});
     expect($('.memo-twist')).toBeNull();
     root.innerHTML = '';
     runDesk(root, newGame(), d, () => 1);

@@ -3,7 +3,9 @@ import { sfx } from '../audio';
 import { el, esc, fmtDate, isMobile, pager } from '../ui';
 import { DAYS } from '../content/days';
 import { t } from '../i18n';
+import { withAuditLimit } from '../rules/audit';
 import { TWIST } from '../rules/twist';
+import type { GameState } from '../state/gameState';
 import type { Twist } from '../content/types';
 
 /** Erilise päeva selgitus hommikuses teates (numbrid tulevad reeglitest). */
@@ -14,7 +16,7 @@ export function twistText(tw: Twist): string {
   return t('twist.kontroll.text', { fine: TWIST.inspectorFine, risk: TWIST.inspectorRisk, clean: -TWIST.cleanAudit });
 }
 
-export function runMorning(root: HTMLElement, day: DayContent): Promise<void> {
+export function runMorning(root: HTMLElement, day: DayContent, s: Pick<GameState, 'persona' | 'investments'>): Promise<void> {
   return new Promise((resolve) => {
     const n = day.newspaper;
     const scene = el(`
@@ -28,7 +30,7 @@ export function runMorning(root: HTMLElement, day: DayContent): Promise<void> {
         </div>
         <div class="memo">
           <div class="memo-head">${esc(day.memoTitle)}</div>
-          <ul>${day.memo.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+          <ul>${day.memo.map((m) => `<li>${esc(withAuditLimit(m, s))}</li>`).join('')}</ul>
           ${day.twist ? `<div class="memo-twist tw-${day.twist}"><div class="mt-kicker">${esc(t('twist.today'))}</div><div class="mt-title">${esc(t(`twist.${day.twist}.title`))}</div><p>${esc(twistText(day.twist))}</p></div>` : ''}
           <div class="memo-foot">${esc(t('morning.dayOf', { day: day.day, total: DAYS.length }))}</div>
           <button class="btn btn-big btn-open">${esc(t('morning.open'))}</button>

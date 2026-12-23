@@ -3,7 +3,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DAYS } from '../../src/content/days';
 import { runDesk } from '../../src/scenes/desk';
-import { newGame } from '../../src/state/gameState';
+import { runMorning } from '../../src/scenes/morning';
+import { topicsOf } from '../../src/content/ruleTopics';
+import { needsAudit, withAuditLimit } from '../../src/rules/audit';
+import { newGame, type GameState } from '../../src/state/gameState';
 
 let root: HTMLElement;
 beforeEach(() => {
@@ -13,8 +16,8 @@ beforeEach(() => {
 });
 afterEach(() => vi.useRealTimers());
 
-const open = (n: number) => {
-  const s = newGame();
+const open = (n: number, over: Partial<GameState> = {}) => {
+  const s = { ...newGame(), ...over };
   s.day = n;
   void runDesk(root, s, DAYS[n - 1], () => 1);
   root.querySelector<HTMLButtonElement>('.btn-rules')!.click();
@@ -62,5 +65,32 @@ describe('käsiraamatu filtrid', () => {
     root.querySelector<HTMLButtonElement>('.btn-rules')!.click();
     expect(chip('dx').classList.contains('on')).toBe(true);
     expect(root.querySelector('.rulebook table')).not.toBeNull();
+  });
+});
+
+describe('auditi piir', () => {
+  it('päeva 6 teade ja reegel näitavad selle arsti piiri, ka pärast raamatupidaja palkamist', () => {
+    const rule = DAYS[5].rules.find((r) => r.includes('{audit}'))!;
+    expect(topicsOf(rule)).toEqual(['kord']);
+    for (const [persona, investments, limit] of [[undefined, [], 50], ['valve', [], 35], ['audiitor', [], 65], ['kuulaja', ['raamatupidaja'], 65]] as const) {
+      const s = { ...newGame(), persona, investments: [...investments], day: 6 };
+      expect(needsAudit({ ...s, auditRisk: limit - 1 })).toBe(false);
+      expect(needsAudit({ ...s, auditRisk: limit })).toBe(true);
+      root.innerHTML = '';
+      void runMorning(root, DAYS[5], s);
+      expect(root.querySelector('.memo')!.textContent).toContain(`${limit}% või üle selle`);
+      // Reegel jääb käsiraamatusse kuu lõpuni ja otsing leiab selle numbri järgi.
+      for (const n of [6, 30]) {
+        root.innerHTML = '';
+        open(n, s);
+        chip('koik').click();
+        expect(items().filter((li) => li.textContent!.includes(`Auditirisk õhtul ${limit}%`))).toHaveLength(1);
+      }
+    }
+    // Kohatäidet ei näe mängija kunagi ja ükski teade ega reegel ei ütle kindlat numbrit.
+    for (const d of DAYS) for (const text of [...d.memo, ...d.rules]) {
+      expect(withAuditLimit(text, {})).not.toMatch(/[{}]/);
+      if (/auditirisk/i.test(text)) expect(text).toContain('{audit}');
+    }
   });
 });

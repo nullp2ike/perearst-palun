@@ -380,7 +380,7 @@ The campaign ends with a Riigikogu committee hearing on lifting the ownership re
 
 ## Tervisekassa audit
 
-When the evening audit risk is `AUDIT.threshold` (50) or more, the next morning an inspector visits after the newspaper and before the first patient (`src/rules/audit.ts`, scene `src/scenes/audit.ts`, texts `src/content/audit/et.ts`). To try it, open the game with `?audit`. It doesn't touch the save.
+When the evening audit risk reaches the doctor's limit (`perksOf(s).auditAt`: 50, but 35 or 65 for two of the doctors, and 15 more with the accountant), on the next working morning an inspector visits after the newspaper and before the first patient (`src/rules/audit.ts`, scene `src/scenes/audit.ts`, texts `src/content/audit/et.ts`). In memos and rules write the limit as `{audit}`: `withAuditLimit` fills in this doctor's number. To try it, open the game with `?audit`. It doesn't touch the save.
 
 - **What's reviewed:** every decision goes into `GameState.history`. The inspector looks only at spending:
   - accepted bribes (always first)

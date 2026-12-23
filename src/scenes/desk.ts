@@ -9,6 +9,7 @@ import { Typewriter, typingAllowed } from '../typewriter';
 import { moodOf, reactionTo } from '../content/moods';
 import { DIAGNOSIS_CHART, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
 import type { CounselTopic, DayContent, Diagnosis, RefusalReason, Document, Mood, PatientCase, Stamp, Tool } from '../content/types';
+import { withAuditLimit } from '../rules/audit';
 import { DayRecorder, openDay, replay } from '../rules/midday';
 import { onLeave } from '../leave';
 import { THINK_MINUTES } from '../rules/maie';
@@ -639,7 +640,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     $('.btn-rules').addEventListener('click', () => {
       // Filtrid: täna lisandunud reeglid, kõik, teemad (reeglid võivad olla mitmes) ja päris juhised. Otsing vaatab kõike.
       const prevCount = DAYS.find((d) => d.day === day.day - 1)?.rules.length ?? 0;
-      const rules = day.rules.map((text, i) => ({ text, n: i + 1, fresh: i >= prevCount, topics: topicsOf(text) }));
+      const rules = day.rules.map((text, i) => ({ text: withAuditLimit(text, s), n: i + 1, fresh: i >= prevCount, topics: topicsOf(text) }));
       const topics = TOPIC_ORDER.filter((x) => rules.some((r) => r.topics.includes(x)));
       const filters = ['tana', 'koik', ...topics, 'real'];
       const chipLabel = (f: string) => (f === 'tana' ? t('rb.today') : f === 'koik' ? t('rb.all') : f === 'real' ? t('reallife.title') : topicLabel(f as RuleTopic));
