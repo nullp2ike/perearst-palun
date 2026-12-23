@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Text review</title>
+<meta name="claude:search" content="A proofreading tool for the game Mis mureks? (What’s the Trouble?). It shows every text of the game in Estonian and English side by side, sorted by day, patient and screen. The reader marks lines that need a fix, writes a note or a better wording, ticks off scenes as checked and sees which ones are left. Green desk colours, white paper cards and red FIX stamps. Also: translation review, localisation checker, proofreading list.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#dde7df,#141c18);--card:light-dark(#fffdf8,#202b25);--ink:light-dark(#24231f,#efeadd);--soft:light-dark(#5a615a,#aab6ac);
+--rule:light-dark(#e4e2d8,#33403a);--desk:light-dark(#3f6350,#26392f);--desk2:light-dark(#345342,#1d2d25);--on:#fff;
+--red:light-dark(#b93628,#ff9184);--tint:light-dark(#fbe6e1,#46261f);--yel:light-dark(#fdf0c9,#453a19);--good:light-dark(#2f6b49,#8fd0a8);--field:light-dark(#fff,#17201b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid light-dark(#1f6feb,#8ab8ff);outline-offset:2px}
+[hidden]{display:none!important}
+.top{background:var(--desk);color:var(--on);padding:28px max(16px,calc((100vw - 1240px)/2)) 20px}
+.top h1{margin:0;font-size:clamp(32px,5vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.line{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.line.head{justify-content:space-between}
+#progress{margin:10px 0 6px;font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--desk2);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:#e8b54a;border-radius:5px}
+.seg{display:flex;background:var(--desk2);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--on);min-height:44px;padding:0 14px;border-radius:8px;font-weight:600}
+.seg button[aria-pressed=true]{background:light-dark(#fffdf8,#cfe0d3);color:#24231f}
+#q{flex:1 1 220px;min-height:50px;border:0;border-radius:10px;background:var(--card);padding:0 14px;color:var(--ink)}
+#q::placeholder{color:var(--soft);opacity:1}
+.big{border:0;border-radius:10px;min-height:50px;padding:0 18px;font-weight:800;background:#e8b54a;color:#24231f}
+#state{margin:0;padding:12px max(16px,calc((100vw - 1240px)/2));background:var(--yel)}
+.wrap{max-width:1272px;margin:0 auto;padding:20px 16px 90px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+#toc{display:none}
+#pickrow label{display:block;font-weight:600;margin-bottom:4px}
+#pick{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--rule);background:var(--card);padding:0 12px}
+main h2{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.lead{margin:0 0 16px;color:var(--soft);max-width:70ch}
+.scene{background:var(--card);border-radius:14px;margin:0 0 18px;overflow:clip}
+.scene>header{padding:16px 18px 10px}
+.scene h3{margin:0;font-size:20px;line-height:1.25;font-weight:800}
+.scene header p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.row{border-top:1px solid var(--rule);padding:10px 18px}
+.lab{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.lab b{display:block;width:fit-content;background:var(--yel);color:var(--ink);font-weight:600;border-radius:5px;padding:0 6px;margin-top:2px}
+.cell{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:2px 8px;border-radius:8px;padding:2px 0 2px 8px;margin-left:-8px}
+.cell p{margin:0;padding:9px 0;white-space:pre-line;overflow-wrap:break-word}
+.cell var{font-style:normal;background:light-dark(#dbe9f7,#22384d);border-radius:4px;padding:0 4px}
+.cell.on{background:var(--tint)}
+.cell .old{color:var(--soft);padding-bottom:0}
+.cell .old s{text-decoration-thickness:1px}
+.flag{border:0;background:none;min-height:44px;width:56px;padding:0;color:var(--soft);display:grid;place-items:center;align-self:start}
+.flag svg{width:20px;height:20px;opacity:.65}
+.flag:hover svg{opacity:1;color:var(--red)}
+.flag:disabled{opacity:.35;cursor:default}
+.flag span{display:none;border:2.5px solid var(--red);color:var(--red);border-radius:5px;padding:1px 6px;font-weight:800;font-size:15px;line-height:1.2;transform:rotate(-7deg)}
+.on .flag span{display:block}.on .flag svg{display:none}
+.edit{grid-column:1/-1;padding:0 8px 10px 0;display:grid;gap:8px}
+.edit label{font-size:14px;font-weight:600}
+.edit textarea{width:100%;min-height:72px;field-sizing:content;resize:vertical;border:1px solid light-dark(#c9a79f,#80574e);border-radius:8px;background:var(--field);padding:9px 11px;font-size:16px;line-height:1.45}
+.edit .line{gap:4px 8px}
+.txt{border:0;background:none;min-height:44px;padding:0 6px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.edit small{font-size:14px;color:var(--soft);margin-left:auto}
+.edit small.bad{color:var(--red);font-weight:600}
+.answer{padding:0 0 6px}
+.answer strong{display:block;font-size:14px}
+.scene details{border-top:1px solid var(--rule)}
+.scene summary{padding:12px 18px;min-height:44px;color:var(--soft);font-size:15px;cursor:pointer}
+.scene footer{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.done{border:2px solid var(--good);color:var(--good);background:none;border-radius:10px;min-height:46px;padding:0 16px;font-weight:600}
+.done[aria-pressed=true]{background:var(--good);color:light-dark(#fff,#10251a)}
+.done:disabled{opacity:.45;cursor:default}
+.plain{border:2px solid var(--rule);background:var(--card);border-radius:10px;min-height:46px;padding:0 16px;font-weight:600}
+.empty{background:var(--card);border-radius:14px;padding:32px 24px;font-size:18px}
+.empty p{margin:0 0 6px;max-width:60ch}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:light-dark(#24231f,#efeadd);color:light-dark(#fff,#1b1a17);border-radius:12px;padding:6px 8px 6px 18px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:5}
+@media(min-width:1000px){
+ .wrap{grid-template-columns:250px minmax(0,1fr);gap:28px;padding-top:28px}
+ #pickrow{display:none}
+ #toc{display:block;position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--card);border-radius:14px;padding:8px}
+ #toc button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%;border:0;background:none;text-align:left;padding:7px 10px;border-radius:8px;font-size:15px;line-height:1.35}
+ #toc button:not([aria-current]):hover{background:var(--bg)}
+ #toc button[aria-current]{background:light-dark(#3f6350,#cfe0d3);color:light-dark(#fff,#1b1a17)}
+ #toc small{font-size:13px;opacity:.75;white-space:nowrap}
+ #toc small b{color:var(--red)}
+ #toc [aria-current] small b{color:inherit}
+}
+@media(min-width:1100px){
+ .row{display:grid;grid-template-columns:128px minmax(0,1fr) minmax(0,1fr);gap:20px}
+ .row.one{grid-template-columns:128px minmax(0,1fr)}
+ .lab{padding-top:12px}
+}
+@media(max-width:1099px){.cell[data-l=en] p{color:light-dark(#34516e,#b9d0e8)}}
+@media(prefers-reduced-motion:no-preference){.on .flag span{animation:stamp .16s ease-out}@keyframes stamp{from{transform:rotate(-7deg) scale(1.7);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="line head"><h1>Text review</h1>
+  <div class="seg" id="views" role="group" aria-label="What to show">
+   <button data-v="read" aria-pressed="true">Read</button><button data-v="open" aria-pressed="false">To fix <span id="nopen"></span></button><button data-v="answered" aria-pressed="false">Answered <span id="nans"></span></button>
+  </div></div>
+ <p id="progress">Loading the texts…</p>
+ <div class="bar"><i id="fill"></i></div>
+ <div class="line">
+  <input type="search" id="q" placeholder="Search in all texts" aria-label="Search in all texts" autocomplete="off">
+  <div class="seg" id="langs" role="group" aria-label="Language">
+   <button data-l="both" aria-pressed="true">Both</button><button data-l="et" aria-pressed="false">Estonian</button><button data-l="en" aria-pressed="false">English</button>
+  </div>
+  <button class="big" id="next" disabled>Next unchecked scene</button>
+ </div>
+</div>
+<p id="state" role="status">Loading your marks…</p>
+<div class="wrap">
+ <div id="pickrow"><label for="pick">Part of the game</label><select id="pick"></select></div>
+ <nav id="toc" aria-label="Parts of the game"></nav>
+ <main id="main"></main>
+</div>
+<div id="toast" role="status" hidden><span></span><button class="txt">Undo</button></div>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const NAMES = { et: 'Estonian', en: 'English', both: 'text' };
+const FLAG = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 18V3h11l-2.5 3.7L15 10.5H4"/></svg><span>FIX</span>';
+const PAGE = 60;
+
+let scenes = [], texts = [];
+const byKey = new Map(), byGroup = new Map(), sectionOf = new Map(), groupOf = new Map();
+const marks = new Map(), checks = new Map(); // saved state, with this page's own changes already in it
+const cells = new Map();                     // mark id → repaint function of the cell on screen
+let ui = { view: 'read', sec: '', lang: 'both', q: '' };
+let db = null, canWrite = false, limit = PAGE;
+
+// ---- small helpers
+/** Short fingerprint of a text: tells whether a line has changed since it was checked. */
+const print = (k, text) => { let h = 2166136261; const s = k + '\n' + text; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
+const langsOf = () => (ui.lang === 'both' ? ['et', 'en'] : [ui.lang]);
+const parts = (r) => (r.et === r.en ? ['both'] : langsOf());
+const textOf = (r, l) => (l === 'en' ? r.en : r.et);
+const idOf = (r, l) => `${r.k}:${l}`;
+const split = (id) => { const i = id.lastIndexOf(':'); return [id.slice(0, i), id.slice(i + 1)]; };
+const isOpen = (m) => m.status !== 'answered';
+const list = (open) => [...marks].filter(([id, m]) => isOpen(m) === open && byKey.has(split(id)[0]));
+
+/** none, changed (some line is new or different) or done, for the languages on screen. */
+function stateOf(g) {
+  const c = checks.get(g);
+  let any = false, all = true;
+  for (const l of langsOf()) {
+    if (!c?.[l]) { all = false; continue; }
+    any = true;
+    const seen = new Set(c[l]);
+    if (byGroup.get(g).some((r) => !seen.has(r['h' + l]))) all = false;
+  }
+  return all ? 'done' : any && langsOf().every((l) => c?.[l]) ? 'changed' : 'none';
+}
+const changed = (r) => { const c = checks.get(r.g); return langsOf().some((l) => c?.[l] && !c[l].includes(r['h' + l])); };
+
+// ---- saving: one write at a time for a document, the newest state wins
+const queue = new Map(), busy = new Set(), failed = new Map();
+async function flush(path) {
+  if (busy.has(path)) return;
+  busy.add(path);
+  while (queue.has(path)) {
+    const data = queue.get(path);
+    queue.delete(path);
+    paintPath(path);
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const ref = db.doc(path);
+        await (data ? ref.set(data) : ref.delete());
+        failed.delete(path);
+        break;
+      } catch (e) {
+        if (attempt === 0 && e?.code === 'unavailable') { await new Promise((r) => setTimeout(r, 600 + Math.random() * 900)); continue; }
+        if (!queue.has(path)) failed.set(path, { data, code: e?.code });
+        break;
+      }
+    }
+  }
+  busy.delete(path);
+  paintPath(path);
+}
+function save(path, data) { failed.delete(path); queue.set(path, data); flush(path); }
+const unsettled = (path) => queue.has(path) || busy.has(path) || failed.has(path) || timers.has(path);
+const timers = new Map(); // notes being typed
+function saveSoon(path, id) {
+  clearTimeout(timers.get(path));
+  timers.set(path, setTimeout(() => saveNow(path, id), 800));
+}
+function saveNow(path, id) {
+  if (!timers.has(path)) return;
+  clearTimeout(timers.get(path));
+  timers.delete(path);
+  if (marks.has(id)) save(path, marks.get(id));
+}
+function paintPath(path) {
+  const [kind, ...rest] = path.split('/');
+  if (kind === 'marks') cells.get(rest.join('/'))?.();
+  else if (failed.has(path)) say('Your check mark was not saved. Press it again to retry.');
+}
+addEventListener('visibilitychange', () => { if (document.hidden) for (const path of [...timers.keys()]) saveNow(path, path.slice(6)); });
+
+// ---- actions
+let undo = null, toastTimer;
+function toast(text, back) {
+  $('toast').firstElementChild.textContent = text;
+  undo = back;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 7000);
+}
+$('toast').lastElementChild.onclick = () => { undo?.(); $('toast').hidden = true; };
+
+function setMark(id, m) {
+  if (m) marks.set(id, m); else marks.delete(id);
+  const path = 'marks/' + id;
+  clearTimeout(timers.get(path)); timers.delete(path);
+  save(path, m ?? null);
+  cells.get(id)?.();
+  counts();
+}
+function toggleMark(r, l) {
+  const id = idOf(r, l), was = marks.get(id);
+  if (!was) { setMark(id, { text: textOf(r, l), note: '', status: 'open', at: new Date().toISOString() }); return true; }
+  setMark(id, null);
+  if (was.note) toast('Mark and note removed.', () => setMark(id, was));
+  return false;
+}
+function toggleCheck(g) {
+  const c = { ...(checks.get(g) ?? {}) }, on = stateOf(g) !== 'done';
+  for (const l of langsOf()) { if (on) c[l] = byGroup.get(g).map((r) => r['h' + l]); else delete c[l]; }
+  c.at = new Date().toISOString();
+  const keep = c.et || c.en;
+  if (keep) checks.set(g, c); else checks.delete(g);
+  save('checks/' + g, keep ? c : null);
+  paintScene(g);
+  counts();
+}
+
+// ---- drawing
+function fillText(p, text) {
+  p.replaceChildren(...text.split(/(\{\w+\})/).map((s) => (/^\{\w+\}$/.test(s) ? Object.assign(el('var', '', s), { title: 'The game fills this in' }) : s)));
+}
+function cell(r, l) {
+  const id = idOf(r, l), box = el('div', 'cell'), p = el('p'), flag = el('button', 'flag');
+  box.dataset.l = l;
+  p.lang = l === 'both' ? '' : l;
+  flag.innerHTML = FLAG;
+  flag.setAttribute('aria-label', `This ${l === 'both' ? 'text' : NAMES[l] + ' text'} needs a fix`);
+  flag.title = 'Needs a fix';
+  let edit = null, note, saved, old = null, ans = null;
+  const paint = () => {
+    const m = marks.get(id), path = 'marks/' + id, now = textOf(r, l);
+    box.classList.toggle('on', !!m && isOpen(m));
+    flag.setAttribute('aria-pressed', String(!!m && isOpen(m)));
+    flag.disabled = !canWrite || (!!m && !isOpen(m));
+    old?.remove(); ans?.remove(); old = ans = null;
+    if (m && m.text !== now) {
+      old = el('p', 'old'); old.append(isOpen(m) ? 'You marked: ' : 'Before: ', el('s', '', m.text));
+      box.prepend(old); old.style.gridColumn = '1/-1';
+    }
+    if (m && !isOpen(m)) {
+      ans = el('div', 'edit answer');
+      if (m.note) { const q = el('div'); q.append(el('strong', '', 'Your note'), m.note); ans.append(q); }
+      if (m.answer) { const a = el('div'); a.append(el('strong', '', 'Claude'), m.answer); ans.append(a); }
+      const bar = el('div', 'line'), ok = el('button', 'plain', 'Good now'), no = el('button', 'txt', 'Still needs a fix');
+      ok.disabled = no.disabled = !canWrite;
+      ok.onclick = () => { setMark(id, null); toast('Mark closed.', () => setMark(id, m)); };
+      no.onclick = () => setMark(id, { ...m, status: 'open', text: now, at: new Date().toISOString() });
+      bar.append(ok, no); ans.append(bar); box.append(ans);
+    }
+    if (m && isOpen(m)) {
+      if (!edit) {
+        edit = el('div', 'edit');
+        const label = el('label', '', 'What is wrong, or how should it read? (optional)');
+        note = el('textarea'); note.id = 'note-' + id; label.htmlFor = note.id; note.rows = 2; note.value = m.note ?? '';
+        const bar = el('div', 'line'), copy = el('button', 'txt', 'Start from this text'), del = el('button', 'txt', 'Remove mark');
+        saved = el('small');
+        const changedNote = () => { const cur = marks.get(id); if (!cur) return; marks.set(id, { ...cur, note: note.value }); saveSoon(path, id); saved.textContent = ''; };
+        note.oninput = changedNote;
+        note.onblur = () => saveNow(path, id);
+        copy.onclick = () => { note.value = note.value.trim() ? note.value + '\n' + now : now; changedNote(); note.focus(); };
+        del.onclick = () => toggleMark(r, l);
+        bar.append(copy, del, saved); edit.append(label, note, bar); box.append(edit);
+      } else if (document.activeElement !== note && !timers.has(path) && note.value !== (m.note ?? '')) note.value = m.note ?? '';
+      const bad = failed.get(path);
+      saved.className = bad ? 'bad' : '';
+      saved.replaceChildren();
+      if (bad) {
+        const again = el('button', 'txt', 'Try again');
+        again.onclick = () => save(path, marks.get(id) ?? null);
+        saved.append('Not saved. ', again);
+      } else saved.textContent = queue.has(path) || busy.has(path) ? 'Saving…' : 'Saved';
+    } else if (edit) { edit.remove(); edit = null; }
+  };
+  fillText(p, textOf(r, l));
+  flag.onclick = () => { if (toggleMark(r, l) && matchMedia('(pointer:fine)').matches) note?.focus(); };
+  box.append(p, flag);
+  cells.set(id, paint);
+  paint();
+  return box;
+}
+function row(r, only) {
+  const ls = only ?? parts(r), d = el('div', 'row' + (ls.length === 1 ? ' one' : '')), lab = el('div', 'lab', r.l);
+  if (ui.view === 'read' && !ui.q && changed(r)) lab.append(el('b', '', 'Changed'));
+  d.dataset.k = r.k;
+  d.append(lab, ...ls.map((l) => cell(r, l)));
+  return d;
+}
+const painters = new Map(); // group on screen → repaint its check button
+function paintScene(g) { painters.get(g)?.(); }
+/** One patient, call or screen. `rows` limits it to some lines (search results and marked lines). */
+function scene(g, rows) {
+  const info = groupOf.get(g), s = el('section', 'scene'), h = el('header');
+  s.dataset.g = g;
+  h.append(el('h3', '', info.title));
+  if (!rows && info.note) h.append(el('p', '', info.note));
+  if (rows) h.append(el('p', '', sectionOf.get(g).title));
+  s.append(h);
+  if (rows) {
+    rows.forEach(([r, ls]) => s.append(row(r, ls)));
+    const f = el('footer'), go = el('button', 'plain', 'Open the whole scene');
+    go.onclick = () => openScene(g, rows[0][0].k);
+    f.append(go); s.append(f);
+    return s;
+  }
+  const all = byGroup.get(g), folded = all.filter((r) => r.x && !parts(r).some((l) => marks.has(idOf(r, l))));
+  const hidden = new Set(folded.length > 1 ? folded : []);
+  all.forEach((r) => { if (!hidden.has(r)) s.append(row(r)); });
+  if (hidden.size) {
+    const d = el('details'); d.append(el('summary', '', `${hidden.size} short lines: names, numbers and words already shown before`));
+    d.ontoggle = () => { if (d.open && d.children.length === 1) d.append(...[...hidden].map((r) => row(r))); };
+    s.append(d);
+  }
+  const f = el('footer'), b = el('button', 'done');
+  const paint = () => { const st = stateOf(g); b.setAttribute('aria-pressed', String(st === 'done')); b.textContent = st === 'done' ? 'Checked' : st === 'changed' ? 'Mark as checked again' : 'Mark as checked'; b.disabled = !canWrite; };
+  b.onclick = () => toggleCheck(g);
+  f.append(b); s.append(f);
+  painters.set(g, paint); paint();
+  return s;
+}
+function grouped(found) {
+  const m = new Map();
+  for (const x of found) { const g = x[0].g; if (!m.has(g)) m.set(g, []); m.get(g).push(x); }
+  return [...m].map(([g, rows]) => scene(g, rows));
+}
+function more(total) {
+  if (total <= limit) return [];
+  const b = el('button', 'plain', `Show more (${total - limit} left)`);
+  b.onclick = () => { limit += PAGE; draw(true); };
+  return [b];
+}
+const empty = (...lines) => { const d = el('div', 'empty'); d.append(...lines.map((t) => el('p', '', t))); return d; };
+
+function draw(keep) {
+  for (const path of [...timers.keys()]) saveNow(path, path.slice(6));
+  cells.clear(); painters.clear();
+  const main = $('main'), y = scrollY;
+  const top = (title, lead) => { const a = [el('h2', '', title)]; if (lead) a.push(el('p', 'lead', lead)); return a; };
+  if (ui.q) {
+    const q = ui.q.toLowerCase();
+    const found = texts.filter((r) => parts(r).some((l) => textOf(r, l).toLowerCase().includes(q)) || r.k.toLowerCase() === q);
+    main.replaceChildren(...top(`${found.length} ${found.length === 1 ? 'line' : 'lines'} with “${ui.q}”`), ...grouped(found.slice(0, limit).map((r) => [r])), ...more(found.length));
+    if (!found.length) main.append(empty('Nothing found. Try a shorter part of the word.'));
+  } else if (ui.view !== 'read') {
+    const open = ui.view === 'open', order = new Map(texts.map((r, i) => [r.k, i]));
+    const rows = new Map();
+    for (const [id] of list(open)) { const [k, l] = split(id); if (!rows.has(k)) rows.set(k, []); rows.get(k).push(l); }
+    const found = [...rows].map(([k, ls]) => [byKey.get(k), ls.sort((a, b) => (a < b ? 1 : -1))]).sort((a, b) => order.get(a[0].k) - order.get(b[0].k));
+    main.replaceChildren(...top(open ? 'To fix' : 'Answered', open ? 'Lines you marked. When you are ready, tell Claude “fix the marked texts”.' : 'Claude has changed or answered these. Close the ones that are good now.'));
+    if (found.length && open) {
+      const b = el('button', 'plain', 'Copy the list'); b.style.marginBottom = '16px';
+      b.onclick = async () => {
+        const out = found.flatMap(([r, ls]) => ls.map((l) => `${r.k} (${l})\n${textOf(r, l)}${marks.get(idOf(r, l))?.note ? '\n→ ' + marks.get(idOf(r, l)).note : ''}`)).join('\n\n');
+        try { await navigator.clipboard.writeText(out); b.textContent = 'Copied'; } catch { b.textContent = 'Copying is not allowed here'; }
+      };
+      main.append(b);
+    }
+    main.append(...grouped(found.slice(0, limit)), ...more(found.length));
+    if (!found.length) main.append(open ? empty('Nothing marked yet.', 'Press the flag beside a text to mark it.') : empty('No answers yet.', 'When Claude has gone through your marks, the new texts appear here.'));
+  } else {
+    const s = scenes.find((x) => x.id === ui.sec) ?? scenes[0], i = scenes.indexOf(s);
+    const f = el('div', 'line');
+    if (scenes[i - 1]) { const b = el('button', 'plain', '← ' + scenes[i - 1].title); b.onclick = () => go(scenes[i - 1].id); f.append(b); }
+    if (scenes[i + 1]) { const b = el('button', 'plain', scenes[i + 1].title + ' →'); b.onclick = () => go(scenes[i + 1].id); f.append(b); }
+    main.replaceChildren(...top(s.title, 'Press the flag beside a text that needs a fix. When the rest of a scene is fine, mark it as checked.'), ...s.groups.map((g) => scene(g.id)), f);
+  }
+  document.querySelectorAll('#views button').forEach((b) => b.setAttribute('aria-pressed', String(!ui.q && b.dataset.v === ui.view)));
+  document.querySelectorAll('#langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === ui.lang)));
+  counts();
+  if (keep) scrollTo(0, y);
+}
+function counts() {
+  if (!scenes.length) return;
+  let done = 0;
+  const flagged = new Map();
+  for (const [id] of list(true)) { const s = sectionOf.get(byKey.get(split(id)[0]).g).id; flagged.set(s, (flagged.get(s) ?? 0) + 1); }
+  for (const s of scenes) {
+    const n = s.groups.filter((g) => stateOf(g.id) === 'done').length, f = flagged.get(s.id) ?? 0;
+    done += n;
+    const num = `${n}/${s.groups.length}`;
+    s.opt.textContent = `${s.title} (${num} checked${f ? `, ${f} to fix` : ''})`;
+    s.btn.lastElementChild.replaceChildren(...(f ? [el('b', '', `${f} to fix`), ' · '] : []), num);
+    const cur = ui.view === 'read' && !ui.q && s.id === ui.sec;
+    if (cur) { s.btn.setAttribute('aria-current', 'true'); $('pick').value = s.id; } else s.btn.removeAttribute('aria-current');
+  }
+  const total = groupOf.size, what = ui.lang === 'both' ? '' : ` in ${NAMES[ui.lang]}`;
+  $('progress').textContent = `${done} of ${total} scenes checked${what}`;
+  $('fill').style.width = `${(100 * done) / total}%`;
+  $('nopen').textContent = list(true).length || '';
+  $('nans').textContent = list(false).length || '';
+  $('next').disabled = done === total;
+}
+function remember() { try { localStorage.setItem('text-review', JSON.stringify({ sec: ui.sec, lang: ui.lang })); } catch { /* private window */ } }
+function go(sec, view = 'read') {
+  ui = { ...ui, view, sec, q: '' }; $('q').value = ''; limit = PAGE;
+  if (view === 'read' && location.hash !== '#' + sec) history.replaceState(null, '', '#' + sec);
+  remember(); draw();
+  $('main').scrollIntoView();
+}
+function openScene(g, k) {
+  go(sectionOf.get(g).id);
+  const s = document.querySelector(`[data-g="${CSS.escape(g)}"]`);
+  if (k && byKey.get(k).x) { const d = s.querySelector('details'); if (d && !s.querySelector(`[data-k="${CSS.escape(k)}"]`)) d.open = true; }
+  (k && s.querySelector(`[data-k="${CSS.escape(k)}"]`) || s).scrollIntoView({ block: k ? 'center' : 'start' });
+}
+$('next').onclick = () => {
+  const all = scenes.flatMap((s) => s.groups.map((g) => g.id));
+  const from = all.indexOf(scenes.find((s) => s.id === ui.sec)?.groups[0].id);
+  const g = [...all.slice(from), ...all.slice(0, from)].find((x) => stateOf(x) !== 'done');
+  if (g) openScene(g);
+};
+$('views').onclick = (e) => { const v = e.target.closest('button')?.dataset.v; if (v) go(ui.sec, v); };
+$('langs').onclick = (e) => { const l = e.target.closest('button')?.dataset.l; if (l) { ui.lang = l; remember(); draw(true); } };
+let typing;
+$('q').oninput = () => { clearTimeout(typing); typing = setTimeout(() => { ui.q = $('q').value.trim().length > 1 ? $('q').value.trim() : ''; limit = PAGE; draw(true); }, 200); };
+$('pick').onchange = () => go($('pick').value);
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== ui.sec && scenes.some((s) => s.id === h)) go(h); });
+
+// ---- loading
+function say(text) { $('state').textContent = text ?? ''; $('state').hidden = !text; }
+async function read(url, onBytes) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  const chunks = [], reader = res.body.getReader();
+  for (let n = 0; ; ) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); n += value.length; onBytes(n); }
+  return JSON.parse(await new Blob(chunks).text());
+}
+function unlock(on) { if (canWrite === on) return; canWrite = on; for (const f of [...cells.values(), ...painters.values()]) f(); }
+async function connect() {
+  db = window.claude?.use ? await window.claude.use('db').catch(() => null) : null;
+  if (!db) return say('Marks can’t be saved here. Open this page on claude.ai while signed in to mark texts.');
+  let readOnly = false;
+  const got = { marks: false, checks: false }, cached = { marks: false, checks: false };
+  const ready = () => {
+    if (!got.marks || !got.checks) return;
+    clearTimeout(slow);
+    say(readOnly ? 'You can read the texts but not mark them. Ask the owner to share the page with you as a Contributor.' : '');
+    unlock(!readOnly);
+  };
+  window.claude.use('user').then((u) => u?.can('data.write')).then((may) => { readOnly = may === false; ready(); }, () => {});
+  const slow = setTimeout(() => {
+    if (cached.marks && cached.checks) { got.marks = got.checks = true; ready(); } else say('Your saved marks can’t be reached yet. You can read; marking opens as soon as they load.');
+  }, 10000);
+  const watch = (name, store, onChange) => db.collection(name).onSnapshot((snap) => {
+    const there = new Set(), touched = [];
+    for (const d of snap.docs) {
+      there.add(d.id);
+      if (unsettled(`${name}/${d.id}`)) continue;
+      const data = d.data();
+      if (JSON.stringify(store.get(d.id)) !== JSON.stringify(data)) { store.set(d.id, { ...data }); touched.push(d.id); }
+    }
+    for (const id of [...store.keys()]) if (!there.has(id) && !unsettled(`${name}/${id}`)) { store.delete(id); touched.push(id); }
+    cached[name] = true;
+    if (!snap.metadata.fromCache) got[name] = true;
+    if (touched.length) onChange(touched);
+    ready();
+  }, () => { clearTimeout(slow); unlock(false); say('The saved marks have stopped updating. Reload the page to go on marking.'); });
+  watch('marks', marks, (ids) => {
+    const typingNow = document.activeElement?.tagName === 'TEXTAREA';
+    if (!canWrite || ui.view !== 'read' && !ui.q && !typingNow && ids.some((id) => marks.has(id) && !cells.has(id))) draw(true);
+    else ids.forEach((id) => cells.get(id)?.());
+    counts();
+  });
+  watch('checks', checks, (ids) => { if (ui.view === 'read' && !ui.q && document.activeElement?.tagName !== 'TEXTAREA' && !canWrite) draw(true); else ids.forEach(paintScene); counts(); });
+}
+async function start(back) {
+  try {
+    [scenes, texts] = await Promise.all([read('scenes.json', () => {}), read('texts.json', (n) => { $('progress').textContent = `Loading the texts… ${(n / 1e6).toFixed(1)} MB`; })]);
+  } catch {
+    $('progress').textContent = 'The texts did not load. Reload the page to try again.';
+    return;
+  }
+  for (const s of scenes) for (const g of s.groups) { groupOf.set(g.id, g); sectionOf.set(g.id, s); byGroup.set(g.id, []); }
+  for (const r of texts) { r.het = print(r.k, r.et); r.hen = print(r.k, r.en); byKey.set(r.k, r); byGroup.get(r.g).push(r); }
+  for (const s of scenes) {
+    s.opt = el('option'); s.opt.value = s.id; $('pick').append(s.opt);
+    s.btn = el('button'); s.btn.append(el('span', '', s.title), el('small')); s.btn.onclick = () => go(s.id); $('toc').append(s.btn);
+  }
+  let kept = {};
+  try { kept = JSON.parse(localStorage.getItem('text-review')) ?? {}; } catch { /* private window */ }
+  const has = (id) => scenes.some((s) => s.id === id);
+  const hash = location.hash.slice(1);
+  ui.lang = ['et', 'en'].includes(back?.lang ?? kept.lang) ? back?.lang ?? kept.lang : 'both';
+  ui.sec = has(back?.sec) ? back.sec : has(hash) ? hash : has(kept.sec) ? kept.sec : scenes[0].id;
+  ui.view = ['open', 'answered'].includes(back?.view) ? back.view : 'read';
+  if (back?.q) { ui.q = back.q; $('q').value = back.q; }
+  draw();
+  if (back?.y) scrollTo(0, back.y);
+  connect();
+}
+window.claude?.hot?.snapshot?.(() => ({ view: ui.view, sec: ui.sec, lang: ui.lang, q: ui.q, y: scrollY }));
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
