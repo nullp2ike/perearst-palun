@@ -223,7 +223,7 @@ export const d12 = {
   'd12.andres.wrongReason': 'Paastuglükoos 11,9 (piir 7,0) ja HbA1c 8,4% (piir 6,5%): see on 2. tüüpi diabeet ja ravi võib alata → KINNITA.',
   'd12.andres.reply.kinnita': 'Aitäh! Ja mina arvasin, et olen lihtsalt vana. Naine ei ole enam kade.',
   'd12.andres.reply.keeldu': 'Nii et punased nooled ei tähenda midagi? No tore. Lähen joon klaasi vett.',
-  'd12.rules.5': '2. tüüpi diabeet: paastuglükoos 7,0 või üle või HbA1c 6,5% või üle → ravi võib alata: KINNITA.',
+  'd12.rules.5': '2. tüüpi diabeet: paastuglükoos 7,0 või üle või HbA1c 6,5% või üle → ravi võib alata: KINNITA. Mõlemad on alla selle → rohtu ei anta, abiks on liikumine ja toit: KEELDU.',
   'd12.leili.wants': 'verevedeldaja',
   'd12.leili.lines.0.text': 'Tere. Lapselaps kinkis jõuludeks nutikella. Nüüd see muudkui teatab mulle, et mu süda ei pea takti.',
   'd12.leili.lines.1.text': 'Laulsin nelikümmend aastat kooris ja keegi ei kurtnud. Õde tegi hommikul EKG ära. Naabrinaine võtab verevedeldajat, kas mul on ka vaja?',
@@ -243,5 +243,5 @@ export const d12 = {
   'd12.leili.reply.keeldu': 'Selge. Võtan kella ära, siis ei ole ka muret.',
   'd12.leili.digilugu.0': 'Kõrgvererõhktõbi, ravi enalapriiliga',
   'd12.leili.digilugu.1': 'EKG (õde Maie): kodade virvendusarütmia. Insuldiriski skoor CHA₂DS₂-VA 3 punkti (vanus 2, kõrge vererõhk 1)',
-  'd12.rules.6': 'Kodade virvendusarütmia: digiloos on EKG ja insuldiriski skoor. EKG näitab virvendust ja skoor on 2 või rohkem → verevedeldaja: KINNITA. EKG korras → KEELDU, mida nutikell ka ei ütleks.',
+  'd12.rules.6': 'Kodade virvendusarütmia: digiloos on EKG ja insuldiriski skoor. EKG näitab virvendust ja skoor on 2 või rohkem → verevedeldaja: KINNITA. Skoor on 1 → KINNITA ainult siis, kui digiloos verejooksu ohtu ei ole. Skoor on 0 või EKG on korras → KEELDU, mida nutikell ka ei ütleks.',
 };

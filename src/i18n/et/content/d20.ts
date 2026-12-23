@@ -11,7 +11,7 @@ export const d20 = {
   'd20.newspaper.side.2': 'Tööandjate Liit: „Hoolduslehed, haiguslehed, relvaload… perearstid peaksid rohkem töötama."',
   'd20.newspaper.side.3': 'Ilmateade: nädalavahetus tuuline. Siis tuleb gripp.',
   'd20.mattias.wants': 'antibiootikum',
-  'd20.mattias.lines.0.text': 'Tere. Kurk on nii valus, et ei saa neelata. Ema ütles, et mine ise, sa oled kuusteist.',
+  'd20.mattias.lines.0.text': 'Tere. Kurk on nii valus, et neelata on jube. Ema ütles, et mine ise, sa oled kuusteist.',
   'd20.mattias.lines.1.text': 'Köha ei ole. Lihtsalt kurk. Ja palavik.',
   'd20.mattias.documents.1.title': 'Antibiootikumi soov',
   'd20.mattias.documents.1.drug': 'Penitsilliin',
@@ -227,5 +227,5 @@ export const d20 = {
   'd20.rita.photo.1.value': '11 cm, eelmisel nädalal 5 cm',
   'd20.rita.photo.2.label': 'Kuju',
   'd20.rita.photo.2.value': 'punane rõngas, keskelt hele',
-  'd20.rules.2': 'Punane nahk: laienev rõngas pärast puugihammustust või kuum, valus ja terava servaga laik koos palavikuga → antibiootikum kohe, vereproovi pole vaja: KINNITA.',
+  'd20.rules.2': 'Punane nahk: laienev rõngas pärast puugihammustust või kuum, valus ja terava servaga laik koos palavikuga → antibiootikum kohe, vereproovi pole vaja: KINNITA. Kui patsient on segaduses või vererõhk on madal, võib see olla veremürgitus → KIIRABI.',
 };

@@ -168,7 +168,7 @@ export const d19 = {
   'd19.tonu.remote': 'Tere. Unerohi on otsas. Võtan seda ainult pärast öövahetust, muidu ei saa päeval magada. Kuu aega tagasi kirjutasite, pakk on tühi. Tõnu',
   'd19.liivi.remote': 'Tere. Põlv valutab, palun tramadooli retsepti. MegaKliinik andis küll, aga see sai kuidagi kiiresti otsa ja neil on nüüd kahenädalane järjekord. Teil on lihtsam. Liivi Raudsepp',
   'd19.kaspar.wants': 'antibiootikum kurguvalu vastu',
-  'd19.kaspar.remote': 'Tere. Kurk on kolm päeva valus, neelata ei saa, palavik 38,9. Sõbrannal oli sama ja ta sai antibiootikumi. Kas saate mulle ka retsepti välja kirjutada? Töölt ei saa ära olla. Kaspar',
+  'd19.kaspar.remote': 'Tere. Kurk on kolm päeva valus, neelata on ka valus, palavik 38,9. Sõbrannal oli sama ja ta sai antibiootikumi. Kas saate mulle ka retsepti välja kirjutada? Töölt ei saa ära olla. Kaspar',
   'd19.kaspar.remoteWrong': 'Kurguvalu vastu antibiootikumi kirja põhjal ei kirjutata: angiini ja viirust eristavad ainult läbivaatus ja streptotest. Õige oli kutsuda ta vastuvõtule.',
   'd19.kaspar.lines.0': 'Kutsusite mind kohale. Kurk on endiselt nagu tulega kõrvetatud.',
   'd19.kaspar.lines.1': 'Ma loodan, et saan nüüd selle antibiootikumi.',
@@ -229,5 +229,5 @@ export const d19 = {
   'd19.veiko.wrongReason': 'Valus villiline lööve ainult ühel kehapoolel, tekkis eile: vöötohatis. Viirusevastane ravim aitab, kui alustada 72 tunni jooksul → KINNITA.',
   'd19.veiko.reply.kinnita': 'Aitäh! Ja ring ei saagi täis? Lähen ütlen torumehele.',
   'd19.veiko.reply.keeldu': 'Siis jääb üle loota, et ring on mul lai.',
-  'd19.rules.2': 'Vöötohatis (valusad villid ainult ühel kehapoolel): kuni 72 tundi lööbe algusest → viirusevastane ravim: KINNITA. Lööve silma juures → SAATEKIRI silmaarstile samal päeval.',
+  'd19.rules.2': 'Vöötohatis (valusad villid ainult ühel kehapoolel): kuni 72 tundi lööbe algusest → viirusevastane ravim: KINNITA. Hiljem see tavaliselt enam ei aita → KEELDU. Lööve silma juures → alati SAATEKIRI silmaarstile samal päeval.',
 };

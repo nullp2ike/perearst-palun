@@ -2,7 +2,7 @@
 // Päev 16: üksikpatsiendid, memo, ajaleht, kõned.
 export const d16 = {
   'd16.rules.1': 'Antibiootikumi ei kirjutata viirushaiguse (külmetus, gripp) korral → KEELDU.',
-  'd16.rules.2': 'Palavik, mandlitel valged katud ja köha ei ole → tee streptotest. Positiivne → KINNITA (antibiootikum), diagnoos „Angiin". Negatiivne → see on viirus: antibiootikum KEELDU, haigusleht diagnoosiga „Viirusnakkus".',
+  'd16.rules.2': 'Palavik, mandlitel valged katud ja köha ei ole → tee streptotest. Positiivne → KINNITA (antibiootikum), diagnoos „Angiin". Negatiivne → see on viirus: antibiootikum KEELDU, haigusleht diagnoosiga „Viirusnakkus". Suu ei avane või isegi vesi ei lähe alla → KIIRABI.',
   'd16.rules.3': 'Patsient räägib keelt, mille jaoks tõlki ei ole → otsusta läbivaatuse ja paberite järgi. Kui neist ei piisa ja asi ei ole kiire → KEELDU: uus aeg koos tõlgiga. Kiire abi ei oota tõlki → KIIRABI.',
   'd16.weekday': 'Esmaspäev',
   'd16.newspaper.masthead': 'PÄEVALEHT PLUSS',
@@ -39,7 +39,7 @@ export const d16 = {
   'd16.rando.wrongReason': 'Külmetus on viirus — antibiootikum ei aita ja kapis tagavarana hoitud kuurid teevad bakterid resistentseks.',
   'd16.rando.reply.keeldu': 'Siis ma nuuskan pulmas. Kõik nutavad niikuinii.',
   'd16.tiina.wants': 'antibiootikum',
-  'd16.tiina.lines.0.text': 'Tere… kurk on nii valus, et ma ei saa neelata. Isegi vett.',
+  'd16.tiina.lines.0.text': 'Tere… kurk on nii valus, et iga lonks on piin. Isegi vesi.',
   'd16.tiina.lines.1.text': 'Palavik on kõrge. Köha ei ole, ainult see kurk. Nagu klaasikilde neelaks.',
   'd16.tiina.documents.1.fields.0.label': 'Patsient',
   'd16.tiina.documents.1.fields.0.value': 'Tiina Leht',
@@ -216,7 +216,7 @@ export const d16 = {
   'd16.arvi.reply.saatekiri': 'Enne analüüs? Naabrinaisel ei olnud. …Hea küll, aga talle ma seda ei räägi.',
   'd16.arvi.reply.kinnita': 'Aitäh. Lähen näitan naabrinaisele.',
   'd16.arvi.reply.keeldu': 'Siis küsin naabrinaiselt. Tal jäi üks tablett üle.',
-  'd16.rules.4': 'Põiepõletik (kipitus, sage urineerimine): 18–65-aastasel naisel, kes pole rase, piisab kaebusest → KINNITA. Mees, rase või üle 65-aastane → enne uriinianalüüs: SAATEKIRI.',
+  'd16.rules.4': 'Põiepõletik (kipitus, sage urineerimine): 18–65-aastasel naisel, kes pole rase, piisab kaebusest → KINNITA. Mees, rase, alla 18- või üle 65-aastane → enne uriinianalüüs: SAATEKIRI.',
   'd16.ahti.wants': 'verevedeldaja',
   'd16.ahti.remote': 'Tere! Nutikell ütles kolmanda energiajoogi järel, et mul võib olla virvendusarütmia. Käisin õe juures EKG-d tegemas, vastus on digiloos. Lugesin foorumist, et nüüd peab kohe verevedeldajat võtma. Kirjutage palun retsept. Kell ootab ka vastust. Ahti Lubi',
   'd16.ahti.wrongReason': 'EKG on korras, insuldirisk on 0 punkti ja kell läks ärevaks energiajoogi järel: verevedeldaja tooks ainult verejooksu ohu → KEELDU.',

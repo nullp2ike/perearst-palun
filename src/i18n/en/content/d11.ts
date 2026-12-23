@@ -179,7 +179,7 @@ export const d11: Record<keyof typeof source, string> = {
   'd11.silver.wrongReason': 'Third day of diarrhoea, no blood, no fever and drinks stay down: it passes by itself and an antibiotic won’t help.',
   'd11.silver.reply.kinnita': 'Thank you! I’ll go straight to the pharmacy. If they haven’t got a toilet, a little later.',
   'd11.silver.reply.keeldu': 'All right. Tea and the sofa, then. The path’s there already.',
-  'd11.rules.3': 'Diarrhoea and vomiting: no antibiotic, it passes by itself. If drinks won’t stay down and there’s hardly any urine → AMBULANCE.',
+  'd11.rules.3': 'Diarrhoea and vomiting: no antibiotic, it passes by itself. Blood in the stool, or diarrhoea for more than 7 days → REFERRAL for a stool test. Drinks won’t stay down and there’s hardly any urine → AMBULANCE.',
   'd11.sulo.wants': 'medicine to quit smoking',
   'd11.sulo.lines.0.text': 'Hello. I made a New Year’s resolution. I lasted until five. In the morning.',
   'd11.sulo.lines.1.text': 'I hear there are tablets. The whole family heard me promise, so there’s no going back.',
@@ -197,5 +197,5 @@ export const d11: Record<keyof typeof source, string> = {
   'd11.sulo.wrongReason': 'Strong nicotine dependence (first cigarette on waking), he wants to quit and nothing speaks against it: varenicline with counselling → APPROVE.',
   'd11.sulo.reply.kinnita': 'Thank you! Now I’m placing a bet too. On myself.',
   'd11.sulo.reply.keeldu': 'I see. The family’s about to get rich, then.',
-  'd11.rules.4': 'Tablets to quit smoking (varenicline): strong dependence and the patient wants to quit → APPROVE. Not in pregnancy → REFUSE, counselling helps instead.',
+  'd11.rules.4': 'Tablets to quit smoking (varenicline): moderate or strong dependence and the patient wants to quit → APPROVE. Mild dependence, pregnancy or age under 18 → REFUSE, counselling helps instead.',
 };

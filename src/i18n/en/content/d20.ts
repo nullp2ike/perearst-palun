@@ -12,7 +12,7 @@ export const d20: Record<keyof typeof source, string> = {
   'd20.newspaper.side.2': 'Employers’ Confederation: “Carer’s leave notes, sick notes, firearms licences… family doctors should work harder.”',
   'd20.newspaper.side.3': 'Weather: windy weekend. Then the flu.',
   'd20.mattias.wants': 'antibiotics',
-  'd20.mattias.lines.0.text': 'Hi. My throat hurts so much I can’t swallow. Mum said go on your own, you’re sixteen.',
+  'd20.mattias.lines.0.text': 'Hi. My throat’s so sore, swallowing is horrible. Mum said go on your own, you’re sixteen.',
   'd20.mattias.lines.1.text': 'No cough. Just my throat. And a fever.',
   'd20.mattias.documents.1.title': 'Antibiotic request',
   'd20.mattias.documents.1.drug': 'Penicillin',
@@ -228,5 +228,5 @@ export const d20: Record<keyof typeof source, string> = {
   'd20.rita.photo.1.value': '11 cm, 5 cm last week',
   'd20.rita.photo.2.label': 'Shape',
   'd20.rita.photo.2.value': 'red ring, pale in the middle',
-  'd20.rules.2': 'Red skin: a spreading ring after a tick bite, or a hot, sore patch with a sharp edge and a fever → antibiotic straight away, no blood test needed: APPROVE.',
+  'd20.rules.2': 'Red skin: a spreading ring after a tick bite, or a hot, sore patch with a sharp edge and a fever → antibiotic straight away, no blood test needed: APPROVE. If the patient is confused or has low blood pressure, it may be sepsis → AMBULANCE.',
 };

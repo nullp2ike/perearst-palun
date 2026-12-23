@@ -192,7 +192,7 @@ export const d15 = {
   'd15.kaie.wrongReason': 'Uus kõrge vererõhk alla 180/110 ja kaebusi ei ole: enne rohtu mõõdab patsient rõhku kodus 4–7 päeva → KEELDU.',
   'd15.kaie.reply.kinnita': 'Aitäh. Nüüd ma magan. Kas rohi mõjub ka muudele numbritele?',
   'd15.kaie.reply.keeldu': 'Terve nädala hommikul ja õhtul? Hea küll. Koer jääb seniks mõõtmata.',
-  'd15.rules.3': 'Uus kõrge vererõhk (140/90 või üle) ilma kaebusteta: enne rohtu mõõdab patsient kodus 4–7 päeva → KEELDU. 180/110 või üle → ravi kohe: KINNITA.',
+  'd15.rules.3': 'Uus kõrge vererõhk: 140/90 või üle → enne rohtu mõõdab patsient kodus 4–7 päeva: KEELDU. 180/110 või üle → ravi kohe: KINNITA. 180/110 või üle koos peavalu, iivelduse või nägemishäiretega on kriis → KIIRABI.',
   'd15.ragnar.wants': 'saatekiri MRT-uuringule',
   'd15.ragnar.lines.0.text': 'Tere. Tõstsin eile kappi ja selg jäi nii kangeks, et naine pani mulle täna sokid jalga.',
   'd15.ragnar.lines.1.text': 'Tahan MRT-d, et teaks, mis seal sees on. Naabril tehti ka. Autole tehakse ju ka diagnostika.',

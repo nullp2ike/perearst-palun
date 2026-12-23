@@ -265,5 +265,5 @@ export const d21 = {
   'd21.madli.reply.keeldu': 'Selge. Siis maks.',
   'd21.madli.digilugu.0': 'Günekoloog: tugev menstruatsioon, muud haigust ei leitud',
   'd21.madli.digilugu.1': 'Analüüs: hemoglobiin 106 g/l (naisel norm 117–153), ferritiin 6 µg/l (madal)',
-  'd21.rules.4': 'Rauapuudus: tugeva menstruatsiooniga noorel naisel → rauatabletid: KINNITA. Mehel või üle 50-aastasel → kõigepealt otsi verejooksu: SAATEKIRI gastroenteroloogile (mao ja soole uuring).',
+  'd21.rules.4': 'Rauapuudus: tugeva menstruatsiooniga noorel naisel või rasedal → rauatabletid: KINNITA. Kõigil teistel täiskasvanutel → kõigepealt otsi verejooksu: SAATEKIRI gastroenteroloogile (mao ja soole uuring). Must väljaheide ja madal vererõhk → KIIRABI.',
 };

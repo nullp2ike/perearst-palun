@@ -3,7 +3,7 @@
 import type { d16 as source } from '../../et/content/d16';
 export const d16: Record<keyof typeof source, string> = {
   'd16.rules.1': 'No antibiotics for a viral illness (cold, flu) → REFUSE.',
-  'd16.rules.2': 'Fever, white patches on the tonsils and no cough → do a strep test. Positive → APPROVE (antibiotic), diagnosis “Strep throat (bacterial)”. Negative → it’s a virus: REFUSE the antibiotic, sick note with diagnosis “Viral infection”.',
+  'd16.rules.2': 'Fever, white patches on the tonsils and no cough → do a strep test. Positive → APPROVE (antibiotic), diagnosis “Strep throat (bacterial)”. Negative → it’s a virus: REFUSE the antibiotic, sick note with diagnosis “Viral infection”. The mouth won’t open or not even water goes down → AMBULANCE.',
   'd16.rules.3': 'The patient speaks a language nobody can interpret → decide by the examination and the papers. If they aren’t enough and it isn’t urgent → REFUSE: a new appointment with an interpreter. Urgent care doesn’t wait for an interpreter → AMBULANCE.',
   'd16.weekday': 'Monday',
   'd16.newspaper.masthead': 'DAILY PLUS',
@@ -40,7 +40,7 @@ export const d16: Record<keyof typeof source, string> = {
   'd16.rando.wrongReason': 'A cold is a virus: antibiotics don’t help, and courses kept in the cupboard “just in case” make bacteria resistant.',
   'd16.rando.reply.keeldu': 'Then I’ll blow my nose at the wedding. Everyone’s crying anyway.',
   'd16.tiina.wants': 'antibiotics',
-  'd16.tiina.lines.0.text': 'Hello… my throat hurts so much I can’t swallow. Not even water.',
+  'd16.tiina.lines.0.text': 'Hello… my throat hurts so much that every sip is agony. Even water.',
   'd16.tiina.lines.1.text': 'High fever. No cough, just the throat. Like swallowing broken glass.',
   'd16.tiina.documents.1.fields.0.label': 'Patient',
   'd16.tiina.documents.1.fields.0.value': 'Tiina Leht',
@@ -217,7 +217,7 @@ export const d16: Record<keyof typeof source, string> = {
   'd16.arvi.reply.saatekiri': 'A test first? My neighbour didn’t need one. …All right, but I’m not telling her.',
   'd16.arvi.reply.kinnita': 'Thank you. I’ll go and show my neighbour.',
   'd16.arvi.reply.keeldu': 'Then I’ll ask my neighbour. She’s got a tablet left.',
-  'd16.rules.4': 'Bladder infection (stinging, peeing often): for a woman aged 18–65 who isn’t pregnant, symptoms are enough → APPROVE. A man, a pregnant woman or anyone over 65 → a urine test first: REFERRAL.',
+  'd16.rules.4': 'Bladder infection (stinging, peeing often): for a woman aged 18–65 who isn’t pregnant, symptoms are enough → APPROVE. A man, a pregnant woman, or anyone under 18 or over 65 → a urine test first: REFERRAL.',
   'd16.ahti.wants': 'a blood thinner',
   'd16.ahti.remote': 'Hello! After my third energy drink my smartwatch said I might have atrial fibrillation. I had an ECG with the nurse and the result is in my health record. I read on a forum that you have to start a blood thinner right away. Please send the prescription. The watch is waiting for an answer too. Ahti Lubi',
   'd16.ahti.wrongReason': 'The ECG is normal, the stroke risk is 0 points and the watch panicked after energy drinks: a blood thinner would only add a risk of bleeding → REFUSE.',

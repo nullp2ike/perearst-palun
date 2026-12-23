@@ -12,7 +12,7 @@ export const d26 = {
   'd26.newspaper.side.2': 'Uuring: iga kolmas tervishoiutöötaja on läbipõlemise äärel. Teised kaks ei vastanud, sest olid tööl.',
   'd26.newspaper.side.3': 'Horoskoop, Neitsi: sa oled väsinud. See ei ole horoskoop, see on diagnoos.',
   'd26.rules.3': 'Ärevus või paanikahood (kui depressiooni ja kurnatuse skoor on alla 12), enesevigastamine ilma enesetapumõteteta või depressioon, kui lehte pole vaja (pensionär, lapsega kodus, õpilane) → SAATEKIRI vaimse tervise õele või psühholoogile. Tasuta, uuringufondi ei kuluta.',
-  'd26.rules.4': 'Mäluhäire (mälutest alla 3 punkti, analüüsid korras) → SAATEKIRI neuroloogile. Söömishäire märgid (kiire kaalulangus, aeglane pulss) → SAATEKIRI söömishäirete ravisse, tervisetõendit ei anta. Psühhoos (hääled, veendumus, et jälitatakse) → KIIRABI.',
+  'd26.rules.4': 'Mäluhäire: mälutest alla 3 punkti ja analüüsid korras → SAATEKIRI neuroloogile; 3 punkti või rohkem → KEELDU, test tehakse hiljem uuesti. Söömishäire märgid (kiire kaalulangus, aeglane pulss) → SAATEKIRI söömishäirete ravisse, tervisetõendit ei anta. Psühhoos (hääled, veendumus, et jälitatakse) → KIIRABI.',
   'd26.memoTitle': 'Terviseamet · Vaimne tervis pärast epideemiat',
   'd26.memo.0': 'Pärast epideemiat tulevad paljud kurnatuse ja meeleoluhäirega. Laske patsiendil täita EEK-2 küsimustik.',
   'd26.memo.1': 'Depressiooni või kurnatuse skoor 12 või üle → leht ja diagnoos „Depressioon / kurnatus". Kõik skoorid alla 12 → KEELDU.',

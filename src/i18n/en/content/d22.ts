@@ -2,7 +2,7 @@
 // Day 22: one-off patients, memo, newspaper, calls.
 import type { d22 as source } from '../../et/content/d22';
 export const d22: Record<keyof typeof source, string> = {
-  'd22.rules.1': 'Pulse oximeter: blood oxygen saturation (SpO₂) below 92% → AMBULANCE, diagnosis “Pneumonia”, even if the patient seems to be getting better.',
+  'd22.rules.1': 'Pulse oximeter: blood oxygen saturation (SpO₂) below 92% → AMBULANCE, diagnosis “Pneumonia”, even if the patient seems to be getting better. 92–94% is borderline: listen to the lungs and decide by the other readings.',
   'd22.weekday': 'Tuesday',
   'd22.newspaper.masthead': 'DAILY PLUS',
   'd22.newspaper.headline': 'Hospitals: patients with flu complications are arriving too late',
@@ -13,7 +13,7 @@ export const d22: Record<keyof typeof source, string> = {
   'd22.newspaper.side.3': 'Horoscope, Libra: take a deep breath. If you can.',
   'd22.memoTitle': 'Health Board · Pulse oximeter',
   'd22.memo.0': 'The most dangerous complication of flu is pneumonia. Sometimes you can’t hear it with a stethoscope — but the oxygen in the blood drops.',
-  'd22.memo.1': 'Clip the oximeter onto a fingertip. Normal is 95–100%. Below 92% → AMBULANCE.',
+  'd22.memo.1': 'Clip the oximeter onto a fingertip. Normal is 95–100%. Below 92% → AMBULANCE. 92–94% is borderline: listen to the lungs.',
   'd22.memo.3': 'Vaccines: the delayed January batch has finally arrived, 3 doses for us. The waiting list goes first.',
   'd22.memo.2': 'The patient may tell you they feel fine. The number doesn’t lie.',
   'd22.valdo.wants': 'sick note',
@@ -189,5 +189,5 @@ export const d22: Record<keyof typeof source, string> = {
   'd22.liivika.lines.1.text': 'I’m 27 and healthy. Can I have the referral now?',
   'd22.liivika.reply.keeldu': 'Exercise? That won’t fit in the frame. …But I could livestream Nordic walking!',
   'd22.liivika.reply.saatekiri': 'Great! I’ll tag you in the post.',
-  'd22.rules.3': 'Osteoporosis: over 50 and broke a bone in a fall from standing height → REFERRAL for a bone density scan. Young with no fracture → REFUSE.',
+  'd22.rules.3': 'Osteoporosis: over 50 and broke a bone in a fall from standing height, or the health record shows a high fracture risk (FRAX) → REFERRAL for a bone density scan. Otherwise → REFUSE.',
 };

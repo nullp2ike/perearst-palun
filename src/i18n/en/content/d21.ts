@@ -266,5 +266,5 @@ export const d21: Record<keyof typeof source, string> = {
   'd21.madli.reply.keeldu': 'I see. Liver it is.',
   'd21.madli.digilugu.0': 'Gynaecologist: heavy periods, no other illness found',
   'd21.madli.digilugu.1': 'Test: haemoglobin 106 g/L (normal for women 117–153), ferritin 6 µg/L (low)',
-  'd21.rules.4': 'Low iron: a young woman with heavy periods → iron tablets: APPROVE. A man, or anyone over 50 → look for bleeding first: REFERRAL to a gastroenterologist (stomach and bowel tests).',
+  'd21.rules.4': 'Low iron: a young woman with heavy periods, or a pregnant woman → iron tablets: APPROVE. All other adults → look for bleeding first: REFERRAL to a gastroenterologist (stomach and bowel tests). Black stools and low blood pressure → AMBULANCE.',
 };

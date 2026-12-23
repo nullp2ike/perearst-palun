@@ -178,7 +178,7 @@ export const d11 = {
   'd11.silver.wrongReason': 'Kõhulahtisus kolmandat päeva, verd ei ole, palavikku ei ole ja jook püsib sees: see läheb ise üle, antibiootikum ei aita.',
   'd11.silver.reply.kinnita': 'Aitäh! Lähen kohe apteeki. Kui apteegis vetsu ei ole, siis natuke hiljem.',
   'd11.silver.reply.keeldu': 'Hea küll. Tee ja diivan siis. Rada on ju valmis.',
-  'd11.rules.3': 'Kõhulahtisus ja oksendamine: antibiootikumi ei anta, see läheb ise üle. Kui jook ei püsi sees ja uriini peaaegu ei tule → KIIRABI.',
+  'd11.rules.3': 'Kõhulahtisus ja oksendamine: antibiootikumi ei anta, see läheb ise üle. Väljaheites on verd või kõhulahtisus kestab üle 7 päeva → SAATEKIRI väljaheite analüüsile. Jook ei püsi sees ja uriini peaaegu ei tule → KIIRABI.',
   'd11.sulo.wants': 'rohi suitsetamisest loobumiseks',
   'd11.sulo.lines.0.text': 'Tere. Andsin uusaastalubaduse. Pidasin vastu kella viieni. Mitte õhtul, öösel.',
   'd11.sulo.lines.1.text': 'Räägitakse, et on olemas tabletid. Lubadust kuulis terve suguvõsa, tagasi võtta enam ei saa.',
@@ -196,5 +196,5 @@ export const d11 = {
   'd11.sulo.wrongReason': 'Tugev nikotiinisõltuvus (esimene suits kohe ärgates), tahab ise loobuda ja vastunäidustusi pole: varenikliin koos nõustamisega → KINNITA.',
   'd11.sulo.reply.kinnita': 'Aitäh! Vean nüüd ise ka kihla. Enda peale.',
   'd11.sulo.reply.keeldu': 'Selge. Suguvõsa saab siis rikkaks.',
-  'd11.rules.4': 'Suitsetamisest loobumise tabletid (varenikliin): tugev sõltuvus ja patsient tahab loobuda → KINNITA. Rasedale ei anta → KEELDU, abiks on nõustamiskabinet.',
+  'd11.rules.4': 'Suitsetamisest loobumise tabletid (varenikliin): mõõdukas või tugev sõltuvus ja patsient tahab loobuda → KINNITA. Kerge sõltuvus, rasedus või vanus alla 18 → KEELDU, abiks on nõustamiskabinet.',
 };

@@ -2,7 +2,7 @@
 // Day 9: one-off patients, memo, newspaper, calls.
 import type { d9 as source } from '../../et/content/d9';
 export const d9: Record<keyof typeof source, string> = {
-  'd9.rules.1': 'Blood pressure 180/110 or higher AND headache, nausea or visual disturbance = hypertensive crisis → AMBULANCE.',
+  'd9.rules.1': 'Blood pressure 180/110 or higher (one high number is enough) AND headache, nausea or visual disturbance = hypertensive crisis → AMBULANCE.',
   'd9.rules.2': 'High blood pressure without symptoms is not a crisis: no ambulance.',
   'd9.weekday': 'Monday',
   'd9.newspaper.masthead': 'DAILY PLUS',

@@ -13,7 +13,7 @@ export const d26: Record<keyof typeof source, string> = {
   'd26.newspaper.side.2': 'Survey: one in three healthcare workers is on the verge of burnout. The other two didn’t reply because they were at work.',
   'd26.newspaper.side.3': 'Horoscope, Virgo: you are tired. This is not a horoscope, it’s a diagnosis.',
   'd26.rules.3': 'Anxiety or panic attacks (if the depression and exhaustion scores are below 12), self-harm without suicidal thoughts, or depression when no sick note is needed (pensioner, at home with a child, student) → REFERRAL to a mental health nurse or psychologist. Free, doesn’t use the test budget.',
-  'd26.rules.4': 'Memory problems (memory test under 3 points, blood tests normal) → REFERRAL to a neurologist. Signs of an eating disorder (rapid weight loss, slow pulse) → REFERRAL to eating disorder treatment; no health certificate. Psychosis (hearing voices, convinced they are being followed) → AMBULANCE.',
+  'd26.rules.4': 'Memory problems: memory test under 3 points and blood tests normal → REFERRAL to a neurologist; 3 points or more → REFUSE and repeat the test later. Signs of an eating disorder (rapid weight loss, slow pulse) → REFERRAL to eating disorder treatment; no health certificate. Psychosis (hearing voices, convinced they are being followed) → AMBULANCE.',
   'd26.memoTitle': 'Health Board · Mental health after the epidemic',
   'd26.memo.0': 'After the epidemic, many people will come in exhausted or with mood disorders. Have the patient fill in the EST-Q questionnaire.',
   'd26.memo.1': 'Depression or exhaustion score 12 or above → sick note and diagnosis “Depression / exhaustion”. All scores below 12 → REFUSE.',

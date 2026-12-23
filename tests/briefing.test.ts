@@ -105,6 +105,54 @@ describe('reeglid, mis jäävad käsiraamatusse kuu lõpuni', () => {
     }
   });
 
+  it('piiriga reegel ütleb, mida teha mõlemal pool piiri', () => {
+    // [reegel, mis otsused peavad kirjas olema, juhtumid, mis varem jäid vastuseta]
+    const rows: [string, (keyof typeof STAMP_LABEL)[], RegExp, RegExp][] = [
+      ['d11.rules.3', ['saatekiri', 'kiirabi'], /on verd|üle 7 päeva/, /Blood in the stool|more than 7 days/],
+      ['d11.rules.4', ['kinnita', 'keeldu'], /Kerge sõltuvus/, /Mild dependence/],
+      ['d12.rules.5', ['kinnita', 'keeldu'], /on alla selle/, /below that/],
+      ['d12.rules.6', ['kinnita', 'keeldu'], /Skoor on 1 .*Skoor on 0/, /score of 1 .*score of 0/],
+      ['d15.rules.3', ['kinnita', 'keeldu', 'kiirabi'], /kriis/, /crisis/],
+      ['d16.rules.2', ['kinnita', 'keeldu', 'kiirabi'], /Suu ei avane/, /mouth won’t open/],
+      ['d16.rules.4', ['kinnita', 'saatekiri'], /alla 18/, /under 18/],
+      ['d18.rules.3', ['kinnita', 'keeldu'], /3 päevaga/, /after 3 days/],
+      ['d18.rules.4', ['kiirabi', 'saatekiri', 'ekonsult'], /Muidu enne vereanalüüs/, /Otherwise blood tests first/],
+      ['d19.rules.2', ['kinnita', 'keeldu', 'saatekiri'], /Hiljem/, /Later than that/],
+      ['d20.rules.2', ['kinnita', 'kiirabi'], /segaduses/, /confused/],
+      ['d21.rules.4', ['kinnita', 'saatekiri', 'kiirabi'], /Kõigil teistel täiskasvanutel/, /All other adults/],
+      ['d22.rules.1', ['kiirabi'], /92–94%/, /92–94%/],
+      ['d22.rules.3', ['saatekiri', 'keeldu'], /Muidu/, /Otherwise/],
+      ['d23.rules.4', ['kinnita', 'keeldu'], /Kõrge vererõhk, varasem veresoonetromb/, /High blood pressure, an earlier blood clot/],
+      ['d26.rules.4', ['saatekiri', 'keeldu', 'kiirabi'], /3 punkti või rohkem/, /3 points or more/],
+      ['d27.rules.3', ['kinnita', 'keeldu'], /kriim ei veritse/, /scratch that doesn’t bleed/],
+    ];
+    for (const [key, stamps, inEt, inEn] of rows) {
+      const texts = [et, en].map((dict) => (dict as Record<string, string>)[key]);
+      expect(texts[0], key).toMatch(inEt);
+      expect(texts[1], key).toMatch(inEn);
+      for (const s of stamps) texts.forEach((x, i) => expect(x, key).toContain(([et, en][i] as Record<string, string>)[`ref.stamp.${s}`]));
+    }
+  });
+
+  it('kes vale otsuse järel haigemana tagasi tuleb, selle märk ja õige tempel on käsiraamatus kirjas', () => {
+    const signs: [string, RegExp][] = [
+      ['d15-silver-tagasi', /Väljaheites on verd/],
+      ['d19-tiina-tagasi', /Suu ei avane/],
+      ['d24-uno-tagasi', /Must väljaheide ja madal vererõhk/],
+      ['d27-helmut-tagasi', /segaduses või vererõhk on madal/],
+    ];
+    for (const [id, sign] of signs) {
+      const { c, d } = cases.find((x) => x.c.id === id)!;
+      const rule = rules(d.day).find((r) => sign.test(r)) ?? '';
+      expect(c.correct.some((s) => rule.slice(rule.search(sign)).includes(STAMP_LABEL[s])), id).toBe(true);
+    }
+  });
+
+  it('kes ütleb, et ta ei saa neelata, vajab kiirabi (muidu on neelata valus)', () => {
+    const cannot = cases.filter(({ c }) => /neelata ei saa|ei saa (isegi vett )?neelata/i.test([c.remote?.text ?? '', ...c.lines.map((l) => l.text)].join(' ')));
+    expect(cannot.filter(({ c }) => !c.correct.includes('kiirabi')).map(({ c }) => c.id)).toEqual([]);
+  });
+
   it('eriarsti juurde saadetav uuring ei näi uuringufondi uuringuna', () => {
     for (const id of ['d17-koit', 'd21-uno']) expect(referralKind(cases.find(({ c }) => c.id === id)!.c)).toBe('eriarst');
     expect(rules(21).filter((r) => /unearsti juurde|gastroenteroloogile/.test(r))).toHaveLength(2);

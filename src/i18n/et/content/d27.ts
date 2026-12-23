@@ -289,5 +289,5 @@ export const d27 = {
   'd27.meinhard.photo.0.value': 'vasaku käe selg',
   'd27.meinhard.photo.1.label': 'Nahk',
   'd27.meinhard.photo.1.value': 'punane triip, nahk terve, verd pole',
-  'd27.rules.3': 'Loomahammustus: sügav hambajälg käes → antibiootikum: KINNITA. Nahk on terve ja teetanuse vaktsiin kehtib → KEELDU.',
+  'd27.rules.3': 'Loomahammustus: sügav hambajälg, eriti käes → antibiootikum: KINNITA. Nahk on terve või kriim ei veritse → KEELDU, ka siis, kui teetanuse vaktsiin vajab uuendamist.',
 };

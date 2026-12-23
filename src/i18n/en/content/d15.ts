@@ -193,7 +193,7 @@ export const d15: Record<keyof typeof source, string> = {
   'd15.kaie.wrongReason': 'New high blood pressure below 180/110 and no symptoms: before any tablets, the patient measures it at home for 4–7 days → REFUSE.',
   'd15.kaie.reply.kinnita': 'Thank you. Now I’ll sleep. Do the tablets work on other numbers too?',
   'd15.kaie.reply.keeldu': 'Mornings and evenings for a week? All right. The dog will have to wait its turn.',
-  'd15.rules.3': 'New high blood pressure (140/90 or more) without symptoms: before tablets, the patient measures it at home for 4–7 days → REFUSE. 180/110 or more → treatment straight away: APPROVE.',
+  'd15.rules.3': 'New high blood pressure: 140/90 or more → before tablets, the patient measures it at home for 4–7 days: REFUSE. 180/110 or more → treatment straight away: APPROVE. 180/110 or more with headache, nausea or visual disturbance is a crisis → AMBULANCE.',
   'd15.ragnar.wants': 'a referral for an MRI scan',
   'd15.ragnar.lines.0.text': 'Hello. I lifted a wardrobe yesterday and my back seized up so badly that my wife put my socks on for me today.',
   'd15.ragnar.lines.1.text': 'I want an MRI, so I know what’s going on in there. My neighbour got one. They run diagnostics on cars, don’t they?',

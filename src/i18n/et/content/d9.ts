@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day09.ts
 // Päev 9: üksikpatsiendid, memo, ajaleht, kõned.
 export const d9 = {
-  'd9.rules.1': 'Vererõhk 180/110 või üle JA peavalu, iiveldus või nägemishäired = hüpertensiivne kriis → KIIRABI.',
+  'd9.rules.1': 'Vererõhk 180/110 või üle (piisab, kui üks arv on nii kõrge) JA peavalu, iiveldus või nägemishäired = hüpertensiivne kriis → KIIRABI.',
   'd9.rules.2': 'Kõrge vererõhk ilma kaebusteta ei ole kriis: kiirabi ei kutsuta.',
   'd9.weekday': 'Esmaspäev',
   'd9.newspaper.masthead': 'PÄEVALEHT PLUSS',

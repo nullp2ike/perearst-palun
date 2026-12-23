@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day22.ts
 // Päev 22: üksikpatsiendid, memo, ajaleht, kõned.
 export const d22 = {
-  'd22.rules.1': 'Oksümeeter (pulssoksümeeter): hapnikusisaldus veres (SpO₂) alla 92% → KIIRABI, diagnoos „Kopsupõletik", ka siis, kui patsient tundub kosuv.',
+  'd22.rules.1': 'Oksümeeter (pulssoksümeeter): hapnikusisaldus veres (SpO₂) alla 92% → KIIRABI, diagnoos „Kopsupõletik", ka siis, kui patsient tundub kosuv. 92–94% on piiripealne: kuula kopse ja otsusta teiste näitude järgi.',
   'd22.weekday': 'Teisipäev',
   'd22.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd22.newspaper.headline': 'Haiglad: gripi tüsistustega patsiendid jõuavad kohale liiga hilja',
@@ -12,7 +12,7 @@ export const d22 = {
   'd22.newspaper.side.3': 'Horoskoop, Kaalud: hinga sügavalt. Kui saad.',
   'd22.memoTitle': 'Terviseamet · Pulssoksümeeter',
   'd22.memo.0': 'Gripi kõige ohtlikum tüsistus on kopsupõletik. Mõnikord ei kuule seda stetoskoobiga — aga hapnik veres langeb.',
-  'd22.memo.1': 'Pange oksümeeter sõrme otsa. Normaalne on 95–100%. Alla 92% → KIIRABI.',
+  'd22.memo.1': 'Pange oksümeeter sõrme otsa. Normaalne on 95–100%. Alla 92% → KIIRABI. 92–94% on piiripealne: kuulake kopse.',
   'd22.memo.3': 'Vaktsiinid: hilinenud jaanuari partii jõudis lõpuks kohale, meile 3 doosi. Ootenimekiri saab esimesena.',
   'd22.memo.2': 'Patsient võib öelda, et tal on kõik hästi. Number ei valeta.',
   'd22.valdo.wants': 'töövõimetusleht',
@@ -188,5 +188,5 @@ export const d22 = {
   'd22.liivika.lines.1.text': 'Olen 27 ja terve. Kas saan nüüd saatekirja?',
   'd22.liivika.reply.keeldu': 'Liikumine? See ei mahu ju pilti. …Aga ma võin kepikõndi üle kanda!',
   'd22.liivika.reply.saatekiri': 'Super! Märgin teid postituses ära.',
-  'd22.rules.3': 'Luuhõrenemine: üle 50-aastane, kes murdis luu oma kõrguselt kukkudes → SAATEKIRI luutiheduse mõõtmisele. Noorel ilma murruta → KEELDU.',
+  'd22.rules.3': 'Luuhõrenemine: üle 50-aastane, kes murdis luu oma kõrguselt kukkudes või kelle murrurisk (FRAX) on digiloo järgi suur → SAATEKIRI luutiheduse mõõtmisele. Muidu → KEELDU.',
 };

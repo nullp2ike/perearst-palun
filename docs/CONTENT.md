@@ -386,6 +386,8 @@ The campaign ends with a Riigikogu committee hearing on lifting the ownership re
 - The two rules about Maie's own appointments and records change while she is ill or has left.
 - A rule stays in the handbook to day 30, so don't write "today", "new" or "from today" in it (day 30's own rule may), and name the diagnosis exactly as on its button.
 - When a rule changes what a diagnosis chart row says, add the new row to `CHART_LATER` in `src/content/reference.ts`.
+- Say what to do on both sides of a limit („alla 5%", „5–9%", „10% või üle"), and at an alarming sign (→ KIIRABI). A patient who comes back sicker after a wrong decision (`…-tagasi`) must have their sign and stamp in a rule by that day. Take the limits from the guideline in `docs/GUIDES.md`.
+- Before adding an alarming sign to a rule, search the patients' words for it: someone who only needs an antibiotic says that swallowing hurts, not that they can't swallow.
 - When a later rule seems to forbid what an earlier one asks for (referral to an eye doctor, day 19 and day 29), say in the later one what still applies.
 - `tests/briefing.test.ts` compares the memos and rules with the game's own numbers.
 

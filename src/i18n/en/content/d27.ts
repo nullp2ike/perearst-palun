@@ -290,5 +290,5 @@ export const d27: Record<keyof typeof source, string> = {
   'd27.meinhard.photo.0.value': 'back of left hand',
   'd27.meinhard.photo.1.label': 'Skin',
   'd27.meinhard.photo.1.value': 'red line, skin not broken, no blood',
-  'd27.rules.3': 'Animal bite: a deep tooth mark on the hand → antibiotic: APPROVE. Skin not broken and tetanus vaccination up to date → REFUSE.',
+  'd27.rules.3': 'Animal bite: a deep tooth mark, especially on the hand → antibiotic: APPROVE. Skin not broken, or a scratch that doesn’t bleed → REFUSE, even if the tetanus vaccination needs updating.',
 };

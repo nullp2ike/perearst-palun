@@ -224,7 +224,7 @@ export const d12: Record<keyof typeof source, string> = {
   'd12.andres.wrongReason': 'Fasting glucose 11.9 (limit 7.0) and HbA1c 8.4% (limit 6.5%): this is type 2 diabetes and treatment can start → APPROVE.',
   'd12.andres.reply.kinnita': 'Thank you! And I thought I was just old. My wife isn’t jealous any more.',
   'd12.andres.reply.keeldu': 'So the red arrows don’t mean anything? Oh good. I’ll go and have a glass of water.',
-  'd12.rules.5': 'Type 2 diabetes: fasting glucose 7.0 or more, or HbA1c 6.5% or more → treatment can start: APPROVE.',
+  'd12.rules.5': 'Type 2 diabetes: fasting glucose 7.0 or more, or HbA1c 6.5% or more → treatment can start: APPROVE. Both below that → no tablets, exercise and diet help: REFUSE.',
   'd12.leili.wants': 'a blood thinner',
   'd12.leili.lines.0.text': 'Hello. My grandchild gave me a smartwatch for Christmas. Now it keeps telling me my heart can’t keep time.',
   'd12.leili.lines.1.text': 'I sang in a choir for forty years and nobody complained. The nurse did an ECG this morning. My neighbour takes a blood thinner. Do I need one too?',
@@ -244,5 +244,5 @@ export const d12: Record<keyof typeof source, string> = {
   'd12.leili.reply.keeldu': 'I see. I’ll take the watch off, then. No watch, no worry.',
   'd12.leili.digilugu.0': 'High blood pressure, treated with enalapril',
   'd12.leili.digilugu.1': 'ECG (Nurse Maie): atrial fibrillation. Stroke risk score CHA₂DS₂-VA 3 points (age 2, high blood pressure 1)',
-  'd12.rules.6': 'Atrial fibrillation: the health record shows the ECG and the stroke risk score. Fibrillation on the ECG and a score of 2 or more → blood thinner: APPROVE. Normal ECG → REFUSE, whatever the smartwatch says.',
+  'd12.rules.6': 'Atrial fibrillation: the health record shows the ECG and the stroke risk score. Fibrillation on the ECG and a score of 2 or more → blood thinner: APPROVE. A score of 1 → APPROVE only if the health record shows no risk of bleeding. A score of 0 or a normal ECG → REFUSE, whatever the smartwatch says.',
 };

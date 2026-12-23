@@ -169,7 +169,7 @@ export const d19: Record<keyof typeof source, string> = {
   'd19.tonu.remote': 'Hello. I’ve run out of sleeping pills. I only take them after a night shift, otherwise I can’t sleep during the day. You prescribed them a month ago, the pack is empty. Tõnu',
   'd19.liivi.remote': 'Hello. My knee hurts, could I have a tramadol prescription please. MegaClinic did give me some, but somehow it ran out fast and now they have a two-week waiting list. It’s easier with you. Liivi Raudsepp',
   'd19.kaspar.wants': 'antibiotics for a sore throat',
-  'd19.kaspar.remote': 'Hello. My throat has been sore for three days, I can’t swallow, fever 38.9. A friend of mine had the same thing and she got antibiotics. Could you prescribe me some too? I can’t take time off work. Kaspar',
+  'd19.kaspar.remote': 'Hello. My throat has been sore for three days, it hurts to swallow, fever 38.9. A friend of mine had the same thing and she got antibiotics. Could you prescribe me some too? I can’t take time off work. Kaspar',
   'd19.kaspar.remoteWrong': 'Antibiotics for a sore throat aren’t prescribed from a message: only an examination and a strep test tell strep throat from a virus. The right decision was to book him a visit.',
   'd19.kaspar.lines.0': 'You asked me to come in. My throat still feels like someone took a blowtorch to it.',
   'd19.kaspar.lines.1': 'I hope I get those antibiotics now.',
@@ -230,5 +230,5 @@ export const d19: Record<keyof typeof source, string> = {
   'd19.veiko.wrongReason': 'A painful, blistering rash on one side of the body only, since yesterday: shingles. The antiviral works if started within 72 hours → APPROVE.',
   'd19.veiko.reply.kinnita': 'Thank you! And it won’t go all the way round? I’ll go and tell the plumber.',
   'd19.veiko.reply.keeldu': 'Then I can only hope I’m a wide man.',
-  'd19.rules.2': 'Shingles (painful blisters on one side of the body only): within 72 hours of the rash starting → antiviral: APPROVE. A rash near the eye → REFERRAL to an eye doctor the same day.',
+  'd19.rules.2': 'Shingles (painful blisters on one side of the body only): within 72 hours of the rash starting → antiviral: APPROVE. Later than that it usually no longer helps → REFUSE. A rash near the eye → always a REFERRAL to an eye doctor the same day.',
 };
