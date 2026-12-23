@@ -135,6 +135,7 @@ export const triin: Arc = {
   fates: [
     { when: [F.tunnistab], tone: 'good', text: t('triin.fate4') },
     { when: [F.keelatud], tone: 'bad', text: t('triin.fate1') },
+    { when: ['lubadus:triin_abi:murtud'], tone: 'neutral', text: t('triin.fate5') },
     { when: [F.vaikib], tone: 'neutral', text: t('triin.fate5') },
     { when: [F.andis], tone: 'good', text: t('triin.fate3') },
     { when: [F.usaldab], tone: 'good', text: t('triin.fate2') },

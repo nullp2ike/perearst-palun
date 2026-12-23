@@ -323,7 +323,7 @@ export const day06: DayContent = {
       hours: 2,
       label: t('d6.resistance.selts.label'),
       desc: t('d6.resistance.selts.desc'),
-      effects: { allies: 1, burnout: 4 },
+      effects: { burnout: 4, flag: 'seltsi_auditid' },
       ifFlag: 'selts_liige',
     },
   ],

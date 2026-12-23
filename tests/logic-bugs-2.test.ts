@@ -12,7 +12,7 @@ import { todaysCoffee } from '../src/rules/maie';
 import { acuteReason, isAcute, rebookedCases } from '../src/rules/reschedule';
 import { DaySession } from '../src/rules/session';
 import { t } from '../src/i18n';
-import { applyEffects, newGame, type GameState } from '../src/state/gameState';
+import { newGame, type GameState } from '../src/state/gameState';
 
 const dayNo = (n: number) => DAYS.find((d) => d.day === n)!;
 const at = (day: number, over: Partial<GameState> = {}): GameState => ({ ...newGame(0), day, ...over });
@@ -124,19 +124,10 @@ describe('Maie on haige või lahkunud', () => {
 });
 
 describe('kuulamise ettevalmistus', () => {
-  it('liitlasi ei saa olla alla nulli', () => {
-    const s = at(5);
-    applyEffects(s, { allies: -1 });
-    expect(s.allies).toBe(0);
-    applyEffects(s, { allies: 2 });
-    applyEffects(s, { allies: -1 });
-    expect(s.allies).toBe(1);
-  });
-
   it('Maie ei ütle, et kaust on tühi, kui tõend tuli kõnest või õhtust', () => {
-    const s = at(12, { allies: 3 });
+    const s = at(12, { flags: ['blogi', 'blogi_kass', 'tanel_tunnistab'] });
     expect(hearingOutlook(12, s)).toBe('papers');
-    expect(hearingOutlook(12, { ...s, flags: ['mega_info'] })).not.toBe('papers');
+    expect(hearingOutlook(12, { ...s, flags: [...s.flags, 'mega_info'] })).not.toBe('papers');
   });
 });
 

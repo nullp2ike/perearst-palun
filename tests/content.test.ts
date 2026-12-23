@@ -1,3 +1,4 @@
+import { PROMISE_IDS, promiseRule } from '../src/content/promises';
 import { describe, expect, it } from 'vitest';
 import { EKONSULT_FROM_DAY, INBOX_FROM_DAY, remoteCorrect } from '../src/rules/inbox';
 import { DAYS } from '../src/content/days';
@@ -132,6 +133,13 @@ function settableFlags(): Map<string, string[]> {
       add(c.ignore.effects, 'call');
     });
     d.resistance?.forEach((r) => add(r.effects, 'resistance'));
+  }
+  // Lubadused: tulemuse lipp ja selle mõju.
+  for (const id of PROMISE_IDS) {
+    add({ flag: `lubadus:${id}:peetud` }, 'promise');
+    add({ flag: `lubadus:${id}:murtud` }, 'promise');
+    add(promiseRule(id).kept, 'promise');
+    add(promiseRule(id).broken, 'promise');
   }
   return m;
 }
@@ -289,10 +297,17 @@ describe('kuulamine', () => {
   ['auditeeritud', 'audit_puhas', 'audit_leiti', 'audit_altkaemaks'].forEach((f) => setFlags.add(f));
   // TI-abi vale soovituse järgimine (src/rules/session.ts decide).
   setFlags.add(AI_BLIND_FLAG);
+  // Lubaduste tagajärjed (src/content/promises.ts).
+  PROMISE_IDS.forEach((id) => addFx(promiseRule(id).broken));
 
   it('iga tõendi ja tunnistaja lipp on sisus kuskil saadaval', () => {
-    // Tingimusega tunnistaja (nt rõdul istuvad patsiendid) ei tule lipust.
-    for (const x of [...EVIDENCE, ...WITNESSES.filter((w) => !w.need)]) expect(setFlags, `${x.id}: ${x.from}`).toContain(x.from);
+    for (const x of EVIDENCE) expect(setFlags, `${x.id}: ${x.from}`).toContain(x.from);
+    // Tunnistaja (liitlane) tuleb sisu lippudest või peetud lubadusest; tingimusega tunnistaja (rõdul istuvad patsiendid) ei tule lipust.
+    const promises = PROMISE_IDS.map((id) => `lubadus:${id}:peetud`);
+    for (const w of WITNESSES) {
+      expect(w.steps.length, w.id).toBeGreaterThanOrEqual(w.need ? 0 : (w.needed ?? 1));
+      for (const f of w.steps) expect([...setFlags, ...promises], `${w.id}: ${f}`).toContain(f);
+    }
   });
 
   it('väited viitavad olemasolevatele tõenditele ja tunnistajatele; tavalise väite saab ümber lükata', () => {
@@ -342,7 +357,9 @@ describe('lipud', () => {
       ...FATES.flatMap((f) => f.outcomes.flatMap((o) => o.when)),
       ...Object.values(ENDINGS).flatMap((e) => (e.variants ?? []).map((v) => v.flag)),
       ...CLAIMS.flatMap((c) => [c.ifFlag, c.orFlag]),
-      ...[...EVIDENCE, ...WITNESSES].map((x) => x.from),
+      ...EVIDENCE.map((x) => x.from),
+      ...WITNESSES.flatMap((w) => w.steps),
+      'leida_laupaev', // content/hearing/evidence.ts: Leida annab ühe murtud lubaduse andeks
       ...DAYS.flatMap((d) => [
         ...d.patients.flatMap((p) => [p.ifFlag, p.ifNotFlag]),
         ...d.calls.flatMap((c) => [(c as { ifFlag?: string }).ifFlag, (c as { ifNotFlag?: string }).ifNotFlag]),

@@ -1,6 +1,7 @@
 import { localeTag, t } from '../../i18n';
 import type { GameState } from '../../state/gameState';
 import type { Document } from '../types';
+import type { PromiseId } from '../promises';
 import { ARCS } from '../arcs';
 import { resolveFates } from '../fates';
 
@@ -18,16 +19,23 @@ export interface EvidenceItem {
   proof?: { claim: string; lines: number[] };
 }
 
-/** Liitlane, keda saab kuulamisele tunnistajaks kutsuda (üks kord). */
+/**
+ * Liitlane: nimega inimene (või selts), kes tuleb kuulamisele sinu eest rääkima ja vastab seal ühele väitele.
+ * Iga liitlane tuleb välja teenida: `steps` on lipud, mis seda näitavad (peetud lubadus, ühine ettevõtmine), ja neist
+ * peab olemas olema vähemalt `needed` (vaikimisi 1).
+ */
 export interface Witness {
   id: string;
   name: string;
   desc: string;
-  from: string;
-  /** Tunnistajat ei saa kutsuda, kui see lipp on seatud. */
-  unless?: string;
-  /** Tunnistaja tuleb selle tingimuse järgi, mitte lipu järgi. */
+  steps: string[];
+  needed?: number;
+  /** Liitlane on kaotatud (nt sõna jäi pidamata): enam ta ei tule. */
+  lost?: (s: Pick<GameState, 'flags'>) => boolean;
+  /** Liitlane tuleb selle tingimuse järgi, mitte lippude järgi. */
   need?: (s: GameState) => boolean;
+  /** Õhtul liitlaste aknas: mis talle loeb, kui oled temaga tuttav (`met`) ja päevani `until` on see veel võimalik. */
+  hope?: { met?: string; until: number; way: (n: number, needed: number) => string };
   /** Tunnistaja oma sõnad, kui ta selle väite ümber lükkab (muidu väite `onRefuted`). Jutustus, mitte kõneleja sõnad. */
   replyFor?: (claimId: string, s: GameState) => string | undefined;
 }
@@ -83,14 +91,28 @@ export const proofLines = (d: Pick<Document, 'evidenceId' | 'proof'>): number[] 
 /** Lipp: tõend on kaustas, aga alla on joonitud vale rida. */
 export const weakFlag = (id: string) => `nork:${id}`;
 
+const kept = (id: PromiseId) => `lubadus:${id}:peetud`;
+const broken = (id: PromiseId) => `lubadus:${id}:murtud`;
+/** Leida müüs oma nimistu või on sinus pettunud. Kes laupäeval tema vastuvõtu ära tegi, sellele antakse üks murtud lubadus andeks. */
+const leidaLost = ({ flags }: Pick<GameState, 'flags'>) =>
+  flags.includes('leida_myys') || (['leida_toendid', 'leida_puhad', 'leida_kiri', 'leida_ohtu'] as const).filter((id) => flags.includes(broken(id))).length > (flags.includes('leida_laupaev') ? 1 : 0);
+
 export const WITNESSES: Witness[] = [
-  { id: 'leida', name: t('hearing.wit.leida.name'), desc: t('hearing.wit.leida.desc'), from: 'leida_liitlane', unless: 'leida_myys' },
-  { id: 'selts', name: t('hearing.wit.selts.name'), desc: t('hearing.wit.selts.desc'), from: 'selts_liige' },
-  { id: 'blogi', name: t('hearing.wit.blogi.name'), desc: t('hearing.wit.blogi.desc'), from: 'blogi' },
-  { id: 'kertu', name: t('hearing.wit.kertu.name'), desc: t('hearing.wit.kertu.desc'), from: 'ajakirjanik_tuttav' },
-  { id: 'maie', name: t('hearing.wit.maie.name'), desc: t('hearing.wit.maie.desc'), from: 'maie_tunnistab' },
-  { id: 'triin', name: t('hearing.wit.triin.name'), desc: t('hearing.wit.triin.desc'), from: 'triin_tunnistab' },
-  { id: 'tanel', name: t('hearing.wit.tanel.name'), desc: t('hearing.wit.tanel.desc'), from: 'tanel_tunnistab' },
-  { id: 'patsiendid', name: t('hearing.wit.patsiendid.name'), desc: t('hearing.wit.patsiendid.desc'), from: 'patsiendid_toompeal', need: (s) => gratefulPatients(s).length >= PATIENTS_NEEDED,
+  { id: 'leida', name: t('hearing.wit.leida.name'), desc: t('hearing.wit.leida.desc'), steps: [kept('leida_ohtu')], lost: leidaLost,
+    hope: { met: 'leida_liitlane', until: 17, way: () => t('hearing.wit.leida.way') } },
+  // Liitumine ja kaks ühist ettevõtmist.
+  { id: 'selts', name: t('hearing.wit.selts.name'), desc: t('hearing.wit.selts.desc'), steps: ['selts_liige', 'seltsi_auditid', 'kiirretsept_teatatud', 'tugigrupp', 'andmeparing_teatatud'], needed: 3,
+    hope: { met: 'selts_liige', until: 26, way: (n, needed) => t('hearing.wit.selts.way', { n, needed }) } },
+  { id: 'blogi', name: t('hearing.wit.blogi.name'), desc: t('hearing.wit.blogi.desc'), steps: ['blogi', 'blogi_kass', 'apiblogi'], needed: 2,
+    hope: { met: 'blogi', until: 14, way: (n, needed) => t('hearing.wit.blogi.way', { n, needed }) } },
+  { id: 'kertu', name: t('hearing.wit.kertu.name'), desc: t('hearing.wit.kertu.desc'), steps: [kept('kertu_utlus')], lost: ({ flags }) => flags.includes(broken('kertu_utlus')),
+    hope: { met: 'ajakirjanik_tuttav', until: 18, way: () => t('hearing.wit.kertu.way') } },
+  { id: 'maie', name: t('hearing.wit.maie.name'), desc: t('hearing.wit.maie.desc'), steps: ['maie_tunnistab'],
+    hope: { met: 'maie_palk', until: 26, way: () => t('hearing.wit.maie.way') } },
+  { id: 'triin', name: t('hearing.wit.triin.name'), desc: t('hearing.wit.triin.desc'), steps: ['triin_tunnistab'], lost: ({ flags }) => flags.includes(broken('triin_abi')),
+    hope: { met: 'triin_kaitse', until: 24, way: () => t('hearing.wit.triin.way') } },
+  { id: 'tanel', name: t('hearing.wit.tanel.name'), desc: t('hearing.wit.tanel.desc'), steps: ['tanel_tunnistab'] },
+  { id: 'patsiendid', name: t('hearing.wit.patsiendid.name'), desc: t('hearing.wit.patsiendid.desc'), steps: [], need: (s) => gratefulPatients(s).length >= PATIENTS_NEEDED,
+    hope: { until: 30, way: () => t('hearing.wit.patsiendid.way') },
     replyFor: (id, s) => (id in PATIENT_REPLIES ? t(PATIENT_REPLIES[id as keyof typeof PATIENT_REPLIES], { names: patientNames(s) }) : undefined) },
 ];

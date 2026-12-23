@@ -345,10 +345,10 @@ export const day15: DayContent = {
       topic: t('d15.calls.0.topic'),
       text: t('d15.calls.0.text'),
       options: [
-        { label: t('d15.calls.0.options.0.label'), reply: t('d15.calls.0.options.0.reply'), effects: { flag: 'leida_jaab', allies: 1, burnout: 1 }, promise: 'leida_ohtu' },
-        { label: t('d15.calls.0.options.1.label'), reply: t('d15.calls.0.options.1.reply'), effects: { flag: 'leida_myys', allies: -1 } },
+        { label: t('d15.calls.0.options.0.label'), reply: t('d15.calls.0.options.0.reply'), effects: { flag: 'leida_jaab', burnout: 1 }, promise: 'leida_ohtu' },
+        { label: t('d15.calls.0.options.1.label'), reply: t('d15.calls.0.options.1.reply'), effects: { flag: 'leida_myys' } },
       ],
-      ignore: { note: t('d15.calls.0.ignore.note'), effects: { flag: 'leida_myys', allies: -1 } },
+      ignore: { note: t('d15.calls.0.ignore.note'), effects: { flag: 'leida_myys' } },
       cost: 8,
     },
   ],

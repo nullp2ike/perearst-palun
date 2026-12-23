@@ -401,7 +401,7 @@ export const day14: DayContent = {
       hours: 1,
       label: t('d14.resistance.apiblogi.label'),
       desc: t('d14.resistance.apiblogi.desc'),
-      effects: { allies: 1, listSize: 15, auditRisk: 3, flag: 'apiblogi' },
+      effects: { listSize: 15, auditRisk: 3, flag: 'apiblogi' },
       ifFlag: 'toend:megaapp',
     },
     {

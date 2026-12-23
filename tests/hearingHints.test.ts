@@ -9,16 +9,16 @@ import { t } from '../src/i18n';
 import { newGame } from '../src/state/gameState';
 
 const ACTIONS = DAYS.flatMap((d) => d.resistance ?? []);
-const sources = new Set<string>([...EVIDENCE.map((e) => e.from), ...WITNESSES.map((w) => w.from)]);
+const sources = new Set<string>([...EVIDENCE.map((e) => e.from), ...WITNESSES.flatMap((w) => w.steps)]);
 const player = (name: string) => STRATEGIES.find((x) => x.name.startsWith(name))!;
 
 describe('🏛 märk', () => {
   it('on igal tegevusel, mis toob liitlase, tõendi või tunnistaja või otse hääli; mujal mitte', () => {
     for (const a of ACTIONS) {
-      const counts = (a.effects.allies ?? 0) > 0 || sources.has(a.effects.flag ?? '') || (VOTE_FLAGS as readonly string[]).includes(a.effects.flag ?? '');
+      const counts = sources.has(a.effects.flag ?? '') || (VOTE_FLAGS as readonly string[]).includes(a.effects.flag ?? '');
       expect(countsAtHearing(a), a.id).toBe(counts);
     }
-    expect(ACTIONS.filter(countsAtHearing).length).toBeGreaterThan(10);
+    expect(ACTIONS.filter((a) => countsAtHearing(a)).length).toBeGreaterThan(10);
     expect(ACTIONS.some((a) => !countsAtHearing(a))).toBe(true);
   });
 
@@ -49,7 +49,6 @@ describe('Maie vahekokkuvõtted', () => {
     const d = HEARING_CHECKPOINTS[0];
     expect(forecastVote(s).against).toBeLessThan(VOTE.majority - HEARING_FAR);
     expect(hearingOutlook(d, s)).toBe('far');
-    s.allies = 30;
     s.flags.push(...VOTE_FLAGS, ...sources);
     expect(forecastVote(s).against).toBeGreaterThanOrEqual(VOTE.majority);
     expect(hearingOutlook(d, s)).toBe('ahead');

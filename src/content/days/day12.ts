@@ -431,7 +431,7 @@ export const day12: DayContent = {
       topic: t('d12.calls.0.topic'),
       text: t('d12.calls.0.text'),
       options: [
-        { label: t('d12.calls.0.options.0.label'), reply: t('d12.calls.0.options.0.reply'), effects: { allies: 1, burnout: -2 }, promise: 'leida_kiri' },
+        { label: t('d12.calls.0.options.0.label'), reply: t('d12.calls.0.options.0.reply'), effects: { burnout: -2 }, promise: 'leida_kiri' },
         { label: t('d12.calls.0.options.1.label'), reply: t('d12.calls.0.options.1.reply'), effects: { burnout: 2 } },
       ],
       ignore: { note: t('d12.calls.0.ignore.note') },

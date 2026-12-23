@@ -8,13 +8,10 @@ export const VOTE = {
   /** Säilitamise poolt enne kuulamist (erakondade seisukohad). Võiduks on vaja `majority`. */
   baseAgainst: 30,
   /** MegaKliiniku lobitöö: võtab säilitamise poolt hääli enne, kui kuulamine algab. */
-  lobby: 13,
+  lobby: 9,
   majority: 51,
   perWrong: 2,
-  perAlly: 1,
-  /** Liitlastest tuleb kõige rohkem nii mitu häält: kuulamine peab loeb rohkem kui kontaktid. */
-  allyMax: 6,
-  media: 3,
+  media: 2,
   /** Kertu teine lugu kuulamise hommikul. */
   media2: 2,
   /** Ettevalmistatud kõne. */
@@ -27,7 +24,7 @@ export const VOTE = {
    */
   listStep: 25,
   listBase: 1150,
-  listMax: 5,
+  listMax: 3,
   /** Iga nii mitu auditiriski punkti võtab ühe hääle. */
   auditStep: 25,
   /** Praksise aruanne, mida esimees enne arutelu ette loeb: õigete otsuste osakaal (kõige kõrgem täidetud lävi loeb). */
@@ -78,7 +75,7 @@ export function recordLines(s: GameState): VoteLine[] {
 export const VOTE_FLAGS = ['toendid_ajakirjanikule', 'artikkel_teine', 'kone_valmis', 'kaust_korras'] as const;
 
 export interface VoteLine {
-  /** Püsiv võti (kuulamise häältelugeja leiab selle järgi, mida vastus muutis): `base`, `claim:<id>`, `attack:<id>`, `allies` jne. */
+  /** Püsiv võti (kuulamise häältelugeja leiab selle järgi, mida vastus muutis): `base`, `claim:<id>`, `attack:<id>`, `media` jne. */
   key: string;
   reason: string;
   votes: number;
@@ -111,7 +108,6 @@ export function tallyVote(s: GameState, h: HearingResult): VoteTally {
   const wrongEvidence = h.wrong - wrongWitness;
   if (wrongEvidence) lines.push({ key: 'wrongEvidence', reason: wrongEvidence === 1 ? t('hearing.count.wrong') : t('vote.credibility', { n: wrongEvidence }), votes: -wrongEvidence * VOTE.perWrong });
   if (wrongWitness) lines.push({ key: 'wrongWitness', reason: wrongWitness === 1 ? t('hearing.count.wrongWitness') : t('vote.wrongWitness', { n: wrongWitness }), votes: -wrongWitness * VOTE.perWrong });
-  if (s.allies) lines.push({ key: 'allies', reason: t('vote.allies', { n: s.allies }), votes: Math.min(s.allies * VOTE.perAlly, VOTE.allyMax) });
   if (s.flags.includes('toendid_ajakirjanikule')) lines.push({ key: 'media', reason: t('vote.media'), votes: VOTE.media });
   if (s.flags.includes('artikkel_teine')) lines.push({ key: 'media2', reason: t('vote.media2'), votes: VOTE.media2 });
   if (s.flags.includes('kone_valmis')) lines.push({ key: 'speech', reason: t('vote.speech'), votes: VOTE.speech });

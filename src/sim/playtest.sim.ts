@@ -1,4 +1,5 @@
 // `npm run sim`: prindib iga valmis mängija läbimängu ja lõppude jaotuse.
+import { alliesOf } from '../rules/allies';
 import { it } from 'vitest';
 import { endingSpread, simulate, simulateHearing, sometimesRight, STRATEGIES } from './simulate';
 
@@ -16,7 +17,7 @@ it('playtest', () => {
     STRATEGIES.map((st) => {
       const r = simulate(st);
       const [best, silent] = [simulateHearing(r.hearingState, 'best'), simulateHearing(r.hearingState, 'silent')];
-      return { player: st.name, evidence: r.state.evidence, allies: r.state.allies, claims: best.hearing.outcomes.length, 'best: keep votes': best.vote.against, 'best →': best.ending, 'silent: keep votes': silent.vote.against };
+      return { player: st.name, evidence: r.state.evidence, allies: alliesOf(r.state).length, claims: best.hearing.outcomes.length, 'best: keep votes': best.vote.against, 'best →': best.ending, 'silent: keep votes': silent.vote.against };
     }),
   );
   console.log('\n### Endings over 300 runs');

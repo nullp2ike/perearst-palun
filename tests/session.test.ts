@@ -1,3 +1,5 @@
+import { WITNESSES } from '../src/content/hearing/evidence';
+import { winningSteps } from '../src/rules/allies';
 import { BASE } from '../src/rules/doctors';
 import { describe, expect, it } from 'vitest';
 import type { DayContent, PatientCase, PhoneCall } from '../src/content/types';
@@ -9,7 +11,7 @@ function patient(over: Partial<PatientCase> = {}): PatientCase {
   return { id: 'x', name: 'Mari Maasikas', look: LOOK, lines: [], wants: 'leht', documents: [], correct: ['kinnita'], wrongReason: 'vale', ...over };
 }
 function call(over: Partial<PhoneCall> = {}): PhoneCall {
-  return { atMinute: 60, caller: 'Kai', topic: 'Kai helistas.', text: '…', options: [{ label: 'Jah', reply: 'Hea', effects: { allies: 1 } }], ignore: { effects: { burnout: 5 }, note: 'vastamata' }, ...over };
+  return { atMinute: 60, caller: 'Kai', topic: 'Kai helistas.', text: '…', options: [{ label: 'Jah', reply: 'Hea', effects: { evidence: 1 } }], ignore: { effects: { burnout: 5 }, note: 'vastamata' }, ...over };
 }
 function day(over: Partial<DayContent> = {}): DayContent {
   return {
@@ -132,7 +134,7 @@ describe('tööpäev (DaySession)', () => {
     const answered = new DaySession(s, day({ calls: [call({ cost: 7 })] }));
     answered.advance(60);
     answered.answer(answered.pickUp()!, 0);
-    expect(s.allies).toBe(1);
+    expect(s.evidence).toBe(1);
     expect(answered.minute).toBe(67);
   });
 
@@ -198,7 +200,9 @@ describe('MegaKliiniku filiaal ja uus kuu', () => {
     expect(poachingLoss(s, undefined, 3)).toBe(0);
     expect(poachingLoss(s, 20, 0)).toBe(20);
     expect(poachingLoss(s, 20, 2)).toBe(20 + 2 * POACH_PER_UNSEEN);
-    s.allies = 50;
+    s.flags.push('triin_tunnistab');
+    expect(poachingLoss(s, 20, 0)).toBe(20 - 1);
+    s.flags.push(...WITNESSES.flatMap(winningSteps));
     expect(poachingLoss(s, 20, 0)).toBe(20 - ALLY_SAVE_MAX);
     s.flags.push('ohtune_vastuvott');
     expect(poachingLoss(s, 20, 0)).toBe(20 - ALLY_SAVE_MAX - EVENING_HOURS_SAVE);

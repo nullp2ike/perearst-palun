@@ -1,7 +1,8 @@
 import type { GameState } from '../state/gameState';
 import type { Claim } from '../content/hearing';
-import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
+import { EVIDENCE } from '../content/hearing/evidence';
 import type { ResistanceAction } from '../content/types';
+import { allyStep, alliesOf } from './allies';
 import { HearingSession, type Answer } from './hearing';
 import { tallyVote, VOTE, VOTE_FLAGS, weakVotes, type VoteTally } from './vote';
 
@@ -61,12 +62,12 @@ export function forecastVote(s: GameState): VoteTally {
   return tallyVote(now, ses.result());
 }
 
-/** Lipud, mis kuulamisel loevad: tõendi või tunnistaja allikad ja otse hääli toovad lipud. */
-const HEARING_FLAGS = new Set<string>([...EVIDENCE.map((e) => e.from), ...WITNESSES.map((w) => w.from), ...VOTE_FLAGS]);
+/** Lipud, mis kuulamisel loevad: tõendi allikad ja otse hääli toovad lipud. */
+const HEARING_FLAGS = new Set<string>([...EVIDENCE.map((e) => e.from), ...VOTE_FLAGS]);
 
-/** Õhtune tegevus loeb kuulamisel: toob liitlase, tõendi või tunnistaja või otse hääli. Õhtu kaardil märk 🏛. */
-export function countsAtHearing(a: ResistanceAction): boolean {
-  return (a.effects.allies ?? 0) > 0 || (a.effects.flag !== undefined && HEARING_FLAGS.has(a.effects.flag));
+/** Õhtune tegevus loeb kuulamisel: toob tõendi või otse hääli või viib liitlasele lähemale (seisuga `s` ainult siis, kui teda veel pole). Õhtu kaardil märk 🏛. */
+export function countsAtHearing(a: ResistanceAction, s?: GameState): boolean {
+  return !!allyStep(a, s) || (a.effects.flag !== undefined && HEARING_FLAGS.has(a.effects.flag));
 }
 
 /** Õhtu seab selle lipu, kui arst valib esimest korda 🏛 tegevuse (vt `settleEvening`). */
@@ -91,7 +92,7 @@ export const HEARING_FAR = 12;
 
 /** `papers`: samuti kaugel, aga liitlasi on ja puudu on tõendid („pole kedagi rääkimas" oleks vale). */
 export type HearingOutlook = 'far' | 'papers' | 'close' | 'ahead';
-const ENOUGH_ALLIES = 3;
+const ENOUGH_ALLIES = 2;
 /** Kaustas on midagi: kopeeritud paber või tõend, mille andis kõne, õhtu või audit. */
 const hasPapers = (s: GameState) => s.evidence > 0 || EVIDENCE.some((e) => s.flags.includes(e.from));
 
@@ -99,5 +100,5 @@ const hasPapers = (s: GameState) => s.evidence > 0 || EVIDENCE.some((e) => s.fla
 export function hearingOutlook(day: number, s: GameState): HearingOutlook | undefined {
   if (!HEARING_CHECKPOINTS.includes(day)) return undefined;
   const votes = forecastVote(s).against;
-  return votes >= VOTE.majority ? 'ahead' : votes >= VOTE.majority - HEARING_FAR ? 'close' : !hasPapers(s) && s.allies >= ENOUGH_ALLIES ? 'papers' : 'far';
+  return votes >= VOTE.majority ? 'ahead' : votes >= VOTE.majority - HEARING_FAR ? 'close' : !hasPapers(s) && alliesOf(s).length >= ENOUGH_ALLIES ? 'papers' : 'far';
 }

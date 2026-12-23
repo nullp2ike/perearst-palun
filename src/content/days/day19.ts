@@ -404,7 +404,7 @@ export const day19: DayContent = {
       topic: t('d19.calls.0.topic'),
       text: t('d19.calls.0.text'),
       options: [
-        { label: t('d19.calls.0.options.0.label'), reply: t('d19.calls.0.options.0.reply'), effects: { flag: 'triin_kaitse', allies: 1, burnout: 3 }, promise: 'triin_abi' },
+        { label: t('d19.calls.0.options.0.label'), reply: t('d19.calls.0.options.0.reply'), effects: { flag: 'triin_kaitse', burnout: 3 }, promise: 'triin_abi' },
         { label: t('d19.calls.0.options.1.label'), reply: t('d19.calls.0.options.1.reply'), effects: { burnout: 2 } },
       ],
       ignore: { note: t('d19.calls.0.ignore.note'), effects: { burnout: 3 } },
@@ -418,7 +418,7 @@ export const day19: DayContent = {
       label: t('d19.resistance.apteek.label'),
       desc: t('d19.resistance.apteek.desc'),
       cost: 10,
-      effects: { listSize: 8, allies: 1 },
+      effects: { listSize: 8 },
     },
   ],
   poaching: 45,

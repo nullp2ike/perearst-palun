@@ -334,7 +334,7 @@ export const day26: DayContent = {
       hours: 2,
       label: t('d26.resistance.tugigrupp.label'),
       desc: t('d26.resistance.tugigrupp.desc'),
-      effects: { allies: 1, burnout: -2, flag: 'tugigrupp' },
+      effects: { burnout: -2, flag: 'tugigrupp' },
       ifFlag: 'selts_liige',
     },
   ],

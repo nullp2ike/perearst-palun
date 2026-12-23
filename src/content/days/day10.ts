@@ -299,7 +299,7 @@ export const day10: DayContent = {
       topic: t('d10.calls.1.topic'),
       text: t('d10.calls.1.text'),
       options: [
-        { label: t('d10.calls.1.options.0.label'), reply: t('d10.calls.1.options.0.reply'), effects: { allies: 1 } },
+        { label: t('d10.calls.1.options.0.label'), reply: t('d10.calls.1.options.0.reply'), effects: { burnout: -2 } },
         { label: t('d10.calls.1.options.1.label'), reply: t('d10.calls.1.options.1.reply') },
       ],
       ignore: { note: t('d10.calls.1.ignore.note') },
@@ -320,7 +320,7 @@ export const day10: DayContent = {
       hours: 1,
       label: t('d10.resistance.selts.label'),
       desc: t('d10.resistance.selts.desc'),
-      effects: { allies: 1, flag: 'andmeparing_teatatud' },
+      effects: { flag: 'andmeparing_teatatud' },
       ifFlag: 'selts_liige',
     },
   ],

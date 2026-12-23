@@ -2,6 +2,7 @@
 // Kui muudad trahve, eelarvet, aega või sisu ja mõni piir murdub, vaata `npm run sim` väljundit.
 // Mängu seeme valib varupatsiendid ja ärajääjad, seepärast kontrollime väiteid mitme seemnega:
 // kindlad tulemused peavad kehtima igal seemnel, juhusest sõltuvad vähemalt antud osal.
+import { alliesOf } from '../src/rules/allies';
 import { describe, expect, it, vi } from 'vitest';
 import { ARCS } from '../src/content/arcs';
 import { DAYS } from '../src/content/days';
@@ -161,23 +162,41 @@ describe('Riigikogu hääletus', () => {
     expect(failing((seed) => tallyVote(activist(seed), { outcomes: [], wrong: 0 }).against < VOTE.majority && best(seed).against <= 80)).toEqual([]);
   });
 
+  /** Laua taga veatu, kopeerib paberid, peab lubadusi ega võta MegaKliinikult midagi; muid õhtuid kuulamisele ei kuluta. */
+  const PAPERS: Partial<Strategy> = { name: 'papers', evidence: true, call: byName('perfect, activist').call };
+  /** Teeb õhtuti kõike muud, aga lubatud asjad jätab tegemata. */
+  const NO_WORD: Partial<Strategy> = {
+    name: 'no word',
+    keepsPromises: false,
+    resistance: (a, s, h) => byName('perfect, activist').resistance!(a.filter((x) => !x.id.startsWith('lubadus-') && !x.keeps), s, h),
+  };
+
   // Võiduteid on mitu: kaks kolmest (töö laua taga, tõendid, õhtud kuulamisele) võidab, üksi mitte.
-  // Võit on nii napp, et umbes iga viies mäng jääb häälest-paarist puudu (olenevalt patsientidest ja nimistust): seepärast 40 mängu ja osakaal.
-  it('veatu töö ja kopeeritud tõendid ilma õhtuteta võidavad napilt; kaks valet vastust kaotavad', () => {
+  // Võit on nii napp, et mõni mäng jääb häälest-paarist puudu (olenevalt patsientidest ja nimistust): seepärast 40 mängu ja osakaal.
+  it('veatu töö, kopeeritud tõendid ja peetud lubadused võidavad napilt; kolm valet vastust kaotavad', () => {
     let won = 0;
     for (let seed = 1; seed <= 40; seed++) {
-      const s = play('perfect, careful (30', seed, { evidence: true, keepsPromises: false }).hearingState;
+      const s = play('perfect, careful (30', seed, PAPERS).hearingState;
       const run = simulateHearing(s, 'best');
       if (run.vote.kept) won++;
       expect(run.vote.against, `seeme ${seed}`).toBeLessThanOrEqual(VOTE.majority + 4);
-      expect(tallyVote(s, { ...run.hearing, wrong: 2 }).kept, `seeme ${seed}`).toBe(false);
+      expect(tallyVote(s, { ...run.hearing, wrong: 3 }).kept, `seeme ${seed}`).toBe(false);
     }
     expect(won).toBeGreaterThanOrEqual(28);
     expect(won).toBeLessThan(40);
   });
 
   it('kopeeritud paberid, millel on alla joonitud vale rida, ei võida üksi', () => {
-    expect(failing((seed) => !simulateHearing(play('perfect, careful (30', seed, { evidence: true, proof: () => false }).hearingState, 'best').vote.kept)).toEqual([]);
+    expect(failing((seed) => !simulateHearing(play('perfect, careful (30', seed, { ...PAPERS, name: 'wrong lines', proof: () => false }).hearingState, 'best').vote.kept)).toEqual([]);
+  });
+
+  it('murtud lubadused maksavad: paberitega mängija kaotab, õhtuti kampaaniat tegev mängija jääb ilma liitlastest ja häältest', () => {
+    expect(failing((seed) => !simulateHearing(play('perfect, careful (30', seed, { ...PAPERS, name: 'papers, no word', keepsPromises: false }).hearingState, 'best').vote.kept)).toEqual([]);
+    expect(failing((seed) => {
+      const s = play('perfect, activist', seed, NO_WORD).hearingState;
+      const who = alliesOf(s).map((w) => w.id);
+      return !who.includes('leida') && !who.includes('kertu') && simulateHearing(s, 'best').vote.against < best(seed).against;
+    })).toEqual([]);
   });
 
   it('õhtud kuulamisele ilma tõendeid kopeerimata võidavad', () => {

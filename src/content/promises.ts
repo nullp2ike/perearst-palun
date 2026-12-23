@@ -28,21 +28,23 @@ interface PromiseRule {
   action?: { from: number; hours: number; effects: Effects };
 }
 
+// Leida, Kertu ja Triin tulevad kuulamisele ainult siis, kui neile antud sõna peeti
+// (src/content/hearing/evidence.ts). Murtud lubadust kolleegile (`sona_murtud`) kasutab MegaKliinik kuulamisel sinu vastu.
 export const PROMISES = {
   kai_lasteaed: { by: 1, check: { kind: 'leftBy', minute: 480 }, kept: { burnout: -4, bond: 4 }, broken: { burnout: 6, bond: -6 } },
   tk_lehed: { by: 4, check: { kind: 'sickNotes', from: 3 }, kept: { auditRisk: -3 }, broken: { auditRisk: 4 } },
   juhatus: { by: 5, check: { kind: 'call' }, kept: { burnout: -1 }, broken: { burnout: 1 } },
-  leida_toendid: { by: 5, check: { kind: 'evidence' }, kept: { burnout: -2 }, broken: { allies: -1 } },
+  leida_toendid: { by: 5, check: { kind: 'evidence' }, kept: { burnout: -2 }, broken: { burnout: 2 } },
   tk_enam: { by: 10, check: { kind: 'sickNotes', from: 7 }, kept: { auditRisk: -5 }, broken: { auditRisk: 8 } },
   leida_puhad: { by: 7, check: { kind: 'acute' }, kept: { burnout: -2 }, broken: { listSize: -5, burnout: 2 } },
-  leida_kiri: { by: 13, check: { kind: 'action' }, kept: { burnout: -2 }, broken: { allies: -1, listSize: -4 } },
+  leida_kiri: { by: 13, check: { kind: 'action' }, kept: { burnout: -2 }, broken: { listSize: -4 } },
   mia_roosa: { by: 13, check: { kind: 'free' }, kept: { burnout: -3, bond: 4 }, broken: { burnout: 4, bond: -6 } },
-  leida_ohtu: { by: 17, check: { kind: 'action' }, kept: { burnout: -2 }, broken: { allies: -1, burnout: 3 }, action: { from: 16, hours: 2, effects: { listSize: 2, burnout: 3 } } },
-  kertu_utlus: { by: 18, check: { kind: 'action' }, kept: { burnout: -2 }, broken: { allies: -1 }, action: { from: 17, hours: 1, effects: { burnout: 1 } } },
+  leida_ohtu: { by: 17, check: { kind: 'action' }, kept: { burnout: -2 }, broken: { burnout: 3, flag: 'sona_murtud' }, action: { from: 16, hours: 2, effects: { listSize: 2, burnout: 3 } } },
+  kertu_utlus: { by: 18, check: { kind: 'action' }, kept: { burnout: -2 }, broken: { burnout: 2, flag: 'sona_murtud' }, action: { from: 17, hours: 1, effects: { burnout: 1 } } },
   kai_koor: { by: 18, check: { kind: 'leftBy', minute: 510 }, kept: { burnout: -3, bond: 7 }, broken: { burnout: 4, bond: -8 } },
   hambahaldjas: { by: 22, check: { kind: 'free' }, kept: { burnout: -2, bond: 5 }, broken: { burnout: 3, bond: -6 } },
   mia_lumi: { by: 25, check: { kind: 'action' }, kept: { bond: 3 }, broken: { burnout: 4, bond: -10 } },
-  triin_abi: { by: 21, check: { kind: 'call' }, kept: { burnout: -2 }, broken: { allies: -1, burnout: 3 } },
+  triin_abi: { by: 21, check: { kind: 'call' }, kept: { burnout: -2 }, broken: { burnout: 3, flag: 'sona_murtud' } },
   riskiryhm: { by: 22, check: { kind: 'action' }, kept: {}, broken: { listSize: -5, burnout: 3 }, action: { from: 22, hours: 1, effects: { listSize: 5, burnout: 3 } } },
   agedad: { by: 24, check: { kind: 'acute' }, kept: { burnout: -2 }, broken: { burnout: 3 } },
   ema: { check: { kind: 'free' }, kept: { burnout: -3 }, broken: { burnout: 2 } },

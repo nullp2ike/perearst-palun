@@ -348,10 +348,10 @@ export const day11: DayContent = {
       topic: t('d11.calls.0.topic'),
       text: t('d11.calls.0.text'),
       options: [
-        { label: t('d11.calls.0.options.0.label'), reply: t('d11.calls.0.options.0.reply'), effects: { flag: 'artikkel_ilmus', allies: 1, listSize: 20 } },
-        { label: t('d11.calls.0.options.1.label'), reply: t('d11.calls.0.options.1.reply'), effects: { flag: 'artikkel_ilmus', allies: 1, listSize: 20, burnout: 2 } },
+        { label: t('d11.calls.0.options.0.label'), reply: t('d11.calls.0.options.0.reply'), effects: { flag: 'artikkel_ilmus', listSize: 20 } },
+        { label: t('d11.calls.0.options.1.label'), reply: t('d11.calls.0.options.1.reply'), effects: { flag: 'artikkel_ilmus', listSize: 20, burnout: 2 } },
       ],
-      ignore: { note: t('d11.calls.0.ignore.note'), effects: { flag: 'artikkel_ilmus', allies: 1, listSize: 20 } },
+      ignore: { note: t('d11.calls.0.ignore.note'), effects: { flag: 'artikkel_ilmus', listSize: 20 } },
       cost: 6,
     },
   ],

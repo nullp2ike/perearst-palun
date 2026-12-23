@@ -431,7 +431,7 @@ const bestFollowUp = (fus: FollowUp[]) => {
 
 /** Aktivist: kõigepealt lugu edasi viivad tegevused (liitlased, tõendid, lipud), siis ülejäänud, kuni vaba aega jätkub. */
 const activistEvening = (actions: ResistanceAction[], s: GameState, hours: number): string[] => {
-  const story = (a: ResistanceAction) => (a.effects.allies || a.effects.evidence || a.effects.flag ? 0 : 1);
+  const story = (a: ResistanceAction) => (a.effects.evidence || a.effects.flag ? 0 : 1);
   const out: string[] = [];
   for (const a of [...actions].sort((x, y) => story(x) - story(y))) {
     if (a.hours > hours) continue;

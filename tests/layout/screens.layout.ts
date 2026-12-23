@@ -117,8 +117,9 @@ window.__mount = async (kind, n) => {
     // Investeeringud: tavaliselt kõik pakkumised, päeval 15 pooled juba ostetud; raha jätkub.
     s.money = Math.max(s.money, 400);
     s.investments = n === 15 ? ['ootesaal', 'raamatupidaja'] : [];
+    if (n === 15) s.flags = [...new Set([...s.flags, 'blogi', 'blogi_kass', 'selts_liige', 'seltsi_auditid', 'kiirretsept_teatatud', 'tanel_tunnistab', 'leida_liitlane', 'ajakirjanik_tuttav', 'maie_palk', 'triin_kaitse', 'lubadus:triin_abi:murtud'])];
     // Kuulamise vahekokkuvõtte õhtul pikim Maie lause („kaugel"): liitlasi ega tõendeid pole.
-    if (n === 25) { s.flags = []; s.allies = 0; }
+    if (n === 25) { s.flags = []; }
     // Samal õhtul kauge pere pikad laused ja lubatud talvepidu.
     if (n === 25) { s.family = { hungry: 0, cold: 0, childSick: false }; s.bond = 20; s.flags.push('lubadus:mia_lumi'); }
     // Pikim meeldetuletus lubadusest, mis vajab vaba tundi.
@@ -200,10 +201,10 @@ window.__mount = async (kind, n) => {
     const { EVIDENCE, WITNESSES, weakFlag } = await m('/src/content/hearing/evidence.ts');
     for (const c of CLAIMS) for (const k of ['ifFlag', 'ifNotFlag', 'orFlag', 'ifAuditRisk']) delete c[k];
     const s = (await sim('perfect, activist')).hearingState;
-    s.flags.push(...EVIDENCE.map((e) => e.from), ...WITNESSES.map((w) => w.from));
+    s.flags.push(...EVIDENCE.map((e) => e.from), ...WITNESSES.flatMap((w) => w.steps));
     // Iga teine tõend on nõrk (alla on joonitud vale rida): kaardil on märge.
     s.flags.push(...EVIDENCE.filter((e, i) => e.proof && i % 2).map((e) => weakFlag(e.id)));
-    s.flags = s.flags.filter((f) => !WITNESSES.some((w) => w.unless === f));
+    s.flags = s.flags.filter((f) => f !== 'leida_myys' && !f.endsWith(':murtud'));
     return void (await m('/src/scenes/hearing.ts')).runHearing(stage, s);
   }
   if (kind === 'findings') {
@@ -563,7 +564,8 @@ async function* walkEnd(page: Page): AsyncGenerator<string> {
     await page.waitForSelector('.evening .fam-face svg');
     yield `õhtu ${d}`;
     // Pikima selgitusega arv (tõendid) ja audiitori piir. Esimesel õhtul tõendeid ja liitlasi veel pole.
-    if (d === 15) for (const n of [1, 4]) if (await click(page, `.rs:nth-child(${n})`)) {
+    // Päeval 15 on pikim ka liitlaste aken: võidetud, võimalikud ja kaotatud.
+    if (d === 15) for (const n of [1, 2, 4]) if (await click(page, `.rs:nth-child(${n})`)) {
       yield `õhtu ${d}: arvu selgitus ${n}`;
       await click(page, '.btn-stat-close');
     }

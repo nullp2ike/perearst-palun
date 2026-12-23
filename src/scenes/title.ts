@@ -1,3 +1,4 @@
+import { alliesOf } from '../rules/allies';
 import { patientSvg } from '../art/patient';
 import { suggestCalm } from '../rules/difficulty';
 import { retryDay } from '../rules/retry';
@@ -292,7 +293,7 @@ export function runEnding(root: HTMLElement, id: string, s: GameState, days: num
                 <div>${t('ending.days', { n: s.day })}</div>
                 <div>${t('ending.patients', { seen: s.stats.seen, correct: s.stats.correct, wrong: s.stats.wrong })}</div>
                 <div>${t('ending.listMoney', { list: s.listSize, money: fmtMoney(s.money) })}</div>
-                <div>${t('ending.evidenceAllies', { evidence: s.evidence, allies: s.allies })}</div>
+                <div>${t('ending.evidenceAllies', { evidence: s.evidence, allies: alliesOf(s).length })}</div>
               </div>
               ${found && (found.ending || found.fates || found.doctors) ? `<p class="ending-new">${esc(foundLine(found))}</p>` : ''}
             </section>

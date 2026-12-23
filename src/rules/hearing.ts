@@ -1,6 +1,7 @@
 import { CLAIMS, type Claim } from '../content/hearing';
-import { EVIDENCE, weakFlag, WITNESSES, type EvidenceItem, type Witness } from '../content/hearing/evidence';
+import { EVIDENCE, weakFlag, type EvidenceItem, type Witness } from '../content/hearing/evidence';
 import type { GameState } from '../state/gameState';
+import { alliesOf } from './allies';
 
 /** Kuulamine ja hääletus on kampaania lõpus, pärast viimast päeva (eelvaade: `?kuulamine`). */
 export const HEARING_DAY = 30;
@@ -38,10 +39,6 @@ export function heldEvidence(s: GameState): EvidenceItem[] {
   return EVIDENCE.filter((e) => s.flags.includes(e.from));
 }
 
-export function heldWitnesses(s: GameState): Witness[] {
-  return WITNESSES.filter((w) => (w.need ? w.need(s) : s.flags.includes(w.from)) && !(w.unless && s.flags.includes(w.unless)));
-}
-
 /** Kuulamise loogika ilma kasutajaliideseta (kasutavad stseen, simulaator ja testid). */
 export class HearingSession {
   readonly claims: Claim[];
@@ -61,7 +58,7 @@ export class HearingSession {
     this.claims = claimsFor(s);
     this.evidence = heldEvidence(s);
     this.weak = new Set(this.evidence.filter((e) => s.flags.includes(weakFlag(e.id))).map((e) => e.id));
-    this.witnesses = heldWitnesses(s);
+    this.witnesses = alliesOf(s);
     // Pooleli kuulamine (leht laaditi uuesti): antud vastused jäävad kehtima.
     try {
       for (const a of s.hearingAnswers ?? []) this.present(a);

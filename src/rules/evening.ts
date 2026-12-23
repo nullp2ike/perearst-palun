@@ -13,6 +13,7 @@ import { applyFamily, applyNewMonth, isMonthEnd, applyPoaching, applyRest, check
 import { DAY_LENGTH, type DayResult } from './session';
 import { bondLevel, kaiBuysFood, settleHome } from './family';
 import { canInvest, INVESTMENTS, investmentOffers, type InvestmentId } from './investments';
+import { newAllyNotes } from './allies';
 import { CAMPAIGN_FLAG, countsAtHearing } from './forecast';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
@@ -127,7 +128,7 @@ export function eveningPlan(actions: ResistanceAction[], total: number, canBuy: 
 }
 
 /** Mida tegevus näitajaga päriselt teeb: läbipõlemine ja auditirisk ei lange alla nulli. */
-export function realEffect(s: GameState, key: 'allies' | 'evidence' | 'listSize' | 'burnout' | 'auditRisk', n: number): number {
+export function realEffect(s: GameState, key: 'evidence' | 'listSize' | 'burnout' | 'auditRisk', n: number): number {
   return key === 'burnout' || key === 'auditRisk' ? Math.max(n, -s[key]) : n;
 }
 
@@ -176,11 +177,12 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
   const done = fitActions(offers, chosen, hours);
   const ids = new Set(done.map((a) => a.id));
   s.money = closingBalance(s, books, choice, spent(done) + (buy?.price ?? 0));
+  const toHearing = done.some((a) => countsAtHearing(a, s));
   for (const a of done) {
     applyEffects(s, a.effects);
     fulfilPromise(s, a.keeps);
   }
-  if (done.some(countsAtHearing) && !s.flags.includes(CAMPAIGN_FLAG)) s.flags.push(CAMPAIGN_FLAG);
+  if (toHearing && !s.flags.includes(CAMPAIGN_FLAG)) s.flags.push(CAMPAIGN_FLAG);
   if (done.some((a) => a.saturday)) applyEffects(s, { flag: SATURDAY_FLAG });
   const free = hours - actionsHours(done, ids);
   const notes: string[] = [];
@@ -198,6 +200,7 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
     applyEffects(s, { flag: FOLDER_FLAG });
     notes.push(t('family.folder'));
   }
+  notes.push(...newAllyNotes(s));
   notes.push(...settleHome(s, { late, free, together: done.some((a) => (a.effects.bond ?? 0) > 0), last: !nextDate(day) }));
   const poached = applyPoaching(s, day.poaching, r.unseen + r.left);
   if (poached) notes.push(poached);

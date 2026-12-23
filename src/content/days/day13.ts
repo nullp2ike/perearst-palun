@@ -292,7 +292,7 @@ export const day13: DayContent = {
       hours: 1,
       label: t('d13.resistance.terviseamet.label'),
       desc: t('d13.resistance.terviseamet.desc'),
-      effects: { allies: 1, listSize: 15, flag: 'avaldused_teatatud' },
+      effects: { listSize: 15, flag: 'avaldused_teatatud' },
       ifFlag: 'toend:voltsavaldus',
     },
     {

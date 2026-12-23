@@ -39,8 +39,8 @@ describe('ülevaatuse parandused', () => {
 
   it('Leidat ei saa tunnistajaks kutsuda, kui ta müüs', () => {
     const wit = (s: GameState) => new HearingSession(s).availableWitnesses().map((w) => w.id);
-    expect(wit(withFlags('leida_liitlane'))).toContain('leida');
-    expect(wit(withFlags('leida_liitlane', 'leida_myys'))).not.toContain('leida');
+    expect(wit(withFlags('leida_liitlane', 'lubadus:leida_ohtu:peetud'))).toContain('leida');
+    expect(wit(withFlags('leida_liitlane', 'lubadus:leida_ohtu:peetud', 'leida_myys'))).not.toContain('leida');
     expect(endingText(ENDINGS.piirang_jaab_labipolenud, ['leida_myys'])).not.toMatch(/Leida/);
   });
 

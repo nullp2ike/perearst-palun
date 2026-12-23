@@ -8,7 +8,7 @@ import { newGame, type GameState } from '../src/state/gameState';
 const withFlags = (...flags: string[]): GameState => ({ ...newGame(), flags });
 const claim = (id: string) => CLAIMS.find((c) => c.id === id)!;
 /** Seis, kus kõik tõendid ja tunnistajad on olemas. */
-const loaded = () => withFlags(...EVIDENCE.map((e) => e.from), ...WITNESSES.map((w) => w.from));
+const loaded = () => withFlags(...EVIDENCE.map((e) => e.from), ...WITNESSES.flatMap((w) => w.steps));
 
 describe('HearingSession', () => {
   it('õige tõend lükkab väite ümber ja kuulamine liigub edasi', () => {
@@ -72,23 +72,17 @@ describe('tallyVote', () => {
     const refuted: HearingResult = { outcomes: [{ claim: claim('jarjekord'), answer: { kind: 'evidence', id: 'mrt' }, outcome: 'refuted' }], wrong: 0 };
     expect(tallyVote(newGame(), refuted).against).toBe(base + claim('jarjekord').swing);
     expect(tallyVote(newGame(), { outcomes: [], wrong: 2 }).against).toBe(base - 2 * VOTE.perWrong);
-    expect(tallyVote({ ...newGame(), allies: 3 }, none).against).toBe(base + 3 * VOTE.perAlly);
     expect(tallyVote(withFlags('toendid_ajakirjanikule'), none).against).toBe(base + VOTE.media);
     // Nimistu MegaKliiniku prognoosi vastu, kokku kõige rohkem VOTE.listMax mõlemas suunas.
     const atForecast = tallyVote({ ...newGame(), listSize: VOTE.listBase }, none).against;
     expect(atForecast).toBe(base - VOTE.listMax);
-    expect(tallyVote({ ...newGame(), listSize: VOTE.listBase + 4 * VOTE.listStep }, none).against).toBe(atForecast + 4);
-    expect(tallyVote({ ...newGame(), listSize: VOTE.listBase - 4 * VOTE.listStep }, none).against).toBe(atForecast - 4);
+    expect(tallyVote({ ...newGame(), listSize: VOTE.listBase + 2 * VOTE.listStep }, none).against).toBe(atForecast + 2);
+    expect(tallyVote({ ...newGame(), listSize: VOTE.listBase - 2 * VOTE.listStep }, none).against).toBe(atForecast - 2);
     expect(tallyVote({ ...newGame(), listSize: 3000 }, none).against).toBe(atForecast + VOTE.listMax);
     expect(tallyVote({ ...newGame(), listSize: 100 }, none).against).toBe(atForecast - VOTE.listMax);
     expect(tallyVote({ ...newGame(), auditRisk: 60 }, none).against).toBe(base - 2);
     const attackLost: HearingResult = { outcomes: [{ claim: claim('angerjas'), answer: { kind: 'silent' }, outcome: 'silent' }], wrong: 0 };
     expect(tallyVote(newGame(), attackLost).against).toBe(base - claim('angerjas').swing);
-  });
-
-  it('liitlastest tuleb kõige rohkem VOTE.allyMax häält', () => {
-    const base = tallyVote(newGame(), none).against;
-    expect(tallyVote({ ...newGame(), allies: 30 }, none).against).toBe(base + VOTE.allyMax);
   });
 
   it('praksise andmed: õiged otsused, õigel ajal kiirabi ja ennetus toovad hääli', () => {
@@ -105,7 +99,7 @@ describe('tallyVote', () => {
   });
 
   it('read liituvad kokku ja lõpp sõltub tulemusest ning läbipõlemisest', () => {
-    const s = { ...newGame(), allies: 20, flags: [...VOTE_FLAGS] };
+    const s = { ...newGame(), flags: [...VOTE_FLAGS] };
     const all: HearingResult = { outcomes: CLAIMS.filter((c) => !c.attack && !c.counter).map((c) => ({ claim: c, answer: { kind: 'silent' as const }, outcome: 'refuted' as const })), wrong: 0 };
     const v = tallyVote(s, all);
     expect(v.lines.reduce((sum, l) => sum + l.votes, 0)).toBe(v.against);

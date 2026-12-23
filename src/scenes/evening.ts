@@ -19,6 +19,7 @@ import { canInvest, INVESTMENTS, investmentList, investmentOffers, owned, type I
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
 import { linksForTopics, REAL_LIFE, type RealLink } from '../content/realLife';
+import { alliesOf, allyStep, hopefuls, lostAllies } from '../rules/allies';
 import { countsAtHearing, hearingOutlook } from '../rules/forecast';
 import { maieLeft } from '../rules/maie';
 import { perksOf } from '../rules/doctors';
@@ -42,13 +43,15 @@ export function burnoutMood(burnout: number): Mood {
 const signed = (n: number) => (n > 0 ? `+${n}` : `−${-n}`);
 
 /** Mida tegevus näitajatele teeb (lugu edasi viivad lipud jäävad varjatuks). */
-const FX = { allies: 'evening.fx.allies', evidence: 'evening.fx.evidence', listSize: 'evening.fx.listSize', burnout: 'evening.fx.burnout', auditRisk: 'evening.fx.auditRisk' } as const;
+const FX = { evidence: 'evening.fx.evidence', listSize: 'evening.fx.listSize', burnout: 'evening.fx.burnout', auditRisk: 'evening.fx.auditRisk' } as const;
 /** Mida kaart õhtu kohta ütleb (`eveningPlan`); lubatud asja puhul räägib selle eest lubaduse rida. */
 const PLAN = { some: 'evening.chooseHint', all: 'evening.chooseAny', tooShort: 'evening.tooShort', invest: 'evening.onlyInvest', none: 'evening.noActions', promised: undefined } as const;
 function actionTags(a: ResistanceAction, s: GameState): string {
   const tags = [`<span class="ra-tag ra-time">${esc(a.hours ? t('evening.hoursTag', { n: a.hours }) : t('evening.moneyOnly'))}</span>`];
   if (a.keeps && promisePending(s, a.keeps)) tags.push(`<span class="ra-tag ra-promise">${esc(t(promiseRule(a.keeps).by! > s.day ? 'promise.tag' : 'promise.tagLast'))}</span>`);
-  if (countsAtHearing(a)) tags.push(`<span class="ra-tag ra-hearing">${esc(t('evening.hearingTag'))}</span>`);
+  if (countsAtHearing(a, s)) tags.push(`<span class="ra-tag ra-hearing">${esc(t('evening.hearingTag'))}</span>`);
+  const step = allyStep(a, s);
+  if (step) tags.push(`<span class="ra-tag good">${esc(t(step.needed > 1 ? 'evening.fx.allySteps' : 'evening.fx.ally', { name: step.ally.name, n: step.n, needed: step.needed }))}</span>`);
   if (a.cost) tags.push(`<span class="ra-tag ra-cost">${esc(fmtMoney(-a.cost))}</span>`);
   for (const k of Object.keys(FX) as (keyof typeof FX)[]) {
     const n = realEffect(s, k, a.effects[k] ?? 0);
@@ -114,7 +117,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     const hours = eveningHours(day, s, r);
     // Kuulamine: kas mõni tegevus loeb seal (märk 🏛) ja vahekokkuvõtte õhtul Maie hinnang seisule (postiljoni oma, kui Maie on lahkunud).
     const outlook = hearingOutlook(day.day, s);
-    const marked = actions.some(countsAtHearing);
+    const marked = actions.some((a) => countsAtHearing(a, s));
     const freePromises = freeHourPromises(s.day, s);
 
     const who = s.persona && doctorInfo(s.persona);
@@ -273,16 +276,16 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     // koos esimese tõendi või liitlasega: enne pole mängijal nende nulliga midagi peale hakata.
     const stats: Stat[] = [
       ...(s.evidence ? [[t('evening.evidence'), s.evidence, () => t('evening.evidenceHelp')] as Stat] : []),
-      ...(s.allies || s.hadAllies ? [[t('evening.allies'), s.allies, () => t('evening.alliesHelp')] as Stat] : []),
+      ...(alliesOf(s).length ? [[t('evening.allies'), alliesOf(s).length, () => t('evening.alliesHelp'), () => allyLists(s)] as Stat] : []),
       [t('evening.list'), s.listSize, () => t('evening.listHelp')],
       // Audiitori piir sõltub arstist ja raamatupidajast (ka sellest, kelle palkad täna).
       [t('evening.audit'), `${s.auditRisk}%`, () => (lastDay ? t('evening.auditHelpLast') : t('evening.auditHelp', { n: perksOf(invest ? { ...s, investments: [...owned(s), invest] } : s).auditAt }))],
     ];
     scene.querySelector('.res-stats')!.append(
-      ...stats.map(([label, value, help]) => {
+      ...stats.map(([label, value, help, more]) => {
         const name = `${label}: ${value}`;
         const b = el<HTMLButtonElement>(`<button type="button" class="rs" aria-haspopup="dialog" aria-label="${esc(name)}"><span>${esc(label)}</span><b>${esc(String(value))}</b><i>i</i></button>`);
-        b.addEventListener('click', () => openStat(scene, b, name, help()));
+        b.addEventListener('click', () => openStat(scene, b, name, help(), more?.()));
         return b;
       }),
     );
@@ -308,11 +311,17 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
 }
 
 /** Õhtune arv kaardi all: nimi, väärtus ja selgitus. */
-type Stat = [label: string, value: string | number, help: () => string];
+type Stat = [label: string, value: string | number, help: () => string, more?: () => string];
 
 /** Ühe arvu selgitus (tõendid, liitlased, nimistu, auditirisk). Sulgub nupust või kõrvale puudutades. */
-function openStat(root: HTMLElement, from: HTMLElement, title: string, help: string) {
-  const m = modal(root, `<h2>${esc(title)}</h2><p>${esc(help)}</p><button class="btn btn-big btn-stat-close">${esc(t('desk.close'))}</button>`, 'stat-modal');
+/** Liitlaste aken: kes on sinu poolel kes võivad veel tulla (mis neile loeb) ja kes enam ei tule. */
+function allyLists(s: GameState): string {
+  const list = (head: string, rows: [string, string][]) => (rows.length ? `<h3>${esc(head)}</h3><ul class="ally-list">${rows.map(([name, text]) => `<li><b>${esc(name)}</b> ${esc(text)}</li>`).join('')}</ul>` : '');
+  return list(t('evening.alliesWon'), alliesOf(s).map((w) => [w.name, w.desc])) + list(t('evening.alliesHope'), hopefuls(s).map(({ ally, way }) => [ally.name, way])) + list(t('evening.alliesLost'), lostAllies(s).map((w) => [w.name, '']));
+}
+
+function openStat(root: HTMLElement, from: HTMLElement, title: string, help: string, more = '') {
+  const m = modal(root, `<h2>${esc(title)}</h2><p>${esc(help)}</p>${more}<button class="btn btn-big btn-stat-close">${esc(t('desk.close'))}</button>`, 'stat-modal');
   const close = () => {
     m.close();
     from.focus({ preventScroll: true });

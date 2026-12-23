@@ -1,4 +1,5 @@
 // Tõendi rida: mängija joonib paberil alla rea, mis MegaKliiniku väite ümber lükkab. Vale rida teeb tõendi nõrgaks.
+import { winningSteps } from '../src/rules/allies';
 import { describe, expect, it } from 'vitest';
 import { CLAIMS } from '../src/content/hearing';
 import { DAYS } from '../src/content/days';
@@ -20,7 +21,7 @@ function marta() {
 }
 const from = (id: string) => EVIDENCE.find((e) => e.id === id)!.from;
 const claim = (id: string) => CLAIMS.find((c) => c.id === id)!;
-const wit = (id: string) => WITNESSES.find((w) => w.id === id)!.from;
+const wit = (id: string) => winningSteps(WITNESSES.find((w) => w.id === id)!);
 /** Kuulamise seis kuni väiteni `id` (varasemad jäävad vastamata). */
 function upTo(id: string, flags: string[]): { s: GameState; ses: HearingSession } {
   const s = { ...newGame(1), flags };
@@ -78,6 +79,6 @@ describe('nõrk tõend istungil', () => {
     expect(bestAnswer(upTo('luure', weakLuure).ses)).toEqual({ kind: 'evidence', id: 'spioon' });
     const weakAi = [from('tiprotokoll'), weakFlag('tiprotokoll')];
     expect(bestAnswer(upTo('ti', weakAi).ses)).toEqual({ kind: 'evidence', id: 'tiprotokoll' });
-    expect(bestAnswer(upTo('ti', [...weakAi, wit('tanel')]).ses)).toEqual({ kind: 'witness', id: 'tanel' });
+    expect(bestAnswer(upTo('ti', [...weakAi, ...wit('tanel')]).ses)).toEqual({ kind: 'witness', id: 'tanel' });
   });
 });

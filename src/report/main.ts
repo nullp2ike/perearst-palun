@@ -159,7 +159,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
   const plus = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n)}`;
   const fx = (e?: Effects) => {
     if (!e) return '';
-    const names: Record<string, string> = { money: '€', burnout: 'burnout', listSize: 'list', auditRisk: 'audit', evidence: 'evidence', allies: 'allies', budget: 'budget', trust: 'Maie trust', bond: 'family bond', nurseWage: 'Maie wage' };
+    const names: Record<string, string> = { money: '€', burnout: 'burnout', listSize: 'list', auditRisk: 'audit', evidence: 'evidence', budget: 'budget', trust: 'Maie trust', bond: 'family bond', nurseWage: 'Maie wage' };
     return Object.entries(e)
       .filter(([k]) => k !== 'flag')
       .map(([k, v]) => k === 'childSick' ? '<span class="neg">Mia ill</span>' : `<span class="${(k === 'burnout' || k === 'auditRisk') === (Number(v) > 0) ? 'neg' : 'pos'}">${esc(names[k] ?? k)} ${Number(v) > 0 ? '+' : '−'}${Math.abs(Number(v))}</span>`)
@@ -288,7 +288,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ${d.alternates?.length ? `<p>🔀 Alternates (the seed picks one of each pair): ${d.alternates.map((a) => `${esc(a.name)} ⇄ ${esc(d.patients.find((p) => p.id === a.alternateOf)?.name)}`).join(', ')}</p>` : ''}
       ${d.reserve?.length ? `<p>📦 In reserve, not in the game: ${d.reserve.map((c) => `${esc(c.name)} (${esc(c.wants)})`).join(', ')}</p>` : ''}
       ${d.twist ? `<p class="warn">${TWIST_ICON[d.twist]} Special day: ${esc(TWIST_SUMMARY[d.twist])}</p>` : ''}
-      <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)} <span class="muted">· ${esc(c.topic)}</span>${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${bondNote(c)}${c.ifIdle ? ' <span class="muted">only if nothing counts for the hearing yet (no allies, no evidence, witness or vote flags)</span>' : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}${c.options.some((o) => o.endsDay) ? ' <span class="warn">can close the practice early</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
+      <h4>Calls</h4><ul>${d.calls.map((c) => `<li>${esc(c.caller)} <span class="muted">· ${esc(c.topic)}</span>${c.ifFlag ? ` <span class="muted">if</span> ${flagChip(c.ifFlag, 'read')}` : ''}${bondNote(c)}${c.ifIdle ? ' <span class="muted">only if nothing counts for the hearing yet </span>' : ''}${c.options.some((o) => o.ending) ? ' <span class="warn">can end the game</span>' : ''}${c.options.some((o) => o.endsDay) ? ' <span class="warn">can close the practice early</span>' : ''}</li>`).join('') || '<li>—</li>'}</ul>
       ${d.resistance?.length ? `<h4>Evening actions</h4><ul>${d.resistance.map((r) => `<li>${countsAtHearing(r) ? '🏛 ' : ''}${esc(r.label)} (${r.hours} h${r.cost ? `, ${r.cost} €` : ''})</li>`).join('')}</ul>` : ''}
     </article>`;
   }).join('');
@@ -376,6 +376,11 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
     }).join('') +
     '</tbody>';
   labelCells($('hearTable'));
+  const ALLY_LOST: Record<string, string> = {
+    leida: 'Lost if she sells her list or if a promise to her is broken; covering her Saturday clinic (day 5) makes up for one broken promise',
+    maie: `She offers only if her trust is at least ${TRUST_EARLY}`,
+    triin: 'Lost if you don\'t answer her call on day 21',
+  };
   /** Read, mis väite ümber lükkavad (kõigi patsientide paberitelt, kes selle tõendi toovad). */
   const keyLines = (from: string) => {
     const docs = DAYS.flatMap((d) => allCases(d)).flatMap((c) => c.documents).filter((d) => d.evidence && `toend:${d.evidenceId}` === from);
@@ -390,14 +395,19 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
   };
   $('voteMech').innerHTML = [
     ['Evidence (each document goes into the folder once)', EVIDENCE.map((e) => [e.title, `from ${e.from}${e.proof ? `. MegaKliinik claims: „${e.proof.claim}" Key line: ${keyLines(e.from)}` : ''}`] as [string, string])],
-    ['Witnesses (once each)', WITNESSES.map((w) => [w.name, w.need ? `${PATIENTS_NEEDED}+ patients with a good fate (not Mia); refutes the claims it is listed on with its own lines, naming the patients` : `from ${w.from}`] as [string, string])],
+    ['Allies (named people; each speaks once as a witness)', WITNESSES.map((w) => [w.name, `${w.need ? `${PATIENTS_NEEDED}+ patients with a good fate (not Mia); answers with its own lines, naming the patients` : `${w.needed ?? 1} of: ${w.steps.join(', ')}`}${ALLY_LOST[w.id] ? `. ${ALLY_LOST[w.id]}` : ''}`] as [string, string])],
+    ['Paper or person?', [
+      ['Either', CLAIMS.filter((c) => c.refutedBy.length && c.witnesses.length).map((c) => c.label).join(' · ')],
+      ['Only a paper', CLAIMS.filter((c) => c.refutedBy.length && !c.witnesses.length).map((c) => c.label).join(' · ')],
+      ['Only a person', CLAIMS.filter((c) => !c.refutedBy.length && c.witnesses.length).map((c) => c.label).join(' · ')],
+      ['Nothing helps', CLAIMS.filter((c) => !c.refutedBy.length && !c.witnesses.length).map((c) => c.label).join(' · ')],
+    ]],
     [`Vote (${VOTE.seats} seats, ${VOTE.majority} keeps the restriction)`, [
       ['Starting votes to keep (party lines)', String(VOTE.baseAgainst)],
       ['MegaKliinik lobbying', `−${VOTE.lobby}, before the first claim`],
       ['MegaKliinik counter-moves', `${CLAIMS.filter((c) => c.counter).length} closing claims for everyone; −${[...new Set(CLAIMS.filter((c) => c.counter).map((c) => c.swing))].join('/')} each if not countered with evidence or a witness`],
       ['Weak evidence', 'copied with the wrong line underlined: half of the claim\'s votes, rounded down; against a counter-move it saves only that half. The desk doesn\'t say if the line was right, the evening log does'],
       ['Wrong evidence or witness', `−${VOTE.perWrong} each`],
-      ['Allies', `+${VOTE.perAlly} each, at most +${VOTE.allyMax}`],
       ['Evidence sent to the press', `+${VOTE.media}; Kertu's second article +${VOTE.media2}`],
       ['Speech prepared', `+${VOTE.speech}`],
       ['Evidence folder sorted (day 25)', `+${VOTE.folder}`],
@@ -429,13 +439,13 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['Free time', `${EVENING.hours} h if you leave by 16:00; each started hour past 16:00 takes one away (the first ${PROMISE_GRACE} min don't count), at least ${EVENING.minHours} h is left`],
       ['Evening clinic', `with evening hours open (day 11 action), Tuesday and Thursday evenings have ${EVENING.clinicHours} h less: you leave work at ${fmtClock(EVENING.clinicEnd)}. The hairdresser (17:00) and the library (20:00) don't come up on those days`],
       ['Family picture', 'the Kodu (home) card shows the doctor, partner Kai and child Mia on the sofa. The doctor\'s face follows burnout; Kai\'s and Mia\'s faces and words show trouble first (hungry, cold, Mia sick, a suitcase in the hall), then what happened today (you came, you missed it, you were late, Mia is waiting because you promised), then the bond with the family. Unticking heating or food shows at once. A rested doctor doesn\'t grin next to a sad child. Kai\'s look depends on the doctor chosen at the start; Mia has the doctor\'s hair and skin'],
-      ['Actions', 'each takes 0–3 h (0 = money only); actions that no longer fit are disabled. Tags show time, cost and effects on allies, evidence, list, burnout and audit risk (what really happens: burnout and audit risk stop at 0); story flags stay hidden. The hint says „Kõike ei jõua" only when the hours don\'t fit; with no actions it points to the investments, if something can be bought'],
+      ['Actions', 'each takes 0–3 h (0 = money only); actions that no longer fit are disabled. Tags show time, cost and which ally it brings closer, and effects on evidence, list, burnout and audit risk (what really happens: burnout and audit risk stop at 0); story flags stay hidden. The hint says „Kõike ei jõua" only when the hours don\'t fit; with no actions it points to the investments, if something can be bought'],
       ['Saturday work', `${DAYS.flatMap((d) => (d.resistance ?? []).filter((a) => a.saturday).map((a) => `day ${d.day}: ${a.label}`)).join(' · ')}. Tonight\'s hours are for preparing; the weekend note then says you worked on Saturday`],
       ['Promised free hour', `${FREE_PROMISES.map((id) => t(`promise.${id}.meelde`)).join(' ')} The card reminds you to keep 1 h free that evening`],
       ['Reload', 'a finished workday is saved with its evening: reloading the page reopens the same evening instead of replaying the day'],
       ['🏛 Counts at the hearing', 'tag on every action that wins an ally, produces hearing evidence or a witness, or sets a vote flag (press, Kertu\'s second article, speech, folder); the hint line explains the mark. Marked with 🏛 in the day list'],
-      ['Kertu\'s reminder', 'day 10: journalist Kertu phones only if the doctor has not yet chosen a single 🏛 evening action (allies or witnesses from phone calls don\'t count). She explains that desk work doesn\'t reach the Riigikogu and points at the 🏛 actions; asking her for help gives +1 ally. The first 🏛 action sets the flag ohtu_kuulamisele'],
-      ['Maie on the hearing', `on the evenings of days ${HEARING_CHECKPOINTS.join(', ')} nurse Maie (the postman, if she has left) says how the hearing looks, without numbers, from the same tally as the vote (a flawless hearing on that evening\'s state): far (more than ${HEARING_FAR} below ${VOTE.majority}; with 3+ allies and no evidence she says the folder is empty), close, or majority reached`],
+      ['Kertu\'s reminder', 'day 10: journalist Kertu phones only if the doctor has not yet chosen a single 🏛 evening action (allies from phone calls don\'t count). She explains that desk work doesn\'t reach the Riigikogu and points at the 🏛 actions; asking her for help takes 2 burnout off. The first 🏛 action sets the flag ohtu_kuulamisele'],
+      ['Maie on the hearing', `on the evenings of days ${HEARING_CHECKPOINTS.join(', ')} nurse Maie (the postman, if she has left) says how the hearing looks, without numbers, from the same tally as the vote (a flawless hearing on that evening\'s state): far (more than ${HEARING_FAR} below ${VOTE.majority}; with 2+ allies and no evidence she says the folder is empty), close, or majority reached`],
       ['Rest', `unused hours are rest: burnout −1 per ${EVENING.restHoursPerPoint} h, applied after the ending check`],
       ['Card', '"Pärast tööd": when you left work, free hours, a meter, what the unused hours take off burnout, and one-line explanations of Tõendid and Liitlased (each only once the doctor has had some), Nimistu and Auditirisk (with this doctor\'s own audit limit)'],
     ]],

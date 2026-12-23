@@ -334,7 +334,7 @@ export const day05: DayContent = {
       topic: t('d5.calls.1.topic'),
       text: t('d5.calls.1.text'),
       options: [
-        { label: t('d5.calls.1.options.0.label'), reply: t('d5.calls.1.options.0.reply'), effects: { allies: 1, flag: 'leida_liitlane' }, promise: 'leida_toendid' },
+        { label: t('d5.calls.1.options.0.label'), reply: t('d5.calls.1.options.0.reply'), effects: { flag: 'leida_liitlane' }, promise: 'leida_toendid' },
         { label: t('d5.calls.1.options.1.label'), reply: t('d5.calls.1.options.1.reply') },
       ],
       ignore: { note: t('d5.calls.1.ignore.note') },
@@ -347,7 +347,7 @@ export const day05: DayContent = {
       hours: 1,
       label: t('d5.resistance.ajakirjanik.label'),
       desc: t('d5.resistance.ajakirjanik.desc'),
-      effects: { allies: 1, auditRisk: 5, flag: 'toendid_ajakirjanikule' },
+      effects: { auditRisk: 5, flag: 'toendid_ajakirjanikule' },
       ifFlag: 'ajakirjanik_tuttav', // Kertu andis oma numbri
       minEvidence: 1,
     },
@@ -357,7 +357,7 @@ export const day05: DayContent = {
       saturday: true,
       label: t('d5.resistance.leida.label'),
       desc: t('d5.resistance.leida.desc'),
-      effects: { allies: 1, burnout: 12 },
+      effects: { burnout: 12, flag: 'leida_laupaev' },
       ifFlag: 'leida_liitlane', // vastasid Leida kõnele jaatavalt
     },
   ],

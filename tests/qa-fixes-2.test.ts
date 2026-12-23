@@ -94,6 +94,7 @@ describe('kuulamine', () => {
     const narrated = CLAIMS.filter((c) => c.narrated).map((c) => c.id);
     expect(narrated).toContain('kinkekaart');
     expect(narrated).toContain('ymbrik');
-    expect(narrated.length).toBe(16);
+    expect(narrated).toContain('sona');
+    expect(narrated.length).toBe(17);
   });
 });

@@ -127,7 +127,7 @@ export const d4 = {
   'd4.resistance.kuusk.label': 'Helista endisele perearstile dr. Kuusele',
   'd4.resistance.kuusk.desc': 'Maie andis numbri. Ta teab, miks ta äkki nimistust loobus.',
   'd4.resistance.selts.label': 'Liitu Perearstide Seltsiga',
-  'd4.resistance.selts.desc': 'Liikmemaks. Pääsed seltsi infokanalisse ja liitlased teavad, et oled nendega.',
+  'd4.resistance.selts.desc': 'Liikmemaks. Pääsed seltsi infokanalisse. Kes ka ühistes ettevõtmistes kaasa lööb, selle eest seisab selts ka Riigikogus.',
   'd4.eveningNote': 'Õde Maie: „Doktor Kuusk ei tahtnud lahkuda. Talle pakuti raha, et ta nimistust loobuks. Kui ta keeldus, tuli kolm Tervisekassa auditit poole aastaga. Neljandat ta enam ei oodanud."',
   'd4.vello.wants': 'saatekiri ortopeedile',
   'd4.vello.lines.0.text': 'Tere. Põlv on aasta aega valutanud, trepist ei saa enam alla. Tahaks ortopeedi juurde.',

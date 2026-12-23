@@ -1,9 +1,10 @@
+import { alliesOf, winningSteps } from '../rules/allies';
 import { ARCS } from '../content/arcs';
 import { DAYS } from '../content/days';
 import { CLAIMS } from '../content/hearing';
 import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
 import { DOCTOR_IDS, perksOf } from '../rules/doctors';
-import { claimsFor, heldEvidence, heldWitnesses } from '../rules/hearing';
+import { claimsFor, heldEvidence } from '../rules/hearing';
 import { tallyVote } from '../rules/vote';
 import { FLAG_NOTES } from '../rules/evening';
 import { simulate, STRATEGIES } from '../sim/simulate';
@@ -18,7 +19,7 @@ export const strategyNames = (): string[] => STRATEGIES.map((s) => s.name);
 /** Kõik lipud, mida sisu seab või loeb (testija lipuvälja soovitused). */
 export function knownFlags(): string[] {
   const out = new Set<string>(FLAG_NOTES);
-  const KEYS = new Set(['flag', 'ifFlag', 'ifNotFlag', 'orFlag', 'unless', 'from']);
+  const KEYS = new Set(['flag', 'ifFlag', 'ifNotFlag', 'orFlag', 'steps', 'from']);
   const seen = new WeakSet<object>();
   const walk = (v: unknown, key = ''): void => {
     if (typeof v === 'string') {
@@ -72,7 +73,7 @@ export function previewDebug(o: DebugStart): DebugPreview {
   const { state: s, ended } = buildDebugState(o);
   if (o.mode !== 'hearing') return { ended };
   const votes = tallyVote(s, { outcomes: [], wrong: 0 }).against;
-  return { ended, hearing: { evidence: heldEvidence(s).length, witnesses: heldWitnesses(s).length, claims: claimsFor(s).length, votes } };
+  return { ended, hearing: { evidence: heldEvidence(s).length, witnesses: alliesOf(s).length, claims: claimsFor(s).length, votes } };
 }
 
 /**
@@ -83,8 +84,8 @@ export function allEvidencePreset(): DebugStart {
   const base: DebugStart = { kind: 'debug', mode: 'hearing', day: DAYS.length, strategy: DEFAULT_STRATEGY, seed: 1, audit: false, save: false, set: {}, addFlags: [], removeFlags: [] };
   const s = buildDebugState(base).state;
   const have = new Set(s.flags);
-  const addFlags = [...EVIDENCE.map((e) => e.from), ...WITNESSES.filter((w) => !w.need).map((w) => w.from)].filter((f) => !have.has(f));
-  const removeFlags = WITNESSES.flatMap((w) => (w.unless && have.has(w.unless) ? [w.unless] : []));
+  const addFlags = [...EVIDENCE.map((e) => e.from), ...WITNESSES.flatMap(winningSteps)].filter((f) => !have.has(f));
+  const removeFlags = s.flags.filter((f) => f === 'leida_myys' || /^lubadus:(leida_\w+|triin_abi):murtud$/.test(f));
   return { ...base, addFlags: [...new Set(addFlags)], removeFlags };
 }
 

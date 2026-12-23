@@ -1,3 +1,4 @@
+import { alliesOf } from './allies';
 import { perksOf } from './doctors';
 import { sumOf } from './investments';
 import { BOND, bondLevel, COLD, isCold, kaiBuysFood, LEFT_FLAG } from './family';
@@ -198,14 +199,14 @@ export const POACH_PER_UNSEEN = 4;
 /** Õhtune vastuvõtt hoiab patsiente, aga väsitab. */
 export const EVENING_HOURS_SAVE = 8;
 export const EVENING_HOURS_BURNOUT = 2;
-/** Liitlased (seltsi, blogi, kolleegide toetus) kaitsevad kuni nii mitme patsiendi võrra. */
+/** Iga liitlane hoiab iga päev ühe patsiendi, kõige rohkem nii mitu. */
 export const ALLY_SAVE_MAX = 5;
 
 /** Mitu patsienti MegaKliinik täna õhtul üle meelitab. */
 export function poachingLoss(s: GameState, base: number | undefined, unseen: number): number {
   if (!base) return 0;
   const evening = s.flags.includes('ohtune_vastuvott') ? EVENING_HOURS_SAVE : 0;
-  const loss = Math.max(0, base + unseen * POACH_PER_UNSEEN - evening - Math.min(s.allies, ALLY_SAVE_MAX) - sumOf(s, 'keep'));
+  const loss = Math.max(0, base + unseen * POACH_PER_UNSEEN - evening - Math.min(alliesOf(s).length, ALLY_SAVE_MAX) - sumOf(s, 'keep'));
   return Math.ceil(loss * perksOf(s).poaching);
 }
 

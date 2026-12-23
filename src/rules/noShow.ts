@@ -34,7 +34,7 @@ export interface NoShow {
 }
 
 /** Kas mõni mõju jätab jälje loosse (lipp või tõend)? */
-const leavesTrace = (e: Effects | undefined) => !!e && (!!e.flag || !!e.evidence || !!e.allies);
+const leavesTrace = (e: Effects | undefined) => !!e && (!!e.flag || !!e.evidence);
 
 /** Puududa võib ainult kõrvaltegelane, kellel on aeg: ilma ajata tulijad, loo tegelased, kingid, tõendid ja hädaolukorrad jõuavad alati kohale. */
 export function canMiss(p: PatientCase): boolean {

@@ -475,6 +475,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .stat-modal { max-width: 420px; }
 .stat-modal h2 { margin-top: 0; }
 .stat-modal p { line-height: 1.45; }
+.stat-modal h3 { margin: 12px 0 4px; font-size: 15px; }
+.ally-list { margin: 0 0 12px; padding: 0; list-style: none; line-height: 1.4; }
+.ally-list li { padding: 5px 0; border-top: 1px solid rgba(0, 0, 0, 0.12); }
 .ra { display: block; width: 100%; text-align: left; font: inherit; color: inherit; padding: 8px 10px; border-radius: 8px; background: var(--beige); border: 2px solid transparent; margin-bottom: 6px; cursor: pointer; }
 .ra small { display: block; margin: 2px 0 4px; }
 .ra.on { border-color: var(--green-d); background: #e1ecdf; }

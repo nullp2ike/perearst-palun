@@ -109,9 +109,10 @@ describe('kaart „Pärast tööd"', () => {
   });
 
   it('kuulamise seis: kui liitlasi on, aga tõendeid mitte, räägib vihje paberitest', () => {
+    const two = ['blogi', 'blogi_kass', 'tanel_tunnistab'];
     expect(hearingOutlook(19, at(19))).toBe('far');
-    expect(hearingOutlook(19, { ...at(19), allies: 4 })).toBe('papers');
-    expect(hearingOutlook(19, { ...at(19), allies: 4, evidence: 1 })).toBe('far');
+    expect(hearingOutlook(19, { ...at(19), flags: two })).toBe('papers');
+    expect(hearingOutlook(19, { ...at(19), flags: two, evidence: 1 })).toBe('far');
   });
 
   it('märgid lubavad ainult seda, mis päriselt juhtub', () => {

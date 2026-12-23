@@ -370,7 +370,7 @@ export const day16: DayContent = {
       topic: t('d16.calls.1.topic'),
       text: t('d16.calls.1.text'),
       options: [
-        { label: t('d16.calls.1.options.0.label'), reply: t('d16.calls.1.options.0.reply'), effects: { flag: 'kertu_toetatud', allies: 1, auditRisk: 5 }, promise: 'kertu_utlus' },
+        { label: t('d16.calls.1.options.0.label'), reply: t('d16.calls.1.options.0.reply'), effects: { flag: 'kertu_toetatud', auditRisk: 5 }, promise: 'kertu_utlus' },
         { label: t('d16.calls.1.options.1.label'), reply: t('d16.calls.1.options.1.reply'), effects: { burnout: -2 } },
       ],
       ignore: { note: t('d16.calls.1.ignore.note') },
@@ -397,7 +397,7 @@ export const day16: DayContent = {
       hours: 1,
       label: t('d16.resistance.selts.label'),
       desc: t('d16.resistance.selts.desc'),
-      effects: { allies: 1, flag: 'kiirretsept_teatatud' },
+      effects: { flag: 'kiirretsept_teatatud' },
       ifFlag: 'selts_liige',
     },
     {

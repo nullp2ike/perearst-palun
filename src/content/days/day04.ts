@@ -268,7 +268,7 @@ export const day04: DayContent = {
       label: t('d4.resistance.selts.label'),
       desc: t('d4.resistance.selts.desc'),
       cost: 15,
-      effects: { allies: 1, flag: 'selts_liige' },
+      effects: { flag: 'selts_liige' },
     },
   ],
   eveningNote: t('d4.eveningNote'),

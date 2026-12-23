@@ -228,7 +228,7 @@ export const day09: DayContent = {
       hours: 1,
       label: t('d9.resistance.kertu.label'),
       desc: t('d9.resistance.kertu.desc'),
-      effects: { allies: 1, auditRisk: 5, flag: 'toendid_ajakirjanikule' },
+      effects: { auditRisk: 5, flag: 'toendid_ajakirjanikule' },
       ifFlag: 'ajakirjanik_tuttav',
       minEvidence: 2,
     },

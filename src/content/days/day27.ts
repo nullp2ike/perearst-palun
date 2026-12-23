@@ -1,3 +1,4 @@
+import { TRUST_EARLY } from '../../rules/maie';
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
 import { idCard, photoOf, rxRequest, sickNote } from '../helpers';
@@ -417,6 +418,8 @@ export const day27: DayContent = {
   calls: [
     {
       ifFlag: 'maie_palk',
+      // Toompeale pakub end ainult see, kes sind usaldab.
+      minTrust: TRUST_EARLY,
       atMinute: 260,
       caller: t('d27.calls.0.caller'),
       topic: t('d27.calls.0.topic'),

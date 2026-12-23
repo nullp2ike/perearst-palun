@@ -391,7 +391,7 @@ export const day28: DayContent = {
       label: t('d28.resistance.apteekrid.label'),
       desc: t('d28.resistance.apteekrid.desc'),
       cost: 8,
-      effects: { allies: 1, listSize: 5 },
+      effects: { listSize: 8 },
     },
   ],
   poaching: 25,

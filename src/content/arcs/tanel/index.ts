@@ -43,7 +43,7 @@ export const tanel: Arc = {
       topic: t('tanel.call_d27.topic'),
       text: t('tanel.call_d27.text'),
       options: [
-        { label: t('tanel.call_d27.opt0_label'), reply: t('tanel.call_d27.opt0_reply'), effects: { flag: F.tunnistab, allies: 1 } },
+        { label: t('tanel.call_d27.opt0_label'), reply: t('tanel.call_d27.opt0_reply'), effects: { flag: F.tunnistab } },
         { label: t('tanel.call_d27.opt1_label'), reply: t('tanel.call_d27.opt1_reply'), effects: { flag: F.jurist } },
       ],
       ignore: { note: t('tanel.call_d27.ignore') },

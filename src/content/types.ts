@@ -45,7 +45,6 @@ export interface Effects {
   listSize?: number;
   auditRisk?: number;
   evidence?: number;
-  allies?: number;
   budget?: number;
   /** Tasuta gripivaktsiini doosid kapis. */
   vaccines?: number;

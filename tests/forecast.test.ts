@@ -1,4 +1,5 @@
 // Veatu kuulamise tulemus antud seisu peal (lugude kaart) ja parima vastuse valik.
+import { winningSteps } from '../src/rules/allies';
 import { describe, expect, it } from 'vitest';
 import { CLAIMS } from '../src/content/hearing';
 import { EVIDENCE, WITNESSES } from '../src/content/hearing/evidence';
@@ -13,7 +14,7 @@ const claim = (id: string) => CLAIMS.find((c) => c.id === id)!;
 /** Uue mängu seis: lähteseis miinus lobitöö miinus vastamata vastukäigud (tõendeid ega tunnistajaid veel pole) pluss praksise andmed (alguse nimistu ületab MegaKliiniku prognoosi). */
 const START = VOTE.baseAgainst - VOTE.lobby - CLAIMS.filter((c) => c.counter).reduce((n, c) => n + c.swing, 0) + recordLines(newGame()).reduce((n, l) => n + l.votes, 0);
 const evidence = (id: string) => EVIDENCE.find((e) => e.id === id)!.from;
-const witness = (id: string) => WITNESSES.find((w) => w.id === id)!.from;
+const witness = (id: string) => winningSteps(WITNESSES.find((w) => w.id === id)!);
 
 describe('forecastVote', () => {
   it('uue mängu seis on lähteseis ja enamust pole', () => {
@@ -38,7 +39,7 @@ describe('forecastVote', () => {
   it('mitmele väitele sobiv tunnistaja läheb sinna, kus kaalul on rohkem', () => {
     // Seltsi esindaja sobib mitme väite juurde, aga räägib ühe korra: vastukäik (5) kaalub üles tavalise väite (2).
     const s = newGame();
-    s.flags.push(witness('selts'));
+    s.flags.push(...witness('selts'));
     const v = forecastVote(s);
     expect(claim('garantii').swing).toBeGreaterThan(claim('raha').swing);
     expect(v.lines.some((l) => l.key === 'counter:garantii')).toBe(false);
@@ -74,8 +75,7 @@ describe('Kertu meeldetuletus (päev 10)', () => {
 
   it('liitlane või tunnistaja telefonikõnest ei loe õhtuseks tööks', () => {
     const s = newGame();
-    s.allies = 1;
-    s.flags.push('leida_liitlane');
+    s.flags.push('triin_tunnistab');
     expect(hearingIdle(s)).toBe(true);
   });
 
