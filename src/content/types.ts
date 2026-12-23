@@ -21,8 +21,12 @@ export interface Look {
   beard?: boolean;
   hat?: string; // müts (värv)
   pale?: boolean; // kahvatu / higine
-  /** Riided: vaikimisi tööriided (krae, nööbid, ehted); `kodu` = kapuutsiga kodune pusa (arst õhtul kodus). */
-  outfit?: 'kodu';
+  /**
+   * Riided: vaikimisi vanuse ja soo järgi (krae, nööbid, ehted). Arstidel ja nende perel: `kodu` = kapuutsiga pusa,
+   * `kampsun` = nööbitav kampsun, `sport` = dressipluus, `triibud` = triibuline särk ja sall, `valve` = EMO tööriided,
+   * `pintsak` = pintsak ja lips, `muster` = kootud mustriga kampsun.
+   */
+  outfit?: 'kodu' | 'kampsun' | 'sport' | 'triibud' | 'valve' | 'pintsak' | 'muster';
 }
 
 /** Patsiendi meeleolu portreel. Vaikimisi `haige`, kui nägu on kahvatu, muidu `rahulik` (vt content/moods.ts). */

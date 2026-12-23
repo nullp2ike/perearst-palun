@@ -33,6 +33,12 @@ describe('uus mäng: arst', () => {
     expect(await done).toEqual({ kind: 'new', doctor: 'kiire', name: 'Markus Toots', difficulty: 'tavaline' });
   });
 
+  it('igal arstil on oma riided', () => {
+    const outfits = DOCTOR_LOOKS.map((l) => l.outfit);
+    expect(outfits).not.toContain(undefined);
+    expect(new Set(outfits).size).toBe(DOCTORS.length);
+  });
+
   it('nime saab muuta; tühi nimi jätab vaikimisi nime ja teise arsti vaatamine nime ei kustuta', async () => {
     const type = (root: HTMLElement, v: string) => {
       const i = root.querySelector<HTMLInputElement>('.look-name input')!;

@@ -80,14 +80,8 @@ export function patientSvg(l: Look, opts: { mood?: Mood; animate?: boolean } = {
   const cream = '#f6efe4';
   const gold = '#d8b46a';
   let trim: string;
-  if (l.outfit === 'kodu') {
-    // Kodune pusa: kapuuts kaela taga, nöörid ja eesmine tasku.
-    const hood = mix(clothLo, '#000000', 0.12);
-    trim = `<path d="M70 186 Q74 168 88 170 Q100 186 112 170 Q126 168 130 186 Q116 178 100 196 Q84 178 70 186 Z" fill="${hood}"/>
-      <path d="M78 182 Q100 206 122 182" fill="none" stroke="${clothLo}" stroke-width="3"/>
-      <path d="M93 196 V222 M107 196 V222" stroke="${cream}" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="93" cy="223" r="2.4" fill="${cream}"/><circle cx="107" cy="223" r="2.4" fill="${cream}"/>
-      <path d="M72 246 Q74 232 88 232 H112 Q126 232 128 246" fill="none" stroke="${clothLo}" stroke-width="2.4"/>`;
+  if (l.outfit) {
+    trim = outfitTrim(l.outfit, { id, bodyD, cloth, clothLo, skin, skinShade });
   } else if (!grown) {
     trim = `<clipPath id="${id}bc"><path d="${bodyD}"/></clipPath>
       <g clip-path="${url('bc')}" fill="#ffffff" opacity="${child ? 0.5 : 0.22}"><rect x="20" y="206" width="160" height="7"/><rect x="20" y="224" width="160" height="7"/></g>
@@ -202,6 +196,75 @@ export function patientSvg(l: Look, opts: { mood?: Mood; animate?: boolean } = {
   return `<svg viewBox="0 0 200 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs}${
     scale === 1 ? figure : `<g transform="translate(100 240) scale(${scale}) translate(-100 -240)">${figure}</g>`
   }</svg>`;
+}
+
+interface Cloth {
+  id: string;
+  bodyD: string;
+  cloth: string;
+  clothLo: string;
+  skin: string;
+  skinShade: string;
+}
+
+/** Riided keha peal (kaelast alla, y 172–247). Mustrid lõigatakse keha kujuga, nii et need sobivad igale kehale. */
+function outfitTrim(outfit: NonNullable<Look['outfit']>, { id, bodyD, cloth, clothLo, skin, skinShade }: Cloth): string {
+  const cream = '#f6efe4';
+  const gold = '#d8b46a';
+  const dark = mix(clothLo, '#000000', 0.15);
+  const neck = `<path d="M82 178 Q100 200 118 178 L112 172 H88 Z" fill="${skinShade}"/>`;
+  const clipped = (body: string) => `<clipPath id="${id}oc"><path d="${bodyD}"/></clipPath><g clip-path="url(#${id}oc)">${body}</g>`;
+  switch (outfit) {
+    case 'kodu': {
+      // Kodune pusa: kapuuts kaela taga, nöörid ja eesmine tasku.
+      const hood = mix(clothLo, '#000000', 0.12);
+      return `<path d="M70 186 Q74 168 88 170 Q100 186 112 170 Q126 168 130 186 Q116 178 100 196 Q84 178 70 186 Z" fill="${hood}"/>
+      <path d="M78 182 Q100 206 122 182" fill="none" stroke="${clothLo}" stroke-width="3"/>
+      <path d="M93 196 V222 M107 196 V222" stroke="${cream}" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="93" cy="223" r="2.4" fill="${cream}"/><circle cx="107" cy="223" r="2.4" fill="${cream}"/>
+      <path d="M72 246 Q74 232 88 232 H112 Q126 232 128 246" fill="none" stroke="${clothLo}" stroke-width="2.4"/>`;
+    }
+    case 'kampsun':
+      // Nööbitav kampsun heleda pluusi peal, kaelakee.
+      return `${clipped(`<path d="M44 200 V250 M56 194 V250 M68 188 V250 M132 188 V250 M144 194 V250 M156 200 V250" stroke="${clothLo}" stroke-width="2" opacity=".45"/>`)}
+      <path d="M80 177 L100 234 L120 177 L112 172 H88 Z" fill="${cream}"/>
+      <path d="M86 175 Q100 196 114 175 L112 172 H88 Z" fill="${skin}"/><path d="M86 175 Q100 208 114 175" fill="none" stroke="${gold}" stroke-width="1.3"/><circle cx="100" cy="193" r="3" fill="${gold}"/>
+      <path d="M78 176 L100 234 L122 176" fill="none" stroke="${dark}" stroke-width="7" stroke-linejoin="round"/><path d="M100 232 V250" stroke="${dark}" stroke-width="7"/>
+      <circle cx="100" cy="239" r="2.4" fill="${cream}"/>`;
+    case 'sport':
+      // Dressipluus: püstkrae, lukk ja valged triibud õlgadel.
+      return `${clipped(`<path d="M24 232 Q44 196 82 180 M36 240 Q54 204 86 186" fill="none" stroke="${cream}" stroke-width="4"/><path d="M176 232 Q156 196 118 180 M164 240 Q146 204 114 186" fill="none" stroke="${cream}" stroke-width="4"/>`)}
+      <path d="M78 186 Q76 168 84 166 Q100 184 116 166 Q124 168 122 186 Q100 204 78 186 Z" fill="${dark}"/><path d="M84 168 Q100 186 116 168" fill="none" stroke="${cream}" stroke-width="2"/>
+      <path d="M100 181 V250" stroke="${cream}" stroke-width="3"/><path d="M100 181 V250" stroke="${dark}" stroke-width="1.2" stroke-dasharray="2 2"/><rect x="97" y="203" width="6" height="11" rx="2" fill="${gold}"/>`;
+    case 'triibud': {
+      // Triibuline särk ja kaela keeratud sall.
+      const scarf = '#c8643c';
+      return `${clipped([198, 211, 224, 237].map((y) => `<path d="M20 ${y + 6} Q100 ${y - 8} 180 ${y + 6}" fill="none" stroke="#33506f" stroke-width="5"/>`).join(''))}
+      <path d="M108 190 L128 192 L124 238 L106 236 Z" fill="${mix(scarf, '#23141f', 0.16)}"/><path d="M107 228 L125 230 M106.6 233 L124.6 235" stroke="${cream}" stroke-width="1.8"/>
+      <path d="M72 180 Q74 166 86 168 Q100 180 114 168 Q126 166 128 180 Q128 198 100 200 Q72 198 72 180 Z" fill="${scarf}"/>
+      <path d="M77 178 Q98 194 124 180 M80 188 Q100 198 120 190" fill="none" stroke="${mix(scarf, '#23141f', 0.3)}" stroke-width="2" stroke-linecap="round"/>`;
+    }
+    case 'valve':
+      // EMO tööriided: V-kaelus, rinnatasku pastakatega, nimesilt.
+      return `<path d="M78 176 L100 212 L122 176 L112 172 H88 Z" fill="${cream}"/><path d="M85 175 Q100 192 115 175 L112 172 H88 Z" fill="${skinShade}"/>
+      <path d="M77 175 L100 212 L123 175" fill="none" stroke="${dark}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M118 214 H142 V236 Q130 241 118 236 Z" fill="${mix(cloth, '#ffffff', 0.1)}" stroke="${dark}" stroke-width="1.8"/><path d="M124 206 V218" stroke="#c4473a" stroke-width="3" stroke-linecap="round"/><path d="M131 206 V218" stroke="#2f5f9a" stroke-width="3" stroke-linecap="round"/>
+      <rect x="58" y="212" width="25" height="17" rx="2" fill="${cream}"/><path d="M62 218 H72 M62 223 H79" stroke="#8a8f96" stroke-width="2"/><rect x="74" y="214.5" width="6" height="5" fill="#c4473a"/>`;
+    case 'pintsak':
+      // Pintsak, valge särk ja kitsas lips: kõik nööbid kinni.
+      return `<path d="M80 176 L100 240 L120 176 L112 172 H88 Z" fill="${cream}"/>${neck}
+      <path d="M84 173 L100 194 L88 202 L77 181 Z" fill="#ffffff" stroke="#d9cfbf" stroke-width="1"/><path d="M116 173 L100 194 L112 202 L123 181 Z" fill="#ffffff" stroke="#d9cfbf" stroke-width="1"/>
+      <path d="M96 193 H104 L102.5 201 H97.5 Z M97.5 201 H102.5 L105 230 L100 238 L95 230 Z" fill="#8f3b45"/>
+      <path d="M77 177 L62 194 L74 203 L68 209 L99 246 L100 238 Z" fill="${dark}"/><path d="M123 177 L138 194 L126 203 L132 209 L101 246 L100 238 Z" fill="${dark}"/>
+      <path d="M130 224 L146 221 L147 225 L131 228 Z" fill="${cream}"/>`;
+    case 'muster': {
+      // Kootud mustriga kampsun: soonikkaelus, tähed ja sakid üle rinna.
+      const star = (x: number, y: number) => `<path d="M${x} ${y - 8} L${x + 3} ${y - 3} L${x + 8} ${y} L${x + 3} ${y + 3} L${x} ${y + 8} L${x - 3} ${y + 3} L${x - 8} ${y} L${x - 3} ${y - 3} Z" fill="${cream}"/>`;
+      const zig = (y: number) => `<path d="M20 ${y} ${Array.from({ length: 20 }, (_, i) => `l4 ${i % 2 ? 5 : -5} `).join('')} ${Array.from({ length: 20 }, (_, i) => `l4 ${i % 2 ? 5 : -5} `).join('')}" fill="none" stroke="${cream}" stroke-width="2.2"/>`;
+      return `${clipped(`<rect x="20" y="207" width="160" height="25" fill="${dark}"/>${[36, 57, 79, 100, 121, 143, 164].map((x) => star(x, 219.5)).join('')}${zig(204)}${zig(239)}`)}
+      <path d="M80 180 Q78 169 86 168 Q100 184 114 168 Q122 169 120 180 Q100 204 80 180 Z" fill="${dark}"/><path d="M86 181 L88 173 M93 187 L94 179 M100 189 V181 M107 187 L106 179 M114 181 L112 173" stroke="${cream}" stroke-width="1.6" opacity=".6"/>`;
+    }
+  }
 }
 
 function hexToRgb(h: string): [number, number, number] {

@@ -4,16 +4,17 @@ import { t } from '../i18n';
 import type { Look } from './types';
 
 /**
- * Arstide välimused samas järjekorras kui `DOCTOR_IDS` (`GameState.doctor`): pilt õhtul kodus, pusaga. Mängu tekst
- * ei ütle arsti sugu. Esimene on vaikimisi (ka testija mängud).
+ * Arstide välimused samas järjekorras kui `DOCTOR_IDS` (`GameState.doctor`): igaühel oma riided, mis sobivad tema
+ * iseloomuga (õhtul kodus on ta alles töölt tulnud riietega). Mängu tekst ei ütle arsti sugu. Esimene on vaikimisi
+ * (ka testija mängud).
  */
 export const DOCTOR_LOOKS: Look[] = [
-  { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#4f7a8c', outfit: 'kodu' },
-  { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#6b7f4f', outfit: 'kodu' },
-  { sex: 'N', age: 'noor', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#8c5a6b', outfit: 'kodu' },
-  { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'salk', shirt: '#5a5f7a', outfit: 'kodu', beard: true },
-  { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'nutt', shirt: '#7a6a4f', outfit: 'kodu', glasses: true },
-  { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'kiilas', shirt: '#4f6b7a', outfit: 'kodu', glasses: true },
+  { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#a0637a', outfit: 'kampsun' },
+  { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#3b62a0', outfit: 'sport' },
+  { sex: 'N', age: 'noor', skin: SKIN.roosa, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#fff8ea', outfit: 'triibud' },
+  { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'salk', shirt: '#3f8a8c', outfit: 'valve', beard: true },
+  { sex: 'N', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.must, hairStyle: 'nutt', shirt: '#565f78', outfit: 'pintsak', glasses: true },
+  { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'kiilas', shirt: '#8a3f42', outfit: 'muster', glasses: true },
 ];
 
 export interface DoctorInfo {

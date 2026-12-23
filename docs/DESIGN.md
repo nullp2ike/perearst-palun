@@ -141,7 +141,7 @@ doctor-please/
 
 **Key design principle:** patient cases are **data**, not code. A case = `{ claims, documents, hiddenTruth, clues[], correctDecision, consequences }`. The rules engine compares a decision against the active rules → mistake/citation. This lets content be written fast.
 
-**Patient art:** modular SVG pieces (face, hair, glasses, clothes, colors) → lots of variety with little effort.
+**Patient art:** modular SVG pieces (face, hair, glasses, clothes, colors) → lots of variety with little effort. Patients' clothes follow age and sex. Each of the six doctors has an outfit of their own that suits their character (`Look.outfit`, drawn in `outfitTrim`): cardigan, tracksuit top, striped shirt and scarf, emergency scrubs, suit jacket and tie, patterned jumper. Kai wears a hoodie at home.
 
 ## Vertical-slice build order
 1. Vite+TS skeleton, scene system, state + save.
