@@ -785,6 +785,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .hr-count.enough .hr-c-say { color: #8fdca4; }
 .hr-c-bar { grid-area: bar; position: relative; height: 10px; background: var(--mega); border-radius: 5px; }
 .hr-c-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--green); border-radius: 5px 0 0 5px; transition: width .5s ease-out; }
+.hr-c-donor { position: absolute; right: 0; top: 0; bottom: 0; background: #5d1740; border-radius: 0 5px 5px 0; }
 .hr-c-need { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px solid #fff; }
 .hr-c-n.up { animation: count-up .6s ease-out; }
 .hr-c-n.down { animation: count-down .6s ease-out; }
@@ -866,6 +867,11 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .seat { width: 22px; height: 22px; border-radius: 50%; background: #ccc; animation: seat-in .3s both; }
 .seat.keep { background: var(--green); }
 .seat.lift { background: var(--mega); }
+/* Oligarhi rahastatud erakonna kohad: alati kaotamise poolt. */
+.seat.donor { display: inline-flex; align-items: center; justify-content: center; background: #5d1740; color: #ffd27a; font-size: 12px; font-weight: 800; line-height: 1; }
+.seat.donor::before { content: '€'; }
+.vote-donor { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 0 10px; font-size: 13px; line-height: 1.3; text-align: left; }
+.vote-donor .seat { flex: none; animation: none; }
 @keyframes seat-in { from { transform: scale(0); } to { transform: scale(1); } }
 .vote-result.kept { color: var(--green-d); }
 .vote-result.lifted { color: var(--mega); }
@@ -922,7 +928,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .hr-hall .hr-next { margin-left: auto; min-width: 58%; font-size: 17px; padding: 10px 14px; }
 .mobile .answered .hr-tabs, .mobile .answered .hr-answers, .mobile .answered .hr-silent, .mobile .answered .hr-present { display: none; }
 /* Kogu arvestus vajab telefonis kohtade joonise ruumi. */
-.mobile .hr-vote.all .seats { display: none; }
+.mobile .hr-vote.all .seats, .mobile .hr-vote.all .vote-donor { display: none; }
 .mobile .hr-vote > .vote-all { min-height: 44px; margin-bottom: 8px; }
 .mobile .hr-vote > .vote-continue { align-self: stretch; }
 .mobile .hr-intro .card, .mobile .hr-vote { width: 94%; padding: 16px; }

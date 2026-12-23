@@ -142,7 +142,8 @@ describe('häältelugeja kuulamisel', () => {
     }
     expect(lost).toBeGreaterThan(0);
     const last = tallyVote(s, ses.result()).against;
-    expect(root.querySelectorAll('.seat.keep').length).toBe(last);
+    expect(root.querySelectorAll('.seats .seat.keep').length).toBe(last);
+    expect(root.querySelectorAll('.seats .seat.lift.donor').length).toBe(VOTE.donorSeats);
     expect($('.vote-lines')).not.toBeNull();
   });
 

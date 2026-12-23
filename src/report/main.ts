@@ -404,6 +404,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
     ]],
     [`Vote (${VOTE.seats} seats, ${VOTE.majority} keeps the restriction)`, [
       ['Starting votes to keep (party lines)', String(VOTE.baseAgainst)],
+      ['Oligarch\'s party', `${VOTE.donorSeats} seats always vote to lift (the oligarch is the party's main donor), so at most ${VOTE.seats - VOTE.donorSeats} votes can be won`],
       ['MegaKliinik lobbying', `−${VOTE.lobby}, before the first claim`],
       ['MegaKliinik counter-moves', `${CLAIMS.filter((c) => c.counter).length} closing claims for everyone; −${[...new Set(CLAIMS.filter((c) => c.counter).map((c) => c.swing))].join('/')} each if not countered with evidence or a witness`],
       ['Weak evidence', 'copied with the wrong line underlined: half of the claim\'s votes, rounded down; against a counter-move it saves only that half. The desk doesn\'t say if the line was right, the evening log does'],

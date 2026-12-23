@@ -665,7 +665,7 @@ describe('kuulamise reeglid', () => {
     const text = card.textContent!;
     // Arvud tulevad reeglitest, mitte tekstist.
     expect(card.querySelector('.hr-rule-wrong')!.textContent).toContain(`${VOTE.perWrong} häält`);
-    for (const n of [VOTE.seats, VOTE.majority, VOTE.baseAgainst, VOTE.lobby]) expect(card.querySelector('.hr-rules-vote')!.textContent).toContain(String(n));
+    for (const n of [VOTE.seats, VOTE.majority, VOTE.baseAgainst, VOTE.lobby, VOTE.donorSeats]) expect(card.querySelector('.hr-rules-vote')!.textContent).toContain(String(n));
     const swings = ses.claims.filter((c) => !c.attack && !c.counter).map((c) => c.swing);
     expect(text).toContain(`${Math.min(...swings)}–${Math.max(...swings)} häält`);
     expect(card.querySelector('.hr-have')!.textContent).toBe(`Väiteid: ${ses.claims.length} · Tõendeid: ${ses.evidence.length} · Tunnistajaid: ${ses.availableWitnesses().length}`);

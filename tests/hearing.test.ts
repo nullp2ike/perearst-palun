@@ -110,6 +110,15 @@ describe('tallyVote', () => {
   });
 });
 
+describe('Oligarhi rahastatud erakond', () => {
+  it('nende kohti ei võida ka siis, kui kõik muu on parim', () => {
+    const all: HearingResult = { outcomes: [...CLAIMS, ...CLAIMS, ...CLAIMS].filter((c) => !c.attack && !c.counter).map((c) => ({ claim: c, answer: { kind: 'silent' as const }, outcome: 'refuted' as const })), wrong: 0 };
+    const v = tallyVote({ ...newGame(), flags: [...VOTE_FLAGS], listSize: 3000 }, all);
+    expect(v.against).toBe(VOTE.seats - VOTE.donorSeats);
+    expect(v.for).toBe(8);
+  });
+});
+
 describe('pooleli kuulamine', () => {
   it('jätab meelde, milline tõend praeguse väite juures juba eksis', () => {
     const s = loaded();

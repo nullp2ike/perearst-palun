@@ -10,6 +10,8 @@ export const VOTE = {
   /** MegaKliiniku lobitöö: võtab säilitamise poolt hääli enne, kui kuulamine algab. */
   lobby: 9,
   majority: 51,
+  /** Erakond, mille peamine rahastaja on Oligarh: need kohad hääletavad alati piirangu kaotamise poolt, ükskõik kui hästi läheb. */
+  donorSeats: 8,
   perWrong: 2,
   media: 2,
   /** Kertu teine lugu kuulamise hommikul. */
@@ -114,7 +116,7 @@ export function tallyVote(s: GameState, h: HearingResult): VoteTally {
   if (s.flags.includes('kaust_korras')) lines.push({ key: 'folder', reason: t('vote.folder'), votes: VOTE.folder });
   lines.push(...recordLines(s));
 
-  const against = Math.max(0, Math.min(VOTE.seats, lines.reduce((sum, l) => sum + l.votes, 0)));
+  const against = clamp(lines.reduce((sum, l) => sum + l.votes, 0), 0, VOTE.seats - VOTE.donorSeats);
   return { against, for: VOTE.seats - against, kept: against >= VOTE.majority, lines };
 }
 

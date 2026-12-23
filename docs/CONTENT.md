@@ -376,7 +376,7 @@ The campaign ends with a Riigikogu committee hearing on lifting the ownership re
   - Attacks (`attack: true`) only come with `ifFlag` or `ifAuditRisk`. Evidence can't refute them, but a witness can take them off.
   - MegaKliinik counter-moves (`counter: true`) come last, for every player, with no condition. Unanswered they cost `swing` votes; evidence or a witness fends them off and the votes stay. Each must be answerable by both evidence and a witness, so a player who spent every witness can still use a document.
   - Presenting a wrong item keeps the claim open and costs credibility.
-- **Vote** (`src/rules/vote.ts`): the weights live in `VOTE`, including `lobby` (MegaKliinik's lobbying, taken off the party-line votes before the first claim).
+- **Vote** (`src/rules/vote.ts`): the weights live in `VOTE`, including `lobby` (MegaKliinik's lobbying, taken off the party-line votes before the first claim) and `donorSeats` (8 seats of the party whose main donor is the oligarch: they always vote to lift the restriction, so nobody can get more than 93 votes). The rules card, the vote bar and the final seats show them.
 - **Practice record** (`recordLines` in `src/rules/vote.ts`): the desk work counts on its own, shown to the player as a step after the rules card and before the first claim.
   - List size against MegaKliinik's forecast (`VOTE.listBase`, 1150): one vote per 25 patients above or below, at most ±3.
   - Accuracy (correct decisions out of all seen): 80 % +1, 90 % +2, 95 % +3.

@@ -47,7 +47,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
         ${isMobile() ? '' : bench}
         <div class="hr-count" role="status">
           <div class="hr-c-keep"><b class="hr-c-n"></b><span>${esc(t('hearing.count.keep'))}</span></div>
-          <div class="hr-c-bar" role="img"><i class="hr-c-fill"></i><i class="hr-c-need" style="left:${pct(VOTE.majority)}"></i></div>
+          <div class="hr-c-bar" role="img"><i class="hr-c-fill"></i><i class="hr-c-donor" style="width:${pct(VOTE.donorSeats)}"></i><i class="hr-c-need" style="left:${pct(VOTE.majority)}"></i></div>
           <div class="hr-c-lift"><span>${esc(t('hearing.count.lift'))}</span><b></b></div>
           <div class="hr-c-say"></div>
         </div>
@@ -101,7 +101,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       $('.hr-c-lift b').textContent = String(tally.for);
       $('.hr-c-fill').style.width = pct(tally.against);
       $('.hr-c-say').textContent = short > 0 ? t('hearing.count.short', { need: VOTE.majority, n: short }) : t('hearing.count.enough', { need: VOTE.majority });
-      $('.hr-c-bar').setAttribute('aria-label', t('hearing.count.bar', { against: tally.against, seats: VOTE.seats, need: VOTE.majority }));
+      $('.hr-c-bar').setAttribute('aria-label', t('hearing.count.bar', { against: tally.against, seats: VOTE.seats, need: VOTE.majority, donor: VOTE.donorSeats }));
       if (!change) return;
       // Arv põrkab ja muutus lendab arvu kohalt üles (vähendatud liikumisega ainult värv).
       n.classList.remove('up', 'down');
@@ -252,12 +252,13 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       // Sama arv, mis häältelugejal viimase vastuse järel.
       const v = tallyVote(s, ses.result());
       sfx('gavel');
-      const seats = Array.from({ length: VOTE.seats }, (_, i) => `<span class="seat ${i < v.against ? 'keep' : 'lift'}" style="animation-delay:${i * 18}ms"></span>`).join('');
+      const seats = Array.from({ length: VOTE.seats }, (_, i) => `<span class="seat ${i < v.against ? 'keep' : 'lift'}${i >= VOTE.seats - VOTE.donorSeats ? ' donor' : ''}" style="animation-delay:${i * 18}ms"></span>`).join('');
       scene.innerHTML = `
         <div class="hr-vote card">
           <div class="hr-kicker">${esc(t('hearing.kicker'))}</div>
           <h2>${esc(t('vote.title'))}</h2>
           <div class="seats">${seats}</div>
+          <p class="vote-donor"><span class="seat lift donor" aria-hidden="true"></span>${esc(t('vote.donor', { n: VOTE.donorSeats }))}</p>
           <h3 class="vote-result ${v.kept ? 'kept' : 'lifted'}">${esc(v.kept ? t('vote.kept', { against: v.against, for: v.for }) : t('vote.lifted', { against: v.against, for: v.for }))}</h3>
           <h4 class="vote-top">${esc(t('vote.top'))}</h4>
           <div class="vote-lines" data-fit></div>
@@ -314,7 +315,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
          </ul>`,
         `<h3 class="hr-rules-title">${esc(t('hearing.sheet.vote'))}</h3>
          <div class="hr-have">${esc(t('hearing.have', { claims: ses.claims.length, evidence: ses.evidence.length, witnesses: ses.availableWitnesses().length }))}</div>
-         <p class="hr-rules-vote">${t('hearing.rule.vote_html', { seats: VOTE.seats, majority: VOTE.majority, base: VOTE.baseAgainst, lobby: VOTE.lobby, min: Math.min(...swings), max: Math.max(...swings) })} ${esc(t('hearing.rule.count'))}</p>`,
+         <p class="hr-rules-vote">${t('hearing.rule.vote_html', { seats: VOTE.seats, majority: VOTE.majority, base: VOTE.baseAgainst, lobby: VOTE.lobby, donor: VOTE.donorSeats, min: Math.min(...swings), max: Math.max(...swings) })} ${esc(t('hearing.rule.count'))}</p>`,
       ];
       const intro = el(`<div class="hr-intro"><div class="card">
           <div class="hr-kicker">${esc(t('hearing.kicker'))}</div>
