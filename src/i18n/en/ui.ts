@@ -1,7 +1,7 @@
 // English · user interface. Keys ending in `_html` may contain HTML markup.
 import type { ui as source } from '../et/ui';
 export const ui: Record<keyof typeof source, string> = {
-  'app.title': 'Family Doctor, Please',
+  'app.title': 'What’s the Trouble?',
   'intro.1': 'December. You’re moving with your family to a small town in South Estonia. In the car: Kai, Mia and everything that would fit.',
   'intro.2': 'The town’s previous family doctor, Dr Kuusk, suddenly gave up the patient list. Now the practice is yours: 1,400 patients and Nurse Maie, who has worked here for 30 years.',
   'intro.3': 'For half a year the list was looked after by a “temporary substitute”, MegaClinic Ltd. The same owner also runs the town’s MegaPharmacy, MegaCinema and MegaApp. Everything in one place, everything on one bill.',
@@ -34,7 +34,7 @@ export const ui: Record<keyof typeof source, string> = {
   'exit.notSaved': 'This test game isn’t saved.',
   'app.rotate': '📱 Turn your phone upright',
 
-  'title.logo_html': 'FAMILY DOCTOR,<br><span>please</span>',
+  'title.logo_html': 'WHAT’S THE<br><span>trouble?</span>',
   'title.gallery': '🏆 Endings {n}/{total}',
   'gallery.title': 'Your endings and fates',
   'gallery.hint': 'Every game can end differently. This keeps track of what you have seen in your games.',

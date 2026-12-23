@@ -1,6 +1,6 @@
-// Perearst, palun — lihtne võrguühenduseta tugi.
+// Mis mureks? — lihtne võrguühenduseta tugi.
 // Leht: võrk enne, vahemälu varuks. Muud failid (räsiga nimed): vahemälu enne.
-const CACHE = 'perearst-v3';
+const CACHE = 'perearst-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg'];
 
 // Vite annab JS/CSS failidele räsiga nimed — loeme need index.html-ist välja,

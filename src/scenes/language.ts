@@ -36,7 +36,7 @@ export function runLanguagePick(root: HTMLElement): Promise<void> {
     const scene = el(`
       <div class="scene title lang-scene">
         <div class="title-box">
-          <div class="logo">PEREARST,<br><span>palun</span></div>
+          <div class="logo">MIS<br><span>mureks?</span></div>
           <h2 class="lang-head">${HEAD}</h2>
           <div class="title-btns lang-btns">${buttons('btn-big lang-pick')}</div>
         </div>

@@ -1,4 +1,4 @@
-# „Perearst, palun" — mängu disain ja vertikaalse lõigu plaan
+# „Mis mureks?" — mängu disain ja vertikaalse lõigu plaan
 
 ## Context
 A Papers Please–style desk game, in Estonian, about being a small independent family doctor (perearst). It is satire with a heart: the player handles patients under a ticking clock while a corporate clinic chain lobbies to scrap the **ownership restriction (omandipiirang)** and take over patient lists (nimistud) and Tervisekassa money. The project folder is empty (greenfield). First goal: a **5-day vertical slice** that proves the loop is fun, before writing the full ~30-day campaign.

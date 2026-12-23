@@ -1,4 +1,4 @@
-# Perearst, palun
+# Mis mureks?
 
 Content rules are in `docs/CONTENT.md`, translations in `docs/I18N.md`, design in `docs/DESIGN.md`.
 

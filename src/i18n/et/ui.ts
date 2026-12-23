@@ -1,6 +1,6 @@
 // Eesti keel · kasutajaliides. Võtmed lõpuga `_html` võivad sisaldada HTML-märgistust.
 export const ui = {
-  'app.title': 'Perearst, palun',
+  'app.title': 'Mis mureks?',
   'intro.1': 'Detsember. Sa kolid perega Lõuna-Eesti väikelinna. Autos on Kai, Mia ja kõik, mis sinna mahtus.',
   'intro.2': 'Linna eelmine perearst dr. Kuusk loobus äkki oma nimistust. Nüüd on praksis sinu: 1400 patsienti ja õde Maie, kes on siin töötanud 30 aastat.',
   'intro.3': 'Pool aastat hoidis nimistut „ajutine asendaja" MegaKliinik AS. Samale omanikule kuuluvad linnas ka MegaApteek, MegaKino ja MegaÄpp. Kõik ühest kohast, kõik ühe arve peale.',
@@ -33,7 +33,7 @@ export const ui = {
   'exit.notSaved': 'Seda testimängu ei salvestata.',
   'app.rotate': '📱 Pööra telefon püsti',
 
-  'title.logo_html': 'PEREARST,<br><span>palun</span>',
+  'title.logo_html': 'MIS<br><span>mureks?</span>',
   'title.gallery': '🏆 Lõpud {n}/{total}',
   'gallery.title': 'Sinu lõpud ja saatused',
   'gallery.hint': 'Iga mäng võib lõppeda teisiti. Siia jääb kirja, mida oled oma mängudes näinud.',
