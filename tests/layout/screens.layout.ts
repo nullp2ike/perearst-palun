@@ -617,6 +617,14 @@ async function* walkEnd(page: Page): AsyncGenerator<string> {
   if (await click(page, '.au-opt, .au-admit')) yield 'audit: vastus';
 }
 
+/** Ülariba nuppude kaugus paremast servast (lava pikslites) ja ridade arv; `null`, kui lauda ekraanil pole. */
+const NAV_BUTTONS = `(() => {
+  const bar = document.querySelector('.topbar');
+  if (!bar) return null;
+  const r = bar.getBoundingClientRect(), b = [...bar.querySelectorAll('.btn')].map((e) => e.getBoundingClientRect());
+  return { gap: Math.round((r.right - Math.max(...b.map((x) => x.right))) * bar.offsetWidth / r.width), rows: new Set(b.map((x) => Math.round(x.top + x.height / 2))).size };
+})()`;
+
 /** Kõik ekraanid osadeks jagatult; `min` on vähim seisude arv, et vaikselt lühenenud käik välja paistaks. */
 const DESK_HALF = Math.ceil(DESK_DAYS.length / 2);
 const WALKS: { name: string; min: number; cost: number; walk: (page: Page, phone: boolean) => AsyncGenerator<string> }[] = [
@@ -900,6 +908,9 @@ describe.concurrent('paigutus: miski ei jää lõigatuks ega kättesaamatuks', (
                 const h = (await page.evaluate(`document.querySelector('.topbar').offsetHeight`)) as number;
                 if (h > 56) problems.push(`${screen} · ülariba murdub kahele reale (${h}px)`);
               }
+              // Ülariba nupud on alati ühes reas paremas servas (näidud vasakul).
+              const nav = (await page.evaluate(NAV_BUTTONS)) as { gap: number; rows: number } | null;
+              if (nav && (nav.gap > 17 || nav.rows > 1)) problems.push(`${screen} · ülariba nupud pole paremas servas ühes reas (vahe ${nav.gap}px, ridu ${nav.rows})`);
             }
           } finally {
             await ctx.close();

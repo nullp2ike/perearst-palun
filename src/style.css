@@ -101,7 +101,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .tb-clock { font-size: 24px; font-weight: 700; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-variant-numeric: tabular-nums; letter-spacing: 1px;
   background: #1b211e; color: #ffcf66; text-shadow: 0 0 6px #ffb3407a; padding: 1px 12px; border-radius: 6px; border: 2px solid #2c3530; box-shadow: inset 0 0 8px #000c; }
 .tb-clock.late { color: #ff8a73; text-shadow: 0 0 6px #ff5a3c88; animation: pulse 1s infinite; }
-.tb-spacer { flex: 1; }
+/* Nupud on alati koos paremas servas, näidud vasakul. */
+.tb-btns { display: flex; align-items: center; gap: inherit; margin-left: auto; }
 .tb-item b.neg { color: #ffb4a8; }
 .topbar .btn { padding: 6px 12px; }
 /* Päev 13+: ülaribal on kõik nupud; ükski silt ei murdu kahele reale. */
@@ -586,7 +587,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .desk-scene { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, auto) minmax(280px, 1fr); }
 .mobile .topbar { grid-column: 1; flex-wrap: wrap; gap: 4px 10px; padding: 6px 8px; font-size: 12px; }
 .mobile .tb-clock { font-size: 20px; padding: 0 8px; }
-.mobile .tb-spacer { display: none; }
+.mobile .tb-btns { gap: 8px; }
 .mobile .topbar .btn { padding: 5px 9px; font-size: 13px; }
 /* Väikestel nuppudel on puudutamiseks suurem ala kui paistab (paigutus ei muutu). */
 .mobile .topbar .btn, .mobile .tb-twist, .mobile .tool { position: relative; }
@@ -1208,6 +1209,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
    teates, silt on vihjena). */
 .topbar:is(:has(.btn-ai), :has(.tb-inbox-item)) .tb-twist .tw-long { display: none; }
 .topbar:is(:has(.btn-ai), :has(.tb-inbox-item)):has(.tb-twist) { gap: 9px; }
+/* Telefonis on erilise päeva märgi kõrval ruumi vähem (iPhone'i emotikonid on laiemad): nupud tihedamalt, et rida ei murduks. */
+.mobile .topbar:has(.tb-twist) .tb-btns { gap: 6px; }
+.mobile .topbar:has(.tb-twist) .tb-btns .btn { padding-inline: 8px; }
 .dl-ins-paper { color: #d8c48a; font-weight: 600; }
 
 /* „Sinu kuu" lõpuekraanil (scenes/monthChart.ts). */
