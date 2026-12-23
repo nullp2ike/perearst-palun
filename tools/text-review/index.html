@@ -13,7 +13,7 @@
 --red:light-dark(#b93628,#ff9184);--tint:light-dark(#fbe6e1,#46261f);--yel:light-dark(#fdf0c9,#453a19);--good:light-dark(#2f6b49,#8fd0a8);--field:light-dark(#fff,#17201b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
+html{scroll-padding-top:16px;overflow-anchor:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button,select{cursor:pointer}
@@ -78,6 +78,7 @@ main h2{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:800;letter-sp
 .answer strong{display:block;font-size:14px}
 .scene details{border-top:1px solid var(--rule)}
 .scene summary{padding:12px 18px;min-height:44px;color:var(--soft);font-size:15px;cursor:pointer}
+main h2.rest{font-size:22px;margin:34px 0 12px}
 .scene footer{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .done{border:2px solid var(--good);color:var(--good);background:none;border-radius:10px;min-height:46px;padding:0 16px;font-weight:600}
 .done:disabled{opacity:.45;cursor:default}
@@ -85,7 +86,7 @@ main h2{margin:0 0 4px;font-size:28px;line-height:1.15;font-weight:800;letter-sp
 .plain{border:2px solid var(--rule);background:var(--card);border-radius:10px;min-height:46px;padding:0 16px;font-weight:600}
 .empty{background:var(--card);border-radius:14px;padding:32px 24px;font-size:18px}
 .empty p{margin:0 0 6px;max-width:60ch}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:light-dark(#24231f,#efeadd);color:light-dark(#fff,#1b1a17);border-radius:12px;padding:6px 8px 6px 18px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:5}
+#toast{position:fixed;width:max-content;left:50%;bottom:18px;transform:translateX(-50%);background:light-dark(#24231f,#efeadd);color:light-dark(#fff,#1b1a17);border-radius:12px;padding:6px 8px 6px 18px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:5}
 @media(min-width:1000px){
  .wrap{grid-template-columns:250px minmax(0,1fr);gap:28px;padding-top:28px}
  #pickrow{display:none}
@@ -374,6 +375,16 @@ function row(r, only) {
 }
 /** Repaints the texts and the button of a scene, where they are on screen. */
 function paintScene(g) { for (const r of byGroup.get(g) ?? []) for (const l of ['et', 'en', 'both']) cells.get(idOf(r, l))?.(); painters.get(g)?.(); }
+const signature = (g) => ui.lang + byGroup.get(g).map((r) => +isDone(r)).join('');
+/** Lines behind a summary; they are built when it is first opened. */
+function fold(rows, title) {
+  const d = el('details');
+  d.append(el('summary', '', title));
+  d.rows = rows;
+  d.fill = () => { if (d.children.length === 1) d.append(...rows.map((r) => row(r))); };
+  d.ontoggle = () => { if (d.open) d.fill(); };
+  return d;
+}
 /** One patient, call or screen. `rows` limits it to some lines (search results and marked lines). */
 function scene(g, rows) {
   const info = groupOf.get(g), s = el('section', 'scene'), h = el('header');
@@ -389,14 +400,15 @@ function scene(g, rows) {
     f.append(go); s.append(f);
     return s;
   }
-  const all = byGroup.get(g), folded = all.filter((r) => r.x && !parts(r).some((l) => marks.has(idOf(r, l))));
-  const hidden = new Set(folded.length > 1 ? folded : []);
-  all.forEach((r) => { if (!hidden.has(r)) s.append(row(r)); });
-  if (hidden.size) {
-    const d = el('details'); d.append(el('summary', '', `${hidden.size} short lines: names, numbers and words already shown before`));
-    d.ontoggle = () => { if (d.open && d.children.length === 1) d.append(...[...hidden].map((r) => row(r))); };
-    s.append(d);
-  }
+  // Reviewed lines go down into a fold, so the ones still to read come first.
+  const all = byGroup.get(g), reviewed = all.filter(isDone), rest = all.filter((r) => !isDone(r));
+  const short = rest.filter((r) => r.x && !parts(r).some((l) => marks.has(idOf(r, l))));
+  const folded = new Set(short.length > 1 && short.length < rest.length ? short : []);
+  rest.forEach((r) => { if (!folded.has(r)) s.append(row(r)); });
+  if (folded.size) s.append(fold([...folded], `${folded.size} short lines: names, numbers and words already shown before`));
+  if (reviewed.length) s.append(fold(reviewed, `${reviewed.length} reviewed ${reviewed.length === 1 ? 'line' : 'lines'}`));
+  s.sig = signature(g);
+  if (!rest.length) return s;
   const f = el('footer'), b = el('button', 'done');
   const left = () => all.filter((r) => !isDone(r));
   const paint = () => {
@@ -426,6 +438,41 @@ function more(total) {
 }
 const empty = (...lines) => { const d = el('div', 'empty'); d.append(...lines.map((t) => el('p', '', t))); return d; };
 
+/** Puts the scenes of a part in order: first the ones with something left to read, then the reviewed ones. */
+function place(s, els) {
+  document.querySelectorAll('main .rest, main .empty').forEach((e) => e.remove());
+  const all = s.groups.map((g) => els.get(g.id)), done = (e) => !e.sig.includes('0'), main = $('main');
+  const todo = all.filter((e) => !done(e)), over = all.filter(done);
+  const order = [...(todo.length ? todo : [empty('Everything here is reviewed.')]), $('nav'), ...(over.length ? [el('h2', 'rest', 'Reviewed'), ...over] : [])];
+  // Elements already in the right place stay untouched: moving one would drop its focus.
+  let at = main.querySelector('.lead').nextSibling;
+  for (const e of order) { if (e === at) at = at.nextSibling; else main.insertBefore(e, at); }
+}
+/**
+ * Moves what has been reviewed down. A scene is rearranged only when it is off the screen, so that nothing moves
+ * while it is being read. A scene with nothing left goes at once, unless it has a
+ * flagged line whose note may still be written. What is on the screen keeps its place.
+ */
+function settle() {
+  const s = scenes.find((x) => x.id === ui.sec);
+  if (ui.view !== 'read' || ui.q || !s) return;
+  const els = new Map([...document.querySelectorAll('main .scene')].map((e) => [e.dataset.g, e]));
+  const seen = (e) => { const b = e.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; };
+  const stale = [...els].filter(([g, e]) => {
+    const now = signature(g);
+    return now !== e.sig && !e.contains(document.activeElement?.tagName === 'TEXTAREA' ? document.activeElement : null) && (!seen(e) || (!now.includes('0') && !e.querySelector('.on')));
+  });
+  if (!stale.length) return;
+  const gone = new Set(stale.map(([, e]) => e));
+  const anchor = [...document.querySelectorAll('main .scene, #nav')].find((e) => !gone.has(e) && seen(e)), top = anchor?.getBoundingClientRect().top;
+  for (const [g, e] of stale) { const fresh = scene(g); e.replaceWith(fresh); els.set(g, fresh); }
+  place(s, els);
+  if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - top);
+}
+let settling;
+function settleSoon(ms) { clearTimeout(settling); settling = setTimeout(settle, ms); }
+addEventListener('scroll', () => settleSoon(300), { passive: true });
+
 function draw(keep) {
   for (const path of [...timers.keys()]) saveNow(path, path.slice(6));
   cells.clear(); labels.clear(); painters.clear();
@@ -433,7 +480,7 @@ function draw(keep) {
   const top = (title, lead) => { const a = [el('h2', '', title)]; if (lead) a.push(el('p', 'lead', lead)); return a; };
   if (ui.q) {
     const q = ui.q.toLowerCase();
-    const found = texts.filter((r) => parts(r).some((l) => textOf(r, l).toLowerCase().includes(q)) || r.k.toLowerCase() === q);
+    const found = texts.filter((r) => parts(r).some((l) => textOf(r, l).toLowerCase().includes(q)) || r.k.toLowerCase() === q).sort((a, b) => isDone(a) - isDone(b));
     main.replaceChildren(...top(`${found.length} ${found.length === 1 ? 'line' : 'lines'} with “${ui.q}”`), ...grouped(found.slice(0, limit).map((r) => [r])), ...more(found.length));
     if (!found.length) main.append(empty('Nothing found. Try a shorter part of the word.'));
   } else if (ui.view !== 'read') {
@@ -457,7 +504,9 @@ function draw(keep) {
     const f = el('div', 'line');
     if (scenes[i - 1]) { const b = el('button', 'plain', '← ' + scenes[i - 1].title); b.onclick = () => go(scenes[i - 1].id); f.append(b); }
     if (scenes[i + 1]) { const b = el('button', 'plain', scenes[i + 1].title + ' →'); b.onclick = () => go(scenes[i + 1].id); f.append(b); }
-    main.replaceChildren(...top(s.title, 'Press the tick when a text is OK and the flag when it needs a fix. The double tick marks both languages OK at once, and the button at the end of a scene marks the rest.'), ...s.groups.map((g) => scene(g.id)), f);
+    main.replaceChildren(...top(s.title, 'Press the tick when a text is OK and the flag when it needs a fix. The double tick marks both languages OK at once, and the button at the end of a scene marks the rest. Reviewed lines move down.'), f);
+    f.id = 'nav';
+    place(s, new Map(s.groups.map((g) => [g.id, scene(g.id)])));
   }
   document.querySelectorAll('#views button').forEach((b) => b.setAttribute('aria-pressed', String(!ui.q && b.dataset.v === ui.view)));
   document.querySelectorAll('#langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === ui.lang)));
@@ -484,6 +533,7 @@ function counts() {
   $('nopen').textContent = list(true).length || '';
   $('nans').textContent = list(false).length || '';
   $('next').disabled = done === total;
+  settleSoon(900);
 }
 function remember() { try { localStorage.setItem('text-review', JSON.stringify({ sec: ui.sec, lang: ui.lang })); } catch { /* private window */ } }
 function go(sec, view = 'read') {
@@ -495,7 +545,8 @@ function go(sec, view = 'read') {
 function openScene(g, k) {
   go(sectionOf.get(g).id);
   const s = document.querySelector(`[data-g="${CSS.escape(g)}"]`);
-  if (k && byKey.get(k).x) { const d = s.querySelector('details'); if (d && !s.querySelector(`[data-k="${CSS.escape(k)}"]`)) d.open = true; }
+  const d = k && [...s.querySelectorAll('details')].find((x) => x.rows.includes(byKey.get(k)));
+  if (d) { d.fill(); d.open = true; }
   (k && s.querySelector(`[data-k="${CSS.escape(k)}"]`) || s).scrollIntoView({ block: k ? 'center' : 'start' });
 }
 $('next').onclick = () => {
@@ -519,7 +570,8 @@ async function read(url, onBytes) {
   for (let n = 0; ; ) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); n += value.length; onBytes(n); }
   return JSON.parse(await new Blob(chunks).text());
 }
-function unlock(on) { if (canWrite === on) return; canWrite = on; for (const f of [...cells.values(), ...painters.values()]) f(); }
+let drawn = false; // drawn again once, when the saved marks have arrived
+function unlock(on) { if (canWrite === on) return; canWrite = on; if (!drawn) { drawn = true; return draw(true); } for (const f of [...cells.values(), ...painters.values()]) f(); }
 async function connect() {
   db = window.claude?.use ? await window.claude.use('db').catch(() => null) : null;
   if (!db) return say('Marks can’t be saved here. Open this page on claude.ai while signed in to mark texts.');
