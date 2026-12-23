@@ -17,6 +17,7 @@ const MARINA: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, 
 const KAIDO: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'luhike', shirt: '#0984e3' };
 const HELVE: Look = { sex: 'N', age: 'vana', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#fdcb6e', glasses: true };
 const ANDRES: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'salk', shirt: '#556b2f' };
+const HELLE: Look = { sex: 'N', age: 'kesk', skin: SKIN.roosa, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#d35400' };
 const SIGRID: Look = { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.pruun, hairStyle: 'pikk', shirt: '#00b894', pale: true };
 
 const HELMUT: Look = { sex: 'M', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#546e7a', glasses: true };
@@ -296,6 +297,39 @@ export const day24: DayContent = {
       onCorrect: { listSize: 3 },
       onWrong: { listSize: -10, burnout: 8 },
       reply: { kiirabi: t('d24.sigrid.reply.kiirabi'), kinnita: t('d24.sigrid.reply.kinnita'), keeldu: t('d24.sigrid.reply.keeldu') },
+    },
+    {
+      // C-kategooria piir (reegel päevast 15) on 160/100; vana B-kategooria tõend digiloos sai läbi 180/110 piiriga.
+      id: 'd24-helle',
+      name: 'Helle Kaasiku',
+      look: HELLE,
+      wants: t('d24.helle.wants'),
+      lines: [
+        { text: t('d24.helle.lines.0.text') },
+        { text: t('d24.helle.lines.1.text') },
+      ],
+      documents: [
+        idCard({ name: 'Helle Kaasiku', sex: 'N', born: '1970-08-19', expires: '22.05.2030', photo: photoOf(HELLE) }),
+        { kind: 'avaldus', title: t('d24.helle.documents.1.title'), fields: [{ label: t('d24.helle.documents.1.fields.0.label'), value: 'Helle Kaasiku', fact: 'avaldus.nimi' }, { label: t('d24.helle.documents.1.fields.1.label'), value: t('d24.helle.documents.1.fields.1.value'), fact: 'avaldus.kategooria' }, { label: t('d24.helle.documents.1.fields.2.label'), value: t('d24.helle.documents.1.fields.2.value'), fact: 'avaldus.krambid' }] },
+      ],
+      digilugu: [
+        { date: '2022-02-08', text: t('d24.helle.digilugu.0') },
+      ],
+      exam: {
+        nagemine: { result: t('d24.helle.exam.nagemine.result'), fact: 'exam.nagemine' },
+        vererohk: { result: t('d24.helle.exam.vererohk.result'), fact: 'exam.rr' },
+        stetoskoop: { result: t('d24.helle.exam.stetoskoop.result') },
+        kraadiklaas: { result: t('d24.helle.exam.kraadiklaas.result') },
+      },
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d24.helle.followUps.0.question'), answer: t('d24.helle.followUps.0.answer'), value: 'tühi' },
+        { question: t('d24.helle.followUps.1.question'), answer: t('d24.helle.followUps.1.answer'), value: 'abi' },
+        { question: t('d24.helle.followUps.2.question'), answer: t('d24.helle.followUps.2.answer'), value: 'abi' },
+      ],
+      wrongReason: t('d24.helle.wrongReason'),
+      onWrong: { auditRisk: 10, burnout: 2 },
+      reply: { keeldu: t('d24.helle.reply.keeldu'), kinnita: t('d24.helle.reply.kinnita') },
     },
   ],
   calls: [

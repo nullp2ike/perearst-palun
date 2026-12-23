@@ -105,6 +105,29 @@ describe('reeglid, mis jäävad käsiraamatusse kuu lõpuni', () => {
     }
   });
 
+  it('juhi tervisetõend: vererõhu piir sõltub kategooriast ja veokijuhte on kummalgi pool piiri', () => {
+    const limits = (key: string) => (et as Record<string, string>)[key].match(/alla (\d+)\/(\d+)/)!.slice(1).map(Number);
+    const limit = { B: limits('d7.rules.1'), C: limits('d15.rules.1') };
+    const drivers = cases.flatMap(({ c }) => {
+      const category = c.documents.flatMap((d) => ('fields' in d ? d.fields : [])).find((f) => /\.kategooria$/.test(f.fact ?? ''))?.value[0];
+      const [, high, low] = c.exam?.vererohk?.result.match(/(\d+)\/(\d+)/) ?? [];
+      return (category === 'B' || category === 'C') && high ? [{ c, category, fits: +high < limit[category][0] && +low < limit[category][1] }] : [];
+    });
+    for (const id of ['d15-jaak', 'd24-helle']) expect(drivers.map((x) => x.c.id)).toContain(id);
+    for (const { c, fits } of drivers) if (!fits) expect(c.correct, c.id).toEqual(['keeldu']);
+    for (const category of ['B', 'C']) for (const fits of [true, false]) expect(drivers.some((x) => x.category === category && x.fits === fits), `${category} ${fits}`).toBe(true);
+  });
+
+  it('verevedeldaja: insuldiriski skoor 0, 1 ja 2 või rohkem on kõik olemas ning õige tempel järgib reeglit', () => {
+    const scored = cases.flatMap(({ c }) => {
+      const record = (c.digilugu ?? []).map((e) => e.text).join('\n');
+      const m = record.match(/CHA₂DS₂-VA (\d+) punkt/);
+      return m ? [{ c, score: +m[1], fibrillation: /virvendusarütmia/.test(record), bleeding: /verejooks/.test(record) }] : [];
+    });
+    for (const group of [[0], [1], [2, 3, 4, 5]]) expect(scored.some((x) => group.includes(x.score)), group.join()).toBe(true);
+    for (const { c, score, fibrillation, bleeding } of scored) expect(c.correct, c.id).toEqual([fibrillation && (score >= 2 || (score === 1 && !bleeding)) ? 'kinnita' : 'keeldu']);
+  });
+
   it('piiriga reegel ütleb, mida teha mõlemal pool piiri', () => {
     // [reegel, mis otsused peavad kirjas olema, juhtumid, mis varem jäid vastuseta]
     const rows: [string, (keyof typeof STAMP_LABEL)[], RegExp, RegExp][] = [

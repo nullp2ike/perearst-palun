@@ -22,7 +22,7 @@ Links to individual guides may change when a guide is updated (the number in the
 | Migraine or a dangerous headache | Moonika (day 10, REFUSE the scan), Enno (day 18 message, AMBULANCE) |
 | Swollen joints | Alar (day 18, AMBULANCE: one hot joint with fever), Aita (day 26 message, E-CONSULT) |
 | Health check at 40–65 | Meeli (day 7 message, SCORE2 3%, REFUSE), Ülar (day 10 message, SCORE2 17%, APPROVE), Egon (day 26 message, SCORE2 8% → 7% after six months of exercise and diet, APPROVE). At 5–9% the guide says lifestyle first, then consider a statin |
-| Irregular heartbeat (atrial fibrillation) | Leili (day 12, ECG and 3 risk points, APPROVE), Ahti (day 16 message, normal ECG, REFUSE) |
+| Irregular heartbeat (atrial fibrillation) | Leili (day 12, ECG and 3 risk points, APPROVE), Ahti (day 16 message, normal ECG, REFUSE), Rudolf (day 28 message, 1 risk point and a bleeding ulcer in October, REFUSE). At 1 point the guide says consider a blood thinner, taking the risk of bleeding into account |
 | Heart failure | Õnne (day 23, REFERRAL for NT-proBNP), Ervin (day 23 message, 4 kg in two days, AMBULANCE) |
 | Sleep apnoea | Koit (day 17, wants sleeping pills, REFERRAL for a sleep study) |
 | Animal bite | Mairi (day 27, deep cat bite on the hand, APPROVE), Meinhard (day 27 message, skin not broken, REFUSE) |
@@ -52,7 +52,7 @@ Each was opened and read on 22.12.2026. The hospital's gallstone, appendix and d
 | Thyroid blood test (TSH) | kliinikum.ee | d13-eda, d15-eda, d16-ines |
 | The contraceptive pill | seksuaaltervis.ee | d23-jaanika, d23-birgit |
 | Carbon monoxide poisoning | kodutuleohutuks.ee | d23-jaan |
-| Driver’s health check (Traffic Act) | riigiteataja.ee | d7-heino, d7-margus, d7-sandra, alt7-terje, d9-heiki, d15-jaak, alt24-kart |
+| Driver’s health check (Traffic Act) | riigiteataja.ee | d7-heino, d7-margus, d7-sandra, alt7-terje, d9-heiki, d15-jaak, alt24-kart, d24-helle (truck, over the 160/100 limit) |
 | Firearms health check (Weapons Act) | riigiteataja.ee | d18-arvo, d18-hannes, d18-reet, alt18-reet, d20-raul, d24-andres |
 | Food handler’s certificate (Communicable Diseases Act) | riigiteataja.ee | d27-oliver, d27-gretel, d27-egle, alt27-liisa, d28-kersti, alt28-lan |
 

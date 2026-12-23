@@ -150,6 +150,26 @@ export const day28: DayContent = {
       reply: { keeldu: t('d28.valter.reply.keeldu') },
     },
     {
+      // Insuldiriski skoor 1 (reegel päevast 12): otsustab verejooksu oht digiloos. Kiri seda ei ütle.
+      id: 'd28-rudolf',
+      name: 'Rudolf Mesipuu',
+      look: { sex: 'M', age: 'kesk', skin: SKIN.keskmine, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#c9a227', beard: true },
+      wants: t('d28.rudolf.wants'),
+      remote: { text: t('d28.rudolf.remote') },
+      lines: [{ text: t('d28.rudolf.lines.0.text') }, { text: t('d28.rudolf.lines.1.text') }],
+      documents: [],
+      digilugu: [
+        { date: '2024-04-16', text: t('d28.rudolf.digilugu.0') },
+        { date: '2026-10-05', text: t('d28.rudolf.digilugu.1') },
+        { date: '2027-01-25', text: t('d28.rudolf.digilugu.2'), fact: 'dl.ekg' },
+      ],
+      correct: ['keeldu'],
+      acute: false,
+      wrongReason: t('d28.rudolf.wrongReason'),
+      onWrong: { listSize: -5, auditRisk: 6 },
+      reply: { keeldu: t('d28.rudolf.reply.keeldu'), kinnita: t('d28.rudolf.reply.kinnita') },
+    },
+    {
       id: 'd28-kersti',
       name: 'Kersti Lind',
       look: KERSTI,
