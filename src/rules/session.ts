@@ -198,7 +198,7 @@ export class DaySession {
   /** Uue ajaga tagasi tulnud patsiendid: juhtumi id → esimene ootepäev ja kas mure oli äge tema esimesel päeval. */
   /** Millal lõppes viimane töö (otsus või kõne): selle järgi arvestatakse, millal arst koju sai. */
   private workedUntil = 0;
-  private readonly waiting = new Map<string, { since: number; acute: boolean }>();
+  private readonly waiting = new Map<string, { since: number; acute: boolean; started: boolean }>();
   private readonly doneCalls = new Set<PhoneCall>();
   /** Kellele arst täna ise helistas (igaühele üks kord päevas; patsiendile üks kõne päevas). */
   private readonly calledOut = new Set<OutCallTo>();
@@ -215,7 +215,7 @@ export class DaySession {
   /** TI-abilt on selle patsiendi kohta juba küsitud. */
   private aiAsked = false;
   /** Laua taga istuja tuli vaktsiinile, aga kapp oli tühi: KEELDU paneb ta ootenimekirja. */
-  private waitlist = false;
+  private waitlist?: PatientCase;
   /** Hommikune vaktsiinitarne (kui täna tuli). */
   readonly delivery?: Delivery;
   /** Laua taga istuja kinki võeti vastu (auditi ajaloo jaoks). */
@@ -296,7 +296,7 @@ export class DaySession {
       this.result.left++;
       this.result.log.push(t('reschedule.gaveUpLog', { name: b.patient.name }));
     }
-    for (const b of back) this.waiting.set(b.patient.id, { since: b.since, acute: isAcute(b.original, DAYS.find((d) => d.day === b.since)?.date ?? day.date) });
+    for (const b of back) this.waiting.set(b.patient.id, { since: b.since, acute: isAcute(b.original, DAYS.find((d) => d.day === b.since)?.date ?? day.date), started: b.started });
     const visits = today.filter((p) => !p.walkIn && !p.remote);
     // Tuttav, kes eelmist korda mäletab: mõnel päeval kindla ajaga, muidu esimesele vabale ajale (rahulikus tempos ka).
     const known = returningCaller(day, s, [...today, ...back.map((b) => b.patient)]);
@@ -428,9 +428,9 @@ export class DaySession {
     return !this.current && !this.leftEarly && this.inbox.length > 0 && !this.walkInWaiting;
   }
 
-  /** Millal tuleb järgmine kiri (`undefined`, kui täna enam ei tule). */
+  /** Millal tuleb järgmine kiri (`undefined`, kui täna enam ei tule või arst on läinud). */
   get nextMessageAt(): number | undefined {
-    return this.comingMessages[0]?.remote!.atMinute;
+    return this.leftEarly ? undefined : this.comingMessages[0]?.remote!.atMinute;
   }
 
   /** Avab järgmise kirja. Pärast kella nelja: arst jääb hiljaks ja väsib. */
@@ -570,7 +570,7 @@ export class DaySession {
     }
     // Esimene uus aeg on tavaline asi; iga järgmine ajab patsiendi närvi.
     if (w) applyEffects(this.s, { listSize: POSTPONE_PENALTY });
-    this.s.rebooked.push({ caseId: p.id, since, ...(p.id === this.startedVisit ? { started: true as const } : {}) });
+    this.s.rebooked.push({ caseId: p.id, since, ...(w?.started || p.id === this.startedVisit ? { started: true as const } : {}) });
     this.result.rebooked++;
     return false;
   }
@@ -618,6 +618,14 @@ export class DaySession {
     return a;
   }
 
+  /** Päeva lõpus: kes täna niikuinii ei ilmunud, seda ei jäetud ootesaali (temast ei saa abita jäänud patsienti). */
+  private dropNoShow(): void {
+    const i = this.absent ? this.queue.indexOf(this.absent.patient) : -1;
+    if (i < 0) return;
+    this.queue.splice(i, 1);
+    this.result.log.push(t('noshow.log', { name: this.absent!.patient.name }));
+  }
+
   /** Kutsub järgmise patsiendi. Et ta on varem käinud, peab mängija ise mäletama: laud seda ei ütle. */
   next(): { patient: PatientCase } | undefined {
     if (!this.canCallNext) return undefined;
@@ -625,7 +633,7 @@ export class DaySession {
     const booked = this.queue.shift()!;
     const p = vaccineCase(booked, this.s);
     this.resetDesk(p);
-    this.waitlist = p !== booked;
+    if (p !== booked) this.waitlist = booked;
     const seenKey = `nahtud:${p.name}`;
     // Selle järgi ei tule sama nimega inimene vabale ajale (src/rules/sameDay.ts).
     if (!this.s.flags.includes(seenKey)) this.s.flags.push(seenKey);
@@ -638,7 +646,7 @@ export class DaySession {
   private resetDesk(p: PatientCase): void {
     this.current = p;
     this.message = null;
-    this.waitlist = false;
+    this.waitlist = undefined;
     this.bribed = false;
     this.persuaded = false;
     this.aiAsked = false;
@@ -666,7 +674,7 @@ export class DaySession {
 
   /** Kohvipaus Maiega: kord päevas vastuvõtu ajal alates kella 11-st, kui laud on vaba ja tal on midagi rääkida. */
   get coffee(): Coffee | undefined {
-    if (this.minute < COFFEE.from || this.current || this.hadCoffee || this.visitsClosed || this.nurseAway) return undefined;
+    if (this.minute < COFFEE.from || this.current || this.hadCoffee || this.visitsClosed || this.nurseAway || maieLeft(this.s)) return undefined;
     return todaysCoffee(this.s, this.day.day);
   }
 
@@ -759,9 +767,9 @@ export class DaySession {
     return maieLeft(this.s);
   }
 
-  /** Maie pole täna tööl (lahkus või on haige): laua taga on agentuuri asendusõde. Kes lubas tagasi tulla, tuleb homme. */
+  /** Maie pole täna tööl (lahkus või on haige): laua taga on agentuuri asendusõde. Kes täna lahkumisest teatas või lubas tagasi tulla, läheb või tuleb homme. */
   get nurseAway(): boolean {
-    return this.awayAtOpening || nurseAwayOn(this.day, this.s);
+    return this.awayAtOpening;
   }
 
   /** Ootesaalis istujale uue aja andmine (asendusõega kauem). */
@@ -1069,6 +1077,11 @@ export class DaySession {
     // Kulleriga tulnud doosid: Maie kutsub ootenimekirja kohe kohale.
     this.courierServed = o.effects?.vaccines ? serveWaiting(this.s) : [];
     if (this.courierServed.length) this.result.log.push(t('vaccine.courierLog', { names: this.courierServed.join(', ') }));
+    // Kapis on nüüd doos ka sellele, kes istub laua taga: tema õige otsus on jälle vaktsineerida.
+    if (this.waitlist && this.s.vaccines > 0) {
+      this.current = this.waitlist;
+      this.waitlist = undefined;
+    }
     if (o.ending) this.s.pendingEnding = o.ending;
     this.spend(call.cost ?? COST.phone);
     this.workedUntil = this.minute;
@@ -1100,6 +1113,7 @@ export class DaySession {
       applyEffects(this.s, c.ignore.effects);
       this.result.log.push(c.ignore.note);
     }
+    this.dropNoShow();
     // Kirjad ei istu ootesaalis: vastamata kirjadest räägib oma rida.
     const nobodyWaiting = !this.queue.length && !this.waitingWalkIns.length;
     this.result.log.push(t(nobodyWaiting ? 'desk.leftEarlyEmptyLog' : 'desk.leftEarlyLog'));
@@ -1210,6 +1224,8 @@ export class DaySession {
   private invite(message: PatientCase): DecideResult {
     this.s.rebooked.push({ caseId: message.id, since: this.day.day });
     this.result.invited = (this.result.invited ?? 0) + 1;
+    // Ka kutsumine on töö: pärast nelja vastatud kiri hoiab arsti tööl.
+    this.workedUntil = this.minute;
     if (remoteView(message).correct.includes('vastuvott')) this.noteHeeded(message);
     this.result.log.push(t('inbox.invitedLog', { name: message.name }));
     return { verdict: { correct: true, effects: [] }, overBudget: false, ownCost: 0, invited: true };
@@ -1230,6 +1246,7 @@ export class DaySession {
       this.result.log.push(this.ringing.call.ignore.note);
       this.ringing = null;
     }
+    this.dropNoShow();
     // Ootesaalis jäid ka need ilma ajata tulijad, kelle kohta arst ei jõudnud otsustada.
     // Vabale ajale kutsutud said aja ainult siis, kui see vabaneb: kes täna ei jõudnud, saab Maielt aja hiljemaks.
     const extras = this.queue.filter((p) => this.extras.has(p.id));
@@ -1260,7 +1277,8 @@ export class DaySession {
     this.result.agencyNurse = this.awayAtOpening && this.day.twist !== 'ode_haige';
     if (!this.nurseAway) addTrust(this.s, this.result.unseen ? Math.max(TRUST.unseenMax, TRUST.unseen * this.result.unseen) : this.result.rebooked ? 0 : TRUST.cleanDay);
     // Pärast tööaega loeb ainult töö: tühja laua taga oodatud minutid ei tee arsti hilinejaks.
-    this.result.leftAt = Math.min(this.minute, Math.max(this.dayLength, this.workedUntil));
+    // Kes lahkus kõne peale, läks siis (laud ootab lõpetamist, aga arsti seal enam pole).
+    this.result.leftAt = this.leftEarly ? this.workedUntil : Math.min(this.minute, Math.max(this.dayLength, this.workedUntil));
     this.result.log.unshift(...settlePromises(this.s, { at: 'closing', leftAt: this.result.leftAt, unseen: this.result.unseen }));
     return this.result;
   }

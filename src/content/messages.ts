@@ -49,6 +49,14 @@ function shuffled<T>(items: T[], key: string): T[] {
 /** Mitmes kiri kuu jooksul on selle päeva esimene (kõik päevad loevad täis arvu, et päevade kirjad ei sõltuks üksteisest). */
 const firstOf = (day: number, extra: boolean) => extra ? EXTRA_MESSAGES * (day - 1) : Array.from({ length: day - 1 }, (_, i) => messageSlots(i + 1)).reduce((a, b) => a + b, 0);
 
+/** Opioidi pikenduse reegel: nii mitu päeva peab eelmisest retseptist möödas olema. */
+const OPIOID_DAYS = 30;
+/**
+ * Mitu kalendripäeva pärast kirja võib selle kirjutaja kõige hiljem kohale tulla: 5 tööpäeva ootamist, jõulude ja
+ * aastavahetuse ajal kaks nädalat. Selle ajaga ei tohi õige otsus muutuda (tests/logic-bugs.test.ts).
+ */
+export const longestWait = (day: number): number => (day <= 10 ? 14 : 7);
+
 /** Kirja `n` liik ja teksti number: samasugune kiri kordub alles siis, kui kõik variandid on olnud. */
 function slot(seed: number, n: number, day: number, extra: boolean): { kind: MessageKind; variant: number } {
   const kinds: MessageKind[] = [];
@@ -138,7 +146,8 @@ export function messageCase(day: DayContent, seed: number, index: number): Patie
     case 'tugev':
     case 'tugevOk': {
       const ok = kind === 'tugevOk';
-      const days = ok ? 32 + pick('days', 12) : 12 + pick('days', 14);
+      // Kutsutud või vastuseta jäänud kirjutaja tuleb kohale päevi hiljem: ka siis peab 30 päeva veel täis olemata olema.
+      const days = ok ? OPIOID_DAYS + 2 + pick('days', 12) : 10 + pick('days', OPIOID_DAYS - 10 - longestWait(day.day));
       const strong = t('kiri.drug.strong');
       return {
         ...base, wants: t('kiri.wants.painkiller'), remote: remote(), lines: lines(text()),
@@ -148,7 +157,7 @@ export function messageCase(day: DayContent, seed: number, index: number): Patie
           { date: before(day.date, days), text: t('kiri.dl.strong', { drug: strong }), fact: 'dl.tramadool' },
         ],
         correct: [ok ? 'kinnita' : 'keeldu'], ...(ok ? {} : { refusal: ['ohtlik', 'tingimus'] as const satisfies PatientCase['refusal'] }),
-        wrongReason: t(ok ? 'kiri.tugev.wrongOk' : 'kiri.tugev.wrong', { days: String(days) }), onWrong: ok ? { listSize: -3 } : { auditRisk: 6 },
+        wrongReason: t(ok ? 'kiri.tugev.wrongOk' : 'kiri.tugev.wrong', { date: dmy(before(day.date, days)) }), onWrong: ok ? { listSize: -3 } : { auditRisk: 6 },
         reply: { kinnita: thanks, keeldu: t('kiri.tugev.keeldu') },
       };
     }

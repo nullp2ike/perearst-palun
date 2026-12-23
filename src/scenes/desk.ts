@@ -8,7 +8,7 @@ import { AGENCY_NURSE_VOICE, babble, callerName, getBuses, hush, MAIE_VOICE, set
 import { Typewriter, typingAllowed } from '../typewriter';
 import { moodOf, reactionTo } from '../content/moods';
 import { chartOn, DIAGNOSIS_LABEL, ID_CODE_HELP, STAMP_LABEL, STAMP_MARK, TOOL_LABEL } from '../content/reference';
-import type { CounselTopic, DayContent, Diagnosis, RefusalReason, Document, Mood, PatientCase, Stamp, Tool } from '../content/types';
+import type { CounselTopic, DayContent, Diagnosis, RefusalReason, Document, Mood, PatientCase, PhoneCall, Stamp, Tool } from '../content/types';
 import { briefing } from '../rules/briefing';
 import { DayRecorder, openDay, replay } from '../rules/midday';
 import { onLeave } from '../leave';
@@ -524,14 +524,20 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
             hush();
             m.close();
             paused = false;
-            ses.answer(call, i);
-            if (ses.courierServed.length) say('maie', t('vaccine.courier', { n: ses.courierServed.length }));
+            answerCall(call, i);
             if (o.endsDay) leaveEarly();
             spent();
           });
         }),
       );
     });
+
+    /** Vastus kõnele. Kulleriga tulnud doosid teevad laua taga ootava vaktsiinisoovija õigeks otsuseks jälle KINNITA. */
+    function answerCall(call: PhoneCall, option: number) {
+      ses.answer(call, option);
+      if (current && ses.current) current = ses.current;
+      if (ses.courierServed.length) say('maie', t('vaccine.courier', { n: ses.courierServed.length }));
+    }
 
     /** Arsti enda kõne. Vastus jääb ka vestlusse, et seda saaks pärast toru ärapanekut (ja jätkates) lugeda. */
     function callOut(to: OutCallTo, p?: PatientCase | number): string | undefined {
@@ -1465,8 +1471,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         else if (name === 'pickUp') {
           const call = ses.pickUp();
           if (!call) continue;
-          ses.answer(call, tail[i + 1][1] as number);
-          if (ses.courierServed.length) say('maie', t('vaccine.courier', { n: ses.courierServed.length }));
+          answerCall(call, tail[i + 1][1] as number);
         } else if (name !== 'answer') replay(ses, [action]);
       }
       phone.classList.toggle('ringing', !!ses.ringing);

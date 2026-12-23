@@ -156,17 +156,22 @@ export function settleEvening(s: GameState, day: DayContent, r: DayResult, choic
   const total = eveningHours(day, s, r).total;
   const books = ledger(s, r, day);
   // Ost peab mahtuma õhtusse ja säästudesse (stseen ei lase muud valida); ülejäänud aeg jääb tegevustele.
-  const buy = invest && investmentOffers(s).includes(invest) && !canInvest(invest, closingBalance(s, books, choice, 0), total) ? INVESTMENTS[invest] : undefined;
+  // Ka valitud tegevused maksavad: mõlema jaoks peab raha jätkuma.
+  const offers = availableActions(day, s);
+  const spent = (list: ResistanceAction[]) => list.reduce((sum, a) => sum + (a.cost ?? 0), 0);
+  const buys = (id: InvestmentId) =>
+    investmentOffers(s).includes(id) && !canInvest(id, closingBalance(s, books, choice, spent(fitActions(offers, chosen, total - INVESTMENTS[id].hours))), total);
+  const buy = invest && buys(invest) ? INVESTMENTS[invest] : undefined;
   const hours = total - (buy?.hours ?? 0);
-  const done = fitActions(availableActions(day, s), chosen, hours);
+  const done = fitActions(offers, chosen, hours);
   const ids = new Set(done.map((a) => a.id));
-  s.money = closingBalance(s, books, choice, actionsCost(done, ids) + (buy?.price ?? 0));
+  s.money = closingBalance(s, books, choice, spent(done) + (buy?.price ?? 0));
   for (const a of done) {
     applyEffects(s, a.effects);
     fulfilPromise(s, a.keeps);
   }
   if (done.some(countsAtHearing) && !s.flags.includes(CAMPAIGN_FLAG)) s.flags.push(CAMPAIGN_FLAG);
-  if (done.some((a) => a.saturday)) s.flags.push(SATURDAY_FLAG);
+  if (done.some((a) => a.saturday)) applyEffects(s, { flag: SATURDAY_FLAG });
   const free = hours - actionsHours(done, ids);
   const notes = [...settlePromises(s, { at: 'night', free }), ...applyFamily(s, choice, r.agencyNurse)];
   const poached = applyPoaching(s, day.poaching, r.unseen + r.left);

@@ -2,6 +2,9 @@
 import { DAYS, findCase } from '../content/days';
 import type { PatientCase, Twist } from '../content/types';
 import type { DayResult } from './session';
+import { mistakeReason } from './evaluate';
+import { remoteView } from './inbox';
+import { emptyCabinetCase } from './vaccine';
 import type { DecisionRecord, DayLog, GameState } from '../state/gameState';
 
 /** Lisab päeva `s.day` õhtuse lõpuseisu (sama päeva vana kirje asendub, nt päeva uuesti mängides). */
@@ -34,9 +37,16 @@ export function monthMarkers(s: Pick<GameState, 'log' | 'auditDays'>): MonthMark
   return out;
 }
 
-/** Kui kalliks vale otsus läks: nimistu, läbipõlemine, auditirisk, raha ja loo tagajärg (lipp). */
+/** Juhtum nii, nagu arst seda otsustades nägi: kiri, tühja vaktsiinikapi päev või tavaline visiit. */
+function asJudged(r: DecisionRecord): PatientCase | undefined {
+  const c = findCase(r.caseId);
+  if (c?.remote && r.remote) return remoteView(c);
+  return c && r.emptyCabinet ? emptyCabinetCase(c) : c;
+}
+
+/** Kui kalliks vale otsus läks: nimistu, läbipõlemine, auditirisk, raha ja loo tagajärg (lipp). Õige templi vale diagnoos patsiendile halba ei teinud (vt `evaluate`). */
 export function mistakeWeight(c: PatientCase, r: DecisionRecord): number {
-  const fx = [c.onWrong, c.onStamp?.[r.stamp]];
+  const fx = [c.correct.includes(r.stamp) ? undefined : c.onWrong, c.onStamp?.[r.stamp]];
   const sum = (k: 'listSize' | 'burnout' | 'auditRisk' | 'money') => fx.reduce((n, e) => n + (e?.[k] ?? 0), 0);
   const story = fx.some((e) => e?.flag) ? 8 : 0;
   return Math.max(0, -sum('listSize')) + 2 * Math.max(0, sum('burnout')) + Math.max(0, sum('auditRisk')) + Math.max(0, -sum('money')) / 2 + story + (r.bribe ? 10 : 0);
@@ -46,6 +56,8 @@ export interface Mistake {
   record: DecisionRecord;
   patient: PatientCase;
   weight: number;
+  /** Sama põhjendus, mida arst nägi vea ajal. */
+  reason: string;
 }
 
 /** Kuu kõige kallimad vead (kuni `n`), raskemad ees; võrdsete puhul varasem päev ees. */
@@ -53,8 +65,8 @@ export function worstMistakes(s: Pick<GameState, 'history'>, n = 3): Mistake[] {
   const out: Mistake[] = [];
   for (const record of s.history) {
     if (record.correct || record.interrupted) continue;
-    const patient = findCase(record.caseId);
-    if (patient) out.push({ record, patient, weight: mistakeWeight(patient, record) });
+    const patient = asJudged(record);
+    if (patient) out.push({ record, patient, weight: mistakeWeight(patient, record), reason: mistakeReason(patient, record, !!record.untested) });
   }
   return out.sort((a, b) => b.weight - a.weight || a.record.day - b.record.day).slice(0, n);
 }

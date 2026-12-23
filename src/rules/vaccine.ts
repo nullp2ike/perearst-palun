@@ -16,14 +16,16 @@ export const eligible = (p: PatientCase) => !!p.vaccine && p.correct.includes('k
  * on õige otsus KEELDU (ootenimekiri). Muidu sama juhtum.
  */
 export function vaccineCase(p: PatientCase, s: GameState): PatientCase {
-  if (!eligible(p) || s.vaccines > 0) return p;
-  return {
-    ...p,
-    correct: ['keeldu'],
-    wrongReason: t('vaccine.emptyWrong', { name: p.name }),
-    reply: { ...p.reply, keeldu: t('vaccine.waitReply') },
-  };
+  return !eligible(p) || s.vaccines > 0 ? p : emptyCabinetCase(p);
 }
+
+/** Riskirühma patsient tühja kapi juures: õige on ootenimekiri. */
+export const emptyCabinetCase = (p: PatientCase): PatientCase => ({
+  ...p,
+  correct: ['keeldu'],
+  wrongReason: t('vaccine.emptyWrong', { name: p.name }),
+  reply: { ...p.reply, keeldu: t('vaccine.waitReply') },
+});
 
 export interface Delivery {
   doses: number;

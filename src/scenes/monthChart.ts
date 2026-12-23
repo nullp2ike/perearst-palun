@@ -56,7 +56,7 @@ export function monthHtml(s: GameState): string {
     ${legend.length ? `<div class="mc-legend">${legend.map((l) => `<span>${esc(l)}</span>`).join('')}</div>` : ''}
     ${worst.length ? `<h3 class="mc-worst-title">${esc(t('month.worstTitle'))}</h3>
     <ol class="mc-worst">${worst
-      .map((m, i) => `<li><i class="mc-num">${i + 1}</i><div><b>${esc(t('month.worstItem', { day: m.record.day, name: m.patient.name }))}</b><span>${esc(m.patient.wrongReason)}</span></div></li>`)
+      .map((m, i) => `<li><i class="mc-num">${i + 1}</i><div><b>${esc(t('month.worstItem', { day: m.record.day, name: m.patient.name }))}</b><span>${esc(m.reason)}</span></div></li>`)
       .join('')}</ol>` : ''}
   </section>`;
 }

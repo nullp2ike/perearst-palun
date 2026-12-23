@@ -167,6 +167,9 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
 
     function render() {
       const actionCost = actionsCost(actions, chosenActions);
+      const before = closingBalance(s, books, choice, actionCost);
+      // Kui toit, küte või tasuline tegevus sõi ostu raha ära, jääb ost tegemata: nupp näitab, palju puudu jääb.
+      if (invest && canInvest(invest, before, hours.total - actionsHours(actions, chosenActions))) invest = undefined;
       linesEl.innerHTML =
         `<div class="ll ll-head">${esc(t('evening.savings'))}</div><div class="ll"><span>${esc(t('evening.opening'))}</span><span>${fmtMoney((r.startMoney ?? s.money) + (r.auditFine ?? 0))}</span></div>` +
         (r.auditFine ? `<div class="ll"><span>${esc(t('evening.auditFine'))}</span><span class="neg">${fmtMoney(-r.auditFine)}</span></div>` : '') +
@@ -180,7 +183,6 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
           .join('') +
         (invest ? `<div class="ll"><span>${esc(t('inv.ledger', { name: t(`inv.${invest}.name`) }))}</span><span class="neg">${fmtMoney(-INVESTMENTS[invest].price)}</span></div>` : '') +
         (actionCost ? `<div class="ll"><span>${esc(t('evening.resistanceCost'))}</span><span class="neg">${fmtMoney(-actionCost)}</span></div>` : '');
-      const before = closingBalance(s, books, choice, actionCost);
       const total = before - (invest ? INVESTMENTS[invest].price : 0);
       totalEl.innerHTML = `<span>${esc(t('evening.closing'))}</span><span class="${total < 0 ? 'neg' : 'pos'}">${fmtMoney(total)}</span>${
         total < BANKRUPT_BELOW ? `<div class="ll-warn">${esc(t('evening.bankruptWarn', { limit: fmtMoney(BANKRUPT_BELOW) }))}</div>` : ''

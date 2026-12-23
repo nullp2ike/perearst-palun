@@ -64,6 +64,8 @@ export interface RebookedPatient {
   original: PatientCase;
   /** Päev, mil ta esimest korda ootama jäi (ooteaja arvestus). */
   since: number;
+  /** Tema visiit algas juba kord: ka järgmise uue ajaga ei kordu saabumise mõju ega kink. */
+  started: boolean;
 }
 
 /**
@@ -81,7 +83,7 @@ export function rebookedCases(s: GameState, today: DayContent): RebookedPatient[
         fields: doc.fields.map((f) => (f.fact === 'avaldus.alates' && f.value === from ? { ...f, value: to } : f)),
       }));
       const again = r.started ? { onArrive: undefined, bribe: undefined } : {};
-      return [{ patient: { ...inPersonView(original), walkIn: undefined, documents, ...again }, original, since: r.since }];
+      return [{ patient: { ...inPersonView(original), walkIn: undefined, documents, ...again }, original, since: r.since, started: !!r.started }];
     }
     return [];
   });

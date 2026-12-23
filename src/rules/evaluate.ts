@@ -75,13 +75,14 @@ export function evaluate(c: PatientCase, d: Decision, diagnosisRequired: boolean
   // Tagasi lükatud e-konsultatsiooni (polnud näidustust või analüüs puudus) eest Tervisekassa ei maksa.
   if (d.stamp === 'ekonsult' && stampOk) effects.push({ budget: -EKONSULT_COST });
 
-  let reason: string | undefined;
-  if (!correct) {
-    reason = !stampOk
-      ? c.wrongReason
-      : t(!untested(c, d) ? 'eval.wrongDx' : d.diagnosis === 'gripp' ? 'eval.untestedFlu' : 'eval.untestedStrep', { reason: c.wrongReason });
-  }
-  return { correct, reason, effects, ...(!correct && stampOk && needDiag && untested(c, d) ? { untested: true as const } : {}) };
+  const noTest = !correct && stampOk && untested(c, d);
+  return { correct, reason: correct ? undefined : mistakeReason(c, d, noTest), effects, ...(noTest ? { untested: true as const } : {}) };
+}
+
+/** Miks otsus oli vale: vale tempel, vale diagnoos või tegemata test (`noTest`). */
+export function mistakeReason(c: PatientCase, d: Pick<Decision, 'stamp' | 'diagnosis'>, noTest: boolean): string {
+  if (!c.correct.includes(d.stamp)) return c.wrongReason;
+  return t(!noTest ? 'eval.wrongDx' : d.diagnosis === 'gripp' ? 'eval.untestedFlu' : 'eval.untestedStrep', { reason: c.wrongReason });
 }
 
 /** Papers Please stiilis: esimesed kaks viga päevas on hoiatused, edasi trahv. */

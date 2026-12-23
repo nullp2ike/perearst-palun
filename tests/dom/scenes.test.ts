@@ -12,6 +12,8 @@ import { runEvening } from '../../src/scenes/evening';
 import { runHearing } from '../../src/scenes/hearing';
 import { runAudit } from '../../src/scenes/audit';
 import { AUDIT } from '../../src/rules/audit';
+import { closingBalance, ledger } from '../../src/rules/evening';
+import { INVESTMENTS } from '../../src/rules/investments';
 import { simulateHearing } from '../../src/sim/simulate';
 import { simulate, STRATEGIES } from '../../src/sim/simulate';
 import { LATE_BURNOUT, remoteView } from '../../src/rules/inbox';
@@ -292,6 +294,35 @@ describe('õhtustseen', () => {
     runEvening(root, s, day, r);
     expect($('.fam-face .family-art')!.outerHTML, 'külm ja haige laps muudavad pilti').not.toBe(warm);
     expect($('.fam-face .family-art')!.outerHTML).toContain('#eaf4fb');
+  });
+  it('investeering: kui toit või tasuline tegevus sööb ostu raha ära, läheb ost arvelt maha ja nupp ütleb, palju puudu on', () => {
+    const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [], leftAt: 480 };
+    const s = newGame();
+    s.day = 4;
+    const day = DAYS[3];
+    s.money = 0;
+    const balance = (food: boolean) => closingBalance(s, ledger(s, r, day), { kute: true, toit: food, rohud: true }, 0);
+    s.money = INVESTMENTS.aparaat.price - balance(false); // ost jätkub ainult ilma toiduta
+    void runEvening(root, s, day, structuredClone(r));
+    const kit = () => root.querySelector<HTMLButtonElement>('.ra[data-inv="aparaat"]')!;
+    const food = () => root.querySelector<HTMLInputElement>('[data-opt="toit"]')!;
+    const line = () => $('.ledger')!.textContent!.includes('Investeering: Uued uuringuvahendid');
+    expect(kit().disabled).toBe(true);
+    food().click();
+    kit().click();
+    expect(line()).toBe(true);
+    food().click(); // toit tuleb tagasi
+    expect(line()).toBe(false);
+    expect([kit().disabled, kit().getAttribute('aria-pressed')]).toEqual([true, 'false']);
+    expect(kit().querySelector('.inv-no')!.textContent).toBe(t('inv.short', { n: 12 }));
+    food().click();
+    kit().click();
+    root.querySelector<HTMLButtonElement>('.ra[data-a="d4-selts"]')!.click(); // 15 €
+    expect(line()).toBe(false);
+    $('.btn-sleep')!.click();
+    expect(s.investments).toBeUndefined();
+    expect(s.money).toBe(INVESTMENTS.aparaat.price - 15);
+    expect(s.allies).toBe(1);
   });
   it('investeering: üks ost korraga, hind ja aeg on kohe näha, magama minnes jääb see alles', async () => {
     const r: DayResult = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 5, log: [], leftAt: 480 };
