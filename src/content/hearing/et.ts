@@ -210,6 +210,8 @@ export const et = {
   'hearing.noEvidence': 'Tõendite kaust on tühi.',
   'hearing.noWitnesses': 'Sinu kõrval pole kedagi.',
   'hearing.silent': 'Jätan vastamata',
+  'hearing.showEvidence': 'Esita tõend',
+  'hearing.callWitness': 'Kutsu tunnistaja',
   'hearing.next': 'Järgmine →',
   'hearing.wrong': 'See ei puutu asjasse. Komisjon kortsutab kulmu.',
   'hearing.attack': 'Rünnak sinu vastu',
@@ -248,5 +250,8 @@ export const et = {
   'vote.emergencies': 'Õigel ajal kutsutud kiirabi: {n}',
   'vote.prevention': 'Ennetus: {n} vaktsineeritud või nõustatud',
   'vote.audit': 'Auditirisk ({n})',
+  'vote.top': 'Mis mõjus kõige rohkem',
+  'vote.all': 'Vaata kõiki hääli',
+  'vote.less': 'Näita ainult olulisemat',
   'vote.continue': 'Edasi',
 };

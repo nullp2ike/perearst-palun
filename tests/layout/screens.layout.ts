@@ -358,6 +358,13 @@ const has = (page: Page, sel: string) => page.evaluate(`!!document.querySelector
 /** Klõps lehe sees (ei oota nähtavust ega keri): nupp võib olla lava skaleerimise tõttu Playwrighti jaoks „kaetud". */
 const click = (page: Page, sel: string) =>
   page.evaluate(`(() => { const b = document.querySelector(${JSON.stringify(sel)}); if (b) b.click(); return !!b; })()`) as Promise<boolean>;
+/** Vastab kuulamisel kaardiga: laual klõps kaardil, telefonis kaart avatakse (oma lehel) ja esitatakse all oleva nupuga. */
+const present = async (page: Page, sel: string) => {
+  if (!(await has(page, '.hr-hall .hr-present')) || !(await has(page, '#stage.mobile'))) return click(page, sel);
+  await page.evaluate(`(() => { const c = document.querySelector(${JSON.stringify(sel)}); if (c) document.querySelector('.hr-tab[data-tab="' + (c.dataset.ev ? 'ev' : 'wit') + '"]').click(); })()`);
+  await click(page, sel);
+  return click(page, '.hr-present:not(:disabled)');
+};
 /** Sulgeb akna selle oma nupuga; kui sellist nuppu pole, võtab akna ära (suvalist nuppu ei vajuta: see võib mängu edasi viia). */
 const closeModal = async (page: Page) => {
   for (let i = 0; i < 3 && (await has(page, '.modal-backdrop')); i++) {
@@ -610,7 +617,14 @@ async function* walkEnd(page: Page): AsyncGenerator<string> {
   await page.waitForSelector('.hr-intro');
   yield 'kuulamine: reeglid';
   await click(page, '.hr-start');
-  if (await click(page, '.hr-card:not(:disabled)')) yield 'kuulamine: vastus';
+  if (await has(page, '#stage.mobile')) {
+    await click(page, '.hr-tab[data-tab="wit"]');
+    yield 'kuulamine: tunnistajate leht';
+    await click(page, '.hr-tab[data-tab="ev"]');
+    await click(page, '.hr-ev .hr-card:not(:disabled)');
+    yield 'kuulamine: avatud tõend';
+  }
+  if (await present(page, '.hr-card:not(:disabled)')) yield 'kuulamine: vastus';
 
   await mount(page, 'audit');
   await page.waitForSelector('.hr-intro');
@@ -700,13 +714,15 @@ async function* walkClaims(page: Page): AsyncGenerator<string> {
       await page.waitForSelector('.hr-speech p');
       if (pass === 'refute') yield `väide ${c.id}`;
       const pick = pass === 'refute' ? c.answers.map((a) => `.hr-card${a}:not(:disabled)`).join(', ') : '';
-      if (!pick || !(await click(page, pick))) await click(page, '.hr-silent');
-      await page.waitForSelector('.hr-next:not(.hidden)', { state: 'attached' });
+      if (!pick || !(await present(page, pick))) await click(page, '.hr-silent');
+      await page.waitForSelector('.hr-next:not(.hidden):not(:disabled)', { state: 'attached' });
       yield `väide ${c.id}: ${pass === 'refute' ? 'vastus' : 'vaikimine'}`;
       await click(page, '.hr-next');
     }
     await page.waitForSelector('.hr-vote', { state: 'attached' });
     if (pass === 'refute') yield 'hääletus';
+    await click(page, '.vote-all');
+    if (pass === 'silent') yield 'hääletus: kogu arvestus';
   }
 }
 

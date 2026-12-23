@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { t } from '../../src/i18n';
 import { bestAnswer } from '../../src/rules/forecast';
 import { HearingSession, type Answer } from '../../src/rules/hearing';
-import { recordLines, tallyVote, VOTE } from '../../src/rules/vote';
+import { recordLines, tallyVote, VOTE, voteReasons } from '../../src/rules/vote';
 import { gratefulPatients, patientNames, PATIENTS_NEEDED } from '../../src/content/hearing/evidence';
 import { runHearing } from '../../src/scenes/hearing';
 import { simulate, STRATEGIES } from '../../src/sim/simulate';
@@ -211,5 +211,81 @@ describe('praksise andmed ja rõdul istuvad patsiendid', () => {
   it('liiga vähe hea lõpuga patsiente: rõdu on tühi', () => {
     const s = { ...state(), flags: [] };
     expect(new HearingSession(s).availableWitnesses().map((w) => w.id)).not.toContain('patsiendid');
+  });
+});
+
+describe('telefonis', () => {
+  beforeEach(() => root.classList.add('mobile'));
+
+  it('puudutus ainult avab tõendi, „Esita tõend" esitab selle', () => {
+    const s = state();
+    start(s);
+    const was = count();
+    const ses = new HearingSession(s);
+    const wrong = ses.evidence.find((e) => !ses.current!.refutedBy.includes(e.id))!;
+    const present = $<HTMLButtonElement>('.hr-present')!;
+    expect(present.disabled).toBe(true);
+    const card = () => $<HTMLButtonElement>(`[data-ev="${wrong.id}"]`)!;
+    card().click();
+    expect(card().classList.contains('picked')).toBe(true);
+    expect(count()).toBe(was);
+    expect(present.disabled).toBe(false);
+    // Teine puudutus sulgeb rea.
+    card().click();
+    expect(present.disabled).toBe(true);
+    card().click();
+    present.click();
+    expect(count()).toBe(was - VOTE.perWrong);
+    expect(card().disabled).toBe(true);
+    expect(present.disabled).toBe(true);
+  });
+
+  it('tunnistajad on oma lehel; pärast vastust on „Järgmine" hetkeks lukus', () => {
+    const s = state();
+    start(s);
+    const [ev, wit] = [...root.querySelectorAll<HTMLButtonElement>('.hr-tab')];
+    expect(ev.getAttribute('aria-selected')).toBe('true');
+    $<HTMLButtonElement>('.hr-ev .hr-card')!.click();
+    wit.click();
+    // Lehe vahetus võtab valiku maha: tõendit ei saa kogemata tunnistaja asemel esitada.
+    expect($<HTMLButtonElement>('.hr-present')!.disabled).toBe(true);
+    expect($('.hr-present')!.textContent).toBe(t('hearing.callWitness'));
+    expect(wit.textContent).toContain(`(${new HearingSession(s).availableWitnesses().length})`);
+    $<HTMLButtonElement>('.hr-silent')!.click();
+    const next = $<HTMLButtonElement>('.hr-next')!;
+    expect(next.disabled).toBe(true);
+    vi.advanceTimersByTime(500);
+    expect(next.disabled).toBe(false);
+  });
+});
+
+describe('hääletuse kokkuvõte', () => {
+  const line = (key: string, votes: number) => ({ key, reason: key, votes });
+  const lines = [line('base', 30), line('lobby', -13), line('a', 5), line('b', -2), line('c', -5), line('d', 3), line('e', 6), line('f', -1)];
+  const tally = (kept: boolean) => ({ against: 0, for: 0, kept, lines });
+
+  it('näitab kolme suurimat mõjutajat tulemuse suunas, ilma lähteseisu ja lobitööta', () => {
+    expect(voteReasons(tally(true)).map((l) => l.key)).toEqual(['e', 'a', 'd']);
+    expect(voteReasons(tally(false)).map((l) => l.key)).toEqual(['c', 'b', 'f']);
+    expect(voteReasons({ ...tally(false), lines: lines.slice(0, 5) }).map((l) => l.key)).toEqual(['c', 'b', 'a']);
+  });
+
+  it('nupp avab kogu arvestuse, mille summa on hääletuse tulemus', () => {
+    const s = state();
+    start(s);
+    const ses = new HearingSession(s);
+    while (!ses.done) {
+      ses.present({ kind: 'silent' });
+      give({ kind: 'silent' });
+      $<HTMLButtonElement>('.hr-next')!.click();
+    }
+    const v = tallyVote(s, ses.result());
+    expect(root.querySelectorAll('.vl').length).toBe(3);
+    $<HTMLButtonElement>('.vote-all')!.click();
+    const votes = [...root.querySelectorAll('.vl b')].map((b) => Number(b.textContent!.replace('−', '-')));
+    expect(votes.length).toBe(v.lines.length);
+    expect(votes.reduce((a, b) => a + b, 0)).toBe(v.against);
+    $<HTMLButtonElement>('.vote-all')!.click();
+    expect(root.querySelectorAll('.vl').length).toBe(3);
   });
 });

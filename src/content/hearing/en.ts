@@ -211,6 +211,8 @@ export const en: Record<keyof typeof source, string> = {
   'hearing.noEvidence': 'Your evidence folder is empty.',
   'hearing.noWitnesses': 'Nobody is at your side.',
   'hearing.silent': 'Say nothing',
+  'hearing.showEvidence': 'Present evidence',
+  'hearing.callWitness': 'Call witness',
   'hearing.next': 'Next →',
   'hearing.wrong': 'That’s beside the point. The committee frowns.',
   'hearing.attack': 'Attack on you',
@@ -249,5 +251,8 @@ export const en: Record<keyof typeof source, string> = {
   'vote.emergencies': 'Sent by ambulance in time: {n}',
   'vote.prevention': 'Prevention: {n} vaccinated or counselled',
   'vote.audit': 'Audit risk ({n})',
+  'vote.top': 'What mattered most',
+  'vote.all': 'See every vote',
+  'vote.less': 'Show only the main ones',
   'vote.continue': 'Continue',
 };

@@ -847,7 +847,11 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .hr-intro p.hr-rules-vote { font-size: 14px; line-height: 1.45; }
 .hr-have { background: #e6f1e9; border-radius: 6px; padding: 6px 10px; margin: 0; font-size: 14px; font-weight: 700; text-align: center; }
 .hr-help { align-self: center; }
-.hr-vote { margin: auto; width: 720px; padding: 22px 28px; text-align: center; }
+.hr-vote { margin: auto; width: 720px; max-height: 100%; min-height: 0; box-sizing: border-box; padding: 22px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.hr-vote > * { flex: none; }
+.hr-vote > .vote-lines { flex: 0 1 auto; min-height: 0; overflow-y: auto; align-self: stretch; }
+.vote-top { margin: 6px 0 0; font-size: 15px; }
+.vote-all { margin-bottom: 14px; }
 .hr-vote h2 { margin: 4px 0 12px; }
 .seats { display: grid; grid-template-columns: repeat(17, 22px); gap: 5px; justify-content: center; margin: 8px 0 12px; }
 .seat { width: 22px; height: 22px; border-radius: 50%; background: #ccc; animation: seat-in .3s both; }
@@ -856,7 +860,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 @keyframes seat-in { from { transform: scale(0); } to { transform: scale(1); } }
 .vote-result.kept { color: var(--green-d); }
 .vote-result.lifted { color: var(--mega); }
-.vote-lines { text-align: left; background: var(--beige); border-radius: 8px; padding: 8px 12px; margin: 10px 0 14px; font-size: 14px; }
+.vote-lines { text-align: left; background: var(--beige); border-radius: 8px; padding: 8px 12px; margin: 8px 0 10px; font-size: 14px; }
 .vl { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
 .mobile .hearing { padding: 10px; gap: 8px; }
 .mobile .hr-head { flex-wrap: wrap; gap: 4px 10px; }
@@ -872,8 +876,46 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .hr-c-say { text-align: center; }
 .mobile .hr-c-bar { height: 6px; }
 .mobile .hr-delta { font-size: 13px; }
-.mobile .hr-answers { grid-template-columns: 1fr; gap: 8px; }
-.mobile .hr-card { width: 100%; }
+/* Avalik istung telefonis: näod, väite number ja „Reeglid" ühel real; vastused kahel lehel ühe rea kaupa; nupud alati all. */
+.hr-tabs, .hr-present { display: none; }
+.mobile .hr-hall .hr-kicker, .mobile .hr-hall .hr-head h2 { display: none; }
+.mobile .hr-hall .hr-intro .hr-kicker { display: block; }
+.mobile .hr-hall .hr-head { flex: none; flex-wrap: nowrap; align-items: center; gap: 8px; }
+.mobile .hr-hall .hr-bench { gap: 2px; padding: 3px 5px; }
+.mobile .hr-hall .hr-sp { width: 32px; }
+.mobile .hr-hall .hr-sp.on { transform: none; }
+.mobile .hr-hall .hr-sp.on .hr-face { box-shadow: 0 0 0 2px #fff; }
+.mobile .hr-hall .hr-sp small { display: none; }
+.mobile .hr-hall .hr-face { width: 32px; height: 32px; }
+.mobile .hr-hall .hr-progress { font-size: 14px; white-space: nowrap; }
+.mobile .hr-hall .hr-speech { flex: none; padding: 10px 14px; }
+.mobile .hr-hall .hr-speech p { font-size: 16px; line-height: 1.4; margin-top: 4px; }
+.mobile .hr-hall .hr-reply { min-height: 0; }
+.mobile .hr-hall .hr-reply:empty { display: none; }
+.mobile .hr-hall.answered .hr-reply { font-size: 16px; line-height: 1.4; }
+.mobile .hr-hall.answered .hr-delta { font-size: 15px; }
+.mobile .hr-tabs { flex: none; display: flex; gap: 6px; }
+.hr-tab { flex: 1; min-height: 44px; font: inherit; font-size: 14px; font-weight: 700; color: #fff; background: #0000002e; border: none; border-radius: 8px; padding: 6px 4px; cursor: pointer; }
+.hr-tab[aria-selected='true'] { background: var(--paper); color: var(--ink); }
+.mobile .hr-answers { display: block; flex: 1 1 0; min-height: 132px; padding: 0 2px 4px; }
+.mobile .hr-col h3, .mobile .hr-answers[data-tab='ev'] .hr-col-wit, .mobile .hr-answers[data-tab='wit'] .hr-col-ev { display: none; }
+.mobile .hr-cards { gap: 7px; }
+.mobile .hr-card { width: 100%; box-sizing: border-box; min-height: 44px; justify-content: center; padding: 8px 10px; font-size: 14.5px; }
+.mobile .hr-card:hover:not(:disabled) { transform: none; }
+.mobile .hr-card small { display: none; font-size: 13px; }
+.mobile .hr-card .hr-faces { display: none; }
+.mobile .hr-card.picked { outline: 3px solid var(--yellow); outline-offset: -3px; }
+.mobile .hr-card.picked small { display: block; }
+.mobile .hr-card.picked .hr-faces { display: flex; }
+.mobile .hr-hall .hr-actions { gap: 8px; justify-content: space-between; }
+.mobile .hr-hall .hr-actions .btn { min-height: 48px; }
+.mobile .hr-present { display: block; flex: 1; font-size: 17px; background: var(--yellow); }
+.mobile .hr-hall .hr-next { margin-left: auto; min-width: 58%; font-size: 17px; padding: 10px 14px; }
+.mobile .answered .hr-tabs, .mobile .answered .hr-answers, .mobile .answered .hr-silent, .mobile .answered .hr-present { display: none; }
+/* Kogu arvestus vajab telefonis kohtade joonise ruumi. */
+.mobile .hr-vote.all .seats { display: none; }
+.mobile .hr-vote > .vote-all { min-height: 44px; margin-bottom: 8px; }
+.mobile .hr-vote > .vote-continue { align-self: stretch; }
 .mobile .hr-intro .card, .mobile .hr-vote { width: 94%; padding: 16px; }
 .mobile .hr-intro .card { padding: 14px 14px 12px; }
 .mobile .hr-intro h2 { font-size: 19px; margin: 2px 0 6px; }
@@ -884,10 +926,6 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .hr-intro p.hr-rules-vote, .mobile .hr-have { font-size: 13px; }
 .mobile .seats { grid-template-columns: repeat(13, 18px); gap: 4px; }
 .mobile .seat { width: 18px; height: 18px; }
-.mobile .hr-answers { order: 2; }
-.mobile .hr-actions { order: 1; margin-top: 0; justify-content: space-between; }
-.mobile .hr-card { padding: 6px 8px; }
-.mobile .hr-card small { font-size: 11.5px; }
 /* Tervisekassa audit (kasutab kuulamise stiile) */
 .audit { background: linear-gradient(#4a4f57, #2c3036); }
 .au-desk { display: flex; gap: 14px; align-items: flex-start; }

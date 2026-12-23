@@ -3,10 +3,10 @@ import { babble, hush, sfx, voiceFor } from '../audio';
 import { SPEAKERS, speaker, type Claim, type Speaker } from '../content/hearing';
 import { t } from '../i18n';
 import { HearingSession, type Answer } from '../rules/hearing';
-import { recordLines, tallyVote, voteEnding, VOTE, type VoteTally } from '../rules/vote';
+import { recordLines, tallyVote, voteEnding, voteReasons, VOTE, type VoteTally } from '../rules/vote';
 import { gratefulPatients, WITNESSES } from '../content/hearing/evidence';
 import type { GameState } from '../state/gameState';
-import { autoGrow, el, esc, growCard } from '../ui';
+import { autoGrow, el, esc, growCard, isMobile } from '../ui';
 
 /** Väite liik häälte muutuse sõnastamiseks. */
 const kindOf = (c: Claim): '' | 'attack' | 'counter' => (c.attack ? 'attack' : c.counter ? 'counter' : '');
@@ -32,16 +32,19 @@ const voiceOf = (sp: Speaker) => voiceFor(sp.name, sp.look);
 
 export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState) => void = () => {}): Promise<string> {
   const ses = new HearingSession(s);
+  // Telefonis on liikmete näod päise real (nimi on väite juures), et väitele ja vastustele jääks ruumi.
+  const bench = `<div class="hr-bench">${SPEAKERS.map((sp) => `<div class="hr-sp" data-sp="${sp.id}"><div class="hr-face">${patientSvg(sp.look)}</div><small>${esc(sp.name)}</small></div>`).join('')}</div>`;
   return new Promise((resolve) => {
     const scene = el(`
-      <div class="scene hearing">
+      <div class="scene hearing hr-hall">
         <div class="hr-head">
           <div class="hr-kicker">${esc(t('hearing.kicker'))}</div>
           <h2>${esc(t('hearing.title'))}</h2>
+          ${isMobile() ? bench : ''}
           <div class="hr-progress"></div>
           <button type="button" class="btn btn-small hr-help">${esc(t('hearing.rules'))}</button>
         </div>
-        <div class="hr-bench">${SPEAKERS.map((sp) => `<div class="hr-sp" data-sp="${sp.id}"><div class="hr-face">${patientSvg(sp.look)}</div><small>${esc(sp.name)}</small></div>`).join('')}</div>
+        ${isMobile() ? '' : bench}
         <div class="hr-count" role="status">
           <div class="hr-c-keep"><b class="hr-c-n"></b><span>${esc(t('hearing.count.keep'))}</span></div>
           <div class="hr-c-bar" role="img"><i class="hr-c-fill"></i><i class="hr-c-need" style="left:${pct(VOTE.majority)}"></i></div>
@@ -50,12 +53,17 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
         </div>
         <div class="hr-speech card"></div>
         <div class="hr-reply"></div>
-        <div class="hr-answers">
-          <div class="hr-col"><h3>${esc(t('hearing.folder'))}</h3><div class="hr-cards hr-ev"></div></div>
-          <div class="hr-col"><h3>${esc(t('hearing.witnesses'))}</h3><div class="hr-cards hr-wit"></div></div>
+        <div class="hr-tabs" role="tablist">
+          <button type="button" class="hr-tab" role="tab" data-tab="ev"></button>
+          <button type="button" class="hr-tab" role="tab" data-tab="wit"></button>
+        </div>
+        <div class="hr-answers" data-tab="ev">
+          <div class="hr-col hr-col-ev"><h3>${esc(t('hearing.folder'))}</h3><div class="hr-cards hr-ev"></div></div>
+          <div class="hr-col hr-col-wit"><h3>${esc(t('hearing.witnesses'))}</h3><div class="hr-cards hr-wit"></div></div>
         </div>
         <div class="hr-actions">
           <button class="btn hr-silent">${esc(t('hearing.silent'))}</button>
+          <button class="btn hr-present" disabled></button>
           <button class="btn btn-big hr-next hidden">${esc(t('hearing.next'))}</button>
         </div>
       </div>`);
@@ -68,6 +76,8 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
     const answersBox = $('.hr-answers');
     const silentBtn = $<HTMLButtonElement>('.hr-silent');
     const nextBtn = $<HTMLButtonElement>('.hr-next');
+    const presentBtn = $<HTMLButtonElement>('.hr-present');
+    const tabs = [...scene.querySelectorAll<HTMLButtonElement>('.hr-tab')];
     /** Selle väite juures juba valeks osutunud tõendid (ei saa sama viga kaks korda teha). */
     let tried = new Set<string>();
     let answered = false;
@@ -112,8 +122,33 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       return `<div class="hr-delta ${cls}"><b>${signed(c.votes)}</b> ${esc(c.reason)}</div>`;
     }
 
+    /**
+     * Telefonis on tõendid ja tunnistajad kahel lehel, igaüks ühel real. Puudutus avab rea (kirjeldus), all olev nupp
+     * esitab selle: vale vastus maksab hääli, seega ei tohi see minna teele kerimise ajal. Laual vastab klõps kaardil kohe.
+     */
+    function pick(card: HTMLElement | null) {
+      scene.querySelectorAll('.hr-card').forEach((c) => {
+        c.classList.toggle('picked', c === card);
+        if (isMobile()) c.setAttribute('aria-expanded', String(c === card));
+      });
+      presentBtn.disabled = !card;
+      card?.scrollIntoView?.({ block: 'nearest' });
+    }
+    function showTab(tab: string) {
+      answersBox.dataset.tab = tab;
+      const n = { ev: ses.evidence.length, wit: ses.availableWitnesses().length };
+      for (const b of tabs) {
+        const ev = b.dataset.tab === 'ev';
+        b.textContent = `${ev ? '📄' : '🙋'} ${t(ev ? 'hearing.folder' : 'hearing.witnesses')} (${ev ? n.ev : n.wit})`;
+        b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+      }
+      presentBtn.textContent = t(tab === 'ev' ? 'hearing.showEvidence' : 'hearing.callWitness');
+      pick(null);
+    }
+
     function renderCards() {
       const lock = answered;
+      scene.classList.toggle('answered', lock);
       evBox.innerHTML = ses.evidence.length
         ? ses.evidence
             .map((e) => `<button class="hr-card" data-ev="${e.id}" ${lock || tried.has(e.id) ? 'disabled' : ''}><b>📄 ${esc(e.title)}</b><small>${esc(e.desc)}</small></button>`)
@@ -124,6 +159,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
         ? wits.map((w) => `<button class="hr-card hr-card-w" data-w="${w.id}" ${lock ? 'disabled' : ''}><b>🙋 ${esc(w.name)}</b>${w.id === 'patsiendid' ? patientFaces : ''}<small>${esc(w.desc)}</small></button>`).join('')
         : `<p class="muted">${esc(t('hearing.noWitnesses'))}</p>`;
       silentBtn.disabled = lock;
+      showTab(answersBox.dataset.tab!);
     }
 
     function renderClaim() {
@@ -177,21 +213,37 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       renderCards();
       nextBtn.textContent = ses.done ? t('hearing.toVote') : t('hearing.next');
       nextBtn.classList.remove('hidden');
-      nextBtn.focus({ preventScroll: true });
+      // Telefonis on „Järgmine" seal, kus oli „Esita": kiire teine puudutus ei tohi vastust vahele jätta.
+      if (isMobile()) {
+        nextBtn.disabled = true;
+        setTimeout(() => (nextBtn.disabled = false), 400);
+      } else nextBtn.focus({ preventScroll: true });
     }
 
     // Topeltklõpsu teine klõps („Alusta"/„Järgmine" järel) ei tohi tabada uut väidet: sama koha peale ilmub kaart või „Vaikin".
     const doubled = (e: MouseEvent) => e.detail === 2;
+    const give = (b: HTMLElement) => answer(b.dataset.ev ? { kind: 'evidence', id: b.dataset.ev } : { kind: 'witness', id: b.dataset.w! });
+    const choose = (b: HTMLElement) => (isMobile() ? pick(b.classList.contains('picked') ? null : b) : give(b));
     evBox.addEventListener('click', (e) => {
       if (doubled(e)) return;
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-ev]');
-      if (b && !b.disabled) answer({ kind: 'evidence', id: b.dataset.ev! });
+      if (b && !b.disabled) choose(b);
     });
     witBox.addEventListener('click', (e) => {
       if (doubled(e)) return;
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-w]');
-      if (b && !b.disabled) answer({ kind: 'witness', id: b.dataset.w! });
+      if (b && !b.disabled) choose(b);
     });
+    presentBtn.addEventListener('click', () => {
+      const b = scene.querySelector<HTMLElement>('.hr-card.picked');
+      if (b) give(b);
+    });
+    tabs.forEach((b) =>
+      b.addEventListener('click', () => {
+        showTab(b.dataset.tab!);
+        answersBox.scrollTop = 0;
+      }),
+    );
     silentBtn.addEventListener('click', (e) => !doubled(e) && answer({ kind: 'silent' }));
     nextBtn.addEventListener('click', (e) => !doubled(e) && (ses.done ? showVote() : renderClaim()));
 
@@ -207,9 +259,26 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
           <h2>${esc(t('vote.title'))}</h2>
           <div class="seats">${seats}</div>
           <h3 class="vote-result ${v.kept ? 'kept' : 'lifted'}">${esc(v.kept ? t('vote.kept', { against: v.against, for: v.for }) : t('vote.lifted', { against: v.against, for: v.for }))}</h3>
-          <div class="vote-lines">${v.lines.map((l) => `<div class="vl"><span>${esc(l.reason)}</span><b class="${l.votes < 0 ? 'neg' : ''}">${l.votes > 0 && l !== v.lines[0] ? '+' : ''}${String(l.votes).replace('-', '−')}</b></div>`).join('')}</div>
+          <h4 class="vote-top">${esc(t('vote.top'))}</h4>
+          <div class="vote-lines" data-fit></div>
+          <button type="button" class="btn btn-small vote-all" aria-expanded="false"></button>
           <button class="btn btn-big vote-continue">${esc(t('vote.continue'))}</button>
         </div>`;
+      // Kõigepealt kolm suurimat mõjutajat, terve arvestus nupu taga.
+      const card = $('.hr-vote');
+      const allBtn = $<HTMLButtonElement>('.vote-all');
+      const list = (all: boolean) => {
+        const lines = all ? v.lines : voteReasons(v);
+        $('.vote-lines').innerHTML = lines.map((l) => `<div class="vl"><span>${esc(l.reason)}</span><b class="${l.votes < 0 ? 'neg' : ''}">${l.votes > 0 && l !== v.lines[0] ? '+' : ''}${String(l.votes).replace('-', '−')}</b></div>`).join('');
+        $('.vote-lines').scrollTop = 0;
+        card.classList.toggle('all', all);
+        $('.vote-top').classList.toggle('hidden', all);
+        allBtn.textContent = t(all ? 'vote.less' : 'vote.all');
+        allBtn.setAttribute('aria-expanded', String(all));
+      };
+      list(false);
+      allBtn.addEventListener('click', () => list(!card.classList.contains('all')));
+      growCard(scene, card, 0.97);
       scene.querySelector('.vote-continue')!.addEventListener('click', () => {
         scene.remove();
         s.hearingEnding = voteEnding(s, v);
@@ -333,17 +402,18 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
 
     renderCount();
     rulesCard(true, () => (ses.done ? showVote() : fresh ? renderRecord() : renderClaim()));
-    growScene(scene);
+    // Telefonis kasvab ainult hääletuse kaart: vastuste nimekiri täidab ülejäänud ruumi ja tekst ei muuda väite kaupa suurust.
+    growScene(scene, 1);
   });
 }
 
 /**
- * Telefonis: kui kuulamise või auditi sisu ei täida ekraani, on see suurem. Iga väide on uus sisu, seega mõõdetakse
+ * Telefonis: kui auditi sisu ei täida ekraani, on see suurem. Iga väide on uus sisu, seega mõõdetakse
  * iga muutuse järel uuesti. Sissejuhatuse kaart katab stseeni ja kasvab eraldi.
  */
-export function growScene(scene: HTMLElement): void {
-  const parts = () => ([...scene.children] as HTMLElement[]).filter((c) => !c.classList.contains('hr-intro'));
+export function growScene(scene: HTMLElement, max = 1.3): void {
+  const parts = () => ([...scene.children] as HTMLElement[]).filter((c) => !c.classList.contains('hr-intro') && !c.classList.contains('hr-vote'));
   // Tõendite nimekiri kerib ise: kui see juba ei mahu, ei tohi teksti suurendada.
   const fits = () => scene.scrollHeight <= scene.clientHeight && [...scene.querySelectorAll('.hr-answers')].every((a) => a.scrollHeight <= a.clientHeight + 1);
-  autoGrow(scene, parts, fits, { max: 1.3, regrow: true });
+  autoGrow(scene, parts, fits, { max, regrow: true });
 }

@@ -118,6 +118,16 @@ export function tallyVote(s: GameState, h: HearingResult): VoteTally {
   return { against, for: VOTE.seats - against, kept: against >= VOTE.majority, lines };
 }
 
+/**
+ * Hääletuse kõige suuremad mõjutajad: esmalt need, mis tulemuse suunas lugesid (võidu järel toodud, kaotuse järel
+ * kaotatud hääled), siis ülejäänud. Lähteseis ja lobitöö on igas mängus samad ega ole mängija teha: need on ainult täies arvestuses.
+ */
+export function voteReasons(v: VoteTally, n = 3): VoteLine[] {
+  const own = v.lines.filter((l) => l.key !== 'base' && l.key !== 'lobby' && l.votes);
+  const helped = (l: VoteLine) => l.votes > 0 === v.kept;
+  return own.sort((a, b) => Number(helped(b)) - Number(helped(a)) || Math.abs(b.votes) - Math.abs(a.votes)).slice(0, n);
+}
+
 /** Lõpp pärast hääletust. */
 export function voteEnding(s: GameState, v: VoteTally): string {
   if (v.kept) return s.burnout >= 80 ? 'piirang_jaab_labipolenud' : 'piirang_jaab';

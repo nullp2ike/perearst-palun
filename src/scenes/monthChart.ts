@@ -212,7 +212,8 @@ export function wireMonth(scene: HTMLElement, s: GameState): void {
   if (typeof ResizeObserver !== 'undefined') {
     const ro = new ResizeObserver(([e]) => {
       if (!plots.isConnected) return ro.disconnect();
-      measure(e.contentRect.width);
+      // Joonis muudab iseenda kõrgust: järgmises kaadris, muidu teatab Safari ResizeObserveri ringist.
+      requestAnimationFrame(() => measure(e.contentRect.width));
     });
     ro.observe(plots);
   }
