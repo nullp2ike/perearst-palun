@@ -79,6 +79,31 @@ describe('reeglid, mis jäävad käsiraamatusse kuu lõpuni', () => {
     expect(rules(29).find((r) => r.includes('silmaarsti ja nahaarsti'))).toContain('vöötohatis silma juures');
   });
 
+  it('SCORE2 reegel ütleb iga protsendi kohta, mida teha, ja patsientide õige tempel järgib seda', () => {
+    // [alates, kuni, mida teha]: alla 5%, 5–9%, 10% või üle
+    const bands = (rule: string): [number, number, string][] => {
+      const parts = rule.split(/(?:Alla|Below) (\d+)% → |(\d+)–(\d+)% → |(\d+)% (?:või üle|or more) → /);
+      return [1, 2, 3].map((i) => {
+        const [below, from, to, above, text] = parts.slice(i * 5 - 4, i * 5 + 1);
+        return below ? [0, +below - 1, text] : from ? [+from, +to, text] : [+above, 100, text];
+      });
+    };
+    for (const [dict, no, yes] of [[et, 'KEELDU', 'KINNITA'], [en, 'REFUSE', 'APPROVE']] as const) {
+      const [low, middle, high] = bands((dict as Record<string, string>)['d7.rules.5']);
+      expect([low[0], middle[0], high[0], high[1]]).toEqual([0, low[1] + 1, middle[1] + 1, 100]);
+      expect([low, middle, high].map((b) => [b[2].includes(no), b[2].includes(yes)])).toEqual([[true, false], [true, true], [false, true]]);
+    }
+    const scored = cases.flatMap(({ c }) => (c.digilugu ?? []).flatMap((e) => {
+      const m = e.text.match(/SCORE2.*?(\d+)%/);
+      return m ? [{ c, risk: +m[1] }] : [];
+    }));
+    expect(scored.length).toBeGreaterThanOrEqual(2);
+    for (const { c, risk } of scored) {
+      const text = bands(et['d7.rules.5']).find(([a, b]) => risk >= a && risk <= b)![2];
+      expect(c.correct.some((s) => text.includes(STAMP_LABEL[s])), c.id).toBe(true);
+    }
+  });
+
   it('eriarsti juurde saadetav uuring ei näi uuringufondi uuringuna', () => {
     for (const id of ['d17-koit', 'd21-uno']) expect(referralKind(cases.find(({ c }) => c.id === id)!.c)).toBe('eriarst');
     expect(rules(21).filter((r) => /unearsti juurde|gastroenteroloogile/.test(r))).toHaveLength(2);

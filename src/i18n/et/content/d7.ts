@@ -163,6 +163,6 @@ export const d7 = {
   'd7.meeli.reply.keeldu': 'Kolm protsenti? Nii vähe pole mul ammu midagi olnud. Lähen kõndima.',
   'd7.meeli.reply.kinnita': 'Aitäh! Nüüd on meil abikaasa sõbraga, millest rääkida.',
   'd7.meeli.digilugu.0': 'Tervisekontroll (52 a): vererõhk 122/76, ei suitseta, üldkolesterool 5,6 mmol/l. SCORE2: südamehaiguse risk 10 aasta jooksul 3%',
-  'd7.rules.5': 'Tervisekontroll 50–65-aastasele: digiloos on SCORE2, südamehaiguse risk 10 aasta jooksul. Alla 5% → kolesteroolirohtu ei anta: KEELDU. 10% või üle → ravi: KINNITA.',
+  'd7.rules.5': 'Tervisekontroll 50–65-aastasele: digiloos on SCORE2, südamehaiguse risk 10 aasta jooksul. Alla 5% → kolesteroolirohtu ei anta: KEELDU. 5–9% → kõigepealt liikumine, toit ja suitsetamisest loobumine: KEELDU; kui digiloo järgi sellest ei piisanud → KINNITA. 10% või üle → ravi: KINNITA.',
   'd7.rules.6': 'Õde Maie märkmed PADIs: palavik üle 3 päeva, köha üle nädala või räginad kopsus → KUTSU VASTUVÕTULE. Muidu → KINNITA: õe läbivaatusest piisab.',
 };

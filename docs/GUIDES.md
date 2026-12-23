@@ -21,7 +21,7 @@ Links to individual guides may change when a guide is updated (the number in the
 | Tick bite with a red ring | Rita (day 20 message with a photo, APPROVE without a blood test) |
 | Migraine or a dangerous headache | Moonika (day 10, REFUSE the scan), Enno (day 18 message, AMBULANCE) |
 | Swollen joints | Alar (day 18, AMBULANCE: one hot joint with fever), Aita (day 26 message, E-CONSULT) |
-| Health check at 40–65 | Meeli (day 7 message, SCORE2 3%, REFUSE), Ülar (day 10 message, SCORE2 17%, APPROVE) |
+| Health check at 40–65 | Meeli (day 7 message, SCORE2 3%, REFUSE), Ülar (day 10 message, SCORE2 17%, APPROVE). The day 7 rule covers every score: at 5–9% the guide says lifestyle first, then consider a statin; no patient has such a score yet |
 | Irregular heartbeat (atrial fibrillation) | Leili (day 12, ECG and 3 risk points, APPROVE), Ahti (day 16 message, normal ECG, REFUSE) |
 | Heart failure | Õnne (day 23, REFERRAL for NT-proBNP), Ervin (day 23 message, 4 kg in two days, AMBULANCE) |
 | Sleep apnoea | Koit (day 17, wants sleeping pills, REFERRAL for a sleep study) |

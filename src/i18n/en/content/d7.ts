@@ -164,6 +164,6 @@ export const d7: Record<keyof typeof source, string> = {
   'd7.meeli.reply.keeldu': 'Three per cent? I haven’t scored that low in years. I’m off for a walk.',
   'd7.meeli.reply.kinnita': 'Thank you! Now my husband’s friend and I have something to talk about.',
   'd7.meeli.digilugu.0': 'Health check (age 52): blood pressure 122/76, non-smoker, total cholesterol 5.6 mmol/L. SCORE2: 10-year risk of heart disease 3%',
-  'd7.rules.5': 'Health check at 50–65: the health record shows SCORE2, the 10-year risk of heart disease. Below 5% → no cholesterol tablets: REFUSE. 10% or more → treatment: APPROVE.',
+  'd7.rules.5': 'Health check at 50–65: the health record shows SCORE2, the 10-year risk of heart disease. Below 5% → no cholesterol tablets: REFUSE. 5–9% → exercise, diet and giving up smoking come first: REFUSE; if the health record shows that wasn’t enough → APPROVE. 10% or more → treatment: APPROVE.',
   'd7.rules.6': 'Nurse Maie’s records in PADI: fever for more than 3 days, a cough for more than a week, or crackles in the lungs → BOOK VISIT. Otherwise → APPROVE: the nurse’s examination is enough.',
 };
