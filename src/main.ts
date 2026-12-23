@@ -18,6 +18,7 @@ import { HEARING_DAY } from './rules/hearing';
 import { clearSave, clearSnapshots, load, newGame, randomSeed, restoreSnapshot, save, saveSnapshot, snapshotDays, type GameState } from './state/gameState';
 import { hasChosenLocale, localeTag, t } from './i18n';
 import { runLanguagePick } from './scenes/language';
+import { readTesterLink } from './debug/access';
 import type { DebugStart } from './debug/types';
 import { dayCall, setTestCalls } from './debug/testCall';
 import { dayStyle, initAudio, music, sfx } from './audio';
@@ -257,6 +258,7 @@ async function fontsReady(): Promise<void> {
 async function main() {
   await fontsReady();
   const params = new URLSearchParams(location.search);
+  readTesterLink();
   if (params.has('kuulamine')) await previewHearing();
   if (params.has('audit')) await previewAudit();
   const day = Number(params.get('paev'));

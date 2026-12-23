@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { runTitle } from '../../src/scenes/title';
 import { recordEnding } from '../../src/collection';
+import { readTesterLink } from '../../src/debug/access';
 import { doctorInfo, DOCTORS, DOCTOR_LOOKS, doctorLook } from '../../src/content/doctor';
 
 const click = (root: HTMLElement, sel: string) => root.querySelector<HTMLButtonElement>(sel)!.dispatchEvent(new MouseEvent('click', { detail: 1 }));
@@ -106,5 +107,28 @@ describe('tiitli sätted ja keel', () => {
     expect(box.querySelector<HTMLElement>('.snd-t')!.dataset.k).toBe('text');
     click(root, '.snd-close');
     expect(root.querySelector('.sound-modal')).toBeNull();
+  });
+});
+
+describe('testija valikud', () => {
+  const visit = (query = '') => {
+    history.replaceState(null, '', `/perearst-palun/${query}`);
+    readTesterLink();
+    document.body.innerHTML = '<div id="stage"></div>';
+    const root = document.getElementById('stage')!;
+    void runTitle(root, false);
+    return !!root.querySelector('.debug-panel');
+  };
+  beforeEach(() => localStorage.clear());
+
+  it('mängija neid ei näe; `?testija` näitab ja jääb meelde, `?testija=0` peidab', () => {
+    expect(visit()).toBe(false);
+    expect(visit('?paev=3')).toBe(false);
+    expect(visit('?testija')).toBe(true);
+    // Aadressiribalt kopeeritud link ei ava valikuid sõbrale.
+    expect(location.search).toBe('');
+    expect(visit()).toBe(true);
+    expect(visit('?testija=0')).toBe(false);
+    expect(visit()).toBe(false);
   });
 });

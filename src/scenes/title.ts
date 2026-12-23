@@ -13,6 +13,7 @@ import { el, esc, fmtMoney, growCard, modal } from '../ui';
 import { t } from '../i18n';
 import { languageButton } from './language';
 import { monthHtml, wireMonth } from './monthChart';
+import { testerMode } from '../debug/access';
 import type { DebugStart } from '../debug/types';
 import { doctorInfo, DOCTORS } from '../content/doctor';
 import type { DoctorId } from '../rules/doctors';
@@ -45,7 +46,7 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
             <div class="lang-slot"></div>
           </div>
           <p class="muted small">${esc(t('title.disclaimer'))}</p>
-          <details class="debug-panel"><summary>${esc(t('debug.title'))}</summary><div class="debug-body muted small">${esc(t('debug.loading'))}</div></details>
+          ${testerMode() ? `<details class="debug-panel"><summary>${esc(t('debug.title'))}</summary><div class="debug-body muted small">${esc(t('debug.loading'))}</div></details>` : ''}
         </div>
       </div>`);
     root.appendChild(scene);
@@ -125,9 +126,9 @@ export function runTitle(root: HTMLElement, hasSave: boolean): Promise<NewGame |
       });
       m.box.querySelector('.btn-cancel-new')!.addEventListener('click', m.close);
     });
-    // Testija valikud: simulaator ja lipuloend laaditakse alles paneeli avamisel (mängija jaoks ei lae midagi lisaks).
-    const dbg = scene.querySelector<HTMLDetailsElement>('.debug-panel')!;
-    dbg.addEventListener('toggle', async () => {
+    // Testija valikud (ainult `?testija` lingiga, debug/access.ts): simulaator ja lipuloend laaditakse alles paneeli avamisel (mängija jaoks ei lae midagi lisaks).
+    const dbg = scene.querySelector<HTMLDetailsElement>('.debug-panel');
+    dbg?.addEventListener('toggle', async () => {
       if (!dbg.open || dbg.dataset.ready) return;
       dbg.dataset.ready = '1';
       const { renderDebugPanel } = await import('../debug/panel');

@@ -394,9 +394,16 @@ async function* walkStart(page: Page): AsyncGenerator<string> {
   await page.waitForSelector('.lang-modal .lang-pick');
   yield 'tiitel: keele valik';
   await closeModal(page);
+  // Testija link: valikud on tiitlil näha ainult siis (debug/access.ts); pärast jälle mängija vaade.
+  const home = page.url();
+  await page.goto(`${home}?testija`);
+  await page.waitForSelector('.scene.title .debug-panel');
+  yield 'tiitel: testija lingiga';
   await click(page, '.debug-panel summary');
   await page.waitForSelector('.debug-body select');
   yield 'tiitel: testija valikud';
+  await page.goto(`${home}?testija=0`);
+  await page.waitForSelector('.scene.title');
 
   // Lõppude kogu: kõik saatused avatud (pikimad tekstid), kaks lõppu veel lukus.
   const collection = { endings: COLLECTIBLE_ENDINGS.slice(2), fates: FATES.flatMap((f) => f.outcomes.map((o) => fateKey(f, o))) };
