@@ -6,7 +6,7 @@ import { RETURNS } from '../src/content/returns';
 import type { PatientCase } from '../src/content/types';
 import { allCases } from '../src/rules/alternates';
 import { CLAIMS } from '../src/content/hearing';
-import { EVIDENCE } from '../src/content/hearing/evidence';
+import { EVIDENCE, proofLines } from '../src/content/hearing/evidence';
 import { hearingOutlook } from '../src/rules/forecast';
 import { todaysCoffee } from '../src/rules/maie';
 import { acuteReason, isAcute, rebookedCases } from '../src/rules/reschedule';
@@ -70,13 +70,13 @@ describe('kirja peale kutsutud patsient', () => {
   it('sama paberit ei saa kaks korda tõendiks kopeerida', () => {
     const { s, ses } = letter();
     const paper = ses.current!.documents.find((d) => d.evidence)!;
-    ses.collectEvidence(paper.title, paper.evidenceId);
+    ses.collectEvidence(paper.title, paper.evidenceId!, 1);
     ses.decide('vastuvott');
     const next = new DaySession(s, dayNo(7));
     next.queue.unshift(...next.queue.splice(next.queue.findIndex((p) => p.id === 'd6-tiiu'), 1));
     const again = next.next()!.patient.documents.find((d) => d.evidence)!;
     expect(next.hasEvidence(again.evidenceId)).toBe(true);
-    next.collectEvidence(again.title, again.evidenceId);
+    next.collectEvidence(again.title, again.evidenceId!, 1);
     expect(s.evidence).toBe(1);
     expect(everyone.flatMap(([, c]) => c.documents.filter((d) => d.evidence && !d.evidenceId).map(() => c.id))).toEqual([]);
   });
@@ -146,6 +146,12 @@ describe('kopeeritud paber', () => {
       const item = EVIDENCE.find((e) => e.from === `toend:${d.evidenceId}`);
       expect(item, `${c.id}: ${d.title}`).toBeDefined();
       expect(CLAIMS.some((x) => x.refutedBy.includes(item!.id)), item!.id).toBe(true);
+      // Mängija joonib alla rea: õigeid ja valesid ridu peab olema mõlemaid ja väide peab olema kirjas.
+      const lines = proofLines(d);
+      expect(item!.proof?.claim, item!.id).toBeTruthy();
+      expect(lines.length, item!.id).toBeGreaterThan(0);
+      expect(lines.length, item!.id).toBeLessThan(d.fields.length);
+      expect(lines.every((i) => d.fields[i]), item!.id).toBe(true);
     }
   });
 });

@@ -3,13 +3,13 @@ import type { Claim } from '../content/hearing';
 import { EVIDENCE, WITNESSES } from '../content/hearing/evidence';
 import type { ResistanceAction } from '../content/types';
 import { HearingSession, type Answer } from './hearing';
-import { tallyVote, VOTE, VOTE_FLAGS, type VoteTally } from './vote';
+import { tallyVote, VOTE, VOTE_FLAGS, weakVotes, type VoteTally } from './vote';
 
 /**
  * Jagab tunnistajad väidete vahel nii, et hääli tuleks kõige rohkem: iga tunnistaja räägib ühe korra, nii et
  * mitmele väitele sobiv tunnistaja läheb sinna, kus kaalul on rohkem. Tagastab väite id → tunnistaja id.
  */
-function assignWitnesses(claims: Claim[], witnesses: string[]): Map<string, string> {
+function assignWitnesses(claims: Claim[], witnesses: string[], gain: (c: Claim) => number): Map<string, string> {
   let best = new Map<string, string>();
   let bestSum = 0;
   const plan = new Map<string, string>();
@@ -22,7 +22,7 @@ function assignWitnesses(claims: Claim[], witnesses: string[]): Map<string, stri
     for (const c of claims) {
       if (plan.has(c.id) || !c.witnesses.includes(witnesses[i])) continue;
       plan.set(c.id, witnesses[i]);
-      walk(i + 1, sum + c.swing);
+      walk(i + 1, sum + gain(c));
       plan.delete(c.id);
     }
     walk(i + 1, sum);
@@ -32,17 +32,21 @@ function assignWitnesses(claims: Claim[], witnesses: string[]): Map<string, stri
 }
 
 /**
- * Parim vastus praegusele väitele: õige tõend (seda saab kasutada korduvalt), muidu tunnistaja, kui teda pole
- * mõne hilisema väite juures rohkem vaja, muidu vaikus.
+ * Parim vastus praegusele väitele: tugev tõend (seda saab kasutada korduvalt), muidu tunnistaja, kui teda pole
+ * mõne hilisema väite juures rohkem vaja, muidu nõrk tõend, muidu vaikus.
  */
 export function bestAnswer(ses: HearingSession): Answer {
   const c = ses.current!;
-  const hasEvidence = (x: Claim) => ses.evidence.find((e) => x.refutedBy.includes(e.id));
-  const ev = hasEvidence(c);
-  if (ev) return { kind: 'evidence', id: ev.id };
-  const open = ses.claims.slice(ses.claims.indexOf(c)).filter((x) => !hasEvidence(x));
-  const wit = assignWitnesses(open, ses.availableWitnesses().map((w) => w.id)).get(c.id);
-  return wit ? { kind: 'witness', id: wit } : { kind: 'silent' };
+  const find = (x: Claim, weak: boolean) => ses.evidence.find((e) => ses.weak.has(e.id) === weak && x.refutedBy.includes(e.id));
+  const strong = find(c, false);
+  if (strong) return { kind: 'evidence', id: strong.id };
+  // Tunnistaja annab juurde ainult selle, mida nõrk tõend ei anna.
+  const gain = (x: Claim) => x.swing - (find(x, true) ? weakVotes(x.swing) : 0);
+  const open = ses.claims.slice(ses.claims.indexOf(c)).filter((x) => !find(x, false));
+  const wit = assignWitnesses(open, ses.availableWitnesses().map((w) => w.id), gain).get(c.id);
+  if (wit) return { kind: 'witness', id: wit };
+  const weak = find(c, true);
+  return weak ? { kind: 'evidence', id: weak.id } : { kind: 'silent' };
 }
 
 /**

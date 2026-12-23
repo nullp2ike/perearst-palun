@@ -83,6 +83,8 @@ export interface Document {
   evidence?: boolean; // saab kopeerida tõendite kausta
   /** Tõendi id kuulamise jaoks (vt content/hearing/evidence.ts); kopeerimine seab lipu `toend:<id>`. */
   evidenceId?: string;
+  /** Read, mis MegaKliiniku väite ümber lükkavad, kui need on sellel paberil teised kui tõendi enda `proof.lines`. */
+  proof?: number[];
   photo?: Look; // ID-kaardi pilt
   /** Õde Maie on need uuringud juba teinud ja näidud on sellel paberil: arst ei pea neid kordama. */
   readings?: Tool[];

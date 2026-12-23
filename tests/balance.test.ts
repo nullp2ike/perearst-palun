@@ -176,6 +176,10 @@ describe('Riigikogu hääletus', () => {
     expect(won).toBeLessThan(40);
   });
 
+  it('kopeeritud paberid, millel on alla joonitud vale rida, ei võida üksi', () => {
+    expect(failing((seed) => !simulateHearing(play('perfect, careful (30', seed, { evidence: true, proof: () => false }).hearingState, 'best').vote.kept)).toEqual([]);
+  });
+
   it('õhtud kuulamisele ilma tõendeid kopeerimata võidavad', () => {
     expect(failing((seed) => simulateHearing(play('perfect, activist', seed, { evidence: false }).hearingState, 'best').vote.kept)).toEqual([]);
   });

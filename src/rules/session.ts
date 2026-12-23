@@ -1,4 +1,5 @@
 // Ühe tööpäeva reeglid ilma kasutajaliideseta. Laud (scenes/desk.ts) ja simulaator (src/sim) kasutavad mõlemad seda.
+import { proofLines, weakFlag } from '../content/hearing/evidence';
 import { freeWarnings, perksOf, type Perks } from './doctors';
 import { sumOf } from './investments';
 import { BOND, bondLevel, isCold, nudgeBond } from './family';
@@ -950,22 +951,29 @@ export class DaySession {
     return g.remark;
   }
 
-  /** Sama tõend (sama `evidenceId`, nt mitu MegaÄpi väljatrükki) läheb kausta üks kord. */
   /** Ta jäi eelmisel tööpäeval ootama (mitte: arst kutsus ta ise kirja peale siia). */
   leftWaiting(p: PatientCase): boolean {
     const w = this.waiting.get(p.id);
     return !!w && !w.invited;
   }
 
+  /** Sama tõend (sama `evidenceId`, nt mitu MegaÄpi väljatrükki) läheb kausta üks kord. */
   hasEvidence(evidenceId?: string): boolean {
     return !!evidenceId && this.s.flags.includes(`toend:${evidenceId}`);
   }
 
-  collectEvidence(title: string, evidenceId?: string): void {
+  /**
+   * Kopeerib paberi tõendite kausta; `line` on rida, mille mängija alla joonis. Vale rida teeb tõendi nõrgaks. Mängija
+   * saab seda teada alles õhtul: laual oleks see vihje patsiendi paberite kohta.
+   */
+  collectEvidence(title: string, evidenceId: string, line: number): void {
     if (this.hasEvidence(evidenceId)) return;
-    applyEffects(this.s, { evidence: 1, flag: evidenceId ? `toend:${evidenceId}` : undefined });
+    const doc = this.current?.documents.find((d) => d.evidenceId === evidenceId) ?? { evidenceId };
+    const weak = !proofLines(doc).includes(line);
+    applyEffects(this.s, { evidence: 1, flag: `toend:${evidenceId}` });
+    if (weak) applyEffects(this.s, { flag: weakFlag(evidenceId) });
     this.spend(COST.evidence);
-    this.result.log.push(t('desk.evidenceLog', { title }));
+    this.result.log.push(t(weak ? 'desk.evidenceLog.weak' : 'desk.evidenceLog.strong', { title }));
   }
 
   /** Arst saab ise helistada, kui telefon ei helise ja tööpäev käib. */

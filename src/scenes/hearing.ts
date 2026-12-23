@@ -151,7 +151,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       scene.classList.toggle('answered', lock);
       evBox.innerHTML = ses.evidence.length
         ? ses.evidence
-            .map((e) => `<button class="hr-card" data-ev="${e.id}" ${lock || tried.has(e.id) ? 'disabled' : ''}><b>📄 ${esc(e.title)}</b><small>${esc(e.desc)}</small></button>`)
+            .map((e) => `<button class="hr-card" data-ev="${e.id}" ${lock || tried.has(e.id) ? 'disabled' : ''}><b>📄 ${esc(e.title)}</b>${ses.weak.has(e.id) ? `<em class="hr-weak">${esc(t('hearing.weak'))}</em>` : ''}<small>${esc(e.desc)}</small></button>`)
             .join('')
         : `<p class="muted">${esc(t('hearing.noEvidence'))}</p>`;
       const wits = ses.availableWitnesses();

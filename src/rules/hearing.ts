@@ -1,5 +1,5 @@
 import { CLAIMS, type Claim } from '../content/hearing';
-import { EVIDENCE, WITNESSES, type EvidenceItem, type Witness } from '../content/hearing/evidence';
+import { EVIDENCE, weakFlag, WITNESSES, type EvidenceItem, type Witness } from '../content/hearing/evidence';
 import type { GameState } from '../state/gameState';
 
 /** Kuulamine ja hääletus on kampaania lõpus, pärast viimast päeva (eelvaade: `?kuulamine`). */
@@ -14,6 +14,8 @@ export interface ClaimOutcome {
   claim: Claim;
   answer: Answer;
   outcome: Outcome;
+  /** Ümber lükatud nõrga tõendiga (alla on joonitud vale rida): loeb umbes poole vähem. */
+  weak?: boolean;
 }
 
 export interface HearingResult {
@@ -44,6 +46,8 @@ export function heldWitnesses(s: GameState): Witness[] {
 export class HearingSession {
   readonly claims: Claim[];
   readonly evidence: EvidenceItem[];
+  /** Nõrkade tõendite id-d. */
+  readonly weak: Set<string>;
   private readonly witnesses: Witness[];
   private readonly used = new Set<string>();
   private readonly outcomes: ClaimOutcome[] = [];
@@ -56,6 +60,7 @@ export class HearingSession {
   constructor(s: GameState) {
     this.claims = claimsFor(s);
     this.evidence = heldEvidence(s);
+    this.weak = new Set(this.evidence.filter((e) => s.flags.includes(weakFlag(e.id))).map((e) => e.id));
     this.witnesses = heldWitnesses(s);
     // Pooleli kuulamine (leht laaditi uuesti): antud vastused jäävad kehtima.
     try {
@@ -99,7 +104,8 @@ export class HearingSession {
       this.used.add(answer.id); // tunnistaja räägib ühe korra, ka siis, kui ta ei aita
       outcome = claim.witnesses.includes(answer.id) ? 'refuted' : 'wrong';
     }
-    const res = { claim, answer, outcome };
+    const res: ClaimOutcome = { claim, answer, outcome };
+    if (outcome === 'refuted' && answer.kind === 'evidence' && this.weak.has(answer.id)) res.weak = true;
     if (outcome === 'wrong') {
       this.wrong++;
       if (answer.kind === 'witness') this.wrongWitness++;

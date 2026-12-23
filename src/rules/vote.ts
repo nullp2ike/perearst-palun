@@ -44,6 +44,9 @@ export const VOTE = {
   preventionMax: 2,
 };
 
+/** Nii palju on väites vastust väärt nõrk tõend: pool, alla ümardatud. */
+export const weakVotes = (swing: number) => Math.floor(swing / 2);
+
 /** Hääletuse read, mis tulevad praksise aruandest (esimees loeb need ette enne esimest väidet). */
 export const RECORD_KEYS = ['list', 'accuracy', 'emergencies', 'prevention', 'audit'] as const;
 
@@ -97,7 +100,8 @@ export function tallyVote(s: GameState, h: HearingResult): VoteTally {
   ];
   for (const o of h.outcomes) {
     const costs = o.claim.attack || o.claim.counter;
-    if (!costs && o.outcome === 'refuted') lines.push({ key: `claim:${o.claim.id}`, reason: t('vote.claim', { label: o.claim.label }), votes: o.claim.swing });
+    if (!costs && o.outcome === 'refuted') lines.push({ key: `claim:${o.claim.id}`, reason: t(o.weak ? 'vote.claimWeak' : 'vote.claim', { label: o.claim.label }), votes: o.weak ? weakVotes(o.claim.swing) : o.claim.swing });
+    if (costs && o.weak) lines.push({ key: `held:${o.claim.id}`, reason: t('vote.heldWeak', { label: o.claim.label }), votes: weakVotes(o.claim.swing) - o.claim.swing });
     if (costs && o.outcome !== 'refuted') {
       const kind = o.claim.counter ? 'counter' : 'attack';
       lines.push({ key: `${kind}:${o.claim.id}`, reason: t(o.claim.counter ? 'vote.counterLost' : 'vote.attackLost', { label: o.claim.label }), votes: -o.claim.swing });

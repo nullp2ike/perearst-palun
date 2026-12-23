@@ -60,7 +60,7 @@ export const day14: DayContent = {
       ],
       documents: [
         idCard({ name: 'Liis Kuusemaa', sex: 'N', born: '1995-10-21', expires: '15.05.2030', photo: photoOf(LIIS) }),
-        { kind: 'kliinik', title: t('d14.liis.documents.1.title'), fields: [{ label: t('d14.liis.documents.1.fields.0.label'), value: t('d14.liis.documents.1.fields.0.value') }, { label: t('d14.liis.documents.1.fields.1.label'), value: t('d14.liis.documents.1.fields.1.value'), fact: 'app.dx' }, { label: t('d14.liis.documents.1.fields.2.label'), value: t('d14.liis.documents.1.fields.2.value') }, { label: t('d14.liis.documents.1.fields.3.label'), value: t('d14.liis.documents.1.fields.3.value') }], evidence: true, evidenceId: 'megaapp' },
+        { kind: 'kliinik', title: t('d14.liis.documents.1.title'), fields: [{ label: t('d14.liis.documents.1.fields.0.label'), value: t('d14.liis.documents.1.fields.0.value') }, { label: t('d14.liis.documents.1.fields.1.label'), value: t('d14.liis.documents.1.fields.1.value'), fact: 'app.dx' }, { label: t('d14.liis.documents.1.fields.2.label'), value: t('d14.liis.documents.1.fields.2.value') }, { label: t('d14.liis.documents.1.fields.3.label'), value: t('d14.liis.documents.1.fields.3.value') }], evidence: true, evidenceId: 'megaapp', proof: [1, 3] },
       ],
       exam: {
         vererohk: { result: t('d14.liis.exam.vererohk.result') },
@@ -89,7 +89,7 @@ export const day14: DayContent = {
       documents: [
         idCard({ name: 'Urmo Kask', sex: 'M', born: '1968-02-28', expires: '01.12.2029', photo: photoOf(URMO) }),
         sickNote('Urmo Kask', t('d14.urmo.documents.1.reason'), 3),
-        { kind: 'kliinik', title: t('d14.urmo.documents.2.title'), fields: [{ label: t('d14.urmo.documents.2.fields.0.label'), value: t('d14.urmo.documents.2.fields.0.value') }, { label: t('d14.urmo.documents.2.fields.1.label'), value: t('d14.urmo.documents.2.fields.1.value'), fact: 'app.dx' }, { label: t('d14.urmo.documents.2.fields.2.label'), value: t('d14.urmo.documents.2.fields.2.value') }, { label: t('d14.urmo.documents.2.fields.3.label'), value: t('d14.urmo.documents.2.fields.3.value') }], evidence: true, evidenceId: 'megaapp' },
+        { kind: 'kliinik', title: t('d14.urmo.documents.2.title'), fields: [{ label: t('d14.urmo.documents.2.fields.0.label'), value: t('d14.urmo.documents.2.fields.0.value') }, { label: t('d14.urmo.documents.2.fields.1.label'), value: t('d14.urmo.documents.2.fields.1.value'), fact: 'app.dx' }, { label: t('d14.urmo.documents.2.fields.2.label'), value: t('d14.urmo.documents.2.fields.2.value') }, { label: t('d14.urmo.documents.2.fields.3.label'), value: t('d14.urmo.documents.2.fields.3.value') }], evidence: true, evidenceId: 'megaapp', proof: [1, 3] },
       ],
       exam: {
         kraadiklaas: { result: t('d14.urmo.exam.kraadiklaas.result'), fact: 'exam.temp' },
@@ -184,7 +184,7 @@ export const day14: DayContent = {
       ],
       documents: [
         idCard({ name: 'Ahto Põldma', sex: 'M', born: '1960-09-13', expires: '26.02.2028', photo: photoOf(AHTO) }),
-        { kind: 'kliinik', title: t('d14.ahto.documents.1.title'), fields: [{ label: t('d14.ahto.documents.1.fields.0.label'), value: t('d14.ahto.documents.1.fields.0.value') }, { label: t('d14.ahto.documents.1.fields.1.label'), value: t('d14.ahto.documents.1.fields.1.value'), fact: 'app.dx' }, { label: t('d14.ahto.documents.1.fields.2.label'), value: t('d14.ahto.documents.1.fields.2.value') }, { label: t('d14.ahto.documents.1.fields.3.label'), value: t('d14.ahto.documents.1.fields.3.value') }], evidence: true, evidenceId: 'megaapp' },
+        { kind: 'kliinik', title: t('d14.ahto.documents.1.title'), fields: [{ label: t('d14.ahto.documents.1.fields.0.label'), value: t('d14.ahto.documents.1.fields.0.value') }, { label: t('d14.ahto.documents.1.fields.1.label'), value: t('d14.ahto.documents.1.fields.1.value'), fact: 'app.dx' }, { label: t('d14.ahto.documents.1.fields.2.label'), value: t('d14.ahto.documents.1.fields.2.value') }, { label: t('d14.ahto.documents.1.fields.3.label'), value: t('d14.ahto.documents.1.fields.3.value') }], evidence: true, evidenceId: 'megaapp', proof: [1, 3] },
       ],
       exam: {
         vererohk: { result: t('d14.ahto.exam.vererohk.result') },
@@ -215,7 +215,7 @@ export const day14: DayContent = {
       documents: [
         idCard({ name: 'Grete Allik', sex: 'N', born: '2000-12-01', expires: '19.01.2031', photo: photoOf(GRETE) }),
         sickNote('Grete Allik', t('d14.grete.documents.1.reason'), 30),
-        { kind: 'kliinik', title: t('d14.grete.documents.2.title'), fields: [{ label: t('d14.grete.documents.2.fields.0.label'), value: t('d14.grete.documents.2.fields.0.value') }, { label: t('d14.grete.documents.2.fields.1.label'), value: t('d14.grete.documents.2.fields.1.value'), fact: 'app.dx' }, { label: t('d14.grete.documents.2.fields.2.label'), value: t('d14.grete.documents.2.fields.2.value') }, { label: t('d14.grete.documents.2.fields.3.label'), value: t('d14.grete.documents.2.fields.3.value') }], evidence: true, evidenceId: 'megaapp' },
+        { kind: 'kliinik', title: t('d14.grete.documents.2.title'), fields: [{ label: t('d14.grete.documents.2.fields.0.label'), value: t('d14.grete.documents.2.fields.0.value') }, { label: t('d14.grete.documents.2.fields.1.label'), value: t('d14.grete.documents.2.fields.1.value'), fact: 'app.dx' }, { label: t('d14.grete.documents.2.fields.2.label'), value: t('d14.grete.documents.2.fields.2.value') }, { label: t('d14.grete.documents.2.fields.3.label'), value: t('d14.grete.documents.2.fields.3.value') }], evidence: true, evidenceId: 'megaapp', proof: [1, 3] },
       ],
       exam: {
         kraadiklaas: { result: t('d14.grete.exam.kraadiklaas.result'), fact: 'exam.temp' },

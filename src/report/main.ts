@@ -49,7 +49,7 @@ import { BOND_START, TRUST_START } from '../state/gameState';
 import { isUnclear, CLOCK_SPEED, COST, COUNSEL_FEE, OUT_CALL, DAY_LENGTH, OVER_FUND_SHARE, UNSEEN_PENALTY, WALK_IN_FROM_DAY } from '../rules/session';
 import { newGame } from '../state/gameState';
 import { CLAIMS, speaker } from '../content/hearing';
-import { EVIDENCE, PATIENTS_NEEDED, WITNESSES } from '../content/hearing/evidence';
+import { EVIDENCE, PATIENTS_NEEDED, proofLines, WITNESSES } from '../content/hearing/evidence';
 import { HEARING_DAY } from '../rules/hearing';
 import { VOTE } from '../rules/vote';
 import { countsAtHearing, forecastVote, HEARING_CHECKPOINTS, HEARING_FAR } from '../rules/forecast';
@@ -376,6 +376,11 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
     }).join('') +
     '</tbody>';
   labelCells($('hearTable'));
+  /** Read, mis väite ümber lükkavad (kõigi patsientide paberitelt, kes selle tõendi toovad). */
+  const keyLines = (from: string) => {
+    const docs = DAYS.flatMap((d) => allCases(d)).flatMap((c) => c.documents).filter((d) => d.evidence && `toend:${d.evidenceId}` === from);
+    return [...new Set(docs.flatMap((d) => proofLines(d).map((i) => `${d.fields[i].label}: ${d.fields[i].value}`)))].join(' / ');
+  };
   // Mitu häält annaks veatu kuulamine valitud päevade järel kahe näidismängija seisu peal.
   const POLL_DAYS = [1, 5, 10, 15, 20, 25, DAYS.length];
   const POLL_PLAYERS: [string, string][] = [['Flawless, no evening actions', 'perfect, careful (30'], ['Flawless, every evening action', 'perfect, activist']];
@@ -384,12 +389,13 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
     return POLL_DAYS.map((d) => `day ${d}: ${forecastVote(simulate(st, 1, { days: d - 1, audits: false }).state).against}`).join(' · ');
   };
   $('voteMech').innerHTML = [
-    ['Evidence (each document goes into the folder once)', EVIDENCE.map((e) => [e.title, `from ${e.from}`] as [string, string])],
+    ['Evidence (each document goes into the folder once)', EVIDENCE.map((e) => [e.title, `from ${e.from}${e.proof ? `. MegaKliinik claims: „${e.proof.claim}" Key line: ${keyLines(e.from)}` : ''}`] as [string, string])],
     ['Witnesses (once each)', WITNESSES.map((w) => [w.name, w.need ? `${PATIENTS_NEEDED}+ patients with a good fate (not Mia); refutes the claims it is listed on with its own lines, naming the patients` : `from ${w.from}`] as [string, string])],
     [`Vote (${VOTE.seats} seats, ${VOTE.majority} keeps the restriction)`, [
       ['Starting votes to keep (party lines)', String(VOTE.baseAgainst)],
       ['MegaKliinik lobbying', `−${VOTE.lobby}, before the first claim`],
       ['MegaKliinik counter-moves', `${CLAIMS.filter((c) => c.counter).length} closing claims for everyone; −${[...new Set(CLAIMS.filter((c) => c.counter).map((c) => c.swing))].join('/')} each if not countered with evidence or a witness`],
+      ['Weak evidence', 'copied with the wrong line underlined: half of the claim\'s votes, rounded down; against a counter-move it saves only that half. The desk doesn\'t say if the line was right, the evening log does'],
       ['Wrong evidence or witness', `−${VOTE.perWrong} each`],
       ['Allies', `+${VOTE.perAlly} each, at most +${VOTE.allyMax}`],
       ['Evidence sent to the press', `+${VOTE.media}; Kertu's second article +${VOTE.media2}`],

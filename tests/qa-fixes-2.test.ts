@@ -16,9 +16,9 @@ describe('tõend kaustas ainult üks kord', () => {
     const ses = new DaySession(s, DAYS[13]);
     const ev = s.evidence;
     expect(ses.hasEvidence('megaapp')).toBe(false);
-    ses.collectEvidence('MegaApp', 'megaapp');
+    ses.collectEvidence('MegaApp', 'megaapp', 3);
     const minute = ses.minute;
-    ses.collectEvidence('MegaApp', 'megaapp');
+    ses.collectEvidence('MegaApp', 'megaapp', 3);
     expect(ses.hasEvidence('megaapp')).toBe(true);
     expect(s.evidence).toBe(ev + 1);
     expect(ses.minute).toBe(minute);

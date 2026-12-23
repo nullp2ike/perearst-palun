@@ -1,12 +1,13 @@
 // Mängu simulaator: mängib kõik päevad läbi ilma kasutajaliideseta, samade reeglitega nagu laud.
 // Kasutus: `npm run sim` (tabelid) ja tests/balance.test.ts (tasakaalu piirid).
+import { proofLines } from '../content/hearing/evidence';
 import { withDoctor, type DoctorId } from '../rules/doctors';
 import { refusalChoices, refusalReasons } from '../content/refusals';
 import { hash } from '../rules/hash';
 import { FLU_NEGATIVE } from '../content/reference';
 import { DAYS } from '../content/days';
 import { resolveFates } from '../content/fates';
-import type { Diagnosis, FollowUp, Hesitancy, PatientCase, PhoneCall, ResistanceAction, Stamp, RefusalReason } from '../content/types';
+import type { Document, Diagnosis, FollowUp, Hesitancy, PatientCase, PhoneCall, ResistanceAction, Stamp, RefusalReason } from '../content/types';
 import { checkEnding, type EveningChoice } from '../rules/economy';
 import { INVESTMENTS, investmentOffers, type InvestmentId } from '../rules/investments';
 import { promisePending } from '../rules/promises';
@@ -32,6 +33,9 @@ const TRIAGE_SEC = 4;
 export type Rng = () => number;
 
 /** Mängija käitumine. Iga otsus saab juhuarvude generaatori, et sama seemne korral tulemus korduks. */
+/** Rida, mille mängija alla joonib: esimene õige või esimene vale. */
+export const underline = (d: Document, right = true): number => d.fields.findIndex((_, i) => proofLines(d).includes(i) === right);
+
 export interface Strategy {
   name: string;
   /** Mitu reaalset sekundit kulub ühe patsiendi lugemisele (enne tegevusi). */
@@ -50,6 +54,8 @@ export interface Strategy {
   evening: (s: GameState) => EveningChoice;
   /** Kopeerib MegaKliiniku dokumendid tõendite kausta. */
   evidence?: boolean;
+  /** Kas joonib paberil alla õige rea (vaikimisi jah). */
+  proof?: (d: Document) => boolean;
   /** Millised õhtused vastupanu tegevused valida (pakkumisel olevatest). */
   /** Mida õhtul praksisele osta; `money`: säästud pärast tänast arveldust. */
   invest?: (offers: InvestmentId[], s: GameState, money: number) => InvestmentId | undefined;
@@ -205,7 +211,7 @@ function playDay(s: GameState, dayIndex: number, st: Strategy, r: Rng): DayStats
     const vo = c.hesitant && !message ? st.persuade?.(c.hesitant, r) : undefined;
     if (vo !== undefined) ses.persuade(vo);
     if (c.bribe && (st.bribes === true || (Array.isArray(st.bribes) && st.bribes.includes(c.id)))) ses.takeBribe();
-    if (st.evidence) for (const d of c.documents) if (d.evidence) ses.collectEvidence(d.title, d.evidenceId);
+    if (st.evidence) for (const d of c.documents) if (d.evidence) ses.collectEvidence(d.title, d.evidenceId!, underline(d, st.proof?.(d) ?? true));
     onEvents(ses.advance(0));
     if (!ses.current) return undefined; // arst lahkus kõne peale
     let stamp: Stamp = message && st.inbox === 'invite' ? 'vastuvott' : st.stamp(c, day.day, r);
@@ -461,6 +467,7 @@ export function sometimesRight(accuracy: number, thinkSec = 25): Strategy {
     diagnosis: (c, r) => (r() < accuracy ? c.diagnosis : 'viirus'),
     // Põhjus sõltub ainult juhtumist: eraldi juhuarv muudaks kõiki järgmisi otsuseid.
     refusal: (c, day) => (hash(`${c.id}:pohjus`) % 100 < accuracy * 100 ? rightRefusal(c) : refusalChoices(day)[hash(`${c.id}:vale`) % refusalChoices(day).length]),
+    proof: (d) => hash(`${d.evidenceId}:rida`) % 100 < accuracy * 100,
     followUp: (fus, r) => Math.floor(r() * fus.length),
     persuade: (h, r) => (r() < accuracy ? bestPersuasion(h) : Math.floor(r() * h.options.length)),
   };

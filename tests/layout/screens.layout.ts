@@ -197,10 +197,12 @@ window.__mount = async (kind, n) => {
   if (kind === 'claims') {
     // Kõik väited järjest (tingimused maas) ja kõik tõendid ning tunnistajad kaustas: kõige pikem kaartide rida.
     const { CLAIMS } = await m('/src/content/hearing/index.ts');
-    const { EVIDENCE, WITNESSES } = await m('/src/content/hearing/evidence.ts');
+    const { EVIDENCE, WITNESSES, weakFlag } = await m('/src/content/hearing/evidence.ts');
     for (const c of CLAIMS) for (const k of ['ifFlag', 'ifNotFlag', 'orFlag', 'ifAuditRisk']) delete c[k];
     const s = (await sim('perfect, activist')).hearingState;
     s.flags.push(...EVIDENCE.map((e) => e.from), ...WITNESSES.map((w) => w.from));
+    // Iga teine tõend on nõrk (alla on joonitud vale rida): kaardil on märge.
+    s.flags.push(...EVIDENCE.filter((e, i) => e.proof && i % 2).map((e) => weakFlag(e.id)));
     s.flags = s.flags.filter((f) => !WITNESSES.some((w) => w.unless === f));
     return void (await m('/src/scenes/hearing.ts')).runHearing(stage, s);
   }
@@ -697,6 +699,12 @@ async function* walkPatients(page: Page, phone: boolean, part: number, parts: nu
         throw new Error(`patsient ${p.spec}: ootasin ${p.docs} paberit. Laual: ${String(seen)}. ${e.message}`);
       });
     yield `paberid ${p.spec}`;
+    if (await click(page, '.btn-evidence:not(:disabled)')) {
+      await page.waitForSelector('.dx-proof');
+      yield `paberid ${p.spec}: tõendi rida`;
+      await click(page, '.dx-proof .dx-pick');
+      yield `paberid ${p.spec}: rida alla joonitud`;
+    }
     if (phone && (await click(page, '.dl-toggle'))) yield `paberid ${p.spec}: tervise infosüsteem`;
   }
 }

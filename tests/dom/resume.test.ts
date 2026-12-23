@@ -43,6 +43,37 @@ describe('pooleli päeva jätkamine laua taga', () => {
     expect($<HTMLButtonElement>('.btn-next')!.disabled).toBe(false);
   });
 
+  it('tõendi rida: aken näitab MegaKliiniku väidet, valik joonib rea alla ega ütle, kas see oli õige; jätkates on rida alles', async () => {
+    const day = DAYS[2];
+    const { s, start } = { s: morning(3), start: morning(3) };
+    const { ses } = openDay(structuredClone(s), day);
+    const rec = new DayRecorder(ses);
+    while (ses.next()!.patient.id !== 'd3-marta') ses.decide('keeldu', undefined, 'tingimus');
+    const upTo = rec.save();
+    const saved = await reopen(start, upTo, day);
+    expect(saved).toEqual(upTo);
+    $('.btn-evidence')!.click();
+    expect($('.proof-claim')!.textContent).toContain(t('hearing.ev.mrt.claim'));
+    // „Tagasi" ei kopeeri midagi.
+    $('.dx-back')!.click();
+    expect($<HTMLButtonElement>('.btn-evidence')!.disabled).toBe(false);
+    $('.btn-evidence')!.click();
+    const lines = root.querySelectorAll<HTMLButtonElement>('.dx-proof .dx-pick');
+    expect(lines.length).toBe(5);
+    lines[0].click();
+    const marked = () => [...$('.btn-evidence')!.closest('.doc')!.querySelectorAll('.df')].map((x) => x.classList.contains('underlined'));
+    expect(marked()).toEqual([true, false, false, false, false]);
+    expect($<HTMLButtonElement>('.btn-evidence')!.disabled).toBe(true);
+    expect(root.textContent).not.toContain('Nõrk');
+    // Sama tegevus salvestusest.
+    const doc = ses.current!.documents.find((d) => d.evidence)!;
+    ses.collectEvidence(doc.title, 'mrt', 0);
+    expect(ses.s.flags).toContain('nork:mrt');
+    const midday = rec.save();
+    expect(await reopen(start, midday, day)).toEqual(midday);
+    expect(marked()).toEqual([true, false, false, false, false]);
+  });
+
   it('visiidi ajal antud uus aeg: Maie kinnitus on jätkates vestluses alles', async () => {
     const day = DAYS[11];
     const { ses, start } = openDay(morning(12), day);

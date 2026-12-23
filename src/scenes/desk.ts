@@ -1,3 +1,4 @@
+import { evidenceOf } from '../content/hearing/evidence';
 import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, deskTopSvg, diplomaSvg } from '../art/cabinet';
 import { takeTestCalls } from '../debug/testCall';
 import { settingsButton } from './sound';
@@ -1192,6 +1193,8 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       });
     }
 
+    /** Laual oleva paberi kopeerimine ilma aknata (jätkates korratakse tegevused üle). */
+    const copyPaper = new Map<string, (line: number) => void>();
     function placeDoc(d: Document, i: number) {
       const node = el(`<div class="doc doc-${d.kind}">
         <div class="doc-title">${esc(d.title)}</div>
@@ -1218,12 +1221,25 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       evBtn?.addEventListener('click', () => {
         // Lahkumise animatsiooni ajal (otsus tehtud) või järgmise patsiendi ajal ei saa enam kopeerida.
         if (busy || !current || !current.documents.includes(d) || ses.hasEvidence(d.evidenceId)) return;
-        ses.collectEvidence(d.title, d.evidenceId);
-        evBtn.disabled = true;
-        evBtn.textContent = t('desk.copied');
+        // Mängija joonib alla rea, mis MegaKliiniku väite ümber lükkab. Kas see oli õige, selgub õhtul.
+        const lines = d.fields.map((f, k) => `<button class="btn dx-pick" data-dx="${k}"><small>${esc(f.label)}</small><b>${esc(f.value)}</b></button>`).join('');
+        const claim = evidenceOf(d)!.proof!.claim;
+        pickAfter(
+          `${esc(t('desk.proofHead'))}<p class="proof-claim">${esc(t('desk.proofClaim', { claim }))}</p><p class="proof-hint">${esc(t('desk.proofHint'))}</p>`,
+          lines,
+          'dx-proof',
+          (line) => copy(Number(line)),
+        );
+      });
+      function copy(line: number) {
+        ses.collectEvidence(d.title, d.evidenceId!, line);
+        node.querySelectorAll('.df')[line]?.classList.add('underlined');
+        evBtn!.disabled = true;
+        evBtn!.textContent = t('desk.copied');
         spent();
         flash(scene, t('desk.evidenceAdded'), 'good');
-      });
+      }
+      if (d.evidenceId) copyPaper.set(d.evidenceId, copy);
     }
 
     /**
@@ -1475,7 +1491,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         else if (name === 'askAi') aiBtn?.click();
         else if (name === 'fetchPaperCard') press(dlBody, '.dl-paper');
         else if (name === 'takeBribe') press(surface, '.btn-take');
-        else if (name === 'collectEvidence') [...surface.querySelectorAll<HTMLButtonElement>('.btn-evidence')].find((x) => x.dataset.doc === a)?.click();
+        else if (name === 'collectEvidence') copyPaper.get(b as string)?.(action[3] as number);
         else if (name === 'persuade') {
           press(vacBox, '.btn-offer');
           press(vacBox, `.vo[data-i="${a}"]`);

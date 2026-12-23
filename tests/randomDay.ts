@@ -48,7 +48,7 @@ export function playRandomly(ses: DaySession, day: DayContent, seed: number, che
     ses.fetchPaperCard();
     if (!rnd(4)) ses.callOut((['maie', 'kai', 'mia'] as const)[rnd(3)]);
     check();
-    for (const d of ses.current?.documents ?? []) if (d.evidence && rnd(2)) ses.collectEvidence(d.title, d.evidenceId);
+    for (const d of ses.current?.documents ?? []) if (d.evidence && rnd(2)) ses.collectEvidence(d.title, d.evidenceId!, rnd(d.fields.length));
     if (!ses.current) continue;
     tick();
     if (!ses.current) continue; // lahkus kõne peale

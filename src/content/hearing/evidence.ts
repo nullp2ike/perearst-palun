@@ -1,5 +1,6 @@
 import { localeTag, t } from '../../i18n';
 import type { GameState } from '../../state/gameState';
+import type { Document } from '../types';
 import { ARCS } from '../arcs';
 import { resolveFates } from '../fates';
 
@@ -10,6 +11,11 @@ export interface EvidenceItem {
   desc: string;
   /** Lipp, mis annab selle tõendi (nt `toend:mrt` dokumendi kopeerimisest). */
   from: string;
+  /**
+   * Laual kopeeritav paber: mida MegaKliinik väidab ja millised paberi read (järjekorranumbrid) selle ümber lükkavad.
+   * Mängija joonib ühe rea alla; vale rida teeb tõendi nõrgaks.
+   */
+  proof?: { claim: string; lines: number[] };
 }
 
 /** Liitlane, keda saab kuulamisele tunnistajaks kutsuda (üks kord). */
@@ -49,26 +55,33 @@ const PATIENT_REPLIES = {
 } as const;
 
 export const EVIDENCE: EvidenceItem[] = [
-  { id: 'mrt', title: t('hearing.ev.mrt.title'), desc: t('hearing.ev.mrt.desc'), from: 'toend:mrt' },
-  { id: 'ennetus', title: t('hearing.ev.ennetus.title'), desc: t('hearing.ev.ennetus.desc'), from: 'toend:ennetus' },
-  { id: 'apteek', title: t('hearing.ev.apteek.title'), desc: t('hearing.ev.apteek.desc'), from: 'toend:apteek' },
+  { id: 'mrt', title: t('hearing.ev.mrt.title'), desc: t('hearing.ev.mrt.desc'), from: 'toend:mrt', proof: { claim: t('hearing.ev.mrt.claim'), lines: [4] } },
+  { id: 'ennetus', title: t('hearing.ev.ennetus.title'), desc: t('hearing.ev.ennetus.desc'), from: 'toend:ennetus', proof: { claim: t('hearing.ev.ennetus.claim'), lines: [3] } },
+  { id: 'apteek', title: t('hearing.ev.apteek.title'), desc: t('hearing.ev.apteek.desc'), from: 'toend:apteek', proof: { claim: t('hearing.ev.apteek.claim'), lines: [1] } },
   { id: 'kuusk', title: t('hearing.ev.kuusk.title'), desc: t('hearing.ev.kuusk.desc'), from: 'kuusk_raakis' },
-  { id: 'sudapakett', title: t('hearing.ev.sudapakett.title'), desc: t('hearing.ev.sudapakett.desc'), from: 'toend:sudapakett' },
+  { id: 'sudapakett', title: t('hearing.ev.sudapakett.title'), desc: t('hearing.ev.sudapakett.desc'), from: 'toend:sudapakett', proof: { claim: t('hearing.ev.sudapakett.claim'), lines: [1] } },
   { id: 'spioon', title: t('hearing.ev.spioon.title'), desc: t('hearing.ev.spioon.desc'), from: 'spioon_nahtud' },
   { id: 'brosuur', title: t('hearing.ev.brosuur.title'), desc: t('hearing.ev.brosuur.desc'), from: 'mega_info' },
-  { id: 'kysitlusleht', title: t('hearing.ev.kysitlusleht.title'), desc: t('hearing.ev.kysitlusleht.desc'), from: 'toend:kysitlusleht' },
+  { id: 'kysitlusleht', title: t('hearing.ev.kysitlusleht.title'), desc: t('hearing.ev.kysitlusleht.desc'), from: 'toend:kysitlusleht', proof: { claim: t('hearing.ev.kysitlusleht.claim'), lines: [1] } },
   { id: 'andmeparing', title: t('hearing.ev.andmeparing.title'), desc: t('hearing.ev.andmeparing.desc'), from: 'andmeparing_teatatud' },
-  { id: 'voltsavaldus', title: t('hearing.ev.voltsavaldus.title'), desc: t('hearing.ev.voltsavaldus.desc'), from: 'toend:voltsavaldus' },
-  { id: 'loosimine', title: t('hearing.ev.loosimine.title'), desc: t('hearing.ev.loosimine.desc'), from: 'toend:loosimine' },
-  { id: 'megaapp', title: t('hearing.ev.megaapp.title'), desc: t('hearing.ev.megaapp.desc'), from: 'toend:megaapp' },
-  { id: 'kpi', title: t('hearing.ev.kpi.title'), desc: t('hearing.ev.kpi.desc'), from: 'toend:kpi' },
-  { id: 'ylekoormus', title: t('hearing.ev.ylekoormus.title'), desc: t('hearing.ev.ylekoormus.desc'), from: 'toend:ylekoormus' },
-  { id: 'gripiplaan', title: t('hearing.ev.gripiplaan.title'), desc: t('hearing.ev.gripiplaan.desc'), from: 'toend:gripiplaan' },
+  { id: 'voltsavaldus', title: t('hearing.ev.voltsavaldus.title'), desc: t('hearing.ev.voltsavaldus.desc'), from: 'toend:voltsavaldus', proof: { claim: t('hearing.ev.voltsavaldus.claim'), lines: [1, 2] } },
+  { id: 'loosimine', title: t('hearing.ev.loosimine.title'), desc: t('hearing.ev.loosimine.desc'), from: 'toend:loosimine', proof: { claim: t('hearing.ev.loosimine.claim'), lines: [1] } },
+  { id: 'megaapp', title: t('hearing.ev.megaapp.title'), desc: t('hearing.ev.megaapp.desc'), from: 'toend:megaapp', proof: { claim: t('hearing.ev.megaapp.claim'), lines: [3] } },
+  { id: 'kpi', title: t('hearing.ev.kpi.title'), desc: t('hearing.ev.kpi.desc'), from: 'toend:kpi', proof: { claim: t('hearing.ev.kpi.claim'), lines: [0, 3] } },
+  { id: 'ylekoormus', title: t('hearing.ev.ylekoormus.title'), desc: t('hearing.ev.ylekoormus.desc'), from: 'toend:ylekoormus', proof: { claim: t('hearing.ev.ylekoormus.claim'), lines: [3] } },
+  { id: 'gripiplaan', title: t('hearing.ev.gripiplaan.title'), desc: t('hearing.ev.gripiplaan.desc'), from: 'toend:gripiplaan', proof: { claim: t('hearing.ev.gripiplaan.claim'), lines: [0] } },
   { id: 'vaktsiiniladu', title: t('hearing.ev.vaktsiiniladu.title'), desc: t('hearing.ev.vaktsiiniladu.desc'), from: 'toend:vaktsiiniladu' },
-  { id: 'tihinnang', title: t('hearing.ev.tihinnang.title'), desc: t('hearing.ev.tihinnang.desc'), from: 'toend:tihinnang' },
-  { id: 'tiprotokoll', title: t('hearing.ev.tiprotokoll.title'), desc: t('hearing.ev.tiprotokoll.desc'), from: 'toend:tiprotokoll' },
+  { id: 'tihinnang', title: t('hearing.ev.tihinnang.title'), desc: t('hearing.ev.tihinnang.desc'), from: 'toend:tihinnang', proof: { claim: t('hearing.ev.tihinnang.claim'), lines: [2, 3] } },
+  { id: 'tiprotokoll', title: t('hearing.ev.tiprotokoll.title'), desc: t('hearing.ev.tiprotokoll.desc'), from: 'toend:tiprotokoll', proof: { claim: t('hearing.ev.tiprotokoll.claim'), lines: [1] } },
   { id: 'auditiakt', title: t('hearing.ev.auditiakt.title'), desc: t('hearing.ev.auditiakt.desc'), from: 'audit_puhas' },
 ];
+
+/** Paberi tõend (väide ja read), kui see paber on tõendiks kopeeritav. */
+export const evidenceOf = (d: Pick<Document, 'evidenceId'>) => EVIDENCE.find((e) => e.from === `toend:${d.evidenceId}`);
+/** Read, mis MegaKliiniku väite ümber lükkavad. */
+export const proofLines = (d: Pick<Document, 'evidenceId' | 'proof'>): number[] => d.proof ?? evidenceOf(d)?.proof?.lines ?? [];
+/** Lipp: tõend on kaustas, aga alla on joonitud vale rida. */
+export const weakFlag = (id: string) => `nork:${id}`;
 
 export const WITNESSES: Witness[] = [
   { id: 'leida', name: t('hearing.wit.leida.name'), desc: t('hearing.wit.leida.desc'), from: 'leida_liitlane', unless: 'leida_myys' },

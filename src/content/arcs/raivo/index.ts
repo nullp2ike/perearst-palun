@@ -102,7 +102,7 @@ export const raivo: Arc = {
       ],
       documents: [
         idCard({ name: 'Raivo Saar', sex: 'M', born: '1974-08-08', expires: '19.05.2029', photo: photoOf(RAIVO) }),
-        { kind: 'avaldus', title: t('raivo.d13.documents.1.title'), fields: [{ label: t('raivo.d13.documents.1.fields.0.label'), value: t('raivo.d13.documents.1.fields.0.value') }, { label: t('raivo.d13.documents.1.fields.1.label'), value: t('raivo.d13.documents.1.fields.1.value'), fact: 'avaldus.kood' }, { label: t('raivo.d13.documents.1.fields.2.label'), value: t('raivo.d13.documents.1.fields.2.value'), fact: 'avaldus.allkiri' }, { label: t('raivo.d13.documents.1.fields.3.label'), value: t('raivo.d13.documents.1.fields.3.value') }, { label: t('raivo.d13.documents.1.fields.4.label'), value: t('raivo.d13.documents.1.fields.4.value') }], evidence: true, evidenceId: 'voltsavaldus' },
+        { kind: 'avaldus', title: t('raivo.d13.documents.1.title'), fields: [{ label: t('raivo.d13.documents.1.fields.0.label'), value: t('raivo.d13.documents.1.fields.0.value') }, { label: t('raivo.d13.documents.1.fields.1.label'), value: t('raivo.d13.documents.1.fields.1.value'), fact: 'avaldus.kood' }, { label: t('raivo.d13.documents.1.fields.2.label'), value: t('raivo.d13.documents.1.fields.2.value'), fact: 'avaldus.allkiri' }, { label: t('raivo.d13.documents.1.fields.3.label'), value: t('raivo.d13.documents.1.fields.3.value') }, { label: t('raivo.d13.documents.1.fields.4.label'), value: t('raivo.d13.documents.1.fields.4.value') }], evidence: true, evidenceId: 'voltsavaldus', proof: [1, 2, 3] },
       ],
       digilugu: [
         { date: '2026-12-28', text: t('raivo.d13.digilugu.0.text'), fact: 'dl.haigla' },
