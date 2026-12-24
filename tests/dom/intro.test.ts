@@ -42,6 +42,53 @@ describe('sissejuhatus', () => {
     await done;
   });
 
+  it('libistades vasakule tuleb järgmine kaader, paremale eelmine; libistuse klõps ei vii edasi', () => {
+    void runIntro(root);
+    const scene = root.querySelector<HTMLElement>('.intro-film')!;
+    const frame = root.querySelector<HTMLElement>('.in-frame')!;
+    Object.defineProperty(frame, 'clientWidth', { value: 300 });
+    frame.getBoundingClientRect = () => ({ width: 300 }) as DOMRect;
+    const on = () => [...root.querySelectorAll('.in-shot')].findIndex((s) => s.classList.contains('on'));
+    const fire = (type: string, x: number, y = 0) => {
+      const e = new PointerEvent(type, { bubbles: true, clientX: x, clientY: y, pointerId: 1, isPrimary: true });
+      Object.defineProperty(e, 'timeStamp', { value: performance.now() });
+      scene.dispatchEvent(e);
+    };
+    const swipe = (dx: number, dy = 0, end = 'pointerup') => {
+      fire('pointerdown', 150);
+      fire('pointermove', 150 + dx / 2, dy / 2);
+      fire('pointermove', 150 + dx, dy);
+      vi.advanceTimersByTime(600);
+      fire(end, 150 + dx, dy);
+      if (end === 'pointerup') frame.click();
+    };
+    swipe(-120);
+    expect(on()).toBe(1);
+    vi.advanceTimersByTime(400);
+    expect(root.querySelectorAll('.in-peek').length).toBe(0);
+    expect([...root.querySelectorAll<HTMLElement>('.in-shot')].every((s) => !s.style.transform)).toBe(true);
+    // Liiga lühike või katkestatud libistus jätab kaadri paika.
+    swipe(-30);
+    expect(on()).toBe(1);
+    swipe(-120, 0, 'pointercancel');
+    expect(on()).toBe(1);
+    swipe(120);
+    expect(on()).toBe(0);
+    // Enne esimest kaadrit ei ole midagi.
+    swipe(120);
+    expect(on()).toBe(0);
+    for (let i = 1; i <= 6; i++) swipe(-120);
+    expect(on()).toBe(5);
+    expect(root.querySelector('.intro-film')).not.toBeNull();
+    expect(root.querySelector('.in-start')!.classList.contains('hidden')).toBe(false);
+    swipe(120);
+    expect(on()).toBe(4);
+    expect(root.querySelector('.in-start')!.classList.contains('hidden')).toBe(true);
+    // Pärast libistamist käib film ise edasi.
+    vi.advanceTimersByTime(20000);
+    expect(on()).toBe(5);
+  });
+
   it('kaader vahetub ka ise', () => {
     void runIntro(root);
     vi.advanceTimersByTime(12000);

@@ -8,7 +8,7 @@ export const d28 = {
   'd28.newspaper.headline': 'MegaÄpp soovitab ravimeid, aga ei vaata, mida sa juba võtad',
   'd28.newspaper.sub': 'Apteekrid hoiatavad: „KiirNõuanne" soovitab valuvaigisteid ka verevedeldajat võtvatele inimestele. MegaKliinik: „Äpp ei soovita. Äpp inspireerib."',
   'd28.newspaper.side.0': 'Ravimiamet uurib kolme verejooksujuhtumit. Kõik algasid sõnadega „äpp ütles, et sobib".',
-  'd28.newspaper.side.1': 'Riigikogu sotsiaalkomisjoni esimees: „Reedel kuulame kõiki pooli. Perearstid on üks pool. Väike."',
+  'd28.newspaper.side.1': 'Riigikogu sotsiaalkomisjoni esimees: „Reedel kuulame ära kõik pooled. Perearstid on üks pool. Väike."',
   'd28.newspaper.side.2': 'MegaKliiniku pressiteade: avalikule istungile tuleb ka „sõltumatu ekspert". Ekspert on MegaKliiniku nõukogu liige.',
   'd28.newspaper.side.3': 'Horoskoop, Skorpion: kaks head asja korraga ei pruugi olla hea asi.',
   'd28.rules.3': 'Semaglutiid (Ozempic) on soodusretseptiga II tüüpi diabeedi ravim. Kui digiloos diabeeti pole ja soov on kaalu langetamiseks → KEELDU.',

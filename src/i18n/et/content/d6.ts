@@ -12,7 +12,7 @@ export const d6 = {
   'd6.newspaper.headline': 'Jõulukingid perearstidele: kas tänukarp on uus altkäemaks?',
   'd6.newspaper.sub': 'MegaKliinik teatab, et tema arstid ei võta kingitusi vastu. Neile makstakse KPI-boonust.',
   'd6.newspaper.side.0': 'Tervisekassa: detsembris tehakse väikepraksistes kaks korda rohkem auditeid. „Juhuslik valim," ütleb pressiesindaja.',
-  'd6.newspaper.side.1': 'Suitsuangerja hind jõudis rekordini. Kalurid: „Nõudlus on viimastel nädalatel olnud ebatavaline."',
+  'd6.newspaper.side.1': 'Suitsuangerja hind on rekordkõrge. Kalurid: „Nõudlus on viimastel nädalatel olnud ebatavaline."',
   'd6.newspaper.side.2': 'MegaKliiniku uus filiaal sinu praksise vastas saab juba sildi. Roosa.',
   'd6.newspaper.side.3': 'Horoskoop, Neitsi: keegi toob sulle kingituse. Enne kui tänad, vaata pakendi sisse.',
   'd6.memoTitle': 'Tervisekassa · Jõulueelsed kingitused ja auditid',

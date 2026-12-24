@@ -5,7 +5,7 @@ export const d17 = {
   'd17.rules.2': 'Terve laps → KEELDU, ka siis, kui lasteaed on kinni.',
   'd17.weekday': 'Teisipäev',
   'd17.newspaper.masthead': 'PÄEVALEHT PLUSS',
-  'd17.newspaper.headline': 'Lasteaedades gripp: vanemad jäävad koju, ülemused lähevad närvi',
+  'd17.newspaper.headline': 'Gripp lasteaedades: vanemad jäävad koju, ülemused lähevad närvi',
   'd17.newspaper.sub': 'Tööandjate Liit: „Hoolduslehed on uus epideemia." Lasteaiad: „Meil on päris epideemia."',
   'd17.newspaper.side.0': 'MegaKliinik avas lastenurga: õhupallid, multikad ja nimistuvahetuse avaldus kogu perele.',
   'd17.newspaper.side.1': 'Eksperdid: 13-aastane ei ole väike laps. 13-aastased: „Me teame."',

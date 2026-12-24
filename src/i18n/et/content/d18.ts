@@ -7,7 +7,7 @@ export const d18 = {
   'd18.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd18.newspaper.headline': 'Jahihooaeg: metssead rõõmustavad, perearstid mitte',
   'd18.newspaper.sub': 'Jahimehed tormavad tervisetõendi järele. MegaKliinik pakub „Jahipaketti": tervisetõend, termos ja nimistuvahetus.',
-  'd18.newspaper.side.0': 'Politsei: relvaloa tõendi andmine on perearsti vastutus. Perearst: „Kas see oli enne ka nii?" Politsei: „Jah."',
+  'd18.newspaper.side.0': 'Politsei: relvaloa tõendi eest vastutab perearst. Perearst: „Kas enne oli ka nii?" Politsei: „Jah."',
   'd18.newspaper.side.1': 'MegaKliinik andis välja 200 relvaloa tõendit kahe päevaga. Ühel taotlejal oli valge kepp.',
   'd18.newspaper.side.2': 'Jahiselts: „Meie liikmed on vastutustundlikud. Enamik neist."',
   'd18.newspaper.side.3': 'Ilmateade: lumi. Jäljed on selged. Kõigi omad.',

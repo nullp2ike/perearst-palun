@@ -5,7 +5,7 @@ export const d19 = {
   'd19.weekday': 'Neljapäev',
   'd19.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd19.newspaper.headline': 'Kaks arsti on parem kui üks? Patsiendid koguvad retsepte',
-  'd19.newspaper.sub': 'Ravimiamet: unerohtude ja valuvaigistite väljastus kasvas jaanuaris 40%. MegaKliinik: „Me oleme kättesaadavad. See ei ole kuritegu."',
+  'd19.newspaper.sub': 'Ravimiamet: unerohtude ja valuvaigistite müük kasvas jaanuaris 40%. MegaKliinik: „Me oleme kättesaadavad. See ei ole kuritegu."',
   'd19.newspaper.side.0': 'MegaApteek pakub retseptiravimite püsikliendikaarti: iga viies pakk tasuta.',
   'd19.newspaper.side.1': 'Apteekrid kurdavad, et näevad sama patsienti kaks korda nädalas kahe eri retseptiga.',
   'd19.newspaper.side.2': 'Ekspert: digilugu näitab kõiki retsepte. Kui keegi vaatab.',

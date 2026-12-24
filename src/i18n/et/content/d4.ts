@@ -8,7 +8,7 @@ export const d4 = {
   'd4.newspaper.headline': 'Perearstide uuringufondid on otsas! Kas väikepraksised raiskavad?',
   'd4.newspaper.sub': 'MegaKliinik pakub lahendust: „Andke raha meile, me raiskame tõhusamalt."',
   'd4.newspaper.side.0': 'Järjekord kardioloogi juurde: 4 kuud. MegaKliinik Premiumis: homme, 240 €.',
-  'd4.newspaper.side.1': 'Oligarh avas uue MegaApteegi. Lindi lõikas läbi minister, kes on juhuslikult tema endine nõunik.',
+  'd4.newspaper.side.1': 'Oligarh avas uue MegaApteegi. Lindi lõikas läbi minister, kes juhtumisi on tema endine nõunik.',
   'd4.newspaper.side.2': 'Uuring: perearstid, kes tunnevad oma patsiente, saadavad neid harvem tarbetutele uuringutele. Uuringu tellis keegi, kes ei ole MegaKliinik, seega pole sellest siin lehes sõnagi.',
   'd4.newspaper.side.3': 'Lühidalt: eelnõu „Omandipiirangu kaasajastamine" läks Riigikogus esimesele lugemisele.',
   'd4.rules.4': 'Ravikindlustuseta patsient (vt digiloo päis) Tervisekassa saatekirja ei saa → KEELDU. Eriarsti võib ta ise kinni maksta.',

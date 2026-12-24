@@ -9,7 +9,7 @@ export const d24 = {
   'd24.newspaper.sub': 'MegaKliiniku filiaali patsiendid räägivad, et neid saadeti „tagasi sinna, kust tulite". MegaKliinik: „Me ei saada kedagi. Me soovitame."',
   'd24.newspaper.side.0': 'Tervisekassa: perearst peab ägeda haigusega patsienti aitama, olgu ta kelle nimistus tahes. „Kes maksab?" küsib perearst. Tervisekassa ei vasta.',
   'd24.newspaper.side.1': 'MegaKliinik teatas rekordkasumist neljandas kvartalis. Pressiteade ilmus kell 23.58.',
-  'd24.newspaper.side.2': 'Ministeerium: „Turg reguleerib." Turg köhib.',
+  'd24.newspaper.side.2': 'Ministeerium: „Turg paneb kõik ise paika." Turg köhib.',
   'd24.newspaper.side.3': 'Horoskoop, Vähk: keegi tuleb tagasi. Ava uks, aga vaata, mis tal kaasas on.',
   'd24.memoTitle': 'Tervisekassa · Teise nimistu patsiendid',
   'd24.memo.0': 'Epideemia ajal tulevad teie juurde ka teiste nimistute patsiendid. Paljud neist on MegaKliiniku filiaalist.',

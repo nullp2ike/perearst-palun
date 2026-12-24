@@ -5,7 +5,7 @@ export const d23 = {
   'd23.rules.2': 'Haiguslehe pikendust ei anta, kui palavik on möödas ja näidud on normis → KEELDU.',
   'd23.weekday': 'Kolmapäev',
   'd23.newspaper.masthead': 'PÄEVALEHT PLUSS',
-  'd23.newspaper.headline': 'Epideemia tipp: koolid sulgevad uksi, MegaKliinik avab „VIP-gripi" vastuvõtu',
+  'd23.newspaper.headline': 'Epideemia tipp: koolid sulgevad uksed, MegaKliinik avab „VIP-gripi" vastuvõtu',
   'd23.newspaper.sub': 'Filiaal pakub gripihaigetele kiiret vastuvõttu 89 euro eest. Tavapatsientidele on järjekord kolm nädalat.',
   'd23.newspaper.side.0': 'Röntgeniosakonnad töötavad kahes vahetuses. „Kopsupõletikke on rohkem kui tavaliselt," ütleb radioloog. „Tavaliselt" oli eelmine nädal.',
   'd23.newspaper.side.1': 'Ajaleht sai anonüümse kirja MegaKliiniku õelt: „Me töötame haigena, sest haiguspäev on miinuspunkt." MegaKliinik: „Meil ei ole miinuspunkte. On ainult plusspunktid, mida mõned ei saa."',

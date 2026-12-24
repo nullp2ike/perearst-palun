@@ -9,7 +9,7 @@ export const ui = {
   'intro.6': 'Komisjon vaatab selliseid väikeseid praksiseid nagu sinu oma: kas need peavad vastu? Perearstide saatus sõltub sellest, kuidas läheb sinul.',
   'intro.skip': 'Jäta vahele ⏭',
   'intro.start': 'Alusta →',
-  'intro.next': 'Puuduta, et edasi minna',
+  'intro.next': 'Puuduta või libista',
   'intro.replay': '▶ Sissejuhatus',
   'endfilm.done': 'Edasi →',
   'endfilm.replay': '▶ Vaata lõpufilmi',

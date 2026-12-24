@@ -6,7 +6,7 @@ export const d29 = {
   'd29.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd29.newspaper.headline': 'Homme otsustab Toompea: kas perearst jääb perearstiks?',
   'd29.newspaper.sub': 'Sotsiaalkomisjon kuulab homme ära MegaKliiniku, ministeeriumi ja perearstide esindajad. Hääletus on kohe pärast avalikku istungit.',
-  'd29.newspaper.side.0': 'MegaKliinik ostis homseks Päevalehe esikaanereklaami: „Tervis on lihtne." Väikses kirjas: „Tingimused kehtivad."',
+  'd29.newspaper.side.0': 'MegaKliinik ostis homseks Päevalehe esikaanereklaami: „Tervis on lihtne." Peenes kirjas: „Tingimused kehtivad."',
   'd29.newspaper.side.1': 'Küsitlus: 61% eestlastest tahab, et perearst jääks perearstiks. 39% ei teadnud, mis on omandipiirang.',
   'd29.newspaper.side.2': 'Eriarstide selts tuletab meelde: psühhiaatri, günekoloogi, silmaarsti ja nahaarsti juurde saab ilma saatekirjata. Keegi ei tea seda.',
   'd29.newspaper.side.3': 'Ilmateade: homme selge ja külm. Toompeal on tuuline. Toompeal on alati tuuline.',

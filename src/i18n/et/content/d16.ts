@@ -6,7 +6,7 @@ export const d16 = {
   'd16.rules.3': 'Patsient räägib keelt, mille jaoks tõlki ei ole → otsusta läbivaatuse ja paberite järgi. Kui neist ei piisa ja asi ei ole kiire → KEELDU: uus aeg koos tõlgiga. Kiire abi ei oota tõlki → KIIRABI.',
   'd16.weekday': 'Esmaspäev',
   'd16.newspaper.masthead': 'PÄEVALEHT PLUSS',
-  'd16.newspaper.headline': 'MegaÄpp kirjutab antibiootikumi kümne sekundiga!',
+  'd16.newspaper.headline': 'MegaÄpp kirjutab antibiootikumi välja kümne sekundiga!',
   'd16.newspaper.sub': 'Uus funktsioon „KiirRetsept" väljastab e-retsepti ilma arstita. MegaKliinik: „Patsient teab ise kõige paremini, mis tal viga on."',
   'd16.newspaper.side.0': 'Terviseamet hoiatab: antibiootikum ei ravi grippi. MegaKliinik: „Meie klientidel pole kunagi grippi olnud. Neil on Premium-viirus."',
   'd16.newspaper.side.1': 'Apteekrid: antibiootikumide müük kahekordistus nädalaga. MegaApteek: „Rekordnädal!" MegaÄpp pakub nüüd ka kurgutesti: pildista oma kurku. Tulemus on alati antibiootikum.',

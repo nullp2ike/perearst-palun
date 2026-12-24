@@ -6,7 +6,7 @@ export const d9 = {
   'd9.weekday': 'Esmaspäev',
   'd9.newspaper.masthead': 'PÄEVALEHT PLUSS',
   'd9.newspaper.headline': 'Pühad on läbi, sink on otsas, vererõhk on laes',
-  'd9.newspaper.sub': 'Kiirabi: pühade ajal oli väljakutseid rekordarv. Pooled neist olid „rõhk", pooled „sink".',
+  'd9.newspaper.sub': 'Kiirabi: pühade ajal oli rekordarv väljakutseid. Pooled neist olid „rõhk", pooled „sink".',
   'd9.newspaper.side.0': 'MegaKliinik avab filiaali 4. jaanuaril. Esimesed 100 patsienti saavad tasuta vererõhumõõtmise ja nimistuvahetuse avalduse.',
   'd9.newspaper.side.1': 'Kardioloog: soolane toit ja alkohol tõstavad vererõhku. Uudis üllatas 92% lugejatest.',
   'd9.newspaper.side.2': 'Oligarhi jõulupöördumine: „Tervishoid on liiga tähtis, et seda arstide hooleks jätta."',

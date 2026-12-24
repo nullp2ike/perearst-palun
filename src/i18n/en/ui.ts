@@ -10,7 +10,7 @@ export const ui: Record<keyof typeof source, string> = {
   'intro.6': 'The committee is looking at small practices like yours: can they survive? The fate of family doctors depends on how you do.',
   'intro.skip': 'Skip ⏭',
   'intro.start': 'Start →',
-  'intro.next': 'Tap to continue',
+  'intro.next': 'Tap or swipe',
   'intro.replay': '▶ Introduction',
   'endfilm.done': 'Continue →',
   'endfilm.replay': '▶ Watch the ending film',
