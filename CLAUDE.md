@@ -16,6 +16,10 @@ Do not run the full layout check locally before pushing: the user wants to try t
 
 Push by fast-forward only: `git fetch origin main && git merge-base --is-ancestor origin/main HEAD && git push origin HEAD:main`. Tell the user as soon as the `deploy` job has finished, so they can try it, then keep watching until the `layout` jobs finish too. If they find a problem, fix it and push again without asking, until the whole run is green. If a job fails because of infrastructure (a lost machine, network, browser install, GitHub Pages), the "Retry deploy after infrastructure failure" workflow re-runs only the failed jobs, up to 3 attempts: wait for it. If a test, the build or a layout check fails, it is a real problem and is never retried: fix it. The one exception is inside the layout checks: when the browser itself crashes, that check runs once more in a new browser and the log shows a warning.
 
+## Notify the user when a task finishes
+
+When a task is finished, or you are stuck and need a decision, send a notification to the user's phone with the `PushNotification` tool (load it with ToolSearch if needed). Send it once, at the very end: for a change to the game, after the whole deploy run is green and the story map is updated. One line under 200 characters, starting with the result, e.g. "Live: the oligarch's 8 seats. All checks passed." Don't send one for a quick answer or for progress along the way. If the session doesn't have the tool, skip it.
+
 ## Keep the story map up to date
 
 The story map is a private artifact titled "Story map", built from the game's content by `src/report/`. Update it yourself, without asking, as the last step of any task that changes what it shows. Do this once the change is pushed to `main`, so the map matches the live game.
