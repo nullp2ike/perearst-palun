@@ -14,7 +14,7 @@ export interface FamilyPortrait {
 /** Koer Kohuke diivani ees: üks kõrv püsti, teine lontis. */
 
 /** Üks portree (viewBox 0 0 200 240) toa pildil kohal x, y laiusega w. */
-function bust(p: { look: Look; mood: Mood }, x: number, y: number, w: number): string {
+export function bust(p: { look: Look; mood: Mood }, x: number, y: number, w: number): string {
   return `<svg x="${x}" y="${y}" width="${w}" height="${(w * 240) / 200}" viewBox="0 0 200 240">${patientSvg(p.look, { mood: p.mood })}</svg>`;
 }
 

@@ -14,7 +14,7 @@
       <h1 id="headline">Loading the game's content…</h1>
       <div class="figs" id="figs"></div>
       <nav class="scroll links">
-        <a href="#arcs">Story arcs</a><a href="#flags">Flags</a><a href="#days">Days</a><a href="#cases">All cases</a><a href="#endings">Endings</a><a href="#mechanics">Mechanics</a><a href="#cast">Cast</a>
+        <a href="#arcs">Story arcs</a><a href="#flags">Flags</a><a href="#days">Days</a><a href="#cases">All cases</a><a href="#endings">Endings</a><a href="#holidays">Holidays</a><a href="#mechanics">Mechanics</a><a href="#cast">Cast</a>
       </nav>
     </header>
 
@@ -52,19 +52,25 @@
       <div class="scroll"><table class="stack" id="endTable"></table></div>
     </section>
 
-    <section class="band alt" id="hearing">
+    <section class="band alt" id="holidays">
+      <h2>Christmas and New Year films</h2>
+      <p class="muted">Played between working days: Christmas before day 9, New Year before day 11. Each film has four pictures. For each picture the first version whose condition holds is shown. The films change no numbers.</p>
+      <div class="scroll"><table class="stack" id="holidayTable"></table></div>
+    </section>
+
+    <section class="band" id="hearing">
       <h2>Riigikogu hearing and vote (day 30)</h2>
       <p class="muted">Played after the last day; preview with <code>?kuulamine</code>. Each claim is answered with a piece of evidence or a witness; attacks only come when their condition holds. MegaKliinik's lobbying takes votes off before the first claim, and every hearing ends with two MegaKliinik counter-moves that cost votes unless the player counters them. Before it starts the player gets a rules card (how to answer, what a wrong answer costs, attacks, the vote numbers below); a "Reeglid" button reopens it during the hearing. During the hearing a vote count ("Häältelugeja") shows how the vote stands and changes after each answer, with the reason; the final vote equals its last number.</p>
       <div class="scroll"><table class="stack" id="hearTable"></table></div>
       <div class="mech" id="voteMech"></div>
     </section>
 
-    <section class="band" id="mechanics">
+    <section class="band alt" id="mechanics">
       <h2>Mechanics and numbers</h2>
       <div class="mech" id="mech"></div>
     </section>
 
-    <section class="band alt" id="cast">
+    <section class="band" id="cast">
       <h2>Cast balance</h2>
       <div class="cast" id="castBars"></div>
     </section>

@@ -2,6 +2,8 @@ import './fonts.css';
 import './style.css';
 import { runIntro } from './scenes/intro';
 import { runEndingFilm } from './scenes/endingFilm';
+import { holidayBefore } from './content/holidays';
+import { runHolidayFilm } from './scenes/holidayFilm';
 import { DAYS } from './content/days';
 import { checkEnding } from './rules/economy';
 import { runDesk } from './scenes/desk';
@@ -149,6 +151,14 @@ async function play(s: GameState, persist = true, collect = persist && !s.tester
         if (persist) saveSnapshot(s);
         // Päeva algus salvestatakse kohe: ka esimesel päeval saab pärast lehe uuesti laadimist jätkata.
         store(s);
+        // Pühad jäävad tööpäevade vahele: nende film tuleb enne järgmise tööpäeva hommikut.
+        const holiday = holidayBefore(s.day);
+        if (holiday && !s.films?.includes(holiday.id)) {
+          music(holiday.id === 'joulud' ? 'holiday' : 'winter', 0);
+          await runHolidayFilm(stage, holiday, s);
+          s.films = [...(s.films ?? []), holiday.id];
+          store(s);
+        }
         // Igal päeval oma lugu (stiil loo etapi järgi); laua taga vaiksemalt, et tekst jääks põhiliseks.
         music(dayStyle(day.day), day.day, 0.85);
         await runMorning(stage, day, s);

@@ -2,6 +2,7 @@ import { perksOf, type DoctorId } from '../rules/doctors';
 import type { InvestmentId } from '../rules/investments';
 import type { Answer } from '../rules/hearing';
 import type { Diagnosis, Effects, Stamp, RefusalReason } from '../content/types';
+import type { HolidayId } from '../content/holidays';
 import type { ConditionId } from '../content/mentalHealth';
 import type { Difficulty } from '../rules/difficulty';
 import type { Midday } from '../rules/midday';
@@ -125,6 +126,8 @@ export interface GameState {
   midday?: Midday;
   /** Päevad, mille hommikul oli Tervisekassa audit (ka mängu lõpetanud audit); puudub, kui auditit pole olnud. */
   auditDays?: number[];
+  /** Pühade filmid (content/holidays.ts), mida mängija on juba näinud: poolelt hommikult jätkates neid ei korrata. */
+  films?: HolidayId[];
   /** Pooleli auditi senised vastused (salvestatakse kohe, et lehe uuesti laadimine ei laseks vastust muuta). */
   auditAnswers?: AuditAnswer[];
 }

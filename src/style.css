@@ -126,6 +126,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
     repeating-linear-gradient(0deg, transparent 0 23px, #00000010 23px 24px) 0 100% / 100% 26% no-repeat,
     linear-gradient(#d8e3da, #dfe8df 74%, #cfddd3 74%);
   box-shadow: inset 0 0 0 1px #0000001a, inset 0 -18px 24px -18px #0003, 0 2px 0 #fff8; }
+.cab-bulb { animation: in-twinkle 2.4s ease-in-out infinite alternate; }
+.power-out .cab-bulb, .power-out .cab-flame { fill: #8b8578; animation: none; }
 .cab-left { position: absolute; left: 0; top: 0; height: 100%; aspect-ratio: 140 / 290; }
 .cab-left svg, .cab-door svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cab-door { position: absolute; right: 0; top: 0; height: 100%; aspect-ratio: 120 / 290; }
@@ -1241,6 +1243,21 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .en-dropin { opacity: 0; transform: translateY(-120px) rotate(-14deg) scale(1.25); }
 .in-shot.on .en-dropin { animation: en-dropin .7s cubic-bezier(.3, 1.2, .5, 1) .7s forwards; }
 @keyframes en-dropin { to { opacity: 1; transform: rotate(-3deg); } }
+/* Pühade filmid (src/art/holidays.ts) */
+.hd-light { fill: #fff3b8; animation: in-twinkle 1.8s ease-in-out infinite alternate; }
+.hd-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: hd-flame .7s ease-in-out infinite alternate; }
+@keyframes hd-flame { from { transform: scale(.92, .9); } to { transform: scale(1.06, 1.1); } }
+.hd-rain { animation: hd-rain 1.1s linear infinite; }
+@keyframes hd-rain { from { transform: translate(6px, -28px); } to { transform: translate(-14px, 78px); } }
+.hd-breath { transform-box: fill-box; animation: hd-breath 3s ease-out infinite; }
+@keyframes hd-breath { from { opacity: 0; transform: scale(.4); } 40% { opacity: 1; } to { opacity: 0; transform: translate(10px, -8px) scale(1.3); } }
+.hd-fire { animation: hd-fire 2.8s ease-out infinite both; }
+@keyframes hd-fire { 0% { opacity: 0; transform: scale(.1); } 25% { opacity: 1; } 60% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12); } }
+.hd-spark { animation: hd-spark .35s linear infinite alternate; }
+@keyframes hd-spark { from { transform: rotate(0) scale(.8); } to { transform: rotate(24deg) scale(1.15); } }
+.hd-lamp { fill: #ffd98a; }
+.in-shot.on .hd-logo.hd-out { animation: hd-out 1.4s ease-in 3s forwards; }
+@keyframes hd-out { to { opacity: .12; } }
 
 @media (prefers-reduced-motion: reduce) {
   .intro-film *, .intro-film { animation-duration: .01s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
@@ -1282,6 +1299,7 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
   0% { filter: brightness(.5) saturate(.6); } 4% { filter: brightness(1.15); } 10% { filter: brightness(.5) saturate(.6); }
   18% { filter: brightness(1.1); } 26% { filter: brightness(.55) saturate(.6); } 34%, 100% { filter: none; }
 }
+@media (prefers-reduced-motion: reduce) { [class^='hd-'], .cab-bulb { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .power-flicker :is(.window, .back-wall, .desk-top, .blotter, .desk-props, .desk-sign) { animation: none; } }
 /* Tervisekassa kontrollija istub toa nurgas (päev 18), patsiendi taga; vea järel kirjutab. */
 .inspector { position: absolute; left: .5%; bottom: 0; width: 25%; aspect-ratio: 200 / 240; pointer-events: none; }

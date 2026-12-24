@@ -349,7 +349,7 @@ export const day08: DayContent = {
       label: t('d8.resistance.joulud.label'),
       desc: t('d8.resistance.joulud.desc'),
       cost: 40,
-      effects: { burnout: -10, bond: 8 },
+      effects: { burnout: -10, bond: 8, flag: 'joulud_kodus' },
     },
   ],
   eveningNote: t('d8.eveningNote'),

@@ -186,7 +186,7 @@ export const d13: Record<keyof typeof source, string> = {
   'd13.valentina.replyTranslation.keeldu': 'All right. I’ll go home and lie down.',
   'd13.valentina.replyTranslation.kinnita': 'Is that all? Well, you know best, doctor.',
   'd13.kadri.remote': 'Hello. This is a bit embarrassing, but I really do want to switch to MegaClinic. I signed the application myself, it’s attached. I’ve got two kids and I work shifts, and they’re open until nine in the evening. Kadri',
-  'd13.eda.lines.0.text': 'Hello. I’m tired all the time and it just won’t go away. I had a blood test in December and my TSH came back high.',
+  'd13.eda.lines.0.text': 'Hello. I’m tired all the time and it just won’t go away, even though I slept through the whole of Christmas. I had a blood test in December and my TSH came back high.',
   'd13.eda.lines.1.text': 'Do I have to see a specialist? At MegaClinic the wait for an endocrinologist is four months.',
   'd13.eda.wants': 'to know what her thyroid test means',
   'd13.eda.remote': 'Hello! I’m tired all the time and it won’t go away, so I had a blood test in December. My TSH is high. Do I have to see a specialist? At MegaClinic the wait for an endocrinologist is four months. Eda',

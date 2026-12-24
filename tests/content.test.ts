@@ -359,6 +359,7 @@ describe('lipud', () => {
       ...CLAIMS.flatMap((c) => [c.ifFlag, c.orFlag]),
       ...EVIDENCE.map((x) => x.from),
       ...WITNESSES.flatMap((w) => w.steps),
+      'joulud_kodus', 'kaardid_saadetud', // content/holidays.ts: pühade filmid
       'leida_laupaev', // content/hearing/evidence.ts: Leida annab ühe murtud lubaduse andeks
       ...DAYS.flatMap((d) => [
         ...d.patients.flatMap((p) => [p.ifFlag, p.ifNotFlag]),

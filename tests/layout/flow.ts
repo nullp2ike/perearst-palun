@@ -132,6 +132,16 @@ export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, 
     expect((await saved(page))?.day).toBe(2);
   });
 
+  flow('jõulufilm tuleb enne 9. päeva hommikut; uuesti laadides seda ei korrata', async (page, base) => {
+    await resumeAt(page, base, 8, { films: undefined });
+    await page.waitForSelector('.holiday-film');
+    await drive(page, '.scene.morning', ['.in-skip']);
+    expect(await saved(page)).toMatchObject({ day: 9, films: ['joulud'] });
+    await reload(page);
+    await page.waitForSelector('.scene.morning');
+    expect(await has(page, '.holiday-film'), 'filmi uuesti ei näidata').toBe(false);
+  });
+
   flow('pankrot õhtul → lõpufilm → lõpp; uuesti laadides sama lõpp, varasemast päevast saab jätkata', async (page, base) => {
     await resumeAt(page, base, 3, {});
     await page.waitForSelector('.scene.morning');

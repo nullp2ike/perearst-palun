@@ -80,7 +80,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         </header>
         <section class="booth">
           <div class="window">
-            <div class="cab-left">${cabinetWindowSvg()}</div>
+            <div class="cab-left">${cabinetWindowSvg(day.day)}</div>
             <div class="cab-diploma">${diplomaSvg()}</div>
             <div class="cab-door"><div class="crowd"></div>${cabinetDoorSvg()}</div>
             ${day.twist === 'kontroll' ? `<div class="inspector" aria-hidden="true">${inspectorSvg()}</div>` : ''}

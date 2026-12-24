@@ -150,6 +150,15 @@ window.__mount = async (kind, n) => {
     const [id, flag] = String(n).split(':');
     return void (await m('/src/scenes/endingFilm.ts')).runEndingFilm(stage, id, flag ? [flag] : []);
   }
+  if (kind === 'holiday') {
+    // Mängija ei saa kõiki pikimaid tekste korraga: seis tuleb testist, tekstid ja pildid mängust.
+    const { HOLIDAYS, variantOf } = await m('/src/content/holidays.ts');
+    const h = HOLIDAYS.find((x) => x.id === n);
+    const { t } = await m('/src/i18n/index.ts');
+    const len = (sh, v) => t('holiday.' + h.id + '.' + sh.id + '.' + v.id, { name: 'Hilda Tamm' }).length;
+    const longest = { ...h, shots: h.shots.map((sh) => ({ ...sh, variants: [{ ...[...sh.variants].sort((a, b) => len(sh, b) - len(sh, a))[0], when: undefined }] })) };
+    return void (await m('/src/scenes/holidayFilm.ts')).runHolidayFilm(stage, longest, await before(h.before));
+  }
   if (kind === 'hearing') return void (await m('/src/scenes/hearing.ts')).runHearing(stage, (await sim('perfect, activist')).hearingState);
   if (kind === 'audit') {
     const s = (await sim('coin-flipper', { audits: false })).state;
@@ -601,6 +610,16 @@ async function* walkEnd(page: Page): AsyncGenerator<string> {
     await page.waitForSelector('.end-film .in-caption');
     for (let i = 0; i < f.i; i++) await click(page, '.end-film .in-caption');
     yield `lõpufilm ${f.spec}: kaader ${f.i + 1}`;
+  }
+
+  // Pühade film: igal kaadril selle pikima tekstiga variant.
+  for (const id of ['joulud', 'uusaasta']) {
+    await mount(page, 'holiday', id);
+    await page.waitForSelector('.holiday-film .in-caption');
+    for (let i = 1; i <= 4; i++) {
+      if (i > 1) await click(page, '.holiday-film .in-caption');
+      yield `pühade film ${id}: kaader ${i}`;
+    }
   }
 
   await mount(page, 'hearing');

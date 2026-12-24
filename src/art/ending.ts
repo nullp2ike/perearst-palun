@@ -16,7 +16,7 @@ const KAI = ['#c4473a', '#5a3a28'] as const;
 
 const x = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /** Kirja suurus, millega silt mahub laiusesse `width`. */
-const fit = (label: string, width: number, max: number) => Math.min(max, width / (label.length * 0.62)).toFixed(1);
+export const fit = (label: string, width: number, max: number) => Math.min(max, width / (label.length * 0.62)).toFixed(1);
 
 function wrap(text: string, max: number): string[] {
   const out: string[] = [];
@@ -39,7 +39,7 @@ const person = (px: number, py: number, k: number, coat: string, hair: string, o
   `<g transform="translate(${px} ${py}) scale(${k})">${figure(0, 0, coat, hair, opts)}</g>`;
 
 /** Jutumull: ilmub viivitusega `delay`. Saba ots on punktis (`tipX`, mulli all). */
-function bubble(bx: number, by: number, w: number, text: string, o: { tipX?: number; delay?: number; size?: number; stroke?: string } = {}): string {
+export function bubble(bx: number, by: number, w: number, text: string, o: { tipX?: number; delay?: number; size?: number; stroke?: string } = {}): string {
   const size = o.size ?? 9;
   const stroke = o.stroke ?? INK;
   const rows = wrap(text, Math.floor((w - 12) / (size * 0.56)));
@@ -54,7 +54,7 @@ function bubble(bx: number, by: number, w: number, text: string, o: { tipX?: num
   </g>`;
 }
 
-const stars = (n: number, maxY = 110) =>
+export const stars = (n: number, maxY = 110) =>
   Array.from({ length: n }, (_, i) => `<circle class="in-star" cx="${(i * 97) % W}" cy="${(i * 53) % maxY}" r="${i % 3 ? 0.8 : 1.3}" style="animation-delay:${(i % 7) * 0.4}s"/>`).join('');
 
 const skyMorning = `<linearGradient id="en-morning" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f2"/><stop offset="1" stop-color="#fde6c8"/></linearGradient>`;
@@ -74,7 +74,7 @@ function home(hx: number, hy: number, s: number, lit: number[], alone = false): 
 }
 
 /** MegaKliiniku maja tänava ääres. `closed`: tuled kustus, uksel silt. */
-function megaHouse(mx: number, my: number, label: string, closed = false): string {
+export function megaHouse(mx: number, my: number, label: string, closed = false): string {
   const wall = closed ? '#9c7f90' : PINK;
   const glass = closed ? '#4d4350' : PINK_L;
   const sign = t('art.closed');

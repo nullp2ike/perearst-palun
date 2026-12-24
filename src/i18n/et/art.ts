@@ -35,4 +35,10 @@ export const art = {
   'art.ambulance': 'KIIRABI',
   'art.offer': '40 000 €',
   'art.lastOffer': 'VIIMANE',
+  'art.merry': 'Häid jõule kõigile!',
+  'art.seeDoctor': 'Käi perearsti juures ära!',
+  'art.theHam': 'See sink…',
+  'art.stillHere': 'Teie perearst on endiselt siin',
+  'art.newDoctor': 'Uus aasta, uus perearst!',
+  'art.sameOffer': 'Uus aasta, sama pakkumine.',
 };

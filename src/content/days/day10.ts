@@ -313,7 +313,7 @@ export const day10: DayContent = {
       label: t('d10.resistance.kaardid.label'),
       desc: t('d10.resistance.kaardid.desc'),
       cost: 20,
-      effects: { listSize: 15, burnout: 3 },
+      effects: { listSize: 15, burnout: 3, flag: 'kaardid_saadetud' },
     },
     {
       id: 'd10-selts',

@@ -528,6 +528,16 @@ A day can set `twist` in its `DayContent`. Each special day changes one familiar
 
 A new special day needs: the value in `Twist`, its rules in `session.ts`, a `twist.<id>.*` text set in both `ui.ts` files, a line in `twistText` (`src/scenes/morning.ts`) and in `TWIST_SUMMARY` (`src/report/main.ts`), and a day in `tests/layout/screens.layout.ts`.
 
+## Christmas and New Year
+
+Working days skip the holidays: day 8 is 23 December, day 9 is 28 December, day 10 is 29 December, day 11 is 4 January. The holidays themselves are two short films in `src/content/holidays.ts`. Each shot is a list of versions: the first whose `when(state)` holds is shown, and the last has no condition.
+
+- To add a version: add it to the shot (with `why`, in English, for the story map), add the text `holiday.<film>.<shot>.<version>` in both languages, handle its id in `src/art/holidays.ts`, and add a row to `SEEN` in `tests/dom/holidayFilm.test.ts`. The test fails if a version has no row.
+- There is no snow on Christmas Eve (the day 8 paper says so). It snows right after Christmas, so the New Year film has snow.
+- The films only show what already happened. They must not change numbers or set flags.
+- Two flags exist only for the films: `joulud_kodus` (day 8 evening) and `kaardid_saadetud` (day 10 evening).
+- Patients on days 6–13 may mention the holidays in passing. Keep it to a few words, and never let the holiday line hide the clue.
+
 ## A hard choice every week
 `src/content/dilemmas.ts` holds one dilemma per game week, delivered as a phone call marked `dilemma: true` (the window says there is no right answer). Rules:
 - Three options: help one, help the other, or help both and pay for it yourself (burnout or money). None is a mistake, none is fined, and the first two cost about the same.

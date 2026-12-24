@@ -36,4 +36,10 @@ export const art: Record<keyof typeof source, string> = {
   'art.ambulance': 'AMBULANCE',
   'art.offer': '€40,000',
   'art.lastOffer': 'LAST OFFER',
+  'art.merry': 'Merry Christmas, everyone!',
+  'art.seeDoctor': 'Best see a family doctor!',
+  'art.theHam': 'The ham…',
+  'art.stillHere': 'Your family doctor is still here',
+  'art.newDoctor': 'New year, new family doctor!',
+  'art.sameOffer': 'New year, same offer.',
 };

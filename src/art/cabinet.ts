@@ -6,8 +6,26 @@
 const svg = (vb: string, body: string, extra = '') =>
   `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" ${extra}>${body}</svg>`;
 
+/** Pühade ajal (kolmekuningapäevani): tuled akna kohal ja küünlakaar aknalaual. */
+export const FESTIVE_UNTIL = 13;
+const festive = () => {
+  const bulbs = Array.from({ length: 9 }, (_, i) => {
+    const x = 14 + i * 13.2;
+    const y = 27 + Math.sin(((i % 4) / 4) * Math.PI) * 9;
+    return `<circle class="cab-bulb" style="animation-delay:${(i % 3) * 0.7}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${['#ffd36b', '#d9473b', '#7fc08a'][i % 3]}"/>`;
+  }).join('');
+  const candles = [-24, -16, -8, 0, 8, 16, 24]
+    .map((x) => {
+      const y = -14 + Math.abs(x) * 0.5;
+      return `<rect x="${x - 1.4}" y="${y - 9}" width="2.8" height="9" fill="#fbf6ec"/><ellipse class="cab-flame" cx="${x}" cy="${y - 12}" rx="1.9" ry="3.2" fill="#ffc64a"/>`;
+    })
+    .join('');
+  return `<path d="M10 24 Q36 44 64 25 Q92 44 124 24" fill="none" stroke="#2f4a3e" stroke-width="1.6"/>${bulbs}
+    <g class="cab-arch" transform="translate(44 154)"><path d="M-27 0 Q-24 -14 0 -14 Q24 -14 27 0" fill="none" stroke="#b8875a" stroke-width="3.4"/><rect x="-29" y="-3" width="58" height="4" rx="1.5" fill="#a87a52"/>${candles}</g>`;
+};
+
 /** Kabineti vasak sein: aken (Eesti talv), lillepott aknalaual ja radiaator. viewBox 0 0 140 290. */
-export function cabinetWindowSvg(): string {
+export function cabinetWindowSvg(day = 0): string {
   const spruce = (x: number, y: number, s: number) =>
     `<g transform="translate(${x} ${y}) scale(${s})">
       <rect x="-1.5" y="0" width="3" height="6" fill="#4a3a2c"/>
@@ -53,6 +71,7 @@ export function cabinetWindowSvg(): string {
       <path d="M-8 4 H14 L11 22 H-5 Z" fill="#b8643b"/>
       <rect x="-9" y="2" width="24" height="4" rx="1" fill="#a3542f"/>
     </g>
+    ${day && day <= FESTIVE_UNTIL ? festive() : ''}
     <rect x="14" y="176" width="104" height="4" rx="2" fill="#c9c5ba"/>
     ${fins}
     <rect x="14" y="230" width="104" height="4" rx="2" fill="#b9b4a8"/>

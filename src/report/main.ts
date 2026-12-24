@@ -6,7 +6,8 @@ import { EXTRA_CALL_IDS, extraCall } from '../content/outcalls';
 import { FREE_PROMISES, PROMISE_IDS, promiseRule, type PromiseId } from '../content/promises';
 import { PROMISE_GRACE } from '../rules/promises';
 import { DATE_CALL_COST, DATE_CALL_IDS, DATE_CALL_LATE, dateCall, dateCallWho } from '../content/dateCalls';
-import { t } from '../i18n';
+import { t, type TKey } from '../i18n';
+import { HOLIDAYS, holidayText } from '../content/holidays';
 import { INVESTMENT_IDS, INVESTMENTS, LAST_INVEST_DAY } from '../rules/investments';
 import { EXTRA_MESSAGES, messagesPerDay } from '../content/messages';
 import { isStandby, MIN_BOOKED, STANDBY } from '../content/standby';
@@ -361,6 +362,17 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       .join('') +
     '</tbody>';
   labelCells($('endTable'));
+
+  // ---------- Holidays ----------
+  $('holidayTable').innerHTML =
+    '<thead><tr><th>Film</th><th>Picture</th><th>Shown when</th><th>Text</th></tr></thead><tbody>' +
+    HOLIDAYS.flatMap((h) =>
+      h.shots.flatMap((shot, i) =>
+        shot.variants.map((v) => `<tr><td><b>${esc(t(`holiday.${h.id}.label` as TKey))}</b><br><span class="muted">before day ${h.before}</span></td><td>${i + 1} · <code>${esc(shot.id)}.${esc(v.id)}</code></td><td>${esc(v.why)}</td><td>${esc(holidayText(h, shot, v))}</td></tr>`),
+      ),
+    ).join('') +
+    '</tbody>';
+  labelCells($('holidayTable'));
 
   // ---------- Hearing ----------
   const evTitle = (id: string) => EVIDENCE.find((e) => e.id === id)?.title ?? id;
