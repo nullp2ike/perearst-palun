@@ -19,7 +19,7 @@ import { simulate, STRATEGIES } from '../../src/sim/simulate';
 import { LATE_BURNOUT, remoteView } from '../../src/rules/inbox';
 import { applyEffects, clearSave, load, newGame, save, SAVE_KEY } from '../../src/state/gameState';
 import { t } from '../../src/i18n';
-import { TOOL_DRAWER_FROM, toolMinutes } from '../../src/rules/session';
+import { TOOL_DRAWER_FROM } from '../../src/rules/session';
 import { TOOL_LABEL } from '../../src/content/reference';
 import { $, dialogText, pickDx, playDesk, resetStage, root, seated, stamp, useStage, wait } from './play';
 
@@ -69,7 +69,7 @@ describe('lauastseen', () => {
     const rows = [...root.querySelectorAll<HTMLButtonElement>('.tools-modal [data-tool]')];
     expect(rows.map((r) => r.dataset.tool)).toEqual(day.tools);
     for (const r of rows) expect(!!r.querySelector('.ts-new'), `${r.dataset.tool}: uus`).toBe(!prev.includes(r.dataset.tool as Tool));
-    expect(rows[0].textContent).toContain(`+${toolMinutes(day.tools[0])} min`);
+    expect(root.querySelector('.tools-modal')!.textContent, 'ajakulu ei näidata').not.toMatch(/\d+ min/);
     const before = s.flags.length;
     rows[0].click();
     expect($('.tools-modal')).toBeNull();

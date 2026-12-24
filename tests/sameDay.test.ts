@@ -235,6 +235,27 @@ describe('vabale ajale tulijad: reeglid', () => {
     expect(sameDayPool(DAYS[0], newGame(1), DAYS[0].patients)).toHaveLength(SAME_DAY.max);
   });
 
+  it('sama päeva tulijad ei korda üksteise juttu; ka eile ja üleeile kuuldu ei tule kohe tagasi', () => {
+    const lines = (c: PatientCase) => c.lines.map((l) => l.text);
+    let repeats = 0;
+    let all = 0;
+    for (let seed = 1; seed <= 12; seed++) {
+      const s = newGame(seed);
+      for (const day of WORK_DAYS) {
+        const pool = sameDayPool(day, s, day.patients);
+        expect(pool, `${day.day}`).toHaveLength(SAME_DAY.max);
+        const today = pool.flatMap(lines);
+        // Ka kuus kutsutut korraga: igaühel oma sõnad.
+        expect(new Set(today).size, `seeme ${seed}, päev ${day.day}: ${today.join(' | ')}`).toBe(today.length);
+        const old = new Set(s.history.filter((h) => h.day === day.day - 1).flatMap((h) => lines(findCase(h.caseId)!)));
+        all += today.length;
+        repeats += today.filter((x) => old.has(x)).length;
+        for (const c of pool.slice(0, 3)) s.history.push({ day: day.day, caseId: c.id, stamp: c.correct[0], correct: true, overBudget: false, bribe: false });
+      }
+    }
+    expect(repeats / all).toBeLessThan(0.05);
+  });
+
   it('sama mängu jooksul ei tule sama inimene kaks korda ega kanna päris patsiendi nime', () => {
     const r = simulate({ ...STRATEGIES.find((x) => x.name.startsWith('perfect, fast'))!, thinkSec: 5 }, 3);
     const names = r.state.history.filter((h) => h.caseId.startsWith(FILLER_PREFIX) && !h.caseId.includes('~')).map((h) => findCase(h.caseId)!.name);

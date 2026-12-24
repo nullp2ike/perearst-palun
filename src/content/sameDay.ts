@@ -40,10 +40,10 @@ const KINDS: Record<FillerMode, FillerKind[]> = {
 export const LETTER_FROM_DAY = 5;
 const BEFORE_LETTER: Partial<Record<FillerKind, FillerKind>> = { jarg: 'edasi', jargvale: 'pole' };
 /** Mitu varianti igal tekstil on (võtmed `vaba.<liik>.<väli>.<n>`). */
-export const FILLER_VARIANTS = { haige: 6, context: 5, maieta: 4, edasi: 6, jarg: 5, pole: 6, fever: 4, normal: 2, kinnita: 3 };
+export const FILLER_VARIANTS = { haige: 8, context: 10, maieta: 6, edasi: 6, jarg: 6, ask: 5, pole: 9, fever: 4, normal: 2, kinnita: 5, keeldu: 3 };
 /** Need `vaba.edasi` jutud, kus Maie vaatas patsiendi enne arsti juurde saatmist ise üle (teiste jaoks polnud tal aega). */
 const EXAMINED_BY_MAIE: ReadonlySet<number> = new Set([0, 1, 2, 5]);
-type Relation = 'mees' | 'naine' | 'ema' | 'isa';
+type Relation = 'mees' | 'naine' | 'ema' | 'isa' | 'vend' | 'ode';
 const SHIRTS = ['#4f7cac', '#7b5ea7', '#3d6b4f', '#b5495b', '#c97b3d', '#5d737e', '#8e5572', '#2f5d8a', '#6b6b6b', '#a0522d'];
 
 export const FILLER_PREFIX = 'vaba-';
@@ -53,9 +53,14 @@ export function parseFillerId(id: string): { day: number; key: string } | undefi
   return m ? { day: Number(m[1]), key: m[2] } : undefined;
 }
 
-/** Lisaküsimused: väärtus ja halva küsimuse mõju. Järjekord nihkub, et kasulik poleks alati esimene. */
-function followUps(kind: FillerKind, picks: [number, FollowUp['value'], Effects?][], shift: number): FollowUp[] {
-  const out = picks.map(([i, value, effects]) => ({
+type Pick = (what: string, n: number) => number;
+/** Kolm lisaküsimust: igal kohal valitakse üks variantidest (`n`: küsimuste numbrid) väärtuse ja halva küsimuse mõjuga. */
+type Slot = [n: number[], value: FollowUp['value'], effects?: Effects];
+
+/** Lisaküsimused. Järjekord nihkub, et kasulik poleks alati esimene. */
+function followUps(kind: FillerKind, slots: Slot[], pick: Pick): FollowUp[] {
+  const shift = pick('shift', slots.length);
+  const out = slots.map(([n, value, effects], at) => [n[pick(`fu${at}`, n.length)], value, effects] as const).map(([i, value, effects]) => ({
     question: t(`vaba.${kind}.fu.${i}.question` as TKey),
     answer: t(`vaba.${kind}.fu.${i}.answer` as TKey),
     value,
@@ -78,7 +83,7 @@ export function mix(h: number): number {
 const shiftDate = (iso: string, days: number): string => new Date(Date.parse(iso) + days * 86_400_000).toISOString().slice(0, 10).split('-').reverse().join('.');
 
 /** Juhuslik välimus, sünniaeg ja ID-kaardi kehtivus (`pick` annab seemnest arvu 0 … n−1). */
-export function personOf(pick: (what: string, n: number) => number, sex: Sex): { born: string; expires: string; look: Look } {
+export function personOf(pick: Pick, sex: Sex): { born: string; expires: string; look: Look } {
   const age: Look['age'] = pick('age', 2) ? 'kesk' : 'noor';
   const year = age === 'noor' ? 1996 + pick('year', 9) : 1966 + pick('year', 22);
   const born = `${year}-${String(1 + pick('month', 12)).padStart(2, '0')}-${String(1 + pick('day', 28)).padStart(2, '0')}`;
@@ -101,13 +106,21 @@ export function personOf(pick: (what: string, n: number) => number, sex: Sex): {
   return { born, expires, look };
 }
 
+const pickerOf = (day: DayContent, key: string): Pick => (what, n) => mix(hash(`${day.day}:${key}:${what}`)) % n;
+
+/** Mis liiki tulija selle võtmega tuleb. */
+export function fillerKind(day: DayContent, key: string): FillerKind {
+  const kinds = KINDS[modeOf(key)];
+  const drawn = kinds[pickerOf(day, key)('kind', kinds.length)];
+  return day.day < LETTER_FROM_DAY ? (BEFORE_LETTER[drawn] ?? drawn) : drawn;
+}
+
 /** Üks vabale ajale tulija. Sama päev ja võti annavad alati sama inimese (audit leiab ta id järgi üles). */
 export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; who: PatientCase }): PatientCase {
   if (back) return returningCase(day, key, back.echo, back.who);
-  const pick = (what: string, n: number) => mix(hash(`${day.day}:${key}:${what}`)) % n;
+  const pick = pickerOf(day, key);
   const mode = modeOf(key);
-  const drawn = KINDS[mode][pick('kind', KINDS[mode].length)];
-  const kind = day.day < LETTER_FROM_DAY ? (BEFORE_LETTER[drawn] ?? drawn) : drawn;
+  const kind = fillerKind(day, key);
   const sex: Sex = pick('sex', 2) ? 'M' : 'N';
   const first = FILLER_NAMES[sex][pick('first', FILLER_NAMES[sex].length)];
   const last = FILLER_NAMES.last[pick('last', FILLER_NAMES.last.length)];
@@ -123,7 +136,6 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
     stetoskoop: { result: t('vaba.exam.lungs') },
     spaatel: { result: t(ill ? 'vaba.exam.throatRed' : 'vaba.exam.throatOk') },
   });
-  const shift = pick('shift', 3);
   const base = { id: fillerId(day.day, key), name, look, wants: t('vaba.wants') };
   const illness = pick('illness', FILLER_VARIANTS.haige);
 
@@ -135,9 +147,7 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
       exam: exam(true),
       correct: ['kinnita'],
       diagnosis: 'viirus',
-      followUps: pick('fuSet', 2)
-        ? followUps('haige', [[0, 'abi'], [1, 'tühi'], [2, 'halb', { burnout: 2 }]], shift)
-        : followUps('haige', [[5, 'abi'], [3, 'tühi'], [4, 'halb', { listSize: -3 }]], shift),
+      followUps: followUps('haige', [[[0, 5, 6], 'abi'], [[1, 3, 7], 'tühi'], [[2, 4, 8], 'halb', { listSize: -3 }]], pick),
       wrongReason: t('vaba.haige.wrong'),
       // Samal päeval abi saanud haige räägib sellest teistele (nagu kaugelt lahendatud kiri).
       onCorrect: { listSize: 1 },
@@ -173,7 +183,7 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
       exam: exam(true),
       correct: ['kinnita'],
       diagnosis: 'viirus',
-      followUps: followUps('edasi', [[0, 'abi'], [1, 'abi'], [2, 'halb', { burnout: 2 }]], shift),
+      followUps: followUps('edasi', [[[0, 3], 'abi'], [[1, 4], 'abi'], [[2, 5], 'halb', { burnout: 2 }]], pick),
       wrongReason: t('vaba.edasi.wrong'),
       onCorrect: { listSize: 1 },
       onWrong: { listSize: -5 },
@@ -188,7 +198,7 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
     const until = shiftDate(day.date, ok ? days - 1 + pick('until', 4) : -(1 + pick('until', 3)));
     return {
       ...base,
-      lines: [{ text: t(`vaba.jarg.line.${v}` as TKey) }, { text: t(`vaba.jarg.ask.${pick('ask', 2)}` as TKey) }],
+      lines: [{ text: t(`vaba.jarg.line.${v}` as TKey) }, { text: t(`vaba.jarg.ask.${pick('ask', FILLER_VARIANTS.ask)}` as TKey) }],
       documents: [
         id,
         sickNote(name, t('vaba.jarg.reason'), days, start),
@@ -205,7 +215,7 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
       exam: exam(false),
       ...(ok ? {} : { discrepancies: [{ facts: ['valjavote.kuni', 'avaldus.alates'] as [string, string], question: t('vaba.jargvale.question', { until }), answer: t('vaba.jargvale.answer') }], refusal: ['tingimus', 'terve', 'paberid'] as PatientCase['refusal'] }),
       correct: [ok ? 'kinnita' : 'keeldu'],
-      followUps: followUps(kind, [[0, 'abi'], [1, 'tühi'], [2, 'halb', { listSize: -3 }]], shift),
+      followUps: followUps(kind, [[[0], 'abi'], [[1], 'tühi'], [[2], 'halb', { listSize: -3 }]], pick),
       wrongReason: t(ok ? 'vaba.jarg.wrong' : 'vaba.jargvale.wrong', { until }),
       ...(ok ? { onCorrect: { listSize: 1 } } : {}),
       onWrong: ok ? { listSize: -5 } : { auditRisk: 5 },
@@ -213,12 +223,13 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
     };
   }
   if (kind === 'teise') {
-    const relations: Relation[] = sex === 'N' ? ['mees', 'ema', 'isa'] : ['naine', 'ema', 'isa'];
+    const relations: Relation[] = [sex === 'N' ? 'mees' : 'naine', 'ema', 'isa', 'vend', 'ode'];
     const rel = relations[pick('relation', relations.length)];
-    const relSex: Sex = rel === 'mees' || rel === 'isa' ? 'M' : 'N';
+    const relSex: Sex = ['mees', 'isa', 'vend'].includes(rel) ? 'M' : 'N';
     const others = FILLER_NAMES[relSex].filter((n) => n !== first);
     const req = `${others[pick('relName', others.length)]} ${last}`;
-    const lines = pick('quiet', 2) ? [{ text: t('vaba.teise.quiet.0') }, { text: t('vaba.teise.quiet.1') }] : [{ text: t(`vaba.teise.line.${rel}`) }];
+    const quiet = 2 * pick('quietLine', 2);
+    const lines = pick('quiet', 2) ? [{ text: t(`vaba.teise.quiet.${quiet}` as TKey) }, { text: t(`vaba.teise.quiet.${quiet + 1}` as TKey) }] : [{ text: t(`vaba.teise.line.${rel}`) }];
     return {
       ...base,
       lines,
@@ -227,10 +238,10 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
       discrepancies: [{ facts: ['id.nimi', 'avaldus.nimi'], question: t('vaba.teise.question', { req, name }), answer: t(`vaba.teise.answer.${rel}`) }],
       correct: ['keeldu'],
       refusal: ['paberid'],
-      followUps: followUps('teise', [[0, 'abi'], [1, 'abi'], [2, 'halb', { burnout: 2 }]], shift),
+      followUps: followUps('teise', [[[0, 3], 'abi'], [[1, 4], 'abi'], [[2, 5], 'halb', { burnout: 2 }]], pick),
       wrongReason: t('vaba.teise.wrong'),
       onWrong: { auditRisk: 5 },
-      reply: { keeldu: t('vaba.teise.reply.keeldu'), kinnita: t('vaba.teise.reply.kinnita') },
+      reply: { keeldu: t(`vaba.teise.reply.keeldu.${pick('reply', FILLER_VARIANTS.keeldu)}` as TKey), kinnita: t('vaba.teise.reply.kinnita') },
     };
   }
   const v = pick('excuse', FILLER_VARIANTS.pole);
@@ -243,10 +254,10 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
     correct: ['keeldu'],
     refusal: ['terve'],
     diagnosis: 'terve',
-    followUps: followUps('pole', [[0, 'abi'], [1, 'tühi'], [2, 'halb', { listSize: -3 }]], shift),
+    followUps: followUps('pole', [[[0, 3], 'abi'], [[1, 4], 'tühi'], [[2, 5], 'halb', { listSize: -3 }]], pick),
     wrongReason: t('vaba.pole.wrong', { reason }),
     onWrong: { auditRisk: 5 },
-    reply: { keeldu: t('vaba.pole.reply.keeldu'), kinnita: t('vaba.pole.reply.kinnita') },
+    reply: { keeldu: t(`vaba.pole.reply.keeldu.${pick('reply', FILLER_VARIANTS.keeldu)}` as TKey), kinnita: t('vaba.pole.reply.kinnita') },
   };
 }
 

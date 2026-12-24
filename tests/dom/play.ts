@@ -66,7 +66,7 @@ export function sameDayOf(day: DayContent, s: GameState): PatientCase[] {
   const today = nurseTriage(day, s, todaysCases(day, s.seed)).here.filter((p) => (!p.ifFlag || s.flags.includes(p.ifFlag)) && (!p.ifNotFlag || !s.flags.includes(p.ifNotFlag)));
   const messages = [...todaysMessages(day, s), ...extraMessages(day, s.seed)];
   const known = returningCaller(day, s, today);
-  return [...messages, ...(known ? [known] : []), ...sameDayPool(day, { seed: s.seed, flags: [...s.flags], difficulty: s.difficulty }, [...today, ...todaysMessages(day, s)])];
+  return [...messages, ...(known ? [known] : []), ...sameDayPool(day, { seed: s.seed, flags: [...s.flags], difficulty: s.difficulty, history: [...s.history] }, [...today, ...todaysMessages(day, s), ...(known ? [known] : [])])];
 }
 
 /** Eilsed kirjasaatjad, kes kutsuti vastuvõtule: algsed juhtumid. */

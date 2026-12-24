@@ -14,15 +14,14 @@ import type { CounselTopic, DayContent, Diagnosis, RefusalReason, Document, Mood
 import { briefing } from '../rules/briefing';
 import { DayRecorder, openDay, replay } from '../rules/midday';
 import { onLeave } from '../leave';
-import { THINK_MINUTES } from '../rules/maie';
-import { type Citation, COST, COUNSEL_FEE, type DaySession, type DayResult, type Gift, OUT_CALL, dateCallOf, type OutCallTo, TOOL_DRAWER_FROM } from '../rules/session';
-import { DATE_CALL_COST, DATE_CALL_IDS, dateCall, dateCallWho } from '../content/dateCalls';
+import { type Citation, COUNSEL_FEE, dateCallOf, type DaySession, type DayResult, type Gift, type OutCallTo, TOOL_DRAWER_FROM } from '../rules/session';
+import { DATE_CALL_IDS, dateCall, dateCallWho } from '../content/dateCalls';
 import type { NoShow } from '../rules/noShow';
 import { VACCINE_FROM_DAY } from '../rules/vaccine';
 import { RESCHEDULE_FROM_DAY } from '../rules/reschedule';
 import { LATE_BURNOUT } from '../rules/inbox';
 import { AI_FEE, AI_FROM_DAY } from '../rules/ai';
-import { isResidentDay, TWIST, TWIST_ICON } from '../rules/twist';
+import { isResidentDay, TWIST_ICON } from '../rules/twist';
 import { realLifeFor } from '../content/realLife';
 import { DAYS, findCase } from '../content/days';
 import { caseLinks, guideLinks, guidesMet } from '../content/guides';
@@ -77,7 +76,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="tb-btns">
             ${testerMode() ? `<button class="btn btn-hour" title="${esc(t('debug.hourTitle'))}" aria-label="${esc(t('debug.hourTitle'))}">${esc(t('debug.hour'))}</button>` : ''}
             ${ses.hasInbox ? `<button class="btn tb-inbox-item" title="${esc(t('inbox.counter'))}">📨 <b class="tb-inbox"></b><span class="m-hide"> ${esc(t('inbox.title'))}</span></button>` : ''}
-            ${day.day >= AI_FROM_DAY ? `<button class="btn btn-ai" disabled title="${esc(t('ai.title', { min: COST.ai, fee: AI_FEE }))}" aria-label="${esc(t('ai.title', { min: COST.ai, fee: AI_FEE }))}">🤖<span class="m-hide"> ${esc(t('ai.short'))}</span></button>` : ''}
+            ${day.day >= AI_FROM_DAY ? `<button class="btn btn-ai" disabled title="${esc(t('ai.title', { fee: AI_FEE }))}" aria-label="${esc(t('ai.title', { fee: AI_FEE }))}">🤖<span class="m-hide"> ${esc(t('ai.short'))}</span></button>` : ''}
             ${day.day >= RESCHEDULE_FROM_DAY ? `<button class="btn btn-waiting" title="${esc(t('reschedule.title'))}">🪑<span class="m-hide"> ${esc(t('reschedule.title'))}</span></button>` : ''}
             <button class="btn btn-rules" title="${esc(t('desk.rules'))}">📖<span class="m-hide"> ${esc(t('desk.rules'))}</span></button>
           </div>
@@ -316,7 +315,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         return;
       }
       if (!by || !ses.canTranslate) return;
-      const b = el(`<button class="btn btn-translate">🗣 ${esc(t(`desk.translate.${by === 'puudub' ? 'telefon' : by}`, { min: ses.translateCost }))}</button>`);
+      const b = el(`<button class="btn btn-translate">🗣 ${esc(t(`desk.translate.${by === 'puudub' ? 'telefon' : by}`))}</button>`);
       b.addEventListener('click', () => {
         if (!current || busy || !ses.translate()) return;
         b.remove();
@@ -347,7 +346,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if ((old?.dataset.kind ?? '') === want || (old && current && !want && ses.ringing)) return;
       old?.remove();
       if (!want) return;
-      const b = el(`<button class="btn btn-maie" data-kind="${want}">${want === 'coffee' ? `☕ ${esc(t('maie.coffee', { min: ses.coffeeMinutes }))}` : `👩‍⚕️ ${esc(t('maie.help'))}`}</button>`);
+      const b = el(`<button class="btn btn-maie" data-kind="${want}">${want === 'coffee' ? `☕ ${esc(t('maie.coffee'))}` : `👩‍⚕️ ${esc(t('maie.help'))}`}</button>`);
       b.addEventListener('click', want === 'coffee' ? coffeeBreak : askForHelp);
       dialog.insertBefore(b, dialog.querySelector('.btn-translate'));
       if (!dialog.querySelector('.btn-translate')) reveal(b);
@@ -402,7 +401,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         scene,
         `<div class="call maie-help"><div class="call-head">👩‍⚕️ ${esc(t('maie.helpHead'))}</div>
          ${tools.length ? `<p class="call-text">${esc(t('maie.helpMeasure'))}</p>` : ''}
-         <div class="call-opts">${tools.map((x) => `<button class="btn" data-measure="${x}">${TOOL_LABEL[x].icon} ${esc(TOOL_LABEL[x].name)}</button>`).join('')}${ses.canAskMaie ? `<button class="btn btn-think">💬 ${esc(t('maie.helpThink', { min: THINK_MINUTES }))}</button>` : ''}<button class="btn btn-small btn-help-close">${esc(t('maie.helpClose'))}</button></div></div>`,
+         <div class="call-opts">${tools.map((x) => `<button class="btn" data-measure="${x}">${TOOL_LABEL[x].icon} ${esc(TOOL_LABEL[x].name)}</button>`).join('')}${ses.canAskMaie ? `<button class="btn btn-think">💬 ${esc(t('maie.helpThink'))}</button>` : ''}<button class="btn btn-small btn-help-close">${esc(t('maie.helpClose'))}</button></div></div>`,
         'phone-modal maie-modal',
       );
       const close = () => {
@@ -567,18 +566,18 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const wasPaused = paused;
       paused = true;
       const extra = ses.extraCall;
-      const all: { to: OutCallTo; label: string; min: number }[] = [
-        { to: 'maie', label: t(maieLeft ? 'desk.agencyNurse' : 'desk.nurse'), min: OUT_CALL.nurseCost },
-        { to: 'kai', label: t('outcall.kai'), min: OUT_CALL.homeCost },
-        { to: 'mia', label: t('outcall.mia'), min: OUT_CALL.homeCost },
-        { to: 'patsient', label: t('outcall.patient'), min: OUT_CALL.patientCost },
-        ...(extra ? [{ to: 'eri' as const, label: extra.who, min: Math.min(...extra.options.map((o) => o.min)) }] : []),
-        ...DATE_CALL_IDS.map((id) => ({ to: `kp:${id}` as const, label: dateCallWho(id), min: DATE_CALL_COST.early })),
+      const all: { to: OutCallTo; label: string }[] = [
+        { to: 'maie', label: t(maieLeft ? 'desk.agencyNurse' : 'desk.nurse') },
+        { to: 'kai', label: t('outcall.kai') },
+        { to: 'mia', label: t('outcall.mia') },
+        { to: 'patsient', label: t('outcall.patient') },
+        ...(extra ? [{ to: 'eri' as const, label: extra.who }] : []),
+        ...DATE_CALL_IDS.map((id) => ({ to: `kp:${id}` as const, label: dateCallWho(id) })),
       ];
       const contacts = ses.contacts.map((to) => all.find((c) => c.to === to)!);
       const list = () =>
         `<div class="call-opts out-list">${contacts
-          .map((c) => `<button class="btn out-pick" data-to="${c.to}" ${ses.callable(c.to) ? '' : 'disabled'}>${esc(c.label)} <small>· ${esc(ses.callable(c.to) ? t(c.to === 'eri' || dateCallOf(c.to) ? 'outcall.costFrom' : 'outcall.cost', { min: c.min }) : t('outcall.done'))}</small></button>`)
+          .map((c) => `<button class="btn out-pick" data-to="${c.to}" ${ses.callable(c.to) ? '' : 'disabled'}>${esc(c.label)}${ses.callable(c.to) ? '' : ` <small>· ${esc(t('outcall.done'))}</small>`}</button>`)
           .join('')}<button class="btn btn-out-cancel">${esc(t('outcall.cancel'))}</button></div>`;
       const m = modal(scene, `<div class="call"><div class="call-head">☎ ${esc(t('outcall.title'))}</div><div class="out-body">${list()}</div></div>`, 'phone-modal');
       const body = m.box.querySelector<HTMLElement>('.out-body')!;
@@ -606,7 +605,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
               m.box.querySelector('.call-head')!.textContent = `☎ ${extra!.who}`;
               babble(extra!.text, { ...voiceFor(extra!.who), phone: true });
               body.innerHTML = `<p class="call-text">${esc(extra!.text)}</p><div class="call-opts">${extra!.options
-                .map((o, i) => `<button class="btn out-answer" data-i="${i}">${esc(o.label)} <small>· ${esc(t('outcall.cost', { min: o.min }))}</small></button>`)
+                .map((o, i) => `<button class="btn out-answer" data-i="${i}">${esc(o.label)}</button>`)
                 .join('')}</div>`;
               body.querySelectorAll<HTMLButtonElement>('.out-answer').forEach((x) => x.addEventListener('click', (e) => e.detail > 1 || talk('eri', Number(x.dataset.i))));
               return;
@@ -751,7 +750,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const m = modal(
         scene,
         `<div class="waiting-room"><h2>${esc(t('reschedule.title'))}</h2>
-          <p class="rb-sub">${esc(t('reschedule.intro', { min: ses.rescheduleCost }))}</p>
+          <p class="rb-sub">${esc(t('reschedule.intro'))}</p>
           <ol class="wr-list"></ol>
           <button class="btn btn-close">${esc(t('reschedule.close'))}</button></div>`,
         'rules-modal',
@@ -803,7 +802,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           <div class="ts-list">${day.tools
             .map((tl) => {
               const used = ses.hasUsedTool(tl);
-              return `<button class="btn ts-tool${used ? ' used' : ''}" data-tool="${tl}" ${used ? 'disabled' : ''}><span class="ts-icon">${TOOL_LABEL[tl].icon}</span><span class="ts-name">${esc(TOOL_LABEL[tl].name)}${freshTools.includes(tl) ? ` <i class="ts-new">${esc(t('desk.toolNew'))}</i>` : ''}</span><small>${used ? '✓' : esc(t('desk.toolMinutes', { n: ses.toolMinutes(tl) }))}</small></button>`;
+              return `<button class="btn ts-tool${used ? ' used' : ''}" data-tool="${tl}" ${used ? 'disabled' : ''}><span class="ts-icon">${TOOL_LABEL[tl].icon}</span><span class="ts-name">${esc(TOOL_LABEL[tl].name)}${freshTools.includes(tl) ? ` <i class="ts-new">${esc(t('desk.toolNew'))}</i>` : ''}</span>${used ? '<small>✓</small>' : ''}</button>`;
             })
             .join('')}</div>
           <button class="btn btn-close">${esc(t('reschedule.close'))}</button></div>`,
@@ -883,7 +882,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
          <div class="walkin-body"><div class="walkin-face">${patientSvg(p.look, { mood: moodOf(p) })}</div>
          <div><div class="walkin-who">${esc(t('walkin.nurseSays', { nurse }))}</div><p class="call-text">${esc(w.triage)}</p></div></div>
          <p class="walkin-status">${esc(t('walkin.status', { clock: fmtClock(ses.minute), n: queue.length }))}</p>
-         <div class="call-opts"><button class="btn" data-c="vastu">${esc(t('walkin.accept', { min: COST.triage }))}</button><button class="btn" data-c="aeg">${esc(t('walkin.book'))}</button></div></div>`,
+         <div class="call-opts"><button class="btn" data-c="vastu">${esc(t('walkin.accept'))}</button><button class="btn" data-c="aeg">${esc(t('walkin.book'))}</button></div></div>`,
         'phone-modal walkin-modal',
       );
       m.box.querySelectorAll<HTMLButtonElement>('[data-c]').forEach((b) =>
@@ -1059,7 +1058,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (!h) return (vacBox.innerHTML = '');
       const vaccine = h.topic === 'vaktsiin';
       const topic = h.topic as Exclude<CounselTopic, 'vaktsiin'>;
-      const offer = vaccine ? t('vaccine.offer', { min: COST.persuade }) : t(`counsel.offer.${topic}`, { min: COST.counsel });
+      const offer = vaccine ? t('vaccine.offer') : t(`counsel.offer.${topic}`);
       vacBox.innerHTML = `<button class="btn btn-offer">${esc(offer)}</button>`;
       vacBox.querySelector('.btn-offer')!.addEventListener('click', () => {
         if (!current || busy) return;
@@ -1113,7 +1112,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       if (!ses.recordVisible) {
         // Elektrikatkestus: digilugu ei tööta, paberkaardi saab arhiivist tuua (kirjal paberkaarti pole).
         dlBody.innerHTML = `<div class="dl-empty dl-power">⚡ ${esc(t('desk.dlPowerOut'))}</div>${
-          ses.canFetchPaperCard ? `<button class="btn dl-paper">${esc(t('desk.paperCard', { min: TWIST.paperCard }))}</button>` : ''
+          ses.canFetchPaperCard ? `<button class="btn dl-paper">${esc(t('desk.paperCard'))}</button>` : ''
         }`;
         dlBody.querySelector('.dl-paper')?.addEventListener('click', () => {
           if (busy || !ses.fetchPaperCard()) return;

@@ -85,6 +85,12 @@ export const nurse = {
   'vaba.edasi.fu.1.answer': 'Ei, hingata saan. Trepist tulin ka ise üles.',
   'vaba.edasi.fu.2.question': 'Miks te siis kohe minu juurde ei tulnud?',
   'vaba.edasi.fu.2.answer': 'Sest kõigepealt minnakse õe juurde! Ise panite selle seina peale kirja. Kas te oma silte ei loe?',
+  'vaba.edasi.fu.3.question': 'Kui kõrge palavik on olnud?',
+  'vaba.edasi.fu.3.answer': 'Õhtuks tõuseb, hommikuks natuke langeb. Magan siis, kui see otsustada ei suuda.',
+  'vaba.edasi.fu.4.question': 'Kas rinnus pistab, kui sügavalt sisse hingate?',
+  'vaba.edasi.fu.4.answer': 'Ei pista. Ajab ainult köhima.',
+  'vaba.edasi.fu.5.question': 'Kas õde ei oleks saanud seda ise korda ajada?',
+  'vaba.edasi.fu.5.answer': 'Seda küsige temalt. Ta ütles, et te kindlasti küsite.',
   'vaba.edasi.wrong': 'Õde saatis haige inimese sinu juurde. Palavik, punane kurk ja puhtad kopsud = viirusnakkus, leht oli õigustatud.',
 
   // Haiglast tulnu: leht jätkub nii kaua, kui väljavõte lubab. Jutt on mõlemal juhul sama, otsustab kuupäev.
@@ -102,8 +108,13 @@ export const nurse = {
   'vaba.jarg.what.3': 'Põlve meniskioperatsioon',
   'vaba.jarg.line.4': 'Tere. Mul oli songaoperatsioon. Kirurg ütles, et midagi kohvitassist raskemat ei tohi tõsta.',
   'vaba.jarg.what.4': 'Kubemesonga operatsioon',
+  'vaba.jarg.line.5': 'Tere. Kukkusin jääl ja murdsin kaks roiet. Palun ärge täna nalja tehke.',
+  'vaba.jarg.what.5': 'Kahe roide murd',
   'vaba.jarg.ask.0': 'Leht avati haiglas, nüüd oleks vaja seda pikendada.',
   'vaba.jarg.ask.1': 'Paluksin lehte edasi. Haigla paber on siin.',
+  'vaba.jarg.ask.2': 'Tulin lehe pikenduse järele. Kõik peaks paberil kirjas olema.',
+  'vaba.jarg.ask.3': 'Kas saaksite lehte jätkata? Rohkem mul täna muresid ei ole.',
+  'vaba.jarg.ask.4': 'Vaja oleks ainult pikendust. Kõik muu tehti haiglas ära.',
   'vaba.jarg.fu.0.question': 'Kuidas taastumine läheb?',
   'vaba.jarg.fu.0.answer': 'Tasapisi. Öösel on valus, päeval harjun. Haiglas öeldi, et nii peabki olema.',
   'vaba.jarg.fu.1.question': 'Kes teid kodus aitab?',
@@ -130,4 +141,6 @@ export const nurse = {
   'vaba.maieta.1': 'Tulin tegelikult õe juurde, aga registratuurist saadeti mind siia.',
   'vaba.maieta.2': 'Maie oleks mulle juba teed ja paar tarka sõna andnud.',
   'vaba.maieta.3': 'Õe vastuvõttu täna ei ole, öeldi. Loodan, et arst tegeleb nohuga ka.',
+  'vaba.maieta.4': 'Maie tunneb mu köha juba kõla järgi. Teile pean otsast peale rääkima.',
+  'vaba.maieta.5': 'Helistasin õele, aga keegi ei vastanud. Siis tulin ise.',
 };

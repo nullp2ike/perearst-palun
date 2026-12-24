@@ -5,7 +5,7 @@ import { DAYS } from '../../src/content/days';
 import type { DayContent } from '../../src/content/types';
 import { runDesk } from '../../src/scenes/desk';
 import { runMorning } from '../../src/scenes/morning';
-import { CLOCK_SPEED, COST } from '../../src/rules/session';
+import { CLOCK_SPEED } from '../../src/rules/session';
 import { TWIST } from '../../src/rules/twist';
 import { newGame } from '../../src/state/gameState';
 import { t } from '../../src/i18n';
@@ -81,7 +81,7 @@ describe('erilised päevad', () => {
     runDesk(root, s, d, () => 1);
     expect($('.tb-twist')!.textContent).toContain('🤒');
     $<HTMLButtonElement>('.btn-waiting')!.click();
-    expect(root.textContent).toContain(t('reschedule.intro', { min: COST.triage * TWIST.sickRescheduleFactor }));
+    expect(root.textContent).toContain(t('reschedule.intro'));
   });
 
   it('kontrollija: viga toob kohe trahvi ja kontrollija märkuse', () => {

@@ -325,7 +325,7 @@ export class DaySession {
     this.comingWalkIns = today.filter((p) => p.walkIn).sort((a, b) => a.walkIn!.atMinute - b.walkIn!.atMinute);
     this.extraMessages = DIFFICULTY[difficultyOf(s)].freeSlots ? extraMessages(day, s.seed) : [];
     this.absent = pickNoShow(s.seed, day.day, booked);
-    this.sameDay = [...(known && !swap ? [known] : []), ...standby, ...sameDayPool(day, s, today)];
+    this.sameDay = [...(known && !swap ? [known] : []), ...standby, ...sameDayPool(day, s, known ? [...today, known] : today)];
     this.hadInbox = this.visitsEnd < this.dayLength || messages.length > 0;
   }
 
