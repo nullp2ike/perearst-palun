@@ -189,6 +189,9 @@ export const CLAIMS: Claim[] = [
   },
 ];
 
+/** Sellele väitele ei saa keegi ega miski vastata (murtud sõna, kaalutud müük, sularaha): mängijale öeldakse seda kohe, et ta tunnistajaid ei raiskaks. */
+export const unanswerable = (c: Claim) => !c.refutedBy.length && !c.witnesses.length;
+
 export function speaker(id: SpeakerId): Speaker {
   return SPEAKERS.find((s) => s.id === id)!;
 }

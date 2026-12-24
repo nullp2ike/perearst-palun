@@ -1,6 +1,6 @@
 import { patientSvg } from '../art/patient';
 import { babble, hush, sfx, voiceFor } from '../audio';
-import { SPEAKERS, speaker, type Claim, type Speaker } from '../content/hearing';
+import { SPEAKERS, speaker, type Claim, type Speaker, unanswerable } from '../content/hearing';
 import { t } from '../i18n';
 import { HearingSession, type Answer } from '../rules/hearing';
 import { recordLines, tallyVote, voteEnding, voteReasons, VOTE, type VoteTally } from '../rules/vote';
@@ -147,8 +147,8 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
     }
 
     function renderCards() {
-      const lock = answered;
-      scene.classList.toggle('answered', lock);
+      const lock = answered || (!ses.done && unanswerable(ses.current!));
+      scene.classList.toggle('answered', answered);
       evBox.innerHTML = ses.evidence.length
         ? ses.evidence
             .map((e) => `<button class="hr-card" data-ev="${e.id}" ${lock || tried.has(e.id) ? 'disabled' : ''}><b>📄 ${esc(e.title)}</b>${ses.weak.has(e.id) ? `<em class="hr-weak">${esc(t('hearing.weak'))}</em>` : ''}<small>${esc(e.desc)}</small></button>`)
@@ -158,7 +158,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       witBox.innerHTML = wits.length
         ? wits.map((w) => `<button class="hr-card hr-card-w" data-w="${w.id}" ${lock ? 'disabled' : ''}><b>🙋 ${esc(w.name)}</b>${w.id === 'patsiendid' ? patientFaces : ''}<small>${esc(w.desc)}</small></button>`).join('')
         : `<p class="muted">${esc(t('hearing.noWitnesses'))}</p>`;
-      silentBtn.disabled = lock;
+      silentBtn.disabled = answered;
       showTab(answersBox.dataset.tab!);
     }
 
@@ -169,10 +169,14 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       answered = false;
       scene.querySelectorAll('.hr-sp').forEach((n) => n.classList.toggle('on', (n as HTMLElement).dataset.sp === c.speaker));
       $('.hr-progress').textContent = t('hearing.progress', { n: ses.result().outcomes.length + 1, total: ses.claims.length });
+      // Kui miski ei aita, on kaardid lukus ja mäng ütleb seda: muidu raiskab mängija asjata tunnistajaid ja hääli.
+      const hopeless = unanswerable(c);
+      scene.classList.toggle('nothing', hopeless);
+      silentBtn.textContent = t(hopeless ? 'hearing.hearOut' : 'hearing.silent');
       speech.classList.toggle('attack', !!c.attack);
       speech.classList.toggle('counter', !!c.counter);
       const banner = c.attack ? `<div class="hr-attack">${esc(t('hearing.attack'))}</div>` : c.counter ? `<div class="hr-counter">${esc(t('hearing.counter'))}</div>` : '';
-      speech.innerHTML = `${banner}<div class="hr-who"><b>${esc(sp.name)}</b> · ${esc(sp.role)}</div><p>${esc(c.text)}</p>`;
+      speech.innerHTML = `${banner}<div class="hr-who"><b>${esc(sp.name)}</b> · ${esc(sp.role)}</div><p>${esc(c.text)}</p>${hopeless ? `<p class="hr-nothing">${esc(t('hearing.nothing'))}</p>` : ''}`;
       hush();
       babble(c.text, voiceOf(sp));
       reply.innerHTML = '';

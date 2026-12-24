@@ -400,7 +400,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ['Either', CLAIMS.filter((c) => c.refutedBy.length && c.witnesses.length).map((c) => c.label).join(' · ')],
       ['Only a paper', CLAIMS.filter((c) => c.refutedBy.length && !c.witnesses.length).map((c) => c.label).join(' · ')],
       ['Only a person', CLAIMS.filter((c) => !c.refutedBy.length && c.witnesses.length).map((c) => c.label).join(' · ')],
-      ['Nothing helps', CLAIMS.filter((c) => !c.refutedBy.length && !c.witnesses.length).map((c) => c.label).join(' · ')],
+      ['Nothing helps (the game says so and locks the cards)', CLAIMS.filter((c) => !c.refutedBy.length && !c.witnesses.length).map((c) => c.label).join(' · ')],
     ]],
     [`Vote (${VOTE.seats} seats, ${VOTE.majority} keeps the restriction)`, [
       ['Starting votes to keep (party lines)', String(VOTE.baseAgainst)],

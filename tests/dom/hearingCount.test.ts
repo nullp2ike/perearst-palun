@@ -7,6 +7,7 @@ import { bestAnswer } from '../../src/rules/forecast';
 import { HearingSession, type Answer } from '../../src/rules/hearing';
 import { recordLines, tallyVote, VOTE, voteReasons } from '../../src/rules/vote';
 import { gratefulPatients, patientNames, PATIENTS_NEEDED } from '../../src/content/hearing/evidence';
+import { CLAIMS, unanswerable } from '../../src/content/hearing';
 import { runHearing } from '../../src/scenes/hearing';
 import { simulate, STRATEGIES } from '../../src/sim/simulate';
 import type { GameState } from '../../src/state/gameState';
@@ -207,6 +208,32 @@ describe('praksise andmed ja rõdul istuvad patsiendid', () => {
     expect(line.classList.contains('narrated')).toBe(true);
     expect(line.textContent).toContain(patientNames(s));
     expect(line.textContent).not.toContain(c.onRefuted);
+  });
+
+  it('väide, millele keegi ei saa vastata: mäng ütleb seda ja kaardid on lukus, tunnistajad jäävad alles', () => {
+    const s = state();
+    const none = CLAIMS.filter(unanswerable);
+    s.flags = [...s.flags.filter((f) => !none.some((c) => c.ifNotFlag === f)), ...none.map((c) => c.ifFlag!)];
+    start(s);
+    const cards = () => [...root.querySelectorAll<HTMLButtonElement>('.hr-card')];
+    const seen: string[] = [];
+    const ses = new HearingSession(s);
+    while (!ses.done) {
+      const c = ses.current!;
+      const hopeless = unanswerable(c);
+      expect(!!$('.hr-nothing'), c.id).toBe(hopeless);
+      expect($('.hr-silent')!.textContent, c.id).toBe(t(hopeless ? 'hearing.hearOut' : 'hearing.silent'));
+      if (hopeless) {
+        seen.push(c.id);
+        const witnesses = root.querySelectorAll('[data-w]').length;
+        expect(witnesses).toBe(ses.availableWitnesses().length);
+        expect(cards().every((b) => b.disabled), c.id).toBe(true);
+      } else expect(cards().some((b) => !b.disabled), c.id).toBe(true);
+      ses.present({ kind: 'silent' });
+      give({ kind: 'silent' });
+      $<HTMLButtonElement>('.hr-next')!.click();
+    }
+    expect(seen).toEqual(none.map((c) => c.id));
   });
 
   it('liiga vähe hea lõpuga patsiente: rõdu on tühi', () => {

@@ -802,6 +802,8 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .hr-delta.down b { color: #ffb4a8; }
 .hr-speech p { font-size: 17px; line-height: 1.45; margin: 6px 0 0; }
 .hr-speech.attack { border-left: 6px solid var(--red); }
+.hr-speech p.hr-nothing { font-size: 14px; font-weight: 700; margin-top: 8px; padding-top: 8px; border-top: 1px solid #0002; }
+.hr-hall.nothing:not(.answered) .hr-silent { background: var(--yellow); }
 .hr-speech.counter { border-left: 6px solid var(--mega); }
 .hr-counter { color: var(--mega); font-weight: 800; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
 .hr-rules li.hr-rule-counter { border-left-color: var(--mega); }
@@ -926,6 +928,9 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .mobile .hr-hall .hr-actions .btn { min-height: 48px; }
 .mobile .hr-present { display: block; flex: 1; font-size: 17px; background: var(--yellow); }
 .mobile .hr-hall .hr-next { margin-left: auto; min-width: 58%; font-size: 17px; padding: 10px 14px; }
+.mobile .nothing .hr-tabs, .mobile .nothing .hr-answers, .mobile .nothing .hr-present { display: none; }
+.mobile .nothing .hr-silent { flex: 1; font-size: 17px; }
+.mobile .hr-hall .hr-speech p.hr-nothing { font-size: 14px; margin-top: 8px; }
 .mobile .answered .hr-tabs, .mobile .answered .hr-answers, .mobile .answered .hr-silent, .mobile .answered .hr-present { display: none; }
 /* Kogu arvestus vajab telefonis kohtade joonise ruumi. */
 .mobile .hr-vote.all .seats, .mobile .hr-vote.all .vote-donor { display: none; }

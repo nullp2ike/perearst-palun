@@ -374,6 +374,7 @@ The campaign ends with a Riigikogu committee hearing on lifting the ownership re
 - **Claims** (`src/content/hearing/index.ts`, texts in `et.ts`):
   - Each claim lists the evidence (`refutedBy`) and witnesses that answer it, and the votes it moves (`swing`). Most claims take either; strong evidence and a witness bring the same votes. Evidence can be used again, a witness speaks once.
   - Every claim that can be answered has at least two answers, and every ally answers 3 to 6 claims, at least one of them not an attack (`tests/allies.test.ts`). An ally's own words for a claim are in `WITNESS_REPLIES` (`hearing.wit.<id>.<claim>`). Without one the claim's `refuted` text is used, so that text must fit everyone and every paper left: if it names one speaker, the others need their own reply.
+  - A claim that nothing can answer (`unanswerable`: `sona`, `kaalumine`, `ymbrik`) says so on its card and locks the evidence and witnesses, so nobody is spent in vain. A claim the player merely has no answer for is not marked: working that out is the player's job.
   - Attacks (`attack: true`) only come with `ifFlag` or `ifAuditRisk`. Evidence can't refute them, but a witness can take them off.
   - MegaKliinik counter-moves (`counter: true`) come last, for every player, with no condition. Unanswered they cost `swing` votes; evidence or a witness fends them off and the votes stay. Each must be answerable by both evidence and a witness, so a player who spent every witness can still use a document.
   - Presenting a wrong item keeps the claim open and costs credibility.
