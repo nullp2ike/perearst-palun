@@ -94,7 +94,7 @@ export const CASE_GUIDES: Record<string, GuideId[]> = {
   'd25-olavi': ['kok'], 'd25-evely': ['hingamis'], 'd25-lembit': ['uni'], 'alt25-anette': ['koht'], 'd25-patrik': ['sepsis'],
   'd26-aita': ['liiges'], 'd26-egon': ['kontroll'], 'd26-urmas': ['taastus'], 'd26-lisandra': ['tubakas'],
   'd27-meinhard': ['nahk'], 'd27-mairi': ['nahk'], 'd27-anneli': ['koht', 'toidukaitleja'], 'd27-raimo': ['nahk', 'toidukaitleja'], 'd27-sander': ['koht', 'toidukaitleja'], 'd27-oliver': ['toidukaitleja'], 'd27-gretel': ['toidukaitleja'], 'd27-egle': ['toidukaitleja'], 'alt27-liisa': ['toidukaitleja'], 'd27-evald': ['malu'],
-  'd28-harri': ['insult'], 'd28-rudolf': ['virvendus'], 'd28-endel': ['selg'], 'd28-helmi': ['malu'], 'd28-tiia': ['kaal'], 'd28-toivo': ['selg'], 'd28-valter': ['viirus'], 'alt28-heino': ['selg'], 'd28-kersti': ['toidukaitleja'], 'alt28-lan': ['toidukaitleja'], 'd28-hilja': ['verevedeldi'], 'alt28-guido': ['diabeet'],
+  'd28-harri': ['insult'], 'd28-rudolf': ['virvendus'], 'd28-endel': ['selg'], 'd28-helmi': ['malu'], 'd28-tiia': ['kaal'], 'd28-toivo': ['verevedeldi'], 'd28-valter': ['viirus'], 'alt28-heino': ['selg'], 'd28-kersti': ['toidukaitleja'], 'alt28-lan': ['toidukaitleja'], 'd28-hilja': ['verevedeldi'], 'alt28-guido': ['diabeet'],
   'd29-silja': ['astma'], 'd29-janar': ['sunnimark'], 'd29-tarvo': ['selg'], 'd29-peeter': ['verevedeldi'],
   'd30-priidik': ['astma'], 'd30-edgar': ['selg'], 'd30-raivo': ['rohk'],
 };

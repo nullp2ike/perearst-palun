@@ -18,7 +18,7 @@ export const messages: Record<keyof typeof source, string> = {
   'kiri.drug.3.why': 'Underactive thyroid',
   'kiri.drug.4.name': 'Bisoprolol 5 mg',
   'kiri.drug.4.why': 'Irregular heartbeat',
-  'kiri.drug.5.name': 'Omeprazole 20 mg',
+  'kiri.drug.5.name': 'Esomeprazole 40 mg',
   'kiri.drug.5.why': 'Acid reflux',
   'kiri.drug.6.name': 'Montelukast 10 mg',
   'kiri.drug.6.why': 'Asthma',

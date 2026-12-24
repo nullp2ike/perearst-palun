@@ -156,7 +156,7 @@ export const d5: Record<keyof typeof source, string> = {
   'd5.ants.wants': 'prescription (heartburn medicine)',
   'd5.ants.lines.0.text': 'Hello. I’ve only come for some medicine. Heartburn. I’ve no insurance — the work in Finland dried up — so I’ll pay cash.',
   'd5.ants.lines.1.text': 'There’s a squeezing in my chest, but that’s the same old heartburn. My left shoulder hurts too, but that’s from the building sites in Finland.',
-  'd5.ants.documents.1.drug': 'Omeprazole 20 mg',
+  'd5.ants.documents.1.drug': 'Omeprazole 20 mg, 28 pcs',
   'd5.ants.exam.kraadiklaas.result': '36.5 °C',
   'd5.ants.exam.stetoskoop.result': 'heart fast and irregular',
   'd5.ants.exam.vererohk.result': '100/65 mmHg — low',

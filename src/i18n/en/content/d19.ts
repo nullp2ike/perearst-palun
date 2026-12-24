@@ -37,7 +37,7 @@ export const d19: Record<keyof typeof source, string> = {
   'd19.liivi.lines.0.text': 'Hello. My knee hurts, I need tramadol. MegaClinic did give me some, but somehow it ran out fast.',
   'd19.liivi.lines.1.text': 'Their waiting list is two weeks now. It’s easier with you.',
   'd19.liivi.documents.1.drug': 'Tramadol 50 mg',
-  'd19.liivi.digilugu.0.text': 'Knee osteoarthritis, Ibuprofen 400 mg',
+  'd19.liivi.digilugu.0.text': 'Knee osteoarthritis, Ibuprofen 600 mg',
   'd19.liivi.digilugu.1.text': 'MegaClinic: Tramadol 50 mg, 40 tab',
   'd19.liivi.followUps.0.question': 'How many tablets a day do you take?',
   'd19.liivi.followUps.0.answer': 'Four. Or six. Depends on the pain.',

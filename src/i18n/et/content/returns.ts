@@ -60,8 +60,8 @@ export const returns = {
 
   'jalg.tiina.wants': 'kurgusprei',
   'jalg.tiina.line.0': '*läbi hammaste* Tere. Suu ei lähe lahti. Äpp saatis kurgutablette, aga need ei mahu sisse.',
-  'jalg.tiina.line.1': '*läbi hammaste* Ehk mõni sprei? Mees arvab, et ma olen solvunud. Olen ka.',
-  'jalg.tiina.paper': 'Kurgusprei',
+  'jalg.tiina.line.1': '*läbi hammaste* Ehk mõni kangem sprei, retseptiga? Mees arvab, et ma olen solvunud. Olen ka.',
+  'jalg.tiina.paper': 'Kurgusprei (kangem)',
   'jalg.tiina.reason': 'Kurguvalu',
   'jalg.tiina.exam.kraadiklaas': '39,4 °C',
   'jalg.tiina.exam.stetoskoop': 'kopsud puhtad',
@@ -95,10 +95,10 @@ export const returns = {
   'jalg.koit.reply.hea': 'Uneuuring? Hea. Kui ma kraavis magasin, ei mõõtnud keegi midagi.',
   'jalg.koit.reply.kinnita': 'Aitäh! Ütlen naabrile, et ta tara veel ei parandaks.',
 
-  'jalg.uno.wants': 'vitamiinid',
+  'jalg.uno.wants': 'vitamiinisüstid',
   'jalg.uno.line.0': 'Tere. Jõudu ei ole. Teie trepil istusin igal astmel eraldi.',
   'jalg.uno.line.1': 'Püsti tõustes läheb pilt eest nagu vanal teleril. Naine arvab, et vitamiinidest on puudus.',
-  'jalg.uno.paper': 'Vitamiinid (kõik)',
+  'jalg.uno.paper': 'Vitamiinisüstid (kõik)',
   'jalg.uno.reason': 'Jõudu ei ole',
   'jalg.uno.record': 'Analüüs: hemoglobiin 96 g/l (mehel norm 134–170), ferritiin 5 µg/l (väga madal)',
   'jalg.uno.exam.kraadiklaas': '36,1 °C',

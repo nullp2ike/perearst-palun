@@ -36,7 +36,7 @@ export const d19 = {
   'd19.liivi.lines.0.text': 'Tere. Põlv valutab, tramadooli on vaja. MegaKliinik andis küll, aga see läks kuidagi kiiresti otsa.',
   'd19.liivi.lines.1.text': 'Neil on järjekord nüüd kaks nädalat. Teil on lihtsam.',
   'd19.liivi.documents.1.drug': 'Tramadool 50 mg',
-  'd19.liivi.digilugu.0.text': 'Põlve artroos, Ibuprofeen 400 mg',
+  'd19.liivi.digilugu.0.text': 'Põlve artroos, Ibuprofeen 600 mg',
   'd19.liivi.digilugu.1.text': 'MegaKliinik: Tramadool 50 mg, 40 tbl',
   'd19.liivi.followUps.0.question': 'Mitu tabletti päevas te võtate?',
   'd19.liivi.followUps.0.answer': 'Neli. Või kuus. Valu järgi.',

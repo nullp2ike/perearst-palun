@@ -1,6 +1,6 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
-import { idCard, photoOf, rxRenewal } from '../../helpers';
+import { idCard, photoOf, rxRenewal, rxRequest } from '../../helpers';
 import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
@@ -60,7 +60,7 @@ export const elmar: Arc = {
       maieNote: t('elmar.d24.maie'),
       wants: t('elmar.d24.wants'),
       lines: [{ text: t('elmar.d24.lines.0') }, { text: t('elmar.d24.lines.1') }],
-      documents: [ID(), rxRenewal('Elmar Vahtra', t('elmar.d24.drug'))],
+      documents: [ID(), rxRequest('Elmar Vahtra', t('elmar.d24.drug'), t('elmar.d24.reason'))],
       digilugu: [
         { date: '2017-09-12', text: t('elmar.digilugu') },
         { date: '2027-01-15', text: t('elmar.d24.digilugu.1') },

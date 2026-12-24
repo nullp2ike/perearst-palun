@@ -17,7 +17,7 @@ export const messages = {
   'kiri.drug.3.why': 'Kilpnäärme alatalitlus',
   'kiri.drug.4.name': 'Bisoprolool 5 mg',
   'kiri.drug.4.why': 'Südame rütmihäire',
-  'kiri.drug.5.name': 'Omeprasool 20 mg',
+  'kiri.drug.5.name': 'Esomeprasool 40 mg',
   'kiri.drug.5.why': 'Refluks',
   'kiri.drug.6.name': 'Montelukast 10 mg',
   'kiri.drug.6.why': 'Astma',

@@ -74,7 +74,7 @@ export const d8: Record<keyof typeof source, string> = {
   'd8.gerda.documents.1.extra.0.value': 'Gerda Laas (daughter)',
   'd8.gerda.documents.1.drug': 'Tramadol 50 mg',
   'd8.gerda.digilugu.0.text': 'Authorisation: Gerda Laas (daughter) — prescriptions, valid until 01.09.2027',
-  'd8.gerda.digilugu.1.text': 'E-prescription: Ibuprofen 400 mg',
+  'd8.gerda.digilugu.1.text': 'E-prescription: Ibuprofen 600 mg',
   'd8.gerda.followUps.0.question': 'What painkiller is your father taking now?',
   'd8.gerda.followUps.0.answer': 'Ibuprofen. But it doesn’t help. The man next door says his works.',
   'd8.gerda.followUps.1.question': 'Has your father seen a doctor about his back?',

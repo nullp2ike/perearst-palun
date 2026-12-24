@@ -204,7 +204,7 @@ export const d27: Record<keyof typeof source, string> = {
   'd27.aleks.reply.saatekiri': 'In a few weeks? But he’s not sleeping now… All right, we’ll try to wait.',
   'd27.aleks.reply.kinnita': 'Sleeping pills. Good, at least he’ll sleep. Hopefully.',
   'd27.aleks.reply.keeldu': 'We came here for help. Where do we go now?',
-  'd27.annika.wants': 'iron tablets for tiredness',
+  'd27.annika.wants': 'to know whether to take iron for tiredness',
   'd27.annika.lines.0.text': 'Hello. I’m tired all the time. The baby’s three months old. The midwife said that’s normal. Maybe I’m just low on iron?',
   'd27.annika.lines.1.text': 'The midwife also had me fill in some questionnaire. I don’t really know why.',
   'd27.annika.documents.1.fields.0.label': 'Patient',

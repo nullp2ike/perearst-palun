@@ -29,6 +29,14 @@ After every REFUSE stamp the player picks a reason (`src/content/refusals.ts`). 
 - Reasons join with their rules (`REFUSAL_FROM_DAY`): two on day 1, four from day 2, another doctor's list on day 11, an interpreter on day 16. A case may only use reasons its day offers.
 - A right refusal with the wrong reason is still correct: no fine, but audit risk rises by `REFUSAL_RISK` and the evening explains the right one.
 
+### Prescription or not
+- A patient asks for a prescription only for a medicine an Estonian pharmacy won't sell without one. Pack size and strength decide it as much as the name.
+- **Over the counter:** ibuprofen up to 400 mg, paracetamol (500 mg and 1 g, big packs too), aspirin, iron tablets, diclofenac gel, vitamin D up to 4000 IU, cough syrups and throat sprays, and small packs of omeprazole 20 mg (up to 14) and loperamide 2 mg (6–10).
+- **Prescription only:** ibuprofen 600 mg, diclofenac 50 and 75 mg tablets, omeprazole 20 mg in packs of 28, loperamide in packs of 20, everything with codeine, steroid creams such as mometasone, iron into a vein, antibiotics, antivirals, sleeping pills, opioids and long-term medicines.
+- Write the strength or the pack on the paper ("Ibuprofeen 600 mg", "Loperamiid 2 mg, 20 tk") and let the patient say why the pharmacy's own medicine isn't enough.
+- A patient may still ask whether to take an over-the-counter medicine (Madli's iron tablets, day 21): then they ask for advice and there is no prescription paper.
+- `tests/prescriptionOnly.test.ts` checks every paper and message. To check a new medicine, look at its Estonian leaflet or a pharmacy page ("käsimüügiravim" or "retseptiravim").
+
 ### Treatment guides
 Every patient with an illness links to its approved guide on ravijuhend.ee or, if there is none, to an official Estonian or hospital page. Driver’s, firearms and food handler’s certificates link to the law (`src/content/guides.ts`). The link comes only after the decision, at the end of the conversation, because the guide's name would give the illness away. The evening lists the day's guides and the handbook (In real life) all met so far.
 - A heart attack, viral infection, flu, pneumonia, tonsillitis, blood pressure crisis or anxiety gets its guide from the diagnosis. Add any other illness to `CASE_GUIDES`, also when the right decision is REFUSE.

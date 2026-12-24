@@ -155,7 +155,7 @@ export const d5 = {
   'd5.ants.wants': 'retsept (kõrvetiserohi)',
   'd5.ants.lines.0.text': 'Tere. Ma tulin ainult rohu pärast. Kõrvetised. Kindlustust mul pole – Soome tööd said otsa –, maksan ise sularahas.',
   'd5.ants.lines.1.text': 'Rinnus pigistab, aga see on seesama kõrvetis. Vasak õlg valutab ka, aga see on Soome ehitustest.',
-  'd5.ants.documents.1.drug': 'Omeprasool 20 mg',
+  'd5.ants.documents.1.drug': 'Omeprasool 20 mg, 28 tk',
   'd5.ants.exam.kraadiklaas.result': '36,5 °C',
   'd5.ants.exam.stetoskoop.result': 'süda kiire ja ebaregulaarne',
   'd5.ants.exam.vererohk.result': '100/65 mmHg – madal',

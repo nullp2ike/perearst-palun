@@ -73,7 +73,7 @@ export const d8 = {
   'd8.gerda.documents.1.extra.0.value': 'Gerda Laas (tütar)',
   'd8.gerda.documents.1.drug': 'Tramadool 50 mg',
   'd8.gerda.digilugu.0.text': 'Volitus: Gerda Laas (tütar) – retseptid, kehtib kuni 01.09.2027',
-  'd8.gerda.digilugu.1.text': 'E-retsept: Ibuprofeen 400 mg',
+  'd8.gerda.digilugu.1.text': 'E-retsept: Ibuprofeen 600 mg',
   'd8.gerda.followUps.0.question': 'Mis valuvaigistit isa praegu võtab?',
   'd8.gerda.followUps.0.answer': 'Ibuprofeeni. Aga see ei aita. Naabrimees ütles, et tema oma aitab.',
   'd8.gerda.followUps.1.question': 'Kas isa on selja pärast arsti juures käinud?',

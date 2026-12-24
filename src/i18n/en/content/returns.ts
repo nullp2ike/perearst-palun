@@ -61,8 +61,8 @@ export const returns: Record<keyof typeof source, string> = {
 
   'jalg.tiina.wants': 'throat spray',
   'jalg.tiina.line.0': '*through her teeth* Hello. My mouth won’t open. The app sent me lozenges, but they don’t fit in.',
-  'jalg.tiina.line.1': '*through her teeth* Maybe a spray? My husband thinks I’m not speaking to him. That too.',
-  'jalg.tiina.paper': 'Throat spray',
+  'jalg.tiina.line.1': '*through her teeth* Maybe a stronger spray, on prescription? My husband thinks I’m not speaking to him. That too.',
+  'jalg.tiina.paper': 'Throat spray (stronger)',
   'jalg.tiina.reason': 'Sore throat',
   'jalg.tiina.exam.kraadiklaas': '39.4 °C',
   'jalg.tiina.exam.stetoskoop': 'lungs clear',
@@ -96,10 +96,10 @@ export const returns: Record<keyof typeof source, string> = {
   'jalg.koit.reply.hea': 'A sleep study? Good. Nobody measured anything in the ditch.',
   'jalg.koit.reply.kinnita': 'Thank you! I’ll tell my neighbour not to mend the fence just yet.',
 
-  'jalg.uno.wants': 'vitamins',
+  'jalg.uno.wants': 'vitamin injections',
   'jalg.uno.line.0': 'Hello. I’ve no strength. I sat down on every one of your stairs separately.',
   'jalg.uno.line.1': 'When I stand up the picture goes, like on an old TV. My wife thinks I’m short of vitamins.',
-  'jalg.uno.paper': 'Vitamins (all of them)',
+  'jalg.uno.paper': 'Vitamin injections (all of them)',
   'jalg.uno.reason': 'No strength',
   'jalg.uno.record': 'Blood test: haemoglobin 96 g/l (normal for men 134–170), ferritin 5 µg/l (very low)',
   'jalg.uno.exam.kraadiklaas': '36.1 °C',
