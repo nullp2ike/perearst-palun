@@ -190,10 +190,15 @@ describe('auditi tasakaal', () => {
 
   // Mida pikem mäng, seda rohkem auditeid (ja korduvaudit on rangem): piir kasvab koos mänguga.
   // 1500 mängu peal ~0,3% (enne uuringufondi muutust ~5,6%: fondi ületamine oli auditi leid).
-  it('80% täpsusega aus mängija kaotab tegevusloa harva (alla 5% mängudest)', () => {
-    let lost = 0;
-    for (let seed = 1; seed <= 300; seed++) if (simulate(sometimesRight(0.8), seed).ending === 'litsents') lost++;
-    expect(lost).toBeLessThanOrEqual(15);
+  // 300 mängu kolmes osas, et aeglane masin jõuaks iga osa ajapiiri sisse; piir kehtib kõigi kohta kokku.
+  describe('80% täpsusega aus mängija kaotab tegevusloa harva (alla 5% mängudest)', () => {
+    const lost: number[] = [];
+    it.each([0, 100, 200])('100 mängu alates seemnest %i', (from) => {
+      let n = 0;
+      for (let seed = from + 1; seed <= from + 100; seed++) if (simulate(sometimesRight(0.8), seed).ending === 'litsents') n++;
+      lost.push(n);
+      expect(lost.reduce((x, y) => x + y, 0)).toBeLessThanOrEqual(15);
+    });
   });
 });
 

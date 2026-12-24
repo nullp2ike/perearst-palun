@@ -2,7 +2,7 @@
 // Päeva koormus kasvab nii mängija tempoga: kiire arst saab rohkem patsiente, aeglane ei saa ühtegi lisa.
 // Tulijad on src/content/sameDay.ts; laud ja simulaator küsivad `DaySession.offerFreeSlot()` iga patsiendi järel.
 import { findCase } from '../content/days';
-import { FILLER_PREFIX, fillerCase, fillerKey, fillerKind } from '../content/sameDay';
+import { FILLER_PREFIX, fillerCase, type FillerKind, fillerKey, fillerKind } from '../content/sameDay';
 import type { DayContent, PatientCase } from '../content/types';
 import type { GameState } from '../state/gameState';
 import { DIFFICULTY, difficultyOf } from './difficulty';
@@ -25,8 +25,11 @@ export const SAME_DAY = {
 
 /** Mitu viimast päeva tagasi vaadatakse, et eile kuuldud jutt täna uuesti ei tuleks. */
 const RECENT_DAYS = 3;
-/** Mitme sama liiki kandidaadi seast valitakse see, kes kordab kõige vähem. */
-const CANDIDATES = 40;
+/** Mitme sama liiki kandidaadi seast valitakse see, kes kordab kõige vähem; kui kõik kordavad mõnd lauset, otsitakse kaugemalt. */
+const CANDIDATES = 12;
+const MORE_CANDIDATES = 40;
+/** Korduse hind: täna öeldud lause, viimastel päevadel kuuldud lause, eesnimi, perenimi, väike vastus täna ja varem. */
+const REPEAT = { line: 1000, oldLine: 100, first: 30, last: 20, small: 10, oldSmall: 1 };
 
 const said = (c: PatientCase): string[] => c.lines.map((l) => l.text);
 const lastName = (c: PatientCase) => c.name.split(' ').at(-1)!;
@@ -50,22 +53,32 @@ export function sameDayPool(day: DayContent, s: Pick<GameState, 'seed' | 'flags'
   const rest = new Set<string>();
   const count = (xs: string[], seen: Set<string>) => xs.filter((x) => seen.has(x)).length;
   const repeats = (c: PatientCase) =>
-    1000 * count(said(c), lines) + 100 * count(said(c), old) + 30 * count([c.name.split(' ')[0]], firsts) + 20 * count([lastName(c)], lasts) + 10 * count(small(c), rest) + count(small(c), old);
+    REPEAT.line * count(said(c), lines) +
+    REPEAT.oldLine * count(said(c), old) +
+    REPEAT.first * count([c.name.split(' ')[0]], firsts) +
+    REPEAT.last * count([lastName(c)], lasts) +
+    REPEAT.small * count(small(c), rest) +
+    REPEAT.oldSmall * count(small(c), old);
 
   const mode = fillerModeOn(day, s);
-  const keys = Array.from({ length: 300 }, (_, i) => fillerKey(mode, `${s.seed}.${i}`));
+  // Iga kandidaat pannakse kokku ainult üks kord: simulaator mängib testides tuhandeid päevi.
+  const keyOf = (i: number) => fillerKey(mode, `${s.seed}.${i}`);
+  const kinds: FillerKind[] = [];
+  const kindOf = (i: number) => (kinds[i] ??= fillerKind(day, keyOf(i)));
+  const cases: PatientCase[] = [];
+  const caseOf = (i: number) => (cases[i] ??= fillerCase(day, keyOf(i)));
   const out: PatientCase[] = [];
   for (let n = 0; n < SAME_DAY.max; n++) {
-    const kind = fillerKind(day, keys[n]);
+    const kind = kindOf(n);
     let best: { c: PatientCase; cost: number } | undefined;
     let tried = 0;
-    for (const key of keys) {
-      if (fillerKind(day, key) !== kind) continue;
-      const c = fillerCase(day, key);
+    for (let i = 0; i < 300; i++) {
+      if (kindOf(i) !== kind) continue;
+      const c = caseOf(i);
       if (names.has(c.name)) continue;
       const cost = repeats(c);
       if (!best || cost < best.cost) best = { c, cost };
-      if (!cost || ++tried >= CANDIDATES) break;
+      if (!cost || ++tried >= (best.cost < REPEAT.oldLine ? CANDIDATES : MORE_CANDIDATES)) break;
     }
     if (!best) continue;
     const { c } = best;
