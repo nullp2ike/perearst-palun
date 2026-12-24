@@ -41,7 +41,7 @@ describe('tõendi rida laual', () => {
       expect(s.evidence).toBe(1);
       expect(s.flags).toContain('toend:mrt');
       expect(s.flags.includes(weakFlag('mrt'))).toBe(!right);
-      expect(ses.result.log).toContain(t(right ? 'desk.evidenceLog.strong' : 'desk.evidenceLog.weak', { title: doc.title }));
+      expect(ses.result.log.map((l) => l.text)).toContain(t(right ? 'desk.evidenceLog.strong' : 'desk.evidenceLog.weak', { title: doc.title }));
     }
   });
 });

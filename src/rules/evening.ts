@@ -7,6 +7,7 @@ import { dateCallNotes } from '../content/dateCalls';
 import { isClinicWeekday } from '../content/helpers';
 import type { DayContent, ResistanceAction } from '../content/types';
 import { t } from '../i18n';
+import { ICON, type LogLine } from './dayLog';
 import { fulfilPromise, PROMISE_GRACE, promiseActions, promisePending, settlePromises } from './promises';
 import { applyEffects, type GameState } from '../state/gameState';
 import { applyFamily, applyNewMonth, isMonthEnd, applyPoaching, applyRest, checkEnding, dailyExpenses, dailyIncome, SATURDAY_FLAG, type EveningChoice, type LedgerLine } from './economy';
@@ -29,23 +30,39 @@ export const NEXT_DAY_NOTES: ReadonlySet<string> = new Set<(typeof FLAG_NOTES)[n
 const DISTANT_NOTES = ['keeldus_loobumast', 'kone_valmis'] as const;
 const isDistantNote = (flag: string): flag is (typeof DISTANT_NOTES)[number] => (DISTANT_NOTES as readonly string[]).includes(flag);
 
+type NoteFlag = (typeof FLAG_NOTES)[number];
+/** Ikoon õhtusel kaardil: kelle või mille lugu see on. Nimekirjas olemata märge on patsiendi lugu. */
+const NOTE_ICONS: Partial<Record<keyof typeof ICON, readonly NoteFlag[]>> = {
+  home: ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mia_lumi_kaisid', 'keeldus_loobumast', 'keeldus_teist_korda', 'kone_valmis'],
+  mega: ['spioon_nahtud', 'kuusk_raakis', 'avaldused_teatatud', 'apiblogi', 'leida_myys', 'kiirretsept_teatatud', 'kart_keeldutud', 'keeldus_kolmandat_korda', 'kart_head_onne'],
+  press: ['artikkel_ilmus', 'kertu_toetatud', 'artikkel_teine'],
+  evidence: ['mega_info', 'triin_kaitse', 'kaust_korras'],
+  work: ['ohtune_vastuvott', 'leida_jaab', 'maie_palk', 'maie_lahkus', 'triin_appi', 'tugigrupp', 'maie_tagasi', 'maie_tunnistab'],
+  mistake: ['ti_pimesi'],
+};
+const noteIcon = (flag: string): string => flag.includes('maiepraam') ? ICON.work : ICON[(Object.keys(NOTE_ICONS) as (keyof typeof ICON)[]).find((k) => (NOTE_ICONS[k] as readonly string[]).includes(flag)) ?? 'patient'];
+
 /** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
 const NOTES: { flag: string; from?: number; text: (s: GameState) => string }[] = [...DILEMMA_NOTES, ...FLAG_NOTES.map((flag) => ({ flag, text: (s: GameState) => (isDistantNote(flag) && bondLevel(s) < 2 ? t(`flagNote.${flag}.kauge`) : t(`flagNote.${flag}`)) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
 
-/** Uued õhtused märkmed (iga märge tuleb üks kord). Märgib need teatatuks. Kuupäevakõnede vihjed käivad siit samuti. */
-export function takeEveningNotes(s: GameState): string[] {
-  const out: string[] = [];
+/** Uued õhtused märkmed (iga märge tuleb üks kord). Märgib need teatatuks. Kuupäevakõnede vihjed käivad siit samuti:
+ * neil on tavaline patsiendi ikoon, sest kuupäeva peab mängija ise meeles pidama. */
+export function takeEveningStories(s: GameState): LogLine[] {
+  const out: LogLine[] = [];
   for (const { flag, from, text } of NOTES) {
     if (s.day < (from ?? 0) || !s.flags.includes(flag) || s.flags.includes(`teatatud:${flag}`)) continue;
     if (NEXT_DAY_NOTES.has(flag) && !s.flags.includes(`ootel:${flag}`)) {
       s.flags.push(`ootel:${flag}`);
       continue;
     }
-    out.push(text(s));
+    out.push({ icon: noteIcon(flag), text: text(s) });
     s.flags.push(`teatatud:${flag}`);
   }
-  return [...out, ...dateCallNotes(s)];
+  return [...out, ...dateCallNotes(s).map((text) => ({ icon: ICON.patient, text }))];
 }
+
+/** Samad märkmed ainult tekstina. */
+export const takeEveningNotes = (s: GameState): string[] => takeEveningStories(s).map((x) => x.text);
 
 /** Kuulamise jaoks korda seatud tõendite kaust (päev 25, vt rules/vote.ts). */
 const FOLDER_FLAG = 'kaust_korras';

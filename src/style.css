@@ -408,6 +408,20 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .evening { display: flex; gap: 24px; padding: 30px; background: #2d3b45; color: var(--ink); }
 .ledger { flex: 1; background: var(--paper); border-radius: 10px; padding: 22px 26px; overflow-y: auto; }
 .ledger h2 { margin: 0 0 4px; }
+/* „Päeva sündmused": Maie sedel, lood ikooniga, päeva arvud märkidena. */
+.ev-note { background: #fff3a8; border-radius: 3px; padding: 10px 12px 8px; margin: 4px 2px 12px; transform: rotate(-.6deg); box-shadow: 0 2px 4px #0003; line-height: 1.4; }
+.ev-note p { margin: 0; font-style: italic; }
+.ev-note b { display: block; margin-top: 4px; text-align: right; font-size: .85em; color: #6b5c14; }
+.ev-lead { margin: 0 0 8px; font-style: italic; line-height: 1.4; }
+.ev-rows, .ev-nums { list-style: none; margin: 0; padding: 0; }
+.ev-rows li { display: grid; grid-template-columns: 1.7em 1fr; gap: 6px; padding: 8px 0; line-height: 1.4; }
+.ev-rows li + li { border-top: 1px solid #00000014; }
+.ev-i { font-size: 1.15em; line-height: 1.2; }
+.ev-nums { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
+.ev-rows + .ev-nums { margin-top: 4px; border-top: 1px solid #00000014; }
+.ev-nums li { background: #e6ebe2; border-radius: 1em; padding: 4px 11px; font-size: .9em; font-weight: 600; }
+.ev-nums .bad { background: #f6d9d3; color: #8f2a1d; }
+.ev-nums .good { background: #d5ead8; color: #1f5a35; }
 .ledger-sub { color: #666; font-size: 13px; margin-bottom: 12px; }
 .ll { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dotted #ccc; font-size: 15px; }
 .ll-head { font-weight: 800; }

@@ -128,7 +128,9 @@ window.__mount = async (kind, n) => {
     const r = {
       serviceFees: 12, fines: 60, unseen: 2, rebooked: 3, left: 1, seen: 9, leftAt: 480 + 9 * 60 + 20, startMoney: s.money - 15, ownTests: 20, aiFees: 3,
       citations: long.map((p, i) => ({ name: p.name, reason: p.onWrong && p.explain ? p.explain : 'Vale otsus: ' + p.name, fine: i ? 30 : 0, topics: [] })),
-      log: long.map((p) => p.name + ': ' + (p.complaint || '').slice(0, 120)),
+      log: long.map((p) => ({ icon: '🩺', text: p.name + ': ' + (p.complaint || '').slice(0, 120), bold: p.name })),
+      // Kõik märgid korraga: kõige pikem arvude rida.
+      answeredRight: 4, unanswered: 2, invited: 2, sameDay: 3, sameDayLeft: 1, tally: { noShow: 1, convinced: 2, offended: 1, doses: 10, served: 4, vaccineWait: 2, unanswered: 2 },
       gifts: [
         { item: 'Maasikamoos', icon: '🍓', from: long[0].name, small: true, effects: { burnout: -2 } },
         { item: 'Ümbrik', icon: '✉️', from: long[1 % long.length].name, small: false, effects: { burnout: 3, auditRisk: 18, money: 40 }, habit: 10 },

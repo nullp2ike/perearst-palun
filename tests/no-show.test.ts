@@ -70,7 +70,7 @@ describe('patsient ei ilmu kohale', () => {
     expect(r.seen).toBe(total - 1);
     expect(r.unseen).toBe(0);
     expect(r.citations).toHaveLength(0);
-    expect(r.log.some((l) => l.includes(ns.patient.name))).toBe(true);
+    expect(r.tally?.noShow).toBe(1);
     expect(s.history.some((h) => h.caseId === ns.patient.id)).toBe(false);
   });
 });

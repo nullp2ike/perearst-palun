@@ -159,7 +159,7 @@ describe('õhtune märkus õe tööst', () => {
     ses.queue.length = 0;
     ses.inbox.length = 0;
     const list = s.listSize;
-    return { log: ses.finish().log.join('\n'), gain: s.listSize - list };
+    return { log: ses.finish().log.map((l) => l.text).join('\n'), gain: s.listSize - list };
   };
 
   it('Maie päev kasvatab nimistut ja päeval 4 kuuleb arst esimest korda, mida õde ära tegi', () => {

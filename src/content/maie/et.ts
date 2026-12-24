@@ -142,7 +142,6 @@ export const et = {
   'maie.coffeeHead': 'Kohvipaus õde Maiega',
   'maie.coffeeLater': 'Mitte praegu',
   'maie.coffeeBack': 'Tagasi tööle',
-  'maie.coffeeLog': 'Kohvipaus Maiega.',
   'maie.help': 'Maie aitab',
   'maie.helpHead': 'Maie aitab',
   'maie.helpMeasure': 'Maie võib ühe asja ise ära mõõta. Sinu aega see ei võta.',

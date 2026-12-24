@@ -141,7 +141,6 @@ describe('Maie teatab lahkumisest', () => {
     expect(ses.nurseAway).toBe(false);
     expect(ses.coffee).toBeUndefined();
     ses.callOut('maie');
-    expect(ses.result.log).toContain(t('outcall.log', { who: t('desk.nurse') }));
     s.day = 18;
     expect(new DaySession(s, dayNo(18)).nurseAway).toBe(true);
   });
@@ -212,7 +211,7 @@ describe('ilmumata patsient', () => {
       const r = ses.finish();
       expect(r.citations.some((c) => c.name === who.name)).toBe(false);
       expect(s.rebooked.some((x) => x.caseId === who.id)).toBe(false);
-      expect(r.log).toContain(t('noshow.log', { name: who.name }));
+      expect(r.tally?.noShow).toBe(1);
       if (!walkIns && !r.unanswered) expect(r.unseen).toBe(acute);
     }
     expect(tried).toBeGreaterThan(3);

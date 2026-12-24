@@ -8,6 +8,7 @@ import type { PatientCase } from '../src/content/types';
 import { t } from '../src/i18n';
 import { et } from '../src/i18n/et';
 import { allCases } from '../src/rules/alternates';
+import { dayChips } from '../src/rules/dayLog';
 import { evaluate } from '../src/rules/evaluate';
 import { SAME_DAY, sameDayPool } from '../src/rules/sameDay';
 import { DaySession } from '../src/rules/session';
@@ -186,7 +187,7 @@ describe('vabale ajale tulijad: reeglid', () => {
     expect(s.rebooked).toEqual([]);
   });
 
-  it('õhtul on vabale ajale kutsutute kohta üks rida: kõik nähtud, keegi ei mahtunud või mõlemad', () => {
+  it('õhtul on vabale ajale kutsutute kohta märgid: kõik nähtud, keegi ei mahtunud või mõlemad', () => {
     // `see`: mitu kutsutut arst vastu võtab, enne kui kell nelja jõuab.
     const evening = (see: number) => {
       const s = newGame(1);
@@ -201,14 +202,14 @@ describe('vabale ajale tulijad: reeglid', () => {
         ses.advance(20);
         ses.decide(patient.correct[0]);
       }
-      const { log } = ses.finish();
-      return { invited, lines: log.filter((l) => [/graafikust ees/, /ei mahtunud/].some((x) => x.test(l))) };
+      const chips = dayChips(ses.finish());
+      return { invited, chips: chips.filter((c) => ['sameDay', 'later'].includes(c.id)).map((c) => c.text) };
     };
-    const { invited, lines: none } = evening(0);
+    const { invited, chips: none } = evening(0);
     expect(invited).toBeGreaterThan(1);
-    expect(none).toEqual([t('sameDay.leftLog', { n: invited })]);
-    expect(evening(1).lines).toEqual([t('sameDay.mixedLog', { n: invited, seen: 1 })]);
-    expect(evening(invited).lines).toEqual([t('sameDay.log', { n: invited })]);
+    expect(none).toEqual([t('chip.later', { n: invited })]);
+    expect(evening(1).chips).toEqual([t('chip.sameDay', { n: 1 }), t('chip.later', { n: invited - 1 })]);
+    expect(evening(invited).chips).toEqual([t('chip.sameDay', { n: invited })]);
   });
 
   it('ootesaalist ära saadetud kutsutu kohta ei lubata, et ta tuleb järgmisel tööpäeval', () => {
@@ -223,7 +224,9 @@ describe('vabale ajale tulijad: reeglid', () => {
     }
     const r = ses.reschedule(0)!;
     expect(r).toMatchObject({ later: true });
-    expect(ses.result.log).toContain(t('sameDay.movedLog', { name: r.patient.name }));
+    expect(ses.result.sameDayLeft).toBe(1);
+    expect(dayChips(ses.result).map((c) => c.id)).toContain('later');
+    expect(dayChips(ses.result).map((c) => c.id)).not.toContain('rebooked');
     expect(s.rebooked).toEqual([]);
   });
 

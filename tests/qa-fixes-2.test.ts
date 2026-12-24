@@ -5,7 +5,6 @@ import { ENDINGS } from '../src/content/endings';
 import { CLAIMS } from '../src/content/hearing';
 import type { Stamp } from '../src/content/types';
 import { DaySession } from '../src/rules/session';
-import { t } from '../src/i18n';
 import { newGame } from '../src/state/gameState';
 
 const STAMPS: Stamp[] = ['kinnita', 'keeldu', 'saatekiri', 'kiirabi'];
@@ -54,22 +53,6 @@ describe('varajane lahkumine', () => {
       expect(s.family.childSick).toBe(true);
     }
     expect(DAYS[2].calls![0].ignore.effects?.childSick).toBe(true);
-  });
-
-  it('tühja ootesaali korral ei räägi logi koju läinud ootajatest', () => {
-    const s = { ...newGame(1), day: 3 };
-    const ses = new DaySession(s, DAYS[2]);
-    (ses as unknown as { queue: unknown[] }).queue.length = 0;
-    ses.answer(DAYS[2].calls![0], 0);
-    expect(ses.result.log).toContain(t('desk.leftEarlyEmptyLog'));
-    expect(ses.result.log).not.toContain(t('desk.leftEarlyLog'));
-  });
-
-  it('täis ootesaaliga on tavaline logirida', () => {
-    const s = { ...newGame(1), day: 3 };
-    const ses = new DaySession(s, DAYS[2]);
-    ses.answer(DAYS[2].calls![0], 0);
-    expect(ses.result.log).toContain(t('desk.leftEarlyLog'));
   });
 });
 

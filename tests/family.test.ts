@@ -54,8 +54,8 @@ describe('side perega', () => {
     expect(callers(18, KAI_CALLS)).toEqual(['Kai (kodu)']);
     expect(callers(18, KAI_CALLS - 1)).toEqual([]);
     const s = game({ day: 18, bond: KAI_CALLS - 1 });
-    expect(new DaySession(s, DAYS[17]).finish().log).toContain(t('d18.calls.1.silent'));
-    expect(new DaySession(game({ day: 18, bond: ok }), DAYS[17]).finish().log).not.toContain(t('d18.calls.1.silent'));
+    expect(new DaySession(s, DAYS[17]).finish().log.map((l) => l.text)).toContain(t('d18.calls.1.silent'));
+    expect(new DaySession(game({ day: 18, bond: ok }), DAYS[17]).finish().log.map((l) => l.text)).not.toContain(t('d18.calls.1.silent'));
     expect(callers(22, 0)).toEqual(['Mia (Kai telefonist)']);
     expect([callers(30, ok), callers(30, weak)]).toEqual([['Kai'], ['Mia (Kai telefonist)']]);
     // Esimesed kolm kõnet tulevad alati: nende ajal pole veel midagi katki.

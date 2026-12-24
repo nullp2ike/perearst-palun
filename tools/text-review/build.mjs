@@ -79,7 +79,7 @@ const CALL_FIELDS = [
   [/options\.\d+\.label$/, 'Doctor’s choice'],
   [/options\.\d+\.reply$/, 'Caller’s reaction'],
   [/note$/, 'If not answered'],
-  [/topic$/, 'In the evening log'],
+  [/topic$/, 'Call summary (tester panel, story map)'],
 ];
 
 const MORNING_FIELDS = [
@@ -105,7 +105,7 @@ const TAILS = [
   [/label$/, 'Choice'],
   [/later$/, 'What happened later'],
   [/ignore$/, 'If not answered'],
-  [/topic$/, 'In the evening log'],
+  [/topic$/, 'Call summary (tester panel, story map)'],
   [/peetud$/, 'Promise kept'],
   [/murtud$/, 'Promise broken'],
   [/meelde$/, 'Reminder of the promise'],

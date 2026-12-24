@@ -430,11 +430,19 @@ When the evening audit risk reaches the doctor's limit (`perksOf(s).auditAt`: 50
 
 ## Evening lines
 
-The evening card „Päeva sündmused" puts the day's fixed sentence (`dN.eveningNote`), the story notes, promises, hints and the day log in one list. They are read together, so no line may contradict another line, the numbers in the ledger or what the player did (`tests/eveningLines.test.ts` plays whole games and checks).
+The evening card „Päeva sündmused" shows three things (`eventsCard` in `src/scenes/evening.ts`):
+
+1. **The day's fixed sentence** (`dN.eveningNote`). A plain quote from Maie („Õde Maie: „…"") or the note she left on the desk is shown on yellow paper with her signature; anything else is a line in italics.
+2. **Stories**, one row each: an icon and the text, with the first name in bold (`src/content/names.ts` finds it). These are the story notes, promises, hints, missed calls, evidence and what happened to patients. Write them so that the name comes early.
+3. **The day's numbers as chips** (`dayChips` in `src/rules/dayLog.ts`, texts `chip.*`), bad ones first.
+
+**Leave out what the player did themselves a moment ago:** answered calls, the coffee break, a walk-in squeezed in. **If it's only a count, make it a chip,** not a sentence. A new note about home, MegaKliinik, the press, work or evidence gets its icon in `NOTE_ICONS` (`src/rules/evening.ts`); without one it's a patient's story (🩺). Hints for dated calls must keep the ordinary patient icon: remembering the date is up to the player.
+
+The lines are read together, so no line may contradict another line, the numbers in the ledger or what the player did (`tests/eveningLines.test.ts` plays whole games and checks).
 
 - **The fixed sentence is always true.** It appears whatever happened that day: no patient counts, no „you saw nine patients", no time you went home. Maie isn't in it from day 17 (she may have left), and on day 14 she phones from home.
-- **One line per topic.** If two things can both happen, write one sentence that covers both, such as `sameDay.mixedLog`.
-- **Log what happened, not what was planned.** „Squeezed in" is logged when the walk-in is seen, not when they are let in.
+- **One line per topic.** If two things can both happen, write one sentence that covers both.
+- **Log what happened, not what was planned.**
 - **Notes that say time has passed** („three days", „she came in at seven") go in `NEXT_DAY_NOTES`: they appear on the next working day's evening.
 - **Not „tomorrow".** The next working day can be five days away: write „järgmisel tööpäeval".
 - **Maie** is quoted only when she's at work (`nurseAway`). If a line can come after she has left, write it without her: patients leave a voice message, the postman brings the news about the hearing.

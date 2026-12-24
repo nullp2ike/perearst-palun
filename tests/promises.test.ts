@@ -52,7 +52,7 @@ describe('lubadused', () => {
       ses.minute = finish;
       const before = s.burnout;
       const r = ses.finish();
-      return { r, log: r.log.join('\n'), change: s.burnout - before };
+      return { r, log: r.log.map((l) => `${l.icon} ${l.text}`).join('\n'), change: s.burnout - before };
     };
     const kept = play(DAY_LENGTH - 10);
     expect(kept.log).toContain(said('kai_lasteaed', 'peetud'));
@@ -78,7 +78,7 @@ describe('lubadused', () => {
         const s = on(day.day, id);
         const ses = new DaySession(s, { ...day, calls: [] });
         if (answer) ses.answer(call, 1);
-        return ses.finish().log.join('\n');
+        return ses.finish().log.map((l) => `${l.icon} ${l.text}`).join('\n');
       };
       expect(run(true)).toContain(said(id, 'peetud'));
       expect(run(false)).toContain(said(id, 'murtud'));

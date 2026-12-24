@@ -3,9 +3,10 @@ import { proofLines, weakFlag } from '../content/hearing/evidence';
 import { freeWarnings, perksOf, type Perks } from './doctors';
 import { sumOf } from './investments';
 import { BOND, bondLevel, isCold, nudgeBond } from './family';
+import { ICON, promiseLine, type LogLine, type Tally } from './dayLog';
 import { fulfilPromise, makePromise, settlePromises } from './promises';
 import { homeContacts, kaiCoolLine, kaiLine, maieExtra, miaLine, patientLine, todaysExtraCall, type ExtraCall } from '../content/outcalls';
-import { DATE_CALL_IDS, dateCallTalk, dateCallWho, openDateCalls, type DateCallId } from '../content/dateCalls';
+import { DATE_CALL_IDS, dateCallTalk, openDateCalls, type DateCallId } from '../content/dateCalls';
 import type { ConditionId } from '../content/mentalHealth';
 import type { DayContent, Diagnosis, Discrepancy, Effects, FollowUp, PatientCase, PhoneCall, PhoneOption, Stamp, Tool, CounselReply, RefusalReason } from '../content/types';
 import { FLU_NEGATIVE, STREP_NEGATIVE } from '../content/reference';
@@ -102,7 +103,10 @@ export interface DayResult {
   /** Patsiendid, kes ootasid üle 5 tööpäeva ja lahkusid nimistust. */
   left: number;
   seen: number;
-  log: string[]; // olulised sündmused õhtuks
+  /** Päeva lood õhtuks (kaart „Päeva sündmused", dayLog.ts); arvud on väljades ja `tally`-s. */
+  log: LogLine[];
+  /** Päeva arvud, millel oma välja pole. */
+  tally?: Partial<Record<Tally, number>>;
   /** Täna vastu võetud kingid. */
   gifts?: Gift[];
   /** Uuringufondi ületanud uuringute osa, mille praksis maksab ise (€). */
@@ -234,8 +238,6 @@ export class DaySession {
   private readonly comingWalkIns: PatientCase[];
   /** Ilma ajata tulijad ootesaalis, kelle kohta arst pole veel otsustanud. */
   private readonly waitingWalkIns: PatientCase[] = [];
-  /** Ilma ajata tulijad, kelle arst lubas vahele: õhtune rida tuleb siis, kui ta päriselt vastu võeti. */
-  private readonly acceptedWalkIns = new Set<string>();
   /** Saabunud ja lahendamata kirjad (saabumise järjekorras). */
   readonly inbox: PatientCase[] = [];
   /** Kirjad, mis tulevad täna hiljem. */
@@ -283,8 +285,11 @@ export class DaySession {
     delete s.auditFine;
     // Tarne enne järjekorda: ootenimekirjast vaktsineeritud ei tule enam gripiga tagasi.
     this.delivery = deliver(s, day);
-    if (this.delivery?.sick) this.result.log.push(t('vaccine.sickLog', { name: this.delivery.sick }));
-    if (this.delivery) this.result.log.push(t('vaccine.deliveryLog', { n: this.delivery.doses, served: this.delivery.served.length }));
+    if (this.delivery?.sick) this.story(ICON.patient, t('vaccine.sickLog', { name: this.delivery.sick }), this.delivery.sick);
+    if (this.delivery) {
+      this.tally('doses', this.delivery.doses);
+      this.tally('served', this.delivery.served.length);
+    }
     // Kõrvaltegelaste asemel võivad tulla varupatsiendid (seemne järgi, iga mäng isemoodi).
     // Lihtsad külmetused võtab õde Maie ise vastu; kui teda pole, tulevad need arsti juurde (src/rules/nurse.ts).
     const triage = nurseTriage(day, s, todaysCases(day, s.seed));
@@ -302,7 +307,7 @@ export class DaySession {
       applyEffects(s, WAITED_TOO_LONG);
       s.month.violations++;
       this.result.left++;
-      this.result.log.push(t('reschedule.gaveUpLog', { name: b.patient.name }));
+      this.story(ICON.patient, t('reschedule.gaveUpLog', { name: b.patient.name }), b.patient.name);
     }
     for (const b of back) this.waiting.set(b.patient.id, { since: b.since, acute: isAcute(b.original, DAYS.find((d) => d.day === b.since)?.date ?? day.date), started: b.started, invited: b.invited });
     const visits = today.filter((p) => !p.walkIn && !p.remote);
@@ -321,7 +326,6 @@ export class DaySession {
     this.extraMessages = DIFFICULTY[difficultyOf(s)].freeSlots ? extraMessages(day, s.seed) : [];
     this.absent = pickNoShow(s.seed, day.day, booked);
     this.sameDay = [...(known && !swap ? [known] : []), ...standby, ...sameDayPool(day, s, today)];
-    if (back.length) this.result.log.push(t('reschedule.backLog', { n: back.length }));
     this.hadInbox = this.visitsEnd < this.dayLength || messages.length > 0;
   }
 
@@ -399,7 +403,6 @@ export class DaySession {
     }
     if (this.day.twist === 'elekter' && !this.powerBack && this.minute >= TWIST.powerBackAt) {
       this.powerBack = true;
-      this.result.log.push(t('twist.elekter.log'));
       events.push({ kind: 'power' });
     }
     if (this.ringing) {
@@ -407,7 +410,7 @@ export class DaySession {
         const call = this.ringing.call;
         this.ringing = null;
         applyEffects(this.s, call.ignore.effects);
-        this.result.log.push(call.ignore.note);
+        this.story(ICON.missed, call.ignore.note);
         events.push({ kind: 'missed', call });
       }
       return events;
@@ -489,18 +492,16 @@ export class DaySession {
     this.spend(COST.triage);
     if (choice === 'vastu') {
       this.queue.unshift(p);
-      this.acceptedWalkIns.add(p.id);
       return { patient: p };
     }
     applyEffects(this.s, w.onBooked);
     if (!w.sameDay) {
-      this.result.log.push(t('walkin.bookLog', { name: p.name }));
       // Aeg järgmiseks tööpäevaks: ta tuleb hommikul esimesena tagasi, sama murega.
       this.s.rebooked.push({ caseId: p.id, since: this.day.day });
       return { patient: p };
     }
     // Ägeda murega inimene ei tule homme tagasi: ta jäi täna abita (läheb arvesse ka üleostmisel).
-    this.result.log.push(t('walkin.sentAwayLog', { name: p.name }));
+    this.story(ICON.patient, t('walkin.sentAwayLog', { name: p.name }), p.name);
     this.result.unseen++;
     this.s.month.violations++;
     return { patient: p, citation: this.cite(p.name, w.wrongReason ?? t('walkin.wrongReason')) };
@@ -550,18 +551,16 @@ export class DaySession {
     if (this.extras.has(p.id)) {
       this.result.sameDayLeft = (this.result.sameDayLeft ?? 0) + 1;
       // Täna polnud talle midagi lubatud ja homme ta ei tule: „järgmiseks tööpäevaks" oleks vale.
-      this.result.log.push(t('sameDay.movedLog', { name: p.name }));
       return { patient: p, later: true };
     }
     if (this.isAcute(p)) {
       this.result.unseen++;
       this.s.month.violations++;
       applyEffects(this.s, { listSize: UNSEEN_PENALTY });
-      this.result.log.push(t('reschedule.acuteLog', { name: p.name }));
+      this.story(ICON.patient, t('reschedule.acuteLog', { name: p.name }), p.name);
       return { patient: p, citation: this.cite(p.name, t('reschedule.acuteReason')) };
     }
     const left = this.postpone(p);
-    if (!left) this.result.log.push(t('reschedule.log', { name: p.name }));
     return { patient: p, left };
   }
 
@@ -573,7 +572,7 @@ export class DaySession {
       applyEffects(this.s, WAITED_TOO_LONG);
       this.s.month.violations++;
       this.result.left++;
-      this.result.log.push(t('reschedule.leftLog', { name: p.name }));
+      this.story(ICON.patient, t('reschedule.leftLog', { name: p.name }), p.name);
       return true;
     }
     // Esimene uus aeg on tavaline asi; iga järgmine ajab patsiendi närvi.
@@ -622,8 +621,18 @@ export class DaySession {
     this.queue.shift();
     applyEffects(this.s, a.reason.effects);
     this.spend(NO_SHOW.wait);
-    this.result.log.push(t('noshow.log', { name: a.patient.name }));
+    this.tally('noShow');
     return a;
+  }
+
+  /** Lugu õhtusele kaardile „Päeva sündmused". */
+  private story(icon: string, text: string, bold?: string): void {
+    this.result.log.push(bold ? { icon, text, bold } : { icon, text });
+  }
+
+  /** Arv õhtuse kaardi märgile. */
+  private tally(k: Tally, n = 1): void {
+    if (n) this.result.tally = { ...this.result.tally, [k]: (this.result.tally?.[k] ?? 0) + n };
   }
 
   /** Päeva lõpus: kes täna niikuinii ei ilmunud, seda ei jäetud ootesaali (temast ei saa abita jäänud patsienti). */
@@ -631,7 +640,7 @@ export class DaySession {
     const i = this.absent ? this.queue.indexOf(this.absent.patient) : -1;
     if (i < 0) return;
     this.queue.splice(i, 1);
-    this.result.log.push(t('noshow.log', { name: this.absent!.patient.name }));
+    this.tally('noShow');
   }
 
   /** Kutsub järgmise patsiendi. Et ta on varem käinud, peab mängija ise mäletama: laud seda ei ütle. */
@@ -697,7 +706,6 @@ export class DaySession {
     if (!c?.part.options[i]) return undefined;
     this.hadCoffee = true;
     this.spend(this.coffeeMinutes);
-    this.result.log.push(t('maie.coffeeLog'));
     return answerCoffee(this.s, this.day.day, c, i);
   }
 
@@ -898,7 +906,7 @@ export class DaySession {
     if (h.topic !== 'vaktsiin') {
       this.spend(COST.counsel);
       this.result.serviceFees += COUNSEL_FEE;
-      this.result.log.push(t(`counsel.log.${option.result}`, { name, topic: t(`counsel.topic.${h.topic}`) }));
+      if (option.result !== 'neutraalne') this.tally(option.result === 'veendunud' ? 'convinced' : 'offended');
       if (option.result === 'veendunud') {
         applyEffects(this.s, { flag: h.flag });
         addPrevention(this.s);
@@ -906,17 +914,17 @@ export class DaySession {
       return { option };
     }
     this.spend(COST.persuade);
-    if (option.result === 'arritatud') this.result.log.push(t('vaccine.irritatedLog', { name }));
+    if (option.result === 'arritatud') this.tally('offended');
     if (option.result !== 'veendunud') return { option };
     if (this.s.vaccines > 0) {
       this.s.vaccines--;
       applyEffects(this.s, { flag: h.flag });
       addPrevention(this.s);
-      this.result.log.push(t('vaccine.givenLog', { name }));
+      this.tally('convinced');
       return { option, vaccinated: 'now' };
     }
     this.s.vaccineWaiting.push({ name, flag: h.flag });
-    this.result.log.push(t('vaccine.waitLog', { name }));
+    this.tally('vaccineWait');
     return { option, vaccinated: 'waiting' };
   }
 
@@ -973,7 +981,7 @@ export class DaySession {
     applyEffects(this.s, { evidence: 1, flag: `toend:${evidenceId}` });
     if (weak) applyEffects(this.s, { flag: weakFlag(evidenceId) });
     this.spend(COST.evidence);
-    this.result.log.push(t(weak ? 'desk.evidenceLog.weak' : 'desk.evidenceLog.strong', { title }));
+    this.story(ICON.evidence, t(weak ? 'desk.evidenceLog.weak' : 'desk.evidenceLog.strong', { title }), title);
   }
 
   /** Arst saab ise helistada, kui telefon ei helise ja tööpäev käib. */
@@ -1022,7 +1030,6 @@ export class DaySession {
     const date = dateCallOf(to);
     const f = this.s.family;
     let reply: string;
-    let label: string;
     if (to === 'maie') {
       const n = this.queue.length + this.waitingWalkIns.length;
       // PADI kirju mainitakse alles siis, kui postkast on mängus.
@@ -1030,42 +1037,35 @@ export class DaySession {
         ? this.hasInbox ? 'outcall.agencyReply' : 'outcall.agencyReplyNoMail'
         : this.hasInbox ? 'outcall.maieReply' : 'outcall.maieReplyNoMail';
       reply = t(key, { n, mail: this.inbox.length, extra: maieExtra(this.day.day) });
-      label = t(this.nurseAway ? 'desk.agencyNurse' : 'desk.nurse');
       this.spend(OUT_CALL.nurseCost);
     } else if (to === 'kai') {
       const worry = f.hungry > 0 || isCold(f);
       const distant = !worry && bondLevel(this.s) < 2;
       reply = worry ? t(isCold(f) ? 'outcall.kaiCold' : 'outcall.kaiHungry') : distant ? kaiCoolLine(this.day.day) : kaiLine(this.day.day);
-      label = t('outcall.kai');
       applyEffects(this.s, { burnout: worry ? OUT_CALL.homeWorry : distant ? 0 : OUT_CALL.homeRelief });
       nudgeBond(this.s, BOND.call);
       this.spend(OUT_CALL.homeCost);
     } else if (to === 'mia') {
       reply = f.childSick ? t('outcall.miaSick') : miaLine(this.day.day);
-      label = t('outcall.mia');
       applyEffects(this.s, { burnout: f.childSick ? OUT_CALL.homeWorry : OUT_CALL.homeRelief });
       nudgeBond(this.s, BOND.call);
       this.spend(OUT_CALL.homeCost);
     } else if (extra) {
       reply = extra.reply;
-      label = this.extraCall!.who;
       applyEffects(this.s, extra.effects);
       makePromise(this.s, extra.promise);
       this.spend(extra.min);
     } else if (date) {
       const talk = dateCallTalk(date, this.day.day);
       reply = talk.reply;
-      label = dateCallWho(date);
       applyEffects(this.s, talk.effects);
       this.spend(talk.min);
     } else {
       const p = patient!;
       reply = patientLine(this.day.day, p.name.split(' ')[0]);
-      label = p.name;
       applyEffects(this.s, { listSize: OUT_CALL.patientList });
       this.spend(OUT_CALL.patientCost);
     }
-    this.result.log.push(t('outcall.log', { who: label }));
     return reply;
   }
 
@@ -1100,7 +1100,7 @@ export class DaySession {
     fulfilPromise(this.s, call.keeps);
     // Kulleriga tulnud doosid: Maie kutsub ootenimekirja kohe kohale.
     this.courierServed = o.effects?.vaccines ? serveWaiting(this.s) : [];
-    if (this.courierServed.length) this.result.log.push(t('vaccine.courierLog', { names: this.courierServed.join(', ') }));
+    this.tally('served', this.courierServed.length);
     // Kapis on nüüd doos ka sellele, kes istub laua taga: tema õige otsus on jälle vaktsineerida.
     if (this.waitlist && this.s.vaccines > 0) {
       this.current = this.waitlist;
@@ -1109,8 +1109,6 @@ export class DaySession {
     if (o.ending) this.s.pendingEnding = o.ending;
     this.spend(call.cost ?? COST.phone);
     this.workedUntil = this.minute;
-    // Õhtul peab aru saama, millele vastati: kõne sisu ja sinu vastus (ilma vastuse enda jutumärkideta).
-    this.result.log.push(t('call.log', { topic: call.topic, answer: o.label.replace(/^[„“]|["”]$/g, '') }));
     if (o.endsDay) this.leaveEarly();
     return o;
   }
@@ -1135,12 +1133,9 @@ export class DaySession {
       if (this.doneCalls.has(c)) continue;
       this.doneCalls.add(c);
       applyEffects(this.s, c.ignore.effects);
-      this.result.log.push(c.ignore.note);
+      this.story(ICON.missed, c.ignore.note);
     }
     this.dropNoShow();
-    // Kirjad ei istu ootesaalis: vastamata kirjadest räägib oma rida.
-    const nobodyWaiting = !this.queue.length && !this.waitingWalkIns.length;
-    this.result.log.push(t(nobodyWaiting ? 'desk.leftEarlyEmptyLog' : 'desk.leftEarlyLog'));
   }
 
   /** Templi löömine: hinnang, mõjud, tasu, uuringufond ja trahv. */
@@ -1163,14 +1158,13 @@ export class DaySession {
     this.current = null;
     this.message = null;
     if (message && stamp === 'vastuvott' && canInvite(message)) return this.invite(message);
-    if (!message && this.acceptedWalkIns.has(c.id)) this.result.log.push(t('walkin.acceptLog', { name: c.name }));
     const verdict = evaluate(c, { stamp, diagnosis, tools: [...this.usedTools] }, this.day.diagnosis);
     verdict.effects.forEach((fx) => applyEffects(this.s, fx));
     // Põhjuseta otsus (testid) jääb kontrollimata.
     const reasons = stamp === 'keeldu' && verdict.correct && refusal && this.needsRefusal ? refusalReasons(c) : [];
     if (reasons.length && !reasons.includes(refusal!)) {
       applyEffects(this.s, { auditRisk: REFUSAL_RISK });
-      this.result.log.push(t('refusal.wrongLog', { name: c.name, picked: REFUSAL_LABEL[refusal!], right: REFUSAL_LABEL[reasons[0]], risk: REFUSAL_RISK }));
+      this.story(ICON.mistake, t('refusal.wrongLog', { name: c.name, picked: REFUSAL_LABEL[refusal!], right: REFUSAL_LABEL[reasons[0]], risk: REFUSAL_RISK }), c.name);
     }
     if (message) this.result.answered = (this.result.answered ?? 0) + 1;
     if (message && verdict.correct) {
@@ -1185,22 +1179,21 @@ export class DaySession {
       // Riskirühm sai doosi ka siis, kui diagnoos läks valesti (selle eest tuleb oma hoiatus).
       vaccine = c.correct.includes('kinnita') ? 'given' : 'wasted';
       if (vaccine === 'given') addPrevention(this.s);
-      if (vaccine === 'wasted') this.result.log.push(t('vaccine.wastedLog', { name: c.name }));
+      if (vaccine === 'wasted') this.story(ICON.mistake, t('vaccine.wastedLog', { name: c.name }), c.name);
     } else if (c.vaccine && stamp === 'keeldu' && this.waitlist) {
       this.s.vaccineWaiting.push({ name: c.name });
-      this.result.log.push(t('vaccine.waitLog', { name: c.name }));
+      this.tally('vaccineWait');
       vaccine = 'waiting';
     }
     let ownCost = 0;
     if (overBudget) {
       ownCost = Math.round(Math.min(cost, -this.s.budget) * OVER_FUND_SHARE);
       this.result.ownTests = (this.result.ownTests ?? 0) + ownCost;
-      this.result.log.push(t('desk.overBudgetLog', { n: ownCost }));
     }
     // Arst kinnitas TI-abi vale soovituse: see jääb piloodi logisse.
     if (this.aiAsked && c.ai && !aiRight(c) && !verdict.correct && stamp === c.ai.stamp) {
       applyEffects(this.s, { flag: AI_BLIND_FLAG });
-      this.result.log.push(t('ai.followedLog', { name: c.name }));
+      this.story(ICON.mistake, t('ai.followedLog', { name: c.name }), c.name);
     }
     this.workedUntil = this.minute;
     this.s.history.push({ day: this.day.day, caseId: c.id, stamp, diagnosis, ...(stamp === 'keeldu' && refusal ? { refusal } : {}), correct: verdict.correct, overBudget, bribe: this.bribed, ...(message ? { remote: true as const } : {}), ...(verdict.untested ? { untested: true as const } : {}), ...(this.waitlist ? { emptyCabinet: true as const } : {}) });
@@ -1251,7 +1244,6 @@ export class DaySession {
     // Ka kutsumine on töö: pärast nelja vastatud kiri hoiab arsti tööl.
     this.workedUntil = this.minute;
     if (remoteView(message).correct.includes('vastuvott')) this.noteHeeded(message);
-    this.result.log.push(t('inbox.invitedLog', { name: message.name }));
     return { verdict: { correct: true, effects: [] }, overBudget: false, ownCost: 0, invited: true };
   }
 
@@ -1267,7 +1259,7 @@ export class DaySession {
   finish(): DayResult {
     if (this.ringing) {
       applyEffects(this.s, this.ringing.call.ignore.effects);
-      this.result.log.push(this.ringing.call.ignore.note);
+      this.story(ICON.missed, this.ringing.call.ignore.note);
       this.ringing = null;
     }
     this.dropNoShow();
@@ -1284,18 +1276,9 @@ export class DaySession {
     this.s.month.violations += acute.length;
     if (acute.length) {
       applyEffects(this.s, { listSize: UNSEEN_PENALTY * acute.length });
-      this.result.log.push(t('desk.unseenLog', { n: acute.length }));
     }
-    const before = this.result.rebooked;
     for (const p of left) if (!acute.includes(p)) this.postpone(p);
-    if (this.result.rebooked > before) this.result.log.push(t('reschedule.closingLog', { n: this.result.rebooked - before }));
-    const fitted = (this.result.sameDay ?? 0) - (this.result.sameDayLeft ?? 0);
-    // Üks lause: „olid graafikust ees" ja „kõiki vastu võtta ei jõudnud" eraldi ridadel räägiksid teineteisele vastu.
-    if (fitted > 0 && extras.length) this.result.log.push(t('sameDay.mixedLog', { n: fitted + extras.length, seen: fitted }));
-    else if (fitted > 0) this.result.log.push(t('sameDay.log', { n: fitted }));
-    else if (extras.length) this.result.log.push(t('sameDay.leftLog', { n: extras.length }));
-    if (this.result.answeredRight) this.result.log.push(t('inbox.answeredLog', { n: this.result.answeredRight, list: this.result.answeredRight * ANSWERED_REWARD }));
-    this.result.log.push(...this.silent);
+    for (const text of this.silent) this.story(ICON.home, text);
     this.closeInbox();
     this.closeTwist();
     this.nurseLog();
@@ -1304,7 +1287,7 @@ export class DaySession {
     // Pärast tööaega loeb ainult töö: tühja laua taga oodatud minutid ei tee arsti hilinejaks.
     // Kes lahkus kõne peale, läks siis (laud ootab lõpetamist, aga arsti seal enam pole).
     this.result.leftAt = this.leftEarly ? this.workedUntil : Math.min(this.minute, Math.max(this.dayLength, this.workedUntil));
-    this.result.log.unshift(...settlePromises(this.s, { at: 'closing', leftAt: this.result.leftAt, unseen: this.result.unseen }));
+    this.result.log.unshift(...settlePromises(this.s, { at: 'closing', leftAt: this.result.leftAt, unseen: this.result.unseen }).map(promiseLine));
     return this.result;
   }
 
@@ -1319,13 +1302,13 @@ export class DaySession {
     if (day < NURSE_FROM_DAY || this.day.dayLength) return;
     if (!this.maieSees) {
       // „Enam ei ole" sobib ainult siis, kui Maie on läinud ega ole lubanud tagasi tulla.
-      if (this.colds) this.result.log.push(t(maieLeft(this.s) ? 'nurse.leftLog' : 'nurse.sickLog', { n: this.colds }));
+      if (this.colds) this.story(ICON.work, t(maieLeft(this.s) ? 'nurse.leftLog' : 'nurse.sickLog', { n: this.colds }));
       return;
     }
     applyEffects(this.s, { listSize: NURSE_SHIFT.list });
     const n = nurseCount(day, this.s.seed) + this.maieSaw.length;
-    if (this.maieSaw.length) this.result.log.push(t('nurse.namedLog', { n, names: this.maieSaw.map((p) => p.name).join(', ') }));
-    else if (day === NURSE_FROM_DAY || day % 3 === 0) this.result.log.push(t(`nurse.log.${Math.floor(day / 3) % 4}` as 'nurse.log.0', { n }));
+    if (this.maieSaw.length) this.story(ICON.work, t('nurse.namedLog', { n, names: this.maieSaw.map((p) => p.name).join(', ') }));
+    else if (day === NURSE_FROM_DAY || day % 3 === 0) this.story(ICON.work, t(`nurse.log.${Math.floor(day / 3) % 4}` as 'nurse.log.0', { n }));
   }
 
   /** Erilise päeva lõpp: asendusõe tasu ja väsimus; kontrollija hinnang. */
@@ -1333,7 +1316,6 @@ export class DaySession {
     if (this.day.twist === 'ode_haige') {
       this.result.agencyFee = TWIST.agencyFee;
       applyEffects(this.s, { burnout: TWIST.sickBurnout });
-      this.result.log.push(t('twist.ode_haige.log', { fee: TWIST.agencyFee }));
     }
     if (isResidentDay(this.day.twist)) {
       const { caught, followed } = this.result.resident ?? { caught: 0, followed: 0 };
@@ -1341,15 +1323,15 @@ export class DaySession {
       const risk = TWIST.residentRisk * followed;
       applyEffects(this.s, { burnout: calm, auditRisk: risk });
       if (this.day.twist === 'resident') applyEffects(this.s, { flag: TAUGHT_FLAG[caught >= TWIST.taughtMin && caught > 2 * followed ? 'oppis' : followed > caught ? 'pimesi' : 'poolik'] });
-      if (caught) this.result.log.push(t('twist.resident.goodLog', { n: caught, calm: -calm }));
-      if (followed) this.result.log.push(t('twist.resident.badLog', { n: followed, risk }));
-      if (!caught && !followed) this.result.log.push(t('twist.resident.plainLog'));
+      if (caught) this.story(ICON.resident, t('twist.resident.goodLog', { n: caught, calm: -calm }));
+      if (followed) this.story(ICON.resident, t('twist.resident.badLog', { n: followed, risk }));
+      if (!caught && !followed) this.story(ICON.resident, t('twist.resident.plainLog'));
     }
     if (this.day.twist === 'kontroll') {
       const mistakes = this.result.citations.filter((x) => !this.messageCitations.has(x)).length;
       if (!mistakes) applyEffects(this.s, { auditRisk: TWIST.cleanAudit });
       this.result.inspection = mistakes ? 'dirty' : 'clean';
-      this.result.log.push(mistakes ? t('twist.kontroll.dirtyLog', { n: mistakes, risk: mistakes * TWIST.inspectorRisk }) : t('twist.kontroll.cleanLog', { risk: -TWIST.cleanAudit }));
+      this.story(ICON.inspector, mistakes ? t('twist.kontroll.dirtyLog', { n: mistakes, risk: mistakes * TWIST.inspectorRisk }) : t('twist.kontroll.cleanLog', { risk: -TWIST.cleanAudit }));
     }
   }
 
@@ -1377,6 +1359,6 @@ export class DaySession {
       this.s.rebooked.push({ caseId: m.id, since: this.day.day });
       n++;
     }
-    if (n) this.result.log.push(t('inbox.unansweredLog', { n }));
+    this.tally('unanswered', n);
   }
 }

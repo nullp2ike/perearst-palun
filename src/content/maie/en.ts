@@ -144,7 +144,6 @@ export const en: Record<keyof typeof et, string> = {
   'maie.coffeeHead': 'Coffee break with Nurse Maie',
   'maie.coffeeLater': 'Not now',
   'maie.coffeeBack': 'Back to work',
-  'maie.coffeeLog': 'Coffee break with Maie.',
   'maie.help': 'Maie can help',
   'maie.helpHead': 'Maie can help',
   'maie.helpMeasure': 'Maie can measure one thing herself. It takes none of your time.',

@@ -7,7 +7,6 @@ import { ledger } from '../src/rules/evening';
 import { TWIST, TWISTS } from '../src/rules/twist';
 import { NURSE } from '../src/rules/economy';
 import { newGame } from '../src/state/gameState';
-import { t } from '../src/i18n';
 
 const dayOf = (tw: string) => DAYS.find((d) => d.twist === tw)!;
 /** Tänane päev ilma kõnede ja tulijateta (kell liigub ainult testi käsul). */
@@ -65,7 +64,6 @@ describe('elektrikatkestus', () => {
     ses.next();
     expect(ses.recordVisible).toBe(true);
     expect(ses.canFetchPaperCard).toBe(false);
-    expect(ses.result.log).toContain(t('twist.elekter.log'));
   });
 
   it('teistel päevadel digilugu töötab ja paberkaarti ei tooda', () => {

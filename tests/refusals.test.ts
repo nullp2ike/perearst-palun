@@ -35,7 +35,7 @@ describe('keeldumise põhjused', () => {
     ses.next();
     const risk = s.auditRisk;
     const out = ses.decide('keeldu', undefined, reason);
-    return { out, risk: s.auditRisk - risk, log: ses.result.log.join(' '), record: s.history[0] };
+    return { out, risk: s.auditRisk - risk, log: ses.result.log.map((l) => l.text).join(' '), record: s.history[0] };
   };
 
   it('vale põhjus: otsus on ikka õige ja trahvita, aga auditirisk kasvab ja õhtul selgitatakse', () => {

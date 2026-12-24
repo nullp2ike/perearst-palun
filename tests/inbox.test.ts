@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import type { DayContent, PatientCase } from '../src/content/types';
+import { dayChips } from '../src/rules/dayLog';
 import { INBOX_FROM_DAY, ANSWERED_REWARD, canInvite, EKONSULT_COST, INBOX_CLOCK_SPEED, LATE_BURNOUT, UNANSWERED_PENALTY, VISITS_END } from '../src/rules/inbox';
 import { rebookedCases } from '../src/rules/reschedule';
 import { DaySession, UNSEEN_PENALTY } from '../src/rules/session';
@@ -130,7 +131,7 @@ describe('arvutitöö (PADI postkast)', () => {
     expect(r.answeredRight).toBe(1);
     expect(s.listSize).toBe(list + ANSWERED_REWARD + NURSE_SHIFT.list);
     expect(s.money).toBe(money);
-    expect(r.log).toContain(t('inbox.answeredLog', { n: 1, list: ANSWERED_REWARD }));
+    expect(dayChips(r).find((c) => c.id === 'answered')!.text).toBe(t('chip.answered', { n: 1, list: ANSWERED_REWARD }));
   });
 
   it('vastamata kiri maksab rohkem kui õige vastus annab', () => {

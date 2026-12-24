@@ -7,7 +7,9 @@ import { childLook, doctorInfo, doctorLook, partnerLook } from '../content/docto
 import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
 import { promiseRule } from '../content/promises';
 import { freeHourPromises, promisePending } from '../rules/promises';
-import { actionsCost, actionsHours, closingBalance, eveningHours, eveningPlan, isPaid, ledger, realEffect, restFrom, settleEvening, takeEveningNotes, availableActions } from '../rules/evening';
+import { actionsCost, actionsHours, closingBalance, eveningHours, eveningPlan, isPaid, ledger, realEffect, restFrom, settleEvening, takeEveningStories, availableActions } from '../rules/evening';
+import { dayChips } from '../rules/dayLog';
+import { nameIn } from '../content/names';
 import type { DayResult, Gift } from '../rules/session';
 import { giftArt } from '../art/gifts';
 import { sfx } from '../audio';
@@ -34,6 +36,22 @@ export function burnoutMood(burnout: number): Mood {
   if (burnout < 70) return 'kurb';
   if (burnout < 85) return 'arev';
   return 'haige';
+}
+
+/** Maie sedel: päeva lause, mis on puhas tsitaat („Õde Maie: „…\"") või lauale jäetud sedel, on kollasel paberil allkirjaga. */
+const MAIE_NOTE = /^(?:Õde|Nurse) Maie(?: jättis lauale sedeli| has left a note on your desk)?: ([„“].+["”])$/;
+
+/** „Päeva sündmused": Maie sedel või päeva lause, siis lood (ikoon, nimi rasvaselt) ja lõpus päeva arvud märkidena. */
+function eventsCard(r: DayResult, note: string | undefined): string {
+  const quote = note && MAIE_NOTE.exec(note)?.[1];
+  const intro = quote ? `<div class="ev-note"><p>${esc(quote)}</p><b>${esc(t('desk.nurse'))}</b></div>` : note ? `<p class="ev-lead">${esc(note)}</p>` : '';
+  const rows = r.log.map(({ icon, text, bold = nameIn(text) }) => {
+    const at = bold ? text.indexOf(bold) : -1;
+    const html = at < 0 ? esc(text) : `${esc(text.slice(0, at))}<b>${esc(bold!)}</b>${esc(text.slice(at + bold!.length))}`;
+    return `<li><span class="ev-i" aria-hidden="true">${icon}</span><span>${html}</span></li>`;
+  });
+  const chips = dayChips(r).map((c) => `<li class="${c.tone}"><span aria-hidden="true">${c.icon}</span> ${esc(c.text)}</li>`);
+  return `<div class="card log"><h3>${esc(t('evening.events'))}</h3>${intro}${rows.length ? `<ul class="ev-rows">${rows.join('')}</ul>` : ''}${chips.length ? `<ul class="ev-nums">${chips.join('')}</ul>` : ''}</div>`;
 }
 
 /**
@@ -104,7 +122,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
     // Täna käsiraamatusse lisandunud päris juhised.
     const fresh = REAL_LIFE.filter((l) => l.from === day.day);
     const met = guidesMet(s.history, findCase, day.day);
-    r.log.unshift(...takeEveningNotes(s).reverse());
+    r.log.unshift(...takeEveningStories(s).reverse());
     const eveningNote = (bondLevel(s) < 2 && day.eveningNoteDistant) || day.eveningNote;
     const books = ledger(s, r, day);
     const { income, expenses } = books;
@@ -148,7 +166,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
             <div class="res-stats"></div>
           </div>
           ${investCard(s)}
-          ${r.log.length || eveningNote ? `<div class="card log"><h3>${esc(t('evening.events'))}</h3>${eveningNote ? `<p>${esc(eveningNote)}</p>` : ''}${r.log.map((l) => `<p>• ${esc(l)}</p>`).join('')}</div>` : ''}
+          ${r.log.length || eveningNote || dayChips(r).length ? eventsCard(r, eveningNote) : ''}
           ${fresh.length || met.length ? `<div class="card real"><h3>${esc(t('evening.realTitle'))}</h3>${fresh.length ? `<p class="muted small">${esc(t('evening.realNote'))}</p><ul>${fresh.map((l) => `<li>${link(l)}</li>`).join('')}</ul>` : ''}${met.length ? `<p class="muted small">${esc(t('guide.today'))}</p><ul class="real-guides">${met.map(({ guide, names, nhs }) => `<li>${guideLinks(guide, nhs).map(link).join(' · ')} <small>${esc(names.join(', '))}</small></li>`).join('')}</ul>${getLocale() === 'en' ? `<p class="muted small">${esc(t('guide.nhsNote'))}</p>` : ''}` : ''}</div>` : ''}
           ${s.seenConditions.length ? `<button class="btn btn-journal">${esc(t('mh.journalButton', { n: s.seenConditions.length }))}</button>` : ''}
           <button class="btn btn-big btn-sleep">${esc(t(lastDay ? 'evening.toHearing' : 'evening.sleep'))}</button>
