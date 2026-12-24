@@ -77,8 +77,6 @@ describe('õhtused read: läbi mängitud mängud', () => {
       const chips = dayChips(e.r);
       expect(new Set(chips.map((c) => c.id)).size, text).toBe(chips.length);
       expect(chips.every((c) => !/[{}]/.test(c.text) && !/: 0\b/.test(c.text)), text).toBe(true);
-      expect(chips.some((c) => c.id === 'unseen'), text).toBe(e.r.unseen > 0);
-      expect(chips.some((c) => c.id === 'rebooked'), text).toBe(e.r.rebooked > 0);
       // Enne nädalavahetust ja pühi ei tule keegi vastuvõtule „homme" (resident võib laupäeval ka õpikut lugeda).
       if (!worksTomorrow(e.day)) expect(e.r.log.filter((l) => l.icon !== '📞' && !l.text.startsWith('Resident') && /\b(homme|homseks)\b/.test(l.text)), text).toEqual([]);
     }

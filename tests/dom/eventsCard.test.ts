@@ -28,13 +28,16 @@ describe('kaart „Päeva sündmused"', () => {
   });
 
   it('lood on ikooniga ja nimi on rasvaselt; arvud on märkidena, halvad ees', () => {
-    const card = show(8, { unseen: 2, rebooked: 1, answeredRight: 1, tally: { noShow: 1 }, log: [{ icon: '📁', text: 'Tõend: <b>Leht</b>.', bold: '<b>Leht</b>' }] }, ['mia_pidu_puudus']);
+    const card = show(8, { unseen: 2, rebooked: 1, answeredRight: 1, tally: { noShow: 1, unanswered: 2 }, invited: 1, sameDay: 6, sameDayLeft: 1, log: [{ icon: '📁', text: 'Tõend: <b>Leht</b>.', bold: '<b>Leht</b>' }] }, ['mia_pidu_puudus']);
     const rows = [...card.querySelectorAll('.ev-rows li')].map((x) => [x.querySelector('.ev-i')!.textContent, x.querySelector('b')?.textContent]);
     expect(rows).toContainEqual(['🏠', 'Kai']);
     expect(rows).toContainEqual(['🩺', 'Merle Tint']);
     expect(rows).toContainEqual(['📁', '<b>Leht</b>']);
-    expect([...card.querySelectorAll('.ev-nums li')].map((x) => x.className)).toEqual(['bad', 'good', 'plain', 'plain']);
-    expect(card.textContent).toContain('Abita jäi: 2');
+    expect([...card.querySelectorAll('.ev-nums li')].map((x) => x.className)).toEqual(['bad', 'good', 'plain']);
+    // Vastuvõtu arvud on koos õhtu esimesel lehel, kaardil neid ei korrata.
+    expect([...document.querySelectorAll('.ledger-sub li')].map((x) => x.textContent)).toEqual(['Vastu võetud: 5', 'Vabale ajale võetud: 5', 'Vigu: 0', 'Uus aeg: 1', 'Hilisem aeg: 1', 'Ei ilmunud: 1', 'Abita: 2']);
+    expect(document.querySelector('.ledger-sub .bad')!.textContent).toBe('Abita: 2');
+    expect(card.textContent).not.toMatch(/[Aa]bita|[Uu]us aeg/);
   });
 
   it('nime leiab ka käändes; ilma nimeta lugu jääb rasvase kirjata', () => {

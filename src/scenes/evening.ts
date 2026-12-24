@@ -8,7 +8,7 @@ import { BANKRUPT_BELOW, type EveningChoice } from '../rules/economy';
 import { promiseRule } from '../content/promises';
 import { freeHourPromises, promisePending } from '../rules/promises';
 import { actionsCost, actionsHours, closingBalance, eveningHours, eveningPlan, isPaid, ledger, realEffect, restFrom, settleEvening, takeEveningStories, availableActions } from '../rules/evening';
-import { dayChips } from '../rules/dayLog';
+import { admissionStats, dayChips } from '../rules/dayLog';
 import { nameIn } from '../content/names';
 import type { DayResult, Gift } from '../rules/session';
 import { giftArt } from '../art/gifts';
@@ -143,7 +143,7 @@ export function runEvening(root: HTMLElement, s: GameState, day: DayContent, r: 
       <div class="scene evening">
         <div class="ledger">
           <h2>${esc(t(lastDay ? 'evening.lastTitle' : 'evening.title', { day: day.day }))}</h2>
-          <div class="ledger-sub">${esc(t('evening.sub', { seen: r.seen, wrong: r.citations.length, rebooked: r.rebooked, unseen: r.unseen + r.left }))}</div>
+          <ul class="ev-nums ledger-sub">${admissionStats(r).map((x) => `<li class="${x.tone}">${esc(x.text)}</li>`).join('')}</ul>
           <div class="ledger-lines"></div>
           <div class="ledger-total"></div>
           ${r.citations.length ? `<div class="ledger-cites"><h3>${esc(t('evening.citesTitle'))}</h3>${r.citations.map((c) => `<div class="lc">• ${esc(c.name)}: ${esc(c.reason)} ${c.fine ? `<b>(${c.fine} €)</b>` : `<i>(${esc(t('evening.warning'))})</i>`}${linkRow(linksForTopics(c.topics ?? [], day.day))}</div>`).join('')}</div>` : ''}

@@ -418,11 +418,12 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .ev-rows li + li { border-top: 1px solid #00000014; }
 .ev-i { font-size: 1.15em; line-height: 1.2; }
 .ev-nums { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
+.ev-nums.ledger-sub { padding-top: 6px; margin-bottom: 14px; }
 .ev-rows + .ev-nums { margin-top: 4px; border-top: 1px solid #00000014; }
 .ev-nums li { background: #e6ebe2; border-radius: 1em; padding: 4px 11px; font-size: .9em; font-weight: 600; }
 .ev-nums .bad { background: #f6d9d3; color: #8f2a1d; }
 .ev-nums .good { background: #d5ead8; color: #1f5a35; }
-.ledger-sub { color: #666; font-size: 13px; margin-bottom: 12px; }
+.ledger-sub { font-size: 13px; }
 .ll { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dotted #ccc; font-size: 15px; }
 .ll-head { font-weight: 800; }
 .ll.off { opacity: .45; text-decoration: line-through; }

@@ -41,23 +41,33 @@ export interface Chip {
   text: string;
 }
 
-/** Päeva arvud: halvad ees, siis head, siis lihtsalt teadmiseks. Nullid jäävad ära. Abita jäänud ja uued ajad on samad arvud mis õhtu esimesel lehel. */
+/** Vastuvõtu arvud õhtu esimesel lehel. Vabale ajale võetud, hilisema aja saanud ja ilmumata jäänud ainult siis, kui neid oli. */
+export function admissionStats(r: DayResult): { id: string; text: string; tone: Chip['tone'] }[] {
+  const later = r.sameDayLeft ?? 0;
+  const tone = (id: string, n: number): Chip['tone'] => (n && (id === 'unseen' || id === 'wrong') ? 'bad' : id === 'free' ? 'good' : 'plain');
+  const stat = (id: string, n: number, always = false) => (always || n > 0 ? [{ id, text: t(`evening.admit.${id}` as TKey, { n }), tone: tone(id, n) }] : []);
+  return [
+    ...stat('seen', r.seen, true),
+    ...stat('free', (r.sameDay ?? 0) - later),
+    ...stat('wrong', r.citations.length, true),
+    ...stat('rebooked', r.rebooked, true),
+    ...stat('later', later),
+    ...stat('noShow', r.tally?.noShow ?? 0),
+    ...stat('unseen', r.unseen + r.left, true),
+  ];
+}
+
+/** Ülejäänud arvud (kirjad, nõuanded, vaktsiinid) kaardil „Päeva sündmused": halvad ees, siis head, siis lihtsalt teadmiseks. */
 export function dayChips(r: DayResult): Chip[] {
   const n = (k: Tally) => r.tally?.[k] ?? 0;
-  const later = r.sameDayLeft ?? 0;
   const chip = (id: string, icon: string, tone: Chip['tone'], count: number, list = 0): Chip[] => (count > 0 ? [{ id, icon, tone, text: t(`chip.${id}` as TKey, { n: count, list }) }] : []);
   return [
-    ...chip('unseen', '⚠️', 'bad', r.unseen),
     ...chip('unanswered', '✉️', 'bad', n('unanswered'), -UNANSWERED_PENALTY * n('unanswered')),
     ...chip('offended', '💢', 'bad', n('offended')),
     ...chip('answered', '✉️', 'good', r.answeredRight ?? 0, ANSWERED_REWARD * (r.answeredRight ?? 0)),
     ...chip('convinced', '💬', 'good', n('convinced')),
     ...chip('served', '💉', 'good', n('served')),
-    ...chip('sameDay', '⏱️', 'good', (r.sameDay ?? 0) - later),
-    ...chip('later', '📅', 'plain', later),
-    ...chip('rebooked', '🔁', 'plain', r.rebooked),
     ...chip('invited', '📨', 'plain', r.invited ?? 0),
-    ...chip('noShow', '🚪', 'plain', n('noShow')),
     ...chip('doses', '📦', 'plain', n('doses')),
     ...chip('vaccineWait', '💉', 'plain', n('vaccineWait')),
   ];

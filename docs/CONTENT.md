@@ -436,7 +436,7 @@ The evening card „Päeva sündmused" shows three things (`eventsCard` in `src/
 
 1. **The day's fixed sentence** (`dN.eveningNote`). A plain quote from Maie („Õde Maie: „…"") or the note she left on the desk is shown on yellow paper with her signature; anything else is a line in italics.
 2. **Stories**, one row each: an icon and the text, with the first name in bold (`src/content/names.ts` finds it). These are the story notes, promises, hints, missed calls, evidence and what happened to patients. Write them so that the name comes early.
-3. **The day's numbers as chips** (`dayChips` in `src/rules/dayLog.ts`, texts `chip.*`), bad ones first.
+3. **Messages, advice and vaccines as chips** (`dayChips` in `src/rules/dayLog.ts`, texts `chip.*`), bad ones first. Admission numbers (seen, free slots, mistakes, new appointments, no-shows, not seen) are not repeated here: they are together on the evening's first page (`admissionStats`, texts `evening.admit.*`).
 
 **Leave out what the player did themselves a moment ago:** answered calls, the coffee break, a walk-in squeezed in. **If it's only a count, make it a chip,** not a sentence. A new note about home, MegaKliinik, the press, work or evidence gets its icon in `NOTE_ICONS` (`src/rules/evening.ts`); without one it's a patient's story (🩺). Hints for dated calls must keep the ordinary patient icon: remembering the date is up to the player.
 
