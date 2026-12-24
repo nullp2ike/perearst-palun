@@ -30,7 +30,7 @@ export function openFilmPicker(root: HTMLElement): Promise<void> {
         root,
         `<h3>${esc(t('debug.films'))}</h3>
         <div class="debug-body">
-          <label>${esc(t('debug.film'))}<select class="flm-film">${HOLIDAYS.map((h) => `<option value="${h.id}">${esc(t(`holiday.${h.id}.label` as TKey))}</option>`).join('')}</select></label>
+          <label>${esc(t('debug.film'))}<span class="flm-sel"><select class="flm-film">${HOLIDAYS.map((h) => `<option value="${h.id}">${esc(t(`holiday.${h.id}.label` as TKey))}</option>`).join('')}</select></span></label>
           <div class="flm-shots"></div>
         </div>
         <div class="title-btns"><button type="button" class="btn btn-big flm-play">${esc(t('debug.filmPlay'))}</button><button type="button" class="btn btn-big flm-close">${esc(t('debug.filmClose'))}</button></div>`,
@@ -43,7 +43,7 @@ export function openFilmPicker(root: HTMLElement): Promise<void> {
         shots.innerHTML = film.shots
           .map((shot, i) => {
             const labels = variantLabels(shot.variants.map((v) => holidayText(film, shot, v)));
-            return `<label class="dbg-wide">${esc(t('debug.filmShot', { n: i + 1 }))}<select data-shot="${i}">${shot.variants.map((v, k) => `<option value="${v.id}">${esc(labels[k])}</option>`).join('')}</select></label>`;
+            return `<label class="dbg-wide">${esc(t('debug.filmShot', { n: i + 1 }))}<span class="flm-sel"><select data-shot="${i}">${shot.variants.map((v, k) => `<option value="${v.id}">${esc(labels[k])}</option>`).join('')}</select></span></label>`;
           })
           .join('');
         shots.querySelectorAll<HTMLSelectElement>('select').forEach((x, i) => {
