@@ -2,6 +2,7 @@ import { evidenceOf } from '../content/hearing/evidence';
 import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, deskTopSvg, diplomaSvg } from '../art/cabinet';
 import { takeTestCalls } from '../debug/testCall';
 import { settingsButton } from './sound';
+import { testerMode } from '../debug/access';
 import { patientSvg } from '../art/patient';
 import { inspectorSvg, residentSvg, RESIDENT_LOOK } from '../art/inspector';
 import { giftArt } from '../art/gifts';
@@ -35,6 +36,8 @@ import { bigText } from '../textSize';
 import { CONDITIONS, type ConditionId } from '../content/mentalHealth';
 import { openConditionCard } from './infoCard';
 
+/** Testija „+1 h" ei vii kella kaugemale kui 23 (minutid alates kella 8-st). */
+const LAST_TEST_MINUTE = 15 * 60;
 /** Käsiraamatu viimane filter: jääb meelde päevast päeva (mängu sees). */
 let rulebookFilter = 'tana';
 
@@ -72,6 +75,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
           ${day.day >= VACCINE_FROM_DAY ? `<div class="tb-item" title="${esc(t('vaccine.stock'))}">💉 <b class="tb-vaccines"></b></div>` : ''}
           ${day.twist ? `<div class="tb-item tb-twist tw-${day.twist}" role="button" tabindex="0" title="${esc(t(`twist.${day.twist}.badge`))}" aria-label="${esc(t(`twist.${day.twist}.badge`))}">${TWIST_ICON[day.twist]}<span class="m-hide tw-long"> ${esc(t(`twist.${day.twist}.badge`))}</span></div>` : ''}
           <div class="tb-btns">
+            ${testerMode() ? `<button class="btn btn-hour" title="${esc(t('debug.hourTitle'))}" aria-label="${esc(t('debug.hourTitle'))}">${esc(t('debug.hour'))}</button>` : ''}
             ${ses.hasInbox ? `<button class="btn tb-inbox-item" title="${esc(t('inbox.counter'))}">📨 <b class="tb-inbox"></b><span class="m-hide"> ${esc(t('inbox.title'))}</span></button>` : ''}
             ${day.day >= AI_FROM_DAY ? `<button class="btn btn-ai" disabled title="${esc(t('ai.title', { min: COST.ai, fee: AI_FEE }))}" aria-label="${esc(t('ai.title', { min: COST.ai, fee: AI_FEE }))}">🤖<span class="m-hide"> ${esc(t('ai.short'))}</span></button>` : ''}
             ${day.day >= RESCHEDULE_FROM_DAY ? `<button class="btn btn-waiting" title="${esc(t('reschedule.title'))}">🪑<span class="m-hide"> ${esc(t('reschedule.title'))}</span></button>` : ''}
@@ -442,6 +446,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     };
     let finished = false;
     let raf = requestAnimationFrame(tick);
+    // Testija nupp „+1 h" (ainult `?testija` brauseris): üks hüpe, et vahepeal alanud kõne heliseks kohal, mitte ei jääks vastamata.
+    scene.querySelector('.btn-hour')?.addEventListener('click', () => {
+      if (paused || finished) return;
+      handle(ses.advance(Math.max(0, Math.min(60, LAST_TEST_MINUTE - ses.minute))));
+      hud();
+    });
 
     /** Uus kiri: postkasti loendur vilgub. */
     function pingInbox() {

@@ -430,6 +430,10 @@ async function* walkStart(page: Page): AsyncGenerator<string> {
   await click(page, '.flm-close');
   await page.waitForSelector('.debug-body select');
   yield 'tiitel: testija valikud';
+  // Testija nupp „+1 h" kõige täiemal ülaribal (postkast, TI-abi ja erilise päeva märk).
+  await mount(page, 'desk', 18);
+  await page.waitForSelector('.btn-hour');
+  yield 'laud: testija nupp +1 h';
   await page.goto(`${home}?testija=0`);
   await page.waitForSelector('.scene.title');
 

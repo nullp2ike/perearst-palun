@@ -68,6 +68,8 @@ export const ui: Record<keyof typeof source, string> = {
   'debug.film': 'Film',
   'debug.filmShot': 'Picture {n}',
   'debug.filmPlay': '▶ Play',
+  'debug.hour': '+1h',
+  'debug.hourTitle': 'Tester: move the clock forward an hour',
   'debug.filmClose': 'Close',
   'debug.ended': '⚠ With this play style the game ended on day {day}: “{ending}”. The test game carries on from that state.',
   'debug.hearingHave': 'At the hearing: {ev}/{evAll} documents, {wi}/{wiAll} witnesses, {claims} claims, starting at {votes} votes.',

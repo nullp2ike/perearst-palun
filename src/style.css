@@ -1336,6 +1336,12 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 /* Telefonis on erilise päeva märgi kõrval ruumi vähem (iPhone'i emotikonid on laiemad): nupud tihedamalt, et rida ei murduks. */
 .mobile .topbar:has(.tb-twist) .tb-btns { gap: 6px; }
 .mobile .topbar:has(.tb-twist) .tb-btns .btn { padding-inline: 8px; }
+/* Testija „+1 h": lisanupp ei tohi rida laiemaks ajada. */
+.topbar:has(.btn-hour) { column-gap: 9px; }
+.topbar:has(.btn-hour):has(.btn-ai) .tb-day .m-hide { display: none; }
+.mobile .topbar:has(.btn-hour) .tb-btns { gap: 5px; }
+.mobile .topbar:has(.btn-hour) .tb-btns .btn { padding-inline: 6px; }
+.mobile .topbar .btn-hour { padding-block: 3px; line-height: 1.2; }
 .dl-ins-paper { color: #d8c48a; font-weight: 600; }
 
 /* „Sinu kuu" lõpuekraanil (scenes/monthChart.ts). */

@@ -67,6 +67,8 @@ export const ui = {
   'debug.film': 'Film',
   'debug.filmShot': '{n}. pilt',
   'debug.filmPlay': '▶ Mängi',
+  'debug.hour': '+1 h',
+  'debug.hourTitle': 'Testija: kell tund aega edasi',
   'debug.filmClose': 'Sulge',
   'debug.ended': '⚠ Selle mängustiiliga lõppes mäng päeval {day}: „{ending}". Testmäng jätkub sellest seisust.',
   'debug.hearingHave': 'Avalikul istungil: {ev}/{evAll} tõendit, {wi}/{wiAll} tunnistajat, {claims} väidet, algseis {votes} häält.',
