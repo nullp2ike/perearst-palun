@@ -2,6 +2,7 @@
 // Testija paneel: „Kõik tõendid ja tunnistajad" täidab vormi, „Vaikimisi" tühjendab, hoiatus pankrotis mängustiili korral.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderDebugPanel } from '../../src/debug/panel';
+import { openFilmPicker } from '../../src/debug/films';
 import { DEFAULT_STRATEGY } from '../../src/debug/build';
 import { EVIDENCE, WITNESSES } from '../../src/content/hearing/evidence';
 import type { DebugStart } from '../../src/debug/types';
@@ -18,6 +19,33 @@ beforeEach(() => {
   localStorage.clear();
   document.body.innerHTML = '<div class="debug-body"></div>';
   body = document.querySelector('.debug-body')!;
+});
+
+describe('pühade filmide valik', () => {
+  it('mängib valitud film valitud piltidega ja tuleb siis valiku juurde tagasi', async () => {
+    const closed = vi.fn();
+    void openFilmPicker(body).then(closed);
+    const film = $<HTMLSelectElement>('.flm-film');
+    film.value = 'uusaasta';
+    film.dispatchEvent(new Event('change'));
+    const post = $<HTMLSelectElement>('[data-shot="0"]');
+    expect(post.options).toHaveLength(2);
+    // Neljanda pildi variandid algavad sama lausega: loendis on näha see, mis on erinev.
+    expect([...$<HTMLSelectElement>('[data-shot="3"]').options].map((o) => o.textContent!.slice(0, 18))).toEqual(['… Sinu praksise ak', '… Siis tuli juhatu', '… Esmaspäeval avav']);
+    post.value = 'lahti';
+    post.dispatchEvent(new Event('change'));
+    $('.flm-play').click();
+    expect($('.flm-modal')).toBeNull();
+    expect($('.holiday-film .in-caption').textContent).toContain('doktor Kuuse terviseks');
+    $('.in-skip').click();
+    await vi.advanceTimersByTimeAsync(1000); // film hajub
+    expect($<HTMLSelectElement>('.flm-film').value).toBe('uusaasta');
+    expect($<HTMLSelectElement>('[data-shot="0"]').value).toBe('lahti');
+    $('.flm-close').click();
+    await settle();
+    expect(closed).toHaveBeenCalled();
+    expect(localStorage.length).toBe(0);
+  });
 });
 
 describe('testija paneel', () => {

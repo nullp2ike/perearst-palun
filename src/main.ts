@@ -279,6 +279,11 @@ async function main() {
   if (day >= 1 && day <= DAYS.length) await previewDay(day, params.has('kone') ? Number(params.get('kone')) : undefined);
   // Esimesel käivitusel küsitakse keelt (vahetus laeb lehe uuesti, siis seda enam ei küsita).
   if (!hasChosenLocale()) await runLanguagePick(stage);
+  // Testija link `?filmid`: pühade filmid, iga kaadri variant valitav (debug/films.ts).
+  if (params.has('filmid')) {
+    history.replaceState(null, '', location.pathname);
+    await (await import('./debug/films')).openFilmPicker(stage);
+  }
   for (;;) {
     const saved = load();
     music('intro', 0);

@@ -148,6 +148,10 @@ const orderBy = (table, path) => {
 };
 
 // ---------------------------------------------------------------- sections outside the days
+const HOLIDAY_SHOTS = {
+  'joulud.kodu': 'Christmas Eve at home', 'joulud.mia': 'Mia and Father Christmas', 'joulud.maie': 'Maie’s Christmas Eve', 'joulud.uks': 'Christmas Day',
+  'uusaasta.pudel': 'the champagne bottle', 'uusaasta.post': 'the card on the fridge', 'uusaasta.kodu': 'midnight at home', 'uusaasta.kesk': 'midnight in town',
+};
 
 /** Section → groups by key prefix. The first match wins. */
 const SECTIONS = [
@@ -164,6 +168,7 @@ const SECTIONS = [
   ['special-days', 'Unusual days and Ats', [[/^resident\.tagasi/, 'Ats comes back'], [/^resident\./, 'Ats on day 11'], [/^twist\.resident/, 'Ats'], [/^twist\./, 'Unusual days']]],
   ['hearing', 'Public hearing', [[/^hearing\.ev\./, 'Evidence'], [/^hearing\.wit\./, 'Witnesses'], [/^hearing\.record/, 'Your record'], [/^hearing\.sp\./, 'Speakers'], [/^hearing\.cl\.(\w+)/, (m) => en[`hearing.cl.${m[1]}.label`] ?? 'Claims'], [/^hearing\.rule/, 'Rules'], [/^vote\./, 'Vote'], [/^hearing\./, 'Screen']]],
   ['audit', 'Audit', [[/^audit\./, 'Audit']]],
+  ['holidays', 'Christmas and New Year films', [[/^holiday\.(\w+\.\w+)\./, (m) => `${en[`holiday.${m[1].split('.')[0]}.label`]}: ${HOLIDAY_SHOTS[m[1]] ?? m[1]}`], [/^holiday\./, () => 'Film names']]],
   ['endings', 'Endings', [[/^endings\.(\w+?)(_labipolenud)?\./, (m) => en[`endings.${m[1]}.title`] ?? 'Endings'], [/^endfilm\.(\w+)\./, (m) => `Film: ${en[`endings.${m[1]}.title`] ?? m[1]}`], [/^(ending|endfilm)\./, 'Last screen']]],
   ['handbook', 'Handbook', [[/^ref\.dxChart/, 'Diagnosis chart'], [/^ref\./, 'Stamps, tools and diagnoses'], [/^guide\./, 'Guides'], [/^reallife\./, 'In real life'], [/^mh\.(line|link)/, 'Mental health: helplines and links'], [/^mh\.(\w+)\./, (m) => en[`mh.${m[1]}.title`] ?? 'Mental health'], [/^mh\./, 'Mental health: headings'], [/^rb\./, 'Handbook screen']]],
   ['start', 'Start, film and settings', [[/^(app|title)\./, 'Front screen'], [/^install\./, 'Adding to the home screen'], [/^intro\./, 'Opening film'], [/^doctor\./, 'Choosing the doctor'], [/^gallery\./, 'Endings album'], [/^sound\./, 'Sound settings'], [/^exit\./, 'Saving and leaving'], [/^month\./, 'Month']]],

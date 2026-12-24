@@ -421,6 +421,11 @@ async function* walkStart(page: Page): AsyncGenerator<string> {
   await page.waitForSelector('.scene.title .debug-panel');
   yield 'tiitel: testija lingiga';
   await click(page, '.debug-panel summary');
+  await page.waitForSelector('.dbg-films');
+  await click(page, '.dbg-films');
+  await page.waitForSelector('.flm-modal');
+  yield 'testija: pühade filmide valik';
+  await click(page, '.flm-close');
   await page.waitForSelector('.debug-body select');
   yield 'tiitel: testija valikud';
   await page.goto(`${home}?testija=0`);
