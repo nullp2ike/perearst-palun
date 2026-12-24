@@ -7,29 +7,25 @@ import { HearingSession, type Answer } from './hearing';
 import { tallyVote, VOTE, VOTE_FLAGS, weakVotes, type VoteTally } from './vote';
 
 /**
- * Jagab tunnistajad väidete vahel nii, et hääli tuleks kõige rohkem: iga tunnistaja räägib ühe korra, nii et
- * mitmele väitele sobiv tunnistaja läheb sinna, kus kaalul on rohkem. Tagastab väite id → tunnistaja id.
+ * Jagab tunnistajad väidete vahel nii, et hääli tuleks kõige rohkem: iga tunnistaja räägib ühe korra. Väited võetakse
+ * häälte järjekorras ja iga väide saab tunnistaja, kui kedagi saab ümber tõsta nii, et varasemad väited jäävad
+ * vastatuks. Et kasu sõltub ainult väitest, on tulemus alati parim. Tagastab väite id → tunnistaja id.
  */
 function assignWitnesses(claims: Claim[], witnesses: string[], gain: (c: Claim) => number): Map<string, string> {
-  let best = new Map<string, string>();
-  let bestSum = 0;
-  const plan = new Map<string, string>();
-  const walk = (i: number, sum: number): void => {
-    if (sum > bestSum) {
-      bestSum = sum;
-      best = new Map(plan);
+  const busy = new Map<string, Claim>();
+  const seat = (c: Claim, seen: Set<string>): boolean => {
+    for (const w of witnesses) {
+      if (seen.has(w) || !c.witnesses.includes(w)) continue;
+      seen.add(w);
+      const other = busy.get(w);
+      if (other && !seat(other, seen)) continue;
+      busy.set(w, c);
+      return true;
     }
-    if (i >= witnesses.length) return;
-    for (const c of claims) {
-      if (plan.has(c.id) || !c.witnesses.includes(witnesses[i])) continue;
-      plan.set(c.id, witnesses[i]);
-      walk(i + 1, sum + gain(c));
-      plan.delete(c.id);
-    }
-    walk(i + 1, sum);
+    return false;
   };
-  walk(0, 0);
-  return best;
+  for (const c of claims.filter((x) => gain(x) > 0).sort((a, b) => gain(b) - gain(a))) seat(c, new Set());
+  return new Map([...busy].map(([w, c]) => [c.id, w]));
 }
 
 /**

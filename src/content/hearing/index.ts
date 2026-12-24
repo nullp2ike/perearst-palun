@@ -63,7 +63,7 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'apteek', speaker: 'saadik', label: t('hearing.cl.apteek.label'), text: t('hearing.cl.apteek.text'),
-    refutedBy: ['apteek'], witnesses: [], swing: 3,
+    refutedBy: ['apteek', 'vaktsiiniladu'], witnesses: [], swing: 3,
     onRefuted: t('hearing.cl.apteek.refuted'), onSilent: t('hearing.cl.apteek.silent'),
   },
   {
@@ -78,12 +78,12 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'maal', speaker: 'maa', label: t('hearing.cl.maal.label'), text: t('hearing.cl.maal.text'),
-    refutedBy: [], witnesses: ['leida', 'selts', 'blogi', 'patsiendid'], swing: 2,
+    refutedBy: [], witnesses: ['leida', 'blogi', 'patsiendid'], swing: 2,
     onRefuted: t('hearing.cl.maal.refuted'), onSilent: t('hearing.cl.maal.silent'),
   },
   {
     id: 'angerjas', speaker: 'saadik', label: t('hearing.cl.angerjas.label'), text: t('hearing.cl.angerjas.text'),
-    refutedBy: [], witnesses: ['selts'], swing: 5, attack: true, ifFlag: 'jaanus_angerjas',
+    refutedBy: [], witnesses: ['selts', 'maie'], swing: 5, attack: true, ifFlag: 'jaanus_angerjas',
     onRefuted: t('hearing.cl.angerjas.refuted'), onSilent: t('hearing.cl.angerjas.silent'),
   },
   {
@@ -93,12 +93,12 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'kontroll', speaker: 'nounik', label: t('hearing.cl.kontroll.label'), text: t('hearing.cl.kontroll.text'),
-    refutedBy: ['auditiakt'], witnesses: [], swing: 2, ifFlag: 'auditeeritud',
+    refutedBy: ['auditiakt'], witnesses: ['leida'], swing: 2, ifFlag: 'auditeeritud',
     onRefuted: t('hearing.cl.kontroll.refuted'), onSilent: t('hearing.cl.kontroll.silent'),
   },
   {
     id: 'kinkekaart', narrated: true, speaker: 'mega', label: t('hearing.cl.kinkekaart.label'), text: t('hearing.cl.kinkekaart.text'),
-    refutedBy: [], witnesses: ['selts'], swing: 4, attack: true, ifFlag: 'mega_kinkekaart',
+    refutedBy: [], witnesses: ['selts', 'kertu'], swing: 4, attack: true, ifFlag: 'mega_kinkekaart',
     onRefuted: t('hearing.cl.kinkekaart.refuted'), onSilent: t('hearing.cl.kinkekaart.silent'),
   },
   {
@@ -118,17 +118,17 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'tipimesi', narrated: true, speaker: 'nounik', label: t('hearing.cl.tipimesi.label'), text: t('hearing.cl.tipimesi.text'),
-    refutedBy: [], witnesses: ['selts'], swing: 3, attack: true, ifFlag: 'ti_pimesi',
+    refutedBy: [], witnesses: ['selts', 'tanel'], swing: 3, attack: true, ifFlag: 'ti_pimesi',
     onRefuted: t('hearing.cl.tipimesi.refuted'), onSilent: t('hearing.cl.tipimesi.silent'),
   },
   {
     id: 'kvaliteet', narrated: true, speaker: 'mega', label: t('hearing.cl.kvaliteet.label'), text: t('hearing.cl.kvaliteet.text'),
-    refutedBy: ['kpi'], witnesses: ['selts', 'patsiendid'], swing: 2,
+    refutedBy: ['kpi'], witnesses: ['tanel', 'patsiendid'], swing: 2,
     onRefuted: t('hearing.cl.kvaliteet.refuted'), onSilent: t('hearing.cl.kvaliteet.silent'),
   },
   {
     id: 'kohvimasin', narrated: true, speaker: 'mega', label: t('hearing.cl.kohvimasin.label'), text: t('hearing.cl.kohvimasin.text'),
-    refutedBy: [], witnesses: ['selts'], swing: 3, attack: true, ifFlag: 'mega_kohvimasin',
+    refutedBy: [], witnesses: ['maie', 'patsiendid'], swing: 3, attack: true, ifFlag: 'mega_kohvimasin',
     onRefuted: t('hearing.cl.kohvimasin.refuted'), onSilent: t('hearing.cl.kohvimasin.silent'),
   },
   {
@@ -158,7 +158,7 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'epideemia', narrated: true, speaker: 'nounik', label: t('hearing.cl.epideemia.label'), text: t('hearing.cl.epideemia.text'),
-    refutedBy: ['gripiplaan'], witnesses: ['triin'], swing: 3,
+    refutedBy: ['gripiplaan'], witnesses: ['triin', 'maie'], swing: 3,
     onRefuted: t('hearing.cl.epideemia.refuted'), onSilent: t('hearing.cl.epideemia.silent'),
   },
   {
@@ -168,12 +168,12 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'megavaktsiin', narrated: true, speaker: 'saadik', label: t('hearing.cl.megavaktsiin.label'), text: t('hearing.cl.megavaktsiin.text'),
-    refutedBy: [], witnesses: ['selts'], swing: 3, attack: true, ifFlag: 'vaktsiin_megalt',
+    refutedBy: [], witnesses: ['maie', 'patsiendid'], swing: 3, attack: true, ifFlag: 'vaktsiin_megalt',
     onRefuted: t('hearing.cl.megavaktsiin.refuted'), onSilent: t('hearing.cl.megavaktsiin.silent'),
   },
   {
     id: 'ohed', narrated: true, speaker: 'mega', label: t('hearing.cl.ohed.label'), text: t('hearing.cl.ohed.text'),
-    refutedBy: ['ylekoormus'], witnesses: ['triin', 'kertu'], swing: 2,
+    refutedBy: ['ylekoormus'], witnesses: ['triin', 'tanel'], swing: 2,
     onRefuted: t('hearing.cl.ohed.refuted'), onSilent: t('hearing.cl.ohed.silent'),
   },
   // MegaKliiniku vastukäigud: kõigile, viimasena. Vastamata võtavad hääli; tõrjumiseks tuleb mõni tunnistaja alles hoida.
@@ -184,7 +184,7 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: 'garantii', narrated: true, speaker: 'mega', label: t('hearing.cl.garantii.label'), text: t('hearing.cl.garantii.text'),
-    refutedBy: ['kuusk', 'gripiplaan'], witnesses: ['leida', 'selts'], swing: 5, counter: true,
+    refutedBy: ['kuusk', 'gripiplaan'], witnesses: ['leida', 'triin'], swing: 5, counter: true,
     onRefuted: t('hearing.cl.garantii.refuted'), onSilent: t('hearing.cl.garantii.silent'),
   },
 ];

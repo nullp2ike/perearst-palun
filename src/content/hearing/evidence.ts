@@ -36,8 +36,6 @@ export interface Witness {
   need?: (s: GameState) => boolean;
   /** Õhtul liitlaste aknas: mis talle loeb, kui oled temaga tuttav (`met`) ja päevani `until` on see veel võimalik. */
   hope?: { met?: string; until: number; way: (n: number, needed: number) => string };
-  /** Tunnistaja oma sõnad, kui ta selle väite ümber lükkab (muidu väite `onRefuted`). Jutustus, mitte kõneleja sõnad. */
-  replyFor?: (claimId: string, s: GameState) => string | undefined;
 }
 
 /** Patsiendid, kelle lugu lõppes hästi (lõpu „Mis neist sai?" hea saatus; sinu enda laps ei loe). */
@@ -55,12 +53,38 @@ export function patientNames(s: Pick<GameState, 'flags'>): string {
   return new Intl.ListFormat(localeTag(), { type: 'conjunction' }).format(shown);
 }
 
+/**
+ * Tunnistaja oma sõnad väite kohta (jutustus, mitte kõneleja sõnad). Puuduva paari korral kõlab väite `onRefuted`:
+ * kui see nimetab üht kindlat rääkijat või paberit, peab igal teisel vastajal olema siin oma rida.
+ */
+export const WITNESS_REPLIES: Record<string, Record<string, () => string>> = {
+  leida: { kontroll: () => t('hearing.wit.leida.kontroll') },
+  blogi: { leida: () => t('hearing.wit.blogi.leida') },
+  kertu: { kinkekaart: () => t('hearing.wit.kertu.kinkekaart') },
+  maie: {
+    angerjas: () => t('hearing.wit.maie.angerjas'),
+    epideemia: () => t('hearing.wit.maie.epideemia'),
+  },
+  triin: { garantii: () => t('hearing.wit.triin.garantii') },
+  tanel: {
+    tipimesi: () => t('hearing.wit.tanel.tipimesi'),
+    kvaliteet: () => t('hearing.wit.tanel.kvaliteet'),
+    ohed: () => t('hearing.wit.tanel.ohed'),
+  },
+};
+/** Rõdul tõusevad püsti nimelised patsiendid. */
 const PATIENT_REPLIES = {
   jarjekord: 'hearing.wit.patsiendid.jarjekord',
   maal: 'hearing.wit.patsiendid.maal',
   kvaliteet: 'hearing.wit.patsiendid.kvaliteet',
   kysitlus: 'hearing.wit.patsiendid.kysitlus',
+  kohvimasin: 'hearing.wit.patsiendid.kohvimasin',
+  megavaktsiin: 'hearing.wit.patsiendid.megavaktsiin',
 } as const;
+
+/** Mida tunnistaja selle väite kohta ise ütleb; `undefined`, kui kõlab väite tavaline vastus. */
+export const witnessReply = (id: string, claimId: string, s: Pick<GameState, 'flags'>): string | undefined =>
+  id === 'patsiendid' ? (claimId in PATIENT_REPLIES ? t(PATIENT_REPLIES[claimId as keyof typeof PATIENT_REPLIES], { names: patientNames(s) }) : undefined) : WITNESS_REPLIES[id]?.[claimId]?.();
 
 export const EVIDENCE: EvidenceItem[] = [
   { id: 'mrt', title: t('hearing.ev.mrt.title'), desc: t('hearing.ev.mrt.desc'), from: 'toend:mrt', proof: { claim: t('hearing.ev.mrt.claim'), lines: [4] } },
@@ -113,6 +137,5 @@ export const WITNESSES: Witness[] = [
     hope: { met: 'triin_kaitse', until: 24, way: () => t('hearing.wit.triin.way') } },
   { id: 'tanel', name: t('hearing.wit.tanel.name'), desc: t('hearing.wit.tanel.desc'), steps: ['tanel_tunnistab'] },
   { id: 'patsiendid', name: t('hearing.wit.patsiendid.name'), desc: t('hearing.wit.patsiendid.desc'), steps: [], need: (s) => gratefulPatients(s).length >= PATIENTS_NEEDED,
-    hope: { until: 30, way: () => t('hearing.wit.patsiendid.way') },
-    replyFor: (id, s) => (id in PATIENT_REPLIES ? t(PATIENT_REPLIES[id as keyof typeof PATIENT_REPLIES], { names: patientNames(s) }) : undefined) },
+    hope: { until: 30, way: () => t('hearing.wit.patsiendid.way') } },
 ];

@@ -4,7 +4,7 @@ import { SPEAKERS, speaker, type Claim, type Speaker } from '../content/hearing'
 import { t } from '../i18n';
 import { HearingSession, type Answer } from '../rules/hearing';
 import { recordLines, tallyVote, voteEnding, voteReasons, VOTE, type VoteTally } from '../rules/vote';
-import { gratefulPatients, WITNESSES } from '../content/hearing/evidence';
+import { gratefulPatients, witnessReply } from '../content/hearing/evidence';
 import type { GameState } from '../state/gameState';
 import { autoGrow, el, esc, growCard, isMobile } from '../ui';
 
@@ -203,7 +203,7 @@ export function runHearing(root: HTMLElement, s: GameState, store: (s: GameState
       answered = true;
       const sp = speaker(c.speaker);
       // Tunnistajal võib selle väite kohta olla oma lugu (nt rõdul püsti tõusvad patsiendid).
-      const own = res.outcome === 'refuted' && a.kind === 'witness' ? WITNESSES.find((w) => w.id === a.id)?.replyFor?.(c.id, s) : undefined;
+      const own = res.outcome === 'refuted' && a.kind === 'witness' ? witnessReply(a.id, c.id, s) : undefined;
       const narrated = own !== undefined || !!c.narrated;
       const said = esc(own ?? (res.outcome === 'refuted' ? c.onRefuted : c.onSilent));
       hush();

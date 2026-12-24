@@ -79,6 +79,9 @@ describe('nõrk tõend istungil', () => {
     expect(bestAnswer(upTo('luure', weakLuure).ses)).toEqual({ kind: 'evidence', id: 'spioon' });
     const weakAi = [from('tiprotokoll'), weakFlag('tiprotokoll')];
     expect(bestAnswer(upTo('ti', weakAi).ses)).toEqual({ kind: 'evidence', id: 'tiprotokoll' });
-    expect(bestAnswer(upTo('ti', [...weakAi, ...wit('tanel')]).ses)).toEqual({ kind: 'witness', id: 'tanel' });
+    // Tanel oskab vastata ka hilisemale väitele, kus nõrka tõendit pole: seal toob ta rohkem.
+    expect(bestAnswer(upTo('ti', [...weakAi, ...wit('tanel')]).ses)).toEqual({ kind: 'evidence', id: 'tiprotokoll' });
+    const weakPlan = [from('gripiplaan'), weakFlag('gripiplaan')];
+    expect(bestAnswer(upTo('epideemia', [...weakPlan, ...wit('maie')]).ses)).toEqual({ kind: 'witness', id: 'maie' });
   });
 });

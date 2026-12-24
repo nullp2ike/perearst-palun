@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import { CLAIMS } from '../src/content/hearing';
-import { WITNESSES } from '../src/content/hearing/evidence';
+import { WITNESSES, witnessReply, WITNESS_REPLIES } from '../src/content/hearing/evidence';
 import { alliesOf, allyStep, hopefuls, lostAllies, newAllyNotes, winningSteps } from '../src/rules/allies';
 import { countsAtHearing } from '../src/rules/forecast';
 import { HearingSession } from '../src/rules/hearing';
@@ -93,6 +93,29 @@ describe('kuulamine', () => {
       return tallyVote(s, ses.result()).against;
     };
     expect(votes('evidence', 'tiprotokoll')).toBe(votes('witness', 'tanel'));
+  });
+
+  it('ükski väide ei sõltu ühest inimesest ega paberist ja ükski liitlane ei kanna kõike', () => {
+    for (const c of CLAIMS) {
+      const n = c.refutedBy.length + c.witnesses.length;
+      if (n) expect(n, c.id).toBeGreaterThanOrEqual(2);
+    }
+    for (const w of WITNESSES) {
+      const own = CLAIMS.filter((c) => c.witnesses.includes(w.id));
+      expect(own.length, w.id).toBeGreaterThanOrEqual(3);
+      expect(own.length, w.id).toBeLessThanOrEqual(6);
+      // Iga liitlase vaev tasub ära ka mängijale, kes midagi valesti ei teinud: kuskil on tal vastus, mis ei ole rünnak.
+      expect(own.some((c) => !c.attack), w.id).toBe(true);
+    }
+  });
+
+  it('vastus on selle tunnistaja oma: kellegi teise nime selles ei ole', () => {
+    for (const [id, replies] of Object.entries(WITNESS_REPLIES)) for (const c of Object.keys(replies)) expect(CLAIMS.find((x) => x.id === c)?.witnesses, `${id}: ${c}`).toContain(id);
+    const names: Record<string, RegExp> = { selts: /Selts/i, maie: /Maie/, leida: /Leida (tõuseb|ütleb)/, kertu: /Kertu/, triin: /Triin/, tanel: /Tanel/ };
+    for (const c of CLAIMS) for (const w of c.witnesses) {
+      const said = witnessReply(w, c.id, { flags: [] }) ?? c.onRefuted;
+      for (const [id, re] of Object.entries(names)) if (id !== w) expect(said, `${c.id}: ${w} vastab, aga jutus on ${id}`).not.toMatch(re);
+    }
   });
 
   it('kolleegile murtud lubadust kasutab MegaKliinik sinu vastu', () => {

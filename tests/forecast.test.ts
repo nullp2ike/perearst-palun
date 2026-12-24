@@ -39,11 +39,11 @@ describe('forecastVote', () => {
   it('mitmele väitele sobiv tunnistaja läheb sinna, kus kaalul on rohkem', () => {
     // Seltsi esindaja sobib mitme väite juurde, aga räägib ühe korra: vastukäik (5) kaalub üles tavalise väite (2).
     const s = newGame();
-    s.flags.push(...witness('selts'));
+    s.flags.push(...witness('leida'));
     const v = forecastVote(s);
-    expect(claim('garantii').swing).toBeGreaterThan(claim('raha').swing);
+    expect(claim('garantii').swing).toBeGreaterThan(claim('vanad').swing);
     expect(v.lines.some((l) => l.key === 'counter:garantii')).toBe(false);
-    expect(v.lines.some((l) => l.key === 'claim:raha')).toBe(false);
+    expect(v.lines.some((l) => l.key === 'claim:vanad')).toBe(false);
     expect(v.against).toBe(START + claim('garantii').swing);
   });
 
