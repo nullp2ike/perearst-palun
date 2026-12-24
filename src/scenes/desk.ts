@@ -1,4 +1,6 @@
 import { evidenceOf } from '../content/hearing/evidence';
+import { lightVars, weatherView } from '../art/weather';
+import { type Weather, weatherAt } from '../content/weather';
 import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, deskTopSvg, diplomaSvg } from '../art/cabinet';
 import { takeTestCalls } from '../debug/testCall';
 import { settingsButton } from './sound';
@@ -83,7 +85,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         </header>
         <section class="booth">
           <div class="window">
-            <div class="cab-left">${cabinetWindowSvg(day.day)}</div>
+            <div class="cab-left"><div class="cab-view" aria-hidden="true"></div>${cabinetWindowSvg(day.day)}</div>
             <div class="cab-diploma">${diplomaSvg()}</div>
             <div class="cab-door"><div class="crowd"></div>${cabinetDoorSvg()}</div>
             ${day.twist === 'kontroll' ? `<div class="inspector" aria-hidden="true">${inspectorSvg()}</div>` : ''}
@@ -212,8 +214,30 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const waitingBtn = scene.querySelector('.btn-waiting') as HTMLButtonElement | null;
     const stampBtns = [...scene.querySelectorAll<HTMLButtonElement>('.stamp')];
 
+    // ---------- Aken ----------
+    const windowEl = scene.querySelector('.cab-left') as HTMLElement;
+    const viewEl = scene.querySelector('.cab-view') as HTMLElement;
+    let weather: Weather | undefined;
+    let lightStep = -1;
+    /** Ilm ja valgus akna taga käivad kella järgi: valgus iga viie mänguminuti järel, ilm siis, kui see päeva jooksul muutub. */
+    function lookOut() {
+      const step = Math.floor(ses.minute / 5);
+      if (step === lightStep) return;
+      lightStep = step;
+      for (const [k, v] of Object.entries(lightVars(day.date, step * 5))) windowEl.style.setProperty(k, v);
+      const now = weatherAt(day.day, ses.minute);
+      if (now === weather) return;
+      weather = now;
+      const old = [...viewEl.children];
+      viewEl.insertAdjacentHTML('beforeend', weatherView(now));
+      if (!old.length) return;
+      viewEl.lastElementChild!.classList.add('cw-in');
+      setTimeout(() => old.forEach((x) => x.remove()), 4000);
+    }
+
     // ---------- HUD ----------
     function hud() {
+      lookOut();
       // Arvutis võib jääda hiljaks: siis näitab kell päris aega.
       clockEl.textContent = fmtClock(ses.hasInbox ? ses.minute : Math.min(ses.minute, ses.dayLength));
       clockEl.classList.toggle('late', ses.visitsClosed ? ses.minute > ses.dayLength - 30 : ses.minute > ses.visitsEnd - 60);

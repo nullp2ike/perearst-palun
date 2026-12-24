@@ -130,6 +130,48 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .power-out .cab-bulb, .power-out .cab-flame { fill: #8b8578; animation: none; }
 .cab-left { position: absolute; left: 0; top: 0; height: 100%; aspect-ratio: 140 / 290; }
 .cab-left svg, .cab-door svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Vaade aknast (src/art/weather.ts): klaas on raami joonisel 100 × 120 ühikut kohas 17, 29. Kellaaeg tuleb muutujatest. */
+.cab-view { position: absolute; left: 12.143%; top: 10%; width: 71.43%; height: 41.38%; overflow: hidden; }
+.cw { position: absolute; inset: 0; }
+.cw-in { animation: cw-in 3.5s ease-in-out; }
+@keyframes cw-in { from { opacity: 0; } }
+.cw-night { opacity: var(--night, 0); }
+.cw-stars { opacity: calc(var(--night, 0) * 1.6 - .6); }
+.cw-glow { opacity: var(--glow, 0); }
+.cw-glow.cw-dull { opacity: calc(var(--glow, 0) * .22); }
+.cw-dark { opacity: calc(var(--night, 0) * .68); }
+.cw-dark :is(rect, path) { fill: #16223a; }
+.cw-dark path[stroke] { fill: none; stroke: #16223a; }
+.cw-lights { opacity: calc(var(--night, 0) * 1.3); }
+.cw-sun { transform: translate(var(--sun-x, 67px), var(--sun-y, 70px)); }
+.cw-haze { opacity: calc(.34 - var(--night, 0) * .22); }
+.cw-fog { opacity: calc(.8 - var(--night, 0) * .55); animation: cw-fog 26s ease-in-out infinite alternate; }
+:is(.cw-night, .cw-stars, .cw-glow, .cw-dark, .cw-lights, .cw-haze) { transition: opacity 2.4s linear; }
+.cw-sun { transition: transform 2.4s linear; }
+.cw-star { animation: in-twinkle 2.2s ease-in-out infinite alternate; }
+.cw-cloud { animation: cw-cloud 120s linear infinite; }
+.cw-smoke { transform-box: fill-box; transform-origin: center; animation: cw-smoke 6s linear infinite; --lean: 5px; }
+.cw-wind .cw-smoke { animation-duration: 3s; --lean: 34px; --rise: -6px; }
+.cw-wind .cw-tree { animation: cw-sway 1.7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.cw-falls { position: absolute; inset: 0; animation: cw-drift 5s ease-in-out infinite alternate; }
+.cw-fall { position: absolute; left: -200%; top: -100%; width: 400%; height: 200%; background-size: 25% 50%; will-change: transform; animation: cw-fall linear infinite; --go: 0%; }
+.cw-lumi.cw-near { animation-duration: 8s; }
+.cw-lumi.cw-far { animation-duration: 13s; }
+.cw-vihm.cw-near { animation-duration: .75s; }
+.cw-vihm.cw-far { animation-duration: 1.05s; }
+.cw-tuisk .cw-near { animation-duration: 2s; --go: 50%; }
+.cw-tuisk .cw-far { animation-duration: 3s; --go: 25%; }
+.cw-drop { animation: cw-drop 9s ease-in infinite; }
+.cw-drip { animation: cw-drip 2.6s ease-in infinite; }
+@keyframes cw-cloud { from { transform: translateX(-30px); } to { transform: translateX(160px); } }
+@keyframes cw-smoke { from { transform: translate(0, 0) scale(.5); opacity: .75; } to { transform: translate(var(--lean), var(--rise, -30px)) scale(2.4); opacity: 0; } }
+@keyframes cw-sway { from { transform: rotate(-1deg); } to { transform: rotate(6deg); } }
+@keyframes cw-fog { from { transform: translateX(-24px); } to { transform: translateX(24px); } }
+@keyframes cw-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+@keyframes cw-fall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--go), 50%, 0); } }
+@keyframes cw-drop { 0% { transform: none; opacity: 0; } 12%, 60% { transform: none; opacity: .9; } 100% { transform: translateY(34px); opacity: 0; } }
+@keyframes cw-drip { 0%, 45% { transform: none; opacity: 1; } 100% { transform: translateY(100px); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .cab-view * { animation: none !important; transition: none !important; } }
 .cab-door { position: absolute; right: 0; top: 0; height: 100%; aspect-ratio: 120 / 290; }
 .cab-diploma { position: absolute; left: 50%; top: 4%; width: 62px; transform: translateX(-50%); }
 .cab-diploma svg { display: block; width: 100%; }

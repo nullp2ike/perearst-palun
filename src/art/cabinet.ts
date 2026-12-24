@@ -1,5 +1,5 @@
 /**
- * Perearsti kabineti dekoratsioonid: aken talvise vaatega, radiaator, uks ootesaali,
+ * Perearsti kabineti dekoratsioonid: aken, radiaator, uks ootesaali,
  * diplom seinal, lauatelefon ja lauavidinad. Puhtalt dekoratiivne SVG (aria-hidden).
  */
 
@@ -24,19 +24,8 @@ const festive = () => {
     <g class="cab-arch" transform="translate(44 154)"><path d="M-27 0 Q-24 -14 0 -14 Q24 -14 27 0" fill="none" stroke="#b8875a" stroke-width="3.4"/><rect x="-29" y="-3" width="58" height="4" rx="1.5" fill="#a87a52"/>${candles}</g>`;
 };
 
-/** Kabineti vasak sein: aken (Eesti talv), lillepott aknalaual ja radiaator. viewBox 0 0 140 290. */
+/** Kabineti vasak sein: aknaraam (klaas on auk, selle taga on src/art/weather.ts vaade), lillepott aknalaual ja radiaator. viewBox 0 0 140 290. */
 export function cabinetWindowSvg(day = 0): string {
-  const spruce = (x: number, y: number, s: number) =>
-    `<g transform="translate(${x} ${y}) scale(${s})">
-      <rect x="-1.5" y="0" width="3" height="6" fill="#4a3a2c"/>
-      <path d="M0 -34 L-9 -16 L-5 -16 L-13 -2 L13 -2 L5 -16 L9 -16 Z" fill="#2f4a3e"/>
-      <path d="M0 -34 L-4 -26 L4 -26 Z M-9 -16 L-5 -19 L5 -19 L9 -16 L5 -16 Z" fill="#f4f7fa"/>
-    </g>`;
-  const flakes = [
-    [26, 40], [48, 58], [38, 92], [84, 44], [104, 66], [96, 100], [58, 102], [30, 70], [74, 84], [110, 92],
-  ]
-    .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#fff" opacity=".9"/>`)
-    .join('');
   const fins = Array.from({ length: 10 }, (_, i) => {
     const x = 20 + i * 9.6;
     return `<rect x="${x}" y="182" width="7" height="50" rx="3" fill="url(#cab-rad)"/>`;
@@ -44,23 +33,10 @@ export function cabinetWindowSvg(day = 0): string {
   return svg(
     '0 0 140 290',
     `<defs>
-      <linearGradient id="cab-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aebdcb"/><stop offset="1" stop-color="#e6ebf0"/></linearGradient>
       <linearGradient id="cab-rad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2f0ea"/><stop offset=".6" stop-color="#e2dfd6"/><stop offset="1" stop-color="#c4c0b4"/></linearGradient>
-      <clipPath id="cab-glass"><rect x="18" y="30" width="98" height="118"/></clipPath>
     </defs>
-    <rect x="8" y="20" width="118" height="138" rx="3" fill="#00000014"/>
-    <rect x="10" y="22" width="114" height="134" rx="2" fill="#f6f5f0"/>
-    <g clip-path="url(#cab-glass)">
-      <rect x="18" y="30" width="98" height="118" fill="url(#cab-sky)"/>
-      <path d="M18 118 Q46 104 74 114 Q98 122 116 108 L116 148 L18 148 Z" fill="#f4f7fa"/>
-      <g transform="translate(58 108)">
-        <rect x="0" y="0" width="20" height="12" fill="#9c3b2e"/>
-        <path d="M-3 1 L10 -9 L23 1 Z" fill="#f4f7fa"/>
-        <rect x="8" y="4" width="4" height="5" fill="#f5d27a"/>
-      </g>
-      ${spruce(30, 128, 1)}${spruce(44, 124, 0.7)}${spruce(98, 126, 1.15)}${spruce(110, 116, 0.6)}
-      ${flakes}
-    </g>
+    <path fill-rule="evenodd" d="M8 20 H126 V158 H8 Z M18 30 V148 H116 V30 Z" fill="#00000014"/>
+    <path fill-rule="evenodd" d="M12 22 H122 Q124 22 124 24 V154 Q124 156 122 156 H12 Q10 156 10 154 V24 Q10 22 12 22 Z M18 30 V148 H116 V30 Z" fill="#f6f5f0"/>
     <path d="M67 30 V148 M18 78 H116" stroke="#f6f5f0" stroke-width="5"/>
     <path d="M18 30 h98 M18 30 v118" stroke="#00000018" stroke-width="2"/>
     <rect x="4" y="154" width="126" height="9" rx="2" fill="#f2f1ec"/>
