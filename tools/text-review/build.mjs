@@ -173,7 +173,7 @@ const SECTIONS = [
   ['handbook', 'Handbook', [[/^ref\.dxChart/, 'Diagnosis chart'], [/^ref\./, 'Stamps, tools and diagnoses'], [/^guide\./, 'Guides'], [/^reallife\./, 'In real life'], [/^mh\.(line|link)/, 'Mental health: helplines and links'], [/^mh\.(\w+)\./, (m) => en[`mh.${m[1]}.title`] ?? 'Mental health'], [/^mh\./, 'Mental health: headings'], [/^rb\./, 'Handbook screen']]],
   ['start', 'Start, film and settings', [[/^(app|title)\./, 'Front screen'], [/^install\./, 'Adding to the home screen'], [/^intro\./, 'Opening film'], [/^doctor\./, 'Choosing the doctor'], [/^gallery\./, 'Endings album'], [/^sound\./, 'Sound settings'], [/^exit\./, 'Saving and leaving'], [/^month\./, 'Month']]],
   ['desk', 'At the desk', [[/^briefing\.|^morning\./, 'Morning'], [/^(desk|clock)\./, 'Desk'], [/^doc\.|^alt\./, 'Papers'], [/^refusal\./, 'Reasons for refusing'], [/^eval\./, 'After a decision'], [/^vaccine\./, 'Vaccines'], [/^counsel\./, 'Persuading'], [/^gift\./, 'Gifts'], [/^ai\./, 'AI helper'], [/^(reschedule|noshow)\./, 'Moving appointments'], [/^walkin\./, 'Patients without an appointment']]],
-  ['evening', 'Evening', [[/^evening\./, 'Evening screen'], [/^ledger\./, 'Money'], [/^inv\./, 'Investments'], [/^family\./, 'Family'], [/^flagNote\./, 'Evening notes']]],
+  ['evening', 'Evening', [[/^evening\./, 'Evening screen'], [/^ledger\./, 'Money'], [/^inv\./, 'Investments'], [/^family\./, 'Family'], [/^flagNote\./, 'Evening notes'], [/^chip\./, 'Day numbers (chips)']]],
   ['pictures', 'Words in pictures', [[/^art\./, 'Words in pictures']]],
   ['tester', 'Tester menu (players don’t see it)', [[/^debug\./, 'Tester menu']]],
 ];
