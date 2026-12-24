@@ -299,12 +299,12 @@ window.__films = async () => {
 };
 `;
 
-/** Sisukontrollis (paberid, väited, leiud) on ekraane sadu: taimerid käivad 50 korda kiiremini ja animatsioonid on kohe läbi. */
+/** Sisukontrollis (paberid, väited, leiud) on ekraane sadu: taimerid käivad 50 korda kiiremini, animatsioonid on kohe läbi ja ilm akna taga seisab. */
 const FAST_JS = `
 (() => {
   const later = window.setTimeout;
   window.setTimeout = (f, ms, ...a) => later(f, (Number(ms) || 0) / 50, ...a);
-  const css = '*, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 0s !important; transition-delay: 0s !important; }';
+  const css = '*, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 0s !important; transition-delay: 0s !important; } .cab-view * { animation: none !important; }';
   document.addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: css })));
 })();
 `;
@@ -359,7 +359,8 @@ async function settle(page: Page): Promise<void> {
     // Koormatud masinas võib paber hakata lauale libisema alles pärast esimest vaatamist: vaata uuesti, kuni ükski animatsioon ei käi.
     const end = Date.now() + 5000;
     for (;;) {
-      const finite = document.getAnimations().filter((a) => a.playState !== 'finished' && a.effect && a.effect.getComputedTiming().iterations !== Infinity);
+      // Aknavaade (ilm ja valgus) on ainult kaunistus: selle aeglane hämardumine ei muuda paigutust ja seda ei oodata.
+      const finite = document.getAnimations().filter((a) => a.playState !== 'finished' && a.effect && a.effect.getComputedTiming().iterations !== Infinity && !a.effect.target?.closest('.cab-view'));
       if (finite.length) await Promise.race([Promise.allSettled(finite.map((a) => a.finished)), new Promise((r) => setTimeout(r, 2500))]);
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
       if (!finite.length || Date.now() > end) break;

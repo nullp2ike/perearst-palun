@@ -145,12 +145,13 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .cw-lights { opacity: calc(var(--night, 0) * 1.3); }
 .cw-sun { transform: translate(var(--sun-x, 67px), var(--sun-y, 70px)); }
 .cw-haze { opacity: calc(.34 - var(--night, 0) * .22); }
-.cw-fog { opacity: calc(.8 - var(--night, 0) * .55); animation: cw-fog 26s ease-in-out infinite alternate; }
+.cw-fog { opacity: calc(.8 - var(--night, 0) * .55); animation: cw-fog 26s steps(200) infinite alternate; }
 :is(.cw-night, .cw-stars, .cw-glow, .cw-dark, .cw-lights, .cw-haze) { transition: opacity 2.4s linear; }
 .cw-sun { transition: transform 2.4s linear; }
-.cw-star { animation: in-twinkle 2.2s ease-in-out infinite alternate; }
-.cw-cloud { animation: cw-cloud 120s linear infinite; }
-.cw-smoke { transform-box: fill-box; transform-origin: center; animation: cw-smoke 6s linear infinite; --lean: 5px; }
+/* Taevas, suits ja udu on SVG sees: iPhone joonistab need iga muutusega uuesti. Aeglane liikumine käib seepärast sammudena. */
+.cw-star { animation: in-twinkle 2.4s steps(12) infinite alternate; }
+.cw-cloud { animation: cw-cloud 120s steps(600) infinite; }
+.cw-smoke { transform-box: fill-box; transform-origin: center; animation: cw-smoke 6s steps(80) infinite; --lean: 5px; }
 .cw-wind .cw-smoke { animation-duration: 3s; --lean: 34px; --rise: -6px; }
 .cw-wind .cw-tree { animation: cw-sway 1.7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
 .cw-falls { position: absolute; inset: 0; animation: cw-drift 5s ease-in-out infinite alternate; }

@@ -236,35 +236,40 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     }
 
     // ---------- HUD ----------
+    /** Seis kirjutatakse üle ainult siis, kui see muutus: `hud` käib iga kaadriga ja iga kirjutamine joonistaks koha uuesti. */
+    const write = (el: Element, text: string) => {
+      if (el.textContent !== text) el.textContent = text;
+    };
     function hud() {
       lookOut();
       // Arvutis võib jääda hiljaks: siis näitab kell päris aega.
-      clockEl.textContent = fmtClock(ses.hasInbox ? ses.minute : Math.min(ses.minute, ses.dayLength));
+      write(clockEl, fmtClock(ses.hasInbox ? ses.minute : Math.min(ses.minute, ses.dayLength)));
       clockEl.classList.toggle('late', ses.visitsClosed ? ses.minute > ses.dayLength - 30 : ses.minute > ses.visitsEnd - 60);
       clockEl.classList.toggle('overtime', ses.closed && ses.hasInbox);
-      queueEl.textContent = String(ses.visitsClosed ? 0 : queue.length + ses.walkInsWaiting);
+      write(queueEl, String(ses.visitsClosed ? 0 : queue.length + ses.walkInsWaiting));
       if (inboxEl) {
-        inboxEl.textContent = String(inbox.length);
+        write(inboxEl, String(inbox.length));
         inboxEl.parentElement!.toggleAttribute('disabled', !ses.canOpenMessage || !!current || busy);
       }
       maieButton();
       waitingBtn?.toggleAttribute('disabled', !ses.canReschedule);
       if (drawerBtn) drawerBtn.disabled = !current || busy || scene.classList.contains('at-computer');
-      listEl.textContent = String(s.listSize);
+      write(listEl, String(s.listSize));
       if (budgetEl) {
-        budgetEl.textContent = fmtMoney(s.budget);
+        write(budgetEl, fmtMoney(s.budget));
         budgetEl.classList.toggle('neg', s.budget < 0);
       }
       if (vaccinesEl) {
-        vaccinesEl.textContent = String(s.vaccines);
+        write(vaccinesEl, String(s.vaccines));
         vaccinesEl.classList.toggle('neg', s.vaccines === 0);
       }
-      crowd.innerHTML = Array.from({ length: Math.min(queue.length + ses.walkInsWaiting, 9) }, (_, i) => `<span class="sil" style="left:${-6 + i * 10}%;height:${54 + ((i * 7) % 3) * 7}%"></span>`).join('');
+      const waiting = Math.min(queue.length + ses.walkInsWaiting, 9);
+      if (crowd.childElementCount !== waiting) crowd.innerHTML = Array.from({ length: waiting }, (_, i) => `<span class="sil" style="left:${-6 + i * 10}%;height:${54 + ((i * 7) % 3) * 7}%"></span>`).join('');
       if (!current && !busy) {
-        if (ses.walkInWaiting) nextBtn.textContent = t('walkin.next');
-          else if (ses.canCallNext) nextBtn.textContent = t('desk.next');
-        else if (ses.canOpenMessage) nextBtn.textContent = ses.closed ? t('inbox.nextLate', { n: inbox.length, b: LATE_BURNOUT }) : t('inbox.next', { n: inbox.length });
-        else nextBtn.textContent = ses.closed || ses.visitsClosed ? t('desk.closedEnd') : t('desk.emptyEnd');
+        if (ses.walkInWaiting) write(nextBtn, t('walkin.next'));
+          else if (ses.canCallNext) write(nextBtn, t('desk.next'));
+        else if (ses.canOpenMessage) write(nextBtn, ses.closed ? t('inbox.nextLate', { n: inbox.length, b: LATE_BURNOUT }) : t('inbox.next', { n: inbox.length }));
+        else write(nextBtn, ses.closed || ses.visitsClosed ? t('desk.closedEnd') : t('desk.emptyEnd'));
         nextBtn.disabled = false;
       } else nextBtn.disabled = true;
       homeBtn.classList.toggle('hidden', !(ses.closed && inbox.length > 0 && !current && !busy));
