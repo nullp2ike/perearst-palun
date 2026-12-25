@@ -131,7 +131,7 @@ export const et = {
   'maie.hint.d22-gert': 'Ta teeb kogu aeg nalja. Aga pärast iga nalja peab ta natuke puhkama.',
   'maie.hint.d23-hendrik': 'Ta jäi ootesaalis magama. Taskurätipakk on tal juba kolmas.',
   'maie.hint.d25-vello': 'Ta istus radiaatori vastas ja mantlit ära ei võtnud.',
-  'maie.hint.d27-sander': 'Ta küsis enne tere, kus tualett on.',
+  'maie.hint.d27-sander': 'Ta küsis enne teretamist, kus tualett on.',
   'maie.morning.1': 'Hommikust, doktor. Kohv on soe ja rahvas ootab.',
   'maie.morning.2': 'Hommikust. Teie tass on laual, küpsis on kõrval. Rahvas ootab, aga küpsis enne.',
   'maie.morning.3': 'Hommikust, doktor. Istuge enne korraks. Ootesaal ei jookse kuhugi, ma panin ukse kinni.',

@@ -104,7 +104,7 @@ export const d4: Record<keyof typeof source, string> = {
   'd4.gert.followUps.2.question': 'How have you been feeling lately?',
   'd4.gert.followUps.2.answer': 'Bad, doctor. Every night I listen to old Smilers ballads and look at the Tallink ferry timetable. Once I even bought a ticket. Then I sold it to Kätlin’s new boyfriend.',
   'd4.piret.followUps.0.question': 'What shop do you work in?',
-  'd4.piret.followUps.0.answer': 'The village shop. Cash register, counter and stockroom. Total staff: one.',
+  'd4.piret.followUps.0.answer': 'A little grocery shop. Cash register, counter and stockroom. Total staff: one.',
   'd4.piret.followUps.1.question': 'When did the sore throat start?',
   'd4.piret.followUps.1.answer': 'The evening before last. This morning I opened my mouth and nothing came out — the customers thought I was sulking.',
   'd4.piret.followUps.2.question': 'Couldn’t someone else cover for you at the shop?',

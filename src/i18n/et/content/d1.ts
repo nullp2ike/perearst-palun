@@ -77,7 +77,7 @@ export const d1 = {
   'd1.toomas.followUps.2.question': 'Kas te tohite üldse kõhulahtisusega rooli istuda?',
   'd1.toomas.followUps.2.answer': 'Kas te hakkate mulle nüüd loengut pidama? Kakskümmend aastat roolis, doktor. Kakskümmend!',
   'd1.rasmus.followUps.0.question': 'Kas teil on peale väsimuse veel mingeid kaebusi?',
-  'd1.rasmus.followUps.0.answer': 'Ee… ei? Peale selle, et ülemus on tobe. Kas see loeb?',
+  'd1.rasmus.followUps.0.answer': 'Ee… ei? Peale selle, et ülemus on tobe. Kas see läheb arvesse?',
   'd1.rasmus.followUps.1.question': 'Mitu tundi te öösel magate?',
   'd1.rasmus.followUps.1.answer': 'Oleneb. Uus hooaeg tuli välja, nii et praegu… kolm?',
   'd1.rasmus.followUps.2.question': 'Kas te lähete sel nädalal kuhugi?',

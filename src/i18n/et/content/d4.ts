@@ -103,7 +103,7 @@ export const d4 = {
   'd4.gert.followUps.2.question': 'Kuidas te end viimasel ajal tunnete?',
   'd4.gert.followUps.2.answer': 'Halvasti, doktor. Ma kuulan igal õhtul Smilerit ja vaatan Tallinki sõiduplaani. Ükskord ostsin pileti ka. Siis müüsin selle Kätlini uuele poisile.',
   'd4.piret.followUps.0.question': 'Mis poes te töötate?',
-  'd4.piret.followUps.0.answer': 'Külapoes. Kassas, letis ja laos. Meid on seal kokku üks.',
+  'd4.piret.followUps.0.answer': 'Väikeses toidupoes. Kassas, letis ja laos. Meid on seal kokku üks.',
   'd4.piret.followUps.1.question': 'Millal kurguvalu algas?',
   'd4.piret.followUps.1.answer': 'Üleeile õhtul. Täna hommikul ei tulnud häält üldse, kliendid arvasid, et ma olen solvunud.',
   'd4.piret.followUps.2.question': 'Kas keegi teine ei saaks teid poes asendada?',

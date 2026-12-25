@@ -117,7 +117,7 @@ export const d28 = {
   'd28.valter.reply.keeldu': 'Selge. Joon siis õhtul teed meega. Ja kahte unerohutabletti korraga ma enam ei võta. Ma luban.',
   'd28.kersti.wants': 'toidukäitleja tervisetõend',
   'd28.kersti.lines.0.text': 'Tere. Tervisetõend. Ma avan oma väikese pirukaputka turu ääres.',
-  'd28.kersti.lines.1.text': 'Kõik ütlesid, et MegaKliinikus on kiirem. Aga mu ema käis siin kolmkümmend aastat.',
+  'd28.kersti.lines.1.text': 'Kõik ütlesid, et MegaKliinikus saab kiiremini. Aga mu ema käis siin kolmkümmend aastat.',
   'd28.kersti.documents.1.fields.0.label': 'Taotleja',
   'd28.kersti.documents.1.fields.0.value': 'Kersti Lind',
   'd28.kersti.documents.1.fields.1.label': 'Töökoht',

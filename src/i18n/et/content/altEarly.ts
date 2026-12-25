@@ -13,7 +13,7 @@ export const altEarly = {
   'a2.kaisa.followUps.1.question': 'Kas olete midagi sisse võtnud?',
   'a2.kaisa.followUps.1.answer': 'Glögi. Kuum jook on ju ravim. Mitu korda päevas.',
   'a2.kaisa.followUps.2.question': 'Kas te tahate lihtsalt puhkust?',
-  'a2.kaisa.followUps.2.answer': 'Vau. Ma tulin abi saama ja mind süüdistatakse. Ma kirjutan sellest küla Facebooki-gruppi.',
+  'a2.kaisa.followUps.2.answer': 'Vau. Ma tulin abi saama ja mind süüdistatakse. Ma kirjutan sellest linna Facebooki-gruppi.',
   'a2.kaisa.wrongReason': 'Nädalase gripilehega ei lenda keegi järgmisel päeval Lapimaale – jutt ja taotlus ei klappinud ning haigust polnud näha.',
   'a2.kaisa.reply.keeldu': 'Hea küll. MegaKliiniku äpp küsib ainult kaardinumbrit. *paneb passi kotti*',
 
@@ -33,7 +33,7 @@ export const altEarly = {
   'a3.raigo.followUps.2.answer': 'Hiljem? Pärast jõule? Proua Saar ootab lapselapse kaarti novembrist saati. Ma räägin talle, kes selles süüdi on.',
   'a3.raigo.wrongReason': 'Palavik alla 38 °C, punane kurk, puhtad kopsud = viirusnakkus.',
   'a3.raigo.reply.kinnita': 'Aitäh. Kaardid jäävad paar päeva hiljaks, aga vähemalt ilma pisikuteta.',
-  'a3.raigo.reply.keeldu': 'Hea küll, lähen edasi. Kui küla nädala pärast köhib, siis teate, kes kaardid tõi.',
+  'a3.raigo.reply.keeldu': 'Hea küll, lähen edasi. Kui terve linn nädala pärast köhib, siis teate, kes kaardid tõi.',
 
   'a4.brigitta.wants': 'saatekiri plastikakirurgile',
   'a4.brigitta.lines.0.text': 'Tere. Mul on vaja saatekirja. Mu nina on videokõnes kaks korda suurem kui päriselt.',
@@ -126,7 +126,7 @@ export const altEarly = {
   'a8.aivo.followUps.1.question': 'Miks onu ise ei helista?',
   'a8.aivo.followUps.1.answer': 'Ta helistab ainult raadiosaatesse. Soovib alati sama laulu.',
   'a8.aivo.followUps.2.question': 'Kas onu üldse teab, et te siin olete?',
-  'a8.aivo.followUps.2.answer': 'Ma ei ole mingi varas, kui te seda mõtlete! Räägin küla peal ära, kuidas siin abivalmis sugulasi koheldakse.',
+  'a8.aivo.followUps.2.answer': 'Ma ei ole mingi varas, kui te seda mõtlete! Räägin linna peal ära, kuidas siin abivalmis sugulasi koheldakse.',
   'a8.aivo.wrongReason': 'Voldemar Laanevälja digiloos on volitus ainult tütrel – vennapoeg ei saa tema retsepti pikendada.',
   'a8.aivo.reply.keeldu': 'Hea küll. Helistan Sirjele Kanaaridele. Küll tal on alles hea meel.',
 

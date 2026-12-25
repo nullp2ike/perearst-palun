@@ -485,7 +485,7 @@ export const ui = {
   'desk.translated.telefon': '☎ Tõlketelefon: tõlk on liinil.',
   'desk.wants': '{name} · soovib: {wants}',
   'desk.withCompanion': '{name} · koos: {companion} · soovib: {wants}',
-  'desk.followUpOffended': 'Patsient solvus – sellest räägitakse külas.',
+  'desk.followUpOffended': 'Patsient solvus – sellest räägitakse linna peal.',
   'desk.leftEarly': 'Minge-minge. Ootajatele ütlen, et doktoril on kodus häda. Ukse panen ise lukku.',
   'desk.leftEarlyAgency': 'Ootajatele ütlen, et arst on läinud. Ukse panen lukku, mul on niikuinii vahetus läbi.',
   'desk.photoLabel': 'ID-kaardi foto',

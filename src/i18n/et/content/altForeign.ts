@@ -18,7 +18,7 @@ export const altForeign = {
   'a4.oksana.followUps.1.translation': 'Kaneelisaiad. Eestlased ütlevad: „Süüa kõlbab." See on kõrgeim kiitus.',
   'a4.oksana.followUps.2.question': 'Miks te ikka veel eesti keelt ei räägi?',
   'a4.oksana.followUps.2.answer': 'Я вчу. Уже знаю «tere», «aitäh» і «järjekord».',
-  'a4.oksana.followUps.2.translation': 'Ma õpin. Juba oskan „tere", „aitäh" ja „järjekord".',
+  'a4.oksana.followUps.2.translation': 'Ma õpin. Oskan juba „tere", „aitäh" ja „järjekord".',
   'a4.oksana.wrongReason': 'Punane kurk, nohu ja puhtad kopsud = viirusnakkus. Leht oli õigustatud: pagar nohuga taina juurde ei lähe.',
   'a4.oksana.reply.kinnita': 'Aitäh! Принесу вам булочку. Здорову.',
   'a4.oksana.replyTranslation.kinnita': 'Aitäh! Toon teile saiakese. Terve.',
@@ -250,7 +250,7 @@ export const altForeign = {
 
   'a30.halyna.wants': 'töövõimetusleht',
   'a30.halyna.lines.0.text': 'Добрий день. Я прибираю в трьох місцях і вже місяць майже не сплю.',
-  'a30.halyna.lines.0.translation': 'Tere. Ma koristan kolmes kohas ja ei ole kuu aega peaaegu üldse maganud.',
+  'a30.halyna.lines.0.translation': 'Tere. Ma koristan kolmes kohas ega ole kuu aega peaaegu üldse maganud.',
   'a30.halyna.lines.1.text': 'Анкету заповнила. Питань там більше, ніж у мене відповідей.',
   'a30.halyna.lines.1.translation': 'Küsimustiku täitsin ära. Seal on rohkem küsimusi kui mul vastuseid.',
   'a30.halyna.documents.1.fields.0.value': 'Halyna Shevchuk',

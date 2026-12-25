@@ -115,7 +115,7 @@ export const d5: Record<keyof typeof source, string> = {
   'd5.oskar.followUps.0.question': 'Do you get out of breath even when you’re resting?',
   'd5.oskar.followUps.0.answer': 'At night I have to sit up or I can’t get any air. The cat sleeps on my pillow now.',
   'd5.oskar.followUps.1.question': 'Shouldn’t you be taking it easy at 67?',
-  'd5.oskar.followUps.1.answer': 'Taking it easy? Will you be bringing my firewood in, then? Young doctors are all so clever. I’ll tell the village they lecture old folk here.',
+  'd5.oskar.followUps.1.answer': 'Taking it easy? Will you be bringing my firewood in, then? Young doctors are all so clever. I’ll tell the whole town they lecture old folk here.',
   'd5.oskar.followUps.2.question': 'What were you told at the MegaClinic e-visit?',
   'd5.oskar.followUps.2.answer': '“It’s a virus, get some rest.” The doctor on the screen never listened to my chest. Then the fever went, and now it’s back, higher.',
   'd5.siiri.followUps.0.question': 'How old is your son?',

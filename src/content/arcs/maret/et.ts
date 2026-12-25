@@ -42,7 +42,7 @@ export const et = {
   'maret.d23.followUps.2.answer': 'Mees ka. Tema ütleb, et tal on lihtsalt külmetus. Ta lamab teki all ja oigab.',
   'maret.d23.wrongReason': 'Maretil on digiloos astma (krooniline kopsuhaigus), haigus algas vähem kui 48 tundi tagasi ja kiirtest on positiivne: viirusevastane ravim oli ette nähtud.',
   'maret.d23.reply.kinnita': 'Aitäh. Ja sügisel lasen end vaktsineerida, enne kui buss jälle köhima hakkab.',
-  'maret.d23.reply.keeldu': 'Mitte midagi? Mul on astma… Kas see ei loe?',
+  'maret.d23.reply.keeldu': 'Mitte midagi? Mul on astma… Kas see ei lähe arvesse?',
   'maret.note_vaktsineeritud': 'Maret Kukk saatis sõnumi: „Lugesin infolehe kaks korda läbi. Kõik oli õige. Aitäh, et seletasite."',
   'maret.fate.vaktsineeritud': 'Maret Kukk ei jäänud talvel haigeks, kuigi bussis köhisid kõik. Ta hoiab eestikeelset infolehte käekotis ja näitab seda igaühele, kes vaktsiini kardab.',
   'maret.fate.ravita': 'Maret põdes grippi ilma rohuta ja astma läks nii hulluks, et ta oli kaks nädalat haiglas. Nüüd kannab ta bussis maski ega usu enam kedagi.',

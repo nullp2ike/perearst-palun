@@ -14,7 +14,7 @@ export const altEarly: Record<keyof typeof source, string> = {
   'a2.kaisa.followUps.1.question': 'Have you taken anything for it?',
   'a2.kaisa.followUps.1.answer': 'Mulled wine. A hot drink is medicine, isn’t it? Several times a day.',
   'a2.kaisa.followUps.2.question': 'Do you just want a holiday?',
-  'a2.kaisa.followUps.2.answer': 'Wow. I come here for help and get accused. I’m posting about this in the village Facebook group.',
+  'a2.kaisa.followUps.2.answer': 'Wow. I come here for help and get accused. I’m posting about this in the town Facebook group.',
   'a2.kaisa.wrongReason': 'Nobody on a week-long flu note flies to Lapland the next day — the story didn’t match the request and there was no illness to be seen.',
   'a2.kaisa.reply.keeldu': 'Fine. The MegaClinic app only asks for my card number. *packs her passport*',
 
@@ -34,7 +34,7 @@ export const altEarly: Record<keyof typeof source, string> = {
   'a3.raigo.followUps.2.answer': 'Later? After Christmas? Mrs Saar has been waiting for her grandson’s card since November. I’ll tell her whose fault it is.',
   'a3.raigo.wrongReason': 'Temperature under 38 °C, red throat, clear lungs = viral infection.',
   'a3.raigo.reply.kinnita': 'Thanks. The cards will be a couple of days late, but at least they won’t be contagious.',
-  'a3.raigo.reply.keeldu': 'Fine, I’ll carry on. If the whole village is coughing in a week, you’ll know who brought the cards.',
+  'a3.raigo.reply.keeldu': 'Fine, I’ll carry on. If the whole town is coughing in a week, you’ll know who brought the cards.',
 
   'a4.brigitta.wants': 'referral to a plastic surgeon',
   'a4.brigitta.lines.0.text': 'Hi. I need a referral. My nose looks twice its real size on video calls.',
@@ -127,7 +127,7 @@ export const altEarly: Record<keyof typeof source, string> = {
   'a8.aivo.followUps.1.question': 'Why doesn’t your uncle phone himself?',
   'a8.aivo.followUps.1.answer': 'He only phones the radio request show. Always asks for the same song.',
   'a8.aivo.followUps.2.question': 'Does your uncle even know you’re here?',
-  'a8.aivo.followUps.2.answer': 'I’m not a thief, if that’s what you’re thinking! I’ll tell the whole village how this place treats family helpers.',
+  'a8.aivo.followUps.2.answer': 'I’m not a thief, if that’s what you’re thinking! I’ll tell the whole town how this place treats family helpers.',
   'a8.aivo.wrongReason': 'Voldemar Laaneväli’s health record authorises only his daughter — a nephew can’t renew his prescription.',
   'a8.aivo.reply.keeldu': 'Fine. I’ll phone Sirje in the Canaries. She’ll be thrilled. She won’t.',
 

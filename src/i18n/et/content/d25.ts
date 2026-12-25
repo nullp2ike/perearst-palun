@@ -127,7 +127,7 @@ export const d25 = {
   'd25.kalju.followUps.1.question': 'Kas teil on hingeldust?',
   'd25.kalju.followUps.1.answer': 'Ei. Ainult värinad.',
   'd25.kalju.followUps.2.question': 'Kas teil on krooniline haigus?',
-  'd25.kalju.followUps.2.answer': 'Vanadus. Kas see loeb?',
+  'd25.kalju.followUps.2.answer': 'Vanadus. Kas see läheb arvesse?',
   'd25.kalju.wrongReason': 'Kalju on 75, haigus algas öösel ja abikaasal on gripp kinnitatud. Negatiivne kiirtest võib eksida – viirusevastane ravim oli talle ette nähtud.',
   'd25.kalju.reply.kinnita': 'Aitäh. Ma olen alati olnud viimane, kes moega kaasa läheb.',
   'd25.kalju.reply.keeldu': 'Aga ma olen ju vana ja haige!',

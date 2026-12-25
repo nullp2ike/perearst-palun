@@ -486,7 +486,7 @@ export const ui: Record<keyof typeof source, string> = {
   'desk.translated.telefon': '☎ Interpreting line: an interpreter is on the line.',
   'desk.wants': '{name} · wants: {wants}',
   'desk.withCompanion': '{name} · with: {companion} · wants: {wants}',
-  'desk.followUpOffended': 'Patient took offence — the whole village will hear about it.',
+  'desk.followUpOffended': 'Patient took offence — the whole town will hear about it.',
   'desk.leftEarly': 'Off you go. I’ll tell the ones waiting that the doctor has trouble at home. I’ll lock up.',
   'desk.leftEarlyAgency': 'I’ll tell them the doctor’s gone. I’ll lock up, my shift’s over anyway.',
   'desk.photoLabel': 'ID card photo',

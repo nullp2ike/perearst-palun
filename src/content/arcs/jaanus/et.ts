@@ -76,7 +76,7 @@ export const et = {
   'jaanus.d4_b.followUps.1.answer': 'Seinal rippus. Ma pildistasin ja siis tuli turvamees. Ütlesin, et pildistan tulekustutit.',
   'jaanus.d4_b.followUps.2.question': 'Kas laos on veel keegi haige?',
   'jaanus.d4_b.followUps.2.answer': 'Pool vahetust köhib. Juhataja ütles, et köha on motivatsiooniprobleem.',
-  'jaanus.fate1': 'Jaanus rääkis külapoes, et „uue doktori juurest saab lehe angerja eest". Tervisekassa audit leidis ühe põhjendamatu lehe ja ühe kalalõhna.',
+  'jaanus.fate1': 'Jaanus rääkis poes, et „uue doktori juurest saab lehe angerja eest". Tervisekassa audit leidis ühe põhjendamatu lehe ja ühe kalalõhna.',
   'jaanus.fate2': 'Jaanus sai kaks lehte järjest ja jäi tööle. Ehitusfirma juht hakkas imestama, miks just tema töötajad nii tihti haiged on.',
   'jaanus.fate3': 'Jaanuse ema paranes ja Jaanus jäi tööle. Teist lehte ta sinult ei saanud ega pahandanud ka. Kevadel parandas ta tasuta su praksise katuse.',
   'jaanus.fate4': 'Jaanus andis MegaApteegi sisememo ajakirjanikule. Ta vallandati jälle. Nüüd töötab ta kohalikus ehitusfirmas ja ütleb sulle tänaval tere.',

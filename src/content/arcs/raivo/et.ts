@@ -19,7 +19,7 @@ export const et = {
   'raivo.d6.bribe.remark': 'Rehvivahetuse kupong laua peal… Kas haiguslehe eest vahetatakse nüüd ka rehvid?',
   'raivo.d6.bribe.text': 'Raivo libistab lauale kupongi: „Onupoja hind: null. Tavahind 80 eurot. Teie autole kohe homme."',
   'raivo.d6.reply.keeldu': 'Nojah. Siis ma lähen depoosse ja vahetan rehve õhtuti. Rõhk tõuseb, aga mis teha.',
-  'raivo.d6.reply.kinnita': 'Aitäh, doktor! Te olete nüüd meie inimene.',
+  'raivo.d6.reply.kinnita': 'Aitäh, doktor! Te olete nüüd oma inimene.',
   'raivo.d9.maie': 'Raivo Saar, rehvimees. Ta istus ootesaalis, silmad kinni ja pea käte vahel. Ma panin ta esimeseks.',
   'raivo.d9.wants': 'peavalurohi',
   'raivo.d9.lines.0.text': 'Doktor… pea lõhub. Hommikust saati. Nagu oleks rehv peas lõhkenud.',
