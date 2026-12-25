@@ -834,8 +834,9 @@ describe('iPhone avaekraanilt', () => {
 });
 
 describe('filmid', () => {
-  // Pärispuudutused CDP kaudu (ainult Chromium): brauser võib libistuse kerimiseks ära võtta (`pointercancel`), jsdom seda ei näita.
-  if (process.env.LAYOUT_BROWSER !== 'webkit') sit('sissejuhatust saab sõrmega libistada mõlemas suunas, ka kaarega', async () => {
+  // Chromiumis pärispuudutused CDP kaudu: brauser võib libistuse kerimiseks ära võtta (`pointercancel`), jsdom seda ei näita.
+  // WebKitis saab testis puudutada ainult ühe koha peal, seepärast käib seal sama tee lohistades.
+  sit('sissejuhatust saab libistada mõlemas suunas, ka kaarega', async () => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
     await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', 'et')`);
     const page = await ctx.newPage();
@@ -844,15 +845,20 @@ describe('filmid', () => {
       await page.waitForSelector('.scene.title .btn-new');
       await page.locator('button', { hasText: 'Sissejuhatus' }).click();
       await page.waitForSelector('.intro-film .in-shot.on');
-      const cdp = await ctx.newCDPSession(page);
+      const cdp = process.env.LAYOUT_BROWSER === 'webkit' ? null : await ctx.newCDPSession(page);
+      const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x = 0, y = 0) => cdp!.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
       const swipe = async (...path: [number, number][]) => {
-        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: path[0][0], y: path[0][1] }] });
+        if (cdp) await touch('touchStart', ...path[0]);
+        else {
+          await page.mouse.move(...path[0]);
+          await page.mouse.down();
+        }
         for (let s = 1; s < path.length; s++)
           for (let k = 1; k <= 5; k++) {
             const at = (c: 0 | 1) => path[s - 1][c] + ((path[s][c] - path[s - 1][c]) * k) / 5;
-            await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: at(0), y: at(1) }] });
+            await (cdp ? touch('touchMove', at(0), at(1)) : page.mouse.move(at(0), at(1)));
           }
-        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await (cdp ? touch('touchEnd') : page.mouse.up());
         return page.locator('.intro-film .in-shot.on').getAttribute('data-i');
       };
       expect(await swipe([320, 300], [120, 300]), 'otse vasakule').toBe('1');
