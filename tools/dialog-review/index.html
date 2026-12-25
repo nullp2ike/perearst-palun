@@ -67,6 +67,8 @@ button,select{cursor:pointer}
 .t p.plain{padding-right:14px}
 .t.en p{color:var(--en)}
 .t.on{background:var(--tint);margin-left:-8px;padding-left:8px}
+.t.doubt:not(.on){background:var(--yel);margin-left:-8px;padding-left:8px}
+.sure{border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:14px 0}.sure p{margin:2px 0 0;max-width:65ch}.sure small{display:block;margin-top:4px;font-size:14px;color:var(--soft)}
 .t .why{grid-column:1/-1;padding:0 12px 8px 0;font-size:14px;line-height:1.4;color:var(--soft)}
 .t .why b{background:var(--yel);color:var(--ink);border-radius:5px;padding:0 5px;font-weight:600}
 .mean{font-style:italic}
@@ -149,11 +151,13 @@ const langs = () => (ui.lang === 'both' ? ['et', 'en'] : [ui.lang]);
 const words = (x, l) => (typeof x === 'number' ? texts[x][l] : typeof x === 'object' ? x[l] : x);
 const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
 /** Every text of a dialog, in order. */
-const inDialog = (d) => { const out = []; const walk = (v, k) => { if (typeof v === 'number' && k !== 'day' && k !== 'age') out.push(v); else if (v && typeof v === 'object') for (const [key, x] of Object.entries(v)) if (key !== 'look') walk(x, key); }; walk(d); return [...new Set(out)]; };
+const inDialog = (d) => { const out = []; const walk = (v, k) => { if (typeof v === 'number' && k !== 'day' && k !== 'age') out.push(v); else if (v && typeof v === 'object') for (const [key, x] of Object.entries(v)) if (key !== 'look' && key !== 'sure') walk(x, key); }; walk(d); return [...new Set(out)]; };
 const isOpen = (m) => m.status !== 'answered';
 const isDone = (d) => langs().every((l) => done.get(d.id)?.[l] === d.h[l]);
 const isChanged = (d) => !isDone(d) && langs().some((l) => done.get(d.id)?.[l] && done.get(d.id)[l] !== d.h[l]);
-const sure = (d) => Math.min(...langs().map((l) => d.low[l]));
+/** How sure Claude is of the dialog as a whole. One that has changed since it was scored comes last. */
+const sure = (d) => (d.sure ? Math.min(...langs().map((l) => d.sure.c[l === 'en' ? 1 : 0])) : 100);
+const lowest = (d) => Math.min(...langs().map((l) => d.low[l]));
 const flags = (d) => { let n = marks.has(`dialog:${d.id}`) && isOpen(marks.get(`dialog:${d.id}`)) ? 1 : 0; for (const k of d.keys) for (const l of ['et', 'en']) { const m = marks.get(`${k}:${l}`); if (m && isOpen(m)) n++; } return n; };
 
 // ---- saving: one write at a time for a document, the newest state wins
@@ -257,12 +261,13 @@ function tx(x, opts = {}) {
   if (opts.label || !/\p{L}{3}/u.test(r.et.replace(/mmHg|mcg/g, ''))) return (same ? [langs()[0]] : langs()).map((l) => el('div', 't' + (l === 'en' && ui.lang === 'both' ? ' en' : ''), el('p', 'plain', r[l])));
   return (same ? [langs()[0]] : langs()).map((l) => {
     const i = l === 'en' ? 1 : 0;
-    return text(`${r.k}:${l}`, r[l], { lang: l, now: byKey.get(r.k).map((n) => texts[n][l]), why: r.c?.[i] < 80 && r.w?.[i] ? [r.c[i], r.w[i]] : undefined, ...opts });
+    return text(`${r.k}:${l}`, r[l], { lang: l, now: byKey.get(r.k).map((n) => texts[n][l]), why: r.c?.[i] < 80 && r.w?.[i] ? [r.c[i], r.w[i]] : undefined, cls: doubted.has(r.k) ? 'doubt' : '', ...opts });
   });
 }
 const mean = (x) => (x === undefined ? [] : tx(x, { mean: true }));
 
 // ---- a dialog
+let doubted = new Set(); // keys of the lines that lower the score of the dialog on screen
 let said = new Set(); // speakers already named in this dialog: the side and the colour tell the rest
 const bubble = (who, name, ...kids) => { const known = said.has(name) && who !== 'maie' && who !== 'side'; said.add(name); return el('div', 'b ' + who, known ? '' : name && el('small', '', name), ...kids.flat()); };
 const h = (title) => el('h3', '', title);
@@ -295,6 +300,12 @@ function talk(d) {
     return [i ? ' · ' : '', b];
   })));
   const body = el('div', 'body');
+  doubted = new Set(d.sure?.k);
+  if (d.sure) {
+    const n = d.sure.c, score = ui.lang === 'both' ? `Estonian ${n[0]}%, English ${n[1]}%` : `${sure(d)}%`;
+    if (sure(d) < 84 && d.sure.w) body.append(el('div', 'sure', el('b', '', score + ' sure'), el('p', '', d.sure.w), doubted.size ? el('small', '', 'The lines in question are yellow.') : ''));
+    else { info.append(el('p', '', `${score} sure`)); if (sure(d) >= 84) doubted.clear(); }
+  } else info.append(el('p', '', 'Not scored: the dialog is new or has changed.'));
   if (d.kind === 'call') {
     body.append(bubble('patient', name, tx(d.x)));
     if (d.dilemma) body.append(h('No answer is wrong here'));
@@ -313,7 +324,7 @@ function talk(d) {
       const desk = papers(d); if (desk.length) body.append(...desk);
       body.append(h('Answers'), ...decisions(d.remote.replies ?? [], d.remote.right, from, nurse ? 'maie' : 'patient'));
       if (d.remote.wrong !== undefined) body.append(h('In the evening, if the decision was wrong'), bubble('side', '', tx(d.remote.wrong)));
-      body.append(h('If it is left unanswered, the patient comes in person'));
+      body.append(h('If the patient comes in person: invited, or because nobody answered'));
     }
     if (d.maie !== undefined) body.append(bubble('maie', 'Maie', tx(d.maie)));
     if (d.hint !== undefined) body.append(bubble('maie', 'Maie, if she trusts you', tx(d.hint)));
@@ -350,14 +361,14 @@ function papers(d) {
 function sorted() {
   const q = ui.q.toLowerCase();
   const list = q ? dialogs.filter((d) => ['et', 'en'].some((l) => words(d.name, l).toLowerCase().includes(q)) || d.all_.some((x) => langs().some((l) => texts[x][l].toLowerCase().includes(q)))) : dialogs;
-  return ui.sort === 'day' ? list : [...list].sort((a, b) => sure(a) - sure(b));
+  return ui.sort === 'day' ? list : [...list].sort((a, b) => sure(a) - sure(b) || lowest(a) - lowest(b));
 }
 function drawList() {
   order = sorted();
   const out = []; let day;
   for (const d of order) {
     if (ui.sort === 'day' && d.day !== day) out.push(el('h2', '', `Day ${(day = d.day)}`));
-    const b = el('button', '', el('span', '', words(d.name, langs()[0])), el('i'), el('small', '', [ui.sort === 'day' ? '' : `Day ${d.day}`, KIND[d.kind], ui.sort === 'sure' ? `lowest line ${sure(d)}%` : ''].filter(Boolean).join(' · ')));
+    const b = el('button', '', el('span', '', words(d.name, langs()[0])), el('i'), el('small', '', [ui.sort === 'day' ? '' : `Day ${d.day}`, KIND[d.kind], d.sure ? `${sure(d)}% sure` : 'not scored'].filter(Boolean).join(' · ')));
     b.dataset.id = d.id; b.onclick = () => open(d.id); out.push(b);
   }
   if (!out.length) out.push(el('p', 'how', 'Nothing found. Try a shorter part of the word.'));

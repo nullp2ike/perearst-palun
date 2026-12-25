@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer, transformWithOxc } from 'vite';
 import { scoreOf } from '../text-review/scores.mjs';
+import { sureOf } from './scores.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '../..');
@@ -26,7 +27,7 @@ async function load(form) {
   if (form === 'key') LOCALES.et.dict = new Proxy({}, { get: (_, key) => key });
   setLocale(form === 'en' ? 'en' : 'et');
   const mod = {};
-  for (const [name, path] of Object.entries({ days: 'content/days/index', same: 'content/sameDay', mail: 'content/messages', nurse: 'content/nurse', dilemmas: 'content/dilemmas', fates: 'content/fates', arcs: 'content/arcs/index', evening: 'rules/evening', moods: 'content/moods', id: 'rules/idCode', i18n: 'i18n/index' })) mod[name] = await get(path);
+  for (const [name, path] of Object.entries({ days: 'content/days/index', same: 'content/sameDay', mail: 'content/messages', nurse: 'content/nurse', dilemmas: 'content/dilemmas', fates: 'content/fates', arcs: 'content/arcs/index', evening: 'rules/evening', echo: 'rules/echo', moods: 'content/moods', id: 'rules/idCode', i18n: 'i18n/index' })) mod[name] = await get(path);
   return { ...mod, dicts, DAYS: mod.days.DAYS, close: () => server.close() };
 }
 const [K, ET, EN] = await Promise.all(['key', 'et', 'en'].map(load));
@@ -159,7 +160,7 @@ const fillers = [], back = [], mail = [], nurse = [];
 K.DAYS.forEach((dd, d) => {
   const modes = ['koik', 'maie', 'maieta'];
   for (let i = 0; i < 24; i++) { const key = K.same.fillerKey(modes[i % 3], `naide.${i}`); fillers.push({ day: dd, make: (f) => f.same.fillerCase(day(f, d), key) }); }
-  if (d > 5) for (const mood of ['aitas', 'keeldus', 'eksis', 'lihtne']) for (let i = 0; i < 2; i++) { const p = i % day(K, d - 4).patients.length; back.push({ day: dd, make: (f) => { const who = day(f, d - 4).patients[p]; return f.same.fillerCase(day(f, d), `kaja.${i}`, { echo: { mood, caseId: who.id }, who }); } }); }
+  if (d > 5) for (const mood of ['aitas', 'keeldus', 'eksis', 'lihtne']) for (let i = 0; i < 2; i++) { const at = d - 4 - i, p = day(K, at)?.patients.findIndex(K.echo.canReturn) ?? -1; if (p >= 0) back.push({ day: dd, make: (f) => { const who = day(f, at).patients[p]; return f.same.fillerCase(day(f, d), `kaja.${i}`, { echo: { mood, caseId: who.id }, who }); } }); }
   for (let seed = 1; seed <= 12; seed++) {
     K.mail.dailyMessages(dd, seed).forEach((_, i) => mail.push({ day: dd, make: (f) => f.mail.dailyMessages(day(f, d), seed)[i] }));
     if (K.nurse.hasNurseNote(dd.day, seed)) nurse.push({ day: dd, make: (f) => f.nurse.nurseNote(day(f, d), seed) });
@@ -181,6 +182,9 @@ for (const d of dialogs) {
   if (d.not) d.maybe = true;
   delete d.needs; delete d.not;
 }
+for (const d of dialogs) { const sure = sureOf(d, texts); if (sure) d.sure = sure; }
+const unscored = dialogs.filter((d) => !d.sure).map((d) => d.id);
+if (process.argv.includes('--unscored') && unscored.length) console.log(`Not scored, or changed since:\n${unscored.join('\n')}`);
 const labels = Object.fromEntries(['ref.stamp', 'ref.stampMark'].map((p) => [p, Object.fromEntries(STAMPS.map((s) => [s, [etDict[`${p}.${s}`], enDict[`${p}.${s}`]]]))]));
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
@@ -191,4 +195,4 @@ const art = join(root, 'src/art/patient.ts');
 writeFileSync(join(out, 'patient.js'), (await transformWithOxc(readFileSync(art, 'utf8'), art, { sourcemap: false })).code + `\nexport const stamps = ${JSON.stringify(labels)};\n`);
 copyFileSync(join(here, 'index.html'), join(out, 'index.html'));
 const kinds = dialogs.reduce((n, d) => ({ ...n, [d.kind]: (n[d.kind] ?? 0) + 1 }), {});
-console.log(`${dialogs.length} dialogs (${Object.entries(kinds).map(([k, n]) => `${n} ${k}`).join(', ')}), ${texts.length} texts → dist-dialog-review/`);
+console.log(`${dialogs.length} dialogs (${Object.entries(kinds).map(([k, n]) => `${n} ${k}`).join(', ')}), ${texts.length} texts, ${unscored.length} without a score → dist-dialog-review/`);
