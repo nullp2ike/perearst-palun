@@ -25,7 +25,7 @@ export const dilemmas: Record<keyof typeof source, string> = {
   'valik.maiepraam.1.reply': '“Of course.” A cupboard door shuts. “I’ve put my bag back. My sister’s used to it. I don’t know if that’s good or bad.”',
   'valik.maiepraam.1.later': 'The four patients had their blood taken and stayed on for gingerbread in the waiting room. Maie phoned her sister that evening. It was a short call.',
   'valik.maiepraam.2.label': 'Go, I’ll take the samples myself',
-  'valik.maiepraam.2.reply': '“You? Last time it dripped.” Laughter down the line. “Merry Christmas, doctor.”',
+  'valik.maiepraam.2.reply': '“You? Last time I had to mop the floor afterwards.” Laughter down the line. “Merry Christmas, doctor.”',
   'valik.maiepraam.2.later': 'Three samples went well. The fourth patient now has an interesting bruise and a story for the Christmas table.',
   'valik.maiepraam.ignore': 'Maie knocked, waited, and then stayed at work. The ferry left without her.',
 
