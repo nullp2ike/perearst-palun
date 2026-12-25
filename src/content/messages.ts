@@ -7,6 +7,7 @@ import { hash } from '../rules/hash';
 import { makeIdCode, type Sex } from '../rules/idCode';
 import { INBOX_FROM_DAY } from '../rules/inbox';
 import { TWIST } from '../rules/twist';
+import { greetingOf } from './echo';
 import { rxRenewal } from './helpers';
 import { FILLER_NAMES, mix, personOf } from './sameDay';
 import type { DayContent, DigiluguEntry, PatientCase } from './types';
@@ -29,7 +30,7 @@ const BAG: MessageKind[] = ['pikendus', 'pikendus', 'pikendus', 'pikendus', 'pik
 const FROM: Partial<Record<MessageKind, number>> = { volitusOk: 8, volitus: 8, epost: 13 };
 const INSTEAD: Partial<Record<MessageKind, MessageKind>> = { volitusOk: 'pikendus', volitus: 'muu', epost: 'muu' };
 /** Mitu varianti igal tekstil on (võtmed `kiri.<liik>.<n>`). */
-export const MESSAGE_VARIANTS = { pikendus: 12, muu: 7, tugev: 6, volitus: 6, vaatlus: 6, kiirabi: 6, epost: 5, drug: 8, aitah: 4 };
+export const MESSAGE_VARIANTS = { pikendus: 12, muu: 7, tugev: 6, volitus: 6, vaatlus: 6, kiirabi: 6, epost: 5, drug: 8, aitah: 4, kohal: 3 };
 const textOf = (k: MessageKind) => (k === 'tugevOk' ? 'tugev' : k === 'volitusOk' ? 'volitus' : k);
 
 export const MESSAGE_PREFIX = 'kiri-';
@@ -37,6 +38,13 @@ export function parseMessageId(id: string): { day: number; seed: number; index: 
   const m = /^kiri-(\d+)-(\d+)-(\d+)(?:~.+)?$/.exec(id);
   return m ? { day: Number(m[1]), seed: Number(m[2]), index: Number(m[3]) } : undefined;
 }
+
+/** Need `kiri.muu` kirjad küsivad uut ravimit; ülejäänud väidavad, et võtavad seda juba. */
+const NEW_DRUG: ReadonlySet<number> = new Set([1, 3, 4]);
+/** Kirjad, mille lause kõneldes ei sobi: kohal ütleb kirjutaja seda teisiti (võti `….kohal`). */
+const OWN_SPOKEN: ReadonlySet<string> = new Set(['pikendus.0', 'pikendus.4', 'pikendus.6', 'pikendus.7', 'pikendus.10', 'pikendus.11', 'muu.6', 'vaatlus.4', 'epost.0', 'epost.1', 'epost.3', 'epost.4']);
+/** Pärast vastamata kirja või kutset tuleb kirjutaja ise: seda tänu, mis kiidab kirja teel säästetud aega, ta siis ei ütle. */
+const LETTER_ONLY_THANKS = 2;
 
 const DAY_MS = 86_400_000;
 const before = (date: string, days: number) => new Date(Date.parse(date) - days * DAY_MS).toISOString().slice(0, 10);
@@ -49,6 +57,8 @@ function shuffled<T>(items: T[], key: string): T[] {
 /** Mitmes kiri kuu jooksul on selle päeva esimene (kõik päevad loevad täis arvu, et päevade kirjad ei sõltuks üksteisest). */
 const firstOf = (day: number, extra: boolean) => extra ? EXTRA_MESSAGES * (day - 1) : Array.from({ length: day - 1 }, (_, i) => messageSlots(i + 1)).reduce((a, b) => a + b, 0);
 
+/** Retsept on kuueks kuuks: kes seda pikendab, sai eelmise ligi pool aastat tagasi. */
+const RX_AGE = 170;
 /** Opioidi pikenduse reegel: nii mitu päeva peab eelmisest retseptist möödas olema. */
 const OPIOID_DAYS = 30;
 /**
@@ -120,27 +130,38 @@ export function messageCase(day: DayContent, seed: number, index: number): Patie
     // Ükski kuupäev ei tee kirja ägedaks: paberiasi võib oodata, äge oht ütleb seda õige templiga.
     acute: false,
   };
+  const nthThanks = pick('thanks', MESSAGE_VARIANTS.aitah);
+  const thanks = t(`kiri.aitah.${nthThanks}` as TKey);
+  const thanksHere = t(`kiri.aitah.${nthThanks === LETTER_ONLY_THANKS ? nthThanks + 1 : nthThanks}` as TKey);
   const remote = (over: object = {}) => ({ text: text(), ...(at ? { atMinute: at } : {}), ...over });
-  const thanks = t(`kiri.aitah.${pick('thanks', MESSAGE_VARIANTS.aitah)}` as TKey);
-  // Vastuvõtule kutsutu räägib sama juttu, mille ta kirjutas.
-  const lines = (s: string) => [{ text: s }];
+  // Kohale tulnu tervitab ja räägib sama juttu: kirja tekst ilma tervituse ja allkirjata või oma sõnastus (`….kohal`),
+  // kui kirja lause kõneldes ei sobi.
+  const spoken = (vars: Record<string, string> = {}) => {
+    const key = `kiri.${textOf(kind)}.${variant}`;
+    if (OWN_SPOKEN.has(`${textOf(kind)}.${variant}`)) return t(`${key}.kohal` as TKey, vars);
+    const letter = t(key as TKey, { name: '', first, ...vars }).trim();
+    return letter.slice(greetingOf(letter).length);
+  };
+  const lines = (vars?: Record<string, string>) => [{ text: t(`kiri.kohal.${pick('kohal', MESSAGE_VARIANTS.kohal)}` as TKey) }, { text: spoken(vars) }];
 
   switch (kind) {
     case 'pikendus':
       return {
-        ...base, wants: t('kiri.wants.rx'), remote: remote(), lines: lines(text()),
-        documents: [rxRenewal(name, drug)], digilugu: longTerm(drug, why, 150 + pick('last', 60)),
+        ...base, wants: t('kiri.wants.rx'), remote: remote({ reply: { kinnita: thanks, keeldu: t('kiri.pikendus.keeldu') } }), lines: lines(),
+        documents: [rxRenewal(name, drug)], digilugu: longTerm(drug, why, RX_AGE + pick('last', 14)),
         correct: ['kinnita'], wrongReason: t('kiri.pikendus.wrong', { drug }), onWrong: { listSize: -3 },
-        reply: { kinnita: thanks, keeldu: t('kiri.pikendus.keeldu') },
+        reply: { kinnita: thanksHere, keeldu: t('kiri.pikendus.keelduKohal') },
       };
     case 'muu': {
+      // Üks küsib „oma“ rohtu, teine uut, mida soovitas naabrinaine või äpp.
+      const refused = t(NEW_DRUG.has(variant) ? 'kiri.muu.keeldu' : 'kiri.muu.keelduPikendus');
       const o = (d + 2 + pick('other', MESSAGE_VARIANTS.drug - 3)) % MESSAGE_VARIANTS.drug;
       const other = t(`kiri.drug.${o}.name` as TKey);
       return {
-        ...base, wants: t('kiri.wants.rx'), remote: remote(), lines: lines(text()),
-        documents: [rxRenewal(name, drug)], digilugu: longTerm(other, t(`kiri.drug.${o}.why` as TKey), 150 + pick('last', 60)),
+        ...base, wants: t('kiri.wants.rx'), remote: remote({ reply: { kinnita: thanks, keeldu: refused } }), lines: lines(),
+        documents: [rxRenewal(name, drug)], digilugu: longTerm(other, t(`kiri.drug.${o}.why` as TKey), RX_AGE + pick('last', 14)),
         correct: ['keeldu'], refusal: ['tingimus', 'ohtlik'], wrongReason: t('kiri.muu.wrong', { drug }), onWrong: { auditRisk: 5 },
-        reply: { keeldu: t('kiri.muu.keeldu'), kinnita: thanks },
+        reply: { keeldu: refused, kinnita: thanksHere },
       };
     }
     case 'tugev':
@@ -150,7 +171,7 @@ export function messageCase(day: DayContent, seed: number, index: number): Patie
       const days = ok ? OPIOID_DAYS + 2 + pick('days', 12) : 10 + pick('days', OPIOID_DAYS - 10 - longestWait(day.day));
       const strong = t('kiri.drug.strong');
       return {
-        ...base, wants: t('kiri.wants.painkiller'), remote: remote(), lines: lines(text()),
+        ...base, wants: t('kiri.wants.painkiller'), remote: remote({ reply: { kinnita: thanks, keeldu: t('kiri.tugev.keeldu') } }), lines: lines(),
         documents: [rxRenewal(name, strong)],
         digilugu: [
           { date: before(day.date, days + 40), text: t('kiri.dl.back') },
@@ -158,38 +179,39 @@ export function messageCase(day: DayContent, seed: number, index: number): Patie
         ],
         correct: [ok ? 'kinnita' : 'keeldu'], ...(ok ? {} : { refusal: ['ohtlik', 'tingimus'] as const satisfies PatientCase['refusal'] }),
         wrongReason: t(ok ? 'kiri.tugev.wrongOk' : 'kiri.tugev.wrong', { date: dmy(before(day.date, days)) }), onWrong: ok ? { listSize: -3 } : { auditRisk: 6 },
-        reply: { kinnita: thanks, keeldu: t('kiri.tugev.keeldu') },
+        reply: { kinnita: thanksHere, keeldu: t('kiri.tugev.keeldu') },
       };
     }
     case 'volitus':
     case 'volitusOk': {
       const ok = kind === 'volitusOk';
       const mother = variant % 2 === 0;
+      const refused = t(ok ? 'kiri.volitus.keelduKehtiv' : 'kiri.volitus.keeldu');
       const relSex: Sex = mother ? 'N' : 'M';
       const others = FILLER_NAMES[relSex].filter((x) => x !== first);
       const relative = `${others[pick('relative', others.length)]} ${last}`;
       const until = dmy(before(day.date, ok ? -(60 + pick('until', 300)) : 5 + pick('until', 60)));
       return {
-        ...base, wants: t(mother ? 'kiri.wants.mother' : 'kiri.wants.father'), remote: remote(), lines: lines(text()),
+        ...base, wants: t(mother ? 'kiri.wants.mother' : 'kiri.wants.father'), remote: remote({ reply: { kinnita: thanks, keeldu: refused } }), lines: lines(),
         documents: [rxRenewal(relative, drug, [{ label: t('kiri.applicant'), value: name, fact: 'retsept.taotleja' }])],
         dlSubject: { name: relative, code: makeIdCode(relSex, `${1940 + pick('relYear', 16)}-0${1 + pick('relMonth', 9)}-1${pick('relDay', 10)}`, 311) },
         digilugu: [
           { date: before(day.date, 400), text: t(ok ? 'kiri.dl.authValid' : 'kiri.dl.authExpired', { name, until }), fact: 'dl.volitus' },
-          ...longTerm(drug, why, 150 + pick('last', 60)).slice(1),
+          ...longTerm(drug, why, RX_AGE + pick('last', 14)).slice(1),
         ],
         correct: [ok ? 'kinnita' : 'keeldu'], ...(ok ? {} : { refusal: ['paberid', 'tingimus'] as const satisfies PatientCase['refusal'] }),
         wrongReason: t(ok ? 'kiri.volitus.wrongOk' : 'kiri.volitus.wrong', { name, until }), onWrong: ok ? { listSize: -3 } : { auditRisk: 6 },
-        reply: { kinnita: thanks, keeldu: t('kiri.volitus.keeldu') },
+        reply: { kinnita: thanksHere, keeldu: refused },
       };
     }
     case 'vaatlus':
       return {
         ...base, wants: t('kiri.wants.antibiotic'),
-        remote: remote({ correct: ['vastuvott'], wrongReason: t('kiri.vaatlus.wrong') }), lines: lines(text()),
+        remote: remote({ correct: ['vastuvott'], wrongReason: t('kiri.vaatlus.wrong'), reply: { keeldu: t('kiri.vaatlus.keeldu'), kinnita: thanks } }), lines: lines(),
         documents: [rxRenewal(name, t('kiri.drug.antibiotic'))], digilugu: [{ date: before(day.date, 200 + pick('visit', 200)), text: t('kiri.dl.healthy') }],
         exam: { kraadiklaas: { result: t('kiri.exam.temp') }, stetoskoop: { result: t('vaba.exam.lungs') }, spaatel: { result: t('vaba.exam.throatRed') } },
         correct: ['keeldu'], refusal: ['tingimus', 'ohtlik', 'terve'], wrongReason: t('kiri.vaatlus.wrongVisit'), onWrong: { auditRisk: 5 },
-        reply: { keeldu: t('kiri.vaatlus.keeldu'), kinnita: thanks },
+        reply: { keeldu: t('kiri.vaatlus.keelduKohal'), kinnita: thanksHere },
       };
     case 'kiirabi':
       return {
@@ -203,9 +225,9 @@ export function messageCase(day: DayContent, seed: number, index: number): Patie
       const others = [...FILLER_NAMES.N, ...FILLER_NAMES.M].filter((x) => x !== first);
       const about = `${others[pick('about', others.length)]} ${lasts[(n + 7) % lasts.length]}`;
       return {
-        ...base, wants: t('kiri.wants.data'), remote: { ...remote({ channel: 'epost', noInvite: true }), text: text({ about }) }, lines: lines(text({ about })),
-        documents: [], correct: ['keeldu'], refusal: ['paberid', 'tingimus'], wrongReason: t('kiri.epost.wrong'), onWrong: { auditRisk: 8 },
-        reply: { keeldu: t('kiri.epost.keeldu'), kinnita: thanks },
+        ...base, wants: t('kiri.wants.data'), remote: { ...remote({ channel: 'epost', noInvite: true, wrongReason: t('kiri.epost.wrong') }), text: text({ about }) }, lines: lines({ about }),
+        documents: [], correct: ['keeldu'], refusal: ['paberid', 'tingimus'], wrongReason: t('kiri.epost.wrongVisit'), onWrong: { auditRisk: 8 },
+        reply: { keeldu: t('kiri.epost.keeldu'), kinnita: t('kiri.epost.kinnita') },
       };
     }
   }

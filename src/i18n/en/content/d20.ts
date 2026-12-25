@@ -231,10 +231,10 @@ export const d20: Record<keyof typeof source, string> = {
   'd20.rules.2': 'Red skin: a spreading ring after a tick bite, or a hot, sore patch with a sharp edge and a fever → antibiotic straight away, no blood test needed: APPROVE. If the patient is confused or has low blood pressure, it may be sepsis → AMBULANCE.',
   'd20.heiti.remote': 'Hello! There’s a strip of blisters over my ribs on the right, as sore as nettle stings. They came on Sunday after the sauna, and at first I blamed the new birch whisk. My wife has since read that it’s shingles. Please prescribe the antiviral. Heiti Kopli',
   'd20.heiti.lines.0.text': 'Hello. I wrote about the blisters, but no answer came.',
-  'd20.heiti.lines.1.text': 'They came on the Sunday after the sauna, over my ribs on the right. Can I still have the antiviral?',
+  'd20.heiti.lines.1.text': 'They came up more than a week ago, after a sauna, over my ribs on the right. Can I still have the antiviral?',
   'd20.heiti.photo.place': 'over the ribs on the right',
   'd20.heiti.photo.shape': 'a strip of blisters, some already crusted',
-  'd20.heiti.wrongReason': 'The blisters came on Sunday, so 72 hours are long gone: an antiviral doesn’t usually help any more → REFUSE. A painkiller helps with the pain.',
+  'd20.heiti.wrongReason': 'The blisters came on 10 January, so 72 hours are long gone: an antiviral doesn’t usually help any more → REFUSE. A painkiller helps with the pain.',
   'd20.heiti.reply.keeldu': 'Too late? I see. I’ll apologise to the birch whisk, then.',
   'd20.heiti.reply.kinnita': 'Thank you! The birch whisk got off lightly this time.',
 };

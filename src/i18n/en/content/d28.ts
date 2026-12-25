@@ -168,7 +168,7 @@ export const d28: Record<keyof typeof source, string> = {
   'd28.calls.0.text': 'I’m writing a second piece for Friday: everything that happened in January. The forged applications, the app prescriptions, the flu plan. Can I quote your evidence, without your name?',
   'd28.calls.0.options.0.label': 'Quote it, but leave my name out.',
   'd28.calls.0.options.0.reply': 'Thanks. It comes out Friday morning. MPs read the paper in the morning. The headlines, at least.',
-  'd28.calls.0.options.1.label': 'Wait until the hearing. I don’t want them saying we’re playing the media.',
+  'd28.calls.0.options.1.label': 'Wait until the hearing. I don’t want MegaClinic to be able to say we’re playing the media.',
   'd28.calls.0.options.1.reply': 'Understood. I’ll wait. But after the hearing I’m writing all of it.',
   'd28.calls.0.ignore.note': 'Kertu called. Message: “Writing a second piece for Friday. Call me.”',
   'd28.resistance.apteekrid.label': 'Send pharmacists a list: “App recommendations not to dispense”',

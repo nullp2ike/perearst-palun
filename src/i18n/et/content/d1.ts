@@ -93,7 +93,7 @@ export const d1 = {
   'd1.peeter.followUps.1.question': 'Mis sümptomid tal täpselt on?',
   'd1.peeter.followUps.1.answer': 'Gripp. Noh… ta ütles nii. Ma ei vaadanud. Ta oli teki all.',
   'd1.peeter.followUps.2.question': 'Kas teil endal on ka sümptomeid?',
-  'd1.peeter.followUps.2.answer': 'Minul? Ma pole elus haige olnud. Ainult 1987, aga see oli sõjaväes.',
+  'd1.peeter.followUps.2.answer': 'Minul? Ma pole elus haige olnud. Ainult 1977, aga see oli sõjaväes.',
   'd1.helju.followUps.0.question': 'Kes need ülikonnas mehed olid?',
   'd1.helju.followUps.0.answer': 'Oi, mina ei tea midagi! Aga Leida apteegist ütles, et neil oli roosa logoga auto. Ja Leida õde ütles, et… *kakskümmend minutit hiljem* …ja nii see kass sinna katusele jäigi.',
   'd1.helju.followUps.1.question': 'Kas raamatukogus on praegu palju haigeid?',

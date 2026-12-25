@@ -43,6 +43,14 @@ const BEFORE_LETTER: Partial<Record<FillerKind, FillerKind>> = { jarg: 'edasi', 
 export const FILLER_VARIANTS = { haige: 8, context: 10, maieta: 6, edasi: 6, jarg: 6, ask: 5, pole: 9, fever: 4, normal: 2, kinnita: 5, keeldu: 3 };
 /** Need `vaba.edasi` jutud, kus Maie vaatas patsiendi enne arsti juurde saatmist ise üle (teiste jaoks polnud tal aega). */
 const EXAMINED_BY_MAIE: ReadonlySet<number> = new Set([0, 1, 2, 5]);
+/** Selles `vaba.edasi` jutus Maie ainult vaatas ega öelnud midagi: tema nõu kohta ei saa küsida. */
+const MAIE_SILENT = 5;
+/** Need `vaba.haige` jutud ütlevad ise, millal haigus algas: seda enam ei küsita. */
+const SAYS_WHEN: ReadonlySet<number> = new Set([0, 1, 4]);
+/** Nende tööde puhul (`vaba.haige.context`) ei küsita, kas kodust saaks tööd teha: kassapidaja, bussijuht, lasteaed, juuksur, kokk. */
+const ON_SITE_JOB: ReadonlySet<number> = new Set([0, 1, 4, 5, 6]);
+/** Naabri juubel (`vaba.pole`) kestab kaks päeva ja vaja on ka kolmandat: rohkem ta ei küsi. */
+const PARTY = 6;
 type Relation = 'mees' | 'naine' | 'ema' | 'isa' | 'vend' | 'ode';
 const SHIRTS = ['#4f7cac', '#7b5ea7', '#3d6b4f', '#b5495b', '#c97b3d', '#5d737e', '#8e5572', '#2f5d8a', '#6b6b6b', '#a0522d'];
 
@@ -140,14 +148,15 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
   const illness = pick('illness', FILLER_VARIANTS.haige);
 
   if (kind === 'haige') {
+    const context = pick('context', mode === 'maieta' ? FILLER_VARIANTS.maieta : FILLER_VARIANTS.context);
     return {
       ...base,
-      lines: [{ text: t(`vaba.haige.line.${illness}` as TKey) }, { text: mode === 'maieta' ? t(`vaba.maieta.${pick('context', FILLER_VARIANTS.maieta)}` as TKey) : t(`vaba.haige.context.${pick('context', FILLER_VARIANTS.context)}` as TKey) }],
+      lines: [{ text: t(`vaba.haige.line.${illness}` as TKey) }, { text: mode === 'maieta' ? t(`vaba.maieta.${context}` as TKey) : t(`vaba.haige.context.${context}` as TKey) }],
       documents: [id, sickNote(name, t(`vaba.haige.reason.${illness}` as TKey), 3 + pick('days', 5), start)],
       exam: exam(true),
       correct: ['kinnita'],
       diagnosis: 'viirus',
-      followUps: followUps('haige', [[[0, 5, 6], 'abi'], [[1, 3, 7], 'tühi'], [[2, 4, 8], 'halb', { listSize: -3 }]], pick),
+      followUps: followUps('haige', [[SAYS_WHEN.has(illness) ? [5, 6] : [0, 5, 6], 'abi'], [[1, 3, 7], 'tühi'], [mode !== 'maieta' && ON_SITE_JOB.has(context) ? [2, 8] : [2, 4, 8], 'halb', { listSize: -3 }]], pick),
       wrongReason: t('vaba.haige.wrong'),
       // Samal päeval abi saanud haige räägib sellest teistele (nagu kaugelt lahendatud kiri).
       onCorrect: { listSize: 1 },
@@ -183,7 +192,7 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
       exam: exam(true),
       correct: ['kinnita'],
       diagnosis: 'viirus',
-      followUps: followUps('edasi', [[[0, 3], 'abi'], [[1, 4], 'abi'], [[2, 5], 'halb', { burnout: 2 }]], pick),
+      followUps: followUps('edasi', [[v === MAIE_SILENT || !EXAMINED_BY_MAIE.has(v) ? [3] : [0, 3], 'abi'], [[1, 4], 'abi'], [!EXAMINED_BY_MAIE.has(v) ? [6] : v === MAIE_SILENT ? [2] : [2, 5], 'halb', { burnout: 2 }]], pick),
       wrongReason: t('vaba.edasi.wrong'),
       onCorrect: { listSize: 1 },
       onWrong: { listSize: -5 },
@@ -223,7 +232,8 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
     };
   }
   if (kind === 'teise') {
-    const relations: Relation[] = [sex === 'N' ? 'mees' : 'naine', 'ema', 'isa', 'vend', 'ode'];
+    // Keskealise patsiendi vanemad on juba pensionil ega vaja töövõimetuslehte.
+    const relations: Relation[] = [sex === 'N' ? 'mees' : 'naine', ...(look.age === 'noor' ? (['ema', 'isa'] as const) : []), 'vend', 'ode'];
     const rel = relations[pick('relation', relations.length)];
     const relSex: Sex = ['mees', 'isa', 'vend'].includes(rel) ? 'M' : 'N';
     const others = FILLER_NAMES[relSex].filter((n) => n !== first);
@@ -249,7 +259,7 @@ export function fillerCase(day: DayContent, key: string, back?: { echo: Echo; wh
   return {
     ...base,
     lines: [{ text: t(`vaba.pole.line.${v}` as TKey) }],
-    documents: [id, sickNote(name, reason, 5 + pick('days', 6), start)],
+    documents: [id, sickNote(name, reason, v === PARTY ? 3 : 5 + pick('days', 6), start)],
     exam: exam(false),
     correct: ['keeldu'],
     refusal: ['terve'],

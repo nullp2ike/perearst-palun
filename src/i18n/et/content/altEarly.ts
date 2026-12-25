@@ -72,7 +72,7 @@ export const altEarly = {
 
   'a6.evelin.wants': 'töövõimetusleht',
   'a6.evelin.lines.0.text': 'Tere. Mul on vaja lehte. Kolm päeva. Köha on kohutav.',
-  'a6.evelin.lines.1.text': '…Noh, köha pole ja palavikku pole. Aga kooli laadale on vaja kolmsada piparkooki ja need ise ei küpse.',
+  'a6.evelin.lines.1.text': '…Noh, köha pole ja palavikku pole. Aga jõululaadale on vaja kolmsada piparkooki ja need ise ei küpse.',
   'a6.evelin.lines.1.factLabel': 'Patsient: „köha pole, palavikku pole"',
   'a6.evelin.documents.1.reason': 'Tugev köha',
   'a6.evelin.exam.kraadiklaas.result': '36,7 °C',
@@ -80,7 +80,7 @@ export const altEarly = {
   'a6.evelin.exam.spaatel.result': 'kurk normaalne',
   'a6.evelin.discrepancies.0.question': 'Taotlusel on tugev köha, aga te ütlesite just, et köha pole.',
   'a6.evelin.discrepancies.0.answer': 'Kolmsada piparkooki, doktor. Selle peale hakkab igaüks köhima.',
-  'a6.evelin.followUps.0.question': 'Kas te olete viimastel päevadel köhinud?',
+  'a6.evelin.followUps.0.question': 'Kas te siis üldse ei köhi?',
   'a6.evelin.followUps.0.answer': 'Ainult jahu sisse.',
   'a6.evelin.followUps.1.question': 'Miks just kolm päeva?',
   'a6.evelin.followUps.1.answer': 'Üks päev tainas, üks päev küpsetamine, üks päev glasuur. Kaunistan öösiti.',

@@ -292,7 +292,7 @@ export const day11: DayContent = {
       name: 'Aime Sinijärv',
       look: { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'luhike', shirt: '#7b6d8d', glasses: true },
       wants: t('d11.aime.wants'),
-      remote: { text: t('d11.aime.remote') },
+      remote: { text: t('d11.aime.remote'), reply: { kinnita: t('d11.aime.remoteReply'), keeldu: t('d11.aime.reply.keeldu') } },
       lines: [{ text: t('d11.aime.lines.0.text') }, { text: t('d11.aime.lines.1.text') }],
       documents: [rxRenewal('Aime Sinijärv', t('d11.aime.drug'))],
       digilugu: [

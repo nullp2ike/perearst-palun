@@ -158,9 +158,13 @@ function examples(prefixes, candidates, when) {
 const day = (f, n) => f.DAYS[n];
 const fillers = [], back = [], mail = [], nurse = [];
 K.DAYS.forEach((dd, d) => {
-  const modes = ['koik', 'maie', 'maieta'];
-  for (let i = 0; i < 24; i++) { const key = K.same.fillerKey(modes[i % 3], `naide.${i}`); fillers.push({ day: dd, make: (f) => f.same.fillerCase(day(f, d), key) }); }
-  if (d > 5) for (const mood of ['aitas', 'keeldus', 'eksis', 'lihtne']) for (let i = 0; i < 2; i++) { const at = d - 4 - i, p = day(K, at)?.patients.findIndex(K.echo.canReturn) ?? -1; if (p >= 0) back.push({ day: dd, make: (f) => { const who = day(f, at).patients[p]; return f.same.fillerCase(day(f, d), `kaja.${i}`, { echo: { mood, caseId: who.id }, who }); } }); }
+  // As in the game: before the nurse starts her own appointments, she sends everyone in.
+  const modes = dd.day < K.nurse.NURSE_FROM_DAY ? ['koik'] : ['maie', 'maieta'];
+  for (let i = 0; i < 24; i++) { const key = K.same.fillerKey(modes[i % modes.length], `naide.${i}`); fillers.push({ day: dd, make: (f) => f.same.fillerCase(day(f, d), key) }); }
+  if (d > 5) [d - 4, d - 5].forEach((at, i) => day(K, at)?.patients.forEach((p, n) => {
+    // A mood fits only a patient the doctor could have treated that way: refused rightly or by mistake, helped, or let off easily.
+    if (K.echo.canReturn(p)) for (const mood of p.correct.includes('keeldu') ? ['keeldus', 'lihtne'] : ['aitas', 'eksis']) back.push({ day: dd, make: (f) => { const who = day(f, at).patients[n]; return f.same.fillerCase(day(f, d), `kaja.${i}`, { echo: { mood, caseId: who.id }, who }); } });
+  }));
   for (let seed = 1; seed <= 12; seed++) {
     K.mail.dailyMessages(dd, seed).forEach((_, i) => mail.push({ day: dd, make: (f) => f.mail.dailyMessages(day(f, d), seed)[i] }));
     if (K.nurse.hasNurseNote(dd.day, seed)) nurse.push({ day: dd, make: (f) => f.nurse.nurseNote(day(f, d), seed) });

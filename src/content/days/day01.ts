@@ -170,7 +170,7 @@ export const day01: DayContent = {
       ],
       documents: [
         idCard({ name: 'Helju Rebane', sex: 'N', born: '1961-10-09', expires: '23.01.2028', photo: { sex: 'N', age: 'vana', skin: SKIN.hele, hair: HAIR.hall, hairStyle: 'nutt', shirt: '#b5495b', glasses: true } }),
-        sickNote('Helju Rebane', t('d1.helju.documents.1.reason'), 5),
+        sickNote('Helju Rebane', t('d1.helju.documents.1.reason'), 4),
       ],
       correct: ['kinnita'],
       followUps: [

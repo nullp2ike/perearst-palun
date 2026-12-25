@@ -23,7 +23,7 @@ export const en: Record<keyof typeof source, string> = {
   'elmar.d19.persuade.2.reply': 'Hm. Never looked at it that way. All right, if it’s meant for me, go ahead.',
   'elmar.d19.wrongReason': 'Diabetes and metformin are in the health record: the prescription renewal was allowed.',
   'elmar.d19.reply.kinnita': 'Thank you. I’ll make the bus. The dog’s waiting.',
-  'elmar.d19.reply.keeldu': 'No? Then I’ll come back. On the bus. Twenty minutes.',
+  'elmar.d19.reply.keeldu': 'No? Then I’ll come back. On the bus. And I’ll have twenty minutes again.',
   'elmar.d24.maie': 'Elmar Vahtra, the gentleman who always has a bus to catch. A neighbour drove him in. He didn’t say a word about the bus.',
   'elmar.d24.wants': 'cough medicine',
   'elmar.d24.lines.0': 'Hello… I had flu last week. It passed, but yesterday the fever came back and I can’t breathe.',

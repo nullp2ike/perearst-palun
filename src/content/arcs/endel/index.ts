@@ -173,7 +173,7 @@ export const endel: Arc = {
         { kind: 'retsept', title: t('endel.d28.documents.1.title'), fields: [{ label: t('endel.d28.documents.1.fields.0.label'), value: t('endel.d28.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('endel.d28.documents.1.fields.1.label'), value: t('endel.d28.documents.1.fields.1.value'), fact: 'retsept.ravim' }, { label: t('endel.d28.documents.1.fields.2.label'), value: t('endel.d28.documents.1.fields.2.value') }, { label: t('endel.d28.documents.1.fields.3.label'), value: t('endel.d28.documents.1.fields.3.value') }] },
       ],
       digilugu: [
-        { date: '2026-12-20', text: t('endel.d28.digilugu.0.text'), fact: 'dl.buprenorfiin' },
+        { date: '2026-12-22', text: t('endel.d28.digilugu.0.text'), fact: 'dl.buprenorfiin' },
         { date: '2027-01-18', text: t('endel.d28.digilugu.1.text') },
       ],
       exam: {

@@ -43,7 +43,7 @@ export const d21: Record<keyof typeof source, string> = {
   'd21.ilse.reply.kinnita': 'Thank you. I’ll go home and tell my daughter she can call every two hours now.',
   'd21.ilse.reply.keeldu': 'But I am old… Do I have to be older?',
   'd21.margus.wants': 'antiviral medicine',
-  'd21.margus.lines.0.text': 'Hi. Flu, everything aches. The pharmacy’s out of oseltamivir, but maybe you’ve got a prescription.',
+  'd21.margus.lines.0.text': 'Hi. Flu, everything aches. The pharmacy’s out of oseltamivir, but with a prescription they might find some.',
   'd21.margus.lines.1.text': 'MegaApp says I’m entitled to it. I asked why. That’s a Premium answer.',
   'd21.margus.documents.1.fields.0.label': 'Patient',
   'd21.margus.documents.1.fields.0.value': 'Margus Põld',

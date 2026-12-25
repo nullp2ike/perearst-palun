@@ -1,6 +1,6 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
-import { idCard, megaNote, sickNote } from '../../helpers';
+import { idCard, megaNote, sickNote, startField } from '../../helpers';
 import type { Document, Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
@@ -19,7 +19,7 @@ const APTEEK_MEMO = megaNote(t('jaanus.d4_b.doc3_title'), [
 ], 'apteek');
 
 /** Hoolduslehe taotlus: Jaanus põetab ema, ise on ta terve. */
-const careNote = (reason: string, days: number): Document => ({
+const careNote = (reason: string, days: number, from?: string): Document => ({
   kind: 'avaldus',
   title: t('jaanus.care.title'),
   fields: [
@@ -27,6 +27,7 @@ const careNote = (reason: string, days: number): Document => ({
     { label: t('jaanus.care.sick'), value: t('jaanus.care.sickValue'), fact: 'avaldus.poetatav' },
     { label: t('jaanus.care.reason'), value: reason, fact: 'avaldus.pohjus' },
     { label: t('jaanus.care.days'), value: String(days), fact: 'avaldus.paevi' },
+    ...(from ? [startField(from)] : []),
   ],
 });
 
@@ -94,7 +95,7 @@ export const jaanus: Arc = {
       ],
       documents: [
         idCard({ name: 'Jaanus Põder', sex: 'M', born: '1986-07-23', expires: '14.03.2028', photo: JAANUS_PHOTO }),
-        sickNote('Jaanus Põder', t('jaanus.d4_a.doc2_reason'), 7),
+        sickNote('Jaanus Põder', t('jaanus.d4_a.doc2_reason'), 3, [startField('19.12.2026')]),
         APTEEK_MEMO,
       ],
       digilugu: [{ date: '2026-12-14', text: t('jaanus.d4_a.dl1'), fact: 'dl.jaanus' }],
@@ -172,7 +173,7 @@ export const jaanus: Arc = {
       ],
       documents: [
         idCard({ name: 'Jaanus Põder', sex: 'M', born: '1986-07-23', expires: '14.03.2028', photo: JAANUS_PHOTO }),
-        careNote(t('jaanus.d6.documents.1.reason'), 7),
+        careNote(t('jaanus.d6.documents.1.reason'), 7, '22.12.2026'),
       ],
       digilugu: [
         { date: '2026-12-14', text: t('jaanus.d6.digilugu.0.text'), fact: 'dl.jaanus' },

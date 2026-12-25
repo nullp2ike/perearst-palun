@@ -39,7 +39,7 @@ export const d9: Record<keyof typeof source, string> = {
   'd9.salme.followUps.2.question': 'Any problems with your vision?',
   'd9.salme.followUps.2.answer': 'I see perfectly. I even saw Maie let two people in ahead of me.',
   'd9.salme.wrongReason': 'Blood pressure 174/104 without symptoms is not a crisis — the ambulance was called for nothing. The right decision was to continue her treatment.',
-  'd9.salme.reply.keeldu': 'No ambulance? …Very well. I’ll take my pill and come back tomorrow. Maie, book me in!',
+  'd9.salme.reply.keeldu': 'No ambulance? …Very well. I’ll get a new pack of blood pressure pills from the pharmacy and come back tomorrow to show you the numbers. Maie, book me in!',
   'd9.andres.wants': 'sick note',
   'd9.andres.lines.0.text': 'Hello. I’m tired. The holidays didn’t help, coffee doesn’t help, nothing helps.',
   'd9.andres.lines.1.text': 'Maybe it’s my age. Give me a few days off, it’ll pass.',

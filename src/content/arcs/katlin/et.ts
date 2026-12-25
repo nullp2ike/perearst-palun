@@ -36,7 +36,7 @@ export const et = {
   'katlin.d5_haige.followUps.0.question': 'Kust ma tean, et te seekord ei valeta?',
   'katlin.d5_haige.followUps.0.answer': 'Ei teagi. Emme ütles täpselt sama. Ülemus ka. Ma lihtsalt lootsin, et vähemalt arst mõõdab, enne kui otsustab.',
   'katlin.d5_haige.followUps.1.question': 'Millal külmavärinad algasid?',
-  'katlin.d5_haige.followUps.1.answer': 'Eile õhtul. Panin kaks tekki peale ja ikka lõdisesin. Hommikul ei saanud kohvitassi käes hoida.',
+  'katlin.d5_haige.followUps.1.answer': 'Eile õhtul, kontserdi asemel. Panin kaks tekki peale ja ikka lõdisesin. Hommikul ei saanud kohvitassi käes hoida.',
   'katlin.d5_haige.followUps.2.question': 'Kas tööl või kodus on keegi haige?',
   'katlin.d5_haige.followUps.2.answer': 'Kolleeg köhis terve nädala mu kõrval. Ütles, et see on allergia. Detsembris.',
   'katlin.d5_jalle.wants': 'töövõimetusleht',

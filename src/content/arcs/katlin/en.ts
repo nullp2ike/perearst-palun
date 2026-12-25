@@ -37,7 +37,7 @@ export const en: Record<keyof typeof source, string> = {
   'katlin.d5_haige.followUps.0.question': 'How do I know you’re not lying this time?',
   'katlin.d5_haige.followUps.0.answer': 'You don’t. My mum said exactly the same. So did my boss. I just hoped that at least a doctor would check before deciding.',
   'katlin.d5_haige.followUps.1.question': 'When did the chills start?',
-  'katlin.d5_haige.followUps.1.answer': 'Last night. I had two duvets on and I was still shivering. This morning I couldn’t hold my coffee cup.',
+  'katlin.d5_haige.followUps.1.answer': 'Last night, instead of the concert. I had two duvets on and I was still shivering. This morning I couldn’t hold my coffee cup.',
   'katlin.d5_haige.followUps.2.question': 'Is anyone at work or at home ill?',
   'katlin.d5_haige.followUps.2.answer': 'A colleague next to me coughed all week. Said it was an allergy. In December.',
   'katlin.d5_jalle.wants': 'sick note',

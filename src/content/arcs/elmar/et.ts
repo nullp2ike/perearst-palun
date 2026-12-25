@@ -44,7 +44,7 @@ export const et = {
   'elmar.d24.reply.kinnita': 'Aitäh. Lähen koju, koer ootab. *köhib kaua*',
   'elmar.d24.reply.keeldu': 'Mitte midagi? Siis ma lähen. Hingan kuidagi.',
   'elmar.note_vaktsineeritud': 'Elmar Vahtra jättis telefoni sõnumi: „Öelge doktorile, et ma lasin selle süsti ära teha. Buss läks ära, aga järgmine tuli."',
-  'elmar.fate.vaktsineeritud': 'Elmar Vahtra ei jäänud talvel haigeks. Ta jalutab koeraga iga päev kaks ringi ja saadab nüüd bussipeatuses teisi vaktsineerima: „Need doosid on teie jaoks."',
+  'elmar.fate.vaktsineeritud': 'Elmar Vahtra ei jäänud talvel haigeks. Ta jalutab koeraga iga päev kaks ringi ja saadab bussipeatuses teisigi end vaktsineerima: „Need doosid on teie jaoks."',
   'elmar.fate.ravita': 'Elmar läks koju ja kukkus kaks päeva hiljem köögis kokku. Naaber kutsus kiirabi. Ta jäi ellu, aga koer elab nüüd naabri juures.',
   'elmar.fate.solvunud': 'Elmar ei tulnud enam sinu juurde. Ta ütles, et kui teda hirmutama hakatakse, elab ta pigem üldse arstita.',
   'elmar.fate.haiglas': 'Elmar oli kopsupõletikuga kaks nädalat haiglas ja naaber hoidis koera. Sügisel tuli Elmar esimesena vaktsiini järele: „Ma ei taha enam kelleltki voodikohta ära võtta."',

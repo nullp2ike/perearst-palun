@@ -186,7 +186,7 @@ export const MID: Record<number, PatientCase[]> = {
             { label: t('a15.silvia.documents.1.fields.0.label'), value: 'Silvia Haavik' },
             { label: t('a15.silvia.documents.1.fields.1.label'), value: makeIdCode('N', '1948-02-08', 271), fact: 'avaldus.kood' },
             { label: t('a15.silvia.documents.1.fields.2.label'), value: t('a15.silvia.documents.1.fields.2.value'), fact: 'avaldus.allkiri' },
-            { label: t('a15.silvia.documents.1.fields.3.label'), value: '06.01.2027' },
+            { label: t('a15.silvia.documents.1.fields.3.label'), value: '27.12.2026' },
             { label: t('a15.silvia.documents.1.fields.4.label'), value: t('a15.silvia.documents.1.fields.4.value') },
           ],
         },

@@ -73,7 +73,7 @@ export const altEarly: Record<keyof typeof source, string> = {
 
   'a6.evelin.wants': 'sick note',
   'a6.evelin.lines.0.text': 'Hello. I need a sick note. Three days. The cough is terrible.',
-  'a6.evelin.lines.1.text': '…Well, no cough and no fever. But the school fair needs three hundred gingerbread biscuits and they won’t bake themselves.',
+  'a6.evelin.lines.1.text': '…Well, no cough and no fever. But the Christmas fair needs three hundred gingerbread biscuits and they won’t bake themselves.',
   'a6.evelin.lines.1.factLabel': 'Patient: “no cough, no fever”',
   'a6.evelin.documents.1.reason': 'Severe cough',
   'a6.evelin.exam.kraadiklaas.result': '36.7 °C',
@@ -81,7 +81,7 @@ export const altEarly: Record<keyof typeof source, string> = {
   'a6.evelin.exam.spaatel.result': 'throat normal',
   'a6.evelin.discrepancies.0.question': 'The request says severe cough, but you just told me you don’t have one.',
   'a6.evelin.discrepancies.0.answer': 'Three hundred gingerbread biscuits, doctor. Anyone would start coughing at that.',
-  'a6.evelin.followUps.0.question': 'Have you been coughing these last few days?',
+  'a6.evelin.followUps.0.question': 'So you’re not coughing at all?',
   'a6.evelin.followUps.0.answer': 'Only into the flour.',
   'a6.evelin.followUps.1.question': 'Why three days exactly?',
   'a6.evelin.followUps.1.answer': 'One day for the dough, one for the baking, one for the icing. I decorate at night.',

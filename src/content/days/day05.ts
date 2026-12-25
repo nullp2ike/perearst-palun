@@ -169,7 +169,7 @@ export const day05: DayContent = {
         { text: t('d5.ants.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Ants Mägi', sex: 'M', born: '1961-02-27', expires: '14.06.2027', photo: { ...ANTS, pale: false } }),
+        idCard({ name: 'Ants Mägi', sex: 'M', born: '1966-02-27', expires: '14.06.2027', photo: { ...ANTS, pale: false } }),
         rxRenewal('Ants Mägi', t('d5.ants.documents.1.drug')),
       ],
       uninsuredSince: '2026-09-01',

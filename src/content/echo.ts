@@ -26,16 +26,14 @@ export function parseEcho(id: string): { base: string; echo?: Echo } {
   return m ? { base: m[1], echo: { mood: m[2] as Mood, caseId: m[3] } } : { base: id };
 }
 
-/** „Tere!“ jääb kirja algusesse, muidu tuleks see alles teise lausena. */
-const greeting = (text: string, intro: string): string => {
-  const hello = /^(?:Tere(?: päevast)?(?:, doktor)?|(?:Hello|Good afternoon)(?:, doctor)?)[.!] /.exec(text)?.[0] ?? '';
-  return `${hello}${intro} ${text.slice(hello.length)}`;
-};
+/** Tervitus kirja alguses („Tere, doktor! “). */
+const GREETING = /^(?:Tere(?: päevast)?(?:, doktor)?|(?:Hello|Good afternoon)(?:, doctor)?)[.!] /;
+export const greetingOf = (text: string): string => GREETING.exec(text)?.[0] ?? '';
 
 /** Kirjutaja on kuulnud arstist mängija varasemalt patsiendilt. */
 export function toldBy(c: PatientCase, e: Echo, who: PatientCase, variant: number): PatientCase {
   const intro = t(`kaja.jutt.${e.mood}.${variant % ECHO_VARIANTS.jutt}` as TKey, { name: who.name });
-  // Kiri algab tervitusega: jutt tuttavast tuleb selle järel (vt `greeting`).
-  const text = greeting(c.remote!.text, intro);
-  return { ...c, id: c.id + echoSuffix(e), remote: { ...c.remote!, text }, lines: c.lines.length ? [{ text }, ...c.lines.slice(1)] : [] };
+  // „Tere!“ jääb kirja algusesse, muidu tuleks see alles teise lausena. Kohale tulles ta sellest enam ei räägi.
+  const hello = greetingOf(c.remote!.text);
+  return { ...c, id: c.id + echoSuffix(e), remote: { ...c.remote!, text: `${hello}${intro} ${c.remote!.text.slice(hello.length)}` } };
 }

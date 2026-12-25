@@ -310,7 +310,7 @@ export const day27: DayContent = {
       name: 'Joosep Paas',
       look: JOOSEP,
       wants: t('d27.joosep.wants'),
-      remote: { text: t('d27.joosep.remote'), correct: ['vastuvott', 'saatekiri'], wrongReason: t('d27.joosep.remoteWrong') },
+      remote: { text: t('d27.joosep.remote'), correct: ['vastuvott', 'saatekiri'], wrongReason: t('d27.joosep.remoteWrong'), reply: { saatekiri: t('d27.joosep.remoteReferred'), kinnita: t('d27.joosep.reply.kinnita'), keeldu: t('d27.joosep.reply.keeldu') } },
       lines: [
         { text: t('d27.joosep.lines.0.text') },
         { text: t('d27.joosep.lines.1.text') },

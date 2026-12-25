@@ -9,7 +9,7 @@ export const dilemmas: Record<keyof typeof source, string> = {
   'valik.uksaeg.0.reply': '“All right. I’ll tell the father Friday.” Silence. “He said thank you. That was the worst part.”',
   'valik.uksaeg.0.later': 'The old lady phoned to say thank you. She simply wasn’t eating: since her husband died she hasn’t felt like cooking for one. The young father fell asleep on the bus and rode the route three times.',
   'valik.uksaeg.1.label': 'The young father',
-  'valik.uksaeg.1.reply': '“All right. I’ll tell the lady Friday.” Silence. “She said never mind, she’s waited for worse things.”',
+  'valik.uksaeg.1.reply': '“All right. I’ll tell the lady Friday.” Silence. “She said never mind, she’s waited longer than that before.”',
   'valik.uksaeg.1.later': 'The young father sent a photo: asleep, with the baby on his chest. The old lady fell in her kitchen. Nothing’s broken, but she no longer dares go to the shop alone.',
   'valik.uksaeg.2.label': 'Both, I’ll stay late',
   'valik.uksaeg.2.reply': '“Both.” Maie sighs. “Dr Kuusk always did that too. And look who works here now.”',

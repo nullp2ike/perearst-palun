@@ -230,10 +230,10 @@ export const d20 = {
   'd20.rules.2': 'Punane nahk: laienev rõngas pärast puugihammustust või kuum, valus ja selge piiriga laik koos palavikuga → antibiootikum kohe, vereproovi pole vaja: KINNITA. Kui patsient on segaduses või vererõhk on madal, võib see olla veremürgitus → KIIRABI.',
   'd20.heiti.remote': 'Tere! Paremal roiete peal on riba ville, valusad, nagu oleksin nõgestes püherdanud. Tulid pühapäeval pärast sauna ja algul süüdistasin uut vihta. Vahepeal luges naine välja, et see on vöötohatis. Palun viirusevastast rohtu. Heiti Kopli',
   'd20.heiti.lines.0.text': 'Tere. Kirjutasin villide pärast, aga vastust ei tulnud.',
-  'd20.heiti.lines.1.text': 'Tulid pühapäeval pärast sauna, paremale poole roiete peale. Kas seda viirusevastast rohtu ikka saab?',
+  'd20.heiti.lines.1.text': 'Tulid juba üle nädala tagasi pärast sauna, paremale poole roiete peale. Kas seda viirusevastast rohtu ikka saab?',
   'd20.heiti.photo.place': 'paremal roiete kohal',
   'd20.heiti.photo.shape': 'villide riba, osa juba koorikuga',
-  'd20.heiti.wrongReason': 'Villid tulid pühapäeval, seega on 72 tundi ammu möödas: viirusevastane ravim siis tavaliselt enam ei aita → KEELDU. Valu vastu aitab valuvaigisti.',
+  'd20.heiti.wrongReason': 'Villid tulid 10. jaanuaril, seega on 72 tundi ammu möödas: viirusevastane ravim siis tavaliselt enam ei aita → KEELDU. Valu vastu aitab valuvaigisti.',
   'd20.heiti.reply.keeldu': 'Hiljaks jäin? Selge. Saunavihalt palun siis vabandust.',
   'd20.heiti.reply.kinnita': 'Aitäh! Viht pääses seekord puhtalt.',
 };

@@ -286,7 +286,7 @@ export const day19: DayContent = {
       name: 'Kaspar Toom',
       look: KASPAR,
       wants: t('d19.kaspar.wants'),
-      remote: { text: t('d19.kaspar.remote'), correct: ['vastuvott'], wrongReason: t('d19.kaspar.remoteWrong') },
+      remote: { text: t('d19.kaspar.remote'), correct: ['vastuvott'], wrongReason: t('d19.kaspar.remoteWrong'), reply: { kinnita: t('d19.kaspar.reply.kinnita'), keeldu: t('d19.kaspar.remoteRefused') } },
       lines: [
         { text: t('d19.kaspar.lines.0') },
         { text: t('d19.kaspar.lines.1') },

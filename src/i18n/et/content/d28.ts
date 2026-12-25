@@ -167,7 +167,7 @@ export const d28 = {
   'd28.calls.0.text': 'Ma kirjutan reedeks teist lugu: kõik, mis jaanuaris juhtus. Võltsitud avaldused, äpi retseptid, gripiplaan. Kas ma tohin tsiteerida sinu tõendeid, ilma sinu nimeta?',
   'd28.calls.0.options.0.label': 'Tsiteeri, aga ilma minu nimeta.',
   'd28.calls.0.options.0.reply': 'Aitäh. See ilmub reede hommikul. Riigikogu liikmed loevad hommikul lehte. Vähemalt pealkirju.',
-  'd28.calls.0.options.1.label': 'Oota avaliku istungini. Ma ei taha, et nad ütleksid, et me kasutame meediat ära.',
+  'd28.calls.0.options.1.label': 'Oota avaliku istungini. Ma ei taha, et MegaKliinik saaks öelda, et me kasutame meediat ära.',
   'd28.calls.0.options.1.reply': 'Saan aru. Ma ootan. Aga pärast avalikku istungit kirjutan ma kõigest.',
   'd28.calls.0.ignore.note': 'Kertu helistas. Sõnum: „Kirjutan reedeks teist lugu. Helista."',
   'd28.resistance.apteekrid.label': 'Saada apteekritele nimekiri: „Ära väljasta, isegi kui äpp soovitab"',

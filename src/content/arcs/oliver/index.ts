@@ -1,6 +1,6 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
-import { idCard, photoOf, sickNote } from '../../helpers';
+import { idCard, photoOf, sickNote, startField } from '../../helpers';
 import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
@@ -27,7 +27,7 @@ export const oliver: Arc = {
       ],
       documents: [
         idCard({ name: 'Oliver Raudsepp', sex: 'M', born: '2007-04-03', expires: '03.04.2030', photo: { sex: 'M', age: 'teismeline', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'salk', shirt: '#5a3f8a' } }),
-        sickNote('Oliver Raudsepp', t('oliver.d2.doc2_reason'), 1),
+        sickNote('Oliver Raudsepp', t('oliver.d2.doc2_reason'), 1, [startField('16.12.2026')]),
       ],
       digilugu: [{ date: '2026-09-01', text: t('oliver.d2.dl1') }],
       discrepancies: [
