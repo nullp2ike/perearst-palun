@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patient dialogs</title>
+<meta name="claude:search" content="A proofreading tool for the game Mis mureks? (What’s the Trouble?). It shows every visit, letter and phone call as one whole conversation, in the order the player meets it, in Estonian or English: speech bubbles, papers, questions and answers, and the reply to each decision. The reader ticks dialogs off, flags lines and writes notes. Also: dialogue review, script review.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#dde7df,#141c18);--card:light-dark(#fffdf8,#202b25);--ink:light-dark(#24231f,#efeadd);--soft:light-dark(#575e57,#aab6ac);
+--rule:light-dark(#e0ded2,#38463f);--desk:light-dark(#3f6350,#26392f);--desk2:light-dark(#345342,#1d2d25);--on:#fff;
+--red:light-dark(#b93628,#ff9184);--tint:light-dark(#fbe6e1,#46261f);--yel:light-dark(#fdf0c9,#453a19);--good:light-dark(#2f6b49,#8fd0a8);
+--doc:light-dark(#cfe3d5,#2c4738);--maie:light-dark(#e9e0f2,#3a3148);--field:light-dark(#fff,#17201b);--en:light-dark(#34516e,#b9d0e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid light-dark(#1f6feb,#8ab8ff);outline-offset:2px}
+[hidden]{display:none!important}
+.top{background:var(--desk);color:var(--on);padding:22px max(16px,calc((100vw - 1240px)/2)) 16px}
+.top h1{margin:0;font-size:clamp(30px,5vw,42px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.line{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.top .line+.line{margin-top:14px}
+.head{justify-content:space-between}
+#progress{margin:0;font-weight:600}
+.seg{display:flex;background:var(--desk2);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--on);min-height:44px;padding:0 14px;border-radius:8px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed=true]{background:light-dark(#fffdf8,#cfe0d3);color:#24231f}
+#state{margin:0;padding:12px max(16px,calc((100vw - 1240px)/2));background:var(--yel)}
+.wrap{max-width:1272px;margin:0 auto;padding:18px 16px 110px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+#side{background:var(--card);border-radius:14px;padding:10px}
+#side .line{gap:8px;flex-wrap:nowrap}
+#q,#sort{width:100%;min-height:46px;border:1px solid var(--rule);border-radius:10px;background:var(--field);padding:0 12px}
+#sort{margin-top:8px}
+#list{margin-top:8px;max-height:60vh;overflow-y:auto}
+#list h2{font-size:14px;margin:12px 10px 4px;color:var(--soft);font-weight:600}
+#list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;width:100%;border:0;background:none;text-align:left;padding:7px 10px;border-radius:8px;line-height:1.35}
+#list button:not([aria-current]):hover{background:var(--bg)}
+#list small{font-size:13px;color:var(--soft);grid-column:1/-1}
+#list [aria-current]{background:light-dark(#3f6350,#cfe0d3);color:light-dark(#fff,#1b1a17)}#list [aria-current] *{color:inherit}
+#list i{font-style:normal;font-size:13px;font-weight:600;align-self:center;white-space:nowrap}
+.read i{color:var(--good)}.flagged i{color:var(--red)}
+#pick{width:100%;border:0;background:var(--card);border-radius:14px;min-height:50px;font-weight:600;padding:0 16px;display:flex;justify-content:space-between;align-items:center}
+#pick::after{content:"";border:6px solid transparent;border-top-color:currentColor;margin-top:6px}
+@media(max-width:999px){#side:not(.open){display:none}}
+.talk{background:var(--card);border-radius:14px;overflow:clip}
+.who{background:light-dark(#efe7d6,#2a362f);display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;padding:16px 18px 0;align-items:end}
+.who svg{display:block;width:116px;height:auto}
+.who>div{padding-bottom:16px}
+.who h2{margin:0;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.who p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.who .txt{min-height:32px;padding:0}
+.who.noart{grid-template-columns:minmax(0,1fr)}
+.who p b{color:var(--ink);font-weight:600}
+.body{padding:4px 18px 22px;max-width:820px}
+.body h3{font-size:15px;font-weight:600;color:var(--soft);margin:26px 0 8px}
+.body h3 button{font-weight:600}
+.b{border-radius:14px;background:light-dark(#f3efe4,#2a362f);padding:4px 4px 4px 14px;margin:8px 0;width:fit-content;max-width:88%;border-bottom-left-radius:4px}
+.b.doctor{background:var(--doc);margin-left:auto;border-radius:14px;border-bottom-right-radius:4px}
+.b.maie{background:var(--maie)}
+.b.side{background:none;border:1px dashed var(--rule)}
+.b>small{display:block;font-size:13px;font-weight:600;color:var(--soft);padding-top:5px}
+.t{display:grid;grid-template-columns:minmax(0,1fr) 44px;border-radius:10px;align-items:start}
+.t p{margin:0;padding:8px 0;white-space:pre-line;overflow-wrap:break-word}
+.t p.plain{padding-right:14px}
+.t.en p{color:var(--en)}
+.t.on{background:var(--tint);margin-left:-8px;padding-left:8px}
+.t .why{grid-column:1/-1;padding:0 12px 8px 0;font-size:14px;line-height:1.4;color:var(--soft)}
+.t .why b{background:var(--yel);color:var(--ink);border-radius:5px;padding:0 5px;font-weight:600}
+.mean{font-style:italic}
+.flag{border:0;background:none;width:44px;min-height:40px;padding:0;color:var(--soft);display:grid;place-items:center}
+.flag svg{width:19px;height:19px;opacity:.55}
+@media(hover:hover){.flag:hover svg{opacity:1;color:var(--ink)}}
+.flag[aria-pressed=true]{color:var(--red)}.flag[aria-pressed=true] svg{opacity:1;fill:currentColor}
+.flag:disabled{opacity:.35;cursor:default}
+.edit{grid-column:1/-1;padding:0 12px 8px 0;display:grid;gap:6px}
+.edit label,.edit strong{font-size:14px;font-weight:600;display:block}
+.edit textarea{width:100%;min-height:68px;field-sizing:content;resize:vertical;border:1px solid light-dark(#c9a79f,#80574e);border-radius:8px;background:var(--field);padding:9px 11px;font-size:16px;line-height:1.45}
+.edit .line{gap:4px 8px}.edit small{margin-left:auto;font-size:14px;color:var(--soft)}.edit small.bad{color:var(--red);font-weight:600}
+.txt{border:0;background:none;min-height:44px;padding:0 4px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.plainb{border:2px solid var(--rule);background:var(--card);border-radius:10px;min-height:46px;padding:0 16px;font-weight:600}
+.papers{display:flex;flex-wrap:wrap;gap:12px}
+.paper{background:light-dark(#fff,#19221d);border:1px solid var(--rule);box-shadow:0 2px 0 var(--rule);border-radius:4px;padding:10px 4px 10px 14px;flex:1 1 340px}
+.paper dl{margin:0}.paper .t p{padding:5px 0}.paper .flag{min-height:34px}
+.paper .title{font-weight:600}
+.pr{display:grid;grid-template-columns:minmax(120px,36%) minmax(0,1fr);gap:8px;border-top:1px solid var(--rule)}
+.pr:first-child{border-top:0}.title+dl .pr:first-child{border-top:1px solid var(--rule)}
+.pr .plain{padding:5px 0}.pr dt{font-size:14px;color:var(--soft)}.pr dd{margin:0}
+.idcard{color:var(--soft);font-size:15px;margin:0 0 8px}
+.stamp{display:inline-block;border:2.5px solid var(--soft);color:var(--soft);border-radius:6px;padding:1px 8px;font-weight:800;transform:rotate(-2deg);margin:16px 8px 0 0}
+.stamp.ok{border-color:var(--good);color:var(--good)}
+.how{font-size:14px;color:var(--soft)}
+.opt{border-top:1px solid var(--rule);margin-top:12px;padding-top:4px}
+.all{margin-top:28px;border-top:1px solid var(--rule);padding-top:14px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--desk);color:var(--on);padding:9px max(12px,calc((100vw - 1240px)/2)) max(9px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:3}
+#bar button{min-height:48px;border-radius:10px;border:0;font-weight:600;padding:0 16px;background:var(--desk2);color:var(--on)}
+#bar #ok{background:#e8b54a;color:#24231f;font-weight:800;flex:0 1 340px}
+#bar button:disabled{opacity:.45;cursor:default}
+.mark{background:var(--card);border-radius:14px;padding:12px 6px 6px 16px;margin-bottom:14px}
+.mark h3{margin:0;font-size:17px;display:flex;flex-wrap:wrap;gap:0 12px;justify-content:space-between;align-items:center;padding-right:10px}
+.empty{background:var(--card);border-radius:14px;padding:28px 22px;font-size:18px}.empty p{margin:0 0 6px;max-width:60ch}
+.old s{text-decoration-thickness:1px}.t p.old{grid-column:1/-1;color:var(--soft);padding-bottom:0}
+@media(min-width:1000px){.wrap{grid-template-columns:320px minmax(0,1fr);gap:26px;padding-top:26px}#pick{display:none}
+ #side{position:sticky;top:16px;align-self:start}#list{max-height:calc(100vh - 230px)}}
+@media(max-width:600px){.top{padding-top:16px}.top h1{font-size:25px}#views button{padding:0 10px;font-size:15px}.who{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px 14px 0}.who svg{width:84px}.who h2{font-size:22px}.body{padding:2px 12px 18px}.b{max-width:95%}#langs{width:100%}#langs button,#views button{flex:1;padding:0 8px}#bar #ok{flex:1}}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="line head"><h1>Patient dialogs</h1>
+  <div class="seg" id="views" role="group" aria-label="What to show"><button data-v="read" aria-pressed="true">Dialogs</button><button data-v="marks" aria-pressed="false">Marked <span id="nmarks"></span></button></div></div>
+ <div class="line head"><p id="progress">Loading the dialogs…</p>
+  <div class="seg" id="langs" role="group" aria-label="Language"><button data-l="et">Estonian</button><button data-l="en">English</button><button data-l="both">Both</button></div></div>
+</div>
+<p id="state" role="status">Loading your marks…</p>
+<div class="wrap">
+ <button id="pick" aria-expanded="false" aria-controls="side">All dialogs</button>
+ <nav id="side" aria-label="All dialogs">
+  <input type="search" id="q" placeholder="Search names and texts" aria-label="Search names and texts" autocomplete="off">
+  <select id="sort" aria-label="Order"><option value="sure">Least sure first</option><option value="day">By day</option></select>
+  <div id="list"></div>
+ </nav>
+ <main id="main"></main>
+</div>
+<div id="bar"><button id="prev" aria-label="Previous dialog">←</button><button id="ok">Dialog reviewed, next</button><button id="nxt" aria-label="Next dialog">→</button></div>
+
+<script type="module">
+import { patientSvg, stamps } from './patient.js';
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k !== undefined && k !== null && k !== '')); return e; };
+const FLAG = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 18V3h11l-2.5 3.7L15 10.5H4"/></svg>';
+const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const TOOL = { kraadiklaas: 'Thermometer', stetoskoop: 'Stethoscope', vererohk: 'Blood pressure', spaatel: 'Throat', pulsoks: 'Oxygen', nagemine: 'Eyesight', streptotest: 'Strep test', kiirtest: 'Flu test' };
+const LANG = { vene: 'Russian', inglise: 'English', ukraina: 'Ukrainian', soome: 'Finnish', lati: 'Latvian', turgi: 'Turkish', prantsuse: 'French', hispaania: 'Spanish', urdu: 'Urdu', bengali: 'Bengali', vietnami: 'Vietnamese' };
+const KIND = { visit: 'Visit', letter: 'Letter', call: 'Phone call', nurse: 'Maie’s own appointment' };
+const RESULT = { veendunud: 'the patient is persuaded', neutraalne: 'nothing changes', arritatud: 'the patient is annoyed' };
+
+let dialogs = [], texts = [], order = [];
+const byId = new Map(), byKey = new Map(), byName = new Map();
+const marks = new Map(), done = new Map();
+const cells = new Map(); // id of a mark → repaint functions on screen
+let ui = { view: 'read', id: '', lang: 'et', sort: 'sure', q: '' };
+let db = null, canWrite = false;
+
+// ---- texts
+const langs = () => (ui.lang === 'both' ? ['et', 'en'] : [ui.lang]);
+const words = (x, l) => (typeof x === 'number' ? texts[x][l] : typeof x === 'object' ? x[l] : x);
+const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
+/** Every text of a dialog, in order. */
+const inDialog = (d) => { const out = []; const walk = (v, k) => { if (typeof v === 'number' && k !== 'day' && k !== 'age') out.push(v); else if (v && typeof v === 'object') for (const [key, x] of Object.entries(v)) if (key !== 'look') walk(x, key); }; walk(d); return [...new Set(out)]; };
+const isOpen = (m) => m.status !== 'answered';
+const isDone = (d) => langs().every((l) => done.get(d.id)?.[l] === d.h[l]);
+const isChanged = (d) => !isDone(d) && langs().some((l) => done.get(d.id)?.[l] && done.get(d.id)[l] !== d.h[l]);
+const sure = (d) => Math.min(...langs().map((l) => d.low[l]));
+const flags = (d) => { let n = marks.has(`dialog:${d.id}`) && isOpen(marks.get(`dialog:${d.id}`)) ? 1 : 0; for (const k of d.keys) for (const l of ['et', 'en']) { const m = marks.get(`${k}:${l}`); if (m && isOpen(m)) n++; } return n; };
+
+// ---- saving: one write at a time for a document, the newest state wins
+const queue = new Map(), busy = new Set(), failed = new Map(), timers = new Map();
+async function flush(path) {
+  if (busy.has(path)) return;
+  busy.add(path);
+  while (queue.has(path)) {
+    const data = queue.get(path);
+    queue.delete(path); repaint(path);
+    for (let attempt = 0; ; attempt++) {
+      try { await (data ? db.doc(path).set(data) : db.doc(path).delete()); failed.delete(path); break; } catch (e) {
+        if (attempt === 0 && e?.code === 'unavailable') { await new Promise((r) => setTimeout(r, 600 + Math.random() * 900)); continue; }
+        if (!queue.has(path)) failed.set(path, data);
+        break;
+      }
+    }
+  }
+  busy.delete(path); repaint(path);
+}
+function save(path, data) { failed.delete(path); queue.set(path, data); flush(path); }
+const unsettled = (path) => queue.has(path) || busy.has(path) || failed.has(path) || timers.has(path);
+function repaint(path) {
+  if (path.startsWith('marks/')) return cells.get(path.slice(6))?.forEach((f) => f());
+  const bad = [...failed.keys()].filter((p) => p.startsWith('done/'));
+  if (!bad.length) { if ($('state').dataset.bad) say(); return; }
+  const again = el('button', 'txt', 'Try again'); again.onclick = () => bad.forEach((p) => save(p, failed.get(p)));
+  say('Some reviewed dialogs are not saved. '); $('state').append(again); $('state').dataset.bad = '1';
+}
+function saveSoon(id) { const p = 'marks/' + id; clearTimeout(timers.get(p)); timers.set(p, setTimeout(() => saveNow(id), 800)); }
+function saveNow(id) { const p = 'marks/' + id; if (!timers.has(p)) return; clearTimeout(timers.get(p)); timers.delete(p); if (marks.has(id)) save(p, marks.get(id)); }
+const saveAll = () => { for (const p of [...timers.keys()]) saveNow(p.slice(6)); };
+addEventListener('visibilitychange', () => { if (document.hidden) saveAll(); });
+function setMark(id, m) {
+  if (m) marks.set(id, m); else marks.delete(id);
+  clearTimeout(timers.get('marks/' + id)); timers.delete('marks/' + id);
+  save('marks/' + id, m ?? null);
+  cells.get(id)?.forEach((f) => f()); counts();
+}
+
+// ---- one text with its flag, note and answer
+/** `id`: the mark's id, `now`: the texts it may have at present (one text can be filled in with different names). */
+function text(id, shown, { lang, cls = '', why, now = [shown], dialog = ui.id, mean } = {}) {
+  const box = el('div', `t ${lang === 'en' && ui.lang === 'both' ? 'en ' : ''}${cls}`), flag = el('button', 'flag'), p = el('p', mean ? 'mean' : '', shown);
+  p.lang = lang ?? '';
+  flag.innerHTML = FLAG; flag.setAttribute('aria-label', 'Needs a fix'); flag.title = 'Needs a fix';
+  box.append(p, flag);
+  if (why) box.append(el('p', 'why', el('b', '', why[0] + '%'), ' ', why[1]));
+  let extra = null, kind = '', note, saved;
+  const paint = () => {
+    const m = marks.get(id), want = !m ? '' : isOpen(m) ? 'edit' : 'answer';
+    box.classList.toggle('on', want === 'edit');
+    flag.setAttribute('aria-pressed', String(want === 'edit')); flag.disabled = !canWrite || want === 'answer';
+    if (want !== kind || want === 'answer') {
+      extra?.remove(); extra = null; kind = want;
+      if (want) {
+        extra = el('div', 'edit');
+        if (!now.includes(m.text)) extra.append(el('p', 'old', want === 'edit' ? 'You marked: ' : 'Before: ', el('s', '', m.text)));
+        if (want === 'edit') {
+          note = el('textarea'); note.id = 'n-' + id + (cells.get(id)?.size ? '-2' : ''); note.rows = 2; note.value = m.note ?? '';
+          const lab = el('label', '', 'What is wrong, or how should it read? (optional)'), copy = el('button', 'txt', 'Start from this text'), del = el('button', 'txt', 'Remove mark');
+          lab.htmlFor = note.id; saved = el('small');
+          const typed = () => { const cur = marks.get(id); if (!cur) return; marks.set(id, { ...cur, note: note.value }); saveSoon(id); saved.textContent = ''; };
+          note.oninput = typed; note.onblur = () => saveNow(id);
+          copy.onclick = () => { note.value = note.value.trim() ? note.value + '\n' + shown : shown; typed(); note.focus(); };
+          del.onclick = () => setMark(id, null);
+          extra.append(lab, note, el('div', 'line', id.startsWith('dialog:') ? '' : copy, del, saved));
+        } else {
+          if (m.note) extra.append(el('div', '', el('strong', '', 'Your note'), m.note));
+          if (m.answer) extra.append(el('div', '', el('strong', '', 'Claude'), m.answer));
+          const ok = el('button', 'plainb', 'Good now'), no = el('button', 'txt', 'Still needs a fix');
+          ok.disabled = no.disabled = !canWrite;
+          ok.onclick = () => setMark(id, null); no.onclick = () => setMark(id, { ...m, status: 'open', text: shown, at: new Date().toISOString() });
+          extra.append(el('div', 'line', ok, no));
+        }
+        box.append(extra);
+      }
+    }
+    if (want === 'edit') {
+      if (document.activeElement !== note && !timers.has('marks/' + id) && note.value !== (m.note ?? '')) note.value = m.note ?? '';
+      const path = 'marks/' + id;
+      saved.className = failed.has(path) ? 'bad' : '';
+      if (failed.has(path)) { const again = el('button', 'txt', 'Try again'); again.onclick = () => save(path, marks.get(id) ?? null); saved.replaceChildren('Not saved. ', again); } else saved.textContent = queue.has(path) || busy.has(path) || timers.has(path) ? 'Saving…' : 'Saved';
+    }
+  };
+  flag.onclick = () => {
+    if (marks.has(id)) return setMark(id, null);
+    setMark(id, { text: shown, note: '', status: 'open', at: new Date().toISOString(), dialog });
+    if (matchMedia('(pointer:fine)').matches) note?.focus();
+  };
+  if (!cells.has(id)) cells.set(id, new Set());
+  cells.get(id).add(paint); paint();
+  return box;
+}
+/** A text of the game in the chosen languages. Plain words that are not in the dictionary can't be marked. */
+function tx(x, opts = {}) {
+  if (x === undefined) return [];
+  if (typeof x === 'string') return [el('div', 't', el('p', 'plain', x))];
+  if (typeof x === 'object') return langs().map((l) => el('div', 't', el('p', 'plain', x[l])));
+  const r = texts[x], same = r.et === r.en;
+  if (opts.label || !/\p{L}{3}/u.test(r.et.replace(/mmHg|mcg/g, ''))) return (same ? [langs()[0]] : langs()).map((l) => el('div', 't' + (l === 'en' && ui.lang === 'both' ? ' en' : ''), el('p', 'plain', r[l])));
+  return (same ? [langs()[0]] : langs()).map((l) => {
+    const i = l === 'en' ? 1 : 0;
+    return text(`${r.k}:${l}`, r[l], { lang: l, now: byKey.get(r.k).map((n) => texts[n][l]), why: r.c?.[i] < 80 && r.w?.[i] ? [r.c[i], r.w[i]] : undefined, ...opts });
+  });
+}
+const mean = (x) => (x === undefined ? [] : tx(x, { mean: true }));
+
+// ---- a dialog
+let said = new Set(); // speakers already named in this dialog: the side and the colour tell the rest
+const bubble = (who, name, ...kids) => { const known = said.has(name) && who !== 'maie' && who !== 'side'; said.add(name); return el('div', 'b ' + who, known ? '' : name && el('small', '', name), ...kids.flat()); };
+const h = (title) => el('h3', '', title);
+function stampLabel(s, ok) {
+  const e = el('span', '', ...langs().map((l) => el('span', 'stamp' + (ok ? ' ok' : ''), stamps['ref.stampMark'][s][l === 'en' ? 1 : 0])));
+  return e;
+}
+function link(id) { const d = byId.get(id), b = el('button', 'txt', `${words(d.name, langs()[0])}, day ${d.day}`); b.onclick = () => open(id); return b; }
+function decisions(list, right, name, whom = 'patient') {
+  const out = [];
+  for (const s of right) if (!list.some((r) => r.s === s)) out.push(el('div', '', stampLabel(s, true), el('span', 'how', 'Right decision. No reply.')));
+  for (const r of [...list].sort((a, b) => b.ok - a.ok)) out.push(el('div', '', stampLabel(r.s, r.ok), el('span', 'how', r.ok ? 'Right decision' : 'Wrong decision')), bubble(whom, name, tx(r.x), mean(r.tr)));
+  return out;
+}
+function talk(d) {
+  said = new Set();
+  const L = langs()[0], name = words(d.name, L), speaker = d.who !== undefined ? words(d.who, L) : name;
+  const art = el('div');
+  if (d.look) art.innerHTML = patientSvg(d.look, { mood: d.mood, animate: false });
+  const date = new Date(d.date + 'T12:00:00'), about = [`Day ${d.day}, ${WD[date.getDay()]} ${date.getDate()} ${date.toLocaleString('en-GB', { month: 'long' })}`, KIND[d.kind], d.age !== undefined && `${d.age} years old`, d.lang && `speaks ${LANG[d.lang]}`].filter(Boolean).join(' · ');
+  const info = el('div', '', el('h2', '', name), el('p', '', about));
+  if (d.wants !== undefined) info.append(el('p', '', 'Wants: ', el('b', '', langs().map((l) => words(d.wants, l)).join(' / '))));
+  if (d.when) info.append(el('p', '', d.when + '.'));
+  if (d.after?.length) info.append(el('p', '', 'Comes only after a certain choice with ', ...d.after.slice(0, 3).flatMap((id, i) => [i ? ' or ' : '', link(id)])));
+  else if (d.maybe) info.append(el('p', '', 'Comes only in some games, depending on earlier choices.'));
+  const others = (byName.get(name) ?? []).filter((o) => o !== d && !d.after?.includes(o.id));
+  if (others.length) info.append(el('p', '', 'Also seen: ', ...others.flatMap((o, i) => {
+    const b = link(o.id), n = others.slice(0, i).filter((x) => x.day === o.day).length;
+    b.textContent = `day ${o.day}${n ? `, version ${n + 1}` : ''}`;
+    return [i ? ' · ' : '', b];
+  })));
+  const body = el('div', 'body');
+  if (d.kind === 'call') {
+    body.append(bubble('patient', name, tx(d.x)));
+    if (d.dilemma) body.append(h('No answer is wrong here'));
+    d.options.forEach((o) => body.append(el('div', 'opt', bubble('doctor', 'Doctor', tx(o.q)), bubble('patient', name, tx(o.a)))));
+    if (d.missed !== undefined) body.append(h('If nobody answers'), bubble('side', '', tx(d.missed)));
+    if (d.silent !== undefined) body.append(h('If the call never comes'), bubble('side', '', tx(d.silent)));
+  } else {
+    if (d.walk) {
+      body.append(h('Maie at the door: this patient has no appointment'), bubble('maie', 'Maie', tx(d.walk.x)), h('If the doctor gives a later appointment' + (d.walk.today ? ' (wrong)' : ' (allowed)')), bubble('patient', speaker, tx(d.walk.booked)));
+      if (d.walk.wrong !== undefined) body.append(bubble('side', 'In the evening', tx(d.walk.wrong)));
+      body.append(h('If the patient is let in'));
+    }
+    if (d.remote) {
+      const nurse = d.remote.channel === 'ode', from = nurse ? 'Maie' : name;
+      body.append(h({ padi: 'Message in the patient portal', epost: 'Ordinary email', ekonsult: 'The specialist’s answer', ode: 'Maie’s notes from the appointment' }[d.remote.channel]), bubble(nurse ? 'maie' : 'patient', from, tx(d.remote.x)));
+      const desk = papers(d); if (desk.length) body.append(...desk);
+      body.append(h('Answers'), ...decisions(d.remote.replies ?? [], d.remote.right, from, nurse ? 'maie' : 'patient'));
+      if (d.remote.wrong !== undefined) body.append(h('In the evening, if the decision was wrong'), bubble('side', '', tx(d.remote.wrong)));
+      body.append(h('If it is left unanswered, the patient comes in person'));
+    }
+    if (d.maie !== undefined) body.append(bubble('maie', 'Maie', tx(d.maie)));
+    if (d.hint !== undefined) body.append(bubble('maie', 'Maie, if she trusts you', tx(d.hint)));
+    (d.lines ?? []).forEach((l) => body.append(bubble('patient', l.self ? name : speaker, tx(l.x), mean(l.tr))));
+    if (d.gift) { body.append(h('A gift'), bubble('patient', speaker, tx(d.gift.item), tx(d.gift.x))); if (d.gift.remark !== undefined) body.append(bubble('side', 'Another patient, seeing it on the desk', tx(d.gift.remark))); }
+    if (!d.remote) body.append(...papers(d));
+    if (d.exam?.length) body.append(h('Examination'), table(d.exam.map(([t, x]) => [TOOL[t] ?? t, x])));
+    if (d.asks?.length) { body.append(h(d.all ? 'The doctor can ask all of these' : 'The doctor can ask one of these')); d.asks.forEach((a) => body.append(bubble('doctor', 'Doctor', tx(a.q)), bubble('patient', a.self ? name : speaker, tx(a.a), mean(a.tr)))); }
+    if (d.clash?.length) { body.append(h('If the doctor points out the contradiction')); d.clash.forEach((a) => body.append(bubble('doctor', 'Doctor', tx(a.q)), bubble('patient', speaker, tx(a.a), mean(a.tr)))); }
+    if (d.counsel) { body.append(h('If the doctor brings up the vaccine or habits'), bubble('patient', speaker, tx(d.counsel.x))); d.counsel.options.forEach((o) => body.append(el('div', 'opt', bubble('doctor', 'Doctor', tx(o.q)), bubble('patient', speaker, tx(o.a)), el('span', 'how', 'Result: ' + RESULT[o.r])))); }
+    if (d.ai !== undefined) body.append(h('If the doctor asks the AI helper'), bubble('side', 'AI helper', tx(d.ai)));
+    const told = new Set((d.remote?.replies ?? []).map((x) => x.x)), fresh = (d.replies ?? []).filter((x) => !told.has(x.x));
+    if (fresh.length || !d.remote) body.append(h('The decision'), ...decisions(fresh, d.remote ? [] : d.right, speaker));
+    if (d.remote && d.replies?.length > fresh.length) body.append(el('p', 'how', fresh.length ? 'Other replies are the same as to the letter.' : 'The replies are the same as to the letter.'));
+    if (d.wrong !== undefined) body.append(h('In the evening, if the decision was wrong'), bubble('side', '', tx(d.wrong)));
+  }
+  if (d.evening) body.append(h('What the player may read later'), ...d.evening.map((x) => bubble('side', '', tx(x))));
+  if (d.ends) body.append(h('How the story may end'), ...d.ends.map((x) => bubble('side', '', tx(x))));
+  const whole = el('div', 'all', h('Something wrong with the dialog as a whole?'), text(`dialog:${d.id}`, 'Flag the whole dialog', { dialog: d.id }));
+  body.append(whole);
+  return el('section', 'talk', el('div', d.look ? 'who' : 'who noart', d.look ? art : '', info), body);
+}
+function table(rows) { const p = el('div', 'paper'), dl = el('dl'); rows.forEach(([a, b]) => dl.append(el('div', 'pr', el('dt', '', ...(typeof a === 'string' ? [el('div', 't', el('p', 'plain', a))] : tx(a, { label: true }))), el('dd', '', ...tx(b))))); p.append(dl); return p; }
+function papers(d) {
+  const out = [], card = d.papers?.find((p) => p.id), rest = d.papers?.filter((p) => !p.id) ?? [];
+  if (card || rest.length) out.push(h('Papers on the desk'));
+  if (card) out.push(el('p', 'idcard', 'ID card: ' + card.rows.map(([, v]) => words(v, langs()[0])).join(' · ')));
+  if (rest.length) out.push(el('div', 'papers', ...rest.map((p) => { const t = table(p.rows); t.prepend(el('div', 'title', ...tx(p.title))); return t; })));
+  if (d.record?.length) out.push(h('Health record'), table(d.record.map(([date, x]) => [typeof date === 'string' ? date.split('-').reverse().join('.') : date, x])));
+  return out;
+}
+
+// ---- lists and views
+function sorted() {
+  const q = ui.q.toLowerCase();
+  const list = q ? dialogs.filter((d) => ['et', 'en'].some((l) => words(d.name, l).toLowerCase().includes(q)) || d.all_.some((x) => langs().some((l) => texts[x][l].toLowerCase().includes(q)))) : dialogs;
+  return ui.sort === 'day' ? list : [...list].sort((a, b) => sure(a) - sure(b));
+}
+function drawList() {
+  order = sorted();
+  const out = []; let day;
+  for (const d of order) {
+    if (ui.sort === 'day' && d.day !== day) out.push(el('h2', '', `Day ${(day = d.day)}`));
+    const b = el('button', '', el('span', '', words(d.name, langs()[0])), el('i'), el('small', '', [ui.sort === 'day' ? '' : `Day ${d.day}`, KIND[d.kind], ui.sort === 'sure' ? `lowest line ${sure(d)}%` : ''].filter(Boolean).join(' · ')));
+    b.dataset.id = d.id; b.onclick = () => open(d.id); out.push(b);
+  }
+  if (!out.length) out.push(el('p', 'how', 'Nothing found. Try a shorter part of the word.'));
+  $('list').replaceChildren(...out); counts(true);
+}
+function counts(scroll) {
+  if (!dialogs.length) return;
+  for (const b of $('list').querySelectorAll('button')) {
+    const d = byId.get(b.dataset.id), n = flags(d), ok = isDone(d);
+    b.className = n ? 'flagged' : ok ? 'read' : ''; b.children[1].textContent = n ? `${n} to fix` : ok ? '✓' : isChanged(d) ? 'changed' : '';
+    if (d.id === ui.id && ui.view === 'read') { b.setAttribute('aria-current', 'true'); if (scroll) $('list').scrollTop = b.offsetTop - $('list').offsetTop - 120; } else b.removeAttribute('aria-current');
+  }
+  const n = dialogs.filter(isDone).length, l = ui.lang === 'both' ? '' : ` in ${ui.lang === 'et' ? 'Estonian' : 'English'}`;
+  $('progress').textContent = `${n} of ${dialogs.length} dialogs reviewed${l}`;
+  $('nmarks').textContent = marks.size || '';
+  const d = byId.get(ui.id), at = order.indexOf(d);
+  $('ok').textContent = isDone(d) ? 'Reviewed ✓ (undo)' : isChanged(d) ? 'Reviewed again, next' : 'Dialog reviewed, next';
+  $('ok').disabled = !canWrite; $('prev').disabled = at === 0; $('nxt').disabled = at === order.length - 1;
+  $('pick').textContent = `${words(d.name, langs()[0])} · ${at < 0 ? '' : `${at + 1} of `}${order.length}`;
+}
+function open(id, keep) {
+  ui.view = 'read'; ui.id = id; closeList();
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  remember(); draw(); counts(true);
+  if (!keep) scrollTo(0, scrollY > $('main').offsetTop ? $('main').offsetTop - 12 : scrollY);
+}
+const closeList = () => { $('side').classList.remove('open'); $('pick').setAttribute('aria-expanded', 'false'); };
+function draw() {
+  saveAll(); cells.clear();
+  document.querySelectorAll('#views button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === ui.view)));
+  document.querySelectorAll('#langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === ui.lang)));
+  $('bar').hidden = ui.view !== 'read';
+  if (ui.view === 'read') $('main').replaceChildren(talk(byId.get(ui.id)));
+  else {
+    const all = [...marks].sort((a, b) => isOpen(b[1]) - isOpen(a[1]));
+    $('main').replaceChildren(...all.map(([id, m]) => {
+      const i = id.lastIndexOf(':'), key = id.slice(0, i), l = id.slice(i + 1), whole = id.startsWith('dialog:'), d = byId.get(whole ? id.slice(7) : m.dialog) ?? dialogs.find((x) => x.keys.has(key));
+      const now = whole ? ['Flag the whole dialog'] : (byKey.get(key) ?? []).map((n) => texts[n][l]);
+      const go = d && el('button', 'txt', 'Open the dialog'); if (go) go.onclick = () => open(d.id);
+      return el('section', 'mark', el('h3', '', d ? `${words(d.name, 'et')}, day ${d.day}${whole ? ': the whole dialog' : ''}` : key, go), whole ? text(id, 'The whole dialog', { now: ['Flag the whole dialog'] }) : text(id, now.includes(m.text) ? m.text : now[0] ?? m.text, { lang: l, now, dialog: m.dialog }));
+    }));
+    if (!all.length) $('main').append(el('div', 'empty', el('p', '', 'Nothing marked yet.'), el('p', '', 'Press the flag beside a line, or at the end of a dialog, to mark it.')));
+    else $('main').prepend(el('p', 'how', 'When you are ready, tell Claude “fix the marked dialogs”.'));
+  }
+}
+function remember() { try { localStorage.setItem('dialog-review', JSON.stringify({ id: ui.id, lang: ui.lang, sort: ui.sort })); } catch { /* private window */ } }
+$('ok').onclick = () => {
+  const d = byId.get(ui.id), was = isDone(d), v = { ...done.get(d.id) };
+  for (const l of langs()) if (was) delete v[l]; else v[l] = d.h[l];
+  done.set(d.id, v); save('done/' + d.id, Object.keys(v).length ? v : null);
+  if (was) return counts();
+  const at = order.indexOf(d), next = [...order.slice(at + 1), ...order.slice(0, Math.max(at, 0))].find((x) => !isDone(x));
+  if (next) open(next.id); else counts();
+};
+const step = (n) => { const d = order[order.indexOf(byId.get(ui.id)) + n]; if (d) open(d.id); };
+$('prev').onclick = () => step(-1); $('nxt').onclick = () => step(1);
+$('views').onclick = (e) => { const v = e.target.closest('button')?.dataset.v; if (v) { ui.view = v; draw(); counts(); } };
+$('langs').onclick = (e) => { const l = e.target.closest('button')?.dataset.l; if (l) { const y = scrollY; ui.lang = l; remember(); drawList(); draw(); scrollTo(0, y); } };
+$('pick').onclick = () => { const on = $('side').classList.toggle('open'); $('pick').setAttribute('aria-expanded', String(on)); if (on) counts(true); };
+$('sort').onchange = () => { ui.sort = $('sort').value; remember(); drawList(); };
+let typing; $('q').oninput = () => { clearTimeout(typing); typing = setTimeout(() => { const q = $('q').value.trim(); ui.q = q.length > 1 ? q : ''; drawList(); }, 200); };
+addEventListener('hashchange', () => { const id = decodeURIComponent(location.hash.slice(1)); if (id !== ui.id && byId.has(id)) open(id); });
+
+// ---- loading
+function say(t) { delete $('state').dataset.bad; $('state').textContent = t ?? ''; $('state').hidden = !t; }
+async function read(url, onBytes = () => {}) {
+  const res = await fetch(url); if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  const chunks = [], reader = res.body.getReader();
+  for (let n = 0; ; ) { const { done: end, value } = await reader.read(); if (end) break; chunks.push(value); onBytes((n += value.length)); }
+  return JSON.parse(await new Blob(chunks).text());
+}
+function unlock(on) { if (canWrite === on) return; canWrite = on; for (const set of cells.values()) for (const f of set) f(); counts(); }
+async function connect() {
+  db = window.claude?.use ? await window.claude.use('db').catch(() => null) : null;
+  if (!db) return say('Marks can’t be saved here. Open this page on claude.ai while signed in to mark texts.');
+  let readOnly = false; const got = { marks: false, done: false };
+  const ready = () => { if (!got.marks || !got.done) return; clearTimeout(slow); say(readOnly ? 'You can read the dialogs but not mark them. Ask the owner to share the page with you as a Contributor.' : ''); unlock(!readOnly); };
+  window.claude.use('user').then((u) => u?.can('data.write')).then((may) => { readOnly = may === false; ready(); }, () => {});
+  const slow = setTimeout(() => say('Your saved marks can’t be reached yet. You can read; marking opens as soon as they load.'), 10000);
+  const watch = (name, store, onChange) => db.collection(name).onSnapshot((snap) => {
+    const there = new Set(), touched = [];
+    for (const doc of snap.docs) { there.add(doc.id); if (unsettled(`${name}/${doc.id}`)) continue; const v = doc.data(); if (JSON.stringify(store.get(doc.id)) !== JSON.stringify(v)) { store.set(doc.id, { ...v }); touched.push(doc.id); } }
+    for (const id of [...store.keys()]) if (!there.has(id) && !unsettled(`${name}/${id}`)) { store.delete(id); touched.push(id); }
+    if (!snap.metadata.fromCache) got[name] = true;
+    if (touched.length) onChange(touched);
+    ready();
+  }, () => { clearTimeout(slow); unlock(false); say('The saved marks have stopped updating. Reload the page to go on marking.'); });
+  watch('marks', marks, (ids) => { if (ui.view === 'marks' && document.activeElement?.tagName !== 'TEXTAREA' && ids.some((id) => marks.has(id) && !cells.has(id))) draw(); else ids.forEach((id) => cells.get(id)?.forEach((f) => f())); counts(); });
+  watch('done', done, () => counts());
+}
+async function start(back) {
+  try { [dialogs, texts] = await Promise.all([read('dialogs.json'), read('texts.json', (n) => { $('progress').textContent = `Loading the dialogs… ${(n / 1e6).toFixed(1)} MB`; })]); } catch { $('progress').textContent = 'The dialogs did not load. Reload the page to try again.'; return; }
+  texts.forEach((r, i) => byKey.set(r.k, [...(byKey.get(r.k) ?? []), i]));
+  for (const d of dialogs) {
+    byId.set(d.id, d); d.all_ = inDialog(d); d.keys = new Set(d.all_.map((x) => texts[x].k));
+    d.h = {}; d.low = {};
+    ['et', 'en'].forEach((l, i) => { d.h[l] = hash(d.all_.map((x) => texts[x][l]).join('\n')); d.low[l] = Math.min(99, ...d.all_.map((x) => texts[x].c?.[i] ?? 99)); });
+    if (d.kind !== 'call' && typeof d.name === 'string') byName.set(d.name, [...(byName.get(d.name) ?? []), d]);
+  }
+  let kept = {}; try { kept = JSON.parse(localStorage.getItem('dialog-review')) ?? {}; } catch { /* private window */ }
+  const from = { ...kept, ...back };
+  if (['et', 'en', 'both'].includes(from.lang)) ui.lang = from.lang;
+  if (['sure', 'day'].includes(from.sort)) ui.sort = from.sort;
+  $('sort').value = ui.sort; order = sorted();
+  const at = decodeURIComponent(location.hash.slice(1));
+  ui.id = [back?.id, at, kept.id].find((id) => byId.has(id)) ?? order[0].id;
+  if (back?.view === 'marks') ui.view = 'marks';
+  if (back?.q) { ui.q = back.q; $('q').value = back.q; }
+  drawList(); draw(); counts(true);
+  if (back?.y) scrollTo(0, back.y);
+  connect();
+}
+window.claude?.hot?.snapshot?.(() => { saveAll(); return { view: ui.view, id: ui.id, lang: ui.lang, sort: ui.sort, q: ui.q, y: scrollY }; });
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
