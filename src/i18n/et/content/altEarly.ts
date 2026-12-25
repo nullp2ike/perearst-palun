@@ -164,7 +164,7 @@ export const altEarly = {
   'a10.indrek.followUps.1.answer': 'Mis see siia puutub? Te olete arst, mitte kinnisvarabüroo. Võtan oma pere teie nimistust ära.',
   'a10.indrek.followUps.2.question': 'Kaua ta teie juures elanud on?',
   'a10.indrek.followUps.2.answer': 'Kolm aastat. Esimene aasta oli vaikne. Siis ostis ta kitarri.',
-  'a10.indrek.wrongReason': 'Üürileandja ei saa ilma volituseta üürniku terviseandmeid.',
+  'a10.indrek.wrongReason': 'Ilma volituseta üürniku terviseandmeid üürileandjale ei anta.',
   'a10.indrek.reply.keeldu': 'Hea küll. Panen saunaukse peale sildi: „Ainult tervetele". Vaatame, kes sinna läheb.',
   'a7.loreida.lines.0.text': 'Tere. Sõidan ainult poodi ja kooriproovi. Auto teab mõlemat teed ise.',
   'a7.loreida.lines.1.text': 'Prillid on mul täiesti korralikud. Kümme aastat vanad ja ükski klaas pole katki.',

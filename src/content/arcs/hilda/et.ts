@@ -93,7 +93,7 @@ export const et = {
   'hilda.d10.maie': 'Hilda Tamm! Ta on elus ja tal on moosipurk kaasas. Kaks purki.',
   'hilda.d10.wants': 'südamerohu pikendus',
   'hilda.d10.lines.0.text': 'Tere, doktor. Ma ei kurda. Aga haiglas pandi mulle see… stent. Ja uus rohi.',
-  'hilda.d10.lines.1.text': 'Ja moosi tõin ka. Mustsõstar. Jõhvikat järgmine kord, kui elan.',
+  'hilda.d10.lines.1.text': 'Ja moosi tõin ka. Mustsõstar. Jõhvikamoosi toon järgmine kord, kui elan.',
   'hilda.d10.documents.1.drug': 'Klopidogreel 75 mg',
   'hilda.d10.digilugu.0.text': 'Kiirabi → haigla: infarkt, stent. Klopidogreel 75 mg, 12 kuud',
   'hilda.d10.exam.kraadiklaas.result': '36,4 °C',

@@ -151,7 +151,7 @@ export const d10: Record<keyof typeof source, string> = {
   'd10.calls.0.options.1.reply': 'Patients decide for themselves. We just help them decide. Happy New Year!',
   'd10.calls.1.caller': 'Kertu Ploom, Lõuna Kaja',
   'd10.calls.1.topic': 'Journalist Kertu Ploom called: the Riigikogu hearing is at the end of January and you have nothing to show there yet.',
-  'd10.calls.1.text': 'Hello! Kertu Ploom, Lõuna Kaja. I’m writing about the ownership restriction bill: at the end of January the Riigikogu hears from family doctors, and your practice is one of the examples. I asked around the village. Your patients sing your praises, but nobody knows you’re standing up to MegaClinic. Good work at the desk counts, but on its own it isn’t enough. The Riigikogu also needs to see what you’ve gathered: allies, evidence, people willing to speak. Much of that happens in the evenings.',
+  'd10.calls.1.text': 'Hello! Kertu Ploom, Lõuna Kaja. I’m writing about the ownership restriction bill: at the end of January the Riigikogu hears from family doctors, and your practice is one of the examples. I asked around town. Your patients sing your praises, but nobody knows you’re standing up to MegaClinic. Good work at the desk counts, but on its own it isn’t enough. The Riigikogu also needs to see what you’ve gathered: allies, evidence, people willing to speak. Much of that happens in the evenings.',
   'd10.calls.1.options.0.label': 'What could I do in the evenings?',
   'd10.calls.1.options.0.reply': 'Look for the evening actions marked 🏛: those count at the hearing. I’ll mention you at the family doctors’ society, there are people there who want to help.',
   'd10.calls.1.options.1.label': 'I’m a doctor, not a politician.',

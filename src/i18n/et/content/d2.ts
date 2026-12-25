@@ -45,7 +45,7 @@ export const d2 = {
   'd2.karl.reply.keeldu': 'MegaKliiniku äpp annab mulle viie minutiga. *viskab kuuse õlale*',
   'd2.liisa.wants': 'Ozempicu pikendus',
   'd2.liisa.lines.0.text': 'Tere-tere! Mul on pulmad märtsis ja mul on vaja Ozempicut pikendada.',
-  'd2.liisa.lines.1.text': 'Pikendada selles mõttes, et… alustada. Üks influencer ütles, et perearst kirjutab.',
+  'd2.liisa.lines.1.text': 'Pikendada selles mõttes, et… alustada. Üks suunamudija ütles, et perearst kirjutab.',
   'd2.liisa.documents.1.drug': 'Ozempic 1 mg',
   'd2.liisa.digilugu.0.text': 'Visiit: tervisetõend (juhiluba), terve',
   'd2.liisa.wrongReason': 'Pikendati ravimit, mida digiloos pole kunagi määratud.',
