@@ -142,7 +142,7 @@ export const d22 = {
   'd22.calls.1.options.1.reply': 'Kai ütles, et sina tead. Sina oled ju arst.',
   'd22.calls.1.ignore.note': 'Mia helistas. Sõnum: „Mul tuli hammas ära. Ma räägin nüüd nii. Kas sa kuuled?"',
   'd22.resistance.oksumeeter.label': 'Osta kümme pulssoksümeetrit ja laena need riskirühmale koju',
-  'd22.resistance.oksumeeter.desc': 'Vanad inimesed saavad ise mõõta ja helistada, kui number langeb. Kaks neist kaob. Kaheksast on kellelegi päriselt abi.',
+  'd22.resistance.oksumeeter.desc': 'Vanad inimesed saavad ise mõõta ja helistada, kui number langeb. Kaks neist kaob. Ülejäänud kaheksast on päriselt abi.',
   'd22.eveningNote': 'Õhtuuudistes öeldakse, et maakonna kiirabi tegi täna rekordarvu väljakutseid. Gripp ei vali, kelle juurde minna.',
   'd22.gert.ai': 'Taotlus: gripp, 5 päeva, alguskuupäev korras. Epideemia ajal tüüpiline viirusnakkus.',
   'd22.arne.wants': 'köharohi',

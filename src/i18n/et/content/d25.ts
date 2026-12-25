@@ -179,7 +179,7 @@ export const d25 = {
   'd25.resistance.lumi.label': 'Mine Mia talvepeole',
   'd25.resistance.lumi.desc': 'Mia on lumehelves number neli ja tal on üks lause: „Mina sulan viimasena." Algus on kell viis.',
   'd25.resistance.lumi.missed': 'Talvepidu sai läbi ilma sinuta. Mia riputas lumehelbe kostüümi nagisse ja ütles: „Sulas ära."',
-  'd25.eveningNote': 'Reede õhtu. Üle tee on filiaali aknad pimedad. Sinu praksise ukse kohal põleb lamp, nagu alati. Järgmisel reedel on Riigikogu.',
+  'd25.eveningNote': 'Reede õhtu. Üle tee on filiaali aknad pimedad. Sinu praksise ukse kohal põleb lamp, nagu alati. Järgmisel reedel ootab Riigikogu.',
   'd25.raissa.companion': 'lapselaps Artjom',
   'd25.raissa.wants': 'köharohi',
   'd25.raissa.lines.0.text': 'Tere. Vanaema räägib ainult vene keelt, ma tõlgin. Tal on natuke köha. Köharohtu palun, seda, mis on retseptiga.',

@@ -145,7 +145,7 @@ export const d13 = {
   'd13.resistance.terviseamet.label': 'Saada võltsitud avaldused Terviseametile',
   'd13.resistance.terviseamet.desc': 'Võltsitud avaldus, kuupäevad, kogumiskohad. Terviseamet registreerib kaebuse. Mõned avaldused tühistatakse.',
   'd13.resistance.kirjad.label': 'Saada nimistule kiri: „Keegi ei sulge meie praksist"',
-  'd13.resistance.kirjad.desc': 'Maie trükib, sina allkirjastad. Postikulu on suurem kui sinu päevapalk. Peaaegu.',
+  'd13.resistance.kirjad.desc': 'Maie trükib, sina allkirjastad. Postikulu on peaaegu sama suur kui sinu päevapalk.',
   'd13.eveningNote': 'Õde Maie loeb avaldusi: „Ühel on allkirjaks Miki Hiir. MegaKliiniku andmetel on ta nüüd meie piirkonna elanik."',
   'd13.valentina.wants': 'abi kapiga (äpi tõlge)',
   'd13.valentina.lines.0.text': 'Доктор, мне плохо. Давит в груди, будто шкаф поставили.',

@@ -170,7 +170,7 @@ export const d16 = {
   'd16.resistance.selts.desc': 'Kakskümmend perearsti allkirjastavad. Kerli Pajusalu digilugu on lisas, nimeta.',
   'd16.resistance.plakat.label': 'Pane ootesaali plakat „Antibiootikum ei ravi grippi"',
   'd16.resistance.plakat.desc': 'Maie joonistab sinna bakteri ja viiruse. Viirus naeratab. Patsiendid pildistavad seda.',
-  'd16.eveningNote': 'Õde Maie: „Doktor Kuusk ütles alati, et antibiootikum on nagu tulekustuti: hea, kui on, aga igat küünalt sellega ei kustutata."',
+  'd16.eveningNote': 'Õde Maie: „Doktor Kuusk ütles alati, et antibiootikum on nagu tulekustuti: hea, kui on, aga iga küünalt sellega ei kustutata."',
   'd16.ines.lines.0.text': 'Tere. Tegin töö juures tervisekontrolli, TSH tuli 7,2.',
   'd16.ines.lines.1.text': 'Saatke mind kohe endokrinoloogi e-konsultatsioonile, nagu mu kolleegi. Teda ju saadeti.',
   'd16.ines.wants': 'endokrinoloogi e-konsultatsioon',

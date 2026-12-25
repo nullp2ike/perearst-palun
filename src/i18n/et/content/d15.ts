@@ -154,7 +154,7 @@ export const d15 = {
   'd15.resistance.laupaev.label': 'Tee laupäeval vastuvõtt (üks kord)',
   'd15.resistance.laupaev.desc': 'Täna õhtul lepid ajad kokku. Laupäeval saavad tulla kõik, kes nädala sees ei jõudnud. Nädalavahetus jääb lühemaks.',
   'd15.resistance.kino.label': 'Vii Kai ja Mia täna õhtul MegaKinno',
-  'd15.resistance.kino.desc': 'MegaKino on linna ainus kino: sama omanik mis MegaKliinikul. Enne multifilmi näidatakse MegaKliiniku reklaami „Teie pere tervis on meie äri". Popkorn, telefon on hääletul režiimil. Mia jääb poole filmi peal sinu õla najal magama.',
+  'd15.resistance.kino.desc': 'MegaKino on linna ainus kino: sama omanik mis MegaKliinikul. Enne multifilmi näidatakse MegaKliiniku reklaami „Teie pere tervis on meie äri". Popkorn sülle, telefon hääletuks. Mia jääb poole filmi peal sinu õla najal magama.',
   'd15.eveningNote': 'Õde Maie paneb mantli selga: „Esimene nädal filiaaliga on läbi. Doktor Kuusk ütles kunagi: patsient ei lähe ära arsti pärast, ta läheb ära järjekorra pärast."',
   'd15.aivar.ai': 'Avalduse allkirjastaja on Tiiu Lõoke (abikaasa), mitte patsient. Nimistu vahetamiseks allkirjastab avalduse patsient ise.',
   'd15.sten.ai': 'Uusim analüüs (MegaKliinik): D-vitamiin 12 nmol/l, KRIITILINE. Kriitiline tulemus vajab ravi.',

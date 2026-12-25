@@ -146,7 +146,7 @@ export const d13: Record<keyof typeof source, string> = {
   'd13.resistance.terviseamet.label': 'Send the forged applications to the Health Board',
   'd13.resistance.terviseamet.desc': 'The forged application, the dates, the collection points. The Health Board registers the complaint. Some applications are cancelled.',
   'd13.resistance.kirjad.label': 'Send your patients a letter: “Nobody is closing our practice”',
-  'd13.resistance.kirjad.desc': 'Maie prints, you sign. The postage costs more than your day’s pay. Almost.',
+  'd13.resistance.kirjad.desc': 'Maie prints, you sign. The postage costs nearly as much as your day’s pay.',
   'd13.eveningNote': 'Nurse Maie, reading the applications: “One is signed ‘Mickey Mouse’. According to MegaClinic, he now lives in our area.”',
   'd13.valentina.wants': 'help with a wardrobe (app translation)',
   'd13.valentina.lines.0.text': 'Доктор, мне плохо. Давит в груди, будто шкаф поставили.',
