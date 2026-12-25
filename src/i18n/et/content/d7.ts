@@ -80,7 +80,7 @@ export const d7 = {
   'd7.kevin.followUps.2.question': 'Millal valu kõige hullem on?',
   'd7.kevin.followUps.2.answer': 'Homme. Homme on betoonivalu. Tähendab – seljavalu. Te ajasite mu segadusse.',
   'd7.kevin.wrongReason': 'Patsient liikus vabalt ja kõik näidud olid normis – haigust ei olnud.',
-  'd7.kevin.reply.keeldu': 'Oliver lubas, et siit saab lehe kergesti. Ma ütlen poistele, et see koht ei tööta enam.',
+  'd7.kevin.reply.keeldu': 'Oliver lubas, et siit saab lehe kergesti. Ma ütlen poistele, et siit enam lehte ei saa.',
   'd7.sandra.wants': 'juhi tervisetõend (B)',
   'd7.sandra.lines.0.text': 'Tere! Mul on juhieksam jaanuaris. Vaja ainult tõendit, mul pole kunagi midagi viga olnud.',
   'd7.sandra.lines.1.text': 'Tahan lõpuks ise vanematele külla sõita, mitte kolme bussiga.',

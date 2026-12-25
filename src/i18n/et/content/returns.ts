@@ -36,7 +36,7 @@ export const returns = {
   'jalg.moonika.fu.2.q': 'Kas teie õde tuli kaasa?',
   'jalg.moonika.fu.2.a': 'Ootab autos. Mootor käib, et kohe kirurgi juurde sõita.',
   'jalg.moonika.wrong': 'MRT vastuses on kirjas: healoomuline juhuleid, ravi ega jälgimist ei vaja. Saatekirja neurokirurgile polnud vaja → KEELDU. Asjata tehtud uuring toob sageli asjata muret.',
-  'jalg.moonika.reply.hea': 'Ehk siis tsüst on lihtsalt… üürnik? Hea küll. Viis eurot küsin õelt ikka ära.',
+  'jalg.moonika.reply.hea': 'Ehk siis tsüst on lihtsalt… üürnik? Hea küll. Viis eurot küsin oma õelt ikka ära.',
   'jalg.moonika.reply.kinnita': 'Aitäh! Mu õde tahab operatsiooni filmida.',
 
   'jalg.silver.wants': 'kangem antibiootikum',

@@ -225,7 +225,7 @@ export const d16 = {
   'd16.ahti.reply.keeldu': 'Selge. Jätan energiajoogi ära. Kell teatas just, et olen rahulik.',
   'd16.ahti.reply.kinnita': 'Super! Kell saatis teile südame.',
   'd16.ahti.digilugu.0': 'EKG (õde Maie): rütm korrapärane, siinusrütm 74 korda minutis. Insuldiriski skoor CHA₂DS₂-VA 0 punkti (34 a, muid haigusi pole)',
-  'd16.eliise.remote': 'Tere! Tahan suitsetamise maha jätta. Suitsetan õhtuti rõdul, siis kui naaber ka väljas on. Naaber kolib kuu lõpus ära, nii et aeg oleks sobiv. Kas kirjutate mulle need tabletid, millega teised lahti said? Eliise Raudkats',
+  'd16.eliise.remote': 'Tere! Tahan suitsetamise maha jätta. Suitsetan õhtuti rõdul, siis kui naaber ka väljas on. Naaber kolib kuu lõpus ära, nii et aeg oleks sobiv. Kas kirjutate mulle need tabletid, millega teised suitsust lahti said? Eliise Raudkats',
   'd16.eliise.lines.0.text': 'Tere. Kirjutasin suitsetamisest loobumise pärast, aga vastust ei tulnud.',
   'd16.eliise.lines.1.text': 'Naaber juba pakib. Kas saan need tabletid?',
   'd16.eliise.digilugu.0.text': 'Õde Maie: 2–3 sigaretti päevas, esimene alles õhtul. Fagerströmi test 1 punkt: kerge sõltuvus',

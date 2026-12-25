@@ -131,7 +131,7 @@ export const altEarly: Record<keyof typeof source, string> = {
   'a8.aivo.wrongReason': 'Voldemar Laaneväli’s health record authorises only his daughter — a nephew can’t renew his prescription.',
   'a8.aivo.reply.keeldu': 'Fine. I’ll phone Sirje in the Canaries. She’ll be thrilled. She won’t.',
 
-  'a9.kaidi.wants': 'sick note (until Epiphany)',
+  'a9.kaidi.wants': 'sick note (until New Year)',
   'a9.kaidi.lines.0.text': 'Hello. I’ve got a sort of general weakness. Everything’s an effort. Even holding my phone.',
   'a9.kaidi.lines.1.text': 'The holidays were long. Seven kinds of salad and three birthdays. My body just doesn’t want to go back to work.',
   'a9.kaidi.documents.1.reason': 'General weakness',

@@ -85,7 +85,7 @@ export const d6 = {
   'd6.tiiu.exam.vererohk.result': '124/78 mmHg',
   'd6.tiiu.exam.spaatel.result': 'kurk normaalne',
   'd6.tiiu.followUps.0.question': 'Kas teil on olnud valu rinnus või hingeldust?',
-  'd6.tiiu.followUps.0.answer': 'Ei. Aga nad ütlesid, et ega süda ei ütle ka. Süda on vaikne tapja.',
+  'd6.tiiu.followUps.0.answer': 'Ei. Aga nad ütlesid, et ega süda ise seda ei ütle. Süda on vaikne tapja.',
   'd6.tiiu.followUps.1.question': 'Kas teie suguvõsas on südamehaigusi?',
   'd6.tiiu.followUps.1.answer': 'Isa elas 91-aastaseks. Ema elab praegu. Aga nad olid maainimesed, see ei loe.',
   'd6.tiiu.followUps.2.question': 'Mida MegaKliinik veel soovitas?',

@@ -78,7 +78,7 @@ export const d3 = {
   'd3.tiit.followUps.2.question': 'Kas kodus on keegi, kes teie eest hoolitseb?',
   'd3.tiit.followUps.2.answer': 'Enam mitte. Ilona läks suvel ära ja võttis koera ka. Koer helistab vahel. Ei, koer ei helista. Mitte keegi ei helista.',
   'd3.anu.followUps.0.question': 'Kas lasteaias on praegu palju haigeid?',
-  'd3.anu.followUps.0.answer': 'Pool rühma. Teine pool on lihtsalt vihased.',
+  'd3.anu.followUps.0.answer': 'Pool rühma. Teine pool on lihtsalt vihane.',
   'd3.anu.followUps.1.question': 'Oktoobris olite ka haige. Kas see töö teile üldse sobib?',
   'd3.anu.followUps.1.answer': 'Kas te soovitate mul töökohta vahetada? Kes siis linna lapsi hoiab? Ma räägin sellest lastevanematele.',
   'd3.anu.followUps.2.question': 'Kas teil endal on ka lapsi?',

@@ -83,7 +83,7 @@ export const d1 = {
   'd1.rasmus.followUps.2.question': 'Kas te lähete sel nädalal kuhugi?',
   'd1.rasmus.followUps.2.answer': 'Ei-ei! Ainult… võib-olla reedel festivalile. Aga see ei ole oluline.',
   'd1.kadri.followUps.0.question': 'Kui kaua kurk on valutanud?',
-  'd1.kadri.followUps.0.answer': 'Kolm päeva! Või kaks. Õde ütles, et kolm… Ee, mina ütlesin. Mina ise. Minul valutab.',
+  'd1.kadri.followUps.0.answer': 'Kolm päeva! Või kaks. Mu õde ütles, et kolm… Ee, mina ütlesin. Mina ise. Minul valutab.',
   'd1.kadri.followUps.1.question': 'Kas olete kurguvalu vastu midagi võtnud?',
   'd1.kadri.followUps.1.answer': 'Kummeliteed. Vanaema retsept.',
   'd1.kadri.followUps.2.question': 'Miks te nii kõvasti räägite, kui kurk nii valus on?',

@@ -65,7 +65,7 @@ export const d30 = {
   'd30.edgar.wrongReason': 'Tramadool (opioid) koos unerohuga pärsib hingamist – sellist kombinatsiooni ei kirjutata.',
   'd30.edgar.reply.keeldu': 'Hea küll. Füsioteraapia. Ja ma vaatan täna ülekannet. Te räägite seal ka äpist, eks?',
   'd30.vaike.wants': 'töövõimetusleht täiskasvanud pojale',
-  'd30.vaike.lines.0.text': 'Tere. Mu poeg on haige ja ei saa tulla. Kirjutage talle leht, ma viin ära.',
+  'd30.vaike.lines.0.text': 'Tere. Mu poeg on haige ega saa tulla. Kirjutage talle leht, ma viin ära.',
   'd30.vaike.lines.1.text': 'Ta on viiekümnene, aga emale on ta ikka laps.',
   'd30.vaike.documents.1.fields.0.label': 'Patsient',
   'd30.vaike.documents.1.fields.0.value': 'Indrek Kask (poeg)',

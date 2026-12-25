@@ -59,7 +59,7 @@ export const d2 = {
   'd2.marko.followUps.0.question': 'Kas te olete viimasel ajal midagi tarvitanud?',
   'd2.marko.followUps.0.answer': 'Kas te peate mind narkariks? Ma olen laotöötaja, mitte räppar! Sellest kuuleb terve linn.',
   'd2.marko.followUps.1.question': 'Kas migreen on teil suguvõsas?',
-  'd2.marko.followUps.1.answer': 'Õel on. Tal on igal kuul. Ta seletas mulle täpselt, mida ma peaksin… ee… tundma.',
+  'd2.marko.followUps.1.answer': 'Mu õel on. Iga kuu. Ta seletas mulle täpselt, mida ma peaksin… ee… tundma.',
   'd2.marko.followUps.2.question': 'Mis teie migreeni tavaliselt vallandab?',
   'd2.marko.followUps.2.answer': 'Esmaspäevad. Ja teisipäevad. Täna on teisipäev, eks?',
   'd2.karl.followUps.0.question': 'Kus täpselt valutab?',

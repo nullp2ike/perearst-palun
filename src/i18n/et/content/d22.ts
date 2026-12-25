@@ -67,7 +67,7 @@ export const d22 = {
   'd22.rein.followUps.2.question': 'Kas olete vaktsineeritud?',
   'd22.rein.followUps.2.answer': 'Ei. Ma kartsin, et vaktsiinist jään haigeks. Jäin niisama.',
   'd22.rein.wrongReason': 'Rein on 70, haigus algas eile, kiirtest on positiivne ja SpO₂ on normis – viirusevastane ravim oli talle ette nähtud.',
-  'd22.rein.reply.kinnita': 'Aitäh. Järgmine aasta lasen end vaktsineerida. Ma luban. Naabrimees on tunnistaja.',
+  'd22.rein.reply.kinnita': 'Aitäh. Järgmisel aastal lasen end vaktsineerida. Ma luban. Naabrimees on tunnistaja.',
   'd22.rein.reply.keeldu': 'Aga naabrimees ütles…',
   'd22.gert.wants': 'töövõimetusleht',
   'd22.gert.lines.0.text': 'Tere! Gripp, aga mul on juba parem. Tunnen end hästi. Lihtsalt tahan lehte pikendada.',

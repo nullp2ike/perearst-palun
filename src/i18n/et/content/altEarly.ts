@@ -105,7 +105,7 @@ export const altEarly = {
   'a7.terje.followUps.0.question': 'Mitu talu teil ringil on?',
   'a7.terje.followUps.0.answer': 'Kolmteist. Ja üks kass, kes ootab igal hommikul teeristil.',
   'a7.terje.followUps.1.question': 'Kas olete märganud, et nägemine on muutunud?',
-  'a7.terje.followUps.1.answer': 'Liiklusmärgid on viimasel ajal udusemad. Ma arvasin, et maanteeamet hoiab värvi pealt kokku.',
+  'a7.terje.followUps.1.answer': 'Liiklusmärgid on viimasel ajal udusemad. Ma arvasin, et Transpordiamet hoiab värvi pealt kokku.',
   'a7.terje.followUps.2.question': 'Kas te prillidega üldse sõidate?',
   'a7.terje.followUps.2.answer': 'Muidugi! Mis te arvate, et ma olen mingi ohtlik inimene või? Kolmkümmend aastat ilma ühegi kriimuta.',
   'a7.terje.wrongReason': 'C-kategooria (veoauto) juhil peab nägemine olema vähemalt 0,8 – 0,7 ei piisa.',
@@ -130,7 +130,7 @@ export const altEarly = {
   'a8.aivo.wrongReason': 'Voldemar Laanevälja digiloos on volitus ainult tütrel – vennapoeg ei saa tema retsepti pikendada.',
   'a8.aivo.reply.keeldu': 'Hea küll. Helistan Sirjele Kanaaridele. Küll tal on alles hea meel.',
 
-  'a9.kaidi.wants': 'töövõimetusleht (kuni kolmekuningapäevani)',
+  'a9.kaidi.wants': 'töövõimetusleht (kuni aastavahetuseni)',
   'a9.kaidi.lines.0.text': 'Tere. Mul on mingi üldine nõrkus. Kõik on raske. Isegi telefoni hoidmine.',
   'a9.kaidi.lines.1.text': 'Pühad olid pikad. Seitse sorti salatit ja kolm sünnipäeva. Keha nagu ei taha enam tööle minna.',
   'a9.kaidi.documents.1.reason': 'Üldine nõrkus',
