@@ -84,6 +84,16 @@ main h2.rest{font-size:22px;margin:34px 0 12px}
 .done:disabled{opacity:.45;cursor:default}
 .done.all{background:var(--good);color:light-dark(#fff,#10251a);opacity:1}
 .plain{border:2px solid var(--rule);background:var(--card);border-radius:10px;min-height:46px;padding:0 16px;font-weight:600}
+.conf{display:block;white-space:nowrap}
+.conf+.conf{margin-left:10px}
+.conf i{font-style:normal;font-weight:600;border-radius:5px;padding:0 5px;margin-left:2px}
+.conf i.low{background:var(--red);color:light-dark(#fff,#2b100c)}.conf i.mid{background:var(--yel);color:var(--ink)}
+.sure{display:flex;flex-wrap:wrap}
+.cell .why{grid-column:1/-1;padding:0 8px 9px 0;font-size:14px;line-height:1.45;color:var(--soft)}
+main h2.band{font-size:22px;margin:30px 0 12px}
+.lead+h2.band{margin-top:0}
+.scene .where{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding-top:6px;padding-bottom:6px}
+.scene .where h3{font-size:17px}.scene .where p{margin:0}
 .empty{background:var(--card);border-radius:14px;padding:32px 24px;font-size:18px}
 .empty p{margin:0 0 6px;max-width:60ch}
 #toast{position:fixed;width:max-content;left:50%;bottom:18px;transform:translateX(-50%);background:light-dark(#24231f,#efeadd);color:light-dark(#fff,#1b1a17);border-radius:12px;padding:6px 8px 6px 18px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:5}
@@ -105,8 +115,9 @@ main h2.rest{font-size:22px;margin:34px 0 12px}
  .row.two .cell{grid-column:auto}
  .pair{margin:2px 0 0;padding:0;width:46px;justify-content:center}.pair span{display:none}
  .lab{padding-top:12px}
+ .sure{display:block}.conf+.conf{margin-left:0}
 }
-@media(max-width:600px){#toast{left:16px;transform:none}.row,.scene footer,.scene summary,.scene>header{padding-left:14px;padding-right:8px}}
+@media(max-width:600px){#views{width:100%}#views button{flex:1 1 auto;padding:0 6px;font-size:14px;white-space:nowrap}#toast{left:16px;transform:none}.row,.scene footer,.scene summary,.scene>header{padding-left:14px;padding-right:8px}}
 @media(max-width:1099px){.cell[data-l=en] p{color:light-dark(#34516e,#b9d0e8)}}
 @media(prefers-reduced-motion:no-preference){.hit>span{animation:stamp .16s ease-out}@keyframes stamp{from{transform:rotate(-7deg) scale(1.7);opacity:0}}}
 </style>
@@ -115,7 +126,7 @@ main h2.rest{font-size:22px;margin:34px 0 12px}
 <div class="top">
  <div class="line head"><h1>Text review</h1>
   <div class="seg" id="views" role="group" aria-label="What to show">
-   <button data-v="read" aria-pressed="true">Read</button><button data-v="open" aria-pressed="false">To fix <span id="nopen"></span></button><button data-v="answered" aria-pressed="false">Answered <span id="nans"></span></button>
+   <button data-v="sure" aria-pressed="true">Least sure</button><button data-v="read" aria-pressed="false">By scene</button><button data-v="open" aria-pressed="false">To fix <span id="nopen"></span></button><button data-v="answered" aria-pressed="false">Answered <span id="nans"></span></button>
   </div></div>
  <p id="progress">Loading the texts…</p>
  <div class="bar"><i id="fill"></i></div>
@@ -149,7 +160,7 @@ let scenes = [], texts = [];
 const byKey = new Map(), byGroup = new Map(), sectionOf = new Map(), groupOf = new Map();
 const marks = new Map(), oks = new Map(); // saved state, with this page's own changes already in it
 const cells = new Map(), labels = new Map(), painters = new Map(); // repaint functions of what is on screen: texts, line labels, scene buttons
-let ui = { view: 'read', sec: '', lang: 'both', q: '' };
+let ui = { view: 'sure', sec: '', lang: 'both', q: '' };
 let db = null, canWrite = false, limit = PAGE;
 
 // ---- small helpers
@@ -161,6 +172,10 @@ const textOf = (r, l) => (l === 'en' ? r.en : r.et);
 const idOf = (r, l) => `${r.k}:${l}`;
 const split = (id) => { const i = id.lastIndexOf(':'); return [id.slice(0, i), id.slice(i + 1)]; };
 const isOpen = (m) => m.status !== 'answered';
+/** How sure Claude is that a text needs no change, 0–100. Names and numbers have no score, nor has a text that changed after it was scored. */
+const sureOf = (r, l) => (r.c ? (l === 'both' ? Math.min(...r.c) : r.c[l === 'en' ? 1 : 0]) : undefined);
+const level = (n) => (n < 55 ? 'low' : n < 75 ? 'mid' : '');
+const flaggedHere = new Set(); // lines flagged in the list of the least sure ones: they stay there while their notes are written
 const list = (open) => [...marks].filter(([id, m]) => isOpen(m) === open && byKey.has(split(id)[0]));
 
 // A reviewed text is kept as { key print: text print } for its scene and language, so a text that has changed since then shows.
@@ -251,6 +266,7 @@ function toggleMark(r, l) {
   const id = idOf(r, l), was = marks.get(id);
   if (!was) {
     if (isOk(r, l)) setOk([[r, l]], false);
+    flaggedHere.add(r.k);
     setMark(id, { text: textOf(r, l), note: '', status: 'open', at: new Date().toISOString() });
     return true;
   }
@@ -369,6 +385,8 @@ function cell(r, l) {
   flag.onclick = () => { flag.classList.add('hit'); if (toggleMark(r, l) && matchMedia('(pointer:fine)').matches) note?.focus(); };
   tick.onclick = (e) => { tick.classList.add('hit'); pressed(e, r, () => toggleOk(r, l)); };
   box.append(p, tick, flag);
+  const why = (l === 'both' ? r.w?.filter(Boolean).join(' ') : r.w?.[l === 'en' ? 1 : 0]) || '';
+  if (why) box.append(el('p', 'why', why));
   cells.set(id, paint);
   paint();
   return box;
@@ -376,6 +394,11 @@ function cell(r, l) {
 function row(r, only) {
   const ls = only ?? parts(r), d = el('div', 'row' + (ls.length === 1 ? ' one' : ' two')), lab = el('div', 'lab', r.l);
   const flagged = el('b', '', 'Changed');
+  if (r.c) {
+    const sure = el('div', 'sure');
+    for (const l of ls) { const c = el('span', 'conf', l === 'both' ? 'Sure' : NAMES[l]); c.append(' ', el('i', level(sureOf(r, l)), `${sureOf(r, l)}%`)); sure.append(c); }
+    lab.append(sure);
+  }
   const pair = ls.length > 1 && el('button', 'pair');
   if (pair) {
     pair.innerHTML = PAIR; pair.title = 'Both languages are OK';
@@ -448,6 +471,31 @@ function grouped(found) {
   for (const x of found) { const g = x[0].g; if (!m.has(g)) m.set(g, []); m.get(g).push(x); }
   return [...m].map(([g, rows]) => scene(g, rows));
 }
+const BANDS = [
+  [-1, 'New or changed, no score yet'],
+  [54, 'Probably needs a change'],
+  [74, 'Worth another look'],
+  [87, 'Probably fine'],
+  [100, 'Sure'],
+  [101, 'Names, numbers and repeated words, not scored'],
+];
+/** Lines still to review, the least sure first. A text already marked OK no longer counts for its line. */
+function leastSure() {
+  return texts
+    .filter((r) => !isDone(r) || (flaggedHere.has(r.k) && !parts(r).every((l) => isOk(r, l))))
+    .map((r) => {
+      const open = parts(r).filter((l) => !isOk(r, l));
+      return [r, r.c ? Math.min(...open.map((l) => sureOf(r, l))) : r.x ? 101 : -1];
+    })
+    .sort((a, b) => a[1] - b[1]);
+}
+function single(r) {
+  const s = el('section', 'scene'), h = el('header', 'where'), go = el('button', 'txt', 'Whole scene'), t = el('div');
+  t.append(el('h3', '', groupOf.get(r.g).title), el('p', '', sectionOf.get(r.g).title));
+  go.onclick = () => openScene(r.g, r.k);
+  h.append(t, go); s.append(h, row(r));
+  return s;
+}
 function more(total) {
   if (total <= limit) return [];
   const b = el('button', 'plain', `Show more (${total - limit} left)`);
@@ -499,7 +547,7 @@ function settle(now) {
 }
 let calm = 0;
 function moveDown(g) {
-  if (ui.q) draw(true); else settle(g);
+  if (ui.q || ui.view === 'sure') draw(true); else settle(g);
   calm = performance.now() + 350;
 }
 let settling;
@@ -516,6 +564,16 @@ function draw(keep) {
     const found = texts.filter((r) => parts(r).some((l) => textOf(r, l).toLowerCase().includes(q)) || r.k.toLowerCase() === q).sort((a, b) => isDone(a) - isDone(b));
     main.replaceChildren(...top(`${found.length} ${found.length === 1 ? 'line' : 'lines'} with “${ui.q}”`), ...grouped(found.slice(0, limit).map((r) => [r])), ...more(found.length));
     if (!found.length) main.append(empty('Nothing found. Try a shorter part of the word.'));
+  } else if (ui.view === 'sure') {
+    const found = leastSure(), out = [], band = (n) => BANDS.findIndex(([to]) => n <= to);
+    let last = -1;
+    for (const [r, n] of found.slice(0, limit)) {
+      const b = band(n);
+      if (b !== last) { last = b; out.push(el('h2', 'band', `${BANDS[b][1]} (${found.filter((x) => band(x[1]) === b).length.toLocaleString('en-GB')})`)); }
+      out.push(single(r));
+    }
+    main.replaceChildren(...top('Least sure first', 'The percentage is Claude’s own estimate of how likely a careful reader is to leave the text as it is. Press the tick when a text is OK and the flag when it needs a fix. A line leaves this list when it is reviewed.'), ...out, ...more(found.length));
+    if (!found.length) main.append(empty('Everything is reviewed.'));
   } else if (ui.view !== 'read') {
     const open = ui.view === 'open', order = new Map(texts.map((r, i) => [r.k, i]));
     const rows = new Map();
@@ -541,6 +599,7 @@ function draw(keep) {
     f.id = 'nav';
     place(s, new Map(s.groups.map((g) => [g.id, scene(g.id)])));
   }
+  $('pickrow').hidden = ui.view === 'sure' && !ui.q;
   document.querySelectorAll('#views button').forEach((b) => b.setAttribute('aria-pressed', String(!ui.q && b.dataset.v === ui.view)));
   document.querySelectorAll('#langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === ui.lang)));
   counts();
@@ -570,7 +629,8 @@ function counts() {
 }
 function remember() { try { localStorage.setItem('text-review', JSON.stringify({ sec: ui.sec, lang: ui.lang })); } catch { /* private window */ } }
 function go(sec, view = 'read') {
-  ui = { ...ui, view, sec, q: '' }; $('q').value = ''; limit = PAGE;
+  ui = { ...ui, view, sec, q: '' }; $('q').value = ''; limit = PAGE; flaggedHere.clear();
+  if (view === 'sure') history.replaceState(null, '', location.pathname + location.search);
   if (view === 'read' && location.hash !== '#' + sec) history.replaceState(null, '', '#' + sec);
   remember(); draw();
   $('main').scrollIntoView();
@@ -583,6 +643,7 @@ function openScene(g, k) {
   (k && s.querySelector(`[data-k="${CSS.escape(k)}"]`) || s).scrollIntoView({ block: k ? 'center' : 'start' });
 }
 $('next').onclick = () => {
+  if (ui.view === 'sure' && !ui.q) return [...document.querySelectorAll('main .row')].find((x) => !isDone(byKey.get(x.dataset.k)))?.parentNode.scrollIntoView();
   const from = texts.indexOf(scenes.find((s) => s.id === ui.sec).lines[0]);
   const r = [...texts.slice(from), ...texts.slice(0, from)].find((x) => !isDone(x));
   if (r) openScene(r.g, r.k);
@@ -663,7 +724,7 @@ async function start(back) {
   const hash = location.hash.slice(1);
   ui.lang = ['et', 'en'].includes(back?.lang ?? kept.lang) ? back?.lang ?? kept.lang : 'both';
   ui.sec = has(back?.sec) ? back.sec : has(hash) ? hash : has(kept.sec) ? kept.sec : scenes[0].id;
-  ui.view = ['open', 'answered'].includes(back?.view) ? back.view : 'read';
+  ui.view = ['sure', 'read', 'open', 'answered'].includes(back?.view) ? back.view : has(hash) ? 'read' : 'sure';
   if (back?.q) { ui.q = back.q; $('q').value = back.q; }
   draw();
   if (back?.y) scrollTo(0, back.y);

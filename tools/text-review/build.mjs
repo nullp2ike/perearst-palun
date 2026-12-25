@@ -2,9 +2,12 @@
 //   index.html   copied from this folder
 //   scenes.json  sections and the groups (patients, calls, screens) in them, in the order they are read
 //   texts.json   one record per line: every game text in Estonian and English, with a label saying where it is used
+//                and how sure Claude is of it (scores.json in this folder, see „Text review page" in docs/I18N.md)
+// `npm run text-review -- --unscored` also lists the texts that are new or have changed since they were scored.
 // The content modules are loaded with a dictionary that returns the key itself, so each key can be traced to
 // the patient, call or paper that shows it.
-import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
@@ -275,6 +278,21 @@ for (const r of records) {
   const short = r.et.length <= 40 && !/asks|answers|says|admits|points out/.test(r.l);
   if (!word.test(r.et.replace(/\b(mmHg|SpO₂|mcg)\b/g, '')) || (r.et === r.en && short && !/translation/i.test(r.l) && /Paper|Who/.test(r.l)) || (short && shown.has(pair))) r.x = 1;
   shown.add(pair);
+}
+
+/** Scores: { key: [Estonian, English, print of the scored texts, why the Estonian is low, why the English is low] }. */
+const scores = JSON.parse(readFileSync(join(here, 'scores.json'), 'utf8'));
+const print = (r) => createHash('sha1').update(`${r.et}\n${r.en}`).digest('base64url').slice(0, 8);
+for (const r of records) {
+  const s = scores[r.k];
+  if (r.x || s?.[2] !== print(r)) continue;
+  r.c = [s[0], s[1]];
+  if (s[3] || s[4]) r.w = [s[3] ?? '', s[4] ?? ''];
+}
+const unscored = records.filter((r) => !r.x && !r.c);
+if (unscored.length) {
+  console.warn(`${unscored.length} texts are new or have changed and need a score in tools/text-review/scores.json`);
+  if (process.argv.includes('--unscored')) unscored.forEach((r) => console.log(JSON.stringify({ k: r.k, et: r.et, en: r.en, print: print(r) })));
 }
 
 rmSync(out, { recursive: true, force: true });
