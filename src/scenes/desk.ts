@@ -4,6 +4,7 @@ import { type Weather, weatherAt } from '../content/weather';
 import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg, deskPropsSvg, deskTopSvg, diplomaSvg } from '../art/cabinet';
 import { takeTestCalls } from '../debug/testCall';
 import { settingsButton } from './sound';
+import { DoorShadows } from './doorShadows';
 import { testerMode } from '../debug/access';
 import { patientSvg } from '../art/patient';
 import { inspectorSvg, residentSvg, RESIDENT_LOOK } from '../art/inspector';
@@ -127,7 +128,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const listEl = $('.tb-list');
     const budgetEl = scene.querySelector('.tb-budget') as HTMLElement | null;
     const portrait = $('.portrait');
-    const crowd = $('.crowd');
+    const shadows = new DoorShadows($('.crowd'), typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
     const nameplate = $('.nameplate');
     const dialog = $('.dialog');
     const followBox = $('.followups');
@@ -240,7 +241,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
     const write = (el: Element, text: string) => {
       if (el.textContent !== text) el.textContent = text;
     };
-    function hud() {
+    function hud(dt = 0) {
       lookOut();
       // Arvutis võib jääda hiljaks: siis näitab kell päris aega.
       write(clockEl, fmtClock(ses.hasInbox ? ses.minute : Math.min(ses.minute, ses.dayLength)));
@@ -264,7 +265,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
         vaccinesEl.classList.toggle('neg', s.vaccines === 0);
       }
       const waiting = Math.min(queue.length + ses.walkInsWaiting, 9);
-      if (crowd.childElementCount !== waiting) crowd.innerHTML = Array.from({ length: waiting }, (_, i) => `<span class="sil" style="left:${-6 + i * 10}%;height:${54 + ((i * 7) % 3) * 7}%"></span>`).join('');
+      shadows.update(waiting, dt, !ses.closed);
       if (!current && !busy) {
         if (ses.walkInWaiting) write(nextBtn, t('walkin.next'));
           else if (ses.canCallNext) write(nextBtn, t('desk.next'));
@@ -468,7 +469,7 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const dt = Math.min((now - last) / 1000, 0.25);
       last = now;
       if (!paused && !sideways?.matches) handle(ses.advance(dt * ses.clockSpeed));
-      hud();
+      hud(paused || sideways?.matches ? 0 : dt);
       setRinging(!finished && phone.classList.contains('ringing'));
       if (!finished) raf = requestAnimationFrame(tick);
     };

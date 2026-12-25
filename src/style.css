@@ -178,8 +178,20 @@ kbd { font-size: 10px; background: #0002; padding: 1px 4px; border-radius: 3px; 
 .cab-diploma svg { display: block; width: 100%; }
 .crowd { position: absolute; left: 21.6%; width: 65%; top: 13.8%; height: 38%; overflow: hidden;
   background: linear-gradient(#c3d0c7, #aebfb3); }
-.sil { position: absolute; bottom: -8%; width: 26%; height: 60%; background: #61766a; border-radius: 45% 45% 10% 10% / 30% 30% 6% 6%; filter: blur(1.6px); }
-.sil::before { content: ''; position: absolute; left: 50%; bottom: 96%; width: 62%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: inherit; }
+.sil { position: absolute; left: 0; bottom: -8%; transform-origin: 50% 100%; filter: blur(1.6px); }
+.sil i { position: absolute; inset: 0; background: #61766a; border-radius: 45% 45% 10% 10% / 30% 30% 6% 6%; transform-origin: 50% 100%; }
+.sil b { position: absolute; left: 50%; bottom: 96%; width: 62%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: inherit; }
+.sil.hat b::after, .sil.bun b::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); background: inherit; }
+.sil.hat b::after { bottom: 62%; width: 122%; height: 52%; border-radius: 50% 50% 22% 22%; }
+.sil.bun b::after { bottom: 86%; width: 50%; height: 46%; border-radius: 50%; }
+.sil i { transition: background-color 1s; }
+.sil.near i { background-color: #4c6055; }
+.sil.walk i { animation: sil-walk .7s ease-in-out infinite; }
+.sil.sway i { animation: sil-sway 2.6s ease-in-out; }
+.sil.look b { animation: sil-look 2.6s ease-in-out; }
+@keyframes sil-walk { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: translateY(-2.5%) rotate(1.6deg); } }
+@keyframes sil-sway { 0%, 100% { transform: none; } 30% { transform: rotate(-5deg); } 70% { transform: rotate(4deg); } }
+@keyframes sil-look { 0%, 100% { transform: translateX(-50%); } 25%, 45% { transform: translateX(-74%); } 65%, 85% { transform: translateX(-28%); } }
 .portrait { position: absolute; left: 50%; bottom: 0; width: 230px; height: 276px; transform: translateX(-50%); transition: transform .45s, opacity .45s; }
 /* Sisenemine käib ainult kaadrite järgi. Üleminek on lahkumise jaoks: kui `.leave` eemaldatakse järgmise patsiendi
    tulekul, ei tohi see käivituda (WebKit jooksutas seda kaadrite kõrval ja patsient libises sisse kaks korda). */
