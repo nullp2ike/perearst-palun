@@ -111,7 +111,7 @@ export const nurse = {
   'vaba.jarg.line.5': 'Tere. Kukkusin jääl ja murdsin kaks roiet. Palun ärge täna nalja tehke.',
   'vaba.jarg.what.5': 'Kahe roide murd',
   'vaba.jarg.ask.0': 'Leht avati haiglas, nüüd oleks vaja seda pikendada.',
-  'vaba.jarg.ask.1': 'Paluksin lehte edasi. Haigla paber on siin.',
+  'vaba.jarg.ask.1': 'Paluksin lehte pikendada. Haigla paber on siin.',
   'vaba.jarg.ask.2': 'Tulin lehe pikenduse järele. Kõik peaks paberil kirjas olema.',
   'vaba.jarg.ask.3': 'Kas saaksite lehte jätkata? Rohkem mul täna muresid ei ole.',
   'vaba.jarg.ask.4': 'Vaja oleks ainult pikendust. Kõik muu tehti haiglas ära.',

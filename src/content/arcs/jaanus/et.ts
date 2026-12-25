@@ -81,7 +81,7 @@ export const et = {
   'jaanus.fate3': 'Jaanuse ema paranes ja Jaanus jäi tööle. Teist lehte ta sinult ei saanud ega pahandanud ka. Kevadel parandas ta tasuta su praksise katuse.',
   'jaanus.fate4': 'Jaanus andis MegaApteegi sisememo ajakirjanikule. Ta vallandati jälle. Nüüd töötab ta kohalikus ehitusfirmas ja ütleb sulle tänaval tere.',
   'jaanus.fate6': 'Jaanus tõstis nädal aega palavikuga pakke ja nakatas kogu laovahetuse. MegaApteegi sisememo jäi tema jope taskusse ja läks pesumasinasse.',
-  'jaanus.fate5': 'Jaanus kaotas töö ja läks Soome ehitusele. Ema jäi üksi külla.',
+  'jaanus.fate5': 'Jaanus kaotas töö ja läks Soome ehitusele. Ema jäi üksi koju.',
   'jaanus.d6.maie': 'Jaanus Põder jälle. Pakk on sama kujuga nagu eelmine kord. Ja sama lõhnaga.',
   'jaanus.d6.wants': 'hooldusleht (7 päeva)',
   'jaanus.d6.lines.0.text': 'Doktor! Häid pühi! Emal on jälle halvem, ei tõuse voodistki. Mul on vaja veel üks hooldusleht.',
