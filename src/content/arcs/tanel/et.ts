@@ -2,7 +2,7 @@
 export const et = {
   'tanel.call_d16.caller': 'Tanel Lindmäe, MegaKliinik',
   'tanel.call_d16.topic': 'Tanel MegaKliinikust küsis, kas ta võib kinnitada TI pakutud antibiootikumi lapsele, keda ükski arst pole näinud.',
-  'tanel.call_d16.text': 'Tere, vabandust, et segan… Ma olen Tanel, MegaKliiniku terviseassistent. Mul on siin ema kolmeaastase poisiga: palavik, köha, nutab kõrva pärast. MegaDoc TI ütleb „äge keskkõrvapõletik, kindlus 91%, amoksitsilliin". Arsti täna majas ei ole, süsteem ootab ainult minu kinnitust. Ma tegin kursuse, kaks nädalat. Kas ma võin kinnitada?',
+  'tanel.call_d16.text': 'Tere, vabandust, et segan… Ma olen Tanel, MegaKliiniku terviseassistent. Mul on siin ema kolmeaastase poisiga: palavik, köha, nutab, sest kõrv valutab. MegaDoc TI ütleb „äge keskkõrvapõletik, kindlus 91%, amoksitsilliin". Arsti täna majas ei ole, süsteem ootab ainult minu kinnitust. Ma tegin kursuse, kaks nädalat. Kas ma võin kinnitada?',
   'tanel.call_d16.opt0_label': '„Te ei ole arst ja masin ei näe last. Saatke nad täna arsti juurde."',
   'tanel.call_d16.opt0_reply': '…Aga süsteem on ju 91% kindel. …Hea küll. Ma helistan valvearstile. Keegi pole mulle seda varem öelnud. Aitäh.',
   'tanel.call_d16.opt1_label': '„Kui masin on 91% kindel, siis kinnitage."',
@@ -12,9 +12,9 @@ export const et = {
   'tanel.call_d16.ignore': 'Kõnepost: „Tere, MegaKliinikust, Tanel… Mul oli küsimus TI kohta. Ei, pole hullu. Ma kinnitan ise."',
   'tanel.note_hoiatatud': 'Tanel MegaKliinikust saatis poisi valvearsti juurde. Valvearst kuulas kopse: kopsupõletik, mitte kõrvapõletik. Laps sai õige ravi õigel ajal.',
   'tanel.note_usub': 'MegaKliiniku reklaam lehes: „Meie MegaDoc TI kinnitas eile 1200 ravisoovitust. Ooteaeg: 0 minutit."',
-  'tanel.d22.wants': 'töövõimetuslehe pikendus',
+  'tanel.d22.wants': 'töövõimetusleht',
   'tanel.d22.lines.0': 'Tere. Ma käisin üleeile MegaKliinikus, sinna sai kohe. Noormees pani mu jutu tahvlisse ja masin ütles, et viirus. Siin on paber.',
-  'tanel.d22.lines.1': 'Aga ma ei saa enam trepist üles. *hingeldab* Kas viirus võib nii kaua kesta?',
+  'tanel.d22.lines.1': 'Tahtsin haiguslehte küsida, aga ma ei saa enam trepist üles. *hingeldab* Kas viirusega ongi nii?',
   'tanel.d22.doc.title': 'MegaDoc TI hinnang',
   'tanel.d22.doc.dxLabel': 'Hinnang',
   'tanel.d22.doc.dx': 'Viirusinfektsioon (kindlus 94%). Puhkus, vedelik.',
@@ -83,5 +83,5 @@ export const et = {
   'tanel.fate.usub': 'Tanel kinnitas järgmise kuu jooksul 2300 TI otsust. Ühtki ta ise üle ei vaadanud. MegaKliinik nimetas ta „kuu töötajaks".',
   'tanel.fate.jurist': 'Tanel ei allkirjastanud konfidentsiaalsuslepingut ega tulnud avalikule istungile. Ta töötab nüüd laos. „Siin vaatan enne kasti sisse ja alles siis kinnitan."',
   'tanel.fate.aidatud': 'Tanel puhkas kaks nädalat ja läks siis MegaKliinikusse tagasi. Nüüd vaatab ta kõigepealt patsiendile otsa ja alles siis ekraani.',
-  'tanel.fate.siret_paastetud': 'Siret Ojamaa sai haiglas kopsupõletikule ravi ja tuli nimistusse tagasi. MegaKliiniku paberi kinnitas ta hoiatuseks magnetiga külmkapi uksele.',
+  'tanel.fate.siret_paastetud': 'Siret Ojamaa sai haiglas kopsupõletikule ravi ja käib nüüd jälle sinu juures. MegaKliiniku paberi kinnitas ta hoiatuseks magnetiga külmkapi uksele.',
 };

@@ -48,6 +48,12 @@ const LETTER_ONLY_THANKS = 2;
 
 const DAY_MS = 86_400_000;
 const before = (date: string, days: number) => new Date(Date.parse(date) - days * DAY_MS).toISOString().slice(0, 10);
+/** Visiidi kuupäev digiloos: nädalavahetusel ja suurel pühal on praksis kinni, siis loeb eelmine tööpäev. */
+const HOLIDAYS = ['01-01', '02-24', '05-01', '06-23', '06-24', '08-20', '12-24', '12-25', '12-26'];
+const visit = (date: string, days: number): string => {
+  const iso = before(date, days);
+  return [0, 6].includes(new Date(iso).getUTCDay()) || HOLIDAYS.includes(iso.slice(5)) ? visit(iso, 1) : iso;
+};
 const dmy = (iso: string) => iso.split('-').reverse().join('.');
 
 function shuffled<T>(items: T[], key: string): T[] {
@@ -120,7 +126,7 @@ export function messageCase(day: DayContent, seed: number, index: number): Patie
   const drug = t(`kiri.drug.${d}.name` as TKey);
   const why = t(`kiri.drug.${d}.why` as TKey);
   const longTerm = (dg: string, reason: string, days: number): DigiluguEntry[] => [
-    { date: before(day.date, 500 + pick('since', 900)), text: t('kiri.dl.longTerm', { drug: dg, why: reason }), fact: 'dl.pysiravi' },
+    { date: visit(day.date, 500 + pick('since', 900)), text: t('kiri.dl.longTerm', { drug: dg, why: reason }), fact: 'dl.pysiravi' },
     { date: before(day.date, days), text: t('kiri.dl.rx', { drug: dg }), fact: 'dl.retsept' },
   ];
   const base = {
@@ -174,7 +180,7 @@ export function messageCase(day: DayContent, seed: number, index: number): Patie
         ...base, wants: t('kiri.wants.painkiller'), remote: remote({ reply: { kinnita: thanks, keeldu: t('kiri.tugev.keeldu') } }), lines: lines(),
         documents: [rxRenewal(name, strong)],
         digilugu: [
-          { date: before(day.date, days + 40), text: t('kiri.dl.back') },
+          { date: visit(day.date, days + 40), text: t('kiri.dl.back') },
           { date: before(day.date, days), text: t('kiri.dl.strong', { drug: strong }), fact: 'dl.tramadool' },
         ],
         correct: [ok ? 'kinnita' : 'keeldu'], ...(ok ? {} : { refusal: ['ohtlik', 'tingimus'] as const satisfies PatientCase['refusal'] }),
@@ -208,7 +214,7 @@ export function messageCase(day: DayContent, seed: number, index: number): Patie
       return {
         ...base, wants: t('kiri.wants.antibiotic'),
         remote: remote({ correct: ['vastuvott'], wrongReason: t('kiri.vaatlus.wrong'), reply: { keeldu: t('kiri.vaatlus.keeldu'), kinnita: thanks } }), lines: lines(),
-        documents: [rxRenewal(name, t('kiri.drug.antibiotic'))], digilugu: [{ date: before(day.date, 200 + pick('visit', 200)), text: t('kiri.dl.healthy') }],
+        documents: [rxRenewal(name, t('kiri.drug.antibiotic'))], digilugu: [{ date: visit(day.date, 200 + pick('visit', 200)), text: t('kiri.dl.healthy') }],
         exam: { kraadiklaas: { result: t('kiri.exam.temp') }, stetoskoop: { result: t('vaba.exam.lungs') }, spaatel: { result: t('vaba.exam.throatRed') } },
         correct: ['keeldu'], refusal: ['tingimus', 'ohtlik', 'terve'], wrongReason: t('kiri.vaatlus.wrongVisit'), onWrong: { auditRisk: 5 },
         reply: { keeldu: t('kiri.vaatlus.keelduKohal'), kinnita: thanksHere },
@@ -216,7 +222,7 @@ export function messageCase(day: DayContent, seed: number, index: number): Patie
     case 'kiirabi':
       return {
         ...base, acute: true, look: { ...look, pale: true }, wants: t(`kiri.kiirabi.${variant}.wants` as TKey), remote: remote(), lines: [],
-        documents: [], digilugu: [{ date: before(day.date, 200 + pick('visit', 200)), text: t('kiri.dl.healthy') }],
+        documents: [], digilugu: [{ date: visit(day.date, 200 + pick('visit', 200)), text: t('kiri.dl.healthy') }],
         correct: ['kiirabi'], ...(variant < 3 ? { diagnosis: 'infarkt' as const } : {}),
         wrongReason: t(variant < 3 ? 'kiri.kiirabi.wrongHeart' : variant < 5 ? 'kiri.kiirabi.wrongBreath' : 'kiri.kiirabi.wrongRash'), onWrong: { listSize: -10, burnout: 4 },
         reply: { kiirabi: t('kiri.kiirabi.ok'), kinnita: t('kiri.kiirabi.bad'), keeldu: t('kiri.kiirabi.bad') },

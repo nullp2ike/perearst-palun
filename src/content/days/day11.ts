@@ -63,7 +63,7 @@ export const day11: DayContent = {
         { text: t('d11.allan.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Allan Rebane', sex: 'M', born: '1971-05-21', expires: '30.09.2029', photo: photoOf(ALLAN) }),
+        idCard({ name: 'Allan Rebane', sex: 'M', born: '1983-05-21', expires: '30.09.2029', photo: photoOf(ALLAN) }),
         { kind: 'kliinik', title: t('d11.allan.documents.1.title'), fields: [{ label: t('d11.allan.documents.1.fields.0.label'), value: t('d11.allan.documents.1.fields.0.value'), fact: 'mega.kolesterool' }, { label: t('d11.allan.documents.1.fields.1.label'), value: t('d11.allan.documents.1.fields.1.value') }, { label: t('d11.allan.documents.1.fields.2.label'), value: t('d11.allan.documents.1.fields.2.value') }] },
       ],
       digilugu: [

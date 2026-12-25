@@ -13,9 +13,9 @@ export const en: Record<keyof typeof source, string> = {
   'tanel.call_d16.ignore': 'Voicemail: “Hello, it’s Tanel from MegaClinic… I had a question about the AI. No, it’s fine. I’ll just approve it.”',
   'tanel.note_hoiatatud': 'Tanel from MegaClinic sent the boy to the doctor on duty. The doctor listened to his chest: pneumonia, not an ear infection. The child got the right treatment in time.',
   'tanel.note_usub': 'MegaClinic ad in the newspaper: “Yesterday our MegaDoc AI approved 1,200 treatment recommendations. Waiting time: 0 minutes.”',
-  'tanel.d22.wants': 'sick note extension',
+  'tanel.d22.wants': 'a sick note',
   'tanel.d22.lines.0': 'Hello. The day before yesterday I went to MegaClinic, you get in straight away there. A young man typed what I said into an iPad and the machine said it’s a virus. Here’s the printout.',
-  'tanel.d22.lines.1': 'But I can’t get up the stairs any more. *out of breath* Can a virus go on this long?',
+  'tanel.d22.lines.1': 'I wanted to ask for a sick note, but I can’t get up the stairs any more. *out of breath* Is that normal with a virus?',
   'tanel.d22.doc.title': 'MegaDoc AI assessment',
   'tanel.d22.doc.dxLabel': 'Assessment',
   'tanel.d22.doc.dx': 'Viral infection (confidence 94%). Rest, fluids.',
@@ -84,5 +84,5 @@ export const en: Record<keyof typeof source, string> = {
   'tanel.fate.usub': 'Over the next month Tanel approved 2,300 AI decisions. He didn’t check a single one himself. MegaClinic named him “Employee of the Month”.',
   'tanel.fate.jurist': 'Tanel didn’t sign the confidentiality agreement, and didn’t come to the hearing. He works in a warehouse now. “Here I look inside the box first, and only then approve it.”',
   'tanel.fate.aidatud': 'Tanel rested for two weeks and then went back to MegaClinic. Now he looks at patients before he looks at the screen.',
-  'tanel.fate.siret_paastetud': 'Siret Ojamaa was treated for pneumonia in hospital and came back to your list. She stuck the MegaClinic printout on her fridge door with a magnet, as a warning.',
+  'tanel.fate.siret_paastetud': 'Siret Ojamaa was treated for pneumonia in hospital and comes to you again now. She stuck the MegaClinic printout on her fridge door with a magnet, as a warning.',
 };

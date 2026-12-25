@@ -193,7 +193,7 @@ export const d8 = {
   'd8.vilma.followUps.1.question': 'Mis seal voodis täpselt juhtub?',
   'd8.vilma.followUps.1.answer': 'Keeran paremale, tuba keerab vasakule. Loen kolmekümneni ja sõit on läbi. Püsti olles ei juhtu midagi.',
   'd8.vilma.followUps.2.question': 'Kas teil on karusselliga varasemaid kogemusi?',
-  'd8.vilma.followUps.2.answer': '1974, Tivoli. Vend oksendas mu uuele kleidile.',
+  'd8.vilma.followUps.2.answer': '1974, lunapark. Vend oksendas mu uuele kleidile.',
   'd8.vilma.wrongReason': 'Pööritus tuleb ainult pead keerates ja läheb minutiga mööda, kõne ja jõud on korras: kristallid sisekõrvas on paigast läinud. Aitavad asendivõtted, peauuringut pole vaja → KEELDU.',
   'd8.vilma.reply.saatekiri': 'Aitäh! Kui sealt mõni kruvi leitakse, andke see mulle tagasi.',
   'd8.vilma.reply.keeldu': 'Kristallid? Kõrvas? Olen siis väärtuslikum, kui mees arvas.',

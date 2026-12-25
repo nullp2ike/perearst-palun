@@ -500,6 +500,7 @@ export const LATE: Record<number, PatientCase[]> = {
       ],
       digilugu: [
         { date: '2016-04-25', text: t('a28.guido.digilugu.0.text'), fact: 'dl.diabeet' },
+        { date: '2022-09-14', text: t('a28.guido.digilugu.2.text') },
         { date: '2027-01-14', text: t('a28.guido.digilugu.1.text') },
       ],
       exam: {

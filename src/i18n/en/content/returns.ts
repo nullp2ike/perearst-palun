@@ -16,7 +16,7 @@ export const returns: Record<keyof typeof source, string> = {
   'jalg.rein.fu.1.a': 'When I breathe in. Breathing out is quite pleasant.',
   'jalg.rein.fu.2.q': 'What did you take for the cough?',
   'jalg.rein.fu.2.a': 'Cough drops. Three packets. The packets ran out before the cough did.',
-  'jalg.rein.wrong': 'The fever came back, breathing in hurts and there are crackles in the lung: the pneumonia has got worse → REFERRAL for an X-ray. A painkiller would have hidden it a second time.',
+  'jalg.rein.wrong': 'The fever came back, breathing in hurts and there are crackles in the lung: the pneumonia has got worse → REFERRAL for an X-ray. A painkiller would only have hidden it.',
   'jalg.rein.reply.hea': 'So it’s the X-ray after all. We could have done it straight away, but then I’d have no story to tell.',
   'jalg.rein.reply.kinnita': 'Thanks. If this doesn’t help either, I’ll come a third time. It’s warm in here.',
 
@@ -120,7 +120,7 @@ export const returns: Record<keyof typeof source, string> = {
   'jalg.urmet.line.0': 'Hello. My nose is still blocked. But now I have spots.',
   'jalg.urmet.line.1': 'They came yesterday, after a tablet. My wife’s counting them, she got to a hundred. Give me another kind, that one must have been the wrong flavour.',
   'jalg.urmet.paper': 'Antibiotic (another kind)',
-  'jalg.urmet.reason': 'Runny nose, 17 days',
+  'jalg.urmet.reason': 'Blocked nose, 17 days',
   'jalg.urmet.exam.kraadiklaas': '36.7 °C',
   'jalg.urmet.exam.stetoskoop': 'lungs clear',
   'jalg.urmet.exam.spaatel': 'throat normal, no swelling',

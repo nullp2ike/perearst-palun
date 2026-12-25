@@ -213,7 +213,7 @@ export const d26 = {
   'd26.lisandra.wants': 'rohi veipimisest loobumiseks',
   'd26.lisandra.remote': 'Tere! Olen 17 ja tahan veipimise maha jätta. Esimene kord on enne hambapesu ja teiseks vahetunniks lähen juba närvi. Õpetaja sai tablettidega suitsust lahti. Kas mina saan ka? Emale rääkisin ära, ta isegi ei karjunud. Lisandra Vahur',
   'd26.lisandra.lines.0.text': 'Tere. Kirjutasin veipimise pärast, aga vastust ei tulnud.',
-  'd26.lisandra.lines.1.text': 'Olen 17 ja tahan lahti saada. Õpetaja sai tabletid. Kas mina saan ka?',
+  'd26.lisandra.lines.1.text': 'Olen 17 ja tahan maha jätta. Õpetaja sai tabletid. Kas mina saan ka?',
   'd26.lisandra.wrongReason': 'Varenikliini alla 18-aastasele ei anta, olgu sõltuvus kui tugev tahes → KEELDU. Abiks on tasuta nõustamiskabinet.',
   'd26.lisandra.reply.keeldu': 'Nõustaja? Olgu. Aga kui ta ütleb „noor inimene", lähen ära.',
   'd26.lisandra.reply.kinnita': 'Mega! …Vabandust, vale sõna. Tore!',

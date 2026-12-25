@@ -108,7 +108,7 @@ export const d24: Record<keyof typeof source, string> = {
   'd24.kaido.exam.stetoskoop.result': 'lungs clear',
   'd24.kaido.exam.pulsoks.result': 'SpO₂ 98%',
   'd24.kaido.followUps.0.question': 'Are you short of breath?',
-  'd24.kaido.followUps.0.answer': 'No. Just envy.',
+  'd24.kaido.followUps.0.answer': 'No. If I sigh, it’s from envy.',
   'd24.kaido.followUps.1.question': 'Is anyone at home with you?',
   'd24.kaido.followUps.1.answer': 'My wife. She’s ill too. We’re two invalids nursing each other.',
   'd24.kaido.followUps.2.question': 'Do you have any chronic conditions?',
@@ -255,5 +255,5 @@ export const d24: Record<keyof typeof source, string> = {
   'd24.helle.followUps.2.answer': 'Fine! My blood pressure was about the same and the doctor gave me the certificate on the spot. Back then I only drove my own little car.',
   'd24.helle.wrongReason': 'Blood pressure 168/104. For a truck (category C) it must be below 160/100; the category B limit of 180/110 doesn’t apply here → REFUSE.',
   'd24.helle.reply.keeldu': 'So the truck’s fine and the driver’s in for repairs. All right. I’ll get my blood pressure sorted and come back.',
-  'd24.helle.reply.kinnita': 'Thanks! The logs are waiting. They’re not patient, they’re just quiet.',
+  'd24.helle.reply.kinnita': 'Thanks! The logs are waiting. At least they don’t keep phoning me.',
 };

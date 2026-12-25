@@ -51,7 +51,7 @@ export const et = {
   'triin.d23.maie': 'Triin Laur. Ta on haige ja tal on kaasas kaust. Ta hoiab kausta nagu last.',
   'triin.d23.wants': 'töövõimetusleht',
   'triin.d23.lines.0.text': 'Tere. Gripp. Palavik tõusis esmaspäeval, aga ma tegin esmaspäeva ja eilse vahetuse ikkagi ära, sest haiguspäev on seal miinuspunkt. Nüüd ma ei jaksa enam.',
-  'triin.d23.lines.1.text': 'Ja see kaust… see on filiaali õdede graafik. Nimed tõmbasin kõik mustaga üle. Patsientide nimesid seal pole. Ainult meie tunnid.',
+  'triin.d23.lines.1.text': 'Ja see kaust… see on filiaali õdede graafik. Teiste nimed tõmbasin mustaga üle. Patsientide nimesid seal pole. Ainult meie tunnid.',
   'triin.d23.documents.1.reason': 'Gripp',
   'triin.d23.documents.2.fields.0.label': 'Õde A',
   'triin.d23.documents.2.fields.0.value': '14 h × 6 päeva, 2 päeva palavikuga tööl',

@@ -48,7 +48,7 @@ export const d2 = {
   'd2.liisa.lines.1.text': 'Pikendada selles mõttes, et… alustada. Üks suunamudija ütles, et perearst kirjutab.',
   'd2.liisa.documents.1.drug': 'Ozempic 1 mg',
   'd2.liisa.digilugu.0.text': 'Visiit: tervisetõend (juhiluba), terve',
-  'd2.liisa.wrongReason': 'Pikendati ravimit, mida digiloos pole kunagi määratud.',
+  'd2.liisa.wrongReason': 'Pikendati ravimit, mida digiloo järgi pole talle kunagi määratud.',
   'd2.liisa.reply.keeldu': 'Okei, siis ma lähen MegaKliinikusse. Neil on „kaaluprogramm" 299 € kuus.',
   'd2.sander.wants': 'töövõimetusleht',
   'd2.sander.lines.0.text': 'Tere… *köhib* Kõik valutab. Palavik oli öösel 39.',

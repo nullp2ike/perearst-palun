@@ -197,7 +197,7 @@ export const d26: Record<keyof typeof source, string> = {
   'd26.aita.wrongReason': 'Eight swollen joints, a positive rheumatoid factor and the tests are done: an e-consultation with a rheumatologist → E-CONSULT.',
   'd26.aita.lines.0.text': 'Hello. I wrote about my joints but got no reply. I opened your door with my elbow.',
   'd26.aita.lines.1.text': 'The blood test’s done and the results are in my health record. What next?',
-  'd26.aita.reply.ekonsult': 'Thank you! I won’t tell my pupils. Let them think I’m strict.',
+  'd26.aita.reply.ekonsult': 'Thank you! I won’t tell my pupils. Let them think I’m just stiff and proper.',
   'd26.aita.reply.saatekiri': 'Another referral? I’ll wait, then. I do nothing else in the mornings anyway.',
   'd26.aita.reply.keeldu': 'I see. I’ll switch to the drums, then.',
   'd26.aita.digilugu.0': 'Examination: 8 swollen, painful joints (fingers, wrists), morning stiffness 90 min',

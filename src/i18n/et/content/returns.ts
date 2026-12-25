@@ -10,12 +10,12 @@ export const returns = {
   'jalg.rein.exam.vererohk': '118/74 mmHg',
   'jalg.rein.exam.spaatel': 'kurk normaalne',
   'jalg.rein.fu.0.q': 'Kas palavik on vahepeal üle läinud?',
-  'jalg.rein.fu.0.a': 'Korraks läks. Siis tuli tagasi ja võttis külmavärinad kaasa.',
+  'jalg.rein.fu.0.a': 'Korraks läks. Siis tuli tagasi ja tõi külmavärinad kaasa.',
   'jalg.rein.fu.1.q': 'Millal külg valutab?',
   'jalg.rein.fu.1.a': 'Kui sisse hingan. Välja hingates on täitsa kena.',
   'jalg.rein.fu.2.q': 'Mida te köha vastu võtsite?',
   'jalg.rein.fu.2.a': 'Köhakomme. Kolm pakki. Pakid said enne otsa kui köha.',
-  'jalg.rein.wrong': 'Palavik tuli tagasi, küljes pistab ja kopsus on räginad: kopsupõletik on süvenenud → SAATEKIRI röntgenisse. Valuvaigisti oleks seda teist korda varjanud.',
+  'jalg.rein.wrong': 'Palavik tuli tagasi, küljes pistab ja kopsus on räginad: kopsupõletik on süvenenud → SAATEKIRI röntgenisse. Valuvaigisti oleks selle ainult ära varjanud.',
   'jalg.rein.reply.hea': 'Nüüd siis ikka röntgen. Oleks võinud kohe, aga siis poleks mul millestki rääkida.',
   'jalg.rein.reply.kinnita': 'Aitäh. Kui see ka ei aita, tulen kolmandat korda. Teil on siin soe.',
 
@@ -130,7 +130,7 @@ export const returns = {
   'jalg.urmet.fu.1.a': 'Ei. Nina on täpselt sama igav kui enne.',
   'jalg.urmet.fu.2.q': 'Kas mõnda lõhna juba tunnete?',
   'jalg.urmet.fu.2.a': 'Ei. Eile kõrbes kaste põhja ja mina kiitsin.',
-  'jalg.urmet.wrong': 'Lööve tuli antibiootikumist, mida polnud vaja. Põskkoopapõletiku märke ei ole ka nüüd: ravim tuleb lõpetada ja uut mitte anda → KEELDU.',
+  'jalg.urmet.wrong': 'Lööve tuli antibiootikumist, mida polnud vaja. Põskkoopapõletiku märke ei ole ka nüüd: ravim tuleb ära jätta ja uut mitte anda → KEELDU.',
   'jalg.urmet.reply.hea': 'Ehk siis jätan tabletid ära ja pritsin nina? Naisele on see löök. Ta oli saja kaheteistkümne juures.',
   'jalg.urmet.reply.kinnita': 'Aitäh! Vaatame, mis värvi täpid sellest tulevad.',
 

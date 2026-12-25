@@ -117,7 +117,7 @@ export const altEarly = {
   'a8.aivo.documents.1.drug': 'Amlodipiin 5 mg',
   'a8.aivo.documents.1.extra.0.label': 'Taotleja',
   'a8.aivo.documents.1.extra.0.value': 'Aivo Laaneväli (vennapoeg)',
-  'a8.aivo.digilugu.0.text': 'E-retsept: Amlodipiin 5 mg, 90 tbl',
+  'a8.aivo.digilugu.0.text': 'E-retsept: Amlodipiin 5 mg, 30 tbl',
   'a8.aivo.digilugu.1.text': 'Volitus: tütar Sirje Laaneväli (ainult tema)',
   'a8.aivo.discrepancies.0.question': 'Digiloos on volitus ainult Voldemari tütrel Sirjel, mitte teil.',
   'a8.aivo.discrepancies.0.answer': 'Sirje on Kanaaridel. Mina olen siin. Kumb meist on lähemal?',

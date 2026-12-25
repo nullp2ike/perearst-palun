@@ -129,7 +129,7 @@ export const d13 = {
   'd13.viive.followUps.1.answer': 'Pärast seeneaega. Käisin iga päev metsas. Puuke noppisin nagu mustikaid.',
   'd13.viive.followUps.2.question': 'Kas nahal on midagi olnud?',
   'd13.viive.followUps.2.answer': 'Oktoobris oli säärel punane rõngas. Muudkui kasvas. Ilus ümmargune, nagu taldrik. Siis kadus.',
-  'd13.viive.wrongReason': 'Puugid, laienev punane rõngas ja kuid kestev liigesevalu: puukborrelioosi kahtlus. Vaja on vereanalüüsi → SAATEKIRI (Põhjus selgusetu).',
+  'd13.viive.wrongReason': 'Puugid, laienev punane rõngas ja kuid kestev liigesevalu: puukborrelioosi kahtlus. Vaja on vereanalüüsi → SAATEKIRI (diagnoos „Põhjus selgusetu").',
   'd13.viive.reply.kinnita': 'Aitäh. Puhkan. Eks näis, kelle kord homme valutada on.',
   'd13.viive.reply.keeldu': 'Siis lähen üle tee. Seal vähemalt loositakse midagi.',
   'd13.viive.reply.saatekiri': 'Vereanalüüs? Olgu. Ja mina ajasin kõik ilma kaela.',

@@ -125,7 +125,7 @@ export const d29: Record<keyof typeof source, string> = {
   'd29.rutt.reply.keeldu': 'What do you mean? The old folks will go without their potato salad!',
   'd29.janar.wants': 'referral to a dermatologist',
   'd29.janar.lines.0.text': 'Hi. I’ve got a mole that’s got bigger. I want to see a dermatologist. There’s a queue at MegaClinic.',
-  'd29.janar.lines.1.text': 'I’m on their patient list, but they said a family doctor can do the referral too.',
+  'd29.janar.lines.1.text': 'I’m on their patient list, but they said you can do the referral too.',
   'd29.janar.documents.1.fields.0.label': 'Patient',
   'd29.janar.documents.1.fields.0.value': 'Janar Pukk',
   'd29.janar.documents.1.fields.1.label': 'Specialist',

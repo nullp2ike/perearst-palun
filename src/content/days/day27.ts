@@ -1,7 +1,7 @@
 import { TRUST_EARLY } from '../../rules/maie';
 import { t } from '../../i18n';
 import { HAIR, SKIN } from '../../art/patient';
-import { idCard, photoOf, rxRequest, sickNote } from '../helpers';
+import { idCard, photoOf, rxRequest, sickNote, startField } from '../helpers';
 import type { DayContent, Look } from '../types';
 import { RULES_D26 } from './day26';
 
@@ -99,7 +99,7 @@ export const day27: DayContent = {
       ],
       documents: [
         idCard({ name: 'Anneli Kurg', sex: 'N', born: '1976-06-23', expires: '30.05.2030', photo: photoOf(ANNELI) }),
-        { kind: 'avaldus', title: t('d27.anneli.documents.1.title'), fields: [{ label: t('d27.anneli.documents.1.fields.0.label'), value: t('d27.anneli.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d27.anneli.documents.1.fields.1.label'), value: t('d27.anneli.documents.1.fields.1.value'), fact: 'avaldus.too' }, { label: t('d27.anneli.documents.1.fields.2.label'), value: t('d27.anneli.documents.1.fields.2.value'), fact: 'avaldus.kohulahtisus' }] },
+        { kind: 'avaldus', title: t('d27.anneli.documents.1.title'), fields: [{ label: t('d27.anneli.documents.1.fields.0.label'), value: t('d27.anneli.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d27.anneli.documents.1.fields.1.label'), value: t('d27.anneli.documents.1.fields.1.value'), fact: 'avaldus.too' }, { label: t('d27.anneli.documents.1.fields.2.label'), value: t('d27.anneli.documents.1.fields.2.value'), fact: 'avaldus.kohulahtisus' }, startField('27.01.2027')] },
       ],
       digilugu: [
         { date: '2025-10-03', text: t('d27.anneli.digilugu.0.text') },

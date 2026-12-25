@@ -35,7 +35,7 @@ export const en: Record<keyof typeof source, string> = {
   'endel.d4_abi.exam_vererohk': '150/92 mmHg',
   'endel.d4_abi.wrong': 'Long-term pain and dependence need a specialist — the patient asked for help himself.',
   'endel.d4_abi.reply_saatekiri': 'Thirty years I spent cutting other people open. Now it’s my turn. Thank you, doctor.',
-  'endel.d4_abi.reply_keeldu': 'Of course. The budget. I understand. I used to say that myself once.',
+  'endel.d4_abi.reply_keeldu': 'Of course. The budget. I understand. I used to say that myself.',
   'endel.d4_abi.followUps.0.question': 'Why didn’t you ask for help sooner? You’re a doctor yourself.',
   'endel.d4_abi.followUps.0.answer': 'That’s exactly why. For thirty years I was the one who knew. My wife died, the children are in Sweden, my back hurts, and at night the flat is so quiet I can hear the fridge. Who was I supposed to tell?',
   'endel.d4_abi.followUps.1.question': 'How many tablets a day were you taking lately?',

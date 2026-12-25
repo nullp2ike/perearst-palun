@@ -16,7 +16,7 @@ export const et = {
   'renate.d2.followUps.1.answer': 'Te uurite mu ehteid? Kas see on läbivaatus või läbiotsimine? Ma tean, kuhu sellistest arstidest kirjutatakse.',
   'renate.d2.followUps.2.question': 'Kus te haiguse ajal olite?',
   'renate.d2.followUps.2.answer': 'Kodus! Noh… kodus selles mõttes, et toas. Hotellitoas. Hotell on ju ka nagu kodu.',
-  'renate.d2.reply_keeldu': 'Super. Siis kirjutan palgata puhkuse avalduse. Ülemus saab nüüd teada, et ma ei olnud haige. Ta oleks muidu ka teada saanud.',
+  'renate.d2.reply_keeldu': 'Super. Siis kirjutan palgata puhkuse avalduse. Ülemus saab nüüd teada, et ma ei olnud haige. Ta oleks niikuinii teada saanud.',
   'renate.d2.reply_kinnita': 'Aitäh, doktor! Ülemus ei saa kunagi teada.',
   'renate.call_d4.caller': 'Logistikafirma personalijuht',
   'renate.call_d4.topic': 'Logistikafirma personalijuht teatas, et Renate Sepp oli töövõimetuslehe ajal Tenerifel.',

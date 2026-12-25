@@ -39,7 +39,7 @@ export const d17 = {
   'd17.uku.followUps.1.answer': 'Ei. Ta hingab ja mängib. Mõlemat korraga.',
   'd17.uku.followUps.2.question': 'Kas keegi teine saaks temaga olla?',
   'd17.uku.followUps.2.answer': 'Vanaema. Aga vanaema on ise haige. Tal oleks lehte vaja, aga ta on pensionil.',
-  'd17.uku.wrongReason': 'Uku on 13 ja haige: ka 12-aastase ja vanema lapse kodus põetamiseks saab hoolduslehe kuni 7 päeva. Küsiti 5.',
+  'd17.uku.wrongReason': 'Uku on 13 ja haige: ka 12-aastase ja vanema lapse kodus põetamiseks saab hoolduslehe kuni 7 päevaks. Küsiti 5.',
   'd17.uku.reply.kinnita': 'Aitäh! Uku, me jääme koju. Aga see ei tähenda, et krõpsud on ravim.',
   'd17.uku.reply.keeldu': 'Selge. Uku, sa oled nüüd ametlikult suur. Kraadiklaas on kapis, krõpsude taga.',
   'd17.mirtel.companion': 'isa Taavi',

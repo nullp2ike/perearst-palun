@@ -1,6 +1,6 @@
 import { HAIR, SKIN } from '../../../art/patient';
 import { t } from '../../../i18n';
-import { idCard, sickNote } from '../../helpers';
+import { idCard, sickNote, startField } from '../../helpers';
 import type { Look } from '../../types';
 import { arcFlags, type Arc } from '../types';
 
@@ -108,7 +108,7 @@ export const katlin: Arc = {
       ],
       documents: [
         idCard({ name: 'Kätlin Raud', sex: 'N', born: '2002-12-20', expires: '20.12.2031', photo: { sex: 'N', age: 'noor', skin: SKIN.hele, hair: HAIR.blond, hairStyle: 'pikk', shirt: '#c43b3b' } }),
-        sickNote('Kätlin Raud', t('katlin.d5_jalle.doc2_reason'), 3),
+        sickNote('Kätlin Raud', t('katlin.d5_jalle.doc2_reason'), 3, [startField('19.12.2026')]),
         {
           kind: 'muu',
           title: t('katlin.d5_jalle.doc3_title'),

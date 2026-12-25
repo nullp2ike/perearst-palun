@@ -384,7 +384,7 @@ export const day25: DayContent = {
         sickNote('Kristjan Vaher', t('d25.kristjan.documents.1.reason'), 3),
       ],
       digilugu: [
-        { date: '2027-01-16', text: t('d25.kristjan.digilugu.0.text'), fact: 'dl.algus' },
+        { date: '2027-01-15', text: t('d25.kristjan.digilugu.0.text'), fact: 'dl.algus' },
       ],
       exam: {
         kraadiklaas: { result: t('d25.kristjan.exam.kraadiklaas.result'), fact: 'exam.temp' },

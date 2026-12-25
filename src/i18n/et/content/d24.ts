@@ -107,7 +107,7 @@ export const d24 = {
   'd24.kaido.exam.stetoskoop.result': 'kopsud puhtad',
   'd24.kaido.exam.pulsoks.result': 'SpO₂ 98%',
   'd24.kaido.followUps.0.question': 'Kas teil on hingeldust?',
-  'd24.kaido.followUps.0.answer': 'Ei. Ainult kadedus.',
+  'd24.kaido.followUps.0.answer': 'Ei. Kui ma ohkan, siis kadedusest.',
   'd24.kaido.followUps.1.question': 'Kas keegi on teiega kodus?',
   'd24.kaido.followUps.1.answer': 'Naine. Ta on ka haige. Me oleme kaks haiget, kes teineteist põetavad.',
   'd24.kaido.followUps.2.question': 'Kas teil on krooniline haigus?',
