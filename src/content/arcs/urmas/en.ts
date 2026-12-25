@@ -54,7 +54,7 @@ export const en: Record<keyof typeof source, string> = {
   'urmas.d26.documents.1.fields.2.label': 'Anxiety',
   'urmas.d26.documents.1.fields.2.value': '13 points (cut-off 12)',
   'urmas.d26.documents.1.fields.3.label': 'Exhaustion',
-  'urmas.d26.documents.1.fields.3.value': '12 points (cut-off 12)',
+  'urmas.d26.documents.1.fields.3.value': '12 points (cut-off 7)',
   'urmas.d26.documents.1.fields.4.label': 'Suicidal thoughts',
   'urmas.d26.documents.1.fields.4.value': 'No',
   'urmas.d26.documents.1.title': 'EST-Q2 questionnaire (completed in the waiting room)',

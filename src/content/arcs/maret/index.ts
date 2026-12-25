@@ -10,7 +10,7 @@ export const F = arcFlags('maret', ['vaktsineeritud', 'solvunud', 'haige', 'ravi
 
 const MARET: Look = { sex: 'N', age: 'kesk', skin: SKIN.hele, hair: HAIR.punane, hairStyle: 'luhike', shirt: '#5b8c85' };
 const MARET_HAIGE: Look = { ...MARET, pale: true };
-const ID = () => idCard({ name: 'Maret Kukk', sex: 'N', born: '1968-07-22', expires: '03.03.2030', photo: photoOf(MARET) });
+const ID = () => idCard({ name: 'Maret Kukk', sex: 'N', born: '1966-07-22', expires: '03.03.2030', photo: photoOf(MARET) });
 
 /** Maret Kukk, 58, astma: ei usalda eritarne võõrkeelset pakendit. Kui arst teda ei veena, tuleb ta epideemia ajal gripiga. */
 export const maret: Arc = {

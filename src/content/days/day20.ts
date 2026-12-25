@@ -62,7 +62,7 @@ export const day20: DayContent = {
         { text: t('d20.aino.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Aino Lepp', sex: 'N', born: '1962-01-02', expires: '01.08.2028', photo: photoOf(AINO) }),
+        idCard({ name: 'Aino Lepp', sex: 'N', born: '1967-01-02', expires: '01.08.2028', photo: photoOf(AINO) }),
         { kind: 'avaldus', title: t('d20.aino.documents.1.title'), fields: [{ label: t('d20.aino.documents.1.fields.0.label'), value: t('d20.aino.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d20.aino.documents.1.fields.1.label'), value: t('d20.aino.documents.1.fields.1.value') }, { label: t('d20.aino.documents.1.fields.2.label'), value: t('d20.aino.documents.1.fields.2.value'), fact: 'avaldus.tasu' }] },
       ],
       digilugu: [

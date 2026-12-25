@@ -65,7 +65,7 @@ export const day15: DayContent = {
         { text: t('d15.ilse.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Ilse Varik', sex: 'N', born: '1961-12-20', expires: '10.10.2028', photo: photoOf(ILSE) }),
+        idCard({ name: 'Ilse Varik', sex: 'N', born: '1966-12-20', expires: '10.10.2028', photo: photoOf(ILSE) }),
         { kind: 'avaldus', title: t('d15.ilse.documents.1.title'), fields: [{ label: t('d15.ilse.documents.1.fields.0.label'), value: t('d15.ilse.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d15.ilse.documents.1.fields.1.label'), value: t('d15.ilse.documents.1.fields.1.value') }, { label: t('d15.ilse.documents.1.fields.2.label'), value: t('d15.ilse.documents.1.fields.2.value'), fact: 'avaldus.tasu' }] },
       ],
       digilugu: [

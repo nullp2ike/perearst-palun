@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day18.ts
 // Päev 18: üksikpatsiendid, memo, ajaleht, kõned.
 export const d18 = {
-  'd18.rules.1': 'Relvaloa tervisetõend: nägemine vähemalt 0,5 ja digiloos ei tohi viimase 5 aasta jooksul olla alkoholi- ega narkosõltuvust ega rasket psüühikahäiret.',
+  'd18.rules.1': 'Relvaloa tervisetõend: nägemine vähemalt 0,7 ja digiloos ei tohi viimase 5 aasta jooksul olla alkoholi- ega narkosõltuvust ega rasket psüühikahäiret.',
   'd18.rules.2': 'Teadvusekaotus või krambid viimase aasta jooksul → KEELDU (nagu juhiloa puhul).',
   'd18.weekday': 'Kolmapäev',
   'd18.newspaper.masthead': 'PÄEVALEHT PLUSS',
@@ -12,7 +12,7 @@ export const d18 = {
   'd18.newspaper.side.2': 'Jahiselts: „Meie liikmed on vastutustundlikud. Enamik neist."',
   'd18.newspaper.side.3': 'Ilmateade: lumi. Jäljed on selged. Kõigi omad.',
   'd18.memoTitle': 'Politsei- ja Piirivalveamet · Relvaloa tervisetõend',
-  'd18.memo.0': 'Relvaloa taotlejal peab nägemine olema vähemalt 0,5 (prillidega võib).',
+  'd18.memo.0': 'Relvaloa taotlejal peab nägemine olema vähemalt 0,7 (prillidega võib).',
   'd18.memo.1': 'Vaadake digilugu viimase 5 aasta kohta: alkoholi- või narkosõltuvus või raske psüühikahäire → KEELDU.',
   'd18.memo.2': 'Teadvusekaotus või krambid viimase aasta jooksul → KEELDU. Kui kõik on korras → KINNITA.',
   'd18.memo.3': 'Tervisetõend on tasuline: taotleja maksab 15 € läbivaatuse eest, ka siis, kui tõendit ei saa. Kui otsus on vale, raha tagastatakse.',
@@ -93,7 +93,7 @@ export const d18 = {
   'd18.hannes.followUps.1.answer': 'Kaeoperatsioon märtsis. MegaKliinik pakkus kiiremat, 1800 euro eest.',
   'd18.hannes.followUps.2.question': 'Kas keegi käib teiega jahil kaasas?',
   'd18.hannes.followUps.2.answer': 'Poeg. Tema näeb. Ta ütleb, kuhu lasta. Ma ei lase kunagi.',
-  'd18.hannes.wrongReason': 'Nägemine 0,3 prillidega on alla 0,5 – relvaloa tõendit ei anta enne kaeoperatsiooni.',
+  'd18.hannes.wrongReason': 'Nägemine 0,3 prillidega on alla 0,7 – relvaloa tõendit ei anta enne kaeoperatsiooni.',
   'd18.hannes.reply.keeldu': 'Hea küll. Pärast operatsiooni tulen uuesti. Siis näen ka teid paremini.',
   'd18.reet.wants': 'relvaloa tervisetõend',
   'd18.reet.lines.0.text': 'Tere. Ma olen laskesportlane, vaja uut tõendit spordirelvale. Võistlused on märtsis.',

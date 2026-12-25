@@ -594,7 +594,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
       ...walkIns.map(({ day, c }) => [`D${day} ${fmtClock(c.walkIn!.atMinute)}`, `${c.name}: ${c.walkIn!.sameDay ? 'acute' : 'not acute'}${c.walkIn!.onBooked ? ` (booked: ${Object.entries(c.walkIn!.onBooked).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}`] as [string, string]),
     ]],
     ['Flu vaccine shortage', [
-      ['Who gets it free', `65 or older, or a chronic illness in the health record (rule from day ${VACCINE_FROM_DAY})`],
+      ['Who gets it free', `60 or older, pregnant, a child up to 7, or a serious illness on the national list in the health record (rule from day ${VACCINE_FROM_DAY})`],
       ['Stock', `shown in the top bar; deliveries ${DAYS.filter((d) => d.vaccineDelivery).map((d) => `day ${d.day}: ${d.vaccineDelivery}`).join(', ')} doses. In the real 2026/27 season the delivery was late and came in batches, with a special delivery in foreign-language packaging; the game moves the dates`],
       ['Approve', 'uses a dose. Given to someone not eligible, it is wrong and the dose is wasted'],
       ['Empty cabinet', 'refusing is right for an eligible patient: they go on the waiting list and get a dose first at the next delivery. Approving is a citation'],

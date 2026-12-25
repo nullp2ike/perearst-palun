@@ -77,7 +77,7 @@ export const CASE_GUIDES: Record<string, GuideId[]> = {
   'd9-andres': ['diabeet'], 'd9-salme': ['rohk'], 'd9-urmas': ['taastus'], 'd9-heiki': ['juhiluba'],
   'd10-moonika': ['migreen'], 'd10-ylar': ['kontroll'], 'd10-hilda': ['taastus'], 'd10-eha': ['kopsuvahk'],
   'd11-sulo': ['tubakas'], 'd11-aime': ['rohk'], 'd11-allan': ['kontroll'], 'd11-jyri': ['viirus'], 'd11-silver': ['koht'], 'alt11-merilin': ['viirus'], 'd11-merike': ['sapikivid'],
-  'd12-leili': ['virvendus'], 'd12-andres': ['diabeet'], 'd12-kaja': ['diabeet'], 'd12-siim': ['astma'], 'alt12-agu': ['virvendus'],
+  'd12-leili': ['virvendus'], 'd12-andres': ['diabeet'], 'd12-kaja': ['liiges'], 'd12-siim': ['astma'], 'alt12-agu': ['virvendus'],
   'd13-leo': ['rohk'], 'd13-viive': ['nahk'], 'd13-eda': ['kilpnaare'], 'alt13-rait': ['koht'], 'd13-gunnar': ['kontroll'],
   'd14-milvi': ['rohk'], 'd14-raido': ['sunnimark'],
   'd15-ragnar': ['selg'], 'd15-kaie': ['rohk'], 'd15-triin': ['astma'], 'd15-jaak': ['juhiluba'], 'd15-eda': ['kilpnaare'], 'd15-ursula': ['diabeet'],

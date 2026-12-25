@@ -111,7 +111,7 @@ export const day11: DayContent = {
         { text: t('d11.merike.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Merike Lepp', sex: 'N', born: '1966-03-14', expires: '11.11.2028', photo: photoOf(MERIKE) }),
+        idCard({ name: 'Merike Lepp', sex: 'N', born: '1964-03-14', expires: '11.11.2028', photo: photoOf(MERIKE) }),
         referralRequest('Merike Lepp', t('d11.merike.documents.1.to'), t('d11.merike.documents.1.reason')),
       ],
       digilugu: [

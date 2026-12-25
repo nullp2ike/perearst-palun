@@ -163,7 +163,8 @@ export const day27: DayContent = {
       ],
       digilugu: [
         { date: '2025-07-15', text: t('d27.gretel.digilugu.0.text') },
-        { date: '2025-08-02', text: t('d27.gretel.digilugu.1.text'), fact: 'dl.kontroll' },
+        { date: '2025-08-02', text: t('d27.gretel.digilugu.1.text') },
+        { date: '2025-08-09', text: t('d27.gretel.digilugu.2.text'), fact: 'dl.kontroll' },
       ],
       exam: {
         kraadiklaas: { result: t('d27.gretel.exam.kraadiklaas.result') },

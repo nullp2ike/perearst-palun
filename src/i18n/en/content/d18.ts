@@ -2,7 +2,7 @@
 // Day 18: one-off patients, memo, newspaper, calls.
 import type { d18 as source } from '../../et/content/d18';
 export const d18: Record<keyof typeof source, string> = {
-  'd18.rules.1': 'Firearms licence health certificate: vision at least 0.5, and no alcohol or drug dependence or severe mental disorder in the health record in the last 5 years.',
+  'd18.rules.1': 'Firearms licence health certificate: vision at least 0.7, and no alcohol or drug dependence or severe mental disorder in the health record in the last 5 years.',
   'd18.rules.2': 'Loss of consciousness or seizures in the past year → REFUSE (as for a driving licence).',
   'd18.weekday': 'Wednesday',
   'd18.newspaper.masthead': 'DAILY PLUS',
@@ -13,7 +13,7 @@ export const d18: Record<keyof typeof source, string> = {
   'd18.newspaper.side.2': 'Hunting club: “Our members are responsible. Most of them.”',
   'd18.newspaper.side.3': 'Weather: snow. Tracks are clear. Everyone’s.',
   'd18.memoTitle': 'Police and Border Guard Board · Firearms licence health certificate',
-  'd18.memo.0': 'A firearms licence applicant must have vision of at least 0.5 (glasses allowed).',
+  'd18.memo.0': 'A firearms licence applicant must have vision of at least 0.7 (glasses allowed).',
   'd18.memo.1': 'Check the health record for the last 5 years: alcohol or drug dependence or a severe mental disorder → REFUSE.',
   'd18.memo.2': 'Loss of consciousness or seizures in the past year → REFUSE. If everything is in order → APPROVE.',
   'd18.memo.3': 'The health certificate is not free: the applicant pays €15 for the examination, even if they don’t get the certificate. If the decision is wrong, the money is refunded.',
@@ -94,7 +94,7 @@ export const d18: Record<keyof typeof source, string> = {
   'd18.hannes.followUps.1.answer': 'A cataract operation in March. MegaClinic offered me an earlier one, for €1,800.',
   'd18.hannes.followUps.2.question': 'Does anyone go hunting with you?',
   'd18.hannes.followUps.2.answer': 'My son. He can see. He tells me where to shoot. I never do.',
-  'd18.hannes.wrongReason': 'Vision of 0.3 with glasses is below 0.5 — no firearms certificate until after the cataract operation.',
+  'd18.hannes.wrongReason': 'Vision of 0.3 with glasses is below 0.7 — no firearms certificate until after the cataract operation.',
   'd18.hannes.reply.keeldu': 'Fair enough. I’ll come back after the operation. I’ll see you better then, too.',
   'd18.reet.wants': 'firearms licence health certificate',
   'd18.reet.lines.0.text': 'Hello. I’m a competitive shooter and I need a new certificate for my sporting gun. The competition’s in March.',

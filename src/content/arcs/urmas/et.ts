@@ -53,7 +53,7 @@ export const et = {
   'urmas.d26.documents.1.fields.2.label': 'Ärevus',
   'urmas.d26.documents.1.fields.2.value': '13 punkti (piir 12)',
   'urmas.d26.documents.1.fields.3.label': 'Kurnatus',
-  'urmas.d26.documents.1.fields.3.value': '12 punkti (piir 12)',
+  'urmas.d26.documents.1.fields.3.value': '12 punkti (piir 7)',
   'urmas.d26.documents.1.fields.4.label': 'Enesetapumõtted',
   'urmas.d26.documents.1.fields.4.value': 'Ei',
   'urmas.d26.documents.1.title': 'EEK-2 küsimustik (täidetud ootesaalis)',

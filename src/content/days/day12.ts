@@ -137,7 +137,7 @@ export const day12: DayContent = {
         { text: t('d12.rein.lines.1.text') },
       ],
       documents: [
-        idCard({ name: 'Rein Saarmets', sex: 'M', born: '1963-08-19', expires: '03.10.2029', photo: photoOf(REIN) }),
+        idCard({ name: 'Rein Saarmets', sex: 'M', born: '1968-08-19', expires: '03.10.2029', photo: photoOf(REIN) }),
         { kind: 'avaldus', title: t('d12.rein.documents.1.title'), fields: [{ label: t('d12.rein.documents.1.fields.0.label'), value: t('d12.rein.documents.1.fields.0.value'), fact: 'avaldus.nimi' }, { label: t('d12.rein.documents.1.fields.1.label'), value: t('d12.rein.documents.1.fields.1.value') }, { label: t('d12.rein.documents.1.fields.2.label'), value: t('d12.rein.documents.1.fields.2.value'), fact: 'avaldus.tasu' }] },
       ],
       digilugu: [
