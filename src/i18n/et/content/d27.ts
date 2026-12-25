@@ -204,7 +204,7 @@ export const d27 = {
   'd27.aleks.reply.kinnita': 'Unerohi. Hea, vähemalt magab. Loodetavasti.',
   'd27.aleks.reply.keeldu': 'Me tulime abi saama. Kuhu me nüüd läheme?',
   'd27.annika.wants': 'teada, kas võtta väsimuse vastu rauda',
-  'd27.annika.lines.0.text': 'Tere. Ma olen kogu aeg väsinud. Beebi on kolm kuud vana. Ämmaemand ütles, et see on normaalne. Võib-olla mul on lihtsalt rauda vähe?',
+  'd27.annika.lines.0.text': 'Tere. Ma olen kogu aeg väsinud. Beebi on kolm kuud vana. Ämmaemand ütles, et see on normaalne. Võib-olla on mul lihtsalt rauda vähe?',
   'd27.annika.lines.1.text': 'Ämmaemand pani mind ka mingi küsimustiku täitma. Ma ei teagi, miks.',
   'd27.annika.documents.1.fields.0.label': 'Patsient',
   'd27.annika.documents.1.fields.0.value': 'Annika Eller',

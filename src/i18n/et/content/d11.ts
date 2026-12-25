@@ -12,7 +12,7 @@ export const d11 = {
   'd11.newspaper.side.2': 'Uuring: 7 eestlast 10-st ei tea, kes on nende perearst. Ülejäänud 3 teavad, aga ei saa aega.',
   'd11.newspaper.side.3': 'Ilmateade: külm. Üle tee on soe, seal on õhkkardin ja tasuta kohv.',
   'd11.memoTitle': 'Tervisekassa · Uus aasta, uus uuringufond',
-  'd11.memo.0': 'Jaanuariga tuleb uue kuu uuringufond. Selle suurus sõltub nimistust: iga lahkunud patsient viib oma osa kaasa.',
+  'd11.memo.0': 'Algas uus kuu ja praksis saab uue uuringufondi. Selle suurus sõltub nimistust: iga lahkunud patsient viib oma osa kaasa.',
   'd11.memo.1': 'Erakliinikute paberitulemused kehtivad ainult siis, kui need on digiloos. Ärge tehke otsust ainult paberi põhjal.',
   'd11.memo.2': 'Kui patsient on digiloo järgi läinud üle teise nimistusse, ei ole ta enam teie patsient. Erand: elu on ohus.',
   'd11.allan.counsel.worry': 'Liikumine? Ma olen kontoris kümme tundi päevas. Õhtul toon lapsed lasteaiast ja kukun diivanile. Millal ma liigun?',

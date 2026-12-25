@@ -39,7 +39,7 @@ export const altMid = {
   'a12.kristo.reply.keeldu': 'Siis lähen kontorisse. Ja istun selle kolleegi kõrvale. Tasakaaluks.',
 
   'a13.helgi.wants': 'aru saada, mis toimub',
-  'a13.helgi.lines.0.text': 'Tere. Ma andsin poekeskuses allkirja külaraamatukogu päästmiseks. Neiu oli nii kena.',
+  'a13.helgi.lines.0.text': 'Tere. Ma andsin kaubanduskeskuses allkirja külaraamatukogu päästmiseks. Neiu oli nii kena.',
   'a13.helgi.lines.1.text': 'Nüüd öeldakse, et ma olen MegaKliiniku patsient. Ma ei taha! Raamatukogu on ka ikka kinni.',
   'a13.helgi.lines.1.factLabel': 'Patsient: „Ma ei taha"',
   'a13.helgi.documents.1.title': 'Toetusallkiri / Nimistuvahetuse avaldus',

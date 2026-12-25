@@ -161,7 +161,7 @@ export const d12: Record<keyof typeof source, string> = {
   'd12.tarmo.reply.keeldu': 'Fair enough. I’ll buy it at the pharmacy. I’m not going across the road — Maie gave me a look.',
   'd12.calls.0.caller': 'Dr Leida (family doctor in the next municipality)',
   'd12.calls.0.topic': 'Dr Leida complained that MegaClinic was luring her patients away, and asked how you were doing.',
-  'd12.calls.0.text': 'On the very first day 30 of my patients went across the road. They were phoned at home and told my practice is closing. It isn’t! How are things with you?',
+  'd12.calls.0.text': 'On the very first day 30 of my patients went over to MegaClinic. They were phoned at home and told my practice is closing. It isn’t! How are things with you?',
   'd12.calls.0.options.0.label': 'Let’s stick together. We’ll send our patients a joint letter.',
   'd12.calls.0.options.0.reply': 'Yes. Two stubborn family doctors are a lot more trouble than one.',
   'd12.calls.0.options.1.label': 'I haven’t got time right now, sorry.',

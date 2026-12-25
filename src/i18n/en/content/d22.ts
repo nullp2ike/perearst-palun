@@ -14,7 +14,7 @@ export const d22: Record<keyof typeof source, string> = {
   'd22.memoTitle': 'Health Board · Pulse oximeter',
   'd22.memo.0': 'The most dangerous complication of flu is pneumonia. Sometimes you can’t hear it with a stethoscope — but the oxygen in the blood drops.',
   'd22.memo.1': 'Clip the oximeter onto a fingertip. Normal is 95–100%. Below 92% → AMBULANCE. 92–94% is borderline: listen to the lungs.',
-  'd22.memo.3': 'Vaccines: the delayed January batch has finally arrived, 3 doses for us. The waiting list goes first.',
+  'd22.memo.3': 'Vaccines: the delayed January batch has finally arrived, 3 doses for you. The waiting list goes first.',
   'd22.memo.2': 'The patient may tell you they feel fine. The number doesn’t lie.',
   'd22.valdo.wants': 'sick note',
   'd22.valdo.lines.0.text': 'Hello… *coughs* Flu. Four days. I only wanted to extend my sick note.',

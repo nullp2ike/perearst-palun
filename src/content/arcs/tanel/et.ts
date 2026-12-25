@@ -83,5 +83,5 @@ export const et = {
   'tanel.fate.usub': 'Tanel kinnitas järgmise kuu jooksul 2300 TI otsust. Ühtki ta ise üle ei vaadanud. MegaKliinik nimetas ta „kuu töötajaks".',
   'tanel.fate.jurist': 'Tanel ei allkirjastanud konfidentsiaalsuslepingut ega tulnud avalikule istungile. Ta töötab nüüd laos. „Seal on kast vähemalt kast."',
   'tanel.fate.aidatud': 'Tanel puhkas kaks nädalat ja läks siis MegaKliinikusse tagasi. Ta vaatab nüüd patsientidele otsa, enne kui ekraanile vaatab.',
-  'tanel.fate.siret_paastetud': 'Siret Ojamaa sai haiglas kopsupõletikule ravi ja tuli nimistusse tagasi. MegaKliiniku paberi pani ta külmkapi ukse peale, magnetiga, hoiatuseks.',
+  'tanel.fate.siret_paastetud': 'Siret Ojamaa sai haiglas kopsupõletikule ravi ja tuli nimistusse tagasi. MegaKliiniku paberi kinnitas ta hoiatuseks magnetiga külmkapi uksele.',
 };

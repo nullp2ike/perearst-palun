@@ -69,7 +69,7 @@ export const en: Record<keyof typeof source, string> = {
   'endel.fate2': 'Endel went through the pain clinic and addiction treatment. In spring he began mentoring young surgeons at the university. His first lecture was about pain. Not how to cut it out, but how to live with it.',
   'endel.fate3': 'Endel asked for help and was turned away. He found a new doctor in Tartu, then another in Võru. His health record is filling up with prescriptions.',
   'endel.fate4': 'After the second refusal and a straight question about the emergency department, Endel vanished. In March a letter came: “I’m in a clinic. You said no twice. The second time was the right one.”',
-  'endel.fate5': 'The second time you refused, but didn’t ask what had happened. Endel moved to the city. You don’t know how he’s doing.',
+  'endel.fate5': 'The second time you refused, but didn’t ask what had happened. Endel moved away. You don’t know how he’s doing.',
   'endel.fate6': 'Endel left angry and never came back. The pharmacist says he’s been seen outside a pharmacy in Tartu.',
   'endel.note_spiraal': 'Maie gives you a long look. “Endel was in the emergency department on Wednesday. You do know that, don’t you?”',
   'endel.note_ravile': 'Maie: “Endel called the pain clinic himself. For the first time in two years he said he needs help.”',

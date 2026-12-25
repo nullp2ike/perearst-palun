@@ -68,7 +68,7 @@ export const et = {
   'endel.fate2': 'Endel läbis valukliiniku ja sõltuvusravi. Kevadel hakkas ta ülikoolis noori kirurge juhendama. Esimeses loengus rääkis ta valust. Mitte selle väljalõikamisest, vaid sellega elamisest.',
   'endel.fate3': 'Endel palus abi ja sai eitava vastuse. Ta leidis uue arsti Tartus, siis veel ühe Võrus. Digilugu täitub retseptidega.',
   'endel.fate4': 'Pärast teist keeldumist ja otsest küsimust EMO kohta Endel kadus. Märtsis tuli kiri: „Olen kliinikus. Te ütlesite kaks korda ei. Teine kord oli õige."',
-  'endel.fate5': 'Teisel korral sa keeldusid, kuid ei küsinud, mis juhtus. Endel kolis linna. Sa ei tea, kuidas tal läheb.',
+  'endel.fate5': 'Teisel korral sa keeldusid, kuid ei küsinud, mis juhtus. Endel kolis mujale. Sa ei tea, kuidas tal läheb.',
   'endel.fate6': 'Endel lahkus vihasena ega tulnud tagasi. Apteeker ütleb, et teda nähti apteegi juures Tartus.',
   'endel.note_spiraal': 'Maie vaatab sind kaua. „Endel oli kolmapäeval EMO-s. Te teate seda, eks?"',
   'endel.note_ravile': 'Maie: „Endel helistas valukliinikusse ise. Esimest korda kahe aasta jooksul ütles ta, et tal on vaja abi."',
