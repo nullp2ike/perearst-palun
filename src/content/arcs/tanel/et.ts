@@ -79,9 +79,9 @@ export const et = {
   'tanel.call_d27.ignore': 'Kõnepost: „Tanel siin. Ma mõtlesin, et… Ei midagi. Head päeva."',
   'tanel.fate.tunnistab': 'Tanel tuli avalikule istungile ja rääkis ajakirjanikele neli minutit – täpselt nii kaua, kui tööjuhend ühele patsiendile lubas. Keegi ei seganud vahele. Sügisel läks ta õeks õppima: „Ma tahan osata patsienti ise vaadata."',
   'tanel.fate.siret_ravita': 'Siret Ojamaa viidi kaks päeva hiljem kiirabiga intensiivi. Ta jäi ellu. Haigla epikriisis on lause: „Varem hinnatud viirusinfektsiooniks (TI)". Tanel lahkus MegaKliinikust ega vasta telefonile.',
-  'tanel.fate.hoiatatud': 'Tanel hakkas MegaKliinikus iga kahtlase juhtumi arsti juurde saatma. Tema 4-minutiline keskmine tõusis 11 minutini ja ta vallandati. Ta ütles, et midagi paremat poleks saanudki juhtuda.',
+  'tanel.fate.hoiatatud': 'Tanel hakkas MegaKliinikus iga kahtlase juhtumi arsti juurde saatma. Tema vastuvõtud venisid keskmiselt neljalt minutilt üheteistkümneni ja ta vallandati. Ta ütles, et midagi paremat poleks saanudki juhtuda.',
   'tanel.fate.usub': 'Tanel kinnitas järgmise kuu jooksul 2300 TI otsust. Ühtki ta ise üle ei vaadanud. MegaKliinik nimetas ta „kuu töötajaks".',
   'tanel.fate.jurist': 'Tanel ei allkirjastanud konfidentsiaalsuslepingut ega tulnud avalikule istungile. Ta töötab nüüd laos. „Seal on kast vähemalt kast."',
-  'tanel.fate.aidatud': 'Tanel puhkas kaks nädalat ja läks siis MegaKliinikusse tagasi. Ta vaatab nüüd patsientidele otsa, enne kui ekraanile vaatab.',
+  'tanel.fate.aidatud': 'Tanel puhkas kaks nädalat ja läks siis MegaKliinikusse tagasi. Nüüd vaatab ta kõigepealt patsiendile otsa ja alles siis ekraani.',
   'tanel.fate.siret_paastetud': 'Siret Ojamaa sai haiglas kopsupõletikule ravi ja tuli nimistusse tagasi. MegaKliiniku paberi kinnitas ta hoiatuseks magnetiga külmkapi uksele.',
 };

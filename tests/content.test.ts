@@ -272,7 +272,7 @@ describe('vaktsiinid', () => {
 describe('lõputekst', () => {
   it('kaalumisele jäänud MegaKliiniku pakkumine muudab „jätkub" teksti', () => {
     expect(endingText(ENDINGS.jatkub, [])).toMatch(/sa ei loobu/);
-    expect(endingText(ENDINGS.jatkub, ['loobumine_kaalumisel'])).toMatch(/pakkumine lebab laual/);
+    expect(endingText(ENDINGS.jatkub, ['loobumine_kaalumisel'])).toMatch(/pakkumine, millele sa ei vastanudki/);
   });
 
   it('Helju 5. päeva visiit sõltub 1. päeva lehest', () => {

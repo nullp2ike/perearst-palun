@@ -35,7 +35,7 @@ export const ui = {
 
   'title.logo_html': 'MIS<br><span>mureks?</span>',
   'title.gallery': '🏆 Lõpud {n}/{total}',
-  'gallery.title': 'Sinu lõpud ja saatused',
+  'gallery.title': 'Leitud lõpud ja saatused',
   'gallery.hint': 'Iga mäng võib lõppeda teisiti. Siia jääb kirja, mida oled oma mängudes näinud.',
   'gallery.endings': 'Lõpud: {n}/{total}',
   'gallery.fates': 'Mis neist sai? {n}/{total}',

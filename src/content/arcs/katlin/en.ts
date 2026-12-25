@@ -71,7 +71,7 @@ export const en: Record<keyof typeof source, string> = {
   'katlin.fate1': 'Kätlin’s #thanksdoc post went viral. The oligarch’s paper ran the headline: “Small-practice doctor hands out sick notes like festival wristbands.” The Health Insurance Fund called.',
   'katlin.fate2': 'This time Kätlin really was ill, and you didn’t take her temperature. She worked through the virus and infected half the office. The girl who cried wolf — and then the wolf actually came.',
   'katlin.fate3': 'Kätlin really was ill, and you took her temperature instead of judging her by her past. She has never lied to you again.',
-  'katlin.fate4': 'No second sick note. Kätlin deleted her #thanksdoc post. Almost.',
+  'katlin.fate4': 'No second sick note. Kätlin very nearly deleted her #thanksdoc post.',
   'katlin.fate5': 'Kätlin went to Riga without a sick note and took a day off. Which had been perfectly possible all along.',
   'katlin.fate6': 'Kätlin went to a concert in Riga while on a sick note with your signature on it.',
   'katlin.note_paljastatud': 'Maie: “#thanksdoc. Unbelievable. I’ve printed that post out — it might come in handy one day.”',

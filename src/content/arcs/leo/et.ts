@@ -47,6 +47,6 @@ export const et = {
   'leo.note_vaktsineeritud': 'Leo Tõnissoni naine helistas: „Ta laskis end ikkagi süstida. Nüüd räägib, et käsi valutab. Aitäh, doktor."',
   'leo.fate.vaktsineeritud': 'Leo Tõnisson ei jäänud talvel haigeks. Ta räägib nüüd pargipingil kõigile, et vaktsiinis pole elusat viirust ja kaitse tuleb kahe nädalaga. Naine ütleb, et temast on saanud talumatult tark mees.',
   'leo.fate.ravita': 'Leo põdes gripi ilma rohuta läbi ja jõudis veebruaris südamega haiglasse. Ta sai terveks, aga trepist üksi enam ei käi.',
-  'leo.fate.solvunud': 'Leo vahetas kevadel perearsti. Naabritele ütles ta, et noor arst tegi temast lolli. Naine käib siiani sinu juures ja vabandab tema eest.',
+  'leo.fate.solvunud': 'Leo vahetas kevadel perearsti. Naabritele ütles ta, et noor arst pidas teda lolliks. Naine käib siiani sinu juures ja vabandab tema eest.',
   'leo.fate.haige': 'Leo sai gripist rohu abil kahe nädalaga jagu. Sügisel tuli ta ise vaktsiini järele, enne kui keegi jõudis pakkuda.',
 };
