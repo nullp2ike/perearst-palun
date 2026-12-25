@@ -2,7 +2,7 @@
 import type { et as source } from './et';
 export const en: Record<keyof typeof source, string> = {
   'hilda.d2.wants': 'blood pressure prescription renewal',
-  'hilda.d2.line1': 'Hello, doctor dear. My blood pressure pills are running out.',
+  'hilda.d2.line1': 'Hello, doctor dear. My blood pressure pills have run out.',
   'hilda.d2.line2': 'Dr Kuusk always wrote them for me. Knew I can’t work that computer.',
   'hilda.d2.line3': 'Lately there’s a bit of a squeeze when I go up the stairs. But that’s just old age, isn’t it?',
   'hilda.d2.doc2_drug': 'Enalapril 10 mg',

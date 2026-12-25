@@ -31,7 +31,7 @@ export const d2 = {
   'd2.marko.wrongReason': 'Migreenihaige ei kuula trummisoolot – haigust ei olnud, patsient tahtis vaba päeva.',
   'd2.marko.reply.keeldu': 'Okei, okei. Ma lähen. *keerab trummisoolo valjemaks*',
   'd2.karl.wants': 'töövõimetusleht',
-  'd2.karl.lines.0.text': 'Doktor, selg valutab. Mina pole kunagi haige olnud, aga nüüd küll.',
+  'd2.karl.lines.0.text': 'Doktor, selg valutab. Mina pole kunagi haige olnud, aga nüüd olen küll.',
   'd2.karl.lines.0.factLabel': 'Patsient: „pole kunagi haige olnud"',
   'd2.karl.lines.1.text': '*kaenla all on kolmemeetrine jõulukuusk, mille ta kandis ise trepist üles*',
   'd2.karl.documents.1.reason': 'Seljavalu',

@@ -9,7 +9,7 @@ export const promises = {
   'promise.kai_lasteaed.peetud': 'Jõudsid lasteaeda õigel ajal. Mia jooksis vastu ja andis sulle stetoskoobi pildi. Kai pani selle õhtul külmkapi peale ja ütles: „Vähemalt üks inimene ei pidanud sind täna ootama."',
   'promise.kai_lasteaed.murtud': 'Mia oli lasteaias viimane laps. Ta istus pingil, jope seljas ja stetoskoobi pilt süles. Kai ütles õhtul vaikselt: „Sa ütlesid, et jõuad kindlasti."',
   'promise.tk_lehed.peetud': 'Tervisekassa vaatas su viimaste päevade töövõimetuslehed üle ja ei leidnud midagi. „Olitegi tähelepanelik," öeldi telefonis. See kõlas peaaegu pettunult.',
-  'promise.tk_lehed.murtud': 'Tervisekassa leidis viimaste päevade seast töövõimetuslehe, mida poleks tohtinud anda. „Te ütlesite, et olete tähelepanelik. Kõne on meil salvestatud."',
+  'promise.tk_lehed.murtud': 'Tervisekassa leidis su viimaste päevade töövõimetuslehtede hulgast ühe, mida poleks tohtinud anda. „Te ütlesite, et olete tähelepanelik. Kõne on meil salvestatud."',
   'promise.juhatus.peetud': 'Võtsid MegaKliiniku juhatuse kõne vastu, nagu lubasid. Kristjan saatis sõnumi: „Respect! Sa oled esimene arst, kes päriselt vastas."',
   'promise.juhatus.murtud': 'Lubasid Kristjanile, et võtad reedese kõne vastu. Ta saatis sõnumi: „Esimees rääkis sinu kõnepostiga üksteist minutit. Selgitama pean mina."',
   'promise.leida_toendid.peetud': 'Pühapäeval Võrus panid lauale kõik, mida olid MegaKliiniku kohta kogunud. Kuus arsti lugesid ja kohv jahtus. Leida ütles: „Nüüd on meil, millest rääkida."',

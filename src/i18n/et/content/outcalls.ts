@@ -1,7 +1,7 @@
 // Eesti keel · src/content/outcalls.ts (arsti enda kõned)
 export const outcalls = {
   'outcall.kaiOk.0': 'Kai: „Kõik on hästi. Mia joonistas sulle hobuse, kuigi see näeb välja nagu kass. Ära jää täna hiljaks."',
-  'outcall.kaiOk.1': 'Kai: „Ma olen koosolekul, mis oleks võinud olla e-kiri. Räägi veel, ma noogutan siin, nagu oleks tööjutt."',
+  'outcall.kaiOk.1': 'Kai: „Ma olen koosolekul, mille asemel oleks piisanud e-kirjast. Räägi veel, ma noogutan siin, nagu oleks tööjutt."',
   'outcall.kaiOk.2': 'Kai: „Leidsin su teise soki. See oli külmkapis. Ma ei küsi."',
   'outcall.kaiOk.3': 'Kai: „Naaber küsis, kas sa vaataksid ta põlve. Ma ütlesin, et sa oled hambaarst."',
   'outcall.kaiOk.4': 'Kai: „Ma tegin suppi. Mia ütleb, et see on tee. Õhtul otsustad sina."',
@@ -133,7 +133,7 @@ export const outcalls = {
   'eri.valenumber.1.label': 'Jah. Kas teil on perearst?',
   'eri.valenumber.1.reply': 'Ei olnud. Nüüd on. Terve köök tuleb kaasa.',
   'eri.kooliode.who': 'Kooliõde',
-  'eri.kooliode.text': '„Teises klassis on täid. Nad on seal õnnelikud. Lapsevanemad ei ole. Mis me ette võtame?"',
+  'eri.kooliode.text': '„Teises klassis on täid. Täid on õnnelikud. Lapsevanemad ei ole. Mis me ette võtame?"',
   'eri.kooliode.0.label': 'Kirjutan vanematele ühise kirja',
   'eri.kooliode.0.reply': 'Kiri on rahulik ja selge. Kõik loevad seda ja sügavad pead.',
   'eri.kooliode.1.label': 'Las helistavad mulle ükshaaval',

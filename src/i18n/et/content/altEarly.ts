@@ -45,7 +45,7 @@ export const altEarly = {
   'a4.brigitta.exam.vererohk.result': '118/76 mmHg',
   'a4.brigitta.exam.spaatel.result': 'kurk normaalne, nina hingab vabalt',
   'a4.brigitta.followUps.0.question': 'Kas nina segab hingamist?',
-  'a4.brigitta.followUps.0.answer': 'Ei, hingab suurepäraselt. Ta lihtsalt hingab liiga suurelt.',
+  'a4.brigitta.followUps.0.answer': 'Ei, hingamisega on kõik korras. Ninaga ei ole.',
   'a4.brigitta.followUps.1.question': 'Kas kaamerat ei saaks lihtsalt kaugemale panna?',
   'a4.brigitta.followUps.1.answer': 'Kuidas palun? Teie olete arst, mitte IT-tugi. Ma vahetan nimistut.',
   'a4.brigitta.followUps.2.question': 'Mida ilusalong veel soovitas?',

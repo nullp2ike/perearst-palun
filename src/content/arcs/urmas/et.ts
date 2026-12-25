@@ -2,8 +2,8 @@
 export const et = {
   'urmas.d5.wants': 'töövõimetusleht (1 päev)',
   'urmas.d5.line1': 'Tere… Ma ei taha tüli teha. Kõrvetised, vist. Pigistab rinnus.',
-  'urmas.d5.line2': 'Vasak käsi on kuidagi tuim. Magasin vist valesti.',
-  'urmas.d5.line3': 'Kirjutage üks päev lehte, ma puhkan ja kõik on korras. Pole vaja mingit kiirabi.',
+  'urmas.d5.line2': 'Vasak käsi on kuidagi tuim. Magasin vist vales asendis.',
+  'urmas.d5.line3': 'Kirjutage mulle üheks päevaks leht, ma puhkan ja kõik on korras. Pole vaja mingit kiirabi.',
   'urmas.d5.doc2_reason': 'Kõrvetised',
   'urmas.d5.dl1': 'Visiit: kõrge kolesterool, soovitatud ravim – ei alustanud',
   'urmas.d5.dl2': 'Visiit: kõrge vererõhk',

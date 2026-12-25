@@ -46,7 +46,7 @@ export const altEarly: Record<keyof typeof source, string> = {
   'a4.brigitta.exam.vererohk.result': '118/76 mmHg',
   'a4.brigitta.exam.spaatel.result': 'throat normal, breathes freely through the nose',
   'a4.brigitta.followUps.0.question': 'Does your nose make breathing difficult?',
-  'a4.brigitta.followUps.0.answer': 'No, it breathes beautifully. It just breathes too big.',
+  'a4.brigitta.followUps.0.answer': 'No, the breathing’s fine. The nose isn’t.',
   'a4.brigitta.followUps.1.question': 'Couldn’t you just move the camera further away?',
   'a4.brigitta.followUps.1.answer': 'Excuse me? You’re a doctor, not IT support. I’m switching practices.',
   'a4.brigitta.followUps.2.question': 'What else did the salon recommend?',

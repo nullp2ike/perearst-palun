@@ -11,7 +11,7 @@ export const sameDay = {
   'vaba.haige.reason.2': 'Köha, liigesevalu, palavik',
   'vaba.haige.line.3': 'Pea lõhub, nina jookseb ja köhin. Tööl öeldi, et mine koju, enne kui kõik nakatad.',
   'vaba.haige.reason.3': 'Peavalu, köha, nohu',
-  'vaba.haige.line.4': 'Üleeile õhtul hakkasid külmavärinad ja eile tuli köha otsa.',
+  'vaba.haige.line.4': 'Üleeile õhtul hakkasid külmavärinad ja eile lisandus köha.',
   'vaba.haige.reason.4': 'Külmavärinad, köha',
   'vaba.haige.line.5': 'Hääl on läinud, nina on kinni ja köhin. Pool maja on samamoodi maas.',
   'vaba.haige.reason.5': 'Häälekähedus, köha, nohu',
@@ -89,7 +89,7 @@ export const sameDay = {
   'vaba.teise.reply.keeldu.0': 'Hea küll, ütlen, et peab ise tulema. Rõõmu sellest küll ei tule.',
   'vaba.teise.reply.keeldu.1': 'Selge. Siis toon haige enda siia.',
   'vaba.teise.reply.keeldu.2': 'Ma ütlesin kodus kohe, et see nii ei käi. Keegi ei kuula mind.',
-  'vaba.teise.reply.kinnita': 'Suurepärane! Viin koju, saab üllatuse.',
+  'vaba.teise.reply.kinnita': 'Suurepärane! Viin koju, sellest tuleb tore üllatus.',
 
   // Pole haige: taotluse põhjus ei ole haigus. Jutt ja põhjus käivad paaris.
   'vaba.pole.line.0': 'Tere! Ma kolin sel nädalal. Kastid on pakkimata ja ülemus vaba päeva ei anna.',

@@ -1,7 +1,7 @@
 // Eesti keel · Hilda Tamm
 export const et = {
   'hilda.d2.wants': 'vererõhurohu pikendus',
-  'hilda.d2.line1': 'Tere, kallis doktor. Mul vererõhurohud saavad otsa.',
+  'hilda.d2.line1': 'Tere, kallis doktor. Mul said vererõhurohud otsa.',
   'hilda.d2.line2': 'Doktor Kuusk kirjutas alati. Ta teadis, et ma ei oska seda arvutit.',
   'hilda.d2.line3': 'Viimasel ajal trepist üles minnes pigistab natuke. Aga see on vanadus, eks?',
   'hilda.d2.doc2_drug': 'Enalapriil 10 mg',
@@ -63,7 +63,7 @@ export const et = {
   'hilda.d4_halvem.followUps.2.question': 'Millal teil viimati pigistas?',
   'hilda.d4_halvem.followUps.2.answer': 'Täna hommikul, kui prügi välja viisin. Pidin postkasti najal seisma, kuni naaber mööda läks.',
   'hilda.d5_hadaolukord.wants': 'rohi („mul on lihtsalt halb")',
-  'hilda.d5_hadaolukord.maie': 'Doktor! Hilda Tamm – Helju talutas ta käe alt siia. Ta on täiesti hall näost.',
+  'hilda.d5_hadaolukord.maie': 'Doktor! Hilda Tamm – Helju talutas ta käekõrval siia. Ta on täiesti hall näost.',
   'hilda.d5_hadaolukord.line1': 'Kullake… ma ei tahtnud tulla. Aga Helju sundis.',
   'hilda.d5_hadaolukord.line2': 'Pigistab rinnus nagu raudvits. Vasak käsi… ei saa tõsta. Higi tuleb.',
   'hilda.d5_hadaolukord.line3': 'Andke mulle lihtsalt mingit rohtu ja ma lähen koju pikali.',

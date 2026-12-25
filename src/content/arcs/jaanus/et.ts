@@ -71,7 +71,7 @@ export const et = {
   'jaanus.d4_b.reply_kinnita': 'Aitäh. Ema ütles, et annaksin teile teise võimaluse. Tal oli õigus.',
   'jaanus.d4_b.reply_keeldu': 'Selge. Sama uks, teist korda kinni.',
   'jaanus.d4_b.followUps.0.question': 'Millal palavik algas?',
-  'jaanus.d4_b.followUps.0.answer': 'Eile õhtul laos. Pakid hakkasid silme ees kahekordseks minema, pidin kõik kaks korda üle lugema.',
+  'jaanus.d4_b.followUps.0.answer': 'Eile õhtul laos. Hakkasin pakke topelt nägema, pidin kõik kaks korda üle lugema.',
   'jaanus.d4_b.followUps.1.question': 'Kust te selle sisememo saite?',
   'jaanus.d4_b.followUps.1.answer': 'Seinal rippus. Ma pildistasin ja siis tuli turvamees. Ütlesin, et pildistan tulekustutit.',
   'jaanus.d4_b.followUps.2.question': 'Kas laos on veel keegi haige?',

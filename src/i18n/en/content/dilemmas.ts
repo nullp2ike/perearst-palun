@@ -3,7 +3,7 @@ import type { dilemmas as source } from '../../et/content/dilemmas';
 export const dilemmas: Record<keyof typeof source, string> = {
   'valik.maie': 'Nurse Maie (internal phone)',
   'valik.laud': 'Front desk (internal phone)',
-  'valik.uksaeg.topic': 'There was one free slot tomorrow and two people who needed it.',
+  'valik.uksaeg.topic': 'There was one free slot the next day and two people who needed it.',
   'valik.uksaeg.text': 'Doctor, there’s one free slot tomorrow and I have two people on the line. An old lady who lives alone and gets dizzy. And a young father who hasn’t slept for two weeks because of the baby and is crying on the phone. Either of them can wait until Friday. Neither wants to. Who gets it?',
   'valik.uksaeg.0.label': 'The old lady',
   'valik.uksaeg.0.reply': '“All right. I’ll tell the father Friday.” Silence. “He said thank you. That was the worst part.”',
