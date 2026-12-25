@@ -102,7 +102,7 @@ export const d9: Record<keyof typeof source, string> = {
   'd9.resistance.kertu.label': 'Give Kertu all the evidence you’ve gathered',
   'd9.resistance.kertu.desc': 'Kertu is writing a post-holiday piece on MegaClinic’s “packages”. The paper is hesitant. Kertu isn’t.',
   'd9.resistance.lumi.label': 'Pay the neighbour’s boy to clear snow at the practice',
-  'd9.resistance.lumi.desc': 'Valve Rätsep shovelled her own snow. Nobody else will have to.',
+  'd9.resistance.lumi.desc': 'Valve Rätsep got chest pain while shovelling snow. Here, no patient should have to pick up a shovel.',
   'd9.eveningNote': 'Nurse Maie: “The first day after the holidays is always like this. Dr Kuusk used to say Christmas comes twice: once at home and once here.”',
   'd9.heiki.wants': 'driver’s medical certificate (B)',
   'd9.heiki.walkIn.triage': 'Man, Heiki Raadik, 51. Wants a driver’s medical certificate, category B. Says it’s very urgent: his old certificate is valid for another three weeks, but his wife told him to get all his paperwork in order before New Year. No complaints, blood pressure 134/86.',

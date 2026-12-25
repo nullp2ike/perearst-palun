@@ -9,7 +9,7 @@ export const et = {
   'raivo.d6.exam.vererohk.result': '164/98 mmHg',
   'raivo.d6.exam.spaatel.result': 'kurk normaalne',
   'raivo.d6.followUps.0.question': 'Kus täpselt valutab?',
-  'raivo.d6.followUps.0.answer': 'Siin. *kummardub kergelt ja ajab end kiiresti sirgu* Või siin. Valu on nagu klient: iga kord oma jutuga.',
+  'raivo.d6.followUps.0.answer': 'Siin. *kummardub kergelt ja ajab end kiiresti sirgu* Või siin. See valu on nagu klient, kes ei suuda otsustada.',
   'raivo.d6.followUps.1.question': 'Mida te nende viie päevaga teete?',
   'raivo.d6.followUps.1.answer': 'Puhkan. Rehvide vahel. Tähendab – voodis.',
   'raivo.d6.followUps.2.question': 'Kas teie vererõhk on alati nii kõrge?',

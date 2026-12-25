@@ -1,7 +1,7 @@
 // English · Maret Kukk
 import type { et as source } from './et';
 export const en: Record<keyof typeof source, string> = {
-  'maret.digilugu': 'Asthma, Budesonide inhaler',
+  'maret.digilugu': 'Asthma, budesonide inhaler',
   'maret.d17.wants': 'inhaler prescription renewal',
   'maret.d17.lines.0': 'Hello. My inhaler’s nearly empty. Budesonide, the brown one.',
   'maret.d17.lines.1': 'It’s always worse in winter. The cold air, and those buses where everyone’s coughing.',
@@ -48,5 +48,5 @@ export const en: Record<keyof typeof source, string> = {
   'maret.fate.vaktsineeritud': 'Maret Kukk didn’t fall ill that winter, even though everyone on the bus was coughing. She keeps the Estonian leaflet in her handbag and shows it to anyone who’s afraid of the vaccine.',
   'maret.fate.ravita': 'Maret had the flu without medicine and her asthma got so bad she spent two weeks in hospital. Now she wears a mask on the bus and doesn’t trust anyone any more.',
   'maret.fate.solvunud': 'Maret never brought up the vaccine with you again. She told her friends the doctor couldn’t be bothered to explain anything.',
-  'maret.fate.haige': 'Maret got through the flu with the medicine. Her asthma held up. In autumn she asked for the vaccine herself: “In Estonian packaging, if possible.”',
+  'maret.fate.haige': 'Maret got over the flu with the medicine, and the asthma didn’t get any worse. In autumn she asked for the vaccine herself: “In Estonian packaging, if possible.”',
 };

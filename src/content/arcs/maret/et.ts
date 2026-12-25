@@ -1,10 +1,10 @@
 // Eesti keel · Maret Kukk
 export const et = {
-  'maret.digilugu': 'Astma, Budesoniid inhalaator',
+  'maret.digilugu': 'Astma, budesoniidi inhalaator',
   'maret.d17.wants': 'astmapumba retsepti pikendus',
   'maret.d17.lines.0': 'Tere. Pump hakkab tühjaks saama. Budesoniid, see pruun.',
   'maret.d17.lines.1': 'Talvel on alati hullem. Külm õhk ja need bussid, kus kõik köhivad.',
-  'maret.d17.drug': 'Budesoniid inhalaator',
+  'maret.d17.drug': 'Budesoniidi inhalaator',
   'maret.d17.exam.stetoskoop': 'kerge vilin väljahingamisel',
   'maret.d17.exam.kraadiklaas': '36,7 °C',
   'maret.d17.followUps.0.question': 'Kui tihti te pumpa kasutate?',
@@ -47,5 +47,5 @@ export const et = {
   'maret.fate.vaktsineeritud': 'Maret Kukk ei jäänud talvel haigeks, kuigi bussis köhisid kõik. Ta hoiab eestikeelset infolehte käekotis ja näitab seda igaühele, kes vaktsiini kardab.',
   'maret.fate.ravita': 'Maret põdes grippi ilma rohuta ja astma läks nii hulluks, et ta oli kaks nädalat haiglas. Nüüd kannab ta bussis maski ega usu enam kedagi.',
   'maret.fate.solvunud': 'Maret ei tulnud enam vaktsiinijutuga sinu juurde. Ta ütles sõbrannadele, et arst ei viitsinud talle midagi seletada.',
-  'maret.fate.haige': 'Maret põdes gripi rohuga läbi. Astma pidas vastu. Sügisel küsis ta ise vaktsiini: „Eestikeelse pakendiga, kui saab."',
+  'maret.fate.haige': 'Maret sai gripist rohu abiga jagu ja astma hullemaks ei läinud. Sügisel küsis ta ise vaktsiini: „Eestikeelses pakendis, kui saab."',
 };

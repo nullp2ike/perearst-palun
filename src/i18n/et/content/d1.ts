@@ -58,7 +58,7 @@ export const d1 = {
   'd1.peeter.reply.keeldu': 'Aino saab vihaseks. Aga teie peale, mitte minu peale.',
   'd1.helju.wants': 'töövõimetusleht',
   'd1.helju.lines.0.text': 'Tere, tere, uus doktor! Ma olen Helju, töötan raamatukogus. Palavik ja köha, kõik valutab.',
-  'd1.helju.lines.1.text': 'Teate, eelmine doktor Kuusk loobus nii äkki oma nimistust… Räägitakse, et käisid mingid ülikonnas mehed.',
+  'd1.helju.lines.1.text': 'Teate, eelmine arst, doktor Kuusk, loobus nii äkki oma nimistust… Räägitakse, et käisid mingid ülikonnas mehed.',
   'd1.helju.lines.2.text': 'Aga mina ei tea midagi! Mina ei räägi kellelegi midagi.',
   'd1.helju.documents.1.reason': 'Palavik, köha, liigesevalu',
   'd1.helju.wrongReason': 'Haige patsient kehtivate dokumentidega jäi lehest ilma.',

@@ -167,7 +167,7 @@ export const d26: Record<keyof typeof source, string> = {
   'd26.calls.1.options.1.reply': 'A pity. You’d have made a good branch manager. Now you’re just… the opposition.',
   'd26.calls.1.ignore.note': 'The chairman of MegaClinic’s board called. Message: “Thinking time ends on Friday.”',
   'd26.resistance.tugigrupp.label': 'Start a support group for healthcare workers with the Society',
-  'd26.resistance.tugigrupp.desc': 'Once a week, in the library hall. The first time, four nurses, two paramedics and a pharmacist come. Nobody talks about work. Everybody talks about work.',
+  'd26.resistance.tugigrupp.desc': 'Once a week, in the library hall. The first time, four nurses, two paramedics and a pharmacist come. They agree not to talk about work. Everybody talks about work.',
   'd26.eveningNote': 'In the evening you think about the far corner of the waiting room. There’s always someone sitting there who says it’s nothing serious.',
   'd26.mihkel.ai': 'EST-Q: depression 19, anxiety 14, exhaustion 15 points, all above the cut-off. A 3-day sick note is justified.',
   // Mental health
@@ -176,7 +176,7 @@ export const d26: Record<keyof typeof source, string> = {
   'd26.eerik.lines.1.text': 'Last week the ambulance took me to the emergency department. They said everything was fine. But I don’t believe it. I don’t dare go to the shop any more; that’s where the first attack happened.',
   'd26.eerik.digilugu.0.text': 'Emergency department: episode of chest pain and palpitations. ECG normal, troponin negative, no heart disease found. Advice: family doctor, assess for anxiety.',
   'd26.eerik.exam.vererohk.result': '128/80 mmHg, pulse 84',
-  'd26.eerik.exam.stetoskoop.result': 'heart and lungs clear',
+  'd26.eerik.exam.stetoskoop.result': 'heartbeat regular, lungs clear',
   'd26.eerik.exam.pulsoks.result': 'SpO₂ 99%',
   'd26.eerik.followUps.0.question': 'Does your chest hurt right now?',
   'd26.eerik.followUps.0.answer': 'No. Not right now. But I’m always waiting for it to start again.',

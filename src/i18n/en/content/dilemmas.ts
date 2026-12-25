@@ -29,7 +29,7 @@ export const dilemmas: Record<keyof typeof source, string> = {
   'valik.maiepraam.2.later': 'Three samples went well. The fourth patient now has an interesting bruise and a story for the Christmas table.',
   'valik.maiepraam.ignore': 'Maie knocked, waited, and then stayed at work. The ferry left without her.',
 
-  'valik.aastalopp.topic': 'The last free health check of the year, and two people who wanted it.',
+  'valik.aastalopp.topic': 'The last free heart scan of the year, and two people to choose from.',
   'valik.aastalopp.text': 'Doctor, the hospital has given us its last free heart scan of the year. Tomorrow at nine. One is a bus driver whose father died at forty-five. He’s forty-four and talks about nothing else. The other is a schoolteacher who gets tired on the stairs but keeps saying not to worry about her. Both have normal readings. Whose name do I put down?',
   'valik.aastalopp.0.label': 'The bus driver',
   'valik.aastalopp.0.reply': '“He laughed. For the first time, I think. The teacher said of course, she’ll wait.”',
@@ -87,7 +87,7 @@ export const dilemmas: Record<keyof typeof source, string> = {
   'valik.nimistukoht.0.reply': '“Right. You’ll have to answer the four pages yourself. I wouldn’t know how.”',
   'valik.nimistukoht.0.later': 'The youngest in the family drew you a picture. You have six fingers and a crown. The old patient sent a fifth page, saying they understand.',
   'valik.nimistukoht.1.label': 'The old patient',
-  'valik.nimistukoht.1.reply': '“Right. I’ll tell the family next month. They asked if a fever can wait that long. They were joking. I think.”',
+  'valik.nimistukoht.1.reply': '“Right. I’ll tell the family it’ll be next month. They asked if a child with a fever can wait that long. They were joking. I think.”',
   'valik.nimistukoht.1.later': 'The old patient brought a jar of jam and sat in the waiting room for an hour, with no appointment, just to sit. The family drove two hundred kilometres to see a doctor and the same back.',
   'valik.nimistukoht.2.label': 'Send both, I’ll argue with the Fund myself',
   'valik.nimistukoht.2.reply': '“Form 12-B or 12-C?” Silence. “I’ll put in both.”',

@@ -42,7 +42,7 @@ export const d5 = {
   'd5.helju.lines.1.text': 'Kas te kuulsite? MegaKliinik avab teie vastas keskuse! Raamatukogu juhataja ütles. Ja tema mees on vallavalitsuses.',
   'd5.helju.lines.2.text': 'Mina räägin kõigile, et ärge minge. Noh, peaaegu kõigile.',
   'd5.helju.documents.1.reason': 'Palavik, köha',
-  'd5.helju.digilugu.0.text': 'Töövõimetusleht 5 p: palavik, köha',
+  'd5.helju.digilugu.0.text': 'Töövõimetusleht 4 p: palavik, köha',
   'd5.helju.exam.kraadiklaas.result': '38,3 °C',
   'd5.helju.exam.stetoskoop.result': 'kopsud puhtad',
   'd5.helju.exam.vererohk.result': '135/85 mmHg',

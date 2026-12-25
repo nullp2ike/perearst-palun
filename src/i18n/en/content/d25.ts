@@ -33,7 +33,7 @@ export const d25: Record<keyof typeof source, string> = {
   'd25.vello.exam.pulsoks.result': 'SpO₂ 96%',
   'd25.vello.exam.spaatel.result': 'red throat',
   'd25.vello.discrepancies.0.question': 'You came for the vaccine, but you have a fever of 38.3 °C.',
-  'd25.vello.discrepancies.0.answer': 'A fever? Me? I thought that was just my warm personality.',
+  'd25.vello.discrepancies.0.answer': 'A fever? Me? I thought I was just a warm person.',
   'd25.vello.followUps.0.question': 'When did you start feeling unwell?',
   'd25.vello.followUps.0.answer': 'Last night. But I didn’t want to miss my vaccine appointment.',
   'd25.vello.followUps.1.question': 'Are you short of breath?',

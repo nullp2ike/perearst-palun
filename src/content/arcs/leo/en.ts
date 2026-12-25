@@ -20,7 +20,7 @@ export const en: Record<keyof typeof source, string> = {
   'leo.d13.persuade.0.reply': 'I don’t read the internet. I was ill, I didn’t make it up. Don’t take me for a fool.',
   'leo.d13.persuade.1.text': 'There’s no live virus in the vaccine, so it can’t give you flu. Protection takes two weeks to build up: you caught it before the vaccine had time to work.',
   'leo.d13.persuade.1.reply': 'Two weeks… Nobody ever told me that. So I was just unlucky. All right, go on then.',
-  'leo.d13.persuade.2.text': 'The vaccine is voluntary. Take your time and think it over.',
+  'leo.d13.persuade.2.text': 'Vaccination is voluntary. Take your time and think it over.',
   'leo.d13.persuade.2.reply': 'I will. Probably until spring.',
   'leo.d13.wrongReason': 'Hypertension and Ramipril are in the health record and his blood pressure is under control: the prescription renewal was allowed.',
   'leo.d13.reply.kinnita': 'Thank you. I’ll tell the wife that from now on I’m grumpy of my own free will.',

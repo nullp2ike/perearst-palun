@@ -166,7 +166,7 @@ export const d16: Record<keyof typeof source, string> = {
   'd16.calls.maie.options.0.reply': '“Who else would I tell?” says Maie. She puts MegaClinic’s contract under the thermos. “Nice thick paper. No rings on the desk.”',
   'd16.calls.maie.options.1.label': 'I need to do the sums first. Let’s talk tomorrow.',
   'd16.calls.maie.options.1.reply': '“Do your sums,” says Maie. “They’re calling tomorrow too.”',
-  'd16.calls.maie.ignore.note': 'Maie knocked, but you were on the phone. She said through the door: “We’ll talk tomorrow. They’re calling tomorrow too.”',
+  'd16.calls.maie.ignore.note': 'Maie knocked, but you were on the phone. She said from the doorway: “We’ll talk tomorrow. They’re calling tomorrow too.”',
   'd16.resistance.selts.label': 'Joint letter to the Health Board about MegaApp’s QuickScript',
   'd16.resistance.selts.desc': 'Twenty family doctors sign. Kerli Pajusalu’s health record is attached, anonymised.',
   'd16.resistance.plakat.label': 'Put up a poster in the waiting room: “Antibiotics don’t cure flu”',

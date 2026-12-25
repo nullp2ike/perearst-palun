@@ -16,7 +16,7 @@ export const promises: Record<keyof typeof et, string> = {
   'promise.juhatus.murtud': 'You promised Kristjan you’d take Friday’s call. He texted: “The chairman talked to your voicemail for eleven minutes. I’m the one who has to explain.”',
   'promise.leida_toendid.peetud': 'On Sunday in Võru you put everything you had on MegaClinic on the table. Six doctors read and the coffee went cold. Leida said, “Now we’ve got something to talk about.”',
   'promise.leida_toendid.murtud': 'On Sunday in Võru they asked for the evidence you’d promised to bring. You had none. “Never mind,” said Leida. One colleague looked at the clock and went home.',
-  'promise.tk_enam.peetud': 'You told the Health Insurance Fund that the sick note mistake wouldn’t happen again. The audit department reread your notes. It didn’t. Renate Sepp’s file is closed.',
+  'promise.tk_enam.peetud': 'You told the Health Insurance Fund that the sick note mistake wouldn’t happen again, and it didn’t. The audit department reread your sick notes and closed Renate Sepp’s file.',
   'promise.tk_enam.murtud': 'You told the Health Insurance Fund that the sick note mistake wouldn’t happen again. It did. The audit department got Renate Sepp’s file back out and slipped the new note inside.',
   'promise.leida_puhad.peetud': 'Leida sent you three patients today, and everyone who was acutely ill got help. She wrote: “I slept through the night. First time this year.”',
   'promise.leida_puhad.murtud': 'You promised to see Leida’s urgent patients, but today someone acutely ill went without help. Leida wrote: “I got a call from outside your door. Never mind. I’ll manage somehow.”',

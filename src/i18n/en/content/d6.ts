@@ -142,7 +142,7 @@ export const d6: Record<keyof typeof source, string> = {
   'd6.calls.1.topic': 'Kristjan from MegaClinic offered you a €200 MegaSpa gift card as a Christmas present.',
   'd6.calls.1.text': 'Happy holidays, doctor! Kristjan here. We’ve got a little Christmas present for every doctor in the area: a MegaSpa gift card, two hundred euros. No strings attached! Just goodwill. Where shall I send it?',
   'd6.calls.1.options.0.label': 'Send it to the practice.',
-  'd6.calls.1.options.0.reply': 'Super! The card will be in your mailbox tomorrow. And when the branch opens in January, pop over for a coffee!',
+  'd6.calls.1.options.0.reply': 'Super! The card will be in your letterbox tomorrow. And when the branch opens in January, pop over for a coffee!',
   'd6.calls.1.options.1.label': 'No, thank you. I don’t accept gifts.',
   'd6.calls.1.options.1.reply': 'Totally fine! I respect a person with principles. Lots of people say that at first.',
   'd6.calls.1.ignore.note': 'Kristjan from MegaClinic called. The voicemail had a Christmas song and something about a gift card.',

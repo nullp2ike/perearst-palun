@@ -6,7 +6,7 @@ export const d18: Record<keyof typeof source, string> = {
   'd18.rules.2': 'Loss of consciousness or seizures in the past year → REFUSE (as for a driving licence).',
   'd18.weekday': 'Wednesday',
   'd18.newspaper.masthead': 'DAILY PLUS',
-  'd18.newspaper.headline': 'Hunting season: wild boar delighted, family doctors less so',
+  'd18.newspaper.headline': 'Hunters stuck in the doctor’s queue, wild boar say thank you',
   'd18.newspaper.sub': 'Hunters rush for health certificates. MegaClinic offers a “Hunting Package”: a health certificate, a thermos and a transfer to MegaClinic’s patient list.',
   'd18.newspaper.side.0': 'Police: issuing the firearms health certificate is the family doctor’s responsibility. Family doctor: “Was it always like that?” Police: “Yes.”',
   'd18.newspaper.side.1': 'MegaClinic issued 200 firearms certificates in two days. One applicant had a white cane.',

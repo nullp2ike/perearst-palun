@@ -1,7 +1,7 @@
 // Eesti keel · src/content/days/day24.ts
 // Päev 24: üksikpatsiendid, memo, ajaleht, kõned.
 export const d24 = {
-  'd24.rules.1': 'Erand teise nimistu reeglile: teise nimistu (nt MegaKliiniku) patsienti aitad ägeda haiguse korral (leht, saatekiri, kiirabi).',
+  'd24.rules.1': 'Erand: teise nimistu (nt MegaKliiniku) patsienti aitad siis, kui haigus on äge (leht, saatekiri, kiirabi).',
   'd24.rules.2': 'Teise nimistu patsiendile retsepti pikendust ega tõendit ei anna → KEELDU (suuna oma perearsti juurde). Vaata nimistu päringut.',
   'd24.weekday': 'Neljapäev',
   'd24.newspaper.masthead': 'PÄEVALEHT PLUSS',
@@ -183,7 +183,7 @@ export const d24 = {
   'd24.calls.0.caller': 'Kärt Roos, MegaKliiniku filiaali juhataja',
   'd24.calls.0.topic': 'Kärt Roos pakkus 10 eurot sularahas iga MegaKliiniku gripihaige eest, kelle sa vastu võtad.',
   'd24.calls.0.text': 'Naaber! Kuulsin, et teil on ootesaal täis. Meil on… erakorraline koormus. Äkki te saaksite meie gripihaigeid veel nädal aega vastu võtta? Me maksame teile 10 eurot patsiendi kohta. Sularahas. Ilma paberita.',
-  'd24.calls.0.options.0.label': 'Ma võtan ägedad haiged nagunii vastu. Raha ma ei võta.',
+  'd24.calls.0.options.0.label': 'Ägeda haigusega inimesed võtan ma nagunii vastu. Raha ma ei võta.',
   'd24.calls.0.options.0.reply': 'Muidugi. Te olete nii… põhimõttekindel. Meie tegevjuht ütleb, et see on teie suurim nõrkus.',
   'd24.calls.0.options.1.label': 'Ainult arvega. Ametlikult, Tervisekassa kaudu.',
   'd24.calls.0.options.1.reply': 'Ametlikult? Ah. Ma… pean küsima. Ma ei helista tagasi.',

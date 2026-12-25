@@ -5,7 +5,7 @@ export const d18 = {
   'd18.rules.2': 'Teadvusekaotus või krambid viimase aasta jooksul → KEELDU (nagu juhiloa puhul).',
   'd18.weekday': 'Kolmapäev',
   'd18.newspaper.masthead': 'PÄEVALEHT PLUSS',
-  'd18.newspaper.headline': 'Jahihooaeg: metssead rõõmustavad, perearstid mitte',
+  'd18.newspaper.headline': 'Jahimehed istuvad perearsti järjekorras, metssead tänavad',
   'd18.newspaper.sub': 'Jahimehed tormavad tervisetõendi järele. MegaKliinik pakub „Jahipaketti": tervisetõend, termos ja nimistuvahetus.',
   'd18.newspaper.side.0': 'Politsei: relvaloa tõendi eest vastutab perearst. Perearst: „Kas enne oli ka nii?" Politsei: „Jah."',
   'd18.newspaper.side.1': 'MegaKliinik andis välja 200 relvaloa tõendit kahe päevaga. Ühel taotlejal oli valge kepp.',

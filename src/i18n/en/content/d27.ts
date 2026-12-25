@@ -217,7 +217,7 @@ export const d27: Record<keyof typeof source, string> = {
   'd27.annika.documents.1.fields.3.label': 'Completed',
   'd27.annika.documents.1.fields.3.value': 'at the midwife’s, 22.01.2027',
   'd27.annika.documents.1.title': 'Postnatal depression questionnaire (EPDS)',
-  'd27.annika.digilugu.0.text': 'Birth, healthy daughter. Haemoglobin after the birth 124 g/l (normal).',
+  'd27.annika.digilugu.0.text': 'Birth, healthy daughter. Haemoglobin after the birth 124 g/L (normal).',
   'd27.annika.exam.vererohk.result': '112/70 mmHg',
   'd27.annika.exam.kraadiklaas.result': '36.6 °C',
   'd27.annika.exam.pulsoks.result': 'SpO₂ 99%',

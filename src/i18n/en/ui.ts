@@ -692,7 +692,7 @@ export const ui: Record<keyof typeof source, string> = {
   'fate.kai.nork': 'Booked an appointment with you. Under “complaint” it says: “I live with a doctor who is never at home.” The visit is on Thursday, in the kitchen.',
   'flagNote.mia_pidu_kaisid': 'Mia said the three words — “Merry Christmas, everyone!” — then searched the crowd for your face. And found it.',
   'flagNote.mia_pidu_puudus': 'Kai sent a video. Mia says the three words and then looks at the door. The video ends there.',
-  'flagNote.mia_lumi_kaisid': 'Mia wore the snowflake costume all weekend, even to eat porridge. Mia says there has been no melting yet.',
+  'flagNote.mia_lumi_kaisid': 'Mia wore the snowflake costume all weekend, even while eating porridge. “I still haven’t melted,” says Mia.',
   'family.poached': 'Across the street the pink sign glows late into the night. Patients MegaClinic lured off your list today: {n}.',
   'family.poachedNone': 'The MegaClinic branch was emptier than your waiting room today. Nobody crossed the street.',
   'family.newMonth': 'New month: this month’s test budget is €{n} ({list} patients on the list).',

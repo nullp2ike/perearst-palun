@@ -28,7 +28,7 @@ export const dilemmas = {
   'valik.maiepraam.2.later': 'Kolm proovi läksid hästi. Neljas patsient ütles, et tal on nüüd huvitav sinikas ja lugu, mida pühadelauas rääkida.',
   'valik.maiepraam.ignore': 'Maie koputas, ootas ja jäi siis tööle. Praam läks ilma temata.',
 
-  'valik.aastalopp.topic': 'Aasta viimane tasuta terviseuuring ja kaks soovijat.',
+  'valik.aastalopp.topic': 'Aasta viimane tasuta südameuuring, aga soovijaid on kaks.',
   'valik.aastalopp.text': 'Doktor, haigla andis meile aasta viimase tasuta südameuuringu koha. Homme kell üheksa. Üks on bussijuht, kelle isa suri neljakümne viie aastaselt. Ta ise on nelikümmend neli ega räägi millestki muust. Teine on kooliõpetaja, kes väsib trepil, aga ütleb kogu aeg, et ärge minu pärast muretsege. Näidud on mõlemal korras. Kelle ma kirja panen?',
   'valik.aastalopp.0.label': 'Bussijuht',
   'valik.aastalopp.0.reply': '„Ta hakkas naerma. Esimest korda vist. Õpetaja ütles, et muidugi, tema ootab."',

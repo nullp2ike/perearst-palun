@@ -157,7 +157,7 @@ export const d12: Record<keyof typeof source, string> = {
   'd12.tarmo.followUps.1.answer': 'Don’t know. They’ve got coffee, too. But you’ve got Maie.',
   'd12.tarmo.followUps.2.question': 'How old are you?',
   'd12.tarmo.followUps.2.answer': 'Fifty-six. But I feel older, if that helps.',
-  'd12.tarmo.wrongReason': 'Tarmo is 56 with no illness in his health record — he wasn’t entitled to the free vaccine, even if he threatens to leave.',
+  'd12.tarmo.wrongReason': 'Tarmo is 56 with no illness in his health record — he wasn’t entitled to the free vaccine, even if he was threatening to leave.',
   'd12.tarmo.reply.keeldu': 'Fair enough. I’ll buy it at the pharmacy. I’m not going across the road — Maie gave me a look.',
   'd12.calls.0.caller': 'Dr Leida (family doctor in the next municipality)',
   'd12.calls.0.topic': 'Dr Leida complained that MegaClinic was luring her patients away, and asked how you were doing.',

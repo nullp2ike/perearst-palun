@@ -187,7 +187,7 @@ export const altLate = {
   'a22.endrik.drug': 'D-vitamiin 20 000 TÜ',
   'a22.endrik.reason': 'Luude tugevdamiseks',
   'a22.endrik.lines.0.text': 'Tere. Tervisekontrollis küsiti, kas ema on puusa murdnud, ja siis anti mulle mingi protsent.',
-  'a22.endrik.lines.1.text': 'Mina pole elus midagi murdnud. Üks lubadus, aga see paranes ära. Kirjutage seda kanget D-vitamiini, mida letist ei saa, ja olemegi korras.',
+  'a22.endrik.lines.1.text': 'Mina pole elus midagi murdnud. Ühe lubaduse, aga see paranes ära. Kirjutage seda kanget D-vitamiini, mida käsimüügis ei ole, ja olemegi korras.',
   'a22.endrik.digilugu.0.text': 'Reumatoloog: reumaatiline polümüalgia, prednisoloon iga päev',
   'a22.endrik.digilugu.1.text': 'Tervisekontroll (71 a): murrurisk 10 aasta jooksul (FRAX) 24%, suur. Luutihedust pole mõõdetud',
   'a22.endrik.exam.kraadiklaas.result': '36,6 °C',

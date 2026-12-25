@@ -37,7 +37,7 @@ export const d10 = {
   'd10.urve.reply.kinnita': 'Aitäh. Ülemus ütleb, et koristajad ei jää haigeks. Nüüd jäävad.',
   'd10.urve.reply.keeldu': 'Selge. Lähen siis palavikuga põrandat pesema.',
   'd10.memoTitle': 'Andmekaitse Inspektsioon · Terviseandmed',
-  'd10.memo.3': 'Tervisekassa tuletab meelde: tubakast loobumise ja alkoholi lühinõustamine on perearsti teenus ja selle eest makstakse. Kui patsiendiga saab eluviisist rääkida, ilmub nupp 💬. Loeng ja hirmutamine ei tööta – küsige luba, kuulake, mida patsient ise tahab, ja leppige kokku üks väike samm.',
+  'd10.memo.3': 'Tervisekassa tuletab meelde: lühinõustamine tubaka ja alkoholi teemal on perearsti teenus ja selle eest makstakse. Kui patsiendiga saab eluviisist rääkida, ilmub nupp 💬. Loengust ja hirmutamisest ei ole kasu – küsige luba, kuulake, mida patsient ise tahab, ja leppige kokku ühes väikeses sammus.',
   'd10.memo.0': 'Aasta lõpus küsivad tööandjad, sugulased ja erakliinikud patsientide andmeid.',
   'd10.memo.1': 'Terviseandmeid väljastatakse ainult patsiendile endale või volitatud isikule (vaadake digilugu).',
   'd10.memo.2': 'Kui keegi küsib teise inimese andmeid ilma volituseta → KEELDU.',

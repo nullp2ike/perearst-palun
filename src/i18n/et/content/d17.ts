@@ -136,7 +136,7 @@ export const d17 = {
   'd17.calls.0.options.0.reply': 'Maie vaatab sulle kaua otsa. „Doktor Kuusk ei tõstnud kunagi. Ta tõi ainult kooki." Ta naeratab. „Ma jään."',
   'd17.calls.0.options.1.label': 'Ma ei suuda sulle rohkem maksta. Ma saan aru, kui lähed.',
   'd17.calls.0.options.1.reply': 'Maie noogutab. „Ma teadsin." Ta paneb termose lauale. „Homme tuleb agentuurist keegi. Ta ei tea, kus on kohvifiltrid. Need on alumises sahtlis."',
-  'd17.calls.0.ignore.note': 'Maie koputas uksele. Sa olid telefonis. Õhtul leidsid laualt paberi: „Ma võtsin pakkumise vastu. Filtrid on alumises sahtlis. M."',
+  'd17.calls.0.ignore.note': 'Maie koputas, aga sa rääkisid telefoniga. Õhtul leidsid laualt paberi: „Ma võtsin pakkumise vastu. Filtrid on alumises sahtlis. M."',
   'd17.calls.1.text': 'Doktor, ma ütlen otse. MegaKliinik kutsub mind tööle ja lahkumisavaldus on mul taskus. Siin räägitakse minuga ainult siis, kui printer ei tööta. Kui tahate, et ma jääksin, peab palk olema peaaegu sama suur kui neil.',
   'd17.calls.1.options.0.label': 'Ma maksan. Ilma sinuta see maja ei tööta.',
   'd17.calls.1.options.0.reply': 'Maie paneb avalduse taskusse tagasi. „Hea küll. Aga paberi hoian alles." Ukse peal ta peatub. „Printer on ka jälle katki."',

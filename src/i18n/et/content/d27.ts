@@ -172,7 +172,7 @@ export const d27 = {
   'd27.calls.0.options.0.reply': 'Maie noogutab. „Ma võtan termose kaasa. Riigikogus on kohv kindlasti halb."',
   'd27.calls.0.options.1.label': 'Jää parem praksisesse. Keegi peab uksel olema.',
   'd27.calls.0.options.1.reply': '„Õige. Keegi peab." Maie läheb ära, aga jätab ukse lahti.',
-  'd27.calls.0.ignore.note': 'Maie koputas, aga sa olid telefonis. Ta jättis lauale sedeli: „Kui vaja, tulen reedel kaasa. M."',
+  'd27.calls.0.ignore.note': 'Maie koputas, aga sa rääkisid telefoniga. Ta jättis lauale sedeli: „Kui vaja, tulen reedel kaasa. M."',
   'd27.calls.1.caller': 'Õde Maie (helistab MegaKliinikust)',
   'd27.calls.1.topic': 'Õde Maie helistas MegaKliinikust ja küsis, kas ta võib tagasi tulla.',
   'd27.calls.1.text': 'Doktor… siin Maie. Ma ei suuda. Kaheteistkümnetunnised vahetused, robot loeb mu minuteid ja keegi ei tea, kes on Asta. Kas… kas mu koht on veel vaba? Tulen vana palgaga. Rohkem ma ei küsi.',

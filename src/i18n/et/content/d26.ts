@@ -166,7 +166,7 @@ export const d26 = {
   'd26.calls.1.options.1.reply': 'Kahju. Te oleksite olnud hea filiaalijuhataja. Nüüd olete lihtsalt… vastane.',
   'd26.calls.1.ignore.note': 'MegaKliiniku juhatuse esimees helistas. Sõnum: „Kaalumisaeg lõpeb reedel."',
   'd26.resistance.tugigrupp.label': 'Ava koos Seltsiga tervishoiutöötajate tugigrupp',
-  'd26.resistance.tugigrupp.desc': 'Kord nädalas, raamatukogu saalis. Esimesel korral tuleb neli õde, kaks kiirabitöötajat ja üks apteeker. Lepiti kokku, et tööst ei räägita. Kõik räägivad tööst.',
+  'd26.resistance.tugigrupp.desc': 'Kord nädalas, raamatukogu saalis. Esimesel korral tuleb neli õde, kaks kiirabitöötajat ja üks apteeker. Lepitakse kokku, et tööst ei räägita. Kõik räägivad tööst.',
   'd26.eveningNote': 'Õhtul mõtled ootesaali kõige kaugemale nurgale. Seal istub alati keegi, kes ütleb, et pole midagi hullu.',
   'd26.mihkel.ai': 'EEK-2: depressioon 19, ärevus 14, kurnatus 15 punkti, kõik üle piiri. Töövõimetusleht 3 päeva on põhjendatud.',
   // Vaimne tervis

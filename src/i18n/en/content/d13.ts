@@ -200,7 +200,7 @@ export const d13: Record<keyof typeof source, string> = {
   'd13.gunnar.remote': 'Hello! My health check result is in the health record: risk 7%. For a beer that would be strong, for a heart I can’t tell. My wife thinks I should exercise more. I think I should get a tablet. Who wins? Gunnar Valgepea',
   'd13.gunnar.lines.0.text': 'Hello. I wrote about my seven per cent, but no answer came.',
   'd13.gunnar.lines.1.text': 'My wife wants me to exercise. I want a tablet. You decide.',
-  'd13.gunnar.digilugu.0.text': 'Health check (age 55): blood pressure 136/86, non-smoker, total cholesterol 6.4 mmol/l. SCORE2: 10-year risk of heart disease 7%. Little exercise, no lifestyle advice given yet',
+  'd13.gunnar.digilugu.0.text': 'Health check (age 55): blood pressure 136/86, non-smoker, total cholesterol 6.4 mmol/L. SCORE2: 10-year risk of heart disease 7%. Little exercise, no lifestyle advice given yet',
   'd13.gunnar.wrongReason': 'A SCORE2 risk of 7% is between 5% and 9%, and the health record shows no lifestyle change has been tried yet: exercise and diet first, not a cholesterol medicine → REFUSE.',
   'd13.gunnar.reply.keeldu': 'I see, my wife wins. She’s already looking for walking poles.',
   'd13.gunnar.reply.kinnita': 'Thank you! I’ll tell my wife the walk is off.',

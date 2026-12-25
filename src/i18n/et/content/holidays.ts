@@ -3,7 +3,7 @@ export const holidays = {
   'holiday.joulud.label': 'Jõulud',
   'holiday.uusaasta.label': 'Aastavahetus',
 
-  'holiday.joulud.kodu.tava': 'Jõululaupäev. Lund ei tulnud, nagu ajaleht lubas. Laual olid verivorst ja hapukapsas ning sina vaatasid telefoni ainult neli korda. Kai pidas arvet.',
+  'holiday.joulud.kodu.tava': 'Jõululaupäev. Lund ei tulnud, täpselt nagu ajaleht oli ennustanud. Laual olid verivorst ja hapukapsas ning sina vaatasid telefoni ainult neli korda. Kai pidas arvet.',
   'holiday.joulud.kodu.telefon': 'Jõululaupäev. Verivorst, hapukapsas, piparkoogid. Telefon oli sahtlis. Korra tundus, et see suriseb, aga see oli külmkapp.',
   'holiday.joulud.kodu.kylm': 'Jõululaupäeval oli kodus külm. Istusite kuuse ümber mantlites ja küünlaid ei tahtnud keegi ära puhuda.',
   'holiday.joulud.kodu.nalg': 'Jõululaupäeval jagas Kai viimase verivorsti kolmeks. „Mul polegi eriti kõht tühi," ütles Kai ega vaadanud sulle otsa.',

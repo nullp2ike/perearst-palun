@@ -10,7 +10,7 @@ export const en: Record<keyof typeof source, string> = {
   'raivo.d6.exam.vererohk.result': '164/98 mmHg',
   'raivo.d6.exam.spaatel.result': 'throat normal',
   'raivo.d6.followUps.0.question': 'Where exactly does it hurt?',
-  'raivo.d6.followUps.0.answer': 'Here. *bends slightly and straightens up fast* Or here. It shops around, like a customer.',
+  'raivo.d6.followUps.0.answer': 'Here. *bends slightly and straightens up fast* Or here. This pain’s like a customer who can’t decide.',
   'raivo.d6.followUps.1.question': 'What will you do with those five days?',
   'raivo.d6.followUps.1.answer': 'Rest. In between tyres. I mean — in bed.',
   'raivo.d6.followUps.2.question': 'Is your blood pressure always this high?',

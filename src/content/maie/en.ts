@@ -152,7 +152,7 @@ export const en: Record<keyof typeof et, string> = {
   'maie.measured': '{tool} (measured by Maie)',
   'maie.think.doc': 'I’d look at this paper again: “{title}”.',
   'maie.think.record': 'I’d read the health record once more. Slowly.',
-  'maie.think.exam': 'I’d measure something first. You know what.',
+  'maie.think.exam': 'I’d measure something first. What exactly, I’ll leave to you.',
   'maie.think.ask': 'I’d ask them something else.',
   'maie.think.listen': 'Think back to what they said at the start. And look at them.',
   'maie.think.rules': 'I’d read the rules on this once more.',

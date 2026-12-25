@@ -20,7 +20,7 @@ export const d28: Record<keyof typeof source, string> = {
   'd28.tiia.documents.1.drug': 'Semaglutide (Ozempic), subsidised prescription',
   'd28.tiia.documents.1.reasonLabel': 'Reason',
   'd28.tiia.documents.1.reason': 'Weight loss',
-  'd28.tiia.digilugu.0.text': 'Glucose 6.4 mmol/l: borderline, no diabetes. Diet and exercise advised.',
+  'd28.tiia.digilugu.0.text': 'Glucose 6.4 mmol/L: borderline, no diabetes. Diet and exercise advised.',
   'd28.tiia.digilugu.1.text': 'BMI 33, blood pressure 136/86',
   'd28.tiia.exam.vererohk.result': '138/86 mmHg',
   'd28.tiia.exam.kraadiklaas.result': '36.6 °C',

@@ -126,7 +126,7 @@ export const d4: Record<keyof typeof source, string> = {
   'd4.calls.2.options.1.reply': 'Nobody’s talking about giving anything up! We’re talking about… synergy.',
   'd4.calls.2.ignore.note': 'Kristjan called and left a message: “Tomorrow. Important.”',
   'd4.resistance.kuusk.label': 'Call Dr Kuusk, the previous family doctor',
-  'd4.resistance.kuusk.desc': 'Maie gave you the number. Dr Kuusk knows the real reason the list was given up so suddenly.',
+  'd4.resistance.kuusk.desc': 'Maie gave you the number. Nobody knows better than Dr Kuusk why the list was given up so suddenly.',
   'd4.resistance.selts.label': 'Join the Estonian Society of Family Doctors',
   'd4.resistance.selts.desc': 'Membership fee. You get access to the society’s news channel. If you pitch in with its joint efforts, the society will stand up for you in the Riigikogu too.',
   'd4.eveningNote': 'Nurse Maie: “Dr Kuusk didn’t want to leave. First came an offer of money to give up the list. After the refusal came three Health Insurance Fund audits in six months. Dr Kuusk didn’t wait for the fourth.”',

@@ -131,7 +131,7 @@ export const d12 = {
   'd12.katre.reply.kinnita': 'Aitäh. Sügisel lasen end vaktsineerida. Kirjutan selle uude kalendrisse kohe, kui pea enam ei valuta.',
   'd12.katre.reply.keeldu': 'Siis lähen haigena tööle. Ja jagan grippi kõigile. Tasuta.',
   'd12.tarmo.wants': 'tasuta gripivaktsiin',
-  'd12.tarmo.lines.0.text': 'Tere. Tulin gripivaktsiini tegema. Üle tee pakuti ka, aga seal peaks perearsti vahetama.',
+  'd12.tarmo.lines.0.text': 'Tere. Tulin gripivaktsiini saama. Üle tee pakuti ka, aga seal peaks perearsti vahetama.',
   'd12.tarmo.lines.1.text': 'Maie ütles, et mõnele on see tasuta. Mõtlesin, et äkki mina olengi see mõni.',
   'd12.tarmo.documents.1.fields.0.label': 'Patsient',
   'd12.tarmo.documents.1.fields.0.value': 'Tarmo Kask',

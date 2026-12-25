@@ -101,7 +101,7 @@ export const d9 = {
   'd9.resistance.kertu.label': 'Anna Kertule kõik kogutud tõendid',
   'd9.resistance.kertu.desc': 'Kertu kirjutab pühadejärgse loo MegaKliiniku „pakettidest". Toimetus kõhkleb, Kertu mitte.',
   'd9.resistance.lumi.label': 'Palka naabripoiss praksise eest lund lükkama',
-  'd9.resistance.lumi.desc': 'Valve Rätsep lükkas siin ise lund. Rohkem ei pea seda ükski patsient tegema.',
+  'd9.resistance.lumi.desc': 'Valve Rätsepal hakkas lund lükates rinnus pigistama. Siin ei pea ükski patsient labidat kätte võtma.',
   'd9.eveningNote': 'Õde Maie: „Esimene päev pärast pühi on alati selline. Doktor Kuusk ütles, et jõulud tulevad kaks korda: korra kodus ja korra siin."',
   'd9.heiki.wants': 'juhi tervisetõend (B)',
   'd9.heiki.walkIn.triage': 'Mees, Heiki Raadik, 51. Tahab juhi tervisetõendit, B-kategooria. Ütleb, et on väga kiire: vana tõend kehtib veel kolm nädalat, aga naine käskis enne aastavahetust kõik paberid korda ajada. Kaebusi pole, rõhk 134/86.',
