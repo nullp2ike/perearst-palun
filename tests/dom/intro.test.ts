@@ -74,6 +74,20 @@ describe('sissejuhatus', () => {
     expect(on()).toBe(1);
     swipe(120);
     expect(on()).toBe(0);
+    // Pöidla tee algab üles või alla ja pöörab siis kõrvale: see on ikka libistus. Püstine liigutus ei ole.
+    const curve = (dx: number) => {
+      fire('pointerdown', 150);
+      fire('pointermove', 150 + Math.sign(dx) * 6, 20);
+      fire('pointermove', 150 + dx, 40);
+      vi.advanceTimersByTime(600);
+      fire('pointerup', 150 + dx, 40);
+    };
+    curve(-120);
+    expect(on()).toBe(1);
+    curve(120);
+    expect(on()).toBe(0);
+    swipe(0, 120, 'pointercancel');
+    expect(on()).toBe(0);
     // Enne esimest kaadrit ei ole midagi.
     swipe(120);
     expect(on()).toBe(0);

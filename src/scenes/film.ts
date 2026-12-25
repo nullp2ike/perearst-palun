@@ -26,7 +26,7 @@ export interface FilmOptions {
 export const readMs = (text: string) => Math.max(6000, text.split(/\s+/).length * 330 + 2500);
 
 /** Libistus loeb, kui sõrm on liikunud nii suure osa kaadri laiusest või nii kiiresti (px/ms, vähemalt 24 px). */
-const SWIPE_PART = 0.18;
+const SWIPE_PART = 0.12;
 const SWIPE_SPEED = 0.35;
 
 export function runFilm(root: HTMLElement, film: FilmShot[], opts: FilmOptions): Promise<void> {
@@ -133,11 +133,9 @@ export function runFilm(root: HTMLElement, film: FilmShot[], opts: FilmOptions):
       const dx = e.clientX - drag.x;
       const dy = e.clientY - drag.y;
       if (!drag.on) {
-        if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
-        if (Math.abs(dy) > Math.abs(dx)) {
-          drag = null;
-          return;
-        }
+        // Pöidla tee algab sageli veidi üles või alla: oota, kuni liikumine läheb külgsuunas. Filmis pole midagi kerida
+        // (CSS: `touch-action: pinch-zoom`), seega brauser libistust ära ei võta.
+        if (Math.abs(dx) < 8 || Math.abs(dy) > Math.abs(dx)) return;
         settle();
         clearTimeout(timer);
         drag.on = swiped = true;

@@ -833,6 +833,38 @@ describe('iPhone avaekraanilt', () => {
   });
 });
 
+describe('filmid', () => {
+  // Pärispuudutused CDP kaudu (ainult Chromium): brauser võib libistuse kerimiseks ära võtta (`pointercancel`), jsdom seda ei näita.
+  if (process.env.LAYOUT_BROWSER !== 'webkit') sit('sissejuhatust saab sõrmega libistada mõlemas suunas, ka kaarega', async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+    await ctx.addInitScript(`localStorage.setItem('perearst-palun-lang', 'et')`);
+    const page = await ctx.newPage();
+    try {
+      await page.goto(base);
+      await page.waitForSelector('.scene.title .btn-new');
+      await page.locator('button', { hasText: 'Sissejuhatus' }).click();
+      await page.waitForSelector('.intro-film .in-shot.on');
+      const cdp = await ctx.newCDPSession(page);
+      const swipe = async (...path: [number, number][]) => {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: path[0][0], y: path[0][1] }] });
+        for (let s = 1; s < path.length; s++)
+          for (let k = 1; k <= 5; k++) {
+            const at = (c: 0 | 1) => path[s - 1][c] + ((path[s][c] - path[s - 1][c]) * k) / 5;
+            await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: at(0), y: at(1) }] });
+          }
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        return page.locator('.intro-film .in-shot.on').getAttribute('data-i');
+      };
+      expect(await swipe([320, 300], [120, 300]), 'otse vasakule').toBe('1');
+      expect(await swipe([320, 320], [312, 300], [120, 250]), 'kaarega vasakule').toBe('2');
+      expect(await swipe([90, 300], [97, 322], [300, 350]), 'kaarega paremale').toBe('1');
+      expect(await swipe([300, 500], [292, 486], [120, 480]), 'teksti pealt vasakule').toBe('2');
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 describe.concurrent('mängu kulg: stseenist stseeni', () => {
   flowTests(
     (name, fn) => sit(name, fn, { cost: 12 }),
