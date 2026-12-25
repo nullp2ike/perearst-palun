@@ -149,7 +149,7 @@ export const d15 = {
   'd15.calls.0.options.0.label': 'Ära müü. Teeme koos õhtuseid vastuvõtte, ma aitan.',
   'd15.calls.0.options.0.reply': 'Hästi. Üks kuu veel. Kui sina ei anna alla, siis mina ka mitte. Esialgu.',
   'd15.calls.0.options.1.label': 'See on sinu otsus. Ma saan aru.',
-  'd15.calls.0.options.1.reply': '…Jah. Ma arvan, et ma müün. Anna andeks.',
+  'd15.calls.0.options.1.reply': '…Jah. Vist müüngi maha. Anna andeks.',
   'd15.calls.0.ignore.note': 'Leida helistas. Sõnum: „Ma vist müün. Helista mulle, kui saad." Sa ei saanud.',
   'd15.resistance.laupaev.label': 'Tee laupäeval vastuvõtt (üks kord)',
   'd15.resistance.laupaev.desc': 'Täna õhtul lepid ajad kokku. Laupäeval saavad tulla kõik, kes nädala sees ei jõudnud. Nädalavahetus jääb lühemaks.',

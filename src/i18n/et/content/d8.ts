@@ -117,7 +117,7 @@ export const d8 = {
   'd8.pille.reply.keeldu': 'Hea küll. Küsin siis veel korra puhkust. Seekord ausalt.',
   'd8.calls.0.caller': 'Kai (kodu)',
   'd8.calls.0.topic': 'Kai helistas: Mia jõulupidu algab poole tunni pärast ja Mia ootab sind.',
-  'd8.calls.0.text': 'Mia jõulupidu algab poole tunni pärast. Ta on päkapikk, tal on kolm sõna. Ta harjutas neid terve nädala. Kas sa jõuad?',
+  'd8.calls.0.text': 'Mia jõulupidu algab poole tunni pärast. Ta on päkapikk, tal on öelda kolm sõna. Ta harjutas neid terve nädala. Kas sa jõuad?',
   'd8.calls.0.options.0.label': 'Jõuan. Maie, paneme kinni!',
   'd8.calls.0.options.0.reply': 'Küll ta rõõmustab! Ma hoian sulle koha esireas.',
   'd8.calls.0.options.1.label': 'Töö on pooleli. Ma ei jõua.',

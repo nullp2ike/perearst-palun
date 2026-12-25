@@ -129,7 +129,7 @@ export const d19 = {
   'd19.calls.0.options.0.label': 'Kui midagi juhtub, helista mulle. Ma leian sulle juristi.',
   'd19.calls.0.options.0.reply': 'Aitäh. Ma ei teadnud, et keegi aitab. Ma kustutasin kõik ära. Koopia jätsin alles.',
   'd19.calls.0.options.1.label': 'Ära riski rohkem. Ma ei taha, et sa kannataksid.',
-  'd19.calls.0.options.1.reply': 'Pole hullu. Ma lihtsalt ei maga. Head ööd.',
+  'd19.calls.0.options.1.reply': 'Pole hullu. Ma lihtsalt ei saa öösiti magada. Head aega.',
   'd19.calls.0.ignore.note': 'Triin helistas kaks korda. Sõnumit ei jätnud.',
   'd19.resistance.apteek.label': 'Lepi kohaliku apteegiga kokku: topeltretseptidest teavitatakse sind',
   'd19.resistance.apteek.desc': 'Apteeker Liivia on nõus. Ta ütleb, et MegaApteek ei ole kunagi helistanud. Ta ütleb seda rõõmuga.',

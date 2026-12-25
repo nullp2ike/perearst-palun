@@ -111,7 +111,7 @@ export const d3: Record<keyof typeof source, string> = {
   'd3.calls.1.options.0.label': 'Your “friend” was spying in my office.',
   'd3.calls.1.options.0.reply': 'Spying? Haha, no, no. Market research. Completely different thing. Completely.',
   'd3.calls.1.options.1.label': 'I don’t have time.',
-  'd3.calls.1.options.1.reply': 'Time is money, doc! We’ve got plenty of both. Have a good evening!',
+  'd3.calls.1.options.1.reply': 'Time is money, doc! We’ve got plenty of both. Have a good day!',
   'd3.calls.1.ignore.note': 'MegaClinic called again. Suspiciously persistent.',
   'd3.resistance.blogi.label': 'Write an anonymous post on the family doctors’ forum',
   'd3.resistance.blogi.desc': '“MegaClinic recommended an MRI for a cold.” Other doctors start to take notice.',

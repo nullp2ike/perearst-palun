@@ -137,7 +137,7 @@ export const d13 = {
   'd13.calls.0.topic': 'Kai küsis, mida öelda Miale, kes tahab üle tee roosasse MegaKliinikusse minna.',
   'd13.calls.0.text': 'Mia tahab teada, miks üle tee roosa maja on ja kas meie läheme ka sinna. Seal antakse õhupalle.',
   'd13.calls.0.options.0.label': 'Ütle talle, et meie juures on Maie. Maie on parem kui õhupall.',
-  'd13.calls.0.options.0.reply': 'Ta mõtles ja ütles, et Maie ei lenda. Aga et Maie on okei.',
+  'd13.calls.0.options.0.reply': 'Ta mõtles ja ütles, et Maie ei oska lennata. Aga muidu on Maie okei.',
   'd13.calls.0.options.1.label': 'Ütle, et ma räägin õhtul.',
   'd13.calls.0.options.1.reply': 'Ta ootab. Ta joonistab sulle roosa maja, millel on suur rist peal.',
   'd13.calls.0.ignore.note': 'Kai helistas. Sõnum: „Mia küsib, kas roosa maja on kuri."',

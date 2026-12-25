@@ -130,7 +130,7 @@ export const d19: Record<keyof typeof source, string> = {
   'd19.calls.0.options.0.label': 'If anything happens, call me. I’ll find you a lawyer.',
   'd19.calls.0.options.0.reply': 'Thank you. I didn’t know anyone would help. I deleted everything. I didn’t delete the copy.',
   'd19.calls.0.options.1.label': 'Don’t take any more risks. I don’t want you to get hurt.',
-  'd19.calls.0.options.1.reply': 'I’m not getting hurt. I’m just not sleeping. Good night.',
+  'd19.calls.0.options.1.reply': 'I’m not getting hurt. I’m just not sleeping. Goodbye.',
   'd19.calls.0.ignore.note': 'Triin called twice. She didn’t leave a message.',
   'd19.resistance.apteek.label': 'Arrange with the local pharmacy to warn you about double prescriptions',
   'd19.resistance.apteek.desc': 'Liivia the pharmacist agrees. She says MegaPharmacy has never once called her. She says it with visible pleasure.',

@@ -94,7 +94,7 @@ export const d30 = {
   'd30.calls.1.topic': 'Mia joonistas sulle Toompea jaoks kilbi.',
   'd30.calls.1.text': 'Ma helistan salaja. Ma joonistasin pildi, kus sa seisad Toompeal ja käes on termos. See on kilp. Kas sa tuled pärast koju?',
   'd30.calls.1.options.0.label': 'Tulen. Ja kilp on mul kaasas.',
-  'd30.calls.1.options.0.reply': 'Hea. Siis ma ütlen Kaile, et ta paneks supi sooja.',
+  'd30.calls.1.options.0.reply': 'Hea. Siis ma ütlen Kaile, et ta teeks supi soojaks.',
   'd30.calls.1.ignore.note': 'Mia helistas. Sõnum: „Ma joonistasin sulle kilbi. Ära unusta koju tulla."',
   'd30.eveningNote': 'Lukustad ukse. Ootesaali seinal on Mia joonistus. Kell 13.00 algab Toompeal avalik istung.',
   'd30.edgar.ai': 'Digiloos: zopikloon. Tramadool (opioid) koos unerohuga pärsib hingamist.',

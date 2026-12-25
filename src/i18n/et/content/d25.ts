@@ -158,7 +158,7 @@ export const d25 = {
   'd25.calls.0.caller': 'Triin Laur',
   'd25.calls.0.topic': 'Triin Laur küsis, kas ta peaks Riigikogu avalikul istungil oma nimega rääkima.',
   'd25.calls.0.text': 'Üks ajakirjanik küsis, kas ma tulen järgmisel reedel Riigikogu avalikule istungile. Oma nimega. Kui ma tulen, siis ma ei saa kunagi enam MegaKliinikusse tööle. Ega kuhugi teise ketti. Mida te arvate?',
-  'd25.calls.0.options.0.label': 'Tule. Ma seisan su kõrval.',
+  'd25.calls.0.options.0.label': 'Tule. Ma olen su kõrval.',
   'd25.calls.0.options.0.reply': '…Okei. Ma tulen. Ma panen oma kõige igavama kampsuni selga. Et keegi ei vaataks kampsunit, vaid kuulaks.',
   'd25.calls.0.options.1.label': 'Ära tule. Sul on oma elu. Tõendid räägivad ka ilma sinuta.',
   'd25.calls.0.options.1.reply': 'Aitäh. Ma ei tea, kas see on kergendus või häbi. Vist mõlemad.',

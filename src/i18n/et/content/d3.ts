@@ -110,7 +110,7 @@ export const d3 = {
   'd3.calls.1.options.0.label': 'Su „sõber" luuras mu kabinetis.',
   'd3.calls.1.options.0.reply': 'Luuras? Haha, ei-ei. Turu-uuring. See on täiesti teine asi. Täiesti.',
   'd3.calls.1.options.1.label': 'Mul pole aega.',
-  'd3.calls.1.options.1.reply': 'Aeg on raha, doktor! Meil on mõlemat. Head õhtut!',
+  'd3.calls.1.options.1.reply': 'Aeg on raha, doktor! Meil on mõlemat. Head päeva!',
   'd3.calls.1.ignore.note': 'MegaKliinik helistas jälle. Kahtlane järjekindlus.',
   'd3.resistance.blogi.label': 'Kirjuta anonüümne postitus perearstide foorumisse',
   'd3.resistance.blogi.desc': '„MegaKliinik soovitas külmetuse puhul MRT-d." Teised arstid hakkavad tähele panema.',

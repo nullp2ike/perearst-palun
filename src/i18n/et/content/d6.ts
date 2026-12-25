@@ -139,7 +139,7 @@ export const d6 = {
   'd6.calls.0.ignore.note': 'Tervisekassa kontrolliosakond helistas Renate Sepa lehe pärast. Sa ei vastanud. Nad kirjutasid selle üles.',
   'd6.calls.1.caller': 'Kristjan, MegaKliinik AS',
   'd6.calls.1.topic': 'Kristjan MegaKliinikust pakkus jõulukingiks 200-eurost MegaSpa kinkekaarti.',
-  'd6.calls.1.text': 'Häid pühi, doktor! Kristjan siin. Meil on kõigile piirkonna arstidele väike jõulukink: MegaSpa kinkekaart, 200 eurot. Ei mingeid kohustusi! Puhtalt heast südamest. Kuhu ma selle saadan?',
+  'd6.calls.1.text': 'Häid pühi, doktor! Kristjan siin. Meil on kõigile piirkonna arstidele väike jõulukink: MegaSpa kinkekaart, 200 eurot. Täiesti ilma kohustusteta! Puhtalt heast südamest. Kuhu ma selle saadan?',
   'd6.calls.1.options.0.label': 'Saada praksisesse.',
   'd6.calls.1.options.0.reply': 'Super! Kaart on homme postkastis. Ja kui jaanuaris filiaal avatakse, tule kohvile!',
   'd6.calls.1.options.1.label': 'Ei, aitäh. Ma ei võta kingitusi.',
