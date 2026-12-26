@@ -2,6 +2,8 @@
 // järgmine rida ootab, kuni eelmine on välja kirjutatud. Puudutus või klahv näitab kogu jutu kohe.
 // Ainult siis, kui hääled kõlavad ja liikumist pole keelatud: muidu ilmub tekst nagu varem, korraga.
 
+import { marking } from './debug/marking';
+
 /** Tähti sekundis: umbes nii kiire kui pobin (12 silpi ≈ 1 s), aeglasest lugejast kiirem. */
 export const TYPE_CPS = 70;
 
@@ -71,6 +73,8 @@ export class Typewriter {
     job.onStart?.();
     const step = (now: number) => {
       if (!this.current || this.current.job !== job) return;
+      // Testija märgib tekste: poolikut lauset märkida ei saa.
+      if (marking.on) return this.finish();
       const chars = Math.floor(((now - start) / 1000) * this.cps);
       if (chars >= job.total || !job.el.isConnected) return this.end(job);
       show(job, chars);

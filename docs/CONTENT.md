@@ -189,6 +189,8 @@ For more control, use **🛠 Testija valikud** on the title screen (`src/debug/`
 
 In tester mode the desk's top bar also has a **+1 h** button (`.btn-hour` in `src/scenes/desk.ts`): it moves the clock an hour in one jump, so a call due in that hour rings on arrival. A call that is already ringing is missed, as if you had waited. It stops at 23:00.
 
+A **🚩 flag** sits at the edge of every screen in tester mode (`src/debug/marks.ts`, loaded only in a tester's browser; drag it if it is in the way). It stops the clock and the films and frames every text on the screen: tap one, pick what is wrong and add a comment or a better wording. "Whole screen" is for pictures and anything else that isn't text. "Copy all" gives a list to send on: each mark has the text, the language, the day, the patient and the translation keys the text came from (`src/debug/findKeys.ts`), and the top line has the day reached and the wrong decisions, without the doctor's name. Marks stay in that browser (`perearst-palun.margid`) and nothing is sent anywhere. To fix a pasted list, follow `docs/I18N.md`. Anything new that moves by itself on a timer must wait while `marking.on` (`src/debug/marking.ts`).
+
 To see the Christmas and New Year films with any version of each picture, open `?filmid` (or **🎄 Pühade filmid** in the tester options; `src/debug/films.ts`). It doesn't touch the save.
 
 `tests/balance.test.ts` sets limits that must hold: a perfect player survives with every

@@ -20,7 +20,8 @@ import { HEARING_DAY } from './rules/hearing';
 import { clearSave, clearSnapshots, load, newGame, randomSeed, restoreSnapshot, save, saveSnapshot, snapshotDays, type GameState } from './state/gameState';
 import { hasChosenLocale, localeTag, t } from './i18n';
 import { runLanguagePick } from './scenes/language';
-import { readTesterLink } from './debug/access';
+import { readTesterLink, testerMode } from './debug/access';
+import { marking } from './debug/marking';
 import type { DebugStart } from './debug/types';
 import { dayCall, setTestCalls } from './debug/testCall';
 import { dayStyle, initAudio, music, sfx } from './audio';
@@ -140,7 +141,9 @@ async function play(s: GameState, persist = true, collect = persist && !s.tester
     s.day = Math.min(s.day, DAYS.length); // pärast kuulamist on salvestuses päev 31
     return finish(s.shownEnding, true);
   }
+  if (persist) marking.game = s;
   while (s.day <= DAYS.length) {
+    marking.day = s.day;
     const day = DAYS[s.day - 1];
     // Lõpetatud päev, mille õhtu jäi pooleli (leht laeti õhtuekraanil uuesti): päeva ei mängita uuesti.
     let result = s.pendingEvening;
@@ -167,6 +170,7 @@ async function play(s: GameState, persist = true, collect = persist && !s.tester
       }
       music(dayStyle(day.day), day.day, 0.6);
       result = await runDesk(stage, s, day, getScale, persist ? store : undefined);
+      marking.patient = undefined;
       // Päev on läbi: õhtuekraanil lehe uuesti laadimine näitab sama õhtut, mitte sama päeva uuesti.
       store({ ...s, pendingEvening: result });
     }
@@ -273,6 +277,8 @@ async function main() {
   await fontsReady();
   const params = new URLSearchParams(location.search);
   readTesterLink();
+  // Testija nupp 🚩: tekstide märkimine mängu ajal (mängija brauser seda ei laadi).
+  if (testerMode()) void import('./debug/marks').then((m) => m.startMarks(stage));
   if (params.has('kuulamine')) await previewHearing();
   if (params.has('audit')) await previewAudit();
   const day = Number(params.get('paev'));
@@ -285,6 +291,7 @@ async function main() {
     await (await import('./debug/films')).openFilmPicker(stage);
   }
   for (;;) {
+    marking.day = undefined;
     const saved = load();
     music('intro', 0);
     const choice = await runTitle(stage, !!saved, startNew);

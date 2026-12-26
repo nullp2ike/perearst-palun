@@ -1,5 +1,6 @@
 // Filmimängija: animeeritud kaadrid koos tekstiga (sissejuhatus ja lõpufilmid). Kaader vahetub ise, puudutusega või libistades
 // (vasakule järgmine, paremale eelmine), „Jäta vahele" lõpetab kohe. Viimases kaadris on nupp, mis viib edasi.
+import { marking } from '../debug/marking';
 import { sfx, type Sfx } from '../audio';
 import { t } from '../i18n';
 import { el, esc } from '../ui';
@@ -64,7 +65,7 @@ export function runFilm(root: HTMLElement, film: FilmShot[], opts: FilmOptions):
     /** Käivitab kaadri lugemisaja: selle lõpus tuleb järgmine kaader ise. */
     const wait = () => {
       clearTimeout(timer);
-      if (i < shots.length - 1) timer = setTimeout(() => show(i + 1), readMs(film[i].caption));
+      if (i < shots.length - 1) timer = setTimeout(() => (marking.on ? wait() : show(i + 1)), readMs(film[i].caption));
     };
 
     const show = (n: number) => {

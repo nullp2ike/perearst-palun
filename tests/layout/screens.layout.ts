@@ -68,6 +68,7 @@ const ALLOW: { sel: string; kind: string; by?: string; why: string }[] = [
   { sel: '.rb-chips', kind: 'sideways', why: 'käsiraamatu filtrid on keritav rida, noolega "veel"' },
   { sel: '.rb-chips', kind: 'overlap covered', by: '.rb-more', why: 'nool "veel" on keritava filtririba serva peal' },
   { sel: '.title', kind: 'overlap covered', by: '.debug-panel', why: 'testija valikud avanevad tiitli peale' },
+  { sel: '#stage', kind: 'overlap covered', by: '.mk', why: 'testija lipp ja märkimise riba on mängu peal; mõlemat saab kõrvale lükata' },
   { sel: '.debug-panel label', kind: 'spill', why: 'WebKit loeb rippmenüü pikima valiku sildi kerimislaiuse hulka; nähtav tekst mahub' },
   { sel: '.hearing', kind: 'overlap covered', by: '.hr-intro', why: 'kuulamise ja auditi sissejuhatus on saali peal, kuni mängija alustab' },
   { sel: '.desk-scene', kind: 'overlap covered', by: '.citation, .flash, .mh-slip', why: 'trahvikviitung ja teated on ajutised: klõps või mõni sekund viib need ära' },
@@ -400,6 +401,19 @@ const quiet = (page: Page, ms = 600) =>
     .catch(() => {});
 
 /** Avaekraan ja hommikud. Iga `yield` on üks seis, mida kontrollitakse; kõik käigud algavad tiitlist. */
+/** Testija märkimise riba ja aken: kõik nupud ekraanil, tekst oma kastis ja riba nupud ühes reas. */
+const MARKS_FIT_JS = `(() => {
+  const out = [];
+  for (const e of document.querySelectorAll('.mk-bar, .mk-bar *, .mk-sheet, .mk-sheet *')) {
+    if (!e.checkVisibility() || e.closest('.mk-list li')) continue;
+    const r = e.getBoundingClientRect(), name = e.className + ' „' + (e.textContent || '').slice(0, 30) + '"';
+    if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) out.push('ekraanist väljas: ' + name);
+    if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline') out.push('tekst ei mahu: ' + name);
+  }
+  if (new Set([...document.querySelectorAll('.mk-bar .btn')].map((b) => b.offsetTop)).size > 1) out.push('riba nupud on mitmes reas');
+  return out;
+})()`;
+
 async function* walkStart(page: Page): AsyncGenerator<string> {
   yield 'tiitel';
   await click(page, '.btn-new');
@@ -423,6 +437,15 @@ async function* walkStart(page: Page): AsyncGenerator<string> {
   await page.goto(`${home}?testija`);
   await page.waitForSelector('.scene.title .debug-panel');
   yield 'tiitel: testija lingiga';
+  // Tekstide märkimine (debug/marks.ts): riba, märke aken ja nimekiri mahuvad ekraanile. Need on lavast väljas, seega mõõdab neid `marksFit`.
+  await page.waitForSelector('.mk-flag', { state: 'attached' });
+  for (const [step, what] of [['.mk-flag', 'riba'], ['[data-mk="screen"]', 'märge'], ['[data-mk="save"]', 'riba märkega'], ['[data-mk="list"]', 'nimekiri'], ['[data-mk="clear"]', 'nimekirja kustutamine']]) {
+    await click(page, `.mk ${step}`);
+    expect(await page.evaluate(MARKS_FIT_JS), `testija märkimine: ${what}`).toEqual([]);
+    yield `testija märkimine: ${what}`;
+  }
+  await click(page, '.mk [data-mk="close"]');
+  await click(page, '.mk .mk-main');
   await click(page, '.debug-panel summary');
   await page.waitForSelector('.dbg-films');
   await click(page, '.dbg-films');
@@ -681,7 +704,7 @@ const NAV_BUTTONS = `(() => {
 /** Kõik ekraanid osadeks jagatult; `min` on vähim seisude arv, et vaikselt lühenenud käik välja paistaks. */
 const DESK_HALF = Math.ceil(DESK_DAYS.length / 2);
 const WALKS: { name: string; min: number; cost: number; walk: (page: Page, phone: boolean) => AsyncGenerator<string> }[] = [
-  { name: 'avaekraan ja hommikud', min: 17, cost: 15, walk: walkStart },
+  { name: 'avaekraan ja hommikud', min: 22, cost: 15, walk: walkStart },
   { name: 'laud 1/2', min: 30, cost: 30, walk: (page, phone) => walkDesk(page, phone, DESK_DAYS.slice(0, DESK_HALF)) },
   { name: 'laud 2/2', min: 24, cost: 30, walk: (page, phone) => walkDesk(page, phone, DESK_DAYS.slice(DESK_HALF)) },
   { name: 'õde Maie', min: 36, cost: 12, walk: walkMaie },

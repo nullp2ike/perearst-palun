@@ -5,6 +5,7 @@ import { backWallSvg, blotterSvg, cabinetDoorSvg, cabinetWindowSvg, deskPhoneSvg
 import { takeTestCalls } from '../debug/testCall';
 import { settingsButton } from './sound';
 import { testerMode } from '../debug/access';
+import { marking } from '../debug/marking';
 import { patientSvg } from '../art/patient';
 import { inspectorSvg, residentSvg, RESIDENT_LOOK } from '../art/inspector';
 import { giftArt } from '../art/gifts';
@@ -467,9 +468,10 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       // Taustakaardil peatub requestAnimationFrame: tagasi tulles ei hüppa kell edasi.
       const dt = Math.min((now - last) / 1000, 0.25);
       last = now;
-      if (!paused && !sideways?.matches) handle(ses.advance(dt * ses.clockSpeed));
+      marking.patient = finished ? undefined : current?.id;
+      if (!paused && !marking.on && !sideways?.matches) handle(ses.advance(dt * ses.clockSpeed));
       hud();
-      setRinging(!finished && phone.classList.contains('ringing'));
+      setRinging(!finished && !marking.on && phone.classList.contains('ringing'));
       if (!finished) raf = requestAnimationFrame(tick);
     };
     let finished = false;

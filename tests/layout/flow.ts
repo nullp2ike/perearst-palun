@@ -160,6 +160,40 @@ export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, 
     expect((await saved(page))?.shownEnding).toBeUndefined();
   });
 
+  flow('testija märgib teksti: kell seisab, puudutus ei jõua mänguni, märkel on õige võti', async (page, base) => {
+    await resumeAt(page, base, 7, {});
+    expect(await has(page, '.mk'), 'mängija lippu ei näe').toBe(false);
+    await page.evaluate(`localStorage.setItem('perearst-palun.testija', '1')`);
+    await reload(page);
+    await drive(page, '.desk-scene', NEXT_DAY);
+    await drive(page, '.stamp:not(:disabled)', ['.btn-next']);
+    const minute = () => page.evaluate(`document.querySelector('.tb-clock').textContent`);
+    const tap = async (sel: string) => {
+      const p = (await page.evaluate(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`)) as { x: number; y: number };
+      await page.mouse.click(p.x, p.y);
+    };
+    await tap('.mk-flag');
+    const before = await minute();
+    await tap('.mk [data-mk="move"]');
+    // Tempel ei löö: see tekst läheb märkimisse.
+    await tap('.stamp-keeldu');
+    await tap('.mk [data-mk="close"]');
+    await tap('.nameplate');
+    await tap('.mk [data-why="kirjaviga"]');
+    await page.fill('.mk-note textarea', 'parem nii');
+    await page.keyboard.press('Space');
+    await tap('.mk [data-mk="save"]');
+    await page.waitForTimeout(1500);
+    expect(await minute(), 'kell seisab').toBe(before);
+    expect(await has(page, '.stamp:not(:disabled)'), 'patsient on alles').toBe(true);
+    const [mark] = (await page.evaluate(`JSON.parse(localStorage.getItem('perearst-palun.margid'))`)) as { keys: string[]; day: number; patient: string; why: string; note: string }[];
+    expect(mark).toMatchObject({ day: 8, why: 'kirjaviga', note: 'parem nii' });
+    expect(mark.keys).toContain('desk.wants');
+    expect(mark.patient).toBeTruthy();
+    await tap('.mk .mk-main');
+    await page.waitForFunction(`document.querySelector('.tb-clock').textContent !== ${JSON.stringify(before)}`, undefined, { timeout: 15_000 });
+  });
+
   flow('hommik → audit → laud', async (page, base) => {
     await resumeAt(page, base, 5, { auditRisk: 60, history: [] });
     await drive(page, '.scene.audit', NEXT_DAY);

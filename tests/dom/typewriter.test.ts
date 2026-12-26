@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // Jutt tähthaaval: read tulevad järjest, nimi ja tõlge on kohe näha, puudutus näitab kõik.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { marking } from '../../src/debug/marking';
 import { TYPE_CPS, Typewriter, typingAllowed } from '../../src/typewriter';
 
 let box: HTMLElement;
@@ -21,6 +22,19 @@ const line = (html: string) => {
 const said = (d: HTMLElement) => [...d.childNodes].filter((n) => !(n instanceof HTMLElement && (n.tagName === 'B' || n.classList.contains('tr')))).map((n) => n.textContent).join('');
 
 describe('jutt tähthaaval', () => {
+  it('testija märgib tekste: poolik ja ootel rida on kohe terved', () => {
+    const tw = new Typewriter();
+    const a = line('Tere jälle, kullake.');
+    const b = line('Tõin moosi.');
+    tw.add(a);
+    tw.add(b);
+    vi.advanceTimersByTime(60);
+    marking.on = true;
+    vi.advanceTimersByTime(40);
+    marking.on = false;
+    expect([a.textContent, b.textContent]).toEqual(['Tere jälle, kullake.', 'Tõin moosi.']);
+  });
+
   it('read ilmuvad järjest ja hääl algab koos reaga', () => {
     const tw = new Typewriter();
     const started: string[] = [];
