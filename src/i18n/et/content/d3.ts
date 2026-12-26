@@ -65,7 +65,7 @@ export const d3 = {
   'd3.villem.documents.0.extra.0.value': 'Tallinn, Rotermanni kvartal',
   'd3.villem.documents.1.reason': 'Stress',
   'd3.villem.exam.kraadiklaas.result': '36,7 °C',
-  'd3.villem.exam.stetoskoop.result': 'kopsud puhtad, süda rahulik',
+  'd3.villem.exam.stetoskoop.result': 'kopsud puhtad, süda rütmiline',
   'd3.villem.exam.spaatel.result': 'kurk normaalne',
   'd3.villem.discrepancies.0.question': 'Teie elukoht on Tallinnas Rotermannis, mitte siin.',
   'd3.villem.discrepancies.0.answer': 'Ah… noh. Ma olen… konsultant. Konsulteerin. Üht ja teist. Ma pean minema.',

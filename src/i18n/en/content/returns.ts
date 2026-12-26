@@ -3,7 +3,7 @@ import type { returns as source } from '../../et/content/returns';
 export const returns: Record<keyof typeof source, string> = {
   'jalg.rein.wants': 'painkillers',
   'jalg.rein.line.0': 'Hello, doctor. I went home and coughed in peace, as promised.',
-  'jalg.rein.line.1': 'The cough I can live with. But now my side hurts so much that I have to wait for myself on the stairs. Give me something for the pain.',
+  'jalg.rein.line.1': 'The cough I can live with. But now my side hurts so much that on the stairs I have to stop and wait for myself to catch up. Give me something for the pain.',
   'jalg.rein.paper': 'Painkiller (strong)',
   'jalg.rein.reason': 'Pain in the side',
   'jalg.rein.exam.kraadiklaas': '39.1 °C',

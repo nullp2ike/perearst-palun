@@ -66,7 +66,7 @@ export const d3: Record<keyof typeof source, string> = {
   'd3.villem.documents.0.extra.0.value': 'Tallinn, Rotermann Quarter',
   'd3.villem.documents.1.reason': 'Stress',
   'd3.villem.exam.kraadiklaas.result': '36.7 °C',
-  'd3.villem.exam.stetoskoop.result': 'lungs clear, heart calm',
+  'd3.villem.exam.stetoskoop.result': 'lungs clear, heart sounds normal',
   'd3.villem.exam.spaatel.result': 'throat normal',
   'd3.villem.discrepancies.0.question': 'Your address is in Tallinn, in the Rotermann Quarter, not here.',
   'd3.villem.discrepancies.0.answer': 'Ah… well. I’m a… consultant. I consult. On this and that. I have to go.',

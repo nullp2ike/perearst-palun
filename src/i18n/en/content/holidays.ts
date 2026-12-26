@@ -29,7 +29,7 @@ export const holidays: Record<keyof typeof et, string> = {
   'holiday.uusaasta.pudel.lahti': 'At five on New Year’s Eve, Maie opened the bottle at the practice. There were two of you, but she poured three glasses. The third was to Dr Kuusk’s health.',
   'holiday.uusaasta.pudel.kinni': 'The bottle of champagne stayed under the desk at the practice. Maie said there was no hurry: your first year isn’t over yet.',
 
-  'holiday.uusaasta.post.oma': 'A card appeared on fridges all over town: “Your family doctor is still here.” Your signature got a little shorter with every card.',
+  'holiday.uusaasta.post.oma': 'Cards appeared on fridges all over town: “Your family doctor is still here.” Your signature got a little shorter with every card.',
   'holiday.uusaasta.post.roosa': 'A pink card was waiting in every letterbox: “New year, new family doctor! MegaClinic.” Many people put it on the fridge. It came with a magnet.',
 
   'holiday.uusaasta.kodu.tava': 'Mia was going to stay up until midnight. By half past nine she was asleep on the sofa, a burnt-out sparkler in her hand.',

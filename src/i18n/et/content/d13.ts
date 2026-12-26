@@ -187,7 +187,7 @@ export const d13 = {
   'd13.kadri.remote': 'Tere. Mul on natuke piinlik, aga ma tahan tõesti MegaKliinikusse üle minna. Kirjutasin avaldusele ise alla, see on manuses. Mul on kaks last ja vahetustega töö, nende vastuvõtt on õhtul üheksani. Kadri',
   'd13.eda.lines.0.text': 'Tere. Väsimus ei lähe kuidagi üle, kuigi magasin kõik pühad maha. Tegin detsembris vereanalüüsi ja TSH tuli kõrge.',
   'd13.eda.lines.1.text': 'Kas ma pean eriarsti juurde minema? MegaKliinikus on endokrinoloogi järjekord neli kuud.',
-  'd13.eda.wants': 'mida kilpnäärme analüüs tähendab',
+  'd13.eda.wants': 'teada, mida kilpnäärmeanalüüs tähendab',
   'd13.eda.remote': 'Tere! Väsimus ei lähe üle ja tegin detsembris vereanalüüsi. TSH on kõrge. Kas pean eriarsti juurde minema? MegaKliinikus on endokrinoloogi järjekord neli kuud. Eda',
   'd13.eda.digilugu.0': 'Analüüs: TSH 8,9 mU/l (norm 0,4–4,0)',
   'd13.eda.digilugu.1': 'Analüüs: vaba T4 (fT4) 14 pmol/l (norm 12–22)',

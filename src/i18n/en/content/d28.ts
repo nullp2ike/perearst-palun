@@ -161,7 +161,7 @@ export const d28: Record<keyof typeof source, string> = {
   'd28.mart.followUps.1.answer': 'No. Just the project manager. In my head. Only in my head.',
   'd28.mart.followUps.2.question': 'Have you asked for annual leave?',
   'd28.mart.followUps.2.answer': 'No. Leave seemed too easy.',
-  'd28.mart.wrongReason': 'All EST-Q scores are below the cut-off — no sick note “as prevention”. Annual leave is annual leave.',
+  'd28.mart.wrongReason': 'All EST-Q2 scores are below the cut-off — no sick note “as prevention”. Annual leave is annual leave.',
   'd28.mart.reply.keeldu': 'Right. I’ll ask for leave. Could you write me a note saying I asked? No? Okay.',
   'd28.calls.0.caller': 'Kertu (journalist)',
   'd28.calls.0.topic': 'Kertu the journalist asked whether she can quote your evidence in a new article.',

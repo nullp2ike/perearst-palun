@@ -17,7 +17,7 @@ export const mh = {
   'mh.endingHelp': 'Kui sul endal on praegu raske: emotsionaalse toe telefon 116 123, lastele ja noortele 116 111, hädaohus 112. Rohkem infot ja tasuta nõustamine:',
 
   'mh.depressioon.title': 'Depressioon',
-  'mh.depressioon.what': 'Depressioon on haigus, mitte halb tuju ega nõrkus. Meeleolu on püsivalt alanenud, kaob elurõõm ja energia, igapäevaeluga on raske toime tulla. Umbes iga viies inimene põeb seda elu jooksul.',
+  'mh.depressioon.what': 'Depressioon on haigus, mitte halb tuju ega nõrkus. Meeleolu on püsivalt alanenud, kaovad elurõõm ja energia, igapäevaeluga on raske toime tulla. Umbes iga viies inimene põeb seda elu jooksul.',
   'mh.depressioon.signs': 'Vähemalt kaks nädalat: kurbus või tühjus, huvi kadumine, väsimus, uneprobleemid, isu muutus, süütunne, keskendumisraskus. Vahel ka ärevus ja ärrituvus.',
   'mh.depressioon.help': 'Depressioon on ravitav. Räägi perearsti või vaimse tervise õega: nad hindavad olukorda (nt EEK-2 küsimustikuga) ja suunavad vajadusel psühholoogi või psühhiaatri juurde.',
   'mh.labipolemine.title': 'Tööstress ja läbipõlemine',

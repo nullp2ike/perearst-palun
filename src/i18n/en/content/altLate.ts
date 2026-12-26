@@ -115,7 +115,7 @@ export const altLate: Record<keyof typeof source, string> = {
   'a26.ilmar.followUps.2.answer': 'For three weeks they did. Then the virus got used to it. Or caught a cold itself.',
   'a26.ilmar.wrongReason': 'Fever, clear lungs, normal SpO₂ = viral infection. The sick note was justified.',
   'a26.ilmar.reply.kinnita': 'Thanks. I’ll go home and tell the onion it let me down.',
-  'a26.ilmar.reply.keeldu': 'Then I’ll go back to the bus and cough at the kids. Fair exchange.',
+  'a26.ilmar.reply.keeldu': 'Then it’s back to the bus, and I’ll cough on the kids for a change. That’ll make us even.',
 
   'a27.liisa.wants': 'food handler health certificate',
   'a27.liisa.lines.0.text': 'Hello. I’m a kindergarten cook. My new contract starts on Monday and I need the certificate.',
@@ -230,7 +230,7 @@ export const altLate: Record<keyof typeof source, string> = {
   'a23.diana.followUps.1.answer': 'Neither. My head only hurts when my boss is talking.',
   'a23.diana.followUps.2.question': 'What do you do for work?',
   'a23.diana.followUps.2.answer': 'I’m in a call centre. All day long I talk calmly to people who aren’t calm.',
-  'a23.diana.wrongReason': 'Diana is 37 and smokes: in a smoker over 35, a pill with oestrogen raises the risk of stroke and blood clots → REFUSE. A method without oestrogen is suitable, such as a coil.',
+  'a23.diana.wrongReason': 'Diana is 37 and smokes: in a smoker over 35, a pill with oestrogen raises the risk of stroke and blood clots → REFUSE. A method without oestrogen is suitable, such as an IUD.',
   'a23.diana.reply.keeldu': 'The pill or the cigarettes, one has to go? …I’ll go and think about it. Outside.',
   'a23.diana.reply.kinnita': 'Thank you! I can fit in one more cigarette before the break ends.',
   'a23.tauri.wants': 'prescription for a painkiller',

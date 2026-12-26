@@ -173,7 +173,7 @@ export const d29 = {
   'd29.eveningNoteDistant': 'Homme kell 13 ootab Toompea. Oma ainsa pintsaku triigid ise, üks varrukas jääb kortsu. Mia joonistab sulle pildi: maja, uks ja termos.',
   'd29.peeter.ai': 'Digiloos: mehaaniline südameklapp, varfariin pidevalt. Diklofenak suures doosis koos varfariiniga: verejooksu oht.',
   'd29.liis.ai': 'Ärevushäire, EEK-2 ärevus 15. Digiloos on soovitatud psühhiaatri konsultatsiooni. Eriarsti vastuvõtuks on vaja perearsti saatekirja.',
-  'd29.marge.remote': 'Tere! Palun saatekiri günekoloogi juurde, iga-aastane kontroll. MegaKliinik küsis saatekirja eest 25 eurot, ma mõtlesin, et teie juures on tasuta. Marge',
+  'd29.marge.remote': 'Tere! Palun saatekirja günekoloogi juurde, iga-aastane kontroll. MegaKliinik küsis saatekirja eest 25 eurot, ma mõtlesin, et teie juures on tasuta. Marge',
   'd29.liis.remote': 'Tere. Mul on ammu ärevus. Sain eelmisel kuul lehe ja puhkasin, nüüd tahan päris abi – psühhiaatri juurde. Mulle öeldi, et selleks on saatekirja vaja. Liis',
   'd29.kalle.remote': 'Tere. Prillid on nõrgaks jäänud, ajalehte ei näe enam lugeda. Palun saatekirja silmaarsti juurde, homme tahan Riigikogu ülekannet näha. Kalle Saks',
   'd29.peeter.remote': 'Tere. Pea valutab. Äpp ütles: diklofenak, suur doos. Apteeker küsis retsepti. Muidu olen terve – noh, süda on vilets, aga selle jaoks on rohud. Peeter',

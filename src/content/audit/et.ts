@@ -29,7 +29,7 @@ export const et = {
   'audit.summary': 'Auditi kokkuvõte',
   'audit.fines': 'Trahvid kokku',
   'audit.points': 'Rikkumispunktid (piir)',
-  'audit.admittedBribeWarn': '„Kingitused patsientidelt on probleem, doktor. Seekord jääb see hoiatuseks. Järgmise leian üles ja annan edasi." Kausta läheb märge.',
+  'audit.admittedBribeWarn': '„Kingitused patsientidelt on probleem, doktor. Seekord jääb see hoiatuseks. Järgmise leian üles ja siis annan asja edasi." Kausta läheb märge.',
   'audit.payback': 'Kingi väärtus {n} € tuleb trahvile lisaks tagasi maksta.',
   'audit.warning': 'Said altkäemaksu eest hoiatuse: järgmine leitud kink on raske rikkumine ({n} punkti).',
   'audit.openBribes': 'Kaja ei jõudnud seekord kõigi kingitusteni. Need jäävad kausta järgmiseks korraks.',

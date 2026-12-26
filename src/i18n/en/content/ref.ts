@@ -55,7 +55,7 @@ export const ref: Record<keyof typeof source, string> = {
   'ref.dxChart.8.action': 'APPROVE if they are entitled and there is a dose; otherwise REFUSE',
   'ref.dxChart.9.signs': 'Fever, white patches on the tonsils, no cough AND a positive strep test. Negative → “Viral infection”; antibiotics won’t help.',
   'ref.dxChart.9.action': 'APPROVE (antibiotic)',
-  'ref.dxChart.10.signs': 'EST-Q questionnaire: depression 12 or more, or exhaustion 7 or more. After childbirth: EPDS 13 or more. Suicidal thoughts → AMBULANCE at once.',
+  'ref.dxChart.10.signs': 'EST-Q2 questionnaire: depression at least 12 or exhaustion at least 7. After childbirth: EPDS at least 13. Suicidal thoughts → AMBULANCE at once.',
   'ref.dxChart.10.action': 'APPROVE (sick note); if no sick note is needed, REFERRAL to the mental health nurse; with suicidal thoughts, AMBULANCE',
   'ref.dxChart.11.signs': 'Episodes of fear, palpitations, breathlessness or chest tightness, but heart disease has been ruled out (emergency department, ECG in the health record) and there is no pain now.',
   'ref.dxChart.11.action': 'REFERRAL (mental health nurse or psychologist, free)',

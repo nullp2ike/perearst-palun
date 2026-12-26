@@ -24,7 +24,7 @@ export const endings = {
   'endings.piirang_jaab_labipolenud.title': 'Pyrrhose võit',
   'endings.piirang_jaab_labipolenud.text': 'Omandipiirang jäi alles. Sa kuulsid seda haiglavoodis, kuhu kiirabi su pärast avalikku istungit viis. Kai tõi telefoni ja näitas uudist. „Võitsid," ütles ta. „Nüüd puhka." Nimistut teenindab kaks kuud asendaja – Leida Tamm, kes ütleb, et nüüd oled sa talle ühe teene võlgu.',
   'endings.piirang_jaab_labipolenud.text_leida_myys': 'Omandipiirang jäi alles. Sa kuulsid seda haiglavoodis, kuhu kiirabi su pärast avalikku istungit viis. Kai tõi telefoni ja näitas uudist. „Võitsid," ütles ta. „Nüüd puhka." Nimistut teenindab kaks kuud Perearstide Seltsi saadetud asendaja. Ta on noor, ta on hirmul ja ta helistab sulle iga päev. Sa vastad alati.',
-  'endings.piirang_kaob.title': 'Viimane vastupanija',
+  'endings.piirang_kaob.title': 'Viimane kants',
   'endings.piirang_kaob.text': 'Riigikogu kaotas omandipiirangu. Aastaga ostis MegaKliinik ära kõik naabervallade praksised. Sinu oma on viimane. Üür tõuseb, pakkumised tulevad iga kuu ja Oligarhi ajaleht nimetab sind „muuseumieksponaadiks". Hilda toob ikka moosi. Sa ei müü. Veel mitte.',
   'endings.piirang_kaob.text_hilda_suri': 'Riigikogu kaotas omandipiirangu. Aastaga ostis MegaKliinik ära kõik naabervallade praksised. Sinu oma on viimane. Üür tõuseb, pakkumised tulevad iga kuu ja Oligarhi ajaleht nimetab sind „muuseumieksponaadiks". Sa ei müü. Veel mitte.',
   'endings.piirang_kaob.text_muudud': 'Riigikogu kaotas omandipiirangu. Pakkumine, mida sa „kaalusid", tuli tagasi – ja seekord sa allkirjastasid. Sinu nimistu kannab nüüd roosat logo. Sa töötad samas kabinetis, aga visiit kestab seitse minutit ja ekraan loeb aega. Vana termos on riiulil. Seda ei täida enam keegi.',

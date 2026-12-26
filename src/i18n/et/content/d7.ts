@@ -74,7 +74,7 @@ export const d7 = {
   'd7.kevin.discrepancies.0.question': 'Te ütlesite, et ei saa liigutada. Aga läbivaatuslauale hüppasite ise.',
   'd7.kevin.discrepancies.0.answer': 'Ee… Oliver ütles, et siin ei vaadata, kuidas sa liigud. Peab ainult valusat nägu tegema.',
   'd7.kevin.followUps.0.question': 'Mis tööd te teete?',
-  'd7.kevin.followUps.0.answer': 'Ma… tõstan. Sama müüri, mis Oliver. Vahel.',
+  'd7.kevin.followUps.0.answer': 'Ma… laon müüri. Sama müüri, mida Oliver. Vahel.',
   'd7.kevin.followUps.1.question': 'Kus selg valutab?',
   'd7.kevin.followUps.1.answer': '*osutab korraga kolmele kohale* Siin. Ja siin. Peamiselt homme hommikul.',
   'd7.kevin.followUps.2.question': 'Millal valu kõige hullem on?',

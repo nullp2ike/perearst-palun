@@ -17,7 +17,7 @@ export const sameDay = {
   'vaba.haige.reason.5': 'Häälekähedus, köha, nohu',
   'vaba.haige.line.6': 'Köhin nii kõvasti, et naaber koputas öösel vastu seina. Palavik on ka.',
   'vaba.haige.reason.6': 'Köha, palavik',
-  'vaba.haige.line.7': 'Nina tilgub, kurk kraabib ja köhin. Hommikul panin kohvi sisse soola ja ei saanud arugi.',
+  'vaba.haige.line.7': 'Nina tilgub, kurk kraabib ja köhin. Hommikul panin kohvi sisse soola ega saanud arugi.',
   'vaba.haige.reason.7': 'Nohu, kurguvalu, köha',
   'vaba.haige.context.0': 'Töötan poes kassas. Inimeste peale köhida ju ei saa.',
   'vaba.haige.context.1': 'Olen bussijuht. Niimoodi rooli ei lähe.',

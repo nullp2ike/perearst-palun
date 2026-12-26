@@ -27,7 +27,7 @@ export const en: Record<keyof typeof source, string> = {
   'jaanus.d1.followUps.1.question': 'And how are you holding up yourself?',
   'jaanus.d1.followUps.1.answer': 'My back’s fine, my stomach’s fine. It’s only my nerves, but that’s not an illness, is it?',
   'jaanus.d1.followUps.2.question': 'Can’t your boss really wait a couple of days?',
-  'jaanus.d1.followUps.2.answer': 'I told the boss. Got told: “I’ve got a mother too, and mine doesn’t fall over.” My wife says I’ve got no backbone. The kids ask why Daddy sits in the kitchen at night. What am I supposed to tell them?',
+  'jaanus.d1.followUps.2.answer': 'I asked. My boss said: “I’ve got a mother too, and mine doesn’t fall over.” My wife says I’ve got no backbone. The kids ask why Daddy sits in the kitchen at night. What am I supposed to tell them?',
   'jaanus.d4_a.wants': 'sick note',
   'jaanus.d4_a.line1': 'Doctor! Thanks to you I kept my job. Mum’s doing better.',
   'jaanus.d4_a.line2': 'I brought you something. And… the carer’s leave ends tomorrow. Could I get one more note? For me this time. Just three days, it’s cold on the site.',

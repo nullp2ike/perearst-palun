@@ -26,7 +26,7 @@ export const et = {
   'jaanus.d1.followUps.1.question': 'Aga kuidas te ise vastu peate?',
   'jaanus.d1.followUps.1.answer': 'Selg terve, kõht terve. Ainult närvid, aga see pole ju haigus, eks?',
   'jaanus.d1.followUps.2.question': 'Kas ülemus tõesti ei saa paar päeva oodata?',
-  'jaanus.d1.followUps.2.answer': 'Ütlesin talle. Ta ütles, et tal on ka ema ja tema ema ei kuku. Naine ütleb, et ma olen selgrootu. Lapsed küsivad, miks issi öösel köögis istub. Mis ma neile ütlen?',
+  'jaanus.d1.followUps.2.answer': 'Küsisin. Ta ütles, et tal on ka ema ja tema ema ei kuku. Naine ütleb, et ma olen selgrootu. Lapsed küsivad, miks issi öösel köögis istub. Mis ma neile ütlen?',
   'jaanus.d4_a.wants': 'töövõimetusleht',
   'jaanus.d4_a.line1': 'Doktor! Tänu teile jäin ma tööle. Emal on juba parem.',
   'jaanus.d4_a.line2': 'Tõin teile midagi. Ja… hooldusleht lõpeb homme. Kas saaks veel ühe lehe? Seekord mulle endale. Lihtsalt kolmeks päevaks, ehitusel on külm.',

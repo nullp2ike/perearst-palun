@@ -54,7 +54,7 @@ export const ref = {
   'ref.dxChart.8.action': 'KINNITA, kui õigus ja doos on olemas; muidu KEELDU',
   'ref.dxChart.9.signs': 'Palavik, mandlitel valged katud, köha ei ole JA streptotest on positiivne. Negatiivne → „Viirusnakkus", antibiootikum ei aita.',
   'ref.dxChart.9.action': 'KINNITA (antibiootikum)',
-  'ref.dxChart.10.signs': 'EEK-2 küsimustik: depressioon 12 või üle või kurnatus 7 või üle. Pärast sünnitust: EPDS 13 või üle. Enesetapumõtted → kohe KIIRABI.',
+  'ref.dxChart.10.signs': 'EEK-2 küsimustik: depressioon vähemalt 12 või kurnatus vähemalt 7. Pärast sünnitust: EPDS vähemalt 13. Enesetapumõtted → kohe KIIRABI.',
   'ref.dxChart.10.action': 'KINNITA (leht); kui lehte pole vaja, SAATEKIRI vaimse tervise õele; enesetapumõtetega KIIRABI',
   'ref.dxChart.11.signs': 'Hoogudena hirm, südamekloppimine, õhupuudus või pigistus rinnus, aga südamehaigus on välistatud (EMO, EKG digiloos) ja praegu valu ei ole.',
   'ref.dxChart.11.action': 'SAATEKIRI (vaimse tervise õde või psühholoog, tasuta)',

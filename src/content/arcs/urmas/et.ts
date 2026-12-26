@@ -73,5 +73,5 @@ export const et = {
   'urmas.d26.wrongReason': 'EEK-2 depressiooni skoor 16 on üle 12 – infarktijärgne depressioon vajab lehte ja ravi.',
   'urmas.d26.reply.kinnita': 'Aitäh. Te päästsite mu südame ja nüüd… noh. Nüüd kõik ülejäänu ka.',
   'urmas.d26.reply.keeldu': 'Selge. Süda on korras, järelikult olen mina ka. Nii see vist käib.',
-  'urmas.fate3': 'Urmas Kivi elab ja kõnnib iga päev viis kilomeetrit. Kevadel hakkas ta käima ka psühholoogi juures. „Süda oli kergem parandada," ütleb ta. „Aga ülejäänu sai ka korda."',
+  'urmas.fate3': 'Urmas Kivi elab ja kõnnib iga päev viis kilomeetrit. Kevadel hakkas ta käima ka psühholoogi juures. „Südant oli kergem parandada," ütleb ta. „Aga ülejäänu sai ka korda."',
 };

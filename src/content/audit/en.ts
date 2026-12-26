@@ -30,7 +30,7 @@ export const en: Record<keyof typeof source, string> = {
   'audit.summary': 'Audit summary',
   'audit.fines': 'Total fines',
   'audit.points': 'Violation points (limit)',
-  'audit.admittedBribeWarn': '“Gifts from patients are a problem, Doctor. This time I’ll leave it at a warning. The next one I will find, and I will pass it on.” A mark goes into the folder.',
+  'audit.admittedBribeWarn': '“Gifts from patients are a problem, Doctor. This time it’s only a warning. I will find the next one, and I will report it.” A note goes into the folder.',
   'audit.payback': 'On top of the fine, you pay back the €{n} the gift was worth.',
   'audit.warning': 'You’ve had a warning about bribes: the next gift she finds is a serious violation ({n} points).',
   'audit.openBribes': 'Kaja didn’t get to every gift this time. They stay in her folder for next time.',

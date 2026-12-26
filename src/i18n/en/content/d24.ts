@@ -48,7 +48,7 @@ export const d24: Record<keyof typeof source, string> = {
   'd24.rasmus.followUps.2.question': 'Would you like to come back to my list?',
   'd24.rasmus.followUps.2.answer': 'I’m… thinking about it. Once I’m well. Right now the only thing I can decide on is bed.',
   'd24.rasmus.wrongReason': 'Acute viral infection — a patient from another list must be helped. The sick note was justified.',
-  'd24.rasmus.reply.kinnita': 'Thank you. You didn’t have to. I know you didn’t have to.',
+  'd24.rasmus.reply.kinnita': 'Thank you. You could have sent me back. I’d have understood.',
   'd24.rasmus.reply.keeldu': 'Right. Nobody wants me. I’ll go home and be ill on my own.',
   'd24.ylo.wants': 'blood pressure prescription renewal',
   'd24.ylo.remote': 'Hello! I’m running out of blood pressure medicine and MegaClinic has a three-week waiting list. I can’t go without it that long. You know me, please renew it. Ülo Saar',

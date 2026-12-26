@@ -3,7 +3,7 @@ import type { et as source } from './et';
 export const en: Record<keyof typeof source, string> = {
   'leo.digilugu': 'Hypertension, Ramipril 5 mg',
   'leo.d13.wants': 'blood pressure prescription renewal',
-  'leo.d13.lines.0': 'Hello, doctor. I’ve run out of my blood pressure pills. Same as always, Ramipril.',
+  'leo.d13.lines.0': 'Hello, doctor. I’ve run out of my blood pressure pills. Same as always, ramipril.',
   'leo.d13.lines.1': 'The wife sent me. I’d have waited a bit longer, but she says without my pills I’m grumpy.',
   'leo.d13.drug': 'Ramipril 5 mg',
   'leo.d13.digilugu.1': 'Flu vaccine 2025/26. 24.10: flu, treated at home',
@@ -22,7 +22,7 @@ export const en: Record<keyof typeof source, string> = {
   'leo.d13.persuade.1.reply': 'Two weeks… Nobody ever told me that. So I was just unlucky. All right, go on then.',
   'leo.d13.persuade.2.text': 'Vaccination is voluntary. Take your time and think it over.',
   'leo.d13.persuade.2.reply': 'I will. Probably until spring.',
-  'leo.d13.wrongReason': 'Hypertension and Ramipril are in the health record and his blood pressure is under control: the prescription renewal was allowed.',
+  'leo.d13.wrongReason': 'Hypertension and ramipril are in the health record and his blood pressure is under control: the prescription renewal was allowed.',
   'leo.d13.reply.kinnita': 'Thank you. I’ll tell the wife that from now on I’m grumpy of my own free will.',
   'leo.d13.reply.keeldu': 'No pills? The wife won’t believe me when I tell her.',
   'leo.d21.maie': 'Leo Tõnisson, the gentleman with the blood pressure. His wife drove him here. He’s not grumpy today, he’s just ill.',

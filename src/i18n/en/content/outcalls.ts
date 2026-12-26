@@ -47,10 +47,10 @@ export const outcalls: Record<keyof typeof source, string> = {
   'outcall.patientReply.0': '{name}: “The doctor’s calling me? No doctor has ever called me back. Thank you! I’m telling the neighbours.”',
   'outcall.patientReply.1': '{name}: “Oh, you gave me a fright! Is it bad news? No? You’re just asking how I am? I need to sit down.”',
   'outcall.patientReply.2': '{name}: “All’s well! Wait, I’m putting you on speaker, or nobody will believe me.”',
-  'outcall.patientReply.3': '{name}: “I feel better already. To be honest, more from this call than from anything else.”',
+  'outcall.patientReply.3': '{name}: “I feel better already. To be honest, this call helped more than anything else.”',
   'outcall.patientReply.4': '{name}: “Doctor! I was just talking about you on the bus. Nice things. Now I’ll carry on.”',
   'outcall.patientReply.5': '{name}: “The only one who ever phoned me from MegaClinic was a robot. At least you asked me something.”',
-  'outcall.patientReply.6': '{name}: “I remember everything you said. Well, nearly. Say it again, please, I’ll write it on the fridge.”',
+  'outcall.patientReply.6': '{name}: “I remember everything you said. Well, nearly. Say it again, please, I’ll put a note on the fridge.”',
   'outcall.patientReply.7': '{name}: “Thank you for calling. Now I know whose list I’m on. And that there’s a person there.”',
   // Lisakõnedes Maie asemel, kui ta on haige või lahkunud (lause alguses ja lause sees).
   'eri.asendusode.algus': 'The agency nurse',

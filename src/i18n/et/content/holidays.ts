@@ -27,7 +27,7 @@ export const holidays = {
   'holiday.uusaasta.pudel.lahti': 'Vana-aasta õhtul kell viis tegi Maie praksises pudeli lahti. Teid oli kaks, aga ta valas kolm klaasi. Kolmas oli doktor Kuuse terviseks.',
   'holiday.uusaasta.pudel.kinni': 'Šampanjapudel jäi praksises laua alla. Maie ütles, et sellega pole kiiret: teie esimene aasta pole veel läbi.',
 
-  'holiday.uusaasta.post.oma': 'Linna külmkappide uksele ilmus kaart: „Teie perearst on endiselt siin." Sinu allkiri oli igal järgmisel kaardil natuke lühem.',
+  'holiday.uusaasta.post.oma': 'Üle linna ilmusid külmkapiustele kaardid: „Teie perearst on endiselt siin." Iga järgmise kaardi peal oli su allkiri natuke lühem.',
   'holiday.uusaasta.post.roosa': 'Postkastides ootas roosa kaart: „Uus aasta, uus perearst! MegaKliinik." Paljud panid selle külmkapi uksele. Magnet oli kaasas.',
 
   'holiday.uusaasta.kodu.tava': 'Mia lubas südaööni üleval olla. Kell pool kümme magas ta diivanil, kustunud säraküünal peos.',

@@ -182,7 +182,7 @@ export const d19: Record<keyof typeof source, string> = {
   'd19.kaspar.followUps.2.question': 'Where do you work?',
   'd19.kaspar.followUps.2.answer': 'In a warehouse. It’s cold in there, but I’m used to that. This throat is something else.',
   'd19.kaspar.wrongReason': 'Fever, patches on the tonsils, no cough, positive strep test — this is strep throat, and antibiotics are justified.',
-  'd19.kaspar.reply.kinnita': 'Thanks. So my friend got it right after all? …Never mind. I’m off to the pharmacy.',
+  'd19.kaspar.reply.kinnita': 'Thanks. So it’s the same thing my friend had. I’m off to the pharmacy.',
   'd19.kaspar.reply.keeldu': 'But it hurts! Why did I even come?',
   'd19.kaspar.remoteRefused': 'But it hurts! Why did I even write?',
   'd19.irja.lines.0.text': 'Hello, doctor. I’ve run out of sleeping pills. Zopiclone, same as before.',

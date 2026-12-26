@@ -20,7 +20,7 @@ export const mh: Record<keyof typeof source, string> = {
   'mh.depressioon.title': 'Depression',
   'mh.depressioon.what': 'Depression is an illness, not a bad mood or a weakness. Mood stays low, joy and energy fade, and everyday life becomes hard to manage. About one person in five has it at some point in their life.',
   'mh.depressioon.signs': 'For at least two weeks: sadness or emptiness, loss of interest, tiredness, sleep problems, changes in appetite, guilt, difficulty concentrating. Sometimes also anxiety and irritability.',
-  'mh.depressioon.help': 'Depression can be treated. Talk to a family doctor or a mental health nurse: they will assess the situation (for example with the EST-Q questionnaire) and, if needed, refer you to a psychologist or psychiatrist.',
+  'mh.depressioon.help': 'Depression can be treated. Talk to a family doctor or a mental health nurse: they will assess the situation (for example with the EST-Q2 questionnaire) and, if needed, refer you to a psychologist or psychiatrist.',
   'mh.labipolemine.title': 'Work stress and burnout',
   'mh.labipolemine.what': 'Burnout is the result of long-term work stress that has not been relieved. The WHO describes it through three features: exhaustion, feeling detached from work, and reduced ability to work.',
   'mh.labipolemine.signs': 'Tiredness that a night’s sleep doesn’t fix; thoughts of work keeping you awake; headaches and back pain; a sense of emptiness; cynicism about work.',

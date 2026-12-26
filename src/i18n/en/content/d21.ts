@@ -230,7 +230,7 @@ export const d21: Record<keyof typeof source, string> = {
   'd21.elfriide.reply.kinnita': 'Thank you, a cream’s always good. I’ll put some on the cat too.',
   'd21.elfriide.reply.keeldu': 'All right, I’ll use sour cream, then.',
   'd21.elfriide.photo.title': 'Photo (PADI attachment)',
-  'd21.elfriide.photo.0.label': 'Place',
+  'd21.elfriide.photo.0.label': 'Location',
   'd21.elfriide.photo.0.value': 'right side of forehead and side of nose',
   'd21.elfriide.photo.1.label': 'Rash',
   'd21.elfriide.photo.1.value': 'clusters of blisters, none past the midline',

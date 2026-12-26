@@ -160,7 +160,7 @@ export const returns = {
   'kaja.keeldus.1': 'Eelmine kord ütlesite ei. Seekord harjutasin enne peegli ees.',
   'kaja.keeldus.2': 'Mäletan, kuidas eelmine kord lõppes. Jätsin jope igaks juhuks selga.',
   'kaja.eksis.0': 'Eelmisel korral te mind ei aidanud. Ma ei ole pikavihaline. Kirjutasin selle lihtsalt üles.',
-  'kaja.eksis.1': 'Pärast eelmist korda mõtlesin MegaKliinikusse minna. Aga seal on ootesaalis kosk ja mul tuleb siis kogu aeg pissihäda.',
+  'kaja.eksis.1': 'Pärast eelmist korda mõtlesin MegaKliinikusse minna. Aga seal on ootesaalis kosk ja see ajab mind kogu aeg pissile.',
   'kaja.eksis.2': 'Eelmine kord läksin siit sama targalt minema. Ema käskis teile veel ühe võimaluse anda. Ema on hea inimene.',
   'kaja.lihtne.0': 'Eelmisel korral läks nii libedalt. Soovitasin teid tervele osakonnale.',
   'kaja.lihtne.1': 'Eelmine kord lõite templi alla ja oligi kõik. Nii meeldiv arst.',

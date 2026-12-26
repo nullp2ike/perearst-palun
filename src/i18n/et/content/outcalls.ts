@@ -49,7 +49,7 @@ export const outcalls = {
   'outcall.patientReply.3': '{name}: „Tunnen end juba paremini. Ausalt öeldes aitas see kõne rohkem kui miski muu."',
   'outcall.patientReply.4': '{name}: „Doktor! Ma just rääkisin teist bussis. Ainult head. Nüüd räägin edasi."',
   'outcall.patientReply.5': '{name}: „MegaKliinikust helistas mulle ainult robot. Teie küsisite vähemalt midagi."',
-  'outcall.patientReply.6': '{name}: „Mäletan kõike, mis te ütlesite. No peaaegu. Korrake palun, ma kirjutan külmkapi peale."',
+  'outcall.patientReply.6': '{name}: „Mäletan kõike, mida te ütlesite. No peaaegu. Korrake palun, panen sedeli külmkapi peale."',
   'outcall.patientReply.7': '{name}: „Aitäh, et helistasite. Nüüd ma tean, kelle nimistus ma olen. Ja et seal on inimene."',
   // Lisakõnedes Maie asemel, kui ta on haige või lahkunud (lause alguses ja lause sees).
   'eri.asendusode.algus': 'Asendusõde',

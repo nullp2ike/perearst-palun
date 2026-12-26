@@ -75,7 +75,7 @@ export const d7: Record<keyof typeof source, string> = {
   'd7.kevin.discrepancies.0.question': 'You said you can barely move. But you hopped up onto the examination table by yourself.',
   'd7.kevin.discrepancies.0.answer': 'Er… Oliver said they don’t check how you move here. You just have to pull the right face.',
   'd7.kevin.followUps.0.question': 'What work do you do?',
-  'd7.kevin.followUps.0.answer': 'I… lift. On the same wall as Oliver. Sometimes.',
+  'd7.kevin.followUps.0.answer': 'I… lay bricks. Same wall as Oliver. Sometimes.',
   'd7.kevin.followUps.1.question': 'Where does your back hurt?',
   'd7.kevin.followUps.1.answer': '*points to three places at once* Here. And here. Mostly tomorrow morning.',
   'd7.kevin.followUps.2.question': 'When is the pain at its worst?',

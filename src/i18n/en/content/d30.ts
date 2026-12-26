@@ -39,7 +39,7 @@ export const d30: Record<keyof typeof source, string> = {
   'd30.aili.followUps.1.answer': 'I dream in Excel spreadsheets. Red ones.',
   'd30.aili.followUps.2.question': 'Does your employer know?',
   'd30.aili.followUps.2.answer': 'They know. They said if the family doctor says so, then that’s that.',
-  'd30.aili.wrongReason': 'The EST-Q depression and exhaustion scores are above the cut-off — the sick note was justified.',
+  'd30.aili.wrongReason': 'The EST-Q2 depression and exhaustion scores are above the cut-off — the sick note was justified.',
   'd30.aili.reply.kinnita': 'Thank you. And don’t be afraid in there. You’ve got numbers too. Just better ones.',
   'd30.aili.reply.keeldu': 'Right. Back to the spreadsheets, then.',
   'd30.edgar.wants': 'prescription for a painkiller',
