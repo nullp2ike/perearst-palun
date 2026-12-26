@@ -468,13 +468,13 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       // Taustakaardil peatub requestAnimationFrame: tagasi tulles ei hüppa kell edasi.
       const dt = Math.min((now - last) / 1000, 0.25);
       last = now;
-      marking.patient = finished ? undefined : current?.id;
       if (!paused && !marking.on && !sideways?.matches) handle(ses.advance(dt * ses.clockSpeed));
       hud();
       setRinging(!finished && !marking.on && phone.classList.contains('ringing'));
       if (!finished) raf = requestAnimationFrame(tick);
     };
     let finished = false;
+    marking.patient = () => (finished ? undefined : current?.id);
     let raf = requestAnimationFrame(tick);
     // Testija nupp „+1 h" (ainult `?testija` brauseris): üks hüpe, et vahepeal alanud kõne heliseks kohal, mitte ei jääks vastamata.
     scene.querySelector('.btn-hour')?.addEventListener('click', () => {

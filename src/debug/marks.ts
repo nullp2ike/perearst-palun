@@ -219,7 +219,7 @@ export function startMarks(stage: HTMLElement): void {
 
   const fresh = (text: string, keys: string[]): Mark => ({
     id: marks.reduce((n, m) => Math.max(n, m.id), 0) + 1,
-    text, keys, why: 'imelik', note: '', lang: getLocale(), day: marking.day, patient: marking.patient, place: place(stage),
+    text, keys, why: 'imelik', note: '', lang: getLocale(), day: marking.day, patient: marking.patient?.(), place: place(stage),
   });
 
   /** Tekst puudutuse all: terve plokk, kui see on üks tekst, muidu see osa plokist, mida puudutati. */
@@ -238,7 +238,7 @@ export function startMarks(stage: HTMLElement): void {
       if (node && find().exact(node.data).length) text = plain(node.data);
     }
     tip('marks.tip');
-    edit(marks.find((m) => m.text === text && m.lang === getLocale()) ?? fresh(text, find().find(text, marking.patient)));
+    edit(marks.find((m) => m.text === text && m.lang === getLocale()) ?? fresh(text, find().find(text, marking.patient?.())));
   }
 
   function act(b: HTMLElement): void {
