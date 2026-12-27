@@ -1,0 +1,11 @@
+// Cloudflare loeb seda, kui main-harusse tuleb muudatus (docs/MARKS.md). Võtmeid ega koode siia ei kirjutata: ADMIN_KEY on
+// Cloudflare'i saladus. Andmebaasi ID-d pole meelega: esimene avaldamine loob andmebaasi ise, Euroopa Liitu.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mis-mureks-margid",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [{ "binding": "DB", "database_name": "mis-mureks-margid", "jurisdiction": "eu" }],
+}

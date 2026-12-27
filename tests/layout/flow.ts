@@ -8,6 +8,9 @@ import type { Page } from 'playwright';
 
 type Open = () => Promise<{ page: Page; base: string }>;
 
+/** Testide märgete server: vastab ainult see, mille test ise püüab kinni (`page.route`). */
+export const MARKS_SERVER = 'http://127.0.0.1:59999/';
+
 const SAVE = 'perearst-palun-save-v2';
 /** Tühi päev õhtu jaoks (DayResult). */
 const EVENING = { serviceFees: 0, fines: 0, citations: [], unseen: 0, rebooked: 0, left: 0, seen: 8, log: [], leftAt: 480 };
@@ -192,6 +195,42 @@ export function flowTests(sit: (name: string, fn: () => Promise<void>) => void, 
     expect(mark.patient).toBeTruthy();
     await tap('.mk .mk-main');
     await page.waitForFunction(`document.querySelector('.tb-clock').textContent !== ${JSON.stringify(before)}`, undefined, { timeout: 15_000 });
+  });
+
+  flow('testija rühma koodiga: enne luba ei lähe midagi teele, siis läheb märge serverisse', async (page, base) => {
+    const sent: { code: string; tester: string; marks: { text: string; note: string }[]; removed: number[] }[] = [];
+    await page.route(`${MARKS_SERVER}**`, async (route) => {
+      sent.push(JSON.parse(route.request().postData()!));
+      await route.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: '{}' });
+    });
+    /** Ootab, kuni server on saanud `n` päringut. */
+    const received = async (n: number) => {
+      for (let i = 0; i < 100 && sent.length < n; i++) await page.waitForTimeout(100);
+      expect(sent).toHaveLength(n);
+    };
+    await page.goto(base);
+    await page.evaluate(`localStorage.setItem('perearst-palun-lang', 'et')`);
+    await page.goto(`${base}?margi=arstid-27`);
+    await page.waitForSelector('.title .btn-new');
+    expect(new URL(page.url()).search, 'kood ei jää aadressi').toBe('');
+    expect(await has(page, '.debug-panel'), 'testija valikuid ei näe').toBe(false);
+    await page.click('.mk-flag');
+    await page.keyboard.press('Escape');
+    expect(await has(page, '.marking'), 'loata märkida ei saa').toBe(false);
+    await page.click('.mk-flag');
+    await page.click('.mk [data-mk="agree"]');
+    await page.click('.mk [data-mk="screen"]');
+    await page.fill('.mk-note textarea', 'proov');
+    expect(sent).toEqual([]);
+    await page.click('.mk [data-mk="save"]');
+    await received(1);
+    expect(sent[0]).toMatchObject({ code: 'arstid-27', marks: [{ text: '', note: 'proov' }], removed: [] });
+    await page.click('.mk-bar [data-mk="list"]');
+    await page.waitForFunction(`document.querySelector('.mk-state')?.textContent.includes('saadetud')`);
+    await page.click('.mk [data-mk="edit"]');
+    await page.click('.mk [data-mk="remove"]');
+    await received(2);
+    expect(sent[1]).toMatchObject({ tester: sent[0].tester, marks: [], removed: [1] });
   });
 
   flow('hommik → audit → laud', async (page, base) => {

@@ -1,6 +1,6 @@
 # Mis mureks?
 
-Content rules are in `docs/CONTENT.md`, translations in `docs/I18N.md`, design in `docs/DESIGN.md`.
+Content rules are in `docs/CONTENT.md`, translations in `docs/I18N.md`, design in `docs/DESIGN.md`, testers' marks and their server in `docs/MARKS.md`.
 
 ## Deploy changes yourself
 

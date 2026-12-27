@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { runTitle } from '../../src/scenes/title';
 import { recordEnding } from '../../src/collection';
-import { readTesterLink } from '../../src/debug/access';
+import { canMark, marksCode, readTesterLink } from '../../src/debug/access';
 import { doctorInfo, DOCTORS, DOCTOR_LOOKS, doctorLook } from '../../src/content/doctor';
 
 const click = (root: HTMLElement, sel: string) => root.querySelector<HTMLButtonElement>(sel)!.dispatchEvent(new MouseEvent('click', { detail: 1 }));
@@ -136,5 +136,16 @@ describe('testija valikud', () => {
     expect(visit()).toBe(true);
     expect(visit('?testija=0')).toBe(false);
     expect(visit()).toBe(false);
+  });
+
+  it('`?margi=kood` lubab ainult tekste märkida: testija valikuid ei näe', () => {
+    visit();
+    expect(canMark()).toBe(false);
+    expect(visit('?margi=arstid-27')).toBe(false);
+    expect([canMark(), marksCode(), location.search]).toEqual([true, 'arstid-27', '']);
+    expect(visit()).toBe(false);
+    expect(canMark()).toBe(true);
+    visit('?margi=0');
+    expect([canMark(), marksCode()]).toEqual([false, '']);
   });
 });

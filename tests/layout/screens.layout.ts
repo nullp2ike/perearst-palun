@@ -11,7 +11,7 @@
 import { chromium, webkit, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { flowTests } from './flow';
+import { flowTests, MARKS_SERVER } from './flow';
 import { probe } from './probe';
 import { COLLECTIBLE_ENDINGS, fateKey } from '../../src/collection';
 import { FATES } from '../../src/content/fates';
@@ -321,7 +321,8 @@ let browser: Browser;
 let base = '';
 
 beforeAll(async () => {
-  server = await createServer({ logLevel: 'silent', server: { port: 0, host: '127.0.0.1' } });
+  // Märgete server on väljamõeldud: testid ei saada kunagi midagi päris serverisse (vt flow.ts).
+  server = await createServer({ logLevel: 'silent', define: { 'import.meta.env.VITE_MARKS_URL': JSON.stringify(MARKS_SERVER) }, server: { port: 0, host: '127.0.0.1' } });
   await server.listen();
   const addr = server.httpServer!.address();
   base = `http://127.0.0.1:${typeof addr === 'object' && addr ? addr.port : 5173}/`;
@@ -458,6 +459,15 @@ async function* walkStart(page: Page): AsyncGenerator<string> {
   await mount(page, 'desk', 18);
   await page.waitForSelector('.btn-hour');
   yield 'laud: testija nupp +1 h';
+  // Rühma koodiga testija (`?margi=kood`): enne esimest märget ütleme, mida saadetakse; server ei vasta ja märge jääb ootele.
+  await page.goto(`${home}?testija=0&margi=proovikood`);
+  await page.waitForSelector('.mk-flag', { state: 'attached' });
+  for (const [step, what] of [['.mk-flag', 'mida saadetakse'], ['[data-mk="agree"]', 'riba loa järel'], ['[data-mk="screen"]', 'koodiga märge'], ['[data-mk="save"]', 'koodiga riba'], ['[data-mk="list"]', 'saatmata märge']]) {
+    await click(page, `.mk ${step}`);
+    expect(await page.evaluate(MARKS_FIT_JS), `testija märkimine: ${what}`).toEqual([]);
+    yield `testija märkimine: ${what}`;
+  }
+  await page.evaluate(`Object.keys(localStorage).filter((k) => k.includes('margi')).forEach((k) => localStorage.removeItem(k))`);
   await page.goto(`${home}?testija=0`);
   await page.waitForSelector('.scene.title');
 
@@ -704,7 +714,7 @@ const NAV_BUTTONS = `(() => {
 /** Kõik ekraanid osadeks jagatult; `min` on vähim seisude arv, et vaikselt lühenenud käik välja paistaks. */
 const DESK_HALF = Math.ceil(DESK_DAYS.length / 2);
 const WALKS: { name: string; min: number; cost: number; walk: (page: Page, phone: boolean) => AsyncGenerator<string> }[] = [
-  { name: 'avaekraan ja hommikud', min: 22, cost: 15, walk: walkStart },
+  { name: 'avaekraan ja hommikud', min: 27, cost: 15, walk: walkStart },
   { name: 'laud 1/2', min: 30, cost: 30, walk: (page, phone) => walkDesk(page, phone, DESK_DAYS.slice(0, DESK_HALF)) },
   { name: 'laud 2/2', min: 24, cost: 30, walk: (page, phone) => walkDesk(page, phone, DESK_DAYS.slice(DESK_HALF)) },
   { name: 'õde Maie', min: 36, cost: 12, walk: walkMaie },

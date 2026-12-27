@@ -1,15 +1,20 @@
 // Testija nupp 🚩: mängimise ajal saab märkida tekste, mis vajavad parandamist. Laaditakse ainult testija brauseris (main.ts).
-// Märkimise ajal mäng seisab ja puudutused mänguni ei jõua. Märked jäävad sellesse brauserisse, kuni testija need kopeerib.
+// Märkimise ajal mäng seisab ja puudutused mänguni ei jõua. Rühma koodiga testija märked lähevad serverisse (marksSync.ts),
+// koodita jäävad need sellesse brauserisse, kuni testija need kopeerib.
 import './marks.css';
 import { getLocale, LOCALES, t, type TKey } from '../i18n';
 import { load } from '../state/gameState';
 import { el, esc } from '../ui';
+import { marksCode } from './access';
 import { keyFinder, plain, type KeyFinder } from './findKeys';
 import { marking } from './marking';
-import { marksReport, REASONS, type Mark, type Reason } from './marksReport';
+import { gameLine, marksReport, REASONS, type Mark, type Reason } from './marksReport';
+import { SERVER, startSync, type MarksSync } from './marksSync';
 
 const KEY = 'perearst-palun.margid';
 const POS_KEY = 'perearst-palun.margi-nupp';
+/** Testija on lugenud, mida serverisse saadetakse. Enne seda ei saadeta midagi. */
+const AGREED_KEY = 'perearst-palun.margi-luba';
 
 function read<T>(key: string, empty: T): T {
   try {
@@ -130,10 +135,25 @@ export function startMarks(stage: HTMLElement): void {
     $('.mk-flag b').textContent = marks.length ? String(marks.length) : '';
     $('[data-mk="list"]').textContent = t('marks.list', { n: marks.length });
   };
-  const store = () => {
+  const store = (ids: number[]) => {
     write(KEY, marks);
+    sync?.changed(ids);
     counts();
     draw();
+  };
+
+  // ---------- Saatmine ----------
+  const game = () => marking.game ?? load();
+  const code = SERVER ? marksCode() : '';
+  let agreed = !code || read(AGREED_KEY, false);
+  let sync: MarksSync | undefined;
+  const connect = () => {
+    if (code) sync = startSync({ server: SERVER, code, marks: () => marks, game: () => gameLine(game()), read, write, onChange: () => $('.mk-state')?.replaceChildren(state()) });
+  };
+  const state = (): string => {
+    if (!sync) return t('marks.local');
+    const s = sync.state();
+    return s === 'waiting' ? t('marks.waiting', { n: sync.waiting() }) : t(s === 'refused' ? 'marks.refused' : 'marks.sent');
   };
 
   /** Kastid tekstide ümber; märgitud tekstil on punane kast. */
@@ -155,6 +175,7 @@ export function startMarks(stage: HTMLElement): void {
     if (!on) return closeSheet();
     (document.activeElement as HTMLElement | null)?.blur?.();
     tip('marks.tip');
+    if (!agreed) ask();
     draw();
     // Jutt võib alles ilmuda ja leht kerida: kastid käivad kaasa.
     timer = setInterval(draw, 400);
@@ -173,6 +194,15 @@ export function startMarks(stage: HTMLElement): void {
     shade.hidden = false;
     boxes.innerHTML = '';
   };
+  function ask(): void {
+    sheet(`<h3>${esc(t('marks.askTitle'))}</h3>
+      <p class="mk-msg">${esc(t('marks.ask'))}</p>
+      <p class="mk-msg">${esc(t('marks.askCare'))}</p>
+      <div class="mk-btns">
+        <button type="button" class="btn" data-mk="toggle">${esc(t('marks.askNo'))}</button>
+        <button type="button" class="btn mk-main" data-mk="agree">${esc(t('marks.askYes'))}</button>
+      </div>`);
+  }
   function edit(m: Mark): void {
     draft = { ...m };
     const saved = marks.some((x) => x.id === m.id);
@@ -194,7 +224,7 @@ export function startMarks(stage: HTMLElement): void {
       <ol class="mk-list">${marks
         .map((m) => `<li><button type="button" data-mk="edit" data-id="${m.id}"><b>${esc(t(`marks.why.${m.why}` as TKey))}</b> ${esc(m.text || t('marks.screen'))}${m.note ? `<em>${esc(m.note)}</em>` : ''}</button></li>`)
         .join('')}</ol>
-      <p class="mk-msg" role="status">${esc(message || t('marks.local'))}</p>
+      ${message ? `<p class="mk-msg" role="status">${esc(message)}</p>` : `<p class="mk-msg mk-state" role="status">${esc(state())}</p>`}
       <div class="mk-btns">
         ${marks.length ? `<button type="button" class="btn" data-mk="clear">${esc(sure ? t('marks.clearSure', { n: marks.length }) : t('marks.clear'))}</button>` : ''}
         <button type="button" class="btn" data-mk="close">${esc(t('marks.close'))}</button>
@@ -203,7 +233,7 @@ export function startMarks(stage: HTMLElement): void {
   }
 
   async function copy(): Promise<void> {
-    const text = marksReport(marks, marking.game ?? load());
+    const text = marksReport(marks, game());
     try {
       await navigator.clipboard.writeText(text);
       list(t('marks.copied'));
@@ -249,6 +279,13 @@ export function startMarks(stage: HTMLElement): void {
     else if (what === 'list') list();
     else if (what === 'move') bar.classList.toggle('top');
     else if (what === 'close') closeSheet();
+    else if (what === 'agree') {
+      write(AGREED_KEY, (agreed = true));
+      connect();
+      // Enne luba tehtud märked lähevad ka teele.
+      if (marks.length) sync?.changed(marks.map((m) => m.id));
+      closeSheet();
+    }
     else if (what === 'edit') edit(marks.find((m) => m.id === Number(b.dataset.id))!);
     else if (what === 'copy') void copy();
     else if (what === 'why' && draft) {
@@ -258,15 +295,17 @@ export function startMarks(stage: HTMLElement): void {
       const m = { ...draft, note: $<HTMLTextAreaElement>('.mk-note textarea').value.trim() };
       marks = marks.some((x) => x.id === m.id) ? marks.map((x) => (x.id === m.id ? m : x)) : [...marks, m];
       closeSheet();
-      store();
+      store([m.id]);
     } else if (what === 'remove') {
-      marks = marks.filter((m) => m.id !== Number(b.dataset.id));
+      const id = Number(b.dataset.id);
+      marks = marks.filter((m) => m.id !== id);
       closeSheet();
-      store();
+      store([id]);
     } else if (what === 'clear') {
+      const gone = sure ? marks.map((m) => m.id) : [];
       if (sure) marks = [];
       sure = !sure;
-      store();
+      if (gone.length) store(gone);
       list();
     }
   }
@@ -317,11 +356,12 @@ export function startMarks(stage: HTMLElement): void {
       if (!inside(e) && !marking.on) return;
       e.stopImmediatePropagation();
       if (!inside(e) && e.key !== 'Tab') e.preventDefault();
-      if (e.type === 'keydown' && e.key === 'Escape' && marking.on) shade.hidden ? toggle(false) : closeSheet();
+      if (e.type === 'keydown' && e.key === 'Escape' && marking.on) shade.hidden || !agreed ? toggle(false) : closeSheet();
     }, true);
   window.addEventListener('scroll', () => draw(), true);
   window.addEventListener('stage-resize', () => draw());
 
   placeFlag();
   counts();
+  if (agreed) connect();
 }

@@ -20,7 +20,7 @@ import { HEARING_DAY } from './rules/hearing';
 import { clearSave, clearSnapshots, load, newGame, randomSeed, restoreSnapshot, save, saveSnapshot, snapshotDays, type GameState } from './state/gameState';
 import { hasChosenLocale, localeTag, t } from './i18n';
 import { runLanguagePick } from './scenes/language';
-import { readTesterLink, testerMode } from './debug/access';
+import { canMark, readTesterLink } from './debug/access';
 import { marking } from './debug/marking';
 import type { DebugStart } from './debug/types';
 import { dayCall, setTestCalls } from './debug/testCall';
@@ -278,7 +278,7 @@ async function main() {
   const params = new URLSearchParams(location.search);
   readTesterLink();
   // Testija nupp 🚩: tekstide märkimine mängu ajal (mängija brauser seda ei laadi).
-  if (testerMode()) void import('./debug/marks').then((m) => m.startMarks(stage));
+  if (canMark()) void import('./debug/marks').then((m) => m.startMarks(stage));
   if (params.has('kuulamine')) await previewHearing();
   if (params.has('audit')) await previewAudit();
   const day = Number(params.get('paev'));
