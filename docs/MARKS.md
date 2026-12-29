@@ -21,7 +21,7 @@ The browser remembers the code and takes it out of the address. Before the first
 - `tests/marksServer.test.ts` runs the server code on SQLite with the game's sending code. The browser tests use a made-up address, so tests never write to the real server.
 - To try both together: `cd server && npm install && echo 'ADMIN_KEY=<any 16+ characters>' > .dev.vars && npx wrangler dev`, then start the game with `VITE_MARKS_URL=http://localhost:8787/ npm run dev`.
 
-Cloudflare builds and deploys the `server` folder itself when `main` changes (Workers Builds, root directory `server`, build command `npm run build`, deploy command `npx wrangler deploy`). The database is created on the first deploy, in the EU.
+Cloudflare builds and deploys the `server` folder itself when `main` changes (Workers Builds, root directory `server`, build command `npm run build`, deploy command `npx wrangler deploy`). The database is created on the first deploy, in the EU. Save `ADMIN_KEY` in the Worker's settings under Variables and Secrets with the type **Secret**: every deploy deletes a variable saved as Text. `GET /` shows `"key": true` when the server has its key.
 
 ## Fixing the marks
 
