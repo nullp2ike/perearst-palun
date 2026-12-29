@@ -123,6 +123,7 @@ export const REFUSALS: Record<string, RefusalReason[]> = {
   'd18-hannes': ['tingimus', 'ohtlik'],
   'alt18-reet': ['tingimus', 'ohtlik'],
   'd19-javier': ['ohtlik'],
+  'd19-rannar': ['paberid', 'tingimus', 'terve'],
   'd19-aare': ['ohtlik', 'tingimus'],
   'd19-liivi': ['ohtlik', 'tingimus'],
   'd19-irja': ['ohtlik', 'tingimus'],

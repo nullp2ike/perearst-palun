@@ -439,6 +439,7 @@ When the evening audit risk reaches the doctor's limit (`perksOf(s).auditAt`: 50
   - **Violation points:** admitted 1, false justification 2. A bribe is 1 point the first time an audit finds one (a warning, `GameState.bribeWarned`) and 2 points after that. The licence is revoked at 4, or at 3 on a repeat audit. This replaced the old "audit risk 100 ends the game" rule.
   - **Afterwards:** risk drops to 20 and the reviewed decisions aren't audited again. Bribes the auditor didn't get to stay open for the next audit.
 - **Bribes add up** (`bribeRisk`): each bribe already taken adds `AUDIT.bribeHabit` (5) to the next one's audit risk. Small thank-yous don't count. The evening gift list shows the extra. So one or two bribes can go unnoticed, three on day 6 bring an audit with a warning, and taking every bribe loses the licence at the second audit (`tests/audit.test.ts` checks this).
+- **The suitcase** (Rannar, day 19) is the exception: €2,000 in cash and +100 audit risk, so the auditor always comes the next morning and the money goes back with the fine. The doctor is rich for one evening. A bribe paid in cash sets `cash: true`, so the evening says it was received, not saved.
   - **Flags:** `auditeeritud`, plus `audit_puhas` or `audit_leiti`.
 
 ## Evening lines

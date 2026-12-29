@@ -18,17 +18,23 @@ import { newAllyNotes } from './allies';
 import { CAMPAIGN_FLAG, countsAtHearing } from './forecast';
 
 /** Üldised tagajärjed, mis jõuavad sinuni õhtul (üks kord). Tekst: `flagNote.<lipp>`. */
-export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mia_lumi_kaisid', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis', 'artikkel_ilmus', 'ohtune_vastuvott', 'avaldused_teatatud', 'apiblogi', 'keeldus_teist_korda', 'leida_jaab', 'leida_myys', 'kertu_toetatud', 'kiirretsept_teatatud', 'maie_palk', 'maie_lahkus', 'triin_kaitse', 'triin_appi', 'oie_paastetud', 'kart_keeldutud', 'kaust_korras', 'mihkel_abi', 'keeldus_kolmandat_korda', 'tugigrupp', 'maie_tagasi', 'maie_tunnistab', 'kone_valmis', 'artikkel_teine', 'kart_head_onne', 'noustatud_urve', 'noustatud_allan', 'noustatud_kalev', 'noustatud_mattias', 'noustatud_tiia', 'ti_pimesi'] as const;
+export const FLAG_NOTES = ['mia_unustatud', 'mia_toodud', 'mia_ema', 'mia_pidu_kaisid', 'mia_pidu_puudus', 'mia_lumi_kaisid', 'mega_info', 'keeldus_loobumast', 'spioon_nahtud', 'ants_paastetud', 'ants_suri', 'kuusk_raakis', 'artikkel_ilmus', 'ohtune_vastuvott', 'avaldused_teatatud', 'apiblogi', 'keeldus_teist_korda', 'leida_jaab', 'leida_myys', 'kertu_toetatud', 'kiirretsept_teatatud', 'maie_palk', 'maie_lahkus', 'triin_kaitse', 'triin_appi', 'oie_paastetud', 'kart_keeldutud', 'kaust_korras', 'mihkel_abi', 'keeldus_kolmandat_korda', 'tugigrupp', 'maie_tagasi', 'maie_tunnistab', 'kone_valmis', 'artikkel_teine', 'kart_head_onne', 'noustatud_urve', 'noustatud_allan', 'noustatud_kalev', 'noustatud_mattias', 'noustatud_tiia', 'isadus_oige', 'isadus_voltsitud', 'ti_pimesi'] as const;
 
 /**
  * Teated, mis samal õhtul oleksid võimatud: „kolm päeva suitsuta" nõustamise õhtul, asendusõde lahkumisavalduse päeval
  * või Maie tagasi enne, kui ta tööle tuli. Need tulevad järgmise tööpäeva õhtul.
  */
-export const NEXT_DAY_NOTES: ReadonlySet<string> = new Set<(typeof FLAG_NOTES)[number]>(['maie_lahkus', 'maie_tagasi', 'noustatud_urve', 'noustatud_mattias', 'noustatud_tiia']);
+export const NEXT_DAY_NOTES: ReadonlySet<string> = new Set<(typeof FLAG_NOTES)[number]>(['maie_lahkus', 'maie_tagasi', 'noustatud_urve', 'noustatud_mattias', 'noustatud_tiia', 'isadus_oige', 'isadus_voltsitud']);
 
 /** Märkmed, kus Kai on soe: nõrga sideme korral räägib neist teine tekst (`flagNote.<lipp>.kauge`). */
 const DISTANT_NOTES = ['keeldus_loobumast', 'kone_valmis'] as const;
 const isDistantNote = (flag: string): flag is (typeof DISTANT_NOTES)[number] => (DISTANT_NOTES as readonly string[]).includes(flag);
+
+/** Märge, mille tekst sõltub veel ühest lipust: kes kohvri ära andis, sellel seda enam ei ole. */
+function noteText(flag: (typeof FLAG_NOTES)[number], s: GameState): string {
+  if (flag === 'isadus_oige' && s.flags.includes('isadus_kohver')) return t('flagNote.isadus_oige.kohver');
+  return isDistantNote(flag) && bondLevel(s) < 2 ? t(`flagNote.${flag}.kauge`) : t(`flagNote.${flag}`);
+}
 
 type NoteFlag = (typeof FLAG_NOTES)[number];
 /** Ikoon õhtusel kaardil: kelle või mille lugu see on. Nimekirjas olemata märge on patsiendi lugu. */
@@ -43,7 +49,7 @@ const NOTE_ICONS: Partial<Record<keyof typeof ICON, readonly NoteFlag[]>> = {
 const noteIcon = (flag: string): string => flag.includes('maiepraam') ? ICON.work : ICON[(Object.keys(NOTE_ICONS) as (keyof typeof ICON)[]).find((k) => (NOTE_ICONS[k] as readonly string[]).includes(flag)) ?? 'patient'];
 
 /** Kõik õhtused märkmed: üldised + korduvate tegelaste lugudest. */
-const NOTES: { flag: string; from?: number; text: (s: GameState) => string }[] = [...DILEMMA_NOTES, ...FLAG_NOTES.map((flag) => ({ flag, text: (s: GameState) => (isDistantNote(flag) && bondLevel(s) < 2 ? t(`flagNote.${flag}.kauge`) : t(`flagNote.${flag}`)) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
+const NOTES: { flag: string; from?: number; text: (s: GameState) => string }[] = [...DILEMMA_NOTES, ...FLAG_NOTES.map((flag) => ({ flag, text: (s: GameState) => noteText(flag, s) })), ...ARCS.flatMap((a) => a.notes ?? []).map((n) => ({ flag: n.flag, text: () => n.text }))];
 
 /** Uued õhtused märkmed (iga märge tuleb üks kord). Märgib need teatatuks. Kuupäevakõnede vihjed käivad siit samuti:
  * neil on tavaline patsiendi ikoon, sest kuupäeva peab mängija ise meeles pidama. */

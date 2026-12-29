@@ -360,6 +360,7 @@ describe('lipud', () => {
       ...EVIDENCE.map((x) => x.from),
       ...WITNESSES.flatMap((w) => w.steps),
       'joulud_kodus', 'kaardid_saadetud', // content/holidays.ts: pühade filmid
+      'isadus_kohver', // rules/evening.ts: kes kohvri ära andis, kannab mähkmeid kaenla all
       'leida_laupaev', // content/hearing/evidence.ts: Leida annab ühe murtud lubaduse andeks
       ...DAYS.flatMap((d) => [
         ...d.patients.flatMap((p) => [p.ifFlag, p.ifNotFlag]),

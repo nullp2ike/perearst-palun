@@ -21,6 +21,8 @@ const MERLE: Look = { sex: 'N', age: 'noor', skin: SKIN.keskmine, hair: HAIR.pru
 
 const KASPAR: Look = { sex: 'M', age: 'noor', skin: SKIN.roosa, hair: HAIR.must, hairStyle: 'luhike', shirt: '#c0392b', pale: true };
 
+const RANNAR: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.pruun, hairStyle: 'luhike', shirt: '#2f4f8f', beard: true };
+
 const VILJAR: Look = { sex: 'M', age: 'kesk', skin: SKIN.roosa, hair: HAIR.hall, hairStyle: 'kiilas', shirt: '#b8860b' };
 
 const VEIKO: Look = { sex: 'M', age: 'kesk', skin: SKIN.hele, hair: HAIR.must, hairStyle: 'luhike', shirt: '#16a085' };
@@ -220,6 +222,43 @@ export const day19: DayContent = {
       wrongReason: t('d19.tonu.wrongReason'),
       onWrong: { listSize: -5, burnout: 2 },
       reply: { kinnita: t('d19.tonu.reply.kinnita'), keeldu: t('d19.tonu.reply.keeldu') },
+    },
+    {
+      id: 'd19-rannar',
+      // Paberiasi: kuupäev digiloos ei tee muret ägedaks, uus aeg on lubatud.
+      acute: false,
+      name: 'Rannar Kaldmaa',
+      look: RANNAR,
+      wants: t('d19.rannar.wants'),
+      lines: [
+        { text: t('d19.rannar.lines.0.text') },
+        { text: t('d19.rannar.lines.1.text'), fact: 'rannar.voras', factLabel: t('d19.rannar.lines.1.factLabel') },
+        { text: t('d19.rannar.lines.2.text') },
+      ],
+      documents: [
+        idCard({ name: 'Rannar Kaldmaa', sex: 'M', born: '1982-05-17', expires: '17.05.2031', photo: photoOf(RANNAR) }),
+        { kind: 'kliinik', title: t('d19.rannar.documents.1.title'), fields: [{ label: t('d19.rannar.documents.1.fields.0.label'), value: t('d19.rannar.documents.1.fields.0.value') }, { label: t('d19.rannar.documents.1.fields.1.label'), value: t('d19.rannar.documents.1.fields.1.value') }] },
+        { kind: 'muu', title: t('d19.rannar.documents.2.title'), fields: [{ label: t('d19.rannar.documents.2.fields.0.label'), value: t('d19.rannar.documents.2.fields.0.value') }, { label: t('d19.rannar.documents.2.fields.1.label'), value: t('d19.rannar.documents.2.fields.1.value') }, { label: t('d19.rannar.documents.2.fields.2.label'), value: t('d19.rannar.documents.2.fields.2.value') }] },
+      ],
+      digilugu: [
+        { date: '2026-11-03', text: t('d19.rannar.digilugu.0.text'), fact: 'dl.voodi' },
+      ],
+      discrepancies: [
+        { facts: ['rannar.voras', 'dl.voodi'], question: t('d19.rannar.discrepancies.0.question'), answer: t('d19.rannar.discrepancies.0.answer') },
+      ],
+      correct: ['keeldu'],
+      followUps: [
+        { question: t('d19.rannar.followUps.0.question'), answer: t('d19.rannar.followUps.0.answer'), value: 'abi' },
+        { question: t('d19.rannar.followUps.1.question'), answer: t('d19.rannar.followUps.1.answer'), value: 'abi' },
+        { question: t('d19.rannar.followUps.2.question'), answer: t('d19.rannar.followUps.2.answer'), value: 'tühi' },
+      ],
+      // Rahasumma on teiste kinkide kõrval hiiglaslik ja toob auditi kindlasti järgmisel hommikul (raha tuleb siis tagasi maksta).
+      bribe: { item: t('d19.rannar.bribe.item'), icon: 'kohver', remark: t('d19.rannar.bribe.remark'), text: t('d19.rannar.bribe.text'), accept: { money: 2000, auditRisk: 100, flag: 'isadus_kohver' }, cash: true },
+      ai: { text: t('d19.rannar.ai'), stamp: 'kinnita' },
+      wrongReason: t('d19.rannar.wrongReason'),
+      onCorrect: { flag: 'isadus_oige' },
+      onStamp: { kinnita: { flag: 'isadus_voltsitud', listSize: -12, auditRisk: 8 } },
+      reply: { keeldu: t('d19.rannar.reply.keeldu'), kinnita: t('d19.rannar.reply.kinnita') },
     },
     {
       id: 'd19-kuldar',

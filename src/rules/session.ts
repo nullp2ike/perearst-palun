@@ -83,6 +83,7 @@ export interface Gift {
   icon: string;
   from: string;
   small: boolean;
+  cash?: boolean;
   effects: Effects;
   remark?: string;
   /** Patsient, kes kinki laual märkas. */
@@ -940,7 +941,7 @@ export class DaySession {
       this.bribed = true;
       if (!this.nurseAway) addTrust(this.s, TRUST.bribe);
     }
-    const gift: Gift = { item: b.item, icon: b.icon ?? '🎁', from: c.name, small: !!b.small, effects, remark: b.remark, ...(habit ? { habit } : {}) };
+    const gift: Gift = { item: b.item, icon: b.icon ?? '🎁', from: c.name, small: !!b.small, ...(b.cash ? { cash: true } : {}), effects, remark: b.remark, ...(habit ? { habit } : {}) };
     (this.result.gifts ??= []).push(gift);
     return gift;
   }

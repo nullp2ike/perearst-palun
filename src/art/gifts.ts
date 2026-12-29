@@ -1,4 +1,4 @@
-// Kingid laual. Enamik on emoji; moosi ja angerja jaoks sobivat emojit pole (🍯 on lahtine meepott, 🐟 on lai kala), need on joonistatud.
+// Kingid laual. Enamik on emoji; moosi, angerja ja rahakohvri jaoks sobivat emojit pole (🍯 on lahtine meepott, 🐟 on lai kala, 💼 on kinni), need on joonistatud.
 
 /** Kinnine moosipurk: kaas, ruuduline riie nööriga ja punane moos. viewBox 0 0 40 48. */
 function jamJarSvg(): string {
@@ -45,9 +45,25 @@ function smokedEelSvg(): string {
   </svg>`;
 }
 
-const DRAWN: Record<string, () => string> = { moos: jamJarSvg, angerjas: smokedEelSvg };
+/** Lahtine kohver: rahapakid paberribadega, üks viieline ripub üle serva. viewBox 0 0 48 48. */
+function moneyCaseSvg(): string {
+  const bundle = (x: number, y: number) =>
+    `<rect x="${x}" y="${y}" width="11" height="6.4" rx=".8" fill="#9fb8a4" stroke="#4f6b56" stroke-width=".6"/><rect x="${x + 4}" y="${y}" width="3" height="6.4" fill="#f4ecd4" stroke="#b9a77a" stroke-width=".4"/>`;
+  return `<svg class="gift-svg" viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M6 22 L9 5 Q9.4 3 11.4 3 H36.6 Q38.6 3 39 5 L42 22 Z" fill="#6b4220" stroke="#3b220d" stroke-width="1"/>
+    <path d="M9.6 20 L12 6.4 H36 L38.4 20 Z" fill="#b98a5a"/>
+    <rect x="3" y="21" width="42" height="22" rx="2.5" fill="#8a5628" stroke="#3b220d" stroke-width="1"/>
+    <rect x="5.6" y="23" width="36.8" height="14.6" rx="1" fill="#3b220d"/>
+    ${[6.4, 18.5, 30.6].map((x) => bundle(x, 23.6) + bundle(x, 30.6)).join('')}
+    <path d="M20 43 v2 q0 1.6 1.6 1.6 h4.8 q1.6 0 1.6 -1.6 v-2" fill="none" stroke="#3b220d" stroke-width="1.8"/>
+    <rect x="9" y="39" width="4" height="3" rx=".5" fill="#d9b24a" stroke="#7a5a1a" stroke-width=".4"/><rect x="35" y="39" width="4" height="3" rx=".5" fill="#d9b24a" stroke="#7a5a1a" stroke-width=".4"/>
+    <path d="M26 35 l9 -1 l1.4 9 l-9 1 z" fill="#b7cdb9" stroke="#4f6b56" stroke-width=".6"/><text x="31.4" y="41.4" font-size="6" font-weight="700" text-anchor="middle" fill="#4f6b56" transform="rotate(-6 31.4 41)">5</text>
+  </svg>`;
+}
 
-/** Kingi pilt laual ja õhtul: joonistatud (`moos`, `angerjas`) või emoji. */
+const DRAWN: Record<string, () => string> = { moos: jamJarSvg, angerjas: smokedEelSvg, kohver: moneyCaseSvg };
+
+/** Kingi pilt laual ja õhtul: joonistatud (`moos`, `angerjas`, `kohver`) või emoji. */
 export function giftArt(icon: string): string {
   return DRAWN[icon]?.() ?? icon;
 }

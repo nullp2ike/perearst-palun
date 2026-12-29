@@ -146,6 +146,7 @@ const LANGUAGE: Record<Language, string> = { vene: 'Russian', inglise: 'English'
     a.notes?.forEach((n) => reads.push({ flag: n.flag, day: 98, who: a.who, how: 'evening note', arc: a.id }));
   }
   FLAG_NOTES.forEach((fl) => reads.push({ flag: fl, day: 98, who: 'Evening', how: 'evening note' }));
+  reads.push({ flag: 'isadus_kohver', day: 20, who: 'Evening', how: 'changes Rannar\'s evening note' });
   const allFlags = [...new Set([...sets, ...reads].map((u) => u.flag))];
   const isRead = (fl: string) => reads.some((r) => r.flag === fl);
   const isSet = (fl: string) => sets.some((r) => r.flag === fl);

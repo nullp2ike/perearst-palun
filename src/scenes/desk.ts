@@ -1284,13 +1284,14 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
 
     /**
      * Kingid laual: samal pinnal mis paberid, nii et puudutus toob ette kas kingi või paberi. Päeva lõpuni: laua
-     * tühjendamisel pannakse need tagasi. Telefonis telefoni all, arvutis laua vasakus alanurgas; lohistatavad.
+     * tühjendamisel pannakse need tagasi. Telefonis telefoni all, arvutis paberite ja ekraani vahel (alanurgas jääksid
+     * need vahendite riba alla); lohistatavad.
      */
     const giftNodes: HTMLElement[] = [];
     function giftSpot(n: number) {
       const size = isMobile() ? 48 : 76;
-      const left = isMobile() ? surface.clientWidth - size - 4 - Math.floor(n / 3) * (size + 4) : 24 + n * (size + 8);
-      const top = isMobile() ? 54 + (n % 3) * (size + 2) : surface.clientHeight - size - 8;
+      const left = isMobile() ? surface.clientWidth - size - 4 - Math.floor(n / 3) * (size + 4) : 522 - Math.floor(n / 4) * (size + 4);
+      const top = isMobile() ? 54 + (n % 3) * (size + 2) : 160 + (n % 4) * (size + 2);
       return { left: Math.max(0, left), top: Math.max(0, top) };
     }
     function placeGift(gift: Gift) {
@@ -1313,11 +1314,12 @@ export function runDesk(root: HTMLElement, s: GameState, day: DayContent, getSca
       const b = c.bribe!;
       const node = el(`<div class="doc doc-bribe"><div class="doc-title">🎁 ${esc(b.item)}</div><p>${esc(b.text)}</p><button class="btn btn-take">${esc(t('desk.takeBribe'))}</button></div>`);
       // Telefonis läheb kink paberite ruudustikku järgmisele vabale kohale.
-      const spot = isMobile() ? docSpot(c.documents.length) : { left: 420, top: 300 };
+      const spot = isMobile() ? docSpot(c.documents.length) : { left: 354, top: 340 };
       node.style.left = `${spot.left}px`;
       node.style.top = `${spot.top}px`;
       surface.appendChild(node);
       bringToFront(node);
+      if (!isMobile()) fitAboveTray(node);
       makeDraggable(node, surface, getScale);
       node.querySelector('.btn-take')!.addEventListener('click', (e) => {
         if (ses.current !== c) return; // otsus on tehtud, patsient lahkub — kinki enam ei võeta

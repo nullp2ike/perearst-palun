@@ -2,7 +2,7 @@ import { BASE } from '../src/rules/doctors';
 import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/content/days';
 import type { PatientCase } from '../src/content/types';
-import { applyAudit, AUDIT, AuditSession, bribeRisk, findingCount, findingsFor, needsAudit, supportOf } from '../src/rules/audit';
+import { applyAudit, AUDIT, AuditSession, bribePayback, bribeRisk, findingCount, findingsFor, needsAudit, supportOf } from '../src/rules/audit';
 import { checkEnding } from '../src/rules/economy';
 import { DaySession } from '../src/rules/session';
 import { simulate, simulateAudit, sometimesRight, STRATEGIES } from '../src/sim/simulate';
@@ -171,7 +171,7 @@ describe('auditi tasakaal', () => {
   it('üks kink võib märkamata jääda, kolm toovad hoiatuse, harjumus lõpetab tegevusloa teisel auditil', () => {
     const careful = byName('perfect, careful (30');
     const bribeIds = DAYS.flatMap((d) => d.patients.filter((p) => p.bribe && !p.bribe.small).map((p) => p.id));
-    for (const id of bribeIds) expect(simulate({ ...careful, bribes: [id] }).audits, id).toEqual([]);
+    for (const id of bribeIds.filter((x) => x !== 'd19-rannar')) expect(simulate({ ...careful, bribes: [id] }).audits, id).toEqual([]);
     const three = simulate({ ...careful, bribes: ['d4-jaanus-a', 'd6-ulo', 'd6-raivo'] });
     expect(three.audits).toEqual([expect.objectContaining({ warning: true, revoked: false })]);
     expect(three.ending).not.toBe('litsents');
@@ -179,6 +179,25 @@ describe('auditi tasakaal', () => {
     expect(all.audits.map((a) => a.revoked)).toEqual([false, true]);
     expect(all.audits[0].warning).toBe(true);
     expect(all.ending).toBe('litsents');
+  });
+
+  it('kohvritäis raha toob auditi järgmisel hommikul ka ainsa altkäemaksuna ja raha tuleb tagasi maksta', () => {
+    const careful = byName('perfect, careful (30');
+    const s = newGame(0);
+    s.day = 19;
+    const ses = new DaySession(s, { ...DAYS[18], patients: [DAYS[18].patients.find((p) => p.id === 'd19-rannar')!], calls: [] });
+    ses.next();
+    const before = s.money;
+    expect(ses.takeBribe()).toMatchObject({ cash: true, icon: 'kohver' });
+    ses.decide('keeldu', undefined, 'paberid');
+    expect(s.money - before).toBe(2000);
+    // Kõige kõrgem piir (audiitori taustaga arst raamatupidajaga) on 80.
+    expect(s.auditRisk).toBe(100);
+    const [f] = findingsFor(s);
+    expect(bribePayback(f)).toBe(2000);
+    const r = simulate({ ...careful, bribes: ['d19-rannar'] });
+    expect(r.audits).toEqual([expect.objectContaining({ warning: true, revoked: false })]);
+    expect(r.state.auditDays).toEqual([20]);
   });
 
   // Tavalises tempos (30 s patsiendi kohta). Kiire kinnitaja saab vabale ajale lisapatsiente ja trahvid viivad ta enne auditit pankrotti (tests/balance.test.ts).
