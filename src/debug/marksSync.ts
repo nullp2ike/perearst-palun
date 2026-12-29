@@ -1,7 +1,7 @@
 import type { Mark } from './marksReport';
 
 /** Märgete server (server/worker.ts, docs/MARKS.md). Tühi: märked jäävad brauserisse ja testija kopeerib need ise. */
-export const SERVER: string = import.meta.env.VITE_MARKS_URL ?? '';
+export const SERVER: string = import.meta.env.VITE_MARKS_URL ?? 'https://mis-mureks-margid.nullp2ike.workers.dev/';
 
 export type SyncState = 'sent' | 'waiting' | 'refused';
 

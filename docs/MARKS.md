@@ -17,7 +17,7 @@ The browser remembers the code and takes it out of the address. Before the first
 `server/worker.ts` is a Cloudflare Worker with a D1 database. Its routes and limits are listed at the top of the file. It creates its own tables. It stores the mark, the tester's random number, the group code and the game line (day reached, wrong decisions). It stores no names and no IP addresses.
 
 - **Never commit** a group code, the `ADMIN_KEY` or an exported list of marks: this repository is public.
-- The server's address is the default of `SERVER` in `src/debug/marksSync.ts`. While it is empty, nothing is sent.
+- The server's address is the default of `SERVER` in `src/debug/marksSync.ts`. `VITE_MARKS_URL=` (empty) turns sending off, for example in a local game that has a group code.
 - `tests/marksServer.test.ts` runs the server code on SQLite with the game's sending code. The browser tests use a made-up address, so tests never write to the real server.
 - To try both together: `cd server && npm install && echo 'ADMIN_KEY=<any 16+ characters>' > .dev.vars && npx wrangler dev`, then start the game with `VITE_MARKS_URL=http://localhost:8787/ npm run dev`.
 
